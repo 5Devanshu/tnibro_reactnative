@@ -10,7 +10,7 @@ axiosClient.interceptors.request.use(function (config) {
   const token = store.getState().authentication.isAccessToken;
   const accessToken = '';
   if (accessToken || token) {
-    config.headers.Authorization = `${token || accessToken}`;
+    config.headers.Authorization = `Bearer ${token || accessToken}`;
   }
   return config;
 });

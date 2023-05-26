@@ -1,0 +1,13 @@
+{
+  "migIndex": 1,
+  "data": [
+    {
+      "path": "assets/fonts/Montreal-Light.ttf",
+      "sha1": "b05cc002f19df276f5d2c835565fbd2977c480a8"
+    },
+    {
+      "path": "assets/fonts/Montreal-Medium.ttf",
+      "sha1": "23e967d04ab7bb127a6f0a8c3260e33644952996"
+    }
+  ]
+}

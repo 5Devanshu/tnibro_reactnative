@@ -1,0 +1,104 @@
+import React, {useEffect, useState} from 'react';
+
+import SelectCountry from './src/screens/SelectCountry';
+import Login from './src/screens/Login';
+import Signup from './src/screens/Signup';
+import Splash from './src/screens/Splash';
+import {createNativeStackNavigator} from '@react-navigation/native-stack';
+import Home from './src/Routes/DrawerNavigator';
+import Otp from './src/screens/Otp';
+import TermsConditions from './src/screens/Terms';
+import messaging from '@react-native-firebase/messaging';
+import {useDispatch} from 'react-redux';
+import {setNotification, storeFcmToken} from './src/apis/Onboarding/authenticationSlice';
+import {NavigationContainer} from '@react-navigation/native';
+
+const Stack = createNativeStackNavigator();
+
+export default function Routes() {
+  const dispatch = useDispatch();
+
+  const notificationListener = async () => {
+    messaging().onNotificationOpenedApp(remoteMessage => {
+      console.log(
+        'Notification caused app to open from background state:',
+        remoteMessage.notification,
+      );
+    });
+
+    messaging().onMessage(async remoteMessage => {
+      console.log('FOREGROUMD_MESSAGE>>', remoteMessage);
+      dispatch(
+        setNotification({
+          isVisible: true,
+          text: remoteMessage?.notification?.body,
+        }),
+      );
+    });
+
+    messaging()
+      .getInitialNotification()
+      .then(remoteMessage => {
+        if (remoteMessage) {
+          console.log(
+            'Notification caused app to open from quit state:',
+            remoteMessage.notification,
+          );
+        }
+      });
+  };
+
+  async function requestUserPermission() {
+    const authStatus = await messaging().requestPermission();
+    const enabled =
+      authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
+      authStatus === messaging.AuthorizationStatus.PROVISIONAL;
+    if (enabled) {
+      registerAppWithFCM();
+    }
+  }
+  
+  async function registerAppWithFCM() {
+    await messaging().registerDeviceForRemoteMessages();
+    getFcmToken();
+  }
+  
+  const getFcmToken = async() => {
+      try {
+          const fcmTokken = await messaging().getToken();
+          if(fcmTokken){
+              dispatch(storeFcmToken({token: fcmTokken}))
+            }
+      } catch(error) {
+          console.log('Error in getting fcmToken--',error)
+      }
+  }
+
+  useEffect(() => {
+    notificationListener();
+    requestUserPermission()
+  }, []);
+
+  return (
+    <NavigationContainer>
+      <Stack.Navigator
+        screenOptions={{
+          headerShown: false,
+          gestureEnabled: false
+        }}
+        >
+        <Stack.Screen name="Splash" component={Splash} options={{headerShown: false}} />
+        <Stack.Screen
+          name="SelectCountry"
+          component={SelectCountry}
+          options={{headerShown: false}}
+        />
+        <Stack.Screen name="Login" component={Login} />
+        <Stack.Screen name="Signup" component={Signup} options={{headerShown: false}} />
+        <Stack.Screen name="Home" component={Home} />
+        <Stack.Screen name="OtpVerify" component={Otp} options={{headerShown: false}} />
+        <Stack.Screen name="Tnc" component={TermsConditions} options={{headerShown: false}} />
+      </Stack.Navigator>
+    </NavigationContainer>
+  );
+}

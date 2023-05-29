@@ -15,9 +15,9 @@ import {
 
 import OTPInputView from '@twotalltotems/react-native-otp-input';
 import {useDispatch, useSelector} from 'react-redux';
-import {loginWithPhone, verifyOtp} from '../apis/Onboarding/authenticationSlice';
+import {loginWithPhone, verifyOtp} from '../../apis/Onboarding/authenticationSlice';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-
+import styles from './style';
 let timeout =  null
 export default function Otp({navigation}) {
   const dispatch = useDispatch();
@@ -44,7 +44,7 @@ export default function Otp({navigation}) {
           verifyOtp({
             session_id: isLoginWithPhoneSuccess?.Details,
             otp: otpCode,
-            phone: isLoginWithPhoneSuccess?.phone,
+            phoneno: `91${isLoginWithPhoneSuccess?.phone}`,
           }),
         );
       } else {
@@ -52,7 +52,7 @@ export default function Otp({navigation}) {
           verifyOtp({
             session_id: isSignupSuccess?.Details,
             otp: otpCode,
-            phone: signupData?.phoneno,
+            phoneno: `91${signupData?.phoneno}`,
           }),
         );
       }
@@ -100,11 +100,11 @@ export default function Otp({navigation}) {
       <KeyboardAvoidingView behavior="position" style={styles.mainCon}>
         <View style={{padding: 20}}></View>
         <ImageBackground
-            source={require('../assets/tnibro-back-light.jpeg')}
+            source={require('../../assets/tnibro-back-light.jpeg')}
             resizeMode="stretch"
             style={{flex: 1, paddingHorizontal: 30, backgroundColor: '#fff', marginTop: Platform.OS === 'ios' ? 40 : 0}}>
           <View>
-            <Image source={require('../assets/logotnibro-new.png')} style={styles.image1} />
+            <Image source={require('../../assets/logotnibro-new.png')} style={styles.image1} />
           </View>
           <View style={{bottom: 30}}>
             <View style={styles.container}>
@@ -159,110 +159,3 @@ export default function Otp({navigation}) {
   );
 }
 
-const styles = StyleSheet.create({
-  mainCon: {
-    backgroundColor: '#fff',
-    flex: 1,
-    marginBottom: 200,
-  },
-  headerImg: {
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  loginIcon: {
-    alignSelf: 'center',
-  },
-  formCon: {
-    alignItems: 'center',
-  },
-  container: {
-    marginTop: 100,
-  },
-  loginLblCon: {
-    alignItems: 'center',
-    position: 'relative',
-    bottom: 40,
-  },
-  loginLbl: {
-    color: '#000',
-    fontSize: 30,
-    fontWeight: 'bold',
-  },
-  forgotDes: {
-    alignItems: 'center',
-    position: 'relative',
-  },
-  forgotDesLbl: {
-    color: '#000',
-    fontFamily: 'Montreal-Light',
-    fontSize: 16,
-    textAlign: 'center',
-  },
-  registerLbl: {
-    color: 'green',
-    justifyContent: 'flex-start',
-    fontFamily: 'Montreal-Light',
-  },
-  borderStyleBase: {
-    width: 30,
-    height: 45,
-  },
-
-  borderStyleHighLighted: {
-    borderColor: '#03DAC6',
-  },
-
-  underlineStyleBase: {
-    width: 45,
-    height: 45,
-    borderWidth: 0,
-    borderBottomWidth: 1,
-    color: '#000',
-    fontWeight: 'bold',
-  },
-
-  underlineStyleHighLighted: {
-    borderColor: '#03DAC6',
-  },
-  btn: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: 30,
-    paddingVertical: 10,
-    paddingHorizontal: 110,
-    borderWidth: 1,
-    backgroundColor: 'green',
-    borderColor: 'green',
-    marginBottom: 10,
-  },
-  btnText: {
-    fontSize: 18,
-    lineHeight: 26,
-    fontWeight: '600',
-    color: '#fff',
-    fontFamily: 'Montreal-Light',
-  },
-  danger: {
-    color: 'red',
-    textAlign: 'center',
-    textTransform: 'capitalize',
-    fontFamily: 'Montreal-Light',
-  },
-    registerLbl: {
-      color: '#0057ff',
-      fontFamily: 'Montreal-Light',
-    },
-  image1: {
-    width: '100%',
-    height: 70,
-    resizeMode: 'contain',
-  },
-  selectBtnTxt: {
-    color: '#000',
-    fontWeight: '400',
-    fontSize: 20,
-    fontFamily: 'Montreal-Light',
-    textAlign: 'center',
-  },
-});

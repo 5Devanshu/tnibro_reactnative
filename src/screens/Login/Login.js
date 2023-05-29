@@ -1,0 +1,212 @@
+import React, { useEffect, useState } from 'react';
+import {
+  StyleSheet,
+  View,
+  Image,
+  Text,
+  TouchableOpacity,
+  ScrollView,
+  ActivityIndicator,
+  Platform,
+  ImageBackground,
+  Dimensions,
+  KeyboardAvoidingView,
+} from 'react-native';
+import { Formik } from 'formik';
+import * as Yup from 'yup';
+import { useSelector, useDispatch } from 'react-redux';
+import { login, loginWithPhone } from '../../apis/Onboarding/authenticationSlice';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import FormInput from '../../Components/FormInput';
+import styles from './style';
+const abroadUser = {
+  username: '',
+  password: '',
+};
+
+const indianUser = {
+  phone: '',
+};
+
+let loginTimeout = null
+
+export default function Login({ navigation }) {
+  const { width, height } = Dimensions.get('window');
+  const authenticationData = useSelector(state => state.authentication);
+  const { countrySelected, isAccessToken, loader, isLoginError, isLoginWithPhoneSuccess } = authenticationData;
+  const dispatch = useDispatch();
+  const [isPasswordHidden, setPasswordHidden] = useState(true);
+
+  useEffect(() => {
+    if (isAccessToken) {
+      handleSession();
+    }
+  }, [isAccessToken]);
+
+  useEffect(() => {
+    if (isLoginWithPhoneSuccess?.Details) {
+      navigation.navigate('OtpVerify')
+    }
+  }, [isLoginWithPhoneSuccess]);
+
+  const handleSession = async () => {
+    try {
+      await AsyncStorage.setItem('accessToken', isAccessToken);
+      if (countrySelected !== 'India') {
+        clearTimeout(loginTimeout)
+        loginTimeout = setTimeout(() => {
+          navigation.push('Home');
+        }, 1000)
+      }
+    } catch (error) {
+      console.log('HSERR::', error);
+    }
+  };
+
+  const handleOptionClick = () => {
+    setPasswordHidden(!isPasswordHidden);
+  };
+
+  const getInitialValuesSet = () => {
+    if (countrySelected === 'India') {
+      return indianUser;
+    }
+    return abroadUser;
+  };
+
+  const handleLogin = values => {
+    if (countrySelected === 'India') {
+      let requestBody = {
+        phoneno: values.phone,
+      };
+      dispatch(loginWithPhone(requestBody));
+    } else {
+      let requestBody = {
+        username: values.username,
+        password: values.password,
+      };
+      dispatch(login(requestBody));
+    }
+  };
+
+  const getValidationSchema = () => {
+    if (countrySelected !== 'India') {
+      return Yup.object().shape({
+        username: Yup.string()
+          .required('User name Required'),
+        password: Yup.string().required('Password Required'),
+      });
+    }
+    return Yup.object().shape({
+      phone: Yup.string().required('Phone number required').min(6, 'Phone number is not valid'),
+    });
+  };
+
+  const onGoBack = () => {
+    navigation.goBack();
+  };
+
+  return (
+    <KeyboardAvoidingView
+      style={styles.keyboardAvoidingView}
+      behavior={Platform.OS === 'ios' ? 'padding' : ''}
+      enabled
+      keyboardVerticalOffset={Platform.OS === 'ios' ? (height * 1) / 100 : 30}>
+      <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
+        <View style={[styles.container, { marginTop: Platform.OS === 'ios' ? 40 : 0 }]}>
+          <ImageBackground source={require('../../assets/tnibro-back-light.jpeg')} resizeMode="stretch" style={{ flex: 1, paddingHorizontal: 30, backgroundColor: '#fff' }}>
+            <View style={styles.header}>
+              <Image source={require('../../assets/logotnibro-new.png')} style={styles.image1} />
+            </View>
+            <Text style={styles.selectBtnTxt}>Sign In</Text>
+            <Formik
+              initialValues={getInitialValuesSet()}
+              onSubmit={handleLogin}
+              validationSchema={getValidationSchema()}>
+              {({ handleChange, handleSubmit, values, errors, touched }) => (
+                <View style={styles.form}>
+                  <View style={styles.input}>
+                    {countrySelected !== 'India' ? (
+                      <>
+                        <Text style={styles.inputLabel}>Email address</Text>
+                        <FormInput
+                          autoCapitalize="none"
+                          autoCorrect={false}
+                          keyboardType="email-address"
+                          onChangeText={handleChange('username')}
+                          placeholder="Email"
+                          placeholderTextColor="#6b7280"
+                          style={styles.inputControl}
+                          value={values.username}
+                        />
+                        <Text style={{ color: 'red' }}>{touched.username && errors.username}</Text>
+                      </>
+                    ) : (
+                      <>
+                        <Text style={styles.inputLabel}>Phone number</Text>
+                        <FormInput
+                          autoCapitalize="none"
+                          autoCorrect={false}
+                          keyboardType="number-pad"
+                          onChangeText={handleChange('phone')}
+                          placeholder="Mobile"
+                          placeholderTextColor="#6b7280"
+                          style={styles.inputControl}
+                          value={values.phone}
+                        />
+                        <Text style={{ color: 'red' }}>{touched.phone && errors.phone}</Text>
+                      </>
+                    )}
+                  </View>
+                  {countrySelected !== 'India' && (
+                    <View style={styles.input}>
+                      <Text style={styles.inputLabel}>Password</Text>
+                      <FormInput
+                        autoCorrect={false}
+                        onChangeText={handleChange('password')}
+                        placeholder="Password"
+                        placeholderTextColor="#6b7280"
+                        style={styles.inputControl}
+                        secureTextEntry={isPasswordHidden}
+                        value={values.password}
+                        optionIcon={require('../../assets/eye.png')}
+                        onOptionClick={handleOptionClick}
+                      />
+                      <Text style={{ color: 'red' }}>{touched.password && errors.password}</Text>
+                    </View>
+                  )}
+                  {isLoginError ? <Text style={styles.danger}>{isLoginError}</Text> : null}
+                  <View style={styles.formAction}>
+                    {loader ? (
+                      <View style={styles.btn}>
+                        <ActivityIndicator size="small" color="#fff" />
+                      </View>
+                    ) : (
+                      <TouchableOpacity onPress={handleSubmit}>
+                        <View style={styles.btn}>
+                          <Text style={styles.btnText}>Sign in</Text>
+                        </View>
+                      </TouchableOpacity>
+                    )}
+                  </View>
+                  <TouchableOpacity
+                    onPress={() => {
+                      navigation.navigate('Signup');
+                    }}
+                    style={{ marginTop: 'auto' }}>
+                    <Text style={styles.formFooter}>
+                      Don't have an account?
+                      <Text style={{ textDecorationLine: 'underline', color: 'green' }}> Sign Up{' '}Here</Text>
+                    </Text>
+                    <Text style={[styles.formFooter, { marginTop: 150, color: 'grey', textDecorationLine: 'underline' }]} onPress={onGoBack}>Back</Text>
+                  </TouchableOpacity>
+                </View>
+              )}
+            </Formik>
+          </ImageBackground>
+        </View>
+      </ScrollView>
+    </KeyboardAvoidingView>
+  );
+}
+

@@ -1,9 +1,9 @@
 import React from 'react';
 import {StyleSheet, View, Text, Image, TouchableWithoutFeedback} from 'react-native';
 interface Props {
-  title: string
-  onClick: (value?: any) => void
-  onClose: (value?: any) => void
+  title?: string
+  onClick?: (value?: any) => void
+  onClose?: (value?: any) => void
   itemIcon?: string
   isStatic?: boolean
 }

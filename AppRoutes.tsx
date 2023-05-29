@@ -1,13 +1,13 @@
 import React, {useEffect, useState} from 'react';
 
 import SelectCountry from './src/screens/SelectCountry';
-import Login from './src/screens/Login';
-import Signup from './src/screens/Signup';
-import Splash from './src/screens/Splash';
+import Login from './src/screens/Login/Login';
+import Signup from './src/screens/Signup/Signup';
+import Splash from './src/screens/Splash/Splash';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import Home from './src/Routes/DrawerNavigator';
-import Otp from './src/screens/Otp';
-import TermsConditions from './src/screens/Terms';
+import Otp from './src/screens/Otp/Otp';
+import TermsConditions from './src/screens/Terms/Terms';
 import messaging from '@react-native-firebase/messaging';
 import {useDispatch} from 'react-redux';
 import {setNotification, storeFcmToken} from './src/apis/Onboarding/authenticationSlice';

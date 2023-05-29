@@ -1,0 +1,27 @@
+export enum COLORS {
+    red = '#ff0000',
+    yellow = '#ffff00',
+    blue = '#0000ff',
+    green = '#24b550',
+    purple = '#7a1fa0',
+    orange = '#fd8e01',
+    brown = '#b05f5c',
+    grey = '#6A6969',
+    pink = '#e48ea9',
+    black = '#202124',
+    white = '#fff',
+    lightGreen = '#863a6f',
+    green_shade = '#a6c416',
+    dark_pink = '#f33969',
+    background_white = '#f1e9e9',
+    dark_black = '#000',
+    baby_pink = '#efb5b1',
+    light_red = '#DD4D44',
+    purple_c6a = '#c6a7ea',
+    purple_611 = '#611bb0',
+    light_grey = '#363636',
+    light_cream = '#c6b9b9',
+    dark_blue = '3B71F3',
+    
+  }
+  

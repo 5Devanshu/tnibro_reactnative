@@ -138,7 +138,7 @@ const authenticationSlice = createSlice({
       state.loader = false;
       state.isOtpVerifyError = '';
       state.isOtpVerifySuccess = payload.data;
-      state.isAccessToken = payload.data.acess_token
+      state.isAccessToken = payload.data.access_token
       state.userData = payload.data.response
       AsyncStorage.setItem('userId', payload?.data?.response?.id.toString())
     },

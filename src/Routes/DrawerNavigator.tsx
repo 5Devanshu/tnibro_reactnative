@@ -1,8 +1,8 @@
 import * as React from 'react';
 import {createDrawerNavigator} from '@react-navigation/drawer';
 import StockView from '../screens/Dashboard/Dashboard';
-import Settings from '../screens/Settings';
-import Profile from '../screens/Profile';
+import Settings from '../screens/Settings/Settings';
+import Profile from '../screens/Profile/Profile';
 import CustomDrawerContent from '../Components/CustomDrawer';
 
 const Drawer = createDrawerNavigator();

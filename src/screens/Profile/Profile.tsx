@@ -1,4 +1,4 @@
-import AppLayout from '../Components/AppLayout';
+import AppLayout from '../../Components/AppLayout';
 import React, {useEffect, useState} from 'react';
 import {
   StyleSheet,
@@ -16,11 +16,12 @@ import {
 import * as Yup from 'yup';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {useDispatch} from 'react-redux';
-import {editProfileData, editProfileReset, getProfileData} from '../apis/Onboarding/authenticationSlice';
-import MenuListItem from '../Components/MenuItem';
+import {editProfileData, editProfileReset, getProfileData} from '../../apis/Onboarding/authenticationSlice';
+import MenuListItem from '../../Components/MenuItem';
 import {useSelector} from 'react-redux';
 import {Formik} from 'formik';
-import FormInput from '../Components/FormInput';
+import FormInput from '../../Components/FormInput';
+import styles from './style';
 
 const Profile: React.FC = (props: any) => {
   const {height} = Dimensions.get('window');
@@ -120,7 +121,7 @@ const Profile: React.FC = (props: any) => {
             alt=""
             resizeMode="contain"
             style={styles.rightIcon}
-            source={!editMode ? require('../assets/edit.png'): require('../assets/rejected.png')}
+            source={!editMode ? require('../../assets/edit.png'): require('../../assets/rejected.png')}
           />
         </TouchableWithoutFeedback>
       )}
@@ -234,86 +235,5 @@ const Profile: React.FC = (props: any) => {
   );
 };
 
-const styles = StyleSheet.create({
-  rightContainer: {
-    flex: 1,
-  },
-  keyboardAvoidingView: {
-    flex: 1,
-    flexDirection: 'column',
-    justifyContent: 'center',
-  },
-  container: {
-    flex: 1,
-    marginHorizontal: 30,
-  },
-  settingsHeader: {
-    flexDirection: 'row',
-    justifyContent: 'flex-start',
-    marginTop: 50,
-  },
-  settingsHeaderTitle: {
-    color: '#2B5B1E',
-    fontWeight: '400',
-    fontSize: 30,
-  },
-  settingsItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'flex-start',
-    marginTop: 20,
-  },
-  settingsItemText: {
-    color: '#000',
-    fontSize: 16,
-  },
-  settingIcon: {
-    width: 20,
-    height: 20,
-    margin: 10,
-  },
-  avatar: {
-    width: 100,
-  },
-  rightIcon: {
-    width: 20,
-    height: 20,
-  },
-  formAction: {
-    marginVertical: 20,
-  },
-  btn: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: 50,
-    paddingVertical: 10,
-    paddingHorizontal: 20,
-    borderWidth: 1,
-    backgroundColor: 'green',
-    borderColor: 'green',
-  },
-  btnText: {
-    fontSize: 18,
-    lineHeight: 26,
-    color: '#fff',
-    fontFamily: 'Montreal-Light',
-  },
-  profileText: {
-    color: '#000',
-    fontFamily: 'Montreal-Light',
-    marginVertical: 20,
-    borderBottomWidth: 1,
-  },
-  inputControl: {
-    height: 44,
-    backgroundColor: '#fff',
-    paddingHorizontal: 16,
-    borderRadius: 12,
-    fontSize: 15,
-    fontWeight: '500',
-    color: '#222',
-  },
-});
 
 export default Profile;

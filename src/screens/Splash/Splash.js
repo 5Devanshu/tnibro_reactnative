@@ -2,8 +2,8 @@ import React, {useEffect} from 'react';
 import {View, Image, StyleSheet, StatusBar, ImageBackground, Dimensions} from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useDispatch } from 'react-redux';
-import { setInternalToken } from '../apis/Onboarding/authenticationSlice';
-import { requestUserPermission } from '../utils/notificationServices';
+import { setInternalToken } from '../../apis/Onboarding/authenticationSlice';
+import { requestUserPermission } from '../../utils/notificationServices';
 
 const {width} = Dimensions.get('window');
 const Splash = ({navigation}) => {
@@ -35,14 +35,14 @@ const Splash = ({navigation}) => {
 
   return (
     <View style={{ flex: 1}}>
-      <ImageBackground source={require('../assets/tni_back.jpeg')} resizeMode="cover" style={styles.container}>
+      <ImageBackground source={require('../../assets/tni_back.jpeg')} resizeMode="cover" style={styles.container}>
       <StatusBar barStyle="light-content" />
       <View style={styles.splashContainer}>
         <View>
-          <Image source={require('../assets/logotnibro-new.png')} style={styles.image1} />
+          <Image source={require('../../assets/logotnibro-new.png')} style={styles.image1} />
         </View>
         <View>
-          <Image source={require('../assets/splash-about.png')} style={styles.image2} />
+          <Image source={require('../../assets/splash-about.png')} style={styles.image2} />
         </View>
       </View>
       </ImageBackground>

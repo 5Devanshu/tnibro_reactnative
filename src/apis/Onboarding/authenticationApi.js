@@ -69,7 +69,8 @@ function* loginAPI(action) {
 
 function* loginWithPhoneAPI(action) {
   try {
-    const response = yield call(() => getRequest(`login?phone=${action.payload.phone}`));
+    // const response = yield call(() => getRequest(`login?phone=${action.payload.phone}`));
+   const response = yield call(() => postRequest('enroll',action.payload));
     yield put(loginWithPhoneSuccess(response.data));
     if (response?.data?.is_email_verified) {
       yield put(getUserDetails());
@@ -81,7 +82,9 @@ function* loginWithPhoneAPI(action) {
 
 function* signUpAPI(action) {
   try {
-    const response = yield call(() => postRequest('signup', action.payload));
+    // const response = yield call(() => postRequest('signup', action.payload));
+    const response = yield call(() => postRequest('enroll', action.payload));
+    console.log('URLsignUpAPI',response);
     yield put(signUpSuccess(response));
   } catch (error) {
     yield put(signUpFailure(error.response));
@@ -89,8 +92,12 @@ function* signUpAPI(action) {
 }
 
 function* verifyOtpApi(action) {
+  //
+  const staticURL = 'https://api.tnibro.com/enroll/verifyotp';
   try {
-    const response = yield call(() => postRequest('verifyotp', action.payload));
+    // const response = yield call(() => postRequest('verifyotp', action.payload));
+    const response = yield call(() => axios.post(staticURL, action.payload));
+    console.log('response_verifie',response)
     yield put(verifyOtpSuccess(response));
   } catch (error) {
     yield put(verifyOtpFailure(error.response));
@@ -158,9 +165,13 @@ function* getAlertApi(action) {
 }
 
 function* fetchProfileDataAPI(action) {
+  //
+  const staticURL='https://api.tnibro.com/user/userprofile?userid=202';
   try {
-    const response = yield call(() => getRequestAuth('login?userid=' + action.payload.userId, action.payload));
+    // const response = yield call(() => getRequestAuth('login?userid=' + action.payload.userId, action.payload));
+  const response = yield call(()=>axios.get(staticURL,action.payload));
     yield put(getProfileDataSuccess(response.data));
+    console.log('-----getProfileDataSuccess-------',getProfileDataSuccess);
   } catch (error) {
     yield put(getProfileDataError(error.response));
   }

@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from 'react';
-import {signUp} from '../apis/Onboarding/authenticationSlice';
+import {signUp} from '../../apis/Onboarding/authenticationSlice';
 import {Formik} from 'formik';
 import * as Yup from 'yup';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -17,8 +17,9 @@ import {
 } from 'react-native';
 import BouncyCheckbox from "react-native-bouncy-checkbox";
 import {useSelector, useDispatch} from 'react-redux';
-import FormInput from '../Components/FormInput';
-import {PASSWORD_REGEX} from '../constants';
+import FormInput from '../../Components/FormInput';
+import {PASSWORD_REGEX} from '../../constants';
+import styles from './style';
 
 const abroadUser = {
   email: '',
@@ -133,11 +134,11 @@ export default function Login({navigation}) {
       <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
         <View style={[styles.container, {marginTop: Platform.OS === 'ios' ? 40 : 0}]}>
           <ImageBackground
-            source={require('../assets/tnibro-back-light.jpeg')}
+            source={require('../../assets/tnibro-back-light.jpeg')}
             resizeMode="stretch"
             style={{flex: 1, paddingHorizontal: 30, backgroundColor: '#fff'}}>
             <View style={styles.header}>
-              <Image source={require('../assets/logotnibro-new.png')} style={styles.image1} />
+              <Image source={require('../../assets/logotnibro-new.png')} style={styles.image1} />
             </View>
             <Text style={styles.selectBtnTxt}>Register</Text>
             <Formik
@@ -188,7 +189,7 @@ export default function Login({navigation}) {
                       style={styles.inputControl}
                       value={values.password}
                       secureTextEntry={isPasswordHidden}
-                      optionIcon={require('../assets/eye.png')}
+                      optionIcon={require('../../assets/eye.png')}
                       onOptionClick={handleOptionClick}
                     />
                     <Text style={{color: 'red'}}>{touched.password && errors.password}</Text>
@@ -250,140 +251,4 @@ export default function Login({navigation}) {
   );
 }
 
-const styles = StyleSheet.create({
-  keyboardAvoidingView: {
-    flex: 1,
-    flexDirection: 'column',
-    justifyContent: 'center',
-    backgroundColor: '#fff',
-  },
-  container: {
-    backgroundColor: '#fff',
-    flex: 1,
-  },
-  header: {
-    marginVertical: 36,
-  },
-  headerImg: {
-    width: 80,
-    height: 80,
-    alignSelf: 'center',
-    marginBottom: 36,
-  },
-  title: {
-    fontSize: 27,
-    fontWeight: '700',
-    color: '#1d1d1d',
-    marginBottom: 6,
-    textAlign: 'center',
-  },
-  subtitle: {
-    fontSize: 15,
-    fontWeight: '500',
-    color: '#929292',
-    textAlign: 'center',
-  },
-  form: {
-    marginBottom: 24,
-    flexGrow: 1,
-    flexShrink: 1,
-    flexBasis: 0,
-  },
-  formAction: {
-    marginVertical: 24,
-  },
-  formFooter: {
-    fontSize: 17,
-    fontWeight: '600',
-    color: '#222',
-    textAlign: 'center',
-    letterSpacing: 0.15,
-    fontFamily: 'Montreal-Light',
-    marginTop: 20
-  },
-  inputLabel: {
-    fontSize: 17,
-    fontWeight: '400',
-    color: 'grey',
-    marginVertical: 8,
-    fontFamily: 'Montreal-Light',
-  },
-  inputControl: {
-    height: 44,
-    backgroundColor: '#fff',
-    paddingHorizontal: 16,
-    borderRadius: 12,
-    fontSize: 15,
-    fontWeight: '500',
-    color: '#222',
-  },
-  btn: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: 8,
-    paddingVertical: 10,
-    paddingHorizontal: 20,
-    borderWidth: 1,
-    backgroundColor: 'green',
-    borderColor: 'green',
-  },
-  btnText: {
-    fontSize: 18,
-    lineHeight: 26,
-    fontWeight: '600',
-    color: '#fff',
-    fontFamily: 'Montreal-Light',
-  },
-  btn: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: 25,
-    paddingVertical: 10,
-    paddingHorizontal: 20,
-    borderWidth: 1,
-    backgroundColor: 'green',
-    borderColor: 'green',
-  },
-  danger: {
-    marginTop: 10,
-    color: 'red',
-    textAlign: 'center',
-    textTransform: 'capitalize',
-  },
-  checkbox: {
-    width: 20,
-    height: 20,
-  },
-  tncWrapper: {
-    marginTop: 20,
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  tncTxtWrapper: {
-    color: '#000',
-    marginLeft: 10,
-    fontSize: 16,
-    fontFamily: 'Montreal-Light',
-    marginVertical: 20
-  },
-  tncLink: {
-    color: 'blue',
-    textDecorationLine: 'underline',
-  },
-  image1: {
-    width: '100%',
-    height: 70,
-    resizeMode: 'contain',
-  },
-  selectBtnTxt: {
-    color: '#000',
-    fontWeight: '400',
-    fontSize: 20,
-    fontFamily: 'Montreal-Light',
-    textAlign: 'center',
-    marginTop: 20,
-    marginBottom: 40
-  },
-});
+

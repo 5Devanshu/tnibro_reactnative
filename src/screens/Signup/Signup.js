@@ -20,6 +20,7 @@ import {useSelector, useDispatch} from 'react-redux';
 import FormInput from '../../Components/FormInput';
 import {PASSWORD_REGEX} from '../../constants';
 import styles from './style';
+import { CONSTANT_TEXT } from '../../Constants/enums/constantText';
 
 const abroadUser = {
   email: '',
@@ -140,7 +141,7 @@ export default function Login({navigation}) {
             <View style={styles.header}>
               <Image source={require('../../assets/logotnibro-new.png')} style={styles.image1} />
             </View>
-            <Text style={styles.selectBtnTxt}>Register</Text>
+            <Text style={styles.selectBtnTxt}>{CONSTANT_TEXT.REGISTER}</Text>
             <Formik
               initialValues={getInitialValuesSet()}
               onSubmit={handleSignup}
@@ -163,7 +164,7 @@ export default function Login({navigation}) {
                     </>
                   ) : (
                     <>
-                      <Text style={styles.inputLabel}>Email/Username</Text>
+                      <Text style={styles.inputLabel}>{CONSTANT_TEXT.EMAIL_USERNAME}</Text>
                       <FormInput
                         autoCapitalize="none"
                         autoCorrect={false}
@@ -180,7 +181,7 @@ export default function Login({navigation}) {
                 {
                   countrySelected !== 'India' ?
                   <>
-                    <Text style={styles.inputLabel}>Password</Text>
+                    <Text style={styles.inputLabel}>{CONSTANT_TEXT.PASSWORD}</Text>
                     <FormInput
                       autoCorrect={false}
                       onChangeText={handleChange('password')}
@@ -209,9 +210,9 @@ export default function Login({navigation}) {
                     />
                     <Text style={styles.tncTxtWrapper}>
                       {' '}
-                      I accept the{' '}
+                     {CONSTANT_TEXT.I_ACCEPT_THE}{' '}
                       <Text style={styles.tncLink} onPress={goToTerms}>
-                        Terms & Conditions
+                        {CONSTANT_TEXT.TERMS_AND_CONDITION}
                       </Text>
                     </Text>
                   </View>
@@ -226,7 +227,7 @@ export default function Login({navigation}) {
                 ) : (
                   <TouchableOpacity onPress={handleSubmit}>
                     <View style={styles.btn}>
-                      <Text style={styles.btnText}>Sign up</Text>
+                      <Text style={styles.btnText}>{CONSTANT_TEXT.SIGN_UP}</Text>
                     </View>
                   </TouchableOpacity>
                 )}
@@ -237,8 +238,8 @@ export default function Login({navigation}) {
                     }}
                     style={{marginTop: 'auto'}}>
                     <Text style={styles.formFooter}>
-                      Already have an account? 
-                      <Text style={{textDecorationLine: 'underline', color:'green'}}> Sign in Here</Text>
+                      {CONSTANT_TEXT.ALREADY_HAVE_ACCOUNT} 
+                      <Text style={{textDecorationLine: 'underline', color:'green'}}>{CONSTANT_TEXT.SIGN_IN_HERE}</Text>
                     </Text>
                   </TouchableOpacity>
                 </View>

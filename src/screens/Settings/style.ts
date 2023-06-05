@@ -32,4 +32,4 @@ const styles = StyleSheet.create({
       margin: 10,
     }
   });
-  export default styles
+  export default styles;

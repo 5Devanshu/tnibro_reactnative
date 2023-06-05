@@ -47,7 +47,7 @@ const Dashboard: React.FC = (props: any) => {
 
   useEffect(() => {
     const backAction = () => {
-      Alert.alert('', CONSTANT_TEXT.GO_BACK, [
+      Alert.alert('', CONSTANT_TEXT.ARE_YOUSURE_GO_BACK, [
         {
           text: CONSTANT_TEXT.CANCEL,
           onPress: () => null,

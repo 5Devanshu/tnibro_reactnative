@@ -6,6 +6,7 @@ import { useDispatch } from 'react-redux';
 import { loginReset } from '../../apis/Onboarding/authenticationSlice';
 import MenuListItem from '../../Components/MenuItem';
 import styles from './style'
+import { CONSTANT_TEXT } from '../../Constants/enums/constantText';
 const Settings: React.FC = (props: any) => {
   const dispatch = useDispatch()
 
@@ -31,13 +32,13 @@ const Settings: React.FC = (props: any) => {
   }
 
   return (
-    <AppLayout title="Settings" onBackPress={handleGoBack} isDashboard>
+    <AppLayout title={CONSTANT_TEXT.SETTINGS} onBackPress={handleGoBack} isDashboard>
       <View style={styles.container}>
         <View style={styles.settingsHeader}>
-          <Text style={styles.settingsHeaderTitle}>Settings</Text>
+          <Text style={styles.settingsHeaderTitle}>{CONSTANT_TEXT.SETTINGS}</Text>
         </View>
-        <MenuListItem itemIcon={require('../../assets/logout.png')} onClick={() => handleLogout()} title="LogOut" />
-        <MenuListItem itemIcon={require('../../assets/user.png')} onClick={() => goToProfile()} title="My Profile" />
+        <MenuListItem itemIcon={require('../../assets/logout.png')} onClick={() => handleLogout()} title={CONSTANT_TEXT.LOGOUT} />
+        <MenuListItem itemIcon={require('../../assets/user.png')} onClick={() => goToProfile()} title={CONSTANT_TEXT.MY_PROFILE} />
       </View>
     </AppLayout>
   );

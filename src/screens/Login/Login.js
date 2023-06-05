@@ -19,6 +19,7 @@ import { login, loginWithPhone } from '../../apis/Onboarding/authenticationSlice
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import FormInput from '../../Components/FormInput';
 import styles from './style';
+import { CONSTANT_TEXT } from '../../Constants/enums/constantText';
 const abroadUser = {
   username: '',
   password: '',
@@ -118,7 +119,7 @@ export default function Login({ navigation }) {
             <View style={styles.header}>
               <Image source={require('../../assets/logotnibro-new.png')} style={styles.image1} />
             </View>
-            <Text style={styles.selectBtnTxt}>Sign In</Text>
+            <Text style={styles.selectBtnTxt}>{CONSTANT_TEXT.SIGN_IN}</Text>
             <Formik
               initialValues={getInitialValuesSet()}
               onSubmit={handleLogin}
@@ -128,7 +129,7 @@ export default function Login({ navigation }) {
                   <View style={styles.input}>
                     {countrySelected !== 'India' ? (
                       <>
-                        <Text style={styles.inputLabel}>Email address</Text>
+                        <Text style={styles.inputLabel}>{CONSTANT_TEXT.EMAIL_ADDRESS}</Text>
                         <FormInput
                           autoCapitalize="none"
                           autoCorrect={false}
@@ -143,7 +144,7 @@ export default function Login({ navigation }) {
                       </>
                     ) : (
                       <>
-                        <Text style={styles.inputLabel}>Phone number</Text>
+                        <Text style={styles.inputLabel}>{CONSTANT_TEXT.PHONE_NO}</Text>
                         <FormInput
                           autoCapitalize="none"
                           autoCorrect={false}
@@ -160,7 +161,7 @@ export default function Login({ navigation }) {
                   </View>
                   {countrySelected !== 'India' && (
                     <View style={styles.input}>
-                      <Text style={styles.inputLabel}>Password</Text>
+                      <Text style={styles.inputLabel}>{CONSTANT_TEXT.PASSWORD}</Text>
                       <FormInput
                         autoCorrect={false}
                         onChangeText={handleChange('password')}
@@ -184,7 +185,7 @@ export default function Login({ navigation }) {
                     ) : (
                       <TouchableOpacity onPress={handleSubmit}>
                         <View style={styles.btn}>
-                          <Text style={styles.btnText}>Sign in</Text>
+                          <Text style={styles.btnText}>{CONSTANT_TEXT.SIGN_IN}</Text>
                         </View>
                       </TouchableOpacity>
                     )}
@@ -195,10 +196,10 @@ export default function Login({ navigation }) {
                     }}
                     style={{ marginTop: 'auto' }}>
                     <Text style={styles.formFooter}>
-                      Don't have an account?
-                      <Text style={{ textDecorationLine: 'underline', color: 'green' }}> Sign Up{' '}Here</Text>
+                      {CONSTANT_TEXT.DONT_HAVE_ACCOUNT}
+                      <Text style={{ textDecorationLine: 'underline', color: 'green' }}>{CONSTANT_TEXT.SIGN_UP_HERE}</Text>
                     </Text>
-                    <Text style={[styles.formFooter, { marginTop: 150, color: 'grey', textDecorationLine: 'underline' }]} onPress={onGoBack}>Back</Text>
+                    <Text style={[styles.formFooter, { marginTop: 150, color: 'grey', textDecorationLine: 'underline' }]} onPress={onGoBack}>{CONSTANT_TEXT.BACK}</Text>
                   </TouchableOpacity>
                 </View>
               )}

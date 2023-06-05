@@ -4,6 +4,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useDispatch } from 'react-redux';
 import { setInternalToken } from '../../apis/Onboarding/authenticationSlice';
 import { requestUserPermission } from '../../utils/notificationServices';
+import styles from './style';
 
 const {width} = Dimensions.get('window');
 const Splash = ({navigation}) => {
@@ -49,29 +50,4 @@ const Splash = ({navigation}) => {
     </View>
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  splashContainer: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  image1: {
-    width: 300,
-    height: 100,
-    resizeMode: 'contain',
-  },
-  image2: {
-    width: width - 60,
-    height: 50,
-    resizeMode: 'contain',
-    aspectRatio: 7
-  },
-});
-
 export default Splash;

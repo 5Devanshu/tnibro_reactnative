@@ -22,6 +22,7 @@ import {useSelector} from 'react-redux';
 import {Formik} from 'formik';
 import FormInput from '../../Components/FormInput';
 import styles from './style';
+import { CONSTANT_TEXT } from '../../Constants/enums/constantText';
 
 const Profile: React.FC = (props: any) => {
   const {height} = Dimensions.get('window');
@@ -113,7 +114,7 @@ const Profile: React.FC = (props: any) => {
 
   return (
     <AppLayout
-      title="Profile"
+      title={CONSTANT_TEXT.PROFILE}
       onBackPress={handleGoBack}
       rightControl={() => (
         <TouchableWithoutFeedback style={styles.rightContainer} onPress={handleEdit}>
@@ -143,7 +144,7 @@ const Profile: React.FC = (props: any) => {
           ) : (
             <View style={styles.container}>
               <View style={[styles.settingsHeader, {marginVertical: 10}]}>
-                <Text style={styles.settingsHeaderTitle}>Profile</Text>
+                <Text style={styles.settingsHeaderTitle}>{CONSTANT_TEXT.PROFILE}</Text>
               </View>
               <>
                 {editMode ? (
@@ -153,7 +154,7 @@ const Profile: React.FC = (props: any) => {
                     validationSchema={getValidationSchema()}>
                     {({handleChange, handleBlur, handleSubmit, values, errors, touched}) => (
                       <>
-                        <MenuListItem title="Name" isStatic />
+                        <MenuListItem title={CONSTANT_TEXT.NAME} isStatic />
                         <FormInput
                           autoCapitalize="none"
                           autoCorrect={false}
@@ -165,7 +166,7 @@ const Profile: React.FC = (props: any) => {
                         />
                         <Text style={{color: 'red'}}>{touched.username && errors.username}</Text>
                         <>
-                          <MenuListItem title="Email" isStatic />
+                          <MenuListItem title={CONSTANT_TEXT.EMAIL} isStatic />
                           <FormInput
                             autoCapitalize="none"
                             autoCorrect={false}
@@ -179,7 +180,7 @@ const Profile: React.FC = (props: any) => {
                           <Text style={{color: 'red'}}>{touched.email && errors.email}</Text>
                         </>
                         <>
-                        <MenuListItem title="Phone" isStatic />
+                        <MenuListItem title={CONSTANT_TEXT.PHONE} isStatic />
                           <FormInput
                             autoCapitalize="none"
                             autoCorrect={false}
@@ -202,10 +203,10 @@ const Profile: React.FC = (props: any) => {
                             <>
                               <TouchableOpacity onPress={handleSubmit}>
                                 <View style={styles.btn}>
-                                  <Text style={styles.btnText}>Save</Text>
+                                  <Text style={styles.btnText}>{CONSTANT_TEXT.SAVE}</Text>
                                 </View>
                               </TouchableOpacity>
-                              <Text style={{color: 'green', marginTop: 20, textAlign: 'center'}}>{editProfileSuccess === 'success' ? 'Profile Saved': ''}</Text>
+                              <Text style={{color: 'green', marginTop: 20, textAlign: 'center'}}>{editProfileSuccess === CONSTANT_TEXT.SUCCESS ? CONSTANT_TEXT.PROFILE_SAVE: ''}</Text>
                             </>
                           )}
                         </View>
@@ -214,13 +215,13 @@ const Profile: React.FC = (props: any) => {
                   </Formik>
                 ) : (
                   <>
-                    <MenuListItem title="Name" isStatic />
+                    <MenuListItem title={CONSTANT_TEXT.NAME} isStatic />
                     <Text style={styles.profileText}>{getProfileSuccess?.username}</Text>
-                    <MenuListItem title="Email" isStatic />
+                    <MenuListItem title={CONSTANT_TEXT.EMAIL} isStatic />
                     <Text style={styles.profileText}>
                       {getProfileSuccess?.email || 'N/A'}
                     </Text>
-                    <MenuListItem title="Phone" isStatic />
+                    <MenuListItem title={CONSTANT_TEXT.PHONE} isStatic />
                     <Text style={styles.profileText}>
                       {getProfileSuccess?.phoneno || 'N/A'}
                     </Text>

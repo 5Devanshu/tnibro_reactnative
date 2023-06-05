@@ -3,7 +3,6 @@ import {
   Text,
   View,
   Pressable,
-  StyleSheet,
   KeyboardAvoidingView,
   ScrollView,
   Image,
@@ -18,6 +17,8 @@ import {useDispatch, useSelector} from 'react-redux';
 import {loginWithPhone, verifyOtp} from '../../apis/Onboarding/authenticationSlice';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import styles from './style';
+import { CONSTANT_TEXT } from '../../Constants/enums/constantText';
+
 let timeout =  null
 export default function Otp({navigation}) {
   const dispatch = useDispatch();
@@ -108,10 +109,10 @@ export default function Otp({navigation}) {
           </View>
           <View style={{bottom: 30}}>
             <View style={styles.container}>
-              <Text style={styles.selectBtnTxt}>Verify OTP</Text>
+              <Text style={styles.selectBtnTxt}>{CONSTANT_TEXT.VERIFY_OTP}</Text>
               <View style={styles.forgotDes}>
                 <Text style={[styles.forgotDesLbl, {marginTop: 20}]}>
-                  Please Enter code received on 
+                  {CONSTANT_TEXT.PLEASE_ENTER_CODE} 
                 </Text>
                 <Text style={styles.forgotDesLbl}> +91 {isLoginWithPhoneSuccess?.phone || signupData?.phoneno}</Text>
               </View>
@@ -134,7 +135,7 @@ export default function Otp({navigation}) {
                     {loader ? (
                       <ActivityIndicator size="small" color="#fff" />
                     ) : (
-                      <Text style={styles.btnText}>Verify</Text>
+                      <Text style={styles.btnText}>{CONSTANT_TEXT.VERIFY}</Text>
                     )}
                   </View>
                 </TouchableOpacity>
@@ -144,10 +145,10 @@ export default function Otp({navigation}) {
                     gap: 100,
                   }}>
                   <Pressable onPress={handleResend}>
-                    <Text style={styles.registerLbl}>Resend OTP</Text>
+                    <Text style={styles.registerLbl}>{CONSTANT_TEXT.RESEND_OTP}</Text>
                   </Pressable>
                   <Pressable onPress={onGoBack}>
-                    <Text style={styles.registerLbl}>Go Back</Text>
+                    <Text style={styles.registerLbl}>{CONSTANT_TEXT.GO_BACK}</Text>
                   </Pressable>
                 </View>
               </View>

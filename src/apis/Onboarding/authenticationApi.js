@@ -57,7 +57,7 @@ function UserException(message) {
 
 function* loginAPI(action) {
   try {
-    const response = yield call(() => postRequest('login', action.payload));
+    const response = yield call(() => postRequest('tnibroapp/enroll', action.payload));//login
     yield put(loginSuccess(response.data));
     if (response?.data?.is_email_verified) {
       yield put(getUserDetails());
@@ -70,8 +70,8 @@ function* loginAPI(action) {
 function* loginWithPhoneAPI(action) {
   try {
     // const response = yield call(() => getRequest(`login?phone=${action.payload.phone}`));
-   const response = yield call(() => postRequest('enroll',action.payload));
-    yield put(loginWithPhoneSuccess(response.data));
+   const response = yield call(() => postRequest('tnibroapp/enroll',action.payload));
+   yield put(loginWithPhoneSuccess(response.data));
     if (response?.data?.is_email_verified) {
       yield put(getUserDetails());
     }
@@ -82,8 +82,8 @@ function* loginWithPhoneAPI(action) {
 
 function* signUpAPI(action) {
   try {
-    // const response = yield call(() => postRequest('signup', action.payload));
-    const response = yield call(() => postRequest('enroll', action.payload));
+    // const response = yield call(() => postRequest('signup', action.payload)); //oldurl
+    const response = yield call(() => postRequest('tnibroapp/enroll', action.payload));
     console.log('URLsignUpAPI',response);
     yield put(signUpSuccess(response));
   } catch (error) {
@@ -92,11 +92,8 @@ function* signUpAPI(action) {
 }
 
 function* verifyOtpApi(action) {
-  //
-  const staticURL = 'https://api.tnibro.com/enroll/verifyotp';
-  try {
-    // const response = yield call(() => postRequest('verifyotp', action.payload));
-    const response = yield call(() => axios.post(staticURL, action.payload));
+    try {
+    const response = yield call(() => postRequest('enroll/verifyotp', action.payload));
     console.log('response_verifie',response)
     yield put(verifyOtpSuccess(response));
   } catch (error) {
@@ -116,7 +113,7 @@ function* countriesListApi(action) {
 
 function* tabListApi(action) {
   try {
-    const response = yield call(() => getRequestAuth('publish_screener?publish=True'));
+    const response = yield call(() => getRequestAuth('tnibroapp/publish_screener?publish=True'));
     yield put(getTabsDataSuccess(response.data));
   } catch (error) {
     yield put(getTabsDataFailure(error));
@@ -127,7 +124,7 @@ function* tabClickApi(action) {
   let id = action.payload.id;
   let segment = action.payload.segment;
   try {
-    const response = yield call(() => getRequestAuth(`scanner?id=${id}&segment=${segment}`));
+    const response = yield call(() => getRequestAuth(`tnibroapp/scanner?id=${id}&segment=${segment}`));
     yield put(getTabClickDataSuccess(response.data));
   } catch (error) {
     yield put(getTabClickFailure(error.response));
@@ -137,7 +134,7 @@ function* tabClickApi(action) {
 function* fcmUploadApi(action) {
   let id = action.payload.userId;
   try {
-    const response = yield call(() => patchRequestAuth(`fcmtoken?userid=${id}`, {
+    const response = yield call(() => patchRequestAuth(`tnibroapp/fcmtoken?userid=${id}`, {
       FCM_token: action.payload.FCM_token
     }));
     yield put(uploadFcmTokenSuccess(response.data));
@@ -148,7 +145,7 @@ function* fcmUploadApi(action) {
 
 function* setAlertApi(action) {
   try {
-    const response = yield call(() => postRequestAuth(`alert`, action.payload));
+    const response = yield call(() => postRequestAuth(`tnibroapp/alert`, action.payload));
     yield put(setAlertSuccess(response.data));
   } catch (error) {
     yield put(setAlertFailure(error.response));
@@ -157,7 +154,7 @@ function* setAlertApi(action) {
 
 function* getAlertApi(action) {
   try {
-    const response = yield call(() => getRequestAuth(`alert?userid=` + action.payload.userId));
+    const response = yield call(() => getRequestAuth(`tnibroapp/alert?userid=` + action.payload.userId));
     yield put(getAlertSuccess(response.data));
   } catch (error) {
     yield put(getAlertFailure(error.response));
@@ -165,11 +162,8 @@ function* getAlertApi(action) {
 }
 
 function* fetchProfileDataAPI(action) {
-  //
-  const staticURL='https://api.tnibro.com/user/userprofile?userid=202';
   try {
-    // const response = yield call(() => getRequestAuth('login?userid=' + action.payload.userId, action.payload));
-  const response = yield call(()=>axios.get(staticURL,action.payload));
+    const response = yield call(() => getRequestAuth('user/userprofile?userid=' + action.payload.userId, action.payload));///new url
     yield put(getProfileDataSuccess(response.data));
     console.log('-----getProfileDataSuccess-------',getProfileDataSuccess);
   } catch (error) {
@@ -179,16 +173,17 @@ function* fetchProfileDataAPI(action) {
 
 function* editProfileDataAPI(action) {
   try {
-    const response = yield call(() => patchRequestAuth('login?userid=' + action.payload.userId, action.payload.request));
+    const response = yield call(() => patchRequestAuth('user/userprofile?userid=' + action.payload.userId, action.payload.request));
     yield put(editProfileDataSuccess(response.data));
   } catch (error) {
     yield put(editProfileDataError(error.response));
+    console.log('error',error.response);
   }
 }
 
 function* deleteAlertApi(action) {
   try {
-    const response = yield call(() => deleteRequestAuth(`alert?alert_id=` + action.payload.id));
+    const response = yield call(() => deleteRequestAuth(`tnibroapp/alert?alert_id=` + action.payload.id));
     yield put(deleteAlertSuccess(response.data));
   } catch (error) {
     yield put(deleteAlertFailure(error.response));
@@ -197,7 +192,7 @@ function* deleteAlertApi(action) {
 
 function* editAlertApi(action) {
   try {
-    const response = yield call(() => patchRequestAuth(`alert?alert_id=` + action.payload.id, action.payload.reqParams));
+    const response = yield call(() => patchRequestAuth(`tnibroapp/alert?alert_id=` + action.payload.id, action.payload.reqParams));
     yield put(editAlertSuccess(response.data));
   } catch (error) {
     yield put(editAlertFailure(error.response));

@@ -216,7 +216,7 @@ const Profile: React.FC = (props: any) => {
                 ) : (
                   <>
                     <MenuListItem title={CONSTANT_TEXT.NAME} isStatic />
-                    <Text style={styles.profileText}>{getProfileSuccess?.username}</Text>
+                    <Text style={styles.profileText}>{getProfileSuccess?.username || 'N/A'}</Text>
                     <MenuListItem title={CONSTANT_TEXT.EMAIL} isStatic />
                     <Text style={styles.profileText}>
                       {getProfileSuccess?.email || 'N/A'}

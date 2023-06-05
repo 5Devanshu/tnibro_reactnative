@@ -117,7 +117,7 @@ const authenticationSlice = createSlice({
     signUpSuccess(state, action) {
       state.loader = false;
       state.isSignupSuccess = action.payload.data;
-      state.isAccessToken = action.payload?.data?.access_toekn
+      state.isAccessToken = action.payload?.data?.access_token
       AsyncStorage.setItem('userId', action.payload?.data?.response?.id.toString())
       state.isSignupError = '';
     },

@@ -21,7 +21,7 @@ import FormInput from '../../Components/FormInput';
 import styles from './style';
 import { CONSTANT_TEXT } from '../../Constants/enums/constantText';
 const abroadUser = {
-  username: '',
+  email: '',
   password: '',
 };
 
@@ -83,7 +83,7 @@ export default function Login({ navigation }) {
       dispatch(loginWithPhone(requestBody));
     } else {
       let requestBody = {
-        username: values.username,
+        email: values.email,
         password: values.password,
       };
       dispatch(login(requestBody));
@@ -93,8 +93,8 @@ export default function Login({ navigation }) {
   const getValidationSchema = () => {
     if (countrySelected !== 'India') {
       return Yup.object().shape({
-        username: Yup.string()
-          .required('User name Required'),
+        email: Yup.string()
+          .required('Email is Required'),
         password: Yup.string().required('Password Required'),
       });
     }
@@ -134,13 +134,13 @@ export default function Login({ navigation }) {
                           autoCapitalize="none"
                           autoCorrect={false}
                           keyboardType="email-address"
-                          onChangeText={handleChange('username')}
+                          onChangeText={handleChange('email')}
                           placeholder="Email"
                           placeholderTextColor="#6b7280"
                           style={styles.inputControl}
-                          value={values.username}
+                          value={values.email}
                         />
-                        <Text style={{ color: 'red' }}>{touched.username && errors.username}</Text>
+                        <Text style={{ color: 'red' }}>{touched.email && errors.email}</Text>
                       </>
                     ) : (
                       <>

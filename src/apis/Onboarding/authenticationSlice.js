@@ -68,7 +68,8 @@ const authenticationSlice = createSlice({
     },
     loginSuccess(state, action) {
       const {payload} = action;
-      const resp = parseJwt(payload.access_token)
+      // const resp = parseJwt(payload.access_token)
+      const resp = payload.response
       AsyncStorage.setItem('userId', resp?.id.toString())
       state.isAccessToken = payload.access_token;
       state.loader = false;

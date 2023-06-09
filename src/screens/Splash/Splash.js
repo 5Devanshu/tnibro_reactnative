@@ -20,9 +20,10 @@ const Splash = ({navigation}) => {
 
   const handleAutoNavigate = async() => {
     var token = await AsyncStorage.getItem('accessToken')
+    var emailVerified = await AsyncStorage.getItem('emailVerified')
     setTimeout(() => {
       try{
-        if (token) {
+        if (token && emailVerified === "true") {
           dispatch(setInternalToken(token))
           navigation.navigate('Home');
         } else {

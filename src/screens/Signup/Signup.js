@@ -75,10 +75,10 @@ export default function Login({navigation}) {
   const handleSession = async () => {
     try {
       await AsyncStorage.setItem('accessToken', isAccessToken);
-      if (countrySelected !== 'India') {
+      if (countrySelected !== 'India' && isSignupSuccess?.response?.email_verified=== false) {
         clearTimeout(signupTimeout)
         signupTimeout = setTimeout(() => {
-          navigation.push('Home');
+          navigation.navigate('VerificationScreen');
         }, 1000)
       }
     } catch (error) {
@@ -90,6 +90,8 @@ export default function Login({navigation}) {
     if (isSignupSuccess) {
       if (countrySelected === 'India') {
         navigation.navigate('OtpVerify');
+      }else if ( countrySelected !== 'India' && isSignupSuccess?.response?.email_verified === false) {
+        navigation.navigate('VerificationScreen'); 
       }
     }
   }, [isSignupSuccess]);

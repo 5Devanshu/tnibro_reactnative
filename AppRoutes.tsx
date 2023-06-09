@@ -12,6 +12,7 @@ import messaging from '@react-native-firebase/messaging';
 import {useDispatch} from 'react-redux';
 import {setNotification, storeFcmToken} from './src/apis/Onboarding/authenticationSlice';
 import {NavigationContainer} from '@react-navigation/native';
+import VerificationScreen from './src/screens/VerificationLink/VerificationLinkScreen';
 
 const Stack = createNativeStackNavigator();
 
@@ -98,6 +99,7 @@ export default function Routes() {
         <Stack.Screen name="Home" component={Home} />
         <Stack.Screen name="OtpVerify" component={Otp} options={{headerShown: false}} />
         <Stack.Screen name="Tnc" component={TermsConditions} options={{headerShown: false}} />
+        <Stack.Screen name="VerificationScreen" component={VerificationScreen} options={{headerShown: false}} />
       </Stack.Navigator>
     </NavigationContainer>
   );

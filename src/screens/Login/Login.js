@@ -34,13 +34,16 @@ let loginTimeout = null
 export default function Login({ navigation }) {
   const { width, height } = Dimensions.get('window');
   const authenticationData = useSelector(state => state.authentication);
-  const { countrySelected, isAccessToken, loader, isLoginError, isLoginWithPhoneSuccess } = authenticationData;
+  const { countrySelected, isAccessToken, loader, isLoginError, isLoginWithPhoneSuccess ,isLoginWithEmail} = authenticationData;
   const dispatch = useDispatch();
   const [isPasswordHidden, setPasswordHidden] = useState(true);
 
   useEffect(() => {
     if (isAccessToken) {
       handleSession();
+    }
+    return()=>{
+   console.log('login unmounted');
     }
   }, [isAccessToken]);
 
@@ -54,10 +57,14 @@ export default function Login({ navigation }) {
     try {
       await AsyncStorage.setItem('accessToken', isAccessToken);
       if (countrySelected !== 'India') {
-        clearTimeout(loginTimeout)
-        loginTimeout = setTimeout(() => {
-          navigation.push('Home');
-        }, 1000)
+        if (isLoginWithEmail?.response?.email_verified === true){
+          clearTimeout(loginTimeout)
+          loginTimeout = setTimeout(() => {
+            navigation.push('Home');           
+          }, 1000)
+        }else{
+           navigation.navigate('VerificationScreen'); 
+        }
       }
     } catch (error) {
       console.log('HSERR::', error);

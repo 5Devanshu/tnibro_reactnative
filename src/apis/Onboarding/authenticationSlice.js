@@ -14,6 +14,7 @@ const initialState = {
   isOtpVerifySuccess: '',
   loginData: null,
   isLoginWithPhoneSuccess: null,
+  isLoginWithEmail:null,
   isTableDataFailure: '',
   fcmToken: '',
   userData: null,
@@ -73,6 +74,7 @@ const authenticationSlice = createSlice({
       AsyncStorage.setItem('userId', resp?.id.toString())
       state.isAccessToken = payload.access_token;
       state.loader = false;
+      state.isLoginWithEmail = action.payload
       if (action.payload.status === "failed") {
         state.isLoginError = action.payload.response;
       } else {

@@ -8,6 +8,7 @@ import {
   StyleSheet,
   Dimensions,
 } from 'react-native';
+import IMAGES from '../Constants/enums/ImagesEnum';
 
 const {height} = Dimensions.get('window');
 const CustomDrawerContent = (props: any) => {
@@ -15,7 +16,7 @@ const CustomDrawerContent = (props: any) => {
   return (
     <View style={{flex: 1}}>
       <ImageBackground
-        source={require('../assets/tnibro-back-light.jpeg')}
+        source={IMAGES.Tnibro_Back_Light}
         resizeMode="cover"
         style={{flex: 1}}>
         <View style={styles.routeContainer}>

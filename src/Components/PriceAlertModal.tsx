@@ -19,6 +19,7 @@ import {editAlert, getAlert, resetAlert, setAlert} from '../apis/Onboarding/auth
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {useSelector} from 'react-redux';
 import DropdownComponent from '../Components/DropDownPicker';
+import IMAGES from '../Constants/enums/ImagesEnum';
 
 const alertTypes = [
   {label: 'Buy Alert', value: '1'},
@@ -276,7 +277,7 @@ const PriceAlert = (props: any) => {
                     alt=""
                     resizeMode="contain"
                     style={styles.sortIcon}
-                    source={require('../assets/rejected.png')}
+                    source={IMAGES.Rejected}
                   />
                 </TouchableOpacity>
               </View>

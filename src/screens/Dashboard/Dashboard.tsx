@@ -22,7 +22,8 @@ import {
 import Spinner from 'react-native-loading-spinner-overlay';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import styles from './style';
-import {CONSTANT_TEXT} from '../../Constants/enums/constantText'
+import {CONSTANT_TEXT} from '../../Constants/enums/constantText';
+
 const Dashboard: React.FC = (props: any) => {
   const authenticationData = useSelector((state: any) => state.authentication);
   const {

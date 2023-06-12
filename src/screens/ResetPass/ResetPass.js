@@ -13,6 +13,7 @@ import {
 import {useSelector} from 'react-redux';
 import {Formik} from 'formik';
 import * as Yup from 'yup';
+import IMAGES from '../../Constants/enums/ImagesEnum';
 
 export default function Otp() {
   const authenticationData = useSelector(state => state.authentication);
@@ -23,7 +24,7 @@ export default function Otp() {
       <KeyboardAvoidingView behavior="position" style={styles.mainCon}>
         <View style={styles.contContain}>
           <View style={styles.headerImg}>
-            <Image alt="" resizeMode="contain" source={require('../../assets/logotnibro.png')} />
+            <Image alt="" resizeMode="contain" source={IMAGES.Logotnibro} />
           </View>
           <View style={{bottom: 30}}>
             <View style={styles.container}>

@@ -23,6 +23,7 @@ import {Formik} from 'formik';
 import FormInput from '../../Components/FormInput';
 import styles from './style';
 import { CONSTANT_TEXT } from '../../Constants/enums/constantText';
+import IMAGES from '../../Constants/enums/ImagesEnum'
 
 const Profile: React.FC = (props: any) => {
   const {height} = Dimensions.get('window');
@@ -122,7 +123,7 @@ const Profile: React.FC = (props: any) => {
             alt=""
             resizeMode="contain"
             style={styles.rightIcon}
-            source={!editMode ? require('../../assets/edit.png'): require('../../assets/rejected.png')}
+            source={!editMode ? require('../../assets/edit.png'): IMAGES.Rejected}
           />
         </TouchableWithoutFeedback>
       )}

@@ -5,6 +5,7 @@ import { useDispatch } from 'react-redux';
 import { setInternalToken } from '../../apis/Onboarding/authenticationSlice';
 import { requestUserPermission } from '../../utils/notificationServices';
 import styles from './style';
+import IMAGES from '../../Constants/enums/ImagesEnum';
 
 const {width} = Dimensions.get('window');
 const Splash = ({navigation}) => {
@@ -37,7 +38,7 @@ const Splash = ({navigation}) => {
 
   return (
     <View style={{ flex: 1}}>
-      <ImageBackground source={require('../../assets/tni_back.jpeg')} resizeMode="cover" style={styles.container}>
+      <ImageBackground source={IMAGES.Tni_Back} resizeMode="cover" style={styles.container}>
       <StatusBar barStyle="light-content" />
       <View style={styles.splashContainer}>
         <View>

@@ -12,6 +12,8 @@ import {
 import { useDispatch } from 'react-redux';
 import ForegroundNotification from './ForegroundNotification';
 import { useSelector } from 'react-redux';
+import IMAGES from '../Constants/enums/ImagesEnum';
+
 var Sound = require('react-native-sound');
 interface Props {
   children: React.ReactNode;
@@ -62,7 +64,7 @@ const AppLayout: React.FC<Props> = ({
 
   return (
     <SafeAreaView style={{flex: 1}}>
-      <ImageBackground source={require('../assets/tni_back.jpeg')} resizeMode="cover" style={{ flex: 1 }}>
+      <ImageBackground source={IMAGES.Tni_Back} resizeMode="cover" style={{ flex: 1 }}>
       <View style={styles.header}>
         <TouchableWithoutFeedback onPress={onBackPress} >
           <View style={styles.backContainer}>
@@ -70,7 +72,7 @@ const AppLayout: React.FC<Props> = ({
             alt=""
             resizeMode="contain"
             style={styles.backIcon}
-            source={isDashboard ? require('../assets/menu.png') : require('../assets/arrow.png')}
+            source={isDashboard ? IMAGES.Menu : require('../assets/arrow.png')}
           />
           </View>
         </TouchableWithoutFeedback>
@@ -81,7 +83,7 @@ const AppLayout: React.FC<Props> = ({
               alt=""
               resizeMode="contain"
               style={styles.headerImg}
-              source={require('../assets/logotnibro.png')}
+              source={IMAGES.Logotnibro}
             />
             :
             <Text style={styles.headerTitle}>{title}</Text>

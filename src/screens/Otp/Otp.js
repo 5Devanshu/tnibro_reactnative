@@ -18,6 +18,7 @@ import {loginWithPhone, verifyOtp} from '../../apis/Onboarding/authenticationSli
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import styles from './style';
 import { CONSTANT_TEXT } from '../../Constants/enums/constantText';
+import IMAGES from '../../Constants/enums/ImagesEnum';
 
 let timeout =  null
 export default function Otp({navigation}) {
@@ -101,7 +102,7 @@ export default function Otp({navigation}) {
       <KeyboardAvoidingView behavior="position" style={styles.mainCon}>
         <View style={{padding: 20}}></View>
         <ImageBackground
-            source={require('../../assets/tnibro-back-light.jpeg')}
+             source={IMAGES.Tnibro_Back_Light}
             resizeMode="stretch"
             style={{flex: 1, paddingHorizontal: 30, backgroundColor: '#fff', marginTop: Platform.OS === 'ios' ? 40 : 0}}>
           <View>

@@ -1,6 +1,7 @@
 import React from 'react';
 import {Dimensions} from 'react-native';
 import {Modal, StyleSheet, Text, Image, View, TouchableOpacity} from 'react-native';
+import IMAGES from '../Constants/enums/ImagesEnum';
 
 const { width } = Dimensions.get('window');
 const NotificationBox = (props: any) => {
@@ -15,7 +16,7 @@ const NotificationBox = (props: any) => {
                 alt=""
                 resizeMode="contain"
                 style={styles.sortIcon}
-                source={require('../assets/rejected.png')}
+                source={IMAGES.Rejected}
               />
             </TouchableOpacity>
           </View>

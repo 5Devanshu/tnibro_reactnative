@@ -1,0 +1,29 @@
+const IMAGES = {
+
+    Alert: require('../../assets/images/alert.png'),
+    Arrow: require('../../assets/images/arrow.png'),
+    Bell_Ring: require('../../assets/images/bell-ring.png'),
+    Bell: require('../../assets/images/bell.png'),
+    Down_Arrow: require('../../assets/images/down-arrow.png'),
+    Edit_Notification: require('../../assets/images/edit-notification.png'),
+    Edit: require('../../assets/images/edit.png'),
+    Empty_Checkbox: require('../../assets/images/empty-checkbox.png'),
+    Eye: require('../../assets/images/eye.png'),
+    Kill_Notification: require('../../assets/images/kill-notification.png'),
+    Left_Chevron: require('../../assets/images/left-chevron.png'),
+    Logotnibro_New: require('../../assets/images/logotnibro-new.png'),//still pending
+    Logotnibro: require('../../assets/images/logotnibro.png'),/// done
+    Menu: require('../../assets/images/menu.png'),///done
+    Rejected: require('../../assets/images/rejected.png'),//done
+    Right_Chevron: require('../../assets/images/right-chevron.png'),//not in use
+    Splash_Back: require('../../assets/images/splash_back.jpeg'),//done
+    Tick: require('../../assets/images/tick.png'),//not in use
+    Tni_Back: require('../../assets/images/tni_back.jpeg'),//done
+    Tnibro_Back_Light: require('../../assets/images/tnibro-back-light.jpeg'),//
+    Up_Arrow: require('../../assets/images/up-arrow.png'),
+    Logout: require('../../assets/images/logout.png'),
+    Splash_About: require('../../assets/images/splash-about.png'),
+    User: require('../../assets/images/user.png'),
+
+}
+export default IMAGES;

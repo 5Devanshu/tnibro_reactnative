@@ -21,6 +21,7 @@ import FormInput from '../../Components/FormInput';
 import {PASSWORD_REGEX} from '../../constants';
 import styles from './style';
 import { CONSTANT_TEXT } from '../../Constants/enums/constantText';
+import IMAGES from '../..//Constants/enums/ImagesEnum';
 
 const abroadUser = {
   email: '',
@@ -137,7 +138,7 @@ export default function Login({navigation}) {
       <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
         <View style={[styles.container, {marginTop: Platform.OS === 'ios' ? 40 : 0}]}>
           <ImageBackground
-            source={require('../../assets/tnibro-back-light.jpeg')}
+            source={IMAGES.Tnibro_Back_Light}
             resizeMode="stretch"
             style={{flex: 1, paddingHorizontal: 30, backgroundColor: '#fff'}}>
             <View style={styles.header}>

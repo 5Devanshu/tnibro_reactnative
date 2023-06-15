@@ -14,6 +14,23 @@ const styles = StyleSheet.create({
     container: {
         marginTop: 100,
     },
+    selectBtnTxt: {
+        color: '#000',
+        fontWeight: '400',
+        fontSize: 20,
+        fontFamily: 'Montreal-Light',
+        textAlign: 'center',
+    },
+    forgotDes: {
+        alignItems: 'center',
+        position: 'relative',
+    },
+    forgotDesLbl: {
+        color: '#000',
+        fontFamily: 'Montreal-Light',
+        fontSize: 16,
+        textAlign: 'center',
+    },
     formCon: {
         alignItems: 'center',
     },
@@ -28,68 +45,12 @@ const styles = StyleSheet.create({
     underlineStyleHighLighted: {
         borderColor: '#03DAC6',
     },
-    selectBtnTxt: {
-        color: '#000',
-        fontWeight: '400',
-        fontSize: 20,
-        fontFamily: 'Montreal-Light',
+    danger: {
+        color: 'red',
         textAlign: 'center',
-    },
-
-    forgotDes: {
-        alignItems: 'center',
-        position: 'relative',
-    },
-    forgotDesLbl: {
-        color: '#000',
-        fontFamily: 'Montreal-Light',
-        fontSize: 16,
-        textAlign: 'center',
-    },
-
-
-
-
-    
-
-
-
-    headerImg: {
-        justifyContent: 'center',
-        alignItems: 'center',
-    },
-    loginIcon: {
-        alignSelf: 'center',
-    },
-
-    loginLblCon: {
-        alignItems: 'center',
-        position: 'relative',
-        bottom: 40,
-    },
-    loginLbl: {
-        color: '#000',
-        fontSize: 30,
-        fontWeight: 'bold',
-    },
- 
-
-    registerLbl: {
-        color: 'green',
-        justifyContent: 'flex-start',
+        textTransform: 'capitalize',
         fontFamily: 'Montreal-Light',
     },
-    borderStyleBase: {
-        width: 30,
-        height: 45,
-    },
-
-    borderStyleHighLighted: {
-        borderColor: '#03DAC6',
-    },
-
-
-   
     btn: {
         flexDirection: 'row',
         alignItems: 'center',
@@ -109,17 +70,15 @@ const styles = StyleSheet.create({
         color: '#fff',
         fontFamily: 'Montreal-Light',
     },
-    danger: {
-        color: 'red',
-        textAlign: 'center',
-        textTransform: 'capitalize',
-        fontFamily: 'Montreal-Light',
-    },
     registerLbl: {
-        color: '#0057ff',
+        color: 'green',
+        justifyContent: 'flex-start',
         fontFamily: 'Montreal-Light',
     },
-
+    // registerLbl: {
+    //     color: '#0057ff',
+    //     fontFamily: 'Montreal-Light',
+    // },
 
 });
 export default styles;

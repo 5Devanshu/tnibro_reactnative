@@ -42,7 +42,15 @@ import {
   editAlertSuccess,
   editAlertFailure,
   editAlert,
+  // verifyEmailOtp,
+  // verifyEmailOtpSuccess,
+  // verifyEmailOtpFailure,
 } from './authenticationSlice';
+import { 
+   verifyEmailOtp,
+   verifyEmailOtpSuccess,
+   verifyEmailOtpFailure,
+  } from './verifyEmailOtpSlice'
 import {postRequest, getRequest} from '../axiosClient';
 
 import {getRequestAuth, postRequestAuth, putRequestAuth, patchRequestAuth, deleteRequestAuth} from '../axiosClientAuth';
@@ -57,7 +65,8 @@ function UserException(message) {
 
 function* loginAPI(action) {
   try {
-    const response = yield call(() => postRequest('tnibroapp/enroll', action.payload));//login
+    const response = yield call(() => postRequest('tnibroapp/enroll', action.payload));
+    console.log('URLloginAPI',response);
     yield put(loginSuccess(response.data));
     if (response?.data?.is_email_verified) {
       yield put(getUserDetails());
@@ -199,7 +208,16 @@ function* editAlertApi(action) {
   }
 }
 
-
+function* verifyEmailOtpApi(action){
+   try{
+    const response = yield call(() => postRequest('enroll/emailverify', action.payload));
+    console.log('verifyEmailOtpApi--',response)
+    yield put(verifyEmailOtpSuccess(response));
+   } catch(error){
+    yield put(verifyEmailOtpFailure(error.response));
+   }
+}
+  
 
 export default function* rootSaga() {
   yield all([
@@ -217,6 +235,7 @@ export default function* rootSaga() {
     takeLatest(getAlert, getAlertApi),
     takeLatest(deleteAlert, deleteAlertApi),
     takeLatest(editAlert, editAlertApi),
+    takeLatest(verifyEmailOtp,verifyEmailOtpApi),
   ]);
 }
 

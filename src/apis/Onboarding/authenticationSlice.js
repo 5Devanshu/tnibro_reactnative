@@ -122,6 +122,7 @@ const authenticationSlice = createSlice({
       state.isSignupSuccess = action.payload.data;
       state.isAccessToken = action.payload?.data?.access_token
       AsyncStorage.setItem('userId', action.payload?.data?.response?.id.toString())
+      AsyncStorage.setItem('emailVerified', action.payload?.data?.response?.email_verified.toString())
       state.isSignupError = '';
     },
     signUpFailure(state, action) {

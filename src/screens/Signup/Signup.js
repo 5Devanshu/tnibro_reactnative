@@ -73,35 +73,39 @@ export default function Login({navigation}) {
     }
   };
 
-  const handleSession = async () => {
-    try {
-      await AsyncStorage.setItem('accessToken', isAccessToken);
-      if (countrySelected !== 'India' && isSignupSuccess?.response?.email_verified=== false) {
-        clearTimeout(signupTimeout)
-        signupTimeout = setTimeout(() => {
-          navigation.navigate('VerificationScreen');
-        }, 1000)
-      }
-    } catch (error) {
-      console.log('HSERR::', error);
-    }
-  };
+  // const handleSession = async () => {
+  //   try {
+  //     await AsyncStorage.setItem('accessToken', isAccessToken);
+  //     if (countrySelected !== 'India' && isSignupSuccess?.response?.email_verified=== false) {
+  //       clearTimeout(signupTimeout)
+  //       signupTimeout = setTimeout(() => {
+  //         navigation.navigate('VerificationScreen');
+  //       }, 1000)
+  //     }
+  //   } catch (error) {
+  //     console.log('HSERR::', error);
+  //   }
+  // };
 
   useEffect(() => {
     if (isSignupSuccess) {
       if (countrySelected === 'India') {
         navigation.navigate('OtpVerify');
-      }else if ( countrySelected !== 'India' && isSignupSuccess?.response?.email_verified === false) {
+      }else if ( countrySelected !== 'India') {
+        if(isSignupSuccess?.response?.email_verified === true){
+          navigation.navigate('Home');
+        }else if(isSignupSuccess?.response?.email_verified === false){
         navigation.navigate('VerificationScreen'); 
+        }
       }
     }
   }, [isSignupSuccess]);
 
-  useEffect(() => {
-    if (isAccessToken) {
-      handleSession();
-    }
-  }, [isAccessToken])
+  // useEffect(() => {
+  //   if (isAccessToken) {
+  //     handleSession();
+  //   }
+  // }, [isAccessToken])
 
   const goToTerms = () => {
     navigation.navigate('Tnc');

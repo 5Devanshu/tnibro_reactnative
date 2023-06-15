@@ -1,28 +1,95 @@
 import React, { useEffect, useState } from "react";
-import { ImageBackground, KeyboardAvoidingView, Image, Platform, ScrollView, Text, TouchableOpacity, View, Pressable, ActivityIndicator } from "react-native";
+import {
+    ImageBackground,
+    KeyboardAvoidingView,
+    Image,
+    Platform,
+    ScrollView,
+    Text,
+    TouchableOpacity,
+    View,
+    Pressable,
+    ActivityIndicator
+} from "react-native";
+import OTPInputView from '@twotalltotems/react-native-otp-input';
 import { useSelector, useDispatch } from 'react-redux';
+import { verifyEmailOtp } from '../../apis/Onboarding/verifyEmailOtpSlice';
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import styles from "./style";
 import { CONSTANT_TEXT } from "../../Constants/enums/constantText";
-import OTPInputView from '@twotalltotems/react-native-otp-input';
-import IMAGES from '../../Constants/enums/ImagesEnum'
+import IMAGES from '../../Constants/enums/ImagesEnum';
 
+let timeout = null
 const VerificationScreen = ({ navigation }) => {
+    const dispatch = useDispatch();
     const authenticationData = useSelector(state => state.authentication);
+    const verifyemailOtpData = useSelector(state => state.verifyemailOtp);
+    const {
+        isSignupSuccess,
+        loader,
+        isLoginWithEmail,
+    } = authenticationData;
+    const {
+        isemailOtpVerifyError,
+        isverified,
+    } = verifyemailOtpData;
+    console.log('isLoginWithEmail----', isLoginWithEmail);
+    const [otpCode, setOtpCode] = useState('');
+    const [errorMessage, setErrorMessage] = useState('');
 
-    const { isSignupSuccess } = authenticationData;
+    const handleVerifyOtp = () => {
+        if (otpCode.length < 4) {
+            setErrorMessage('OTP invalid');
+        } else {
+            if (isLoginWithEmail?.response?.email_verified == false) {
+                dispatch(verifyEmailOtp({
+                    otp: otpCode,
+                    userid: isLoginWithEmail?.response?.id.toString(),
+                }))
+            } else {
+                dispatch(
+                    verifyEmailOtp({
+                        otp: otpCode,
+                        userid: isSignupSuccess?.response?.id.toString(),
+                    }),
+                );
+            }
+        }
+    }
 
-    const [timer, setTimer] = useState(30);
     useEffect(() => {
-        let interval;
-        if (timer > 0) {
-            interval = setInterval(() => {
-                setTimer(prevTimer => prevTimer - 1);
+        if (isverified) {
+            clearTimeout(timeout)
+            timeout = setTimeout(() => {
+                handleSession();
             }, 1000)
         }
-        return () => {
-            clearInterval(interval);
-        };
-    }, [timer])
+    }, [isverified])
+
+    const handleCodeFill = (code) => {
+        setOtpCode(code.toString());
+        if (code.toString().length === 4) {
+            setErrorMessage('');
+        }
+    };
+
+    const handleSession = async () => {
+        try {
+            await AsyncStorage.setItem('isverified', isverified);
+            navigation.push('Home');
+        } catch (error) {
+            console.log('HSERR::', error);
+        }
+    }
+
+    const onGoBack = () => {
+        navigation.goBack();
+    }
+
+    const handleResend = () => {
+        console.log('console resend');
+    }
+
     return (
         <ScrollView style={{ backgroundColor: '#fff', flex: 1 }}>
             <KeyboardAvoidingView behavior="position" style={[styles.mainCon, { flex: 1 }]}>
@@ -35,33 +102,37 @@ const VerificationScreen = ({ navigation }) => {
                     <View>
                         <Image source={require('../../assets/logotnibro-new.png')} style={styles.image1} />
                     </View>
-                    <View style={{ bottom: 30, backgroundColor: 'pink' }}>
+                    <View style={{ bottom: 30, }}>
                         <View style={styles.container}>
                             <Text style={styles.selectBtnTxt}>{CONSTANT_TEXT.VERIFY_OTP}</Text>
                             <View style={styles.forgotDes}>
                                 <Text style={[styles.forgotDesLbl, { marginTop: 20 }]}>
                                     {CONSTANT_TEXT.PLEASE_ENTER_CODE}
                                 </Text>
-                                <Text style={styles.forgotDesLbl}>ggg</Text>
+                                <Text style={styles.forgotDesLbl}>{isSignupSuccess?.response?.email}Mail</Text>
                             </View>
                             <View style={styles.formCon}>
 
                                 <OTPInputView
                                     style={{ width: '100%', height: 200, paddingHorizontal: 30 }}
-                                    pinCount={6}
+                                    pinCount={4}
                                     autoFocusOnLoad={false}
                                     codeInputFieldStyle={styles.underlineStyleBase}
                                     codeInputHighlightStyle={styles.underlineStyleHighLighted}
-                                // onCodeFilled={handleCodeFill}
+                                    onCodeFilled={handleCodeFill}
                                 />
-
-                                <TouchableOpacity>
+                                <View style={{ height: 50 }}>
+                                    {errorMessage || isemailOtpVerifyError ? (
+                                        <Text style={styles.danger}>{errorMessage || isemailOtpVerifyError}</Text>
+                                    ) : null}
+                                </View>
+                                <TouchableOpacity onPress={handleVerifyOtp}>
                                     <View style={styles.btn}>
-                                        {/* {loader ? (
+                                        {loader ? (
                                             <ActivityIndicator size="small" color="#fff" />
-                                        ) : ( */}
+                                        ) : (
                                             <Text style={styles.btnText}>{CONSTANT_TEXT.VERIFY}</Text>
-                                        {/* )} */}
+                                        )}
                                     </View>
                                 </TouchableOpacity>
 
@@ -73,7 +144,7 @@ const VerificationScreen = ({ navigation }) => {
                                     <Pressable>
                                         <Text style={styles.registerLbl}>{CONSTANT_TEXT.RESEND_OTP}</Text>
                                     </Pressable>
-                                    <Pressable>
+                                    <Pressable onPress={onGoBack}>
                                         <Text style={styles.registerLbl}>{CONSTANT_TEXT.GO_BACK}</Text>
                                     </Pressable>
                                 </View>
@@ -83,21 +154,6 @@ const VerificationScreen = ({ navigation }) => {
 
                 </ImageBackground>
 
-                {/* <View style={{ backgroundColor: 'pink' }}>
-            <Text>
-                Verification
-            </Text>
-            <Text>You will get a Verification link </Text>
-            <Text>Open your mail {isSignupSuccess?.response?.email}and verify</Text>
-            <TouchableOpacity
-                style={{ backgroundColor: 'red', alignSelf: "center", padding: 20 }}
-                onPress={() => navigation.navigate('Login', { email: isSignupSuccess?.response?.email})}>
-                <Text>Verify</Text>
-            </TouchableOpacity>
-            <Text>
-                Didn't receive the email? Resend in {timer} seconds(s)
-            </Text>
-        </View> */}
             </KeyboardAvoidingView>
 
         </ScrollView>

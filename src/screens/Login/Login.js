@@ -36,7 +36,7 @@ let loginTimeout = null
 export default function Login({ navigation }) {
   const { width, height } = Dimensions.get('window');
   const authenticationData = useSelector(state => state.authentication);
-  const { countrySelected, isAccessToken, loader, isLoginError, isLoginWithPhoneSuccess ,isLoginWithEmail} = authenticationData;
+  const { countrySelected, isAccessToken, loader, isLoginError, isLoginWithPhoneSuccess ,isLoginWithEmail,isSignupSuccess} = authenticationData;
   const dispatch = useDispatch();
   const [isPasswordHidden, setPasswordHidden] = useState(true);
 
@@ -64,7 +64,7 @@ export default function Login({ navigation }) {
           loginTimeout = setTimeout(() => {
             navigation.push('Home');           
           }, 1000)
-        }else{
+        }else if(isSignupSuccess?.response?.email_verified === false || isLoginWithEmail?.response?.email_verified === false){
            navigation.navigate('VerificationScreen'); 
         }
       }

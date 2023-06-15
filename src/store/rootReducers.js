@@ -1,9 +1,11 @@
 import authentication from '../apis/Onboarding/authenticationSlice'
 import verifyemailOtp from '../apis/Onboarding/verifyEmailOtpSlice';
+import resendEmail from '../apis/Onboarding/resendEmailSlice';
 
 export const rootReducer = {
   authentication,
   verifyemailOtp,
+  resendEmail,
 }
 
 export type RootState = ReturnType<typeof rootReducer>

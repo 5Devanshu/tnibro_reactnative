@@ -1,4 +1,4 @@
-import { StyleSheet } from "react-native";
+import { Platform, StyleSheet } from "react-native";
 
 const styles = StyleSheet.create({
     mainCon: {
@@ -79,6 +79,23 @@ const styles = StyleSheet.create({
     //     color: '#0057ff',
     //     fontFamily: 'Montreal-Light',
     // },
+    spaceView: {
+        padding: 20
+    },
+    imageBackground: {
+        flex: 1,
+        paddingHorizontal: 30, backgroundColor: 'pink',
+        marginTop: Platform.OS === 'ios' ? 40 : 0
+    },
+    bottomStyle: { bottom: 30 },
+    otpStyling: {
+        width: '100%',
+        height: 200,
+        paddingHorizontal: 30
+    },
+    error_style: {
+        height: 50
+    },
 
 });
 export default styles;

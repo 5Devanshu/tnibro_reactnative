@@ -42,9 +42,6 @@ import {
   editAlertSuccess,
   editAlertFailure,
   editAlert,
-  // verifyEmailOtp,
-  // verifyEmailOtpSuccess,
-  // verifyEmailOtpFailure,
 } from './authenticationSlice';
 import { 
    verifyEmailOtp,
@@ -55,6 +52,7 @@ import {postRequest, getRequest} from '../axiosClient';
 
 import {getRequestAuth, postRequestAuth, putRequestAuth, patchRequestAuth, deleteRequestAuth} from '../axiosClientAuth';
 import axios from 'axios';
+import { getResendEmail, getResendEmailFailure, getResendEmailSuccess } from './resendEmailSlice';
 
 function UserException(message) {
   this.response;
@@ -211,13 +209,20 @@ function* editAlertApi(action) {
 function* verifyEmailOtpApi(action){
    try{
     const response = yield call(() => postRequest('enroll/emailverify', action.payload));
-    console.log('verifyEmailOtpApi--',response)
     yield put(verifyEmailOtpSuccess(response));
    } catch(error){
     yield put(verifyEmailOtpFailure(error.response));
    }
 }
-  
+function* getResendEmailApi(action){
+  let id = action.payload.userid;
+  try{
+    const response= yield call(() => getRequestAuth(`enroll/emailverify?userid=${id}`, action.payload));
+    yield put(getResendEmailSuccess(response.data));  
+  } catch(error) {
+    yield put(getResendEmailFailure(error.response));
+  }
+}
 
 export default function* rootSaga() {
   yield all([
@@ -236,6 +241,7 @@ export default function* rootSaga() {
     takeLatest(deleteAlert, deleteAlertApi),
     takeLatest(editAlert, editAlertApi),
     takeLatest(verifyEmailOtp,verifyEmailOtpApi),
+    takeLatest(getResendEmail,getResendEmailApi),
   ]);
 }
 

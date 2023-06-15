@@ -14,10 +14,12 @@ import {
 import OTPInputView from '@twotalltotems/react-native-otp-input';
 import { useSelector, useDispatch } from 'react-redux';
 import { verifyEmailOtp } from '../../apis/Onboarding/verifyEmailOtpSlice';
+import { getResendEmail } from '../../apis/Onboarding/resendEmailSlice'
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import styles from "./style";
 import { CONSTANT_TEXT } from "../../Constants/enums/constantText";
 import IMAGES from '../../Constants/enums/ImagesEnum';
+import { COLORS } from "../../Constants/enums/colorsEnum";
 
 let timeout = null
 const VerificationScreen = ({ navigation }) => {
@@ -33,7 +35,7 @@ const VerificationScreen = ({ navigation }) => {
         isemailOtpVerifyError,
         isverified,
     } = verifyemailOtpData;
-    console.log('isLoginWithEmail----', isLoginWithEmail);
+
     const [otpCode, setOtpCode] = useState('');
     const [errorMessage, setErrorMessage] = useState('');
 
@@ -87,22 +89,24 @@ const VerificationScreen = ({ navigation }) => {
     }
 
     const handleResend = () => {
-        console.log('console resend');
+        dispatch(getResendEmail({
+            userid: isSignupSuccess?.response?.id.toString(),
+        }));
     }
 
     return (
         <ScrollView style={{ backgroundColor: '#fff', flex: 1 }}>
-            <KeyboardAvoidingView behavior="position" style={[styles.mainCon, { flex: 1 }]}>
-                <View style={{ padding: 20 }}></View>
+            <KeyboardAvoidingView behavior="position" style={styles.mainCon}>
+                <View style={styles.spaceView}></View>
                 <ImageBackground
                     source={IMAGES.Tnibro_Back_Light}
                     resizeMode="stretch"
-                    style={{ flex: 1, paddingHorizontal: 30, backgroundColor: 'pink', marginTop: Platform.OS === 'ios' ? 40 : 0 }}
+                    style={styles.imageBackground}
                 >
                     <View>
-                        <Image source={require('../../assets/logotnibro-new.png')} style={styles.image1} />
+                        <Image source={IMAGES.Logotnibro_New} style={styles.image1} />
                     </View>
-                    <View style={{ bottom: 30, }}>
+                    <View style={styles.bottomStyle}>
                         <View style={styles.container}>
                             <Text style={styles.selectBtnTxt}>{CONSTANT_TEXT.VERIFY_OTP}</Text>
                             <View style={styles.forgotDes}>
@@ -114,14 +118,14 @@ const VerificationScreen = ({ navigation }) => {
                             <View style={styles.formCon}>
 
                                 <OTPInputView
-                                    style={{ width: '100%', height: 200, paddingHorizontal: 30 }}
+                                    style={styles.otpStyling}
                                     pinCount={4}
                                     autoFocusOnLoad={false}
                                     codeInputFieldStyle={styles.underlineStyleBase}
                                     codeInputHighlightStyle={styles.underlineStyleHighLighted}
                                     onCodeFilled={handleCodeFill}
                                 />
-                                <View style={{ height: 50 }}>
+                                <View style={styles.error_style}>
                                     {errorMessage || isemailOtpVerifyError ? (
                                         <Text style={styles.danger}>{errorMessage || isemailOtpVerifyError}</Text>
                                     ) : null}
@@ -129,7 +133,7 @@ const VerificationScreen = ({ navigation }) => {
                                 <TouchableOpacity onPress={handleVerifyOtp}>
                                     <View style={styles.btn}>
                                         {loader ? (
-                                            <ActivityIndicator size="small" color="#fff" />
+                                            <ActivityIndicator size="small" color={COLORS.White} />
                                         ) : (
                                             <Text style={styles.btnText}>{CONSTANT_TEXT.VERIFY}</Text>
                                         )}
@@ -141,7 +145,7 @@ const VerificationScreen = ({ navigation }) => {
                                         flexDirection: 'row-reverse',
                                         gap: 100,
                                     }}>
-                                    <Pressable>
+                                    <Pressable onPress={handleResend}>
                                         <Text style={styles.registerLbl}>{CONSTANT_TEXT.RESEND_OTP}</Text>
                                     </Pressable>
                                     <Pressable onPress={onGoBack}>

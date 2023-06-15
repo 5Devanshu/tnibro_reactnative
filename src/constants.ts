@@ -8,6 +8,8 @@ export const PASSWORD_REGEX =
   /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[#$@!%&*?])[A-Za-z\d#$@!%&*?]{8,30}$/;
 export const API_CONSTANTS = {
   HOST_URL: 'https://api.tnibro.com',
+  // HOST_URL: 'http://192.168.1.11:8000',
+
 };
 
 

@@ -90,7 +90,7 @@ const VerificationScreen = ({ navigation }) => {
 
     const handleResend = () => {
         dispatch(getResendEmail({
-            userid: isSignupSuccess?.response?.id.toString(),
+            userid: (isSignupSuccess?.response?.id.toString()) || (isLoginWithEmail?.response?.id.toString())
         }));
     }
 

@@ -88,12 +88,14 @@ export default function Login({ navigation }) {
     if (countrySelected === 'India') {
       let requestBody = {
         phoneno: values.phone,
+        country: countrySelected,
       };
       dispatch(loginWithPhone(requestBody));
     } else {
       let requestBody = {
         email: values.email,
         password: values.password,
+        country: countrySelected,
       };
       dispatch(login(requestBody));
     }

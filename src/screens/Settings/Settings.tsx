@@ -17,6 +17,8 @@ const Settings: React.FC = (props: any) => {
   const removeLocalStorage = () => {
     AsyncStorage.removeItem('accessToken')
     AsyncStorage.removeItem('activeSymbol');
+    AsyncStorage.removeItem('emailVerified');
+    AsyncStorage.removeItem('selectedCountry');
   }
 
   const handleLogout = async() => {

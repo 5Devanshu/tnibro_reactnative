@@ -116,15 +116,14 @@ export default function Login({navigation}) {
       let requestBody = null;
       if (countrySelected === 'India') {
         requestBody = {
-          username: values.username,
           phoneno: values.phoneno,
-          password: values.password,
+          country: countrySelected,
         };
       } else {
         requestBody = {
-          username: values.username,
           email: values.email,
           password: values.password,
+          country: countrySelected,
         };
       }
       dispatch(signUp(requestBody));

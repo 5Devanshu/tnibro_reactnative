@@ -1,7 +1,7 @@
 import React, {useEffect} from 'react';
 import {View, Image, StyleSheet, StatusBar, ImageBackground, Dimensions} from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { setInternalToken } from '../../apis/Onboarding/authenticationSlice';
 import { requestUserPermission } from '../../utils/notificationServices';
 import styles from './style';
@@ -22,12 +22,16 @@ const Splash = ({navigation}) => {
   const handleAutoNavigate = async() => {
     var token = await AsyncStorage.getItem('accessToken')
     var emailVerified = await AsyncStorage.getItem('emailVerified')
+    var selectedCountry = await AsyncStorage.getItem('selectedCountry')
     setTimeout(() => {
       try{
-        if (token && emailVerified === "true") {
+        if(!token){
+          navigation.navigate('SelectCountry');
+         }else if(selectedCountry === 'India' || emailVerified === 'true'){
           dispatch(setInternalToken(token))
           navigation.navigate('Home');
-        } else {
+         } else {
+          console.log("Else part execute")
           navigation.navigate('SelectCountry');
         }
       }catch(error) {

@@ -72,6 +72,8 @@ const authenticationSlice = createSlice({
       // const resp = parseJwt(payload.access_token)
       const resp = payload.response
       AsyncStorage.setItem('userId', resp?.id.toString())
+      AsyncStorage.setItem('emailVerified', resp?.email_verified.toString())
+      AsyncStorage.setItem('selectedCountry', resp?.country.toString())
       state.isAccessToken = payload.access_token;
       state.loader = false;
       state.isLoginWithEmail = action.payload
@@ -145,6 +147,7 @@ const authenticationSlice = createSlice({
       state.isAccessToken = payload.data.access_token
       state.userData = payload.data.response
       AsyncStorage.setItem('userId', payload?.data?.response?.id.toString())
+      AsyncStorage.setItem('selectedCountry', payload?.data?.response?.country)
     },
     verifyOtpFailure(state, action) {
       const {payload} = action;

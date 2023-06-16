@@ -25,6 +25,7 @@ const verifyEmailotpSlice = createSlice({
             state.isverified = action.payload?.data?.user_details?.email_verified.toString();
             state.userData = action.payload.data?.user_details;
             AsyncStorage.setItem('userId', action.payload.data?.user_details?.id.toString());
+            AsyncStorage.setItem('emailVerified', action.payload?.data?.user_details?.email_verified.toString())
         },
         verifyEmailOtpFailure(state, action) {
             const { payload } = action;

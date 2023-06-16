@@ -32,6 +32,7 @@ export default function Otp({navigation}) {
     loader,
     usedPhone,
     isLoginWithPhoneSuccess,
+    countrySelected
   } = authenticationData;
   const [otpCode, setOtpCode] = useState('');
 
@@ -47,6 +48,7 @@ export default function Otp({navigation}) {
             session_id: isLoginWithPhoneSuccess?.Details,
             otp: otpCode,
             phoneno: `91${isLoginWithPhoneSuccess?.phone}`,
+            country: countrySelected,
           }),
         );
       } else {
@@ -55,6 +57,7 @@ export default function Otp({navigation}) {
             session_id: isSignupSuccess?.Details,
             otp: otpCode,
             phoneno: `91${signupData?.phoneno}`,
+            country: countrySelected,
           }),
         );
       }

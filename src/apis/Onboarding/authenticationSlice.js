@@ -44,6 +44,7 @@ const initialState = {
   isEditAlertLoading: false,
   isEditAlertError: '',
   isEditAlertSuccess: '',
+  isLoginError:'',
 };
 
 function parseJwt (token) {

@@ -19,13 +19,19 @@ import {
   uploadFcmToken,
   getAlert,
 } from '../../apis/Onboarding/authenticationSlice';
+import { getDashboardTabData } from '../../apis/Onboarding/dashboardTabDataSlice';
 import Spinner from 'react-native-loading-spinner-overlay';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import styles from './style';
 import {CONSTANT_TEXT} from '../../Constants/enums/constantText';
+import { FixedValue } from '../../Constants/enums/numberEnum';
+import { GlobalStyleValues } from '../../Constants/enums/globalStyleEnum';
+import { COLORS } from '../../Constants/enums/colorsEnum';
+import DropdownComnComponent from '../../Components/DropdownComponent/DropdownComponent';
 
 const Dashboard: React.FC = (props: any) => {
   const authenticationData = useSelector((state: any) => state.authentication);
+  const dashboardTabData = useSelector((state) => state.dashboardTabData);
   const {
     tabsData,
     tabClickData,
@@ -35,6 +41,7 @@ const Dashboard: React.FC = (props: any) => {
     fcmToken,
     noTabClickData,
   } = authenticationData;
+  const { isDashboardTabDataError, isDashboardTabDataSuccess } = dashboardTabData;
   const {height} = Dimensions.get('window');
 
   const dispatch = useDispatch();
@@ -43,7 +50,9 @@ const Dashboard: React.FC = (props: any) => {
     dispatch(getTabsData());
     updateFcmToken();
   }, []);
-
+  useEffect(() => {
+    dispatch(getDashboardTabData());
+  }, [])
   const [activeItem, setActiveItem] = useState<any>('');
 
   useEffect(() => {
@@ -126,8 +135,50 @@ const Dashboard: React.FC = (props: any) => {
   return (
     <AppLayout title={CONSTANT_TEXT.DASHBOARD} onBackPress={handleGoBack} isDashboard>
       {tabsData.length > 0 ? (
-        <View style={{ backgroundColor:'#fff', paddingHorizontal: 10 }}>
-          <ScrollView
+        <View style={{ backgroundColor: '#fff', paddingHorizontal: 10, flex: 1 }}>
+          <View style={{ flexDirection: 'row', }}>
+            <DropdownComnComponent
+              title='segment'
+              data={isDashboardTabDataSuccess?.response?.segment}
+              defaultValue='All'
+              onSelect={(value: any) => {
+                console.log(value)
+              }}
+            />
+            <DropdownComnComponent
+              title='sector'
+              data={isDashboardTabDataSuccess?.response?.sector}
+              defaultValue='All'
+              onSelect={(value: any) => {
+                console.log(value)
+              }}
+            />
+          </View>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+            <DropdownComnComponent
+              title='timeframe'
+              data={isDashboardTabDataSuccess?.response?.timeframe}
+              defaultValue='All'
+              onSelect={(value: any) => {
+                console.log(value)
+              }}
+            />
+            <View style={{
+              borderRadius: FixedValue.CONSTANT_VALUE_10,
+              margin: FixedValue.CONSTANT_VALUE_5,
+              backgroundColor: COLORS.green,
+              alignSelf: GlobalStyleValues.CENTER,
+              marginTop: FixedValue.CONSTANT_VALUE_20,
+              flexDirection: GlobalStyleValues.ROW,
+              alignItems: GlobalStyleValues.CENTER,
+              padding: FixedValue.CONSTANT_VALUE_3,
+            }}
+            >
+              <Text>auto Refresh</Text>
+              <View style={{ height: 20, width: 20, backgroundColor: 'white', borderRadius: 10 }} />
+            </View>
+          </View>
+          {/* <ScrollView
             horizontal={true}
             showsHorizontalScrollIndicator={false}
             style={styles.tabContainer}>
@@ -175,7 +226,7 @@ const Dashboard: React.FC = (props: any) => {
                   );
                 })
               : null}
-          </ScrollView>
+          </ScrollView> */}
           <View style={[styles.tableBox, {height: (height * 80.5) / 100}]}>
             {tabClickData.length === 0 ? (
               <View style={styles.loaderContainer}>

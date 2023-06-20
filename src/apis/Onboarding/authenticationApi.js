@@ -53,6 +53,7 @@ import {postRequest, getRequest} from '../axiosClient';
 import {getRequestAuth, postRequestAuth, putRequestAuth, patchRequestAuth, deleteRequestAuth} from '../axiosClientAuth';
 import axios from 'axios';
 import { getResendEmail, getResendEmailFailure, getResendEmailSuccess } from './resendEmailSlice';
+import { getDashboardTabData ,getDashboardTabDataFailure,getDashboardTabDataSuccess} from './dashboardTabDataSlice';
 
 function UserException(message) {
   this.response;
@@ -147,6 +148,7 @@ function* fcmUploadApi(action) {
     yield put(uploadFcmTokenSuccess(response.data));
   } catch (error) {
     yield put(uploadFcmTokenFailure(error.response));
+    console.log('ERROORRRRrr',error.response)
   }
 }
 
@@ -223,6 +225,16 @@ function* getResendEmailApi(action){
     yield put(getResendEmailFailure(error.response));
   }
 }
+function* getDashboardTabDataApi(action){
+  try{
+    const response = yield call(()=>getRequestAuth(`tnibroapp/appscreener`,action.payload));
+    console.log('getDashboardTabDataSuccess----->>>>',response)
+    yield put(getDashboardTabDataSuccess(response.data));
+  }catch(error){
+    yield put (getDashboardTabDataFailure(error.response));
+    console.log('ERRORR----->>>>',error.response)
+  }
+}
 
 export default function* rootSaga() {
   yield all([
@@ -242,6 +254,7 @@ export default function* rootSaga() {
     takeLatest(editAlert, editAlertApi),
     takeLatest(verifyEmailOtp,verifyEmailOtpApi),
     takeLatest(getResendEmail,getResendEmailApi),
+    takeLatest(getDashboardTabData,getDashboardTabDataApi),
   ]);
 }
 

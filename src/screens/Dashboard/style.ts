@@ -72,6 +72,7 @@ const styles = StyleSheet.create({
     loaderContainer: {
         height: '100%',
         justifyContent: 'center',
+        alignItems: 'center'
     },
     danger: {
         color: 'red',

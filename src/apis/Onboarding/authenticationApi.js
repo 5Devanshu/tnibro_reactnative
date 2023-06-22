@@ -9,12 +9,12 @@ import {
   getCountries,
   getCountriesSuccess,
   getCountriesFailure,
-  getTabsData,
-  getTabsDataSuccess,
-  getTabsDataFailure,
-  getTabClickData,
-  getTabClickDataSuccess,
-  getTabClickFailure,
+  // getTabsData,
+  // getTabsDataSuccess,
+  // getTabsDataFailure,
+  // getTabClickData,
+  // getTabClickDataSuccess,
+  // getTabClickFailure,
   verifyOtp,
   verifyOtpSuccess,
   verifyOtpFailure,
@@ -54,6 +54,8 @@ import {getRequestAuth, postRequestAuth, putRequestAuth, patchRequestAuth, delet
 import axios from 'axios';
 import { getResendEmail, getResendEmailFailure, getResendEmailSuccess } from './resendEmailSlice';
 import { getDashboardTabData ,getDashboardTabDataFailure,getDashboardTabDataSuccess} from './dashboardTabDataSlice';
+import { API_ENDPOINTS } from '../../Constants/enums/apiEnum';
+import { dashboardScreener,dashboardScreenerFailure,dashboardScreenerSuccess } from './dashboardScreenerSlice';
 
 function UserException(message) {
   this.response;
@@ -119,25 +121,28 @@ function* countriesListApi(action) {
   }
 }
 
-function* tabListApi(action) {
-  try {
-    const response = yield call(() => getRequestAuth('tnibroapp/publish_screener?publish=True'));
-    yield put(getTabsDataSuccess(response.data));
-  } catch (error) {
-    yield put(getTabsDataFailure(error));
-  }
-}
+// function* tabListApi(action) {    /////no use
+//   try {
+//     const response = yield call(() => getRequestAuth('tnibroapp/publish_screener?publish=True'));
+//     console.log('respoz_redkfjl',response)
+//     // yield put(getTabsDataSuccess(response.data));
+//   } catch (error) {
+//     // yield put(getTabsDataFailure(error));
+//   }
+// }
 
-function* tabClickApi(action) {
-  let id = action.payload.id;
-  let segment = action.payload.segment;
-  try {
-    const response = yield call(() => getRequestAuth(`tnibroapp/scanner?id=${id}&segment=${segment}`));
-    yield put(getTabClickDataSuccess(response.data));
-  } catch (error) {
-    yield put(getTabClickFailure(error.response));
-  }
-}
+// function* tabClickApi(action) {   //// no use
+//   let id = action.payload.id;
+//   let segment = action.payload.segment;
+//   try {
+//     const response = yield call(() => getRequestAuth(`tnibroapp/scanner?id=${id}&segment=${segment}`));
+//     console.log('respoz_000000000000jl',response)
+
+//     // yield put(getTabClickDataSuccess(response.data));
+//   } catch (error) {
+//     // yield put(getTabClickFailure(error.response));
+//   }
+// }
 
 function* fcmUploadApi(action) {
   let id = action.payload.userId;
@@ -227,12 +232,22 @@ function* getResendEmailApi(action){
 }
 function* getDashboardTabDataApi(action){
   try{
-    const response = yield call(()=>getRequestAuth(`tnibroapp/appscreener`,action.payload));
+    const response = yield call(()=>getRequestAuth(API_ENDPOINTS.TnibroAppScreener,action.payload));
     console.log('getDashboardTabDataSuccess----->>>>',response)
     yield put(getDashboardTabDataSuccess(response.data));
   }catch(error){
     yield put (getDashboardTabDataFailure(error.response));
     console.log('ERRORR----->>>>',error.response)
+  }
+}
+function* dashboardScreenerApi(action){
+  try{
+    const response = yield call(()=>postRequest(API_ENDPOINTS.TnibroApp_Screener,action.payload));
+    console.log('RESPONSE_SCREENER',response);
+    yield put(dashboardScreenerSuccess(response));
+  }catch(error){
+    yield put(dashboardScreenerFailure(error.response));
+    console.log('ERORRR_SCREENER----->',error.response);
   }
 }
 
@@ -241,8 +256,8 @@ export default function* rootSaga() {
     takeLatest(login, loginAPI),
     takeLatest(signUp, signUpAPI),
     takeLatest(getCountries, countriesListApi),
-    takeLatest(getTabsData, tabListApi),
-    takeLatest(getTabClickData, tabClickApi),
+    // takeLatest(getTabsData, tabListApi),
+    // takeLatest(getTabClickData, tabClickApi),
     takeLatest(verifyOtp, verifyOtpApi),
     takeLatest(loginWithPhone, loginWithPhoneAPI),
     takeLatest(uploadFcmToken, fcmUploadApi),
@@ -255,6 +270,7 @@ export default function* rootSaga() {
     takeLatest(verifyEmailOtp,verifyEmailOtpApi),
     takeLatest(getResendEmail,getResendEmailApi),
     takeLatest(getDashboardTabData,getDashboardTabDataApi),
+    takeLatest(dashboardScreener,dashboardScreenerApi),
   ]);
 }
 

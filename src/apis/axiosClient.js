@@ -1,9 +1,15 @@
 import axios from 'axios';
 import {API_CONSTANTS as constants} from '../constants';
+import store from '../store/store';
+
+const token = store.getState().authentication.isAccessToken;
+
+
 
 const axiosClient = axios.create();
 
 axiosClient.defaults.baseURL = constants.HOST_URL;
+axiosClient.defaults.headers.common['Authorization'] = `Bearer ${token}`;
 
 axiosClient.defaults.withCredentials = true;
 

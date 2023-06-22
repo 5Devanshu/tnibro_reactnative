@@ -1,3 +1,5 @@
 export enum API_ENDPOINTS {
-    // getAllProducts = '/products',
-  }
+  TnibroAppScreener = 'tnibroapp/appscreener',
+  TnibroApp_Screener = 'tnibroapp/appscreener',
+  
+}

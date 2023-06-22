@@ -20,11 +20,11 @@ const resendEmailSlice = createSlice({
         getResendEmailSuccess(state, action) {
             state.isloader = false
             state.isResendEmailError = ''
-            state.isResendEmailSuccess = action.payload
+            state.isResendEmailSuccess = action?.payload
         },
         getResendEmailFailure(state, action) {
             state.isloader = false
-            state.isResendEmailError = action.payload
+            state.isResendEmailError = action?.payload
             state.isResendEmailSuccess = ''
         },
     }

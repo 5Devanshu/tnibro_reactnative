@@ -175,41 +175,41 @@ const authenticationSlice = createSlice({
       const {payload} = action;
       state.countrySelected = action.payload;
     },
-    getTabsData(state) {
-      state.loader = true;
-      state.isLoginError = '';
-    },
-    getTabsDataSuccess(state, action) {
-      const {payload} = action;
-      state.loader = false;
-      state.tabsData = payload.response || [];
-      state.isLoginError = '';
-    },
-    getTabsDataFailure(state, action) {
-      const {payload} = action;
-      state.loader = false;
-      state.isLoginError = '';
-    },
-    getTabClickData(state, action) {
-      state.loader = true;
-      state.isLoginError = '';
-      state.tabClickData = []
-      state.noTabClickData = false
-    },
-    getTabClickDataSuccess(state, action) {
-      const {payload} = action;
-      state.loader = false;
-      state.tabClickData = payload.response;
-      if (payload.response.length == 0) {
-        state.noTabClickData = true
-      }
-      state.isLoginError = '';
-    },
-    getTabClickFailure(state, action) {
-      const {payload} = action;
-      state.loader = false;
-      state.isTableDataFailure = payload.statusText;
-    },
+    // getTabsData(state) {
+    //   state.loader = true;
+    //   state.isLoginError = '';
+    // },
+    // getTabsDataSuccess(state, action) {
+    //   const {payload} = action;
+    //   state.loader = false;
+    //   state.tabsData = payload.response || [];
+    //   state.isLoginError = '';
+    // },
+    // getTabsDataFailure(state, action) {
+    //   const {payload} = action;
+    //   state.loader = false;
+    //   state.isLoginError = '';
+    // },
+    // getTabClickData(state, action) {
+    //   state.loader = true;
+    //   state.isLoginError = '';
+    //   state.tabClickData = []
+    //   state.noTabClickData = false
+    // },
+    // getTabClickDataSuccess(state, action) {
+    //   const {payload} = action;
+    //   state.loader = false;
+    //   state.tabClickData = payload.response;
+    //   if (payload.response.length == 0) {
+    //     state.noTabClickData = true
+    //   }
+    //   state.isLoginError = '';
+    // },
+    // getTabClickFailure(state, action) {
+    //   const {payload} = action;
+    //   state.loader = false;
+    //   state.isTableDataFailure = payload.statusText;
+    // },
     uploadFcmToken(state, action) {
       state.isLoadingFcmToken = true
     },
@@ -714,12 +714,12 @@ export const {
   getCountriesSuccess,
   getCountriesFailure,
   saveGlobalData,
-  getTabsData,
-  getTabsDataSuccess,
-  getTabsDataFailure,
-  getTabClickData,
-  getTabClickDataSuccess,
-  getTabClickFailure,
+  // getTabsData,
+  // getTabsDataSuccess,
+  // getTabsDataFailure,
+  // getTabClickData,
+  // getTabClickDataSuccess,
+  // getTabClickFailure,
   sortData,
   setInternalToken,
   verifyOtp,

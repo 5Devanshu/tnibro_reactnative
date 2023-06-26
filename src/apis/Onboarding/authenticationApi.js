@@ -233,21 +233,17 @@ function* getResendEmailApi(action){
 function* getDashboardTabDataApi(action){
   try{
     const response = yield call(()=>getRequestAuth(API_ENDPOINTS.TnibroAppScreener,action.payload));
-    console.log('getDashboardTabDataSuccess----->>>>',response)
     yield put(getDashboardTabDataSuccess(response.data));
   }catch(error){
     yield put (getDashboardTabDataFailure(error.response));
-    console.log('ERRORR----->>>>',error.response)
   }
 }
 function* dashboardScreenerApi(action){
   try{
-    const response = yield call(()=>postRequest(API_ENDPOINTS.TnibroApp_Screener,action.payload));
-    console.log('RESPONSE_SCREENER',response);
+    const response = yield call(()=>postRequestAuth(API_ENDPOINTS.TnibroApp_Screener,action.payload));
     yield put(dashboardScreenerSuccess(response));
   }catch(error){
     yield put(dashboardScreenerFailure(error.response));
-    console.log('ERORRR_SCREENER----->',error.response);
   }
 }
 

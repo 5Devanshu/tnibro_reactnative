@@ -12,48 +12,49 @@ import {
   BackHandler,
 } from 'react-native';
 import TableComponent from './TableComponent';
-import { useSelector, useDispatch } from 'react-redux';
-import {
-  uploadFcmToken,
-  getAlert,
-} from '../../apis/Onboarding/authenticationSlice';
-import { dashboardScreener } from '../../apis/Onboarding/dashboardScreenerSlice';
-import { getDashboardTabData } from '../../apis/Onboarding/dashboardTabDataSlice';
+import {useSelector, useDispatch} from 'react-redux';
+import {uploadFcmToken, getAlert} from '../../apis/Onboarding/authenticationSlice';
+import {dashboardScreener} from '../../apis/Onboarding/dashboardScreenerSlice';
+import {getDashboardTabData} from '../../apis/Onboarding/dashboardTabDataSlice';
 import Spinner from 'react-native-loading-spinner-overlay';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import styles from './style';
-import { CONSTANT_TEXT } from '../../Constants/enums/constantText';
-import { FixedValue } from '../../Constants/enums/numberEnum';
-import { GlobalStyleValues } from '../../Constants/enums/globalStyleEnum';
-import { COLORS } from '../../Constants/enums/colorsEnum';
+import {CONSTANT_TEXT} from '../../Constants/enums/constantText';
+import {FixedValue} from '../../Constants/enums/numberEnum';
+import {GlobalStyleValues} from '../../Constants/enums/globalStyleEnum';
+import {COLORS} from '../../Constants/enums/colorsEnum';
 import DropdownComnComponent from '../../Components/DropdownComponent/DropdownComponent';
 import IMAGES from '../../Constants/enums/ImagesEnum';
+import SwitchToggle from 'react-native-switch-toggle';
 
 interface Data {
-  segment: string;
-  sector: string;
-  timeframe: string;
+  segment?: string;
+  sector?: string;
+  timeframe?: string;
+}
+interface DropdownItem {
+  label1: string;
+  value: string;
 }
 const Dashboard: React.FC<any> = (props: any) => {
-
   const authenticationData = useSelector((state: any) => state.authentication);
   const dashboardTabData = useSelector((state: any) => state.dashboardTabData);
-  const isDashboardTabData = useSelector((state: any) => state.dashboardscreener)
-  const {
-    userData,
-    isFcmUploadSuccess,
-    fcmToken,
-  } = authenticationData;
-  const { isDashboardTabDataError, isDashboardTabDataSuccess } = dashboardTabData;
-  const { isdashboardScreenerSuccess, } = isDashboardTabData;
-  const { height } = Dimensions.get('window');
+  const isDashboardTabData = useSelector((state: any) => state.dashboardscreener);
+  const {userData, isFcmUploadSuccess, fcmToken} = authenticationData;
+  const {isDashboardTabDataError, isDashboardTabDataSuccess} = dashboardTabData;
+  const {isdashboardScreenerSuccess, isTableDataFailure, noTabClickData} = isDashboardTabData;
+  const {height} = Dimensions.get('window');
   const dispatch = useDispatch();
 
   const [data, setData] = useState<Data>({
     segment: 'cash',
     sector: 'all',
-    timeframe: '1-d'
-  })
+    timeframe: '1-d',
+  });
+  const [isAutoRefreshEnabled, setAutoRefreshEnabled] = useState(false);
+  const handleToggle = () => {
+    setAutoRefreshEnabled(!isAutoRefreshEnabled);
+  };
 
   useEffect(() => {
     dispatch(getDashboardTabData());
@@ -68,9 +69,7 @@ const Dashboard: React.FC<any> = (props: any) => {
           FCM_token: fcmToken?.token,
         }),
       );
-      dispatch(
-        getAlert({ userId: userid }),
-      );
+      dispatch(getAlert({userId: userid}));
     }
   };
 
@@ -82,7 +81,7 @@ const Dashboard: React.FC<any> = (props: any) => {
           onPress: () => null,
           style: 'cancel',
         },
-        { text: 'YES', onPress: () => BackHandler.exitApp() },
+        {text: 'YES', onPress: () => BackHandler.exitApp()},
       ]);
       return true;
     };
@@ -110,97 +109,114 @@ const Dashboard: React.FC<any> = (props: any) => {
   }, [userData]);
 
   useEffect(() => {
-    dispatch(
-      dashboardScreener({
-        segment: data?.segment,
-        sector: data?.sector,
-        timeframe: data?.timeframe,
-      })
-    )
-  }, [data])
+    if (isDashboardTabDataSuccess?.status == 'success') {
+      dispatch(
+        dashboardScreener({
+          segment: data?.segment,
+          sector: data?.sector,
+          timeframe: data?.timeframe,
+        }),
+      );
+    }
+  }, [data, isDashboardTabDataSuccess]);
 
-  // console.log(data)
+  useEffect(() => {
+    if (isAutoRefreshEnabled) {
+      const interval = setInterval(() => {
+        dispatch(
+          dashboardScreener({
+            segment: data?.segment,
+            sector: data?.sector,
+            timeframe: data?.timeframe,
+          }),
+        );
+      }, 60000);
+      return () => clearInterval(interval);
+    }
+  }, [isAutoRefreshEnabled, data]);
+
   const handleClickItem = (type: keyof Data, value: string) => {
     setData(currentState => {
-      return { ...currentState, [type]: value }
-    })
-  }
+      return {...currentState, [type]: value};
+    });
+  };
   return (
     <AppLayout title={CONSTANT_TEXT.DASHBOARD} onBackPress={handleGoBack} isDashboard>
-
-      {<View style={{ backgroundColor: '#fff', paddingHorizontal: 10, flex: 1 }}>
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+      <View style={{backgroundColor: '#fff', paddingHorizontal: 10, flex: 1}}>
+        <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
           <DropdownComnComponent
-            title='segment'
+            title="segment"
             data={isDashboardTabDataSuccess?.response?.segment}
-            defaultValue='cash'
-            onSelect={(segment: string) => {
-              handleClickItem("segment", segment?.value as string);
+            defaultValue="cash"
+            height={300}
+            onSelect={(segment: DropdownItem) => {
+              handleClickItem('segment', segment?.value);
             }}
           />
           <DropdownComnComponent
-            title='sector'
+            title="sector"
+            height={600}
             data={isDashboardTabDataSuccess?.response?.sector}
-            defaultValue='all'
-            onSelect={(sector: object) => { handleClickItem("sector", sector?.value) }}
+            defaultValue="all"
+            onSelect={(sector: DropdownItem) => {
+              handleClickItem('sector', sector?.value);
+            }}
           />
         </View>
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+        <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
           <DropdownComnComponent
-            title='timeframe'
+            title="timeframe"
             data={isDashboardTabDataSuccess?.response?.timeframe}
-            defaultValue='1-d'
-            onSelect={(timeframe: object) => { handleClickItem("timeframe", timeframe?.value) }}
+            defaultValue="1-d"
+            height={300}
+            onSelect={(timeframe: DropdownItem) => {
+              handleClickItem('timeframe', timeframe?.value);
+            }}
           />
-          <View style={{
-            borderRadius: FixedValue.CONSTANT_VALUE_10,
-            margin: FixedValue.CONSTANT_VALUE_5,
-            backgroundColor: COLORS.green,
-            alignSelf: GlobalStyleValues.CENTER,
-            marginTop: FixedValue.CONSTANT_VALUE_20,
-            flexDirection: GlobalStyleValues.ROW,
-            alignItems: GlobalStyleValues.CENTER,
-            padding: FixedValue.CONSTANT_VALUE_3,
-          }}
-          >
-            <Text>auto Refresh</Text>
-            <View style={{ height: 20, width: 20, backgroundColor: 'white', borderRadius: 10 }} />
+          <View style={{alignSelf: GlobalStyleValues.CENTER}}>
+            <Text style={{color: COLORS.Black}}>
+              {CONSTANT_TEXT.AUTO_REFRESH} {isAutoRefreshEnabled ? 'On' : 'Off'}
+            </Text>
+            <SwitchToggle
+              switchOn={isAutoRefreshEnabled}
+              onPress={handleToggle}
+              circleColorOn="white"
+              circleColorOff="white"
+              backgroundColorOn="green"
+              backgroundColorOff="lightgray"
+              containerStyle={{
+                width: 60,
+                height: 30,
+                borderRadius: 25,
+                padding: 5,
+              }}
+              circleStyle={{
+                width: 20,
+                height: 20,
+                borderRadius: 10,
+              }}
+            />
           </View>
         </View>
-        <View style={[styles.tableBox, { height: (height * 80.5) / 100 }]}>
-
-          {/* {tabClickData.length === 0 ? (
+        <View style={[styles.tableBox, {height: (height * 80.5) / 100}]}>
+          {isdashboardScreenerSuccess.length === 0 ? (
             <View style={styles.loaderContainer}>
-              {isTableDataFailure 
-                ? (
-                     <Text style={styles.danger}>{isTableDataFailure}</Text>
-                     ) : noTabClickData ? (
-                      <View style={{ width: '100%', alignItems: 'center' }}>
-                       <Image
-                         alt=""
-                       resizeMode="contain"
-                       style={styles.rightIcon}
-                        source={require('../../assets/alert.png')}
-                       />
-                       <Text style={styles.noDataLabel}>{CONSTANT_TEXT.NO_DATA_FOUNG}</Text>
-                     </View>
-                   ) : (
-                    <ActivityIndicator size={CONSTANT_TEXT.LARGE} color="blue" />
-                        )
-              }
+              {isTableDataFailure ? (
+                <Text style={styles.danger}>{isTableDataFailure}</Text>
+              ) : noTabClickData ? (
+                <View style={{width: '100%', alignItems: 'center'}}>
+                  <Image source={IMAGES.Alert} style={styles.rightIcon} resizeMode="contain" />
+                  <Text style={styles.noDataLabel}>{CONSTANT_TEXT.NO_DATA_FOUNG}</Text>
+                </View>
+              ) : (
+                <ActivityIndicator size={CONSTANT_TEXT.LARGE} color="blue" />
+              )}
             </View>
           ) : (
             <TableComponent />
-          )} */}
-
-          {isdashboardScreenerSuccess.length === 0 ? (
-            <View style={styles.loaderContainer}>
-              <Image source={IMAGES.Alert} style={styles.rightIcon} resizeMode='contain' />
-              <Text style={styles.noDataLabel}>{CONSTANT_TEXT.NO_DATA_FOUNG}</Text>
-            </View>
-          ) : (<TableComponent />)}
+          )}
         </View>
-      </View>}
+      </View>
     </AppLayout>
   );
 };

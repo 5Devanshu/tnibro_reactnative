@@ -2,9 +2,10 @@ import React, { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { Dropdown } from 'react-native-element-dropdown';
 import styles from './style';
+import { COLORS } from '../../Constants/enums/colorsEnum';
 
 const DropdownComnComponent = (props: any) => {
-    const { title, data = [], onSelect, defaultValue = '' } = props
+    const { title, data = [], onSelect, defaultValue = '', height } = props
 
     const [value, setValue] = useState(defaultValue || '');
     const [isFocus, setIsFocus] = useState(false);
@@ -27,11 +28,14 @@ const DropdownComnComponent = (props: any) => {
                 style={[styles.dropdown, isFocus && { borderColor: 'blue' }]}
                 placeholderStyle={styles.placeholderStyle}
                 selectedTextStyle={styles.selectedTextStyle}
+                itemTextStyle={{color:COLORS.Black}}
+                autoScroll={false}
                 inputSearchStyle={styles.inputSearchStyle}
                 iconStyle={styles.iconStyle}
+                iconColor='black'
                 data={data}
                 search
-                maxHeight={300}
+                maxHeight={height}
                 labelField="label"
                 valueField="value"
                 placeholder={!isFocus ? 'Select items' : '...'}

@@ -51,11 +51,9 @@ export default function TableComponent() {
   const authenticationData = useSelector((state: any) => state.authentication);
   const isDashboardTabData = useSelector((state: any) => state.dashboardscreener)
   const { isdashboardScreenerSuccess, } = isDashboardTabData;
-  // console.log('isdashboardScreenerSuccess---',isdashboardScreenerSuccess)
 
   const { isGetAlertSuccess, isdeleteAlertSuccess} = authenticationData;
- const tabClickData = isdashboardScreenerSuccess;
- console.log('tabclickData======',tabClickData);
+  const tabClickData = isdashboardScreenerSuccess;
   const stockTable = {
     tableHead: [
       {
@@ -301,7 +299,7 @@ export default function TableComponent() {
       return (
         <>
           <Text style={[styles.text, {textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center'}]}>
-            {volObject?.volume_pcnt.toString()}
+            {volObject?.volume_pcnt?.toString()}
           </Text>
         </>
       );
@@ -310,7 +308,7 @@ export default function TableComponent() {
       return (
         <>
           <Text style={[styles.text, {textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center'}]}>
-            {volObject.volume.toString()}
+            {volObject?.volume?.toString()}
           </Text>
         </>
       );

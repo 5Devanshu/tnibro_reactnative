@@ -36,4 +36,8 @@ export enum CONSTANT_TEXT {
   ALREADY_HAVE_ACCOUNT = 'Already have an account?',
   SIGN_IN_HERE = ' Sign in Here',
   AUTO_REFRESH = 'Auto Refresh:',
+  DAYS_AGO = ' days ago',
+  DAY_AGO = ' day ago',
+  BLANK_FIELD = '---',
+
 }

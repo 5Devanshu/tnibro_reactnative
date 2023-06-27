@@ -7,6 +7,9 @@ import Spinner from 'react-native-loading-spinner-overlay';
 import {useDispatch} from 'react-redux';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import PriceAlertPopup from '../../Components/PriceAlertModal';
+import { COLORS } from '../../Constants/enums/colorsEnum';
+import IMAGES from '../../Constants/enums/ImagesEnum';
+import { CONSTANT_TEXT } from '../../Constants/enums/constantText';
 
 const borderColor = '#C1C0B9';
 
@@ -81,11 +84,11 @@ export default function TableComponent() {
         col: 'vol_pct',
       },
       {
-        label: '7 days Total \n Volume %',
+        label: '7 days Avg \n Volume %',
         col: 'seven_days_vol_total',
       },
       {
-        label: '7 days Avg \n Volume %',
+        label: '10 days Avg \n Volume %',
         col: 'seven_days_avg_vol',
       },
       {
@@ -249,7 +252,7 @@ export default function TableComponent() {
           <Text style={[styles.text, {textAlign: 'right'}]}></Text>
           {rowData[item]?.buyprice ? (
             <>
-              <Text style={[styles.text, {textAlign: 'right'}]}>
+              <Text style={[styles.text, {textAlign: 'right',color:COLORS.Binance_green}]}>
                 {rowData[item]?.buyprice || '---'}
               </Text>
               <Text style={[styles.text, {textAlign: 'right'}]}>{rowData[item]?.date}</Text>
@@ -263,7 +266,7 @@ export default function TableComponent() {
           <Text style={[styles.text, {textAlign: 'right'}]}></Text>
           {rowData[item]?.sellprice ? (
             <>
-              <Text style={[styles.text, {textAlign: 'right'}]}>
+              <Text style={[styles.text, {textAlign: 'right',color:COLORS.Binance_red}]}>
                 {rowData[item]?.sellprice || '---'}
               </Text>
               <Text style={[styles.text, {textAlign: 'right'}]}>{rowData[item]?.date}</Text>
@@ -277,29 +280,51 @@ export default function TableComponent() {
           <Text style={[styles.text, {textAlign: 'right'}]}>
             {rowData[item]?.high || rowData[item]?.low}
           </Text>
+          <View style={{flexDirection:'row',justifyContent:'flex-end'}}>
+              <Image 
+                 source={ rowData[item]?.color === 'red' ? IMAGES.Down_Arrow : IMAGES.Up_Arrow }
+                 style={[
+                  styles.ArrowIcon,
+                  {tintColor: rowData[item]?.color},
+                       ]}
+              />
           <Text
             style={[
               styles.text,
-              {
-                textAlign: 'right',
-                color: '#fff',
-                borderRadius: 7,
-                paddingRight: 5,
-                paddingVertical: 5,
-                backgroundColor: rowData[item]?.color,
-              },
-            ]}>
+              { textAlign: 'right',color: COLORS.Binance_green },]}>
             {rowData[item]?.pct}
           </Text>
-          <Text style={[styles.text, {textAlign: 'right'}]}>{rowData[item]?.date}</Text>
+          </View>
         </>
       );
-    } else if (rowIndex === 6) {
+    } else if(rowIndex === 4){
+      return(
+        <>
+        <Text style={[styles.text, {textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center',
+            color: rowData?.pChange >= 0 ? COLORS.Binance_green : COLORS.Binance_red
+            }]}>
+          {rowData?.pChange || '---'}{rowData?.pChange && '%'}</Text>
+        </>
+      );
+    }else if(rowIndex === 5){
+      return(
+        <>
+        <Text style={[styles.text,]}>{rowData?.volume}</Text>
+        <Text style={[styles.text, {textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center',
+            color: rowData?.pvolumeChange >= 0 ? COLORS.Binance_green : COLORS.Binance_red
+            }]}>
+          {rowData?.pvolumeChange || '---'}{rowData?.pvolumeChange && '%'}</Text>
+        </>
+      );
+    }else if (rowIndex === 6) {
       let volObject = JSON.parse(rowData[item]);
       return (
         <>
-          <Text style={[styles.text, {textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center'}]}>
-            {volObject?.volume_pcnt?.toString()}
+        <Text style={[styles.text,]}>{volObject?.volume}</Text>
+          <Text style={[styles.text, {textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center',
+            color: volObject?.volume_pcnt >= 0 ? COLORS.Binance_green : COLORS.Binance_red
+            }]}>
+            {volObject?.volume_pcnt?.toString() || '---'}{volObject?.volume_pcnt && "%"}
           </Text>
         </>
       );
@@ -307,18 +332,43 @@ export default function TableComponent() {
       let volObject = JSON.parse(rowData[item]);
       return (
         <>
-          <Text style={[styles.text, {textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center'}]}>
-            {volObject?.volume?.toString()}
+          <Text style={[styles.text,]}>{rowData?.ten_days_avgVolume}</Text>
+          <Text style={[styles.text, {textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center',
+          color: rowData?.ten_days_avg_pChange >= 0 ? COLORS.Binance_green : COLORS.Binance_red
+        }]}>
+            {rowData?.ten_days_avg_pChange ||  CONSTANT_TEXT.BLANK_FIELD }{rowData?.ten_days_avg_pChange && "%"}
           </Text>
         </>
       );
-    } else if (rowIndex === 15) {
+    } else if(rowIndex === 8){
+      return(
+        <>
+        <Text style={[styles.text, {textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center'}]}>
+          {rowData?.volume_greatest}{rowData?.volume_greatest > 0 ? CONSTANT_TEXT.DAYS_AGO : CONSTANT_TEXT.DAY_AGO}
+          </Text>
+        </>
+      )
+    } else if(rowIndex === 11){
+      return(
+        <>
+        <Text style={[styles.text, ]}>
+         {rowData?.open}
+         </Text>
+         <Text style={[styles.text,
+          {color: rowData?.open_gap_pcnt >= 0 ? COLORS.Binance_green : COLORS.Binance_red} 
+          ]}>{rowData?.open_gap_pcnt}{'%'}</Text>
+         
+      </>
+        )
+    }else if (rowIndex === 15) {
       let temp = JSON.parse(rowData[item]);
       return (
         <>
           <Text style={[styles.text, {textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center'}]}>
-            {temp?.year_high || '---'}
+            {temp?.year_high ||  CONSTANT_TEXT.BLANK_FIELD }
           </Text>
+          <Text style={[styles.text]}>{temp?.year_high_gap_pcnt ||  CONSTANT_TEXT.BLANK_FIELD }{temp?.year_high_gap_pcnt &&'%'}</Text>
+          <Text style={[styles.text]}>{temp?.year_high_day_ago }{temp?.year_high_day_ago >= 0 ? CONSTANT_TEXT.DAYS_AGO : CONSTANT_TEXT.BLANK_FIELD}</Text>
         </>
       );
     } else if (rowIndex === 16) {
@@ -328,6 +378,9 @@ export default function TableComponent() {
           <Text style={[styles.text, {textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center'}]}>
             {temp?.year_low || '---'}
           </Text>
+          <Text style={[styles.text]}>{temp?.year_low_gap_pcnt ||  CONSTANT_TEXT.BLANK_FIELD }{temp?.year_low_gap_pcnt &&'%'}</Text>
+          <Text style={[styles.text]}>{temp?.year_low_day_ago }{temp?.year_low_day_ago >= 0 ? CONSTANT_TEXT.DAYS_AGO : CONSTANT_TEXT.BLANK_FIELD}</Text>
+        
         </>
       );
     } else {
@@ -667,5 +720,10 @@ const styles = StyleSheet.create({
   alertIcon: {
     width: 20,
     height: 20,
+  },
+  ArrowIcon: {
+    width: 10,
+    height: 10,
+    marginHorizontal: 5,
   },
 });

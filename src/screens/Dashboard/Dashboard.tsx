@@ -155,7 +155,7 @@ const Dashboard: React.FC<any> = (props: any) => {
           />
           <DropdownComnComponent
             title="sector"
-            height={600}
+            height={550}
             data={isDashboardTabDataSuccess?.response?.sector}
             defaultValue="all"
             onSelect={(sector: DropdownItem) => {

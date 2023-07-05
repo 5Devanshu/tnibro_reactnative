@@ -1,5 +1,5 @@
 import AppLayout from '../../Components/AppLayout';
-import React, { useState, useEffect } from 'react';
+import React, {useState, useEffect} from 'react';
 import {
   View,
   ScrollView,
@@ -42,7 +42,8 @@ const Dashboard: React.FC<any> = (props: any) => {
   const isDashboardTabData = useSelector((state: any) => state.dashboardscreener);
   const {userData, isFcmUploadSuccess, fcmToken} = authenticationData;
   const {isDashboardTabDataError, isDashboardTabDataSuccess} = dashboardTabData;
-  const {isdashboardScreenerSuccess, isTableDataFailure, noTabClickData} = isDashboardTabData;
+  const {isdashboardScreenerSuccess, isTableDataFailure, noTabClickData, loader} =
+    isDashboardTabData;
   const {height} = Dimensions.get('window');
   const dispatch = useDispatch();
 
@@ -199,7 +200,7 @@ const Dashboard: React.FC<any> = (props: any) => {
           </View>
         </View>
         <View style={[styles.tableBox, {height: (height * 80.5) / 100}]}>
-          {isdashboardScreenerSuccess.length === 0 ? (
+          {loader ? (
             <View style={styles.loaderContainer}>
               {isTableDataFailure ? (
                 <Text style={styles.danger}>{isTableDataFailure}</Text>

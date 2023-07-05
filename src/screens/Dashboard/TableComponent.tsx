@@ -1,17 +1,26 @@
 import React, {useEffect, useRef, useState} from 'react';
-import {ScrollView, StyleSheet, View, Text, TouchableWithoutFeedback, Image} from 'react-native';
+import {
+  ScrollView,
+  StyleSheet,
+  View,
+  Text,
+  TouchableWithoutFeedback,
+  Image,
+  TouchableOpacity,
+} from 'react-native';
 import {Table} from 'react-native-table-component';
 import {useSelector} from 'react-redux';
 import {deleteAlert, getAlert} from '../../apis/Onboarding/authenticationSlice';
-import { sortData } from '../../apis/Onboarding/dashboardScreenerSlice';
+import {filterData, sortData} from '../../apis/Onboarding/dashboardScreenerSlice';
 import Spinner from 'react-native-loading-spinner-overlay';
 import {useDispatch} from 'react-redux';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import PriceAlertPopup from '../../Components/PriceAlertModal';
-import { COLORS } from '../../Constants/enums/colorsEnum';
+import {COLORS} from '../../Constants/enums/colorsEnum';
 import IMAGES from '../../Constants/enums/ImagesEnum';
-import { CONSTANT_TEXT } from '../../Constants/enums/constantText';
+import {CONSTANT_TEXT} from '../../Constants/enums/constantText';
 import moment from 'moment';
+import DropDownElement from './DropDownElement';
 
 const borderColor = '#C1C0B9';
 
@@ -54,12 +63,16 @@ export default function TableComponent() {
   const [defaultData, setDefaultData] = useState<any>(null);
   const [activePrice, setActivePrice] = useState<any>('');
   const authenticationData = useSelector((state: any) => state.authentication);
-  const isDashboardTabData = useSelector((state: any) => state.dashboardscreener)
-  const { isdashboardScreenerSuccess, } = isDashboardTabData;
+  const [candlestickPatterns, setCandlestickPatterns] = useState({
+    prev_pattern: 'all',
+    curr_pattern: 'all',
+  });
+  const isDashboardTabData = useSelector((state: any) => state.dashboardscreener);
+  const {isdashboardScreenerSuccess, isScreenerSaveData, newFilterDataLength} = isDashboardTabData;
 
-  const { isGetAlertSuccess, isdeleteAlertSuccess} = authenticationData;
+  const {isGetAlertSuccess, isdeleteAlertSuccess} = authenticationData;
 
-  //console.log('isdashboardScreenerSuccess',isdashboardScreenerSuccess)
+  console.log('isdashboardScreenerSuccess', isdashboardScreenerSuccess.length);
   const stockTable = {
     tableHead: [
       // {
@@ -67,8 +80,8 @@ export default function TableComponent() {
       //   col: 'buy_date',
       // },
       {
-        label: 'Buy/Sell',
-        col: 'sell_date',
+        label: 'All',
+        col: 'All',
       },
       {
         label: 'High/low \n %gain',
@@ -136,11 +149,11 @@ export default function TableComponent() {
   const dispatch = useDispatch();
 
   useEffect(() => {
-   if (isdeleteAlertSuccess === 'alert successfully deleted') {
-     updateAlerts()
-     setDefaultData(null)
-   }
-  }, [isdeleteAlertSuccess])
+    if (isdeleteAlertSuccess === 'alert successfully deleted') {
+      updateAlerts();
+      setDefaultData(null);
+    }
+  }, [isdeleteAlertSuccess]);
 
   useEffect(() => {
     if (isdashboardScreenerSuccess && isdashboardScreenerSuccess.length > 0) {
@@ -157,7 +170,7 @@ export default function TableComponent() {
     }
   }, [isdashboardScreenerSuccess]);
 
-  function formatDate(date :string):string{
+  function formatDate(date: string): string {
     return moment(date).format('MMMM D,YYYY');
   }
 
@@ -210,13 +223,13 @@ export default function TableComponent() {
           } else if (j === 2) {
             testArr.push(isdashboardScreenerSuccess[i][headers[j]].pct);
           } else if (j === 6) {
-            console.log('')
+            console.log('');
           } else if (j === 7) {
-            console.log('')
+            console.log('');
           } else if (j === 9 || j === 10) {
-            console.log('')
+            console.log('');
           } else if (j === 14) {
-            console.log('')
+            console.log('');
           } else if (j === 15) {
             let temp = JSON.parse(isdashboardScreenerSuccess[i][headers[j]]);
             testArr.push(temp?.year_low || '--');
@@ -232,8 +245,43 @@ export default function TableComponent() {
       console.log({error});
     }
   };
+  const candlestick_patterns_arr = [
+    {id: 0, label: 'select any', value: 'all'},
+    {id: 27, label: 'abandoned baby bullish', value: 'abandoned baby bullish'},
+    {id: 1, label: 'bearish', value: 'bearish'},
+    {id: 30, label: 'bearish doji', value: 'bearish doji'},
+    {id: 29, label: 'belt hold bullish', value: 'belt hold bullish'},
+    {id: 2, label: 'bullish', value: 'bullish'},
+    {id: 31, label: 'bullish doji', value: 'bullish doji'},
+    {id: 28, label: 'bullish doji star pattern', value: 'bullish doji star pattern'}, // not in new list
+    {id: 18, label: 'darkcloud ever pattern', value: 'darkcloud ever pattern'},
+    {id: 21, label: 'deliberation bearish', value: 'deliberation bearish'},
+    {id: 14, label: 'dojistar', value: 'dojistar'}, // not in new list
+    {id: 20, label: 'down', value: 'down'}, // not in new list
+    {id: 8, label: 'DragonFly Doji', value: 'DragonFly Doji'},
+    {id: 3, label: 'engulfing_bearish', value: 'engulfing_bearish'},
+    {id: 4, label: 'engulfing_bullish', value: 'engulfing_bullish'},
+    {id: 24, label: 'falling three method', value: 'falling three method'},
+    {id: 10, label: 'gravestone doji', value: 'gravestone doji'},
+    {id: 11, label: 'hammer', value: 'hammer'}, // not in new list
+    {id: 12, label: 'hanging man', value: 'hanging man'},
+    {id: 5, label: 'harami bearish', value: 'harami bearish'},
+    {id: 6, label: 'harami bullish', value: 'harami bullish'},
+    {id: 7, label: 'Inverted Hammer', value: 'Inverted Hammer'},
+    {id: 13, label: 'morning star', value: 'morning star'},
+    {id: 9, label: 'morning star doji', value: 'morning star doji'},
+    {id: 15, label: 'piercing pattern', value: 'piercing pattern'},
+    {id: 16, label: 'raindrop pattern', value: 'raindrop pattern'}, // not in new list
+    {id: 17, label: 'shooting star', value: 'shooting star'},
+    {id: 26, label: 'tri-star bullish', value: 'tri-star bullish'}, // not in new list
+    {id: 23, label: 'three inside down', value: 'three inside down'},
+    {id: 25, label: 'three outside down', value: 'three outside down'},
+    {id: 19, label: 'up', value: 'up'}, // not in new list
+    {id: 22, label: 'upside gap method', value: 'upside gap method'}, // not in new list
+  ];
 
-  const handleSortColumn = (data: string) => {   
+  const handleSortColumn = (data: string) => {
+    console.log('DATA', data);
     if (!['prev_candlestick', 'curr_candlestick'].includes(data)) {
       setSorteeCol(data);
       if (sortDirection === 'asc') {
@@ -241,13 +289,35 @@ export default function TableComponent() {
       } else {
         setSortDirection('asc');
       }
-      dispatch(sortData({response: isdashboardScreenerSuccess, column: data, direction: sortDirection}));
+      dispatch(
+        sortData({
+          response: isdashboardScreenerSuccess,
+          column: data,
+          direction: sortDirection,
+          screenerData: isScreenerSaveData,
+        }),
+      );
     }
   };
+  const handleFilterColumn = (value: string, type: string) => {
+    setCandlestickPatterns(prevState => {
+      return {
+        ...prevState,
+        [type]: value.value,
+      };
+    });
 
+    dispatch(
+      filterData({
+        response: isScreenerSaveData,
+        // pattern: candlestickPatterns,
+        pattern: {...candlestickPatterns, [type]: value.value},
+      }),
+    );
+  };
   const handleAlertSubscribe = async (data: any) => {
-    const temp = isdashboardScreenerSuccess.findIndex((item: any) => item?.symbol === data[0])
-    await setActivePrice(isdashboardScreenerSuccess[temp]?.CMP)
+    const temp = isdashboardScreenerSuccess.findIndex((item: any) => item?.symbol === data[0]);
+    await setActivePrice(isdashboardScreenerSuccess[temp]?.CMP);
     setActiveSymbol(data);
     setShowPriceDialog(true);
   };
@@ -258,25 +328,33 @@ export default function TableComponent() {
         <>
           {rowData[item]?.buyprice ? (
             <>
-            <Text style={[styles.text, {textAlign: 'right',color:COLORS.Binance_green}]}>{rowData[item]?.recommendation}</Text>
-              <Text style={[styles.text, {textAlign: 'right',color:COLORS.Binance_green}]}>
+              <Text style={[styles.text, {textAlign: 'right', color: COLORS.Binance_green}]}>
+                {rowData[item]?.recommendation}
+              </Text>
+              <Text style={[styles.text, {textAlign: 'right', color: COLORS.Binance_green}]}>
                 {rowData[item]?.buyprice || '---'}
               </Text>
-              <Text style={[styles.text, {textAlign: 'right'}]}>{formatDate(rowData[item]?.date)}</Text>
-            </>
-          ) :  
-          <>
-          {rowData[item]?.sellprice ? (
-            <>
-            <Text style={[styles.text, {textAlign: 'right',color:COLORS.Binance_red}]}>{rowData[item]?.recommendation}</Text>
-              <Text style={[styles.text, {textAlign: 'right',color:COLORS.Binance_red}]}>
-                {rowData[item]?.sellprice || '---'}
+              <Text style={[styles.text, {textAlign: 'right'}]}>
+                {formatDate(rowData[item]?.date)}
               </Text>
-              <Text style={[styles.text, {textAlign: 'right'}]}>{formatDate(rowData[item]?.date)}</Text>
             </>
-          ) : null}
-        </>
-          }
+          ) : (
+            <>
+              {rowData[item]?.sellprice ? (
+                <>
+                  <Text style={[styles.text, {textAlign: 'right', color: COLORS.Binance_red}]}>
+                    {rowData[item]?.recommendation}
+                  </Text>
+                  <Text style={[styles.text, {textAlign: 'right', color: COLORS.Binance_red}]}>
+                    {rowData[item]?.sellprice || '---'}
+                  </Text>
+                  <Text style={[styles.text, {textAlign: 'right'}]}>
+                    {formatDate(rowData[item]?.date)}
+                  </Text>
+                </>
+              ) : null}
+            </>
+          )}
         </>
       );
     } else if (rowIndex === 1) {
@@ -285,51 +363,65 @@ export default function TableComponent() {
           <Text style={[styles.text, {textAlign: 'right'}]}>
             {rowData[item]?.high || rowData[item]?.low}
           </Text>
-          <View style={{flexDirection:'row',justifyContent:'flex-end'}}>
-              <Image 
-                 source={ rowData[item]?.color === 'red' ? IMAGES.Down_Arrow : IMAGES.Up_Arrow }
-                 style={[
-                  styles.ArrowIcon,
-                  {tintColor: rowData[item]?.color},
-                       ]}
-              />
-          <Text
-            style={[
-              styles.text,
-              { textAlign: 'right',color: COLORS.Binance_green },]}>
-            {rowData[item]?.pct}
-          </Text>
+          <View style={{flexDirection: 'row', justifyContent: 'flex-end'}}>
+            <Image
+              source={rowData[item]?.color === 'red' ? IMAGES.Down_Arrow : IMAGES.Up_Arrow}
+              style={[styles.ArrowIcon, {tintColor: rowData[item]?.color}]}
+            />
+            <Text style={[styles.text, {textAlign: 'right', color: COLORS.Binance_green}]}>
+              {rowData[item]?.pct}
+            </Text>
           </View>
         </>
       );
-    } else if(rowIndex === 3){
-      return(
+    } else if (rowIndex === 3) {
+      return (
         <>
-        <Text style={[styles.text, {textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center',
-            color: rowData?.pChange >= 0 ? COLORS.Binance_green : COLORS.Binance_red
-            }]}>
-          {rowData?.pChange || '---'}{rowData?.pChange && '%'}</Text>
+          <Text
+            style={[
+              styles.text,
+              {
+                textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center',
+                color: rowData?.pChange >= 0 ? COLORS.Binance_green : COLORS.Binance_red,
+              },
+            ]}>
+            {rowData?.pChange || '---'}
+            {rowData?.pChange && '%'}
+          </Text>
         </>
       );
-    }else if(rowIndex === 4){
-      return(
+    } else if (rowIndex === 4) {
+      return (
         <>
-        <Text style={[styles.text,]}>{rowData?.volume}</Text>
-        <Text style={[styles.text, {textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center',
-            color: rowData?.pvolumeChange >= 0 ? COLORS.Binance_green : COLORS.Binance_red
-            }]}>
-          {parseFloat(rowData?.pvolumeChange) || '---'}{rowData?.pvolumeChange && '%'}</Text>
+          <Text style={[styles.text]}>{rowData?.volume}</Text>
+          <Text
+            style={[
+              styles.text,
+              {
+                textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center',
+                color: rowData?.pvolumeChange >= 0 ? COLORS.Binance_green : COLORS.Binance_red,
+              },
+            ]}>
+            {parseFloat(rowData?.pvolumeChange) || '---'}
+            {rowData?.pvolumeChange && '%'}
+          </Text>
         </>
       );
-    }else if (rowIndex === 5) {
+    } else if (rowIndex === 5) {
       let volObject = JSON.parse(rowData[item]);
       return (
         <>
-        <Text style={[styles.text,]}>{volObject?.volume}</Text>
-          <Text style={[styles.text, {textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center',
-            color: volObject?.volume_pcnt >= 0 ? COLORS.Binance_green : COLORS.Binance_red
-            }]}>
-            {volObject?.volume_pcnt?.toString() || '---'}{volObject?.volume_pcnt && "%"}
+          <Text style={[styles.text]}>{volObject?.volume}</Text>
+          <Text
+            style={[
+              styles.text,
+              {
+                textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center',
+                color: volObject?.volume_pcnt >= 0 ? COLORS.Binance_green : COLORS.Binance_red,
+              },
+            ]}>
+            {volObject?.volume_pcnt?.toString() || '---'}
+            {volObject?.volume_pcnt && '%'}
           </Text>
         </>
       );
@@ -337,43 +429,59 @@ export default function TableComponent() {
       let volObject = JSON.parse(rowData[item]);
       return (
         <>
-          <Text style={[styles.text,]}>{rowData?.ten_days_avgVolume}</Text>
-          <Text style={[styles.text, {textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center',
-          color: rowData?.ten_days_avg_pChange >= 0 ? COLORS.Binance_green : COLORS.Binance_red
-        }]}>
-            {rowData?.ten_days_avg_pChange ||  CONSTANT_TEXT.BLANK_FIELD }{rowData?.ten_days_avg_pChange && "%"}
+          <Text style={[styles.text]}>{rowData?.ten_days_avgVolume}</Text>
+          <Text
+            style={[
+              styles.text,
+              {
+                textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center',
+                color:
+                  rowData?.ten_days_avg_pChange >= 0 ? COLORS.Binance_green : COLORS.Binance_red,
+              },
+            ]}>
+            {rowData?.ten_days_avg_pChange || CONSTANT_TEXT.BLANK_FIELD}
+            {rowData?.ten_days_avg_pChange && '%'}
           </Text>
         </>
       );
-    } else if(rowIndex === 7){
-      return(
+    } else if (rowIndex === 7) {
+      return (
         <>
-        <Text style={[styles.text, {textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center'}]}>
-          {rowData?.volume_greatest}{rowData?.volume_greatest > 0 ? CONSTANT_TEXT.DAYS_AGO : CONSTANT_TEXT.DAY_AGO}
+          <Text style={[styles.text, {textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center'}]}>
+            {rowData?.volume_greatest}
+            {rowData?.volume_greatest > 0 ? CONSTANT_TEXT.DAYS_AGO : CONSTANT_TEXT.DAY_AGO}
           </Text>
         </>
-      )
-    } else if(rowIndex === 10){
-      return(
+      );
+    } else if (rowIndex === 10) {
+      return (
         <>
-        <Text style={[styles.text, ]}>
-         {rowData?.open}
-         </Text>
-         <Text style={[styles.text,
-          {color: rowData?.open_gap_pcnt >= 0 ? COLORS.Binance_green : COLORS.Binance_red} 
-          ]}>{rowData?.open_gap_pcnt}{'%'}</Text>
-         
-      </>
-        )
-    }else if (rowIndex === 14) {
+          <Text style={[styles.text]}>{rowData?.open}</Text>
+          <Text
+            style={[
+              styles.text,
+              {color: rowData?.open_gap_pcnt >= 0 ? COLORS.Binance_green : COLORS.Binance_red},
+            ]}>
+            {rowData?.open_gap_pcnt}
+            {'%'}
+          </Text>
+        </>
+      );
+    } else if (rowIndex === 14) {
       let temp = JSON.parse(rowData[item]);
       return (
         <>
           <Text style={[styles.text, {textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center'}]}>
-            {temp?.year_high ||  CONSTANT_TEXT.BLANK_FIELD }
+            {temp?.year_high || CONSTANT_TEXT.BLANK_FIELD}
           </Text>
-          <Text style={[styles.text]}>{temp?.year_high_gap_pcnt ||  CONSTANT_TEXT.BLANK_FIELD }{temp?.year_high_gap_pcnt > 0 && '%'}</Text>
-          <Text style={[styles.text]}>{temp?.year_high_day_ago }{temp?.year_high_day_ago >= 0 ? CONSTANT_TEXT.DAYS_AGO : CONSTANT_TEXT.BLANK_FIELD}</Text>
+          <Text style={[styles.text]}>
+            {temp?.year_high_gap_pcnt || CONSTANT_TEXT.BLANK_FIELD}
+            {temp?.year_high_gap_pcnt > 0 && '%'}
+          </Text>
+          <Text style={[styles.text]}>
+            {temp?.year_high_day_ago}
+            {temp?.year_high_day_ago >= 0 ? CONSTANT_TEXT.DAYS_AGO : CONSTANT_TEXT.BLANK_FIELD}
+          </Text>
         </>
       );
     } else if (rowIndex === 15) {
@@ -383,14 +491,19 @@ export default function TableComponent() {
           <Text style={[styles.text, {textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center'}]}>
             {temp?.year_low || '---'}
           </Text>
-          <Text style={[styles.text]}>{temp?.year_low_gap_pcnt ||  CONSTANT_TEXT.BLANK_FIELD }{temp?.year_low_gap_pcnt &&'%'}</Text>
-          <Text style={[styles.text]}>{temp?.year_low_day_ago }{temp?.year_low_day_ago >= 0 ? CONSTANT_TEXT.DAYS_AGO : CONSTANT_TEXT.BLANK_FIELD}</Text>
-        
+          <Text style={[styles.text]}>
+            {temp?.year_low_gap_pcnt || CONSTANT_TEXT.BLANK_FIELD}
+            {temp?.year_low_gap_pcnt && '%'}
+          </Text>
+          <Text style={[styles.text]}>
+            {temp?.year_low_day_ago}
+            {temp?.year_low_day_ago >= 0 ? CONSTANT_TEXT.DAYS_AGO : CONSTANT_TEXT.BLANK_FIELD}
+          </Text>
         </>
       );
     } else {
       return (
-        <Text style={[styles.text, {textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center'}]}>
+        <Text style={[styles.text, {textAlign: [8, 9].includes(rowIndex) ? 'center' : 'center'}]}>
           {rowData[item]}
         </Text>
       );
@@ -403,36 +516,34 @@ export default function TableComponent() {
 
   const updateAlerts = () => {
     AsyncStorage.getItem('userId').then(userId => {
-      dispatch(
-        getAlert({userId}),
-      );    
+      dispatch(getAlert({userId}));
     });
-  }
+  };
 
   const handleAlertDelete = (symbol: any) => {
-    const alertIndex = isGetAlertSuccess.findIndex((item: any) => item.symbol === symbol[0])
+    const alertIndex = isGetAlertSuccess.findIndex((item: any) => item.symbol === symbol[0]);
     setActiveSymbol(symbol);
     if (alertIndex > -1) {
-      dispatch(deleteAlert({id: isGetAlertSuccess[alertIndex]?.id}))
+      dispatch(deleteAlert({id: isGetAlertSuccess[alertIndex]?.id}));
     }
-  }
+  };
 
-  const handleAlertEdit = async(symbol: any) => {
-    const alertIndex = isGetAlertSuccess.findIndex((item: any) => item.symbol === symbol[0])
+  const handleAlertEdit = async (symbol: any) => {
+    const alertIndex = isGetAlertSuccess.findIndex((item: any) => item.symbol === symbol[0]);
     setActiveSymbol(symbol);
     if (alertIndex > -1) {
-      await setDefaultData(isGetAlertSuccess[alertIndex])
+      await setDefaultData(isGetAlertSuccess[alertIndex]);
       setShowPriceDialog(true);
     }
-  }
+  };
 
   const isAlerted = (symbol: string[]) => {
-    const alertIndex = isGetAlertSuccess.findIndex((item: any) => item.symbol === symbol)
+    const alertIndex = isGetAlertSuccess.findIndex((item: any) => item.symbol === symbol);
     if (alertIndex > -1) {
-      return true
+      return true;
     }
-    return false
-  }
+    return false;
+  };
 
   return (
     <View style={styles.container}>
@@ -461,16 +572,15 @@ export default function TableComponent() {
               <TouchableWithoutFeedback onPress={() => handleSortColumn('symbol')}>
                 <View style={styles.blankCell}>
                   <Text style={{color: '#000', fontFamily: 'Montreal-Light'}}>Symbol</Text>
-                    <Image
-                      resizeMode="contain"
-                      style={[
-                        styles.sortIcon,
-                        {tintColor: '#000'},
-                      ]}
-                      source={
-                        sortDirection === 'asc' && sorteeCol === 'symbol' ? IMAGES.Down_Arrow  :  IMAGES.Up_Arrow 
-                      }
-                    />
+                  <Image
+                    resizeMode="contain"
+                    style={[styles.sortIcon, {tintColor: '#000'}]}
+                    source={
+                      sortDirection === 'asc' && sorteeCol === 'symbol'
+                        ? IMAGES.Down_Arrow
+                        : IMAGES.Up_Arrow
+                    }
+                  />
                 </View>
               </TouchableWithoutFeedback>
               {/* Left Container : scroll synced */}
@@ -479,61 +589,92 @@ export default function TableComponent() {
                 style={styles.mainScroll}
                 scrollEnabled={false}
                 showsVerticalScrollIndicator={false}>
-                <Table>
-                  {assetDict.map((rowData: any, index: number) => (
-                    <View
-                      key={index}
-                      style={[styles.row, {backgroundColor: index % 2 === 0 ? '#fff' : '#f5f5f5'}]}>
+                {isdashboardScreenerSuccess.length === 0 ? (
+                  <View style={{width: '100%', alignItems: 'center'}}>
+                    <Text style={styles.noDataLabel}>{''}</Text>
+                  </View>
+                ) : (
+                  <Table>
+                    {assetDict.map((rowData: any, index: number) => (
                       <View
+                        key={index}
                         style={[
-                          styles.cell,
-                          {
-                            width: 100,
-                            position: 'relative',
-                            flexDirection:'row'
-                          },
+                          styles.row,
+                          {backgroundColor: index % 2 === 0 ? '#fff' : '#f5f5f5'},
                         ]}>
-                        <Text style={[styles.text, {textAlign: 'left', marginLeft: 5, marginTop:30, flex: 1, flexWrap: 'wrap'}]}>{rowData[0]}</Text>
-                        <View style={{ position: 'absolute', bottom: 0, width: '85%', flexDirection:'row', justifyContent: 'flex-end', alignItems:'center', left:0}}>
-                          {
-                            isAlerted(rowData[0]) ?
-                            <View style={{ flexDirection:'row', alignItems:'center'}}>
-                              <TouchableWithoutFeedback onPress={() => handleAlertEdit(rowData)}>
+                        <View
+                          style={[
+                            styles.cell,
+                            {
+                              width: 100,
+                              position: 'relative',
+                              flexDirection: 'row',
+                            },
+                          ]}>
+                          <Text
+                            style={[
+                              styles.text,
+                              {
+                                textAlign: 'left',
+                                marginLeft: 5,
+                                marginTop: 30,
+                                flex: 1,
+                                flexWrap: 'wrap',
+                              },
+                            ]}>
+                            {rowData[0]}
+                          </Text>
+                          <View
+                            style={{
+                              position: 'absolute',
+                              bottom: 0,
+                              width: '85%',
+                              flexDirection: 'row',
+                              justifyContent: 'flex-end',
+                              alignItems: 'center',
+                              left: 0,
+                            }}>
+                            {isAlerted(rowData[0]) ? (
+                              <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                                <TouchableWithoutFeedback onPress={() => handleAlertEdit(rowData)}>
+                                  <Image
+                                    alt=""
+                                    resizeMode="contain"
+                                    style={[styles.alertIcon, {margin: 5, width: 25, height: 25}]}
+                                    source={require('../../assets/edit-notification.png')}
+                                  />
+                                </TouchableWithoutFeedback>
+                                <TouchableWithoutFeedback
+                                  onPress={() => handleAlertDelete(rowData)}>
+                                  <Image
+                                    alt=""
+                                    resizeMode="contain"
+                                    style={[styles.alertIcon, {margin: 5, tintColor: 'red'}]}
+                                    source={require('../../assets/kill-notification.png')}
+                                  />
+                                </TouchableWithoutFeedback>
+                              </View>
+                            ) : (
+                              <TouchableWithoutFeedback
+                                onPress={() => handleAlertSubscribe(rowData)}>
                                 <Image
                                   alt=""
                                   resizeMode="contain"
-                                  style={[styles.alertIcon, {margin: 5, width: 25, height: 25}]}
-                                  source={require('../../assets/edit-notification.png')}
+                                  style={[styles.alertIcon, {margin: 5}]}
+                                  source={
+                                    selectedSymbol === rowData[0]
+                                      ? require('../../assets/bell-ring.png')
+                                      : require('../../assets/bell.png')
+                                  }
                                 />
                               </TouchableWithoutFeedback>
-                              <TouchableWithoutFeedback onPress={() => handleAlertDelete(rowData)}>
-                                <Image
-                                  alt=""
-                                  resizeMode="contain"
-                                  style={[styles.alertIcon, {margin: 5, tintColor:'red'}]}
-                                  source={require('../../assets/kill-notification.png')}
-                                />
-                              </TouchableWithoutFeedback>
-                            </View>
-                            :
-                            <TouchableWithoutFeedback onPress={() => handleAlertSubscribe(rowData)}>
-                            <Image
-                              alt=""
-                              resizeMode="contain"
-                              style={[styles.alertIcon, {margin: 5}]}
-                              source={
-                                selectedSymbol === rowData[0]
-                                 ? require('../../assets/bell-ring.png')
-                                  : require('../../assets/bell.png')
-                              }
-                            />
-                          </TouchableWithoutFeedback>
-                          }
-                        </View>  
+                            )}
+                          </View>
+                        </View>
                       </View>
-                    </View>
-                  ))}
-                </Table>
+                    ))}
+                  </Table>
+                )}
               </ScrollView>
             </View>
             {/* Right Column */}
@@ -541,7 +682,7 @@ export default function TableComponent() {
               <ScrollView horizontal={true} bounces={false}>
                 {stocksDict.length > 0 ? (
                   <View>
-                 {/* Right Column Tabs -> sell/buy */}
+                    {/* Right Column Tabs -> sell/buy */}
                     <ScrollView horizontal>
                       {stockTable.tableHead.map((item, index) => (
                         <TouchableWithoutFeedback
@@ -557,27 +698,84 @@ export default function TableComponent() {
                                 borderTopRightRadius: item.label === '52 weeks low' ? 10 : 0,
                               },
                             ]}>
-                            <Text
-                              style={[
-                                styles.text,
-                                {
-                                  color: [0, 1, 2].includes(index) ? '#000' : '#000',
-                                  fontSize: 14,
-                                },
-                              ]}>
-                              {item.label}
-                            </Text>
-                            <Image
-                                alt=""
-                                resizeMode="contain"
+                            <View style={{flexDirection: 'row'}}>
+                              <Text
                                 style={[
-                                  styles.sortIcon,
-                                  {tintColor: [0, 1, 2].includes(index) ? '#000' : '#000'},
-                                ]}
-                                source={
-                                  sortDirection === 'asc' && sorteeCol=== item.col  ? IMAGES.Down_Arrow  :  IMAGES.Up_Arrow 
-                                }
-                              />
+                                  styles.text,
+                                  {
+                                    color: [0, 1, 2].includes(index) ? '#000' : '#000',
+                                    fontSize: 14,
+                                  },
+                                ]}>
+                                {item.label}
+                              </Text>
+
+                              {index == 0 && (
+                                <TouchableOpacity
+                                  onPress={() => handleSortColumn('sell_date')}
+                                  style={{
+                                    backgroundColor: COLORS.gray,
+                                    alignSelf: 'center',
+                                    padding: 2,
+                                    borderRadius: 5,
+                                    marginHorizontal: 5,
+                                  }}>
+                                  <Text>Sell</Text>
+                                </TouchableOpacity>
+                              )}
+
+                              {index == 0 && (
+                                <TouchableOpacity
+                                  onPress={() => handleSortColumn('buy_date')}
+                                  style={{
+                                    backgroundColor: COLORS.gray,
+                                    alignSelf: 'center',
+                                    padding: 2,
+                                    borderRadius: 5,
+                                  }}>
+                                  <Text>Buy</Text>
+                                </TouchableOpacity>
+                              )}
+                              {index !== 0 && index !== 8 && index !== 9 && (
+                                <Image
+                                  alt=""
+                                  resizeMode="contain"
+                                  style={[
+                                    styles.sortIcon,
+                                    // {tintColor: [0, 1, 2].includes(index) ? '#000' : '#000'},
+                                    {
+                                      tintColor:
+                                        sortDirection === 'asc' && sorteeCol === item.col
+                                          ? COLORS.Binance_red
+                                          : COLORS.Binance_green,
+                                    },
+                                  ]}
+                                  source={
+                                    sortDirection === 'asc' && sorteeCol === item.col
+                                      ? IMAGES.Down_Arrow
+                                      : IMAGES.Up_Arrow
+                                  }
+                                />
+                              )}
+                            </View>
+                            {index == 8 && (
+                              <View style={{width: '90%'}}>
+                                <DropDownElement
+                                  data={candlestick_patterns_arr}
+                                  //  height={300}
+                                  onSelect={value => handleFilterColumn(value, 'prev_pattern')}
+                                />
+                              </View>
+                            )}
+                            {index == 9 && (
+                              <View style={{width: '90%'}}>
+                                <DropDownElement
+                                  data={candlestick_patterns_arr}
+                                  // height={300}
+                                  onSelect={value => handleFilterColumn(value, 'curr_pattern')}
+                                />
+                              </View>
+                            )}
                           </View>
                         </TouchableWithoutFeedback>
                       ))}
@@ -591,33 +789,44 @@ export default function TableComponent() {
                         const {y} = e.nativeEvent.contentOffset;
                         leftRef.current?.scrollTo({y, animated: false});
                       }}>
-                      <Table>
-                        {isdashboardScreenerSuccess.map((rowData: any, index: number) => (
-                          <View
-                            key={`stockTab${index}`}
-                            style={[
-                              styles.row,
-                              {backgroundColor: index % 2 === 0 ? '#fff' : '#f5f5f5'},
-                            ]}>
-                            {tableHeaders.map((item: any, rowIndex: number) => (
-                              <View
-                                key={`tableHead${rowIndex}`}
-                                style={[
-                                  styles.cell,
-                                  {
-                                    width: stockTable.widthArr[rowIndex],
-                                    paddingRight: 15,
-                                    backgroundColor: [0, 1, 2].includes(rowIndex)
-                                      ? '#f5f5f5'
-                                      : 'transparent',
-                                  },
-                                ]}>
-                                {getCellContent(rowIndex, rowData, item)}
-                              </View>
-                            ))}
-                          </View>
-                        ))}
-                      </Table>
+                      {isdashboardScreenerSuccess.length === 0 ? (
+                        <View style={{width: '100%', alignItems: 'center', height: '100%'}}>
+                          <Image
+                            source={IMAGES.Alert}
+                            style={styles.rightIcon}
+                            resizeMode="contain"
+                          />
+                          <Text style={styles.noDataLabel}>{CONSTANT_TEXT.NO_DATA_FOUNG}</Text>
+                        </View>
+                      ) : (
+                        <Table>
+                          {isdashboardScreenerSuccess.map((rowData: any, index: number) => (
+                            <View
+                              key={`stockTab${index}`}
+                              style={[
+                                styles.row,
+                                {backgroundColor: index % 2 === 0 ? '#fff' : '#f5f5f5'},
+                              ]}>
+                              {tableHeaders.map((item: any, rowIndex: number) => (
+                                <View
+                                  key={`tableHead${rowIndex}`}
+                                  style={[
+                                    styles.cell,
+                                    {
+                                      width: stockTable.widthArr[rowIndex],
+                                      paddingRight: 15,
+                                      backgroundColor: [0, 1, 2].includes(rowIndex)
+                                        ? '#f5f5f5'
+                                        : 'transparent',
+                                    },
+                                  ]}>
+                                  {getCellContent(rowIndex, rowData, item)}
+                                </View>
+                              ))}
+                            </View>
+                          ))}
+                        </Table>
+                      )}
                     </ScrollView>
                   </View>
                 ) : null}
@@ -695,7 +904,7 @@ const styles = StyleSheet.create({
   tableHeader: {
     height: 65,
     justifyContent: 'center',
-    flexDirection: 'row',
+    //flexDirection: 'row',
     alignItems: 'center',
   },
   paginationContainer: {
@@ -726,5 +935,15 @@ const styles = StyleSheet.create({
     width: 10,
     height: 10,
     marginHorizontal: 5,
+  },
+  rightIcon: {
+    width: 50,
+    height: 50,
+    tintColor: '#CCCCCC',
+  },
+  noDataLabel: {
+    color: '#CCCCCC',
+    fontFamily: 'Montreal-Light',
+    fontSize: 16,
   },
 });

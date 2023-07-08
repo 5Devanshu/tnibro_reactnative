@@ -7,6 +7,10 @@ import {
   TouchableWithoutFeedback,
   Image,
   TouchableOpacity,
+  FlatList,
+  Modal,
+  TextInput,
+  Button,
 } from 'react-native';
 import {Table} from 'react-native-table-component';
 import {useSelector} from 'react-redux';
@@ -21,6 +25,7 @@ import IMAGES from '../../Constants/enums/ImagesEnum';
 import {CONSTANT_TEXT} from '../../Constants/enums/constantText';
 import moment from 'moment';
 import DropDownElement from './DropDownElement';
+import {FixedValue} from '../../Constants/enums/numberEnum';
 
 const borderColor = '#C1C0B9';
 
@@ -44,6 +49,82 @@ const tableHeaders = [
   'year_low',
 ];
 
+const candlestick_patterns_arr = [
+  {id: 0, label: 'select any', value: 'all'},
+  {id: 27, label: 'abandoned baby bullish', value: 'abandoned baby bullish'},
+  {id: 1, label: 'bearish', value: 'bearish'},
+  {id: 30, label: 'bearish doji', value: 'bearish doji'},
+  {id: 29, label: 'belt hold bullish', value: 'belt hold bullish'},
+  {id: 2, label: 'bullish', value: 'bullish'},
+  {id: 31, label: 'bullish doji', value: 'bullish doji'},
+  {id: 28, label: 'bullish doji star pattern', value: 'bullish doji star pattern'}, // not in new list
+  {id: 18, label: 'darkcloud ever pattern', value: 'darkcloud ever pattern'},
+  {id: 21, label: 'deliberation bearish', value: 'deliberation bearish'},
+  {id: 14, label: 'dojistar', value: 'dojistar'}, // not in new list
+  {id: 20, label: 'down', value: 'down'}, // not in new list
+  {id: 8, label: 'DragonFly Doji', value: 'DragonFly Doji'},
+  {id: 3, label: 'engulfing_bearish', value: 'engulfing_bearish'},
+  {id: 4, label: 'engulfing_bullish', value: 'engulfing_bullish'},
+  {id: 24, label: 'falling three method', value: 'falling three method'},
+  {id: 10, label: 'gravestone doji', value: 'gravestone doji'},
+  {id: 11, label: 'hammer', value: 'hammer'}, // not in new list
+  {id: 12, label: 'hanging man', value: 'hanging man'},
+  {id: 5, label: 'harami bearish', value: 'harami bearish'},
+  {id: 6, label: 'harami bullish', value: 'harami bullish'},
+  {id: 7, label: 'Inverted Hammer', value: 'Inverted Hammer'},
+  {id: 13, label: 'morning star', value: 'morning star'},
+  {id: 9, label: 'morning star doji', value: 'morning star doji'},
+  {id: 15, label: 'piercing pattern', value: 'piercing pattern'},
+  {id: 16, label: 'raindrop pattern', value: 'raindrop pattern'}, // not in new list
+  {id: 17, label: 'shooting star', value: 'shooting star'},
+  {id: 26, label: 'tri-star bullish', value: 'tri-star bullish'}, // not in new list
+  {id: 23, label: 'three inside down', value: 'three inside down'},
+  {id: 25, label: 'three outside down', value: 'three outside down'},
+  {id: 19, label: 'up', value: 'up'}, // not in new list
+  {id: 22, label: 'upside gap method', value: 'upside gap method'}, // not in new list
+];
+const candlestick_Prev_patterns_arr = [
+  {id: 0, label: 'select any', value: 'all'},
+  {id: 27, label: 'abandoned baby bullish', value: 'abandoned baby bullish'},
+  {id: 1, label: 'bearish', value: 'bearish'},
+  {id: 30, label: 'bearish doji', value: 'bearish doji'},
+  {id: 29, label: 'belt hold bullish', value: 'belt hold bullish'},
+  {id: 2, label: 'bullish', value: 'bullish'},
+  {id: 31, label: 'bullish doji', value: 'bullish doji'},
+  {id: 28, label: 'bullish doji star pattern', value: 'bullish doji star pattern'}, // not in new list
+  {id: 18, label: 'darkcloud ever pattern', value: 'darkcloud ever pattern'},
+  {id: 21, label: 'deliberation bearish', value: 'deliberation bearish'},
+  {id: 14, label: 'dojistar', value: 'dojistar'}, // not in new list
+  {id: 20, label: 'down', value: 'down'}, // not in new list
+  {id: 8, label: 'DragonFly Doji', value: 'DragonFly Doji'},
+  {id: 3, label: 'engulfing_bearish', value: 'engulfing_bearish'},
+  {id: 4, label: 'engulfing_bullish', value: 'engulfing_bullish'},
+  {id: 24, label: 'falling three method', value: 'falling three method'},
+  {id: 10, label: 'gravestone doji', value: 'gravestone doji'},
+  {id: 11, label: 'hammer', value: 'hammer'}, // not in new list
+  {id: 12, label: 'hanging man', value: 'hanging man'},
+  {id: 5, label: 'harami bearish', value: 'harami bearish'},
+  {id: 6, label: 'harami bullish', value: 'harami bullish'},
+  {id: 7, label: 'Inverted Hammer', value: 'Inverted Hammer'},
+  {id: 13, label: 'morning star', value: 'morning star'},
+  {id: 9, label: 'morning star doji', value: 'morning star doji'},
+  {id: 15, label: 'piercing pattern', value: 'piercing pattern'},
+  {id: 16, label: 'raindrop pattern', value: 'raindrop pattern'}, // not in new list
+  {id: 17, label: 'shooting star', value: 'shooting star'},
+  {id: 26, label: 'tri-star bullish', value: 'tri-star bullish'}, // not in new list
+  {id: 23, label: 'three inside down', value: 'three inside down'},
+  {id: 25, label: 'three outside down', value: 'three outside down'},
+  {id: 19, label: 'up', value: 'up'}, // not in new list
+  {id: 22, label: 'upside gap method', value: 'upside gap method'}, // not in new list
+];
+const operatorsArray = [
+  {id: 6, value: '', label: ''},
+  {id: 1, value: 'gt', label: '>'},
+  {id: 2, value: 'lt', label: '<'},
+  {id: 3, value: 'gte', label: '>='},
+  {id: 4, value: 'lte', label: '<='},
+  {id: 5, value: 'eq', label: '='},
+];
 export default function TableComponent() {
   const leftRef = useRef<ScrollView>(null);
   const rightRef = useRef<ScrollView>(null);
@@ -72,7 +153,68 @@ export default function TableComponent() {
 
   const {isGetAlertSuccess, isdeleteAlertSuccess} = authenticationData;
 
-  console.log('isdashboardScreenerSuccess', isdashboardScreenerSuccess.length);
+  console.log('isScreenerSaveData', isScreenerSaveData);
+
+  const [selected, setSelected] = useState('Curr_All'); // use for dropdown placeholder CurrentCandlestick
+  const [isClicked, setisClicked] = useState(false); // use for down and up arrow in current pattern
+  const [modalVisible, setModalVisible] = useState(false);
+  const [data, setData] = useState(candlestick_patterns_arr);
+  const [filteredData, setFilteredData] = useState(data);
+  const [searchTerm, setSearchTerm] = useState('');
+  //Previous pattern
+  const [prevSelected, setPrevSelected] = useState('Prev_All'); // use for dropdown placeholder previousCandlestick
+  const [isPrevClicked, setisPrevClicked] = useState(false); /// use for down arrow in previous pattern
+  const [isprevPatternModal, setIsPrevPatternModal] = useState(false);
+  const [isPrevData, setPrevData] = useState(candlestick_Prev_patterns_arr);
+  ///search and filer or previous pattern
+  const [patternFilteredData, setPatternFilteredData] = useState(isPrevData);
+  const [prevSearchTerm, setPrevSearchTerm] = useState('');
+  ///// for increment and decement for open
+  const [counter, setCounter] = useState(0);
+
+  ///// for filter all dropdown data state
+  const local_filters = {};
+  const initialSelectedFiltersState = {
+    previous_pattern: local_filters?.previous_pattern || '',
+    current_pattern: local_filters?.current_pattern || '',
+    close_open_pct_operator: local_filters?.close_open_pct_operator || '',
+    close_open_pct_value: local_filters?.close_open_pct_value || '',
+    fiftytwo_weeks_high_operator: local_filters?.fiftytwo_weeks_high_operator || '',
+    fiftytwo_weeks_high_value: local_filters?.fiftytwo_weeks_high_value || '',
+    fiftytwo_weeks_low_operator: local_filters?.fiftytwo_weeks_low_operator || '',
+    fiftytwo_weeks_low_value: local_filters?.fiftytwo_weeks_low_value || '',
+    recommendation_filter: local_filters?.recommendation_filter || 'All', // should be either 'Buy' or 'Sell' or 'All'
+  };
+  const [selectedFilters, setSelectedFilters] = useState(initialSelectedFiltersState);
+  console.log('=======___________', selectedFilters);
+  const {
+    previous_pattern,
+    current_pattern,
+    close_open_pct_operator,
+    close_open_pct_value,
+    fiftytwo_weeks_high_operator,
+    fiftytwo_weeks_high_value,
+    fiftytwo_weeks_low_operator,
+    fiftytwo_weeks_low_value,
+    recommendation_filter,
+  } = selectedFilters;
+  function calcOperatorValues(value1, optr, value2) {
+    switch (optr) {
+      case 'gt':
+        return value1 > value2;
+      case 'lt':
+        return value1 < value2;
+      case 'gte':
+        return value1 >= value2;
+      case 'lte':
+        return value1 <= value2;
+      case 'eq':
+        return value1 === value2;
+      default:
+        return true;
+    }
+  }
+
   const stockTable = {
     tableHead: [
       // {
@@ -144,7 +286,7 @@ export default function TableComponent() {
         col: 'fiftytwo_week_low',
       },
     ],
-    widthArr: [120, 80, 120, 140, 120, 140, 140, 120, 200, 200, 80, 80, 80, 80, 120, 120],
+    widthArr: [120, 80, 120, 140, 120, 140, 140, 120, 200, 200, 150, 80, 80, 80, 150, 150],
   };
   const dispatch = useDispatch();
 
@@ -245,40 +387,6 @@ export default function TableComponent() {
       console.log({error});
     }
   };
-  const candlestick_patterns_arr = [
-    {id: 0, label: 'select any', value: 'all'},
-    {id: 27, label: 'abandoned baby bullish', value: 'abandoned baby bullish'},
-    {id: 1, label: 'bearish', value: 'bearish'},
-    {id: 30, label: 'bearish doji', value: 'bearish doji'},
-    {id: 29, label: 'belt hold bullish', value: 'belt hold bullish'},
-    {id: 2, label: 'bullish', value: 'bullish'},
-    {id: 31, label: 'bullish doji', value: 'bullish doji'},
-    {id: 28, label: 'bullish doji star pattern', value: 'bullish doji star pattern'}, // not in new list
-    {id: 18, label: 'darkcloud ever pattern', value: 'darkcloud ever pattern'},
-    {id: 21, label: 'deliberation bearish', value: 'deliberation bearish'},
-    {id: 14, label: 'dojistar', value: 'dojistar'}, // not in new list
-    {id: 20, label: 'down', value: 'down'}, // not in new list
-    {id: 8, label: 'DragonFly Doji', value: 'DragonFly Doji'},
-    {id: 3, label: 'engulfing_bearish', value: 'engulfing_bearish'},
-    {id: 4, label: 'engulfing_bullish', value: 'engulfing_bullish'},
-    {id: 24, label: 'falling three method', value: 'falling three method'},
-    {id: 10, label: 'gravestone doji', value: 'gravestone doji'},
-    {id: 11, label: 'hammer', value: 'hammer'}, // not in new list
-    {id: 12, label: 'hanging man', value: 'hanging man'},
-    {id: 5, label: 'harami bearish', value: 'harami bearish'},
-    {id: 6, label: 'harami bullish', value: 'harami bullish'},
-    {id: 7, label: 'Inverted Hammer', value: 'Inverted Hammer'},
-    {id: 13, label: 'morning star', value: 'morning star'},
-    {id: 9, label: 'morning star doji', value: 'morning star doji'},
-    {id: 15, label: 'piercing pattern', value: 'piercing pattern'},
-    {id: 16, label: 'raindrop pattern', value: 'raindrop pattern'}, // not in new list
-    {id: 17, label: 'shooting star', value: 'shooting star'},
-    {id: 26, label: 'tri-star bullish', value: 'tri-star bullish'}, // not in new list
-    {id: 23, label: 'three inside down', value: 'three inside down'},
-    {id: 25, label: 'three outside down', value: 'three outside down'},
-    {id: 19, label: 'up', value: 'up'}, // not in new list
-    {id: 22, label: 'upside gap method', value: 'upside gap method'}, // not in new list
-  ];
 
   const handleSortColumn = (data: string) => {
     console.log('DATA', data);
@@ -300,10 +408,18 @@ export default function TableComponent() {
     }
   };
   const handleFilterColumn = (value: string, type: string) => {
+    setIsPrevPatternModal(false);
+    setisClicked(false);
+    setisPrevClicked(false);
+    setModalVisible(false);
+    setFilteredData(data);
+    setPatternFilteredData(isPrevData);
+    setSearchTerm('');
+    setPrevSearchTerm('');
     setCandlestickPatterns(prevState => {
       return {
         ...prevState,
-        [type]: value.value,
+        [type]: value,
       };
     });
 
@@ -311,7 +427,7 @@ export default function TableComponent() {
       filterData({
         response: isScreenerSaveData,
         // pattern: candlestickPatterns,
-        pattern: {...candlestickPatterns, [type]: value.value},
+        pattern: {...candlestickPatterns, [type]: value},
       }),
     );
   };
@@ -320,8 +436,71 @@ export default function TableComponent() {
     await setActivePrice(isdashboardScreenerSuccess[temp]?.CMP);
     setActiveSymbol(data);
     setShowPriceDialog(true);
+  }; 
+  const Getdropdown = ({setSelectedFilters, oper_type, value_type, open_value}) => {
+    return (
+      <View
+        style={{
+          width: '80%',
+          flexDirection: 'row',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          backgroundColor: 'white',
+        }}>
+        <View style={{width: '60%'}}>
+          <DropDownElement
+            data={operatorsArray}
+            height={350}
+            onSelect={value => {
+              setSelectedFilters(prev => {
+                return {
+                  ...prev,
+                  [value_type]: value.value,
+                };
+              });
+            }}
+          />
+        </View>
+        <View
+          style={{
+            width: '30%',
+            flexDirection: 'row',
+            alignItems: 'center',
+            backgroundColor: 'white',
+            padding: 5,
+          }}>
+          <TouchableOpacity>
+            <TextInput
+              style={{
+                backgroundColor: 'white',
+                fontSize: 15,
+                fontWeight: '500',
+                color: 'black',
+              }}
+              placeholder="0"
+              value={open_value}
+              onChangeText={value =>
+                setSelectedFilters(prev => {
+                  return {
+                    ...prev,
+                    [value_type]: value.value,
+                  };
+                })
+              }
+            />
+          </TouchableOpacity>
+          <View style={{marginLeft: 10}}>
+            <TouchableOpacity onPress={incrementCounter}>
+              <Text>+</Text>
+            </TouchableOpacity>
+            <TouchableOpacity onPress={decrementCounter}>
+              <Text>-</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </View>
+    );
   };
-
   const getCellContent = (rowIndex: number, rowData: any, item: string) => {
     if (rowIndex === 0) {
       return (
@@ -544,6 +723,132 @@ export default function TableComponent() {
     }
     return false;
   };
+  const openModal = () => {
+    setisClicked(!isClicked);
+    setModalVisible(true);
+  };
+  const openPrev_Pattern_Modal = () => {
+    setisPrevClicked(!isPrevClicked);
+    setIsPrevPatternModal(true);
+  };
+  const ItemComponent = ({item, index}) => {
+    console.log('ITEMMM', item);
+    return (
+      <View>
+        <TouchableOpacity
+          style={[styles.ItemContainer, {backgroundColor: item.id % 2 === 0 ? '#fff' : '#f5f5f5'}]}
+          onPress={value => {
+            setSelected(item.value);
+            console.log('setSelected0000000', item.value);
+            handleFilterColumn(item.value, 'curr_pattern');
+          }}>
+          <Text style={{color: 'black'}}>{item.label}</Text>
+        </TouchableOpacity>
+      </View>
+    );
+  };
+  const RenderComponent = ({item}) => {
+    console.log('ITEMMM', item);
+    return (
+      <View>
+        <TouchableOpacity
+          style={styles.ItemContainer}
+          onPress={value => {
+            setPrevSelected(item.value);
+            console.log('setSelected0000000', item.value);
+            handleFilterColumn(item.value, 'prev_pattern');
+          }}>
+          <Text style={{color: 'black'}}>{item.label}</Text>
+        </TouchableOpacity>
+      </View>
+    );
+  };
+  useEffect(() => {
+    if (searchTerm === '') {
+      setFilteredData(data);
+    } else {
+      const filtered = data.filter(item =>
+        item.label.toLocaleLowerCase().includes(searchTerm.toLocaleLowerCase()),
+      );
+      setFilteredData(filtered);
+    }
+  }, [data, searchTerm]);
+  /////
+  useEffect(() => {
+    if (prevSearchTerm === '') {
+      setPatternFilteredData(isPrevData);
+    } else {
+      const filtered = data.filter(item =>
+        item.label.toLocaleLowerCase().includes(prevSearchTerm.toLocaleLowerCase()),
+      );
+      setPatternFilteredData(filtered);
+    }
+  }, [isPrevData, prevSearchTerm]);
+
+  const handleSearch = text => {
+    setSearchTerm(text);
+  };
+  const prev_pattern_Search = text => {
+    setPrevSearchTerm(text);
+  };
+  const handleInputChange = txt => {
+    console.log(txt, '=============');
+    // setSelectedFilters(prev => {
+    //   return {
+    //     ...prev,
+    //     close_open_pct_operator: '',
+    //     close_open_pct_value: '',
+    //   };
+    // });
+    // setCounter(txt);
+  };
+  const decrementCounter = () => {
+    console.log('counter');
+    setCounter(counter - 1);
+  };
+  const incrementCounter = () => {
+    setCounter(counter + 1);
+  };
+
+  // const filteredTableFeed = isScreenerSaveData?.filter(item => {
+  //   // if (!item?.open_gap_pcnt || !item?.year_high) {
+  //   //   return true;
+  //   // }
+  //   // the below toggle values would be either true or false, it will be true by default.
+  //   // calcOperatorValues takes 3 arguments (value1, operator, value2)
+  //   const closeOpenPct_Toggle = calcOperatorValues(
+  //     item?.open_gap_pcnt,
+  //     close_open_pct_operator,
+  //     close_open_pct_value,
+  //   );
+  //   const fiftyTwoWeeksHighPcnt = JSON.parse(item?.year_high)?.year_high_gap_pcnt;
+  //   const fiftyTwoWeeksHighToggle = calcOperatorValues(
+  //     fiftyTwoWeeksHighPcnt,
+  //     fiftytwo_weeks_high_operator,
+  //     fiftytwo_weeks_high_value,
+  //   );
+  //   const fiftyTwoWeeksLowPcnt = JSON.parse(item?.year_low)?.year_low_gap_pcnt;
+  //   const fiftyTwoWeeksLowToggle = calcOperatorValues(
+  //     fiftyTwoWeeksLowPcnt,
+  //     fiftytwo_weeks_low_operator,
+  //     fiftytwo_weeks_low_value,
+  //   );
+  //   // ALLPRICE, BUYPRICE & SELL PRICE FILTERING
+  //   const date_toggle =
+  //     recommendation_filter === 'All'
+  //       ? true
+  //       : item.recommended?.recommendation === recommendation_filter;
+  //   return (
+  //     (item?.previous_pattern === previous_pattern ||
+  //       !previous_pattern ||
+  //       previous_pattern === '') &&
+  //     (item.pattern === current_pattern || !current_pattern || current_pattern === '') &&
+  //     closeOpenPct_Toggle &&
+  //     fiftyTwoWeeksHighToggle &&
+  //     fiftyTwoWeeksLowToggle &&
+  //     date_toggle
+  //   );
+  // });
 
   return (
     <View style={styles.container}>
@@ -760,22 +1065,279 @@ export default function TableComponent() {
                             </View>
                             {index == 8 && (
                               <View style={{width: '90%'}}>
-                                <DropDownElement
+                                <View
+                                  style={{
+                                    width: '100%',
+                                    backgroundColor: COLORS.White,
+                                    padding: FixedValue.CONSTANT_VALUE_7,
+                                  }}>
+                                  <TouchableOpacity
+                                    style={{
+                                      height: FixedValue.CONSTANT_VALUE_20,
+                                      borderColor: COLORS.gray,
+                                      borderWidth: FixedValue.CONSTANT_VALUE_1,
+                                      paddingLeft: FixedValue.CONSTANT_VALUE_8,
+                                      backgroundColor: COLORS.White,
+                                      flexDirection: 'row',
+                                      justifyContent: 'space-between',
+                                      alignItems: 'center',
+                                    }}
+                                    activeOpacity={0.8}
+                                    onPress={openPrev_Pattern_Modal}>
+                                    <Text style={{color: 'black'}}>{prevSelected}</Text>
+                                    <View>
+                                      <Image
+                                        alt=""
+                                        resizeMode="contain"
+                                        style={[
+                                          styles.sortIcon,
+                                          {
+                                            tintColor: 'black',
+                                          },
+                                        ]}
+                                        source={isPrevClicked ? IMAGES.Down_Arrow : IMAGES.Up_Arrow}
+                                      />
+                                    </View>
+                                  </TouchableOpacity>
+                                  <Modal
+                                    visible={isprevPatternModal}
+                                    animationType="slide"
+                                    transparent>
+                                    <TouchableOpacity
+                                      onPress={() => {
+                                        setIsPrevPatternModal(false);
+                                      }}
+                                      style={{
+                                        flex: 1,
+                                        backgroundColor: 'rgba(0,0,0,0.5)',
+                                        justifyContent: 'center',
+                                        alignItems: 'center',
+                                      }}>
+                                      <View
+                                        style={{
+                                          width: '70%',
+                                          height: '50%',
+                                          backgroundColor: '#fff',
+                                          borderRadius: 10,
+                                          // justifyContent: 'center',
+                                          //  alignItems: 'center',
+                                        }}>
+                                        <TextInput
+                                          placeholder="search"
+                                          style={styles.searchInputs}
+                                          onChangeText={prev_pattern_Search}
+                                          value={prevSearchTerm}
+                                        />
+                                        <FlatList
+                                          style={{backgroundColor: '#fff', width: '100%'}}
+                                          data={patternFilteredData}
+                                          renderItem={({item}) => <RenderComponent item={item} />}
+                                          keyExtractor={item => item.id.toString()}
+                                        />
+                                      </View>
+                                    </TouchableOpacity>
+                                  </Modal>
+                                </View>
+                                {/* <DropDownElement
                                   data={candlestick_patterns_arr}
-                                  //  height={300}
+                                  height={400}
                                   onSelect={value => handleFilterColumn(value, 'prev_pattern')}
-                                />
+                                /> */}
                               </View>
                             )}
                             {index == 9 && (
-                              <View style={{width: '90%'}}>
-                                <DropDownElement
-                                  data={candlestick_patterns_arr}
-                                  // height={300}
-                                  onSelect={value => handleFilterColumn(value, 'curr_pattern')}
+                              <View
+                                style={{
+                                  width: '90%',
+                                  //height: '20%',
+                                  backgroundColor: COLORS.White,
+                                  padding: FixedValue.CONSTANT_VALUE_7,
+                                }}>
+                                <TouchableOpacity
+                                  style={{
+                                    height: FixedValue.CONSTANT_VALUE_20,
+                                    borderColor: COLORS.gray,
+                                    borderWidth: FixedValue.CONSTANT_VALUE_1,
+                                    paddingLeft: FixedValue.CONSTANT_VALUE_8,
+                                    backgroundColor: COLORS.White,
+                                    flexDirection: 'row',
+                                    justifyContent: 'space-between',
+                                    alignItems: 'center',
+                                  }}
+                                  activeOpacity={0.8}
+                                  onPress={openModal}>
+                                  <Text style={{color: 'black'}}>{selected}</Text>
+                                  <View>
+                                    <Image
+                                      alt=""
+                                      resizeMode="contain"
+                                      style={[
+                                        styles.sortIcon,
+                                        {
+                                          tintColor: 'black',
+                                        },
+                                      ]}
+                                      source={isClicked ? IMAGES.Down_Arrow : IMAGES.Up_Arrow}
+                                    />
+                                  </View>
+                                </TouchableOpacity>
+                                <Modal visible={modalVisible} animationType="slide" transparent>
+                                  <TouchableOpacity
+                                    onPress={() => {
+                                      setModalVisible(false);
+                                    }}
+                                    style={{
+                                      flex: 1,
+                                      backgroundColor: 'rgba(0,0,0,0.5)',
+                                      justifyContent: 'center',
+                                      alignItems: 'center',
+                                    }}>
+                                    <View
+                                      style={{
+                                        width: '70%',
+                                        height: '50%',
+                                        backgroundColor: '#fff',
+                                        borderRadius: 10,
+                                        // justifyContent: 'center',
+                                        //  alignItems: 'center',
+                                      }}>
+                                      <TextInput
+                                        placeholder="search"
+                                        style={styles.searchInputs}
+                                        onChangeText={handleSearch}
+                                        value={searchTerm}
+                                      />
+                                      <FlatList
+                                        style={{backgroundColor: '#fff', width: '100%'}}
+                                        data={filteredData}
+                                        renderItem={({item}) => (
+                                          <ItemComponent item={item} index={index} />
+                                        )}
+                                        keyExtractor={item => item.id.toString()}
+                                      />
+                                    </View>
+                                  </TouchableOpacity>
+                                </Modal>
+                              </View>
+                            )}
+                            {index == 10 && (
+                              <View>
+                                <Getdropdown
+                                  setSelectedFilters={setSelectedFilters}
+                                  oper_type="close_open_pct_operator"
+                                  value_type="close_open_pct_value"
+                                  open_value={selectedFilters.close_open_pct_value}
                                 />
                               </View>
                             )}
+                            {index == 14 && (
+                              <View>
+                                <Getdropdown />
+                              </View>
+                            )}
+                            {index == 15 && (
+                              <View>
+                                <Getdropdown />
+                              </View>
+                            )}
+                            {/* {index == 14 && (
+                              <View
+                                style={{
+                                  width: '90%',
+                                  flexDirection: 'row',
+                                  justifyContent: 'space-between',
+                                  alignItems: 'center',
+                                  backgroundColor: 'white',
+                                }}>
+                                <View style={{width: '60%'}}>
+                                  <DropDownElement
+                                    data={operatorsArray}
+                                    height={350}
+                                    // onSelect={()=>{}}
+                                  />
+                                </View>
+                                <View
+                                  style={{
+                                    width: '30%',
+                                    flexDirection: 'row',
+                                    alignItems: 'center',
+                                    backgroundColor: 'white',
+                                    padding: 5,
+                                  }}>
+                                  <TouchableOpacity>
+                                    <TextInput
+                                      style={{
+                                        backgroundColor: 'white',
+                                        fontSize: 15,
+                                        fontWeight: '500',
+                                        color: 'black',
+                                      }}
+                                      placeholder="0"
+                                      value={counter.toString()}
+                                      onChangeText={handleInputChange}
+                                    />
+                                  </TouchableOpacity>
+
+                                  <View style={{marginLeft: 10}}>
+                                    <TouchableOpacity onPress={incrementCounter}>
+                                      <Text>+</Text>
+                                    </TouchableOpacity>
+                                    <TouchableOpacity onPress={decrementCounter}>
+                                      <Text>-</Text>
+                                    </TouchableOpacity>
+                                  </View>
+                                </View>
+                              </View>
+                            )}
+                            {index == 15 && (
+                              <View
+                                style={{
+                                  width: '90%',
+                                  flexDirection: 'row',
+                                  justifyContent: 'space-between',
+                                  alignItems: 'center',
+                                  backgroundColor: 'white',
+                                }}>
+                                <View style={{width: '60%'}}>
+                                  <DropDownElement
+                                    data={operatorsArray}
+                                    height={350}
+                                    // onSelect={()=>{}}
+                                  />
+                                </View>
+                                <View
+                                  style={{
+                                    width: '30%',
+                                    flexDirection: 'row',
+                                    alignItems: 'center',
+                                    backgroundColor: 'white',
+                                    padding: 5,
+                                  }}>
+                                  <TouchableOpacity>
+                                    <TextInput
+                                      style={{
+                                        backgroundColor: 'white',
+                                        fontSize: 15,
+                                        fontWeight: '500',
+                                        color: 'black',
+                                      }}
+                                      placeholder="0"
+                                      value={counter.toString()}
+                                      onChangeText={handleInputChange}
+                                    />
+                                  </TouchableOpacity>
+
+                                  <View style={{marginLeft: 10}}>
+                                    <TouchableOpacity onPress={incrementCounter}>
+                                      <Text>+</Text>
+                                    </TouchableOpacity>
+                                    <TouchableOpacity onPress={decrementCounter}>
+                                      <Text>-</Text>
+                                    </TouchableOpacity>
+                                  </View>
+                                </View>
+                              </View>
+                            )} */}
                           </View>
                         </TouchableWithoutFeedback>
                       ))}
@@ -945,5 +1507,25 @@ const styles = StyleSheet.create({
     color: '#CCCCCC',
     fontFamily: 'Montreal-Light',
     fontSize: 16,
+  },
+  ItemContainer: {
+    // width: '85%',
+    height: 50,
+    padding: 15,
+    // borderBottomWidth: 2,
+    // borderBottomColor: 'Black',
+    //alignSelf: 'center',
+    // justifyContent: 'center',
+  },
+  searchInputs: {
+    width: '90%',
+    height: 30,
+    borderRadius: 5,
+    borderWidth: 1,
+    borderColor: 'gray',
+    alignSelf: 'center',
+    marginTop: 20,
+    paddingLeft: 15,
+    color: 'black',
   },
 });

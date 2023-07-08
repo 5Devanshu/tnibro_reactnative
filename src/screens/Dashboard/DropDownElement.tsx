@@ -32,7 +32,7 @@ const DropDownElement = (props: any) => {
         iconColor="black"
         data={data}
         search
-        // maxHeight={height}
+        maxHeight={height}
         labelField="label"
         valueField="value"
         placeholder={!isFocus ? 'Select Any' : '...'}

@@ -4,11 +4,10 @@ import {createSlice} from '@reduxjs/toolkit';
 const initialState = {
   loader: false,
   isdashboardScreenerError: '',
-  isdashboardScreenerSuccess: '',
+  isdashboardScreenerSuccess: [],
   isTableDataFailure: '',
   noTabClickData: false,
-  isScreenerSaveData: '',
-  newFilterDataLength: '',
+  isScreenerSaveData: [],
 };
 const dashboardScreenerSlice = createSlice({
   name: 'dashboardscreener',
@@ -552,8 +551,6 @@ const dashboardScreenerSlice = createSlice({
             !curr_pattern)
         );
       });
-      console.log('newFilterData', newFilterData.length);
-      state.newFilterDataLength = newFilterData.length;
       state.isdashboardScreenerSuccess = newFilterData;
     },
   },

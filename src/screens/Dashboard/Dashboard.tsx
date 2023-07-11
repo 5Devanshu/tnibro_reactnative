@@ -10,8 +10,9 @@ import {
   ActivityIndicator,
   Alert,
   BackHandler,
+  TouchableOpacity,
 } from 'react-native';
-import TableComponent from './TableComponent';
+import TableComponent from './TableComponent/TableComponent';
 import {useSelector, useDispatch} from 'react-redux';
 import {uploadFcmToken, getAlert} from '../../apis/Onboarding/authenticationSlice';
 import {dashboardScreener} from '../../apis/Onboarding/dashboardScreenerSlice';
@@ -198,6 +199,9 @@ const Dashboard: React.FC<any> = (props: any) => {
               }}
             />
           </View>
+          <TouchableOpacity style={{alignSelf: GlobalStyleValues.CENTER,backgroundColor:'pink',padding:5}}>
+            <Text>Clear filter</Text>
+          </TouchableOpacity>
         </View>
         <View style={[styles.tableBox, {height: (height * 80.5) / 100}]}>
           {loader ? (

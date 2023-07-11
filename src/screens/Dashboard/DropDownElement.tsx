@@ -6,9 +6,9 @@ import {FixedValue} from '../../Constants/enums/numberEnum';
 import {GlobalStyleValues} from '../../Constants/enums/globalStyleEnum';
 
 const DropDownElement = (props: any) => {
-  const {title, data = [], onSelect, defaultValue = '', height} = props;
+  const {title, data = [], onSelect, defaultValue = '', height,value} = props;
 
-  const [value, setValue] = useState(defaultValue || '');
+  // const [value, setValue] = useState(defaultValue || '');
   const [isFocus, setIsFocus] = useState(false);
 
   const renderLabel = () => {
@@ -41,7 +41,7 @@ const DropDownElement = (props: any) => {
         onFocus={() => setIsFocus(true)}
         onBlur={() => setIsFocus(false)}
         onChange={item => {
-          setValue(item.value);
+          // setValue(item.value);
           setIsFocus(false);
           onSelect(item);
         }}
@@ -88,7 +88,7 @@ const styles = StyleSheet.create({
   iconStyle: {
     width: FixedValue.CONSTANT_VALUE_20,
     height: FixedValue.CONSTANT_VALUE_20,
-    // backgroundColor: COLORS.pink,
+    // backgroundColor: COLORS.Black,
     color: Platform.OS === 'ios' ? COLORS.Black : COLORS.Black,
   },
   inputSearchStyle: {

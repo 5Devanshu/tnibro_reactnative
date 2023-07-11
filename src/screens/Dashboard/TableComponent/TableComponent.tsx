@@ -1,7 +1,6 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {
   ScrollView,
-  StyleSheet,
   View,
   Text,
   TouchableWithoutFeedback,
@@ -10,121 +9,29 @@ import {
   FlatList,
   Modal,
   TextInput,
-  Button,
 } from 'react-native';
 import {Table} from 'react-native-table-component';
 import {useSelector} from 'react-redux';
-import {deleteAlert, getAlert} from '../../apis/Onboarding/authenticationSlice';
-import {filterData, sortData} from '../../apis/Onboarding/dashboardScreenerSlice';
+import {deleteAlert, getAlert} from '../../../apis/Onboarding/authenticationSlice';
+import {filterData, sortData} from '../../../apis/Onboarding/dashboardScreenerSlice';
 import Spinner from 'react-native-loading-spinner-overlay';
 import {useDispatch} from 'react-redux';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import PriceAlertPopup from '../../Components/PriceAlertModal';
-import {COLORS} from '../../Constants/enums/colorsEnum';
-import IMAGES from '../../Constants/enums/ImagesEnum';
-import {CONSTANT_TEXT} from '../../Constants/enums/constantText';
-import moment from 'moment';
-import DropDownElement from './DropDownElement';
-import {FixedValue} from '../../Constants/enums/numberEnum';
+import PriceAlertPopup from '../../../Components/PriceAlertModal';
+import {COLORS} from '../../../Constants/enums/colorsEnum';
+import IMAGES from '../../../Constants/enums/ImagesEnum';
+import {CONSTANT_TEXT} from '../../../Constants/enums/constantText';
+import DropDownElement from '../DropDownElement';
+import {FixedValue} from '../../../Constants/enums/numberEnum';
+import styles from './style';
+import {
+  candlestick_patterns_arr,
+  operatorsArray,
+  tableHeaders,
+  stockTable,
+  formatDate,
+} from './utils';
 
-const borderColor = '#C1C0B9';
-
-const tableHeaders = [
-  // 'recommended',
-  'recommended',
-  'recommended',
-  'close',
-  'pChange',
-  'pvolumeChange',
-  'week_volume_compare',
-  'week_volume_compare',
-  'volume_greatest',
-  'previous_pattern',
-  'pattern',
-  'open',
-  'high',
-  'low',
-  'close',
-  'year_high',
-  'year_low',
-];
-
-const candlestick_patterns_arr = [
-  {id: 0, label: 'select any', value: 'all'},
-  {id: 27, label: 'abandoned baby bullish', value: 'abandoned baby bullish'},
-  {id: 1, label: 'bearish', value: 'bearish'},
-  {id: 30, label: 'bearish doji', value: 'bearish doji'},
-  {id: 29, label: 'belt hold bullish', value: 'belt hold bullish'},
-  {id: 2, label: 'bullish', value: 'bullish'},
-  {id: 31, label: 'bullish doji', value: 'bullish doji'},
-  {id: 28, label: 'bullish doji star pattern', value: 'bullish doji star pattern'}, // not in new list
-  {id: 18, label: 'darkcloud ever pattern', value: 'darkcloud ever pattern'},
-  {id: 21, label: 'deliberation bearish', value: 'deliberation bearish'},
-  {id: 14, label: 'dojistar', value: 'dojistar'}, // not in new list
-  {id: 20, label: 'down', value: 'down'}, // not in new list
-  {id: 8, label: 'DragonFly Doji', value: 'DragonFly Doji'},
-  {id: 3, label: 'engulfing_bearish', value: 'engulfing_bearish'},
-  {id: 4, label: 'engulfing_bullish', value: 'engulfing_bullish'},
-  {id: 24, label: 'falling three method', value: 'falling three method'},
-  {id: 10, label: 'gravestone doji', value: 'gravestone doji'},
-  {id: 11, label: 'hammer', value: 'hammer'}, // not in new list
-  {id: 12, label: 'hanging man', value: 'hanging man'},
-  {id: 5, label: 'harami bearish', value: 'harami bearish'},
-  {id: 6, label: 'harami bullish', value: 'harami bullish'},
-  {id: 7, label: 'Inverted Hammer', value: 'Inverted Hammer'},
-  {id: 13, label: 'morning star', value: 'morning star'},
-  {id: 9, label: 'morning star doji', value: 'morning star doji'},
-  {id: 15, label: 'piercing pattern', value: 'piercing pattern'},
-  {id: 16, label: 'raindrop pattern', value: 'raindrop pattern'}, // not in new list
-  {id: 17, label: 'shooting star', value: 'shooting star'},
-  {id: 26, label: 'tri-star bullish', value: 'tri-star bullish'}, // not in new list
-  {id: 23, label: 'three inside down', value: 'three inside down'},
-  {id: 25, label: 'three outside down', value: 'three outside down'},
-  {id: 19, label: 'up', value: 'up'}, // not in new list
-  {id: 22, label: 'upside gap method', value: 'upside gap method'}, // not in new list
-];
-const candlestick_Prev_patterns_arr = [
-  {id: 0, label: 'select any', value: 'all'},
-  {id: 27, label: 'abandoned baby bullish', value: 'abandoned baby bullish'},
-  {id: 1, label: 'bearish', value: 'bearish'},
-  {id: 30, label: 'bearish doji', value: 'bearish doji'},
-  {id: 29, label: 'belt hold bullish', value: 'belt hold bullish'},
-  {id: 2, label: 'bullish', value: 'bullish'},
-  {id: 31, label: 'bullish doji', value: 'bullish doji'},
-  {id: 28, label: 'bullish doji star pattern', value: 'bullish doji star pattern'}, // not in new list
-  {id: 18, label: 'darkcloud ever pattern', value: 'darkcloud ever pattern'},
-  {id: 21, label: 'deliberation bearish', value: 'deliberation bearish'},
-  {id: 14, label: 'dojistar', value: 'dojistar'}, // not in new list
-  {id: 20, label: 'down', value: 'down'}, // not in new list
-  {id: 8, label: 'DragonFly Doji', value: 'DragonFly Doji'},
-  {id: 3, label: 'engulfing_bearish', value: 'engulfing_bearish'},
-  {id: 4, label: 'engulfing_bullish', value: 'engulfing_bullish'},
-  {id: 24, label: 'falling three method', value: 'falling three method'},
-  {id: 10, label: 'gravestone doji', value: 'gravestone doji'},
-  {id: 11, label: 'hammer', value: 'hammer'}, // not in new list
-  {id: 12, label: 'hanging man', value: 'hanging man'},
-  {id: 5, label: 'harami bearish', value: 'harami bearish'},
-  {id: 6, label: 'harami bullish', value: 'harami bullish'},
-  {id: 7, label: 'Inverted Hammer', value: 'Inverted Hammer'},
-  {id: 13, label: 'morning star', value: 'morning star'},
-  {id: 9, label: 'morning star doji', value: 'morning star doji'},
-  {id: 15, label: 'piercing pattern', value: 'piercing pattern'},
-  {id: 16, label: 'raindrop pattern', value: 'raindrop pattern'}, // not in new list
-  {id: 17, label: 'shooting star', value: 'shooting star'},
-  {id: 26, label: 'tri-star bullish', value: 'tri-star bullish'}, // not in new list
-  {id: 23, label: 'three inside down', value: 'three inside down'},
-  {id: 25, label: 'three outside down', value: 'three outside down'},
-  {id: 19, label: 'up', value: 'up'}, // not in new list
-  {id: 22, label: 'upside gap method', value: 'upside gap method'}, // not in new list
-];
-const operatorsArray = [
-  {id: 6, value: '', label: ''},
-  {id: 1, value: 'gt', label: '>'},
-  {id: 2, value: 'lt', label: '<'},
-  {id: 3, value: 'gte', label: '>='},
-  {id: 4, value: 'lte', label: '<='},
-  {id: 5, value: 'eq', label: '='},
-];
 export default function TableComponent() {
   const leftRef = useRef<ScrollView>(null);
   const rightRef = useRef<ScrollView>(null);
@@ -143,17 +50,18 @@ export default function TableComponent() {
   const [assetDict, setAssetDict] = useState<any>([]);
   const [defaultData, setDefaultData] = useState<any>(null);
   const [activePrice, setActivePrice] = useState<any>('');
-  const authenticationData = useSelector((state: any) => state.authentication);
   const [candlestickPatterns, setCandlestickPatterns] = useState({
+    //use of set candlestick patter
     prev_pattern: 'all',
     curr_pattern: 'all',
   });
-  const isDashboardTabData = useSelector((state: any) => state.dashboardscreener);
-  const {isdashboardScreenerSuccess, isScreenerSaveData, newFilterDataLength} = isDashboardTabData;
-
+  const authenticationData = useSelector((state: any) => state.authentication);
   const {isGetAlertSuccess, isdeleteAlertSuccess} = authenticationData;
+  const isDashboardTabData = useSelector((state: any) => state.dashboardscreener);
+  const {isdashboardScreenerSuccess, isScreenerSaveData} = isDashboardTabData;
 
   console.log('isScreenerSaveData', isScreenerSaveData);
+  console.log('isdashboardScreenerSuccess', isdashboardScreenerSuccess);
 
   const [selected, setSelected] = useState('Curr_All'); // use for dropdown placeholder CurrentCandlestick
   const [isClicked, setisClicked] = useState(false); // use for down and up arrow in current pattern
@@ -165,7 +73,7 @@ export default function TableComponent() {
   const [prevSelected, setPrevSelected] = useState('Prev_All'); // use for dropdown placeholder previousCandlestick
   const [isPrevClicked, setisPrevClicked] = useState(false); /// use for down arrow in previous pattern
   const [isprevPatternModal, setIsPrevPatternModal] = useState(false);
-  const [isPrevData, setPrevData] = useState(candlestick_Prev_patterns_arr);
+  const [isPrevData, setPrevData] = useState(candlestick_patterns_arr);
   ///search and filer or previous pattern
   const [patternFilteredData, setPatternFilteredData] = useState(isPrevData);
   const [prevSearchTerm, setPrevSearchTerm] = useState('');
@@ -178,15 +86,14 @@ export default function TableComponent() {
     previous_pattern: local_filters?.previous_pattern || '',
     current_pattern: local_filters?.current_pattern || '',
     close_open_pct_operator: local_filters?.close_open_pct_operator || '',
-    close_open_pct_value: local_filters?.close_open_pct_value || '',
+    close_open_pct_value: local_filters?.close_open_pct_value || '0',
     fiftytwo_weeks_high_operator: local_filters?.fiftytwo_weeks_high_operator || '',
-    fiftytwo_weeks_high_value: local_filters?.fiftytwo_weeks_high_value || '',
+    fiftytwo_weeks_high_value: local_filters?.fiftytwo_weeks_high_value || '0',
     fiftytwo_weeks_low_operator: local_filters?.fiftytwo_weeks_low_operator || '',
-    fiftytwo_weeks_low_value: local_filters?.fiftytwo_weeks_low_value || '',
+    fiftytwo_weeks_low_value: local_filters?.fiftytwo_weeks_low_value || '0',
     recommendation_filter: local_filters?.recommendation_filter || 'All', // should be either 'Buy' or 'Sell' or 'All'
   };
   const [selectedFilters, setSelectedFilters] = useState(initialSelectedFiltersState);
-  console.log('=======___________', selectedFilters);
   const {
     previous_pattern,
     current_pattern,
@@ -198,6 +105,8 @@ export default function TableComponent() {
     fiftytwo_weeks_low_value,
     recommendation_filter,
   } = selectedFilters;
+
+  console.log('selecterfilter', selectedFilters);
   function calcOperatorValues(value1, optr, value2) {
     switch (optr) {
       case 'gt':
@@ -215,79 +124,6 @@ export default function TableComponent() {
     }
   }
 
-  const stockTable = {
-    tableHead: [
-      // {
-      //   label: 'Buy',
-      //   col: 'buy_date',
-      // },
-      {
-        label: 'All',
-        col: 'All',
-      },
-      {
-        label: 'High/low \n %gain',
-        col: 'hi_low_gain_pct',
-      },
-      {
-        label: 'Current Price',
-        col: 'curr_price',
-      },
-      {
-        label: 'Price % Change',
-        col: 'price_pct_change',
-      },
-      {
-        label: 'Volume %',
-        col: 'vol_pct',
-      },
-      {
-        label: '7 days Avg \n Volume %',
-        col: 'seven_days_vol_total',
-      },
-      {
-        label: '10 days Avg \n Volume %',
-        col: 'seven_days_avg_vol',
-      },
-      {
-        label: 'Vol Greatest \n Open days',
-        col: 'vol_greatest_open',
-      },
-      {
-        label: 'Previous Candlestick pattern',
-        col: 'prev_candlestick',
-      },
-      {
-        label: 'Current Candlestick pattern',
-        col: 'curr_candlestick',
-      },
-      {
-        label: 'Open',
-        col: 'open',
-      },
-      {
-        label: 'High',
-        col: 'high',
-      },
-      {
-        label: 'Low',
-        col: 'low',
-      },
-      {
-        label: 'Close',
-        col: 'close',
-      },
-      {
-        label: '52 weeks high',
-        col: 'fiftytwo_week_high',
-      },
-      {
-        label: '52 weeks low',
-        col: 'fiftytwo_week_low',
-      },
-    ],
-    widthArr: [120, 80, 120, 140, 120, 140, 140, 120, 200, 200, 150, 80, 80, 80, 150, 150],
-  };
   const dispatch = useDispatch();
 
   useEffect(() => {
@@ -311,10 +147,6 @@ export default function TableComponent() {
       setPaginationFaceSet(paginationArr.slice(0, 5));
     }
   }, [isdashboardScreenerSuccess]);
-
-  function formatDate(date: string): string {
-    return moment(date).format('MMMM D,YYYY');
-  }
 
   const formatTableData = () => {
     try {
@@ -407,7 +239,7 @@ export default function TableComponent() {
       );
     }
   };
-  const handleFilterColumn = (value: string, type: string) => {
+  const handleFilterColumn = (value: string, type: string, pattern_value) => {
     setIsPrevPatternModal(false);
     setisClicked(false);
     setisPrevClicked(false);
@@ -422,7 +254,12 @@ export default function TableComponent() {
         [type]: value,
       };
     });
-
+    setSelectedFilters(prevState => {
+      return {
+        ...prevState,
+        [pattern_value]: value,
+      };
+    });
     dispatch(
       filterData({
         response: isScreenerSaveData,
@@ -436,34 +273,30 @@ export default function TableComponent() {
     await setActivePrice(isdashboardScreenerSuccess[temp]?.CMP);
     setActiveSymbol(data);
     setShowPriceDialog(true);
-  }; 
-  const Getdropdown = ({setSelectedFilters, oper_type, value_type, open_value}) => {
+  };
+  useEffect(() => {}, []);
+  const Getdropdown = ({oper_type, oper_value, value_type, input_value}) => {
     return (
       <View
         style={{
-          width: '80%',
+          width: '90%',
           flexDirection: 'row',
           justifyContent: 'space-between',
           alignItems: 'center',
           backgroundColor: 'white',
         }}>
-        <View style={{width: '60%'}}>
+        <View style={{width: '50%', backgroundColor: 'white'}}>
           <DropDownElement
             data={operatorsArray}
             height={350}
-            onSelect={value => {
-              setSelectedFilters(prev => {
-                return {
-                  ...prev,
-                  [value_type]: value.value,
-                };
-              });
-            }}
+            value={oper_value}
+            // onSelect={value =>{}}
+            onSelect={value => handleFilterData(value.value, oper_type)}
           />
         </View>
         <View
           style={{
-            width: '30%',
+            width: '50%',
             flexDirection: 'row',
             alignItems: 'center',
             backgroundColor: 'white',
@@ -472,35 +305,86 @@ export default function TableComponent() {
           <TouchableOpacity>
             <TextInput
               style={{
-                backgroundColor: 'white',
+                // backgroundColor: 'gray',
                 fontSize: 15,
                 fontWeight: '500',
                 color: 'black',
+                alignSelf: 'center',
+                padding: 5,
               }}
+              placeholderTextColor="black"
               placeholder="0"
-              value={open_value}
-              onChangeText={value =>
+              value={input_value}
+              onChangeText={txt =>
                 setSelectedFilters(prev => {
                   return {
                     ...prev,
-                    [value_type]: value.value,
+                    [value_type]: txt,
                   };
                 })
               }
             />
           </TouchableOpacity>
           <View style={{marginLeft: 10}}>
-            <TouchableOpacity onPress={incrementCounter}>
-              <Text>+</Text>
+            <TouchableOpacity onPress={() => incrementCounter(value_type, input_value)}>
+              <Text style={{color: 'black', fontWeight: '500'}}>+</Text>
             </TouchableOpacity>
-            <TouchableOpacity onPress={decrementCounter}>
-              <Text>-</Text>
+            <TouchableOpacity onPress={() => decrementCounter(value_type, input_value)}>
+              <Text style={{color: 'black', fontWeight: '500'}}>-</Text>
             </TouchableOpacity>
           </View>
         </View>
       </View>
     );
   };
+
+  const handleFilterData = (value: string, oper_type: string) => {
+    console.log('Oper_type', oper_type);
+    console.log('value', value);
+    setSelectedFilters(prevState => {
+      return {
+        ...prevState,
+        [oper_type]: value,
+      };
+    });
+  };
+  let filteredTableFeed = isdashboardScreenerSuccess.filter(item => {
+    // if (!item?.open_gap_pcnt || !item?.year_high) {
+    //   return true;
+    // }
+    const closeOpenPct_Toggle = calcOperatorValues(
+      item?.open_gap_pcnt,
+      close_open_pct_operator,
+      close_open_pct_value,
+    );
+    const fiftyTwoWeeksHighPcnt = JSON.parse(item?.year_high)?.year_high_gap_pcnt;
+    const fiftyTwoWeeksHighToggle = calcOperatorValues(
+      fiftyTwoWeeksHighPcnt,
+      fiftytwo_weeks_high_operator,
+      fiftytwo_weeks_high_value,
+    );
+    const fiftyTwoWeeksLowPcnt = JSON.parse(item?.year_low)?.year_low_gap_pcnt;
+    const fiftyTwoWeeksLowToggle = calcOperatorValues(
+      fiftyTwoWeeksLowPcnt,
+      fiftytwo_weeks_low_operator,
+      fiftytwo_weeks_low_value,
+    );
+    const date_toggle =
+      recommendation_filter === 'All'
+        ? true
+        : item.recommended?.recommendation === recommendation_filter;
+    return (
+      (item?.previous_pattern === previous_pattern ||
+        !previous_pattern ||
+        previous_pattern === 'all') &&
+      (item.pattern === current_pattern || !current_pattern || current_pattern === 'all') &&
+      closeOpenPct_Toggle &&
+      fiftyTwoWeeksHighToggle &&
+      fiftyTwoWeeksLowToggle &&
+      date_toggle
+    );
+  });
+
   const getCellContent = (rowIndex: number, rowData: any, item: string) => {
     if (rowIndex === 0) {
       return (
@@ -731,32 +615,42 @@ export default function TableComponent() {
     setisPrevClicked(!isPrevClicked);
     setIsPrevPatternModal(true);
   };
-  const ItemComponent = ({item, index}) => {
-    console.log('ITEMMM', item);
+  const ItemComponent = ({item, index, pattern_value}) => {
+    //current pattern
     return (
       <View>
         <TouchableOpacity
           style={[styles.ItemContainer, {backgroundColor: item.id % 2 === 0 ? '#fff' : '#f5f5f5'}]}
           onPress={value => {
             setSelected(item.value);
-            console.log('setSelected0000000', item.value);
-            handleFilterColumn(item.value, 'curr_pattern');
+            handleFilterColumn(item.value, 'curr_pattern', pattern_value);
+            // setSelectedFilters(prevState => {
+            //   return {
+            //     ...prevState,
+            //     [pattern_value]: item.value,
+            //   };
+            // });
           }}>
           <Text style={{color: 'black'}}>{item.label}</Text>
         </TouchableOpacity>
       </View>
     );
   };
-  const RenderComponent = ({item}) => {
-    console.log('ITEMMM', item);
+  const RenderComponent = ({item, pattern_value}) => {
+    //previous pattern
     return (
       <View>
         <TouchableOpacity
           style={styles.ItemContainer}
           onPress={value => {
             setPrevSelected(item.value);
-            console.log('setSelected0000000', item.value);
-            handleFilterColumn(item.value, 'prev_pattern');
+            handleFilterColumn(item.value, 'prev_pattern', pattern_value);
+            // setSelectedFilters(prevState => {
+            //   return {
+            //     ...prevState,
+            //     [pattern_value]: item.value,
+            //   };
+            // });
           }}>
           <Text style={{color: 'black'}}>{item.label}</Text>
         </TouchableOpacity>
@@ -764,6 +658,7 @@ export default function TableComponent() {
     );
   };
   useEffect(() => {
+    //use for searching in currentcandlestick pattern
     if (searchTerm === '') {
       setFilteredData(data);
     } else {
@@ -773,8 +668,9 @@ export default function TableComponent() {
       setFilteredData(filtered);
     }
   }, [data, searchTerm]);
-  /////
+
   useEffect(() => {
+    ///// use for searching in previous candlestick pattrn
     if (prevSearchTerm === '') {
       setPatternFilteredData(isPrevData);
     } else {
@@ -791,64 +687,24 @@ export default function TableComponent() {
   const prev_pattern_Search = text => {
     setPrevSearchTerm(text);
   };
-  const handleInputChange = txt => {
-    console.log(txt, '=============');
-    // setSelectedFilters(prev => {
-    //   return {
-    //     ...prev,
-    //     close_open_pct_operator: '',
-    //     close_open_pct_value: '',
-    //   };
-    // });
-    // setCounter(txt);
+  const decrementCounter = (value_type, input_value) => {
+    const newValue = parseInt(input_value) - 1;
+    setSelectedFilters(prev => {
+      return {
+        ...prev,
+        [value_type]: newValue.toString(),
+      };
+    });
   };
-  const decrementCounter = () => {
-    console.log('counter');
-    setCounter(counter - 1);
+  const incrementCounter = (value_type, input_value) => {
+    const newValue = parseInt(input_value) + 1;
+    setSelectedFilters(prev => {
+      return {
+        ...prev,
+        [value_type]: newValue.toString(),
+      };
+    });
   };
-  const incrementCounter = () => {
-    setCounter(counter + 1);
-  };
-
-  // const filteredTableFeed = isScreenerSaveData?.filter(item => {
-  //   // if (!item?.open_gap_pcnt || !item?.year_high) {
-  //   //   return true;
-  //   // }
-  //   // the below toggle values would be either true or false, it will be true by default.
-  //   // calcOperatorValues takes 3 arguments (value1, operator, value2)
-  //   const closeOpenPct_Toggle = calcOperatorValues(
-  //     item?.open_gap_pcnt,
-  //     close_open_pct_operator,
-  //     close_open_pct_value,
-  //   );
-  //   const fiftyTwoWeeksHighPcnt = JSON.parse(item?.year_high)?.year_high_gap_pcnt;
-  //   const fiftyTwoWeeksHighToggle = calcOperatorValues(
-  //     fiftyTwoWeeksHighPcnt,
-  //     fiftytwo_weeks_high_operator,
-  //     fiftytwo_weeks_high_value,
-  //   );
-  //   const fiftyTwoWeeksLowPcnt = JSON.parse(item?.year_low)?.year_low_gap_pcnt;
-  //   const fiftyTwoWeeksLowToggle = calcOperatorValues(
-  //     fiftyTwoWeeksLowPcnt,
-  //     fiftytwo_weeks_low_operator,
-  //     fiftytwo_weeks_low_value,
-  //   );
-  //   // ALLPRICE, BUYPRICE & SELL PRICE FILTERING
-  //   const date_toggle =
-  //     recommendation_filter === 'All'
-  //       ? true
-  //       : item.recommended?.recommendation === recommendation_filter;
-  //   return (
-  //     (item?.previous_pattern === previous_pattern ||
-  //       !previous_pattern ||
-  //       previous_pattern === '') &&
-  //     (item.pattern === current_pattern || !current_pattern || current_pattern === '') &&
-  //     closeOpenPct_Toggle &&
-  //     fiftyTwoWeeksHighToggle &&
-  //     fiftyTwoWeeksLowToggle &&
-  //     date_toggle
-  //   );
-  // });
 
   return (
     <View style={styles.container}>
@@ -946,7 +802,7 @@ export default function TableComponent() {
                                     alt=""
                                     resizeMode="contain"
                                     style={[styles.alertIcon, {margin: 5, width: 25, height: 25}]}
-                                    source={require('../../assets/edit-notification.png')}
+                                    source={IMAGES.Edit_Notification}
                                   />
                                 </TouchableWithoutFeedback>
                                 <TouchableWithoutFeedback
@@ -955,7 +811,7 @@ export default function TableComponent() {
                                     alt=""
                                     resizeMode="contain"
                                     style={[styles.alertIcon, {margin: 5, tintColor: 'red'}]}
-                                    source={require('../../assets/kill-notification.png')}
+                                    source={IMAGES.Kill_Notification}
                                   />
                                 </TouchableWithoutFeedback>
                               </View>
@@ -967,9 +823,7 @@ export default function TableComponent() {
                                   resizeMode="contain"
                                   style={[styles.alertIcon, {margin: 5}]}
                                   source={
-                                    selectedSymbol === rowData[0]
-                                      ? require('../../assets/bell-ring.png')
-                                      : require('../../assets/bell.png')
+                                    selectedSymbol === rowData[0] ? IMAGES.Bell_Ring : IMAGES.Bell
                                   }
                                 />
                               </TouchableWithoutFeedback>
@@ -1008,16 +862,44 @@ export default function TableComponent() {
                                 style={[
                                   styles.text,
                                   {
-                                    color: [0, 1, 2].includes(index) ? '#000' : '#000',
+                                    color: [0, 1].includes(index) ? '#000' : '#000',
                                     fontSize: 14,
                                   },
                                 ]}>
                                 {item.label}
                               </Text>
-
                               {index == 0 && (
                                 <TouchableOpacity
-                                  onPress={() => handleSortColumn('sell_date')}
+                                  // onPress={() => handleSortColumn('sell_date')}
+                                  onPress={() =>
+                                    setSelectedFilters(prev => {
+                                      return {
+                                        ...prev,
+                                        recommendation_filter: 'All',
+                                      };
+                                    })
+                                  }
+                                  style={{
+                                    backgroundColor: COLORS.gray,
+                                    alignSelf: 'center',
+                                    padding: 2,
+                                    borderRadius: 5,
+                                    marginHorizontal: 5,
+                                  }}>
+                                  <Text>All</Text>
+                                </TouchableOpacity>
+                              )}
+                              {index == 0 && (
+                                <TouchableOpacity
+                                  // onPress={() => handleSortColumn('sell_date')}
+                                  onPress={() =>
+                                    setSelectedFilters(prev => {
+                                      return {
+                                        ...prev,
+                                        recommendation_filter: 'Sell',
+                                      };
+                                    })
+                                  }
                                   style={{
                                     backgroundColor: COLORS.gray,
                                     alignSelf: 'center',
@@ -1031,7 +913,15 @@ export default function TableComponent() {
 
                               {index == 0 && (
                                 <TouchableOpacity
-                                  onPress={() => handleSortColumn('buy_date')}
+                                  // onPress={() => handleSortColumn('buy_date')}
+                                  onPress={() =>
+                                    setSelectedFilters(prev => {
+                                      return {
+                                        ...prev,
+                                        recommendation_filter: 'Buy',
+                                      };
+                                    })
+                                  }
                                   style={{
                                     backgroundColor: COLORS.gray,
                                     alignSelf: 'center',
@@ -1041,7 +931,7 @@ export default function TableComponent() {
                                   <Text>Buy</Text>
                                 </TouchableOpacity>
                               )}
-                              {index !== 0 && index !== 8 && index !== 9 && (
+                              {index !== 8 && index !== 9 && (
                                 <Image
                                   alt=""
                                   resizeMode="contain"
@@ -1131,18 +1021,18 @@ export default function TableComponent() {
                                         <FlatList
                                           style={{backgroundColor: '#fff', width: '100%'}}
                                           data={patternFilteredData}
-                                          renderItem={({item}) => <RenderComponent item={item} />}
+                                          renderItem={({item}) => (
+                                            <RenderComponent
+                                              item={item}
+                                              pattern_value="previous_pattern"
+                                            />
+                                          )}
                                           keyExtractor={item => item.id.toString()}
                                         />
                                       </View>
                                     </TouchableOpacity>
                                   </Modal>
                                 </View>
-                                {/* <DropDownElement
-                                  data={candlestick_patterns_arr}
-                                  height={400}
-                                  onSelect={value => handleFilterColumn(value, 'prev_pattern')}
-                                /> */}
                               </View>
                             )}
                             {index == 9 && (
@@ -1198,8 +1088,6 @@ export default function TableComponent() {
                                         height: '50%',
                                         backgroundColor: '#fff',
                                         borderRadius: 10,
-                                        // justifyContent: 'center',
-                                        //  alignItems: 'center',
                                       }}>
                                       <TextInput
                                         placeholder="search"
@@ -1211,7 +1099,11 @@ export default function TableComponent() {
                                         style={{backgroundColor: '#fff', width: '100%'}}
                                         data={filteredData}
                                         renderItem={({item}) => (
-                                          <ItemComponent item={item} index={index} />
+                                          <ItemComponent
+                                            item={item}
+                                            index={index}
+                                            pattern_value="current_pattern"
+                                          />
                                         )}
                                         keyExtractor={item => item.id.toString()}
                                       />
@@ -1223,121 +1115,34 @@ export default function TableComponent() {
                             {index == 10 && (
                               <View>
                                 <Getdropdown
-                                  setSelectedFilters={setSelectedFilters}
-                                  oper_type="close_open_pct_operator"
-                                  value_type="close_open_pct_value"
-                                  open_value={selectedFilters.close_open_pct_value}
+                                  oper_type="close_open_pct_operator" ///operater value <,>
+                                  oper_value={selectedFilters.close_open_pct_operator}
+                                  // oper_type={selectedFilters.close_open_pct_operator} ///
+                                  value_type="close_open_pct_value" ///textinput value
+                                  input_value={selectedFilters.close_open_pct_value}
                                 />
                               </View>
                             )}
                             {index == 14 && (
-                              <View>
-                                <Getdropdown />
+                              <View style={{width: '100%'}}>
+                                <Getdropdown
+                                  oper_type="fiftytwo_weeks_high_operator" ///operater value <,>
+                                  oper_value={selectedFilters.fiftytwo_weeks_high_operator}
+                                  value_type="fiftytwo_weeks_high_value" ///textinput value
+                                  input_value={selectedFilters.fiftytwo_weeks_high_value}
+                                />
                               </View>
                             )}
                             {index == 15 && (
                               <View>
-                                <Getdropdown />
+                                <Getdropdown
+                                  oper_type="fiftytwo_weeks_low_operator" ///operater value <,>
+                                  oper_value={selectedFilters.fiftytwo_weeks_low_operator}
+                                  value_type="fiftytwo_weeks_low_value" ///textinput value
+                                  input_value={selectedFilters.fiftytwo_weeks_low_value}
+                                />
                               </View>
                             )}
-                            {/* {index == 14 && (
-                              <View
-                                style={{
-                                  width: '90%',
-                                  flexDirection: 'row',
-                                  justifyContent: 'space-between',
-                                  alignItems: 'center',
-                                  backgroundColor: 'white',
-                                }}>
-                                <View style={{width: '60%'}}>
-                                  <DropDownElement
-                                    data={operatorsArray}
-                                    height={350}
-                                    // onSelect={()=>{}}
-                                  />
-                                </View>
-                                <View
-                                  style={{
-                                    width: '30%',
-                                    flexDirection: 'row',
-                                    alignItems: 'center',
-                                    backgroundColor: 'white',
-                                    padding: 5,
-                                  }}>
-                                  <TouchableOpacity>
-                                    <TextInput
-                                      style={{
-                                        backgroundColor: 'white',
-                                        fontSize: 15,
-                                        fontWeight: '500',
-                                        color: 'black',
-                                      }}
-                                      placeholder="0"
-                                      value={counter.toString()}
-                                      onChangeText={handleInputChange}
-                                    />
-                                  </TouchableOpacity>
-
-                                  <View style={{marginLeft: 10}}>
-                                    <TouchableOpacity onPress={incrementCounter}>
-                                      <Text>+</Text>
-                                    </TouchableOpacity>
-                                    <TouchableOpacity onPress={decrementCounter}>
-                                      <Text>-</Text>
-                                    </TouchableOpacity>
-                                  </View>
-                                </View>
-                              </View>
-                            )}
-                            {index == 15 && (
-                              <View
-                                style={{
-                                  width: '90%',
-                                  flexDirection: 'row',
-                                  justifyContent: 'space-between',
-                                  alignItems: 'center',
-                                  backgroundColor: 'white',
-                                }}>
-                                <View style={{width: '60%'}}>
-                                  <DropDownElement
-                                    data={operatorsArray}
-                                    height={350}
-                                    // onSelect={()=>{}}
-                                  />
-                                </View>
-                                <View
-                                  style={{
-                                    width: '30%',
-                                    flexDirection: 'row',
-                                    alignItems: 'center',
-                                    backgroundColor: 'white',
-                                    padding: 5,
-                                  }}>
-                                  <TouchableOpacity>
-                                    <TextInput
-                                      style={{
-                                        backgroundColor: 'white',
-                                        fontSize: 15,
-                                        fontWeight: '500',
-                                        color: 'black',
-                                      }}
-                                      placeholder="0"
-                                      value={counter.toString()}
-                                      onChangeText={handleInputChange}
-                                    />
-                                  </TouchableOpacity>
-
-                                  <View style={{marginLeft: 10}}>
-                                    <TouchableOpacity onPress={incrementCounter}>
-                                      <Text>+</Text>
-                                    </TouchableOpacity>
-                                    <TouchableOpacity onPress={decrementCounter}>
-                                      <Text>-</Text>
-                                    </TouchableOpacity>
-                                  </View>
-                                </View>
-                              </View>
-                            )} */}
                           </View>
                         </TouchableWithoutFeedback>
                       ))}
@@ -1362,7 +1167,7 @@ export default function TableComponent() {
                         </View>
                       ) : (
                         <Table>
-                          {isdashboardScreenerSuccess.map((rowData: any, index: number) => (
+                          {filteredTableFeed.map((rowData: any, index: number) => (
                             <View
                               key={`stockTab${index}`}
                               style={[
@@ -1400,132 +1205,3 @@ export default function TableComponent() {
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    elevation: 10,
-  },
-  cell: {
-    height: '100%',
-    justifyContent: 'center',
-  },
-  tableContainer: {
-    flexDirection: 'row',
-    backgroundColor: '#eee',
-    borderRadius: 10,
-  },
-  sortIcon: {
-    width: 10,
-    height: 20,
-    marginHorizontal: 5,
-  },
-  paginationNavIcon: {
-    width: 20,
-    height: 20,
-    tintColor: 'blue',
-  },
-  leftCol: {
-    width: 90,
-  },
-  rightCol: {
-    flex: 1,
-    backgroundColor: 'white',
-  },
-  blankCell: {
-    height: 57,
-    backgroundColor: '#CCCCCC',
-    borderBottomColor: borderColor,
-    justifyContent: 'center',
-    alignItems: 'center',
-    flexDirection: 'row',
-    borderTopLeftRadius: 10,
-  },
-  tableStyle: {
-    borderWidth: 1,
-    borderColor,
-  },
-  slidingTable: {borderWidth: 1, borderColor},
-  head: {height: 60, textAlign: 'center', fontWeight: '400'},
-  wrapper: {flexDirection: 'row'},
-  title: {flex: 1, backgroundColor: '#f6f8fa'},
-  row: {height: 90, flexDirection: 'row'},
-  text: {
-    textAlign: 'center',
-    color: '#000',
-    fontSize: 15, //10
-    fontFamily: 'Montreal-Light',
-  },
-  dataWrapper: {marginTop: -1},
-  mainScroll: {
-    flex: 1,
-    backgroundColor: 'white',
-    borderRightWidth: 1,
-    borderColor: 'silver',
-  },
-  tableHeader: {
-    height: 65,
-    justifyContent: 'center',
-    //flexDirection: 'row',
-    alignItems: 'center',
-  },
-  paginationContainer: {
-    flexDirection: 'row',
-    justifyContent: 'flex-end',
-    alignItems: 'center',
-  },
-  paginationSet: {
-    flexDirection: 'row',
-  },
-  paginationItemBox: {
-    height: 30,
-    width: 30,
-    borderColor: 'gray',
-    borderWidth: 1,
-    backgroundColor: '#fff',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  spinnerTextStyle: {
-    color: 'white',
-  },
-  alertIcon: {
-    width: 20,
-    height: 20,
-  },
-  ArrowIcon: {
-    width: 10,
-    height: 10,
-    marginHorizontal: 5,
-  },
-  rightIcon: {
-    width: 50,
-    height: 50,
-    tintColor: '#CCCCCC',
-  },
-  noDataLabel: {
-    color: '#CCCCCC',
-    fontFamily: 'Montreal-Light',
-    fontSize: 16,
-  },
-  ItemContainer: {
-    // width: '85%',
-    height: 50,
-    padding: 15,
-    // borderBottomWidth: 2,
-    // borderBottomColor: 'Black',
-    //alignSelf: 'center',
-    // justifyContent: 'center',
-  },
-  searchInputs: {
-    width: '90%',
-    height: 30,
-    borderRadius: 5,
-    borderWidth: 1,
-    borderColor: 'gray',
-    alignSelf: 'center',
-    marginTop: 20,
-    paddingLeft: 15,
-    color: 'black',
-  },
-});

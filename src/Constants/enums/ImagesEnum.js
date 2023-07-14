@@ -24,6 +24,7 @@ const IMAGES = {
     Logout: require('../../assets/images/logout.png'),
     Splash_About: require('../../assets/images/splash-about.png'),
     User: require('../../assets/images/user.png'),
+    Chart_icon:require('../../assets/images/chart.png'),
 
 }
 export default IMAGES;

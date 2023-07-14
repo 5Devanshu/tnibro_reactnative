@@ -9,6 +9,7 @@ import {
   FlatList,
   Modal,
   TextInput,
+  Linking,
 } from 'react-native';
 import {Table} from 'react-native-table-component';
 import {useSelector} from 'react-redux';
@@ -31,6 +32,7 @@ import {
   stockTable,
   formatDate,
 } from './utils';
+import {setSelectedFilters} from '../../../apis/Onboarding/selectedFiltersSlice';
 
 export default function TableComponent() {
   const leftRef = useRef<ScrollView>(null);
@@ -60,40 +62,42 @@ export default function TableComponent() {
   const isDashboardTabData = useSelector((state: any) => state.dashboardscreener);
   const {isdashboardScreenerSuccess, isScreenerSaveData} = isDashboardTabData;
 
-  console.log('isScreenerSaveData', isScreenerSaveData);
-  console.log('isdashboardScreenerSuccess', isdashboardScreenerSuccess);
+  // console.log('isScreenerSaveData', isScreenerSaveData);
 
-  const [selected, setSelected] = useState('Curr_All'); // use for dropdown placeholder CurrentCandlestick
+  const [selected, setSelected] = useState('Curr_All'); //NO USE    use for dropdown placeholder CurrentCandlestick
   const [isClicked, setisClicked] = useState(false); // use for down and up arrow in current pattern
   const [modalVisible, setModalVisible] = useState(false);
   const [data, setData] = useState(candlestick_patterns_arr);
   const [filteredData, setFilteredData] = useState(data);
   const [searchTerm, setSearchTerm] = useState('');
   //Previous pattern
-  const [prevSelected, setPrevSelected] = useState('Prev_All'); // use for dropdown placeholder previousCandlestick
+  const [prevSelected, setPrevSelected] = useState('Prev_All'); // NO USE use for dropdown placeholder previousCandlestick
   const [isPrevClicked, setisPrevClicked] = useState(false); /// use for down arrow in previous pattern
   const [isprevPatternModal, setIsPrevPatternModal] = useState(false);
   const [isPrevData, setPrevData] = useState(candlestick_patterns_arr);
   ///search and filer or previous pattern
   const [patternFilteredData, setPatternFilteredData] = useState(isPrevData);
   const [prevSearchTerm, setPrevSearchTerm] = useState('');
-  ///// for increment and decement for open
-  const [counter, setCounter] = useState(0);
 
   ///// for filter all dropdown data state
-  const local_filters = {};
-  const initialSelectedFiltersState = {
-    previous_pattern: local_filters?.previous_pattern || '',
-    current_pattern: local_filters?.current_pattern || '',
-    close_open_pct_operator: local_filters?.close_open_pct_operator || '',
-    close_open_pct_value: local_filters?.close_open_pct_value || '0',
-    fiftytwo_weeks_high_operator: local_filters?.fiftytwo_weeks_high_operator || '',
-    fiftytwo_weeks_high_value: local_filters?.fiftytwo_weeks_high_value || '0',
-    fiftytwo_weeks_low_operator: local_filters?.fiftytwo_weeks_low_operator || '',
-    fiftytwo_weeks_low_value: local_filters?.fiftytwo_weeks_low_value || '0',
-    recommendation_filter: local_filters?.recommendation_filter || 'All', // should be either 'Buy' or 'Sell' or 'All'
-  };
-  const [selectedFilters, setSelectedFilters] = useState(initialSelectedFiltersState);
+  useEffect(() => {
+    const fetchSelectedFilters = async () => {
+      try {
+        const storedFilters = await AsyncStorage.getItem('selected_Filters');
+        if (storedFilters) {
+          setSelectedFilters(JSON.parse(storedFilters));
+        } else {
+          //  setSelectedFilters(initialSelectedFiltersState);
+        }
+      } catch (error) {
+        console.log('Error retrieving selected filters:', error);
+      }
+    };
+
+    fetchSelectedFilters();
+  }, []);
+  const selectedFilters = useSelector((state: any) => state.selectedFilters);
+
   const {
     previous_pattern,
     current_pattern,
@@ -106,7 +110,19 @@ export default function TableComponent() {
     recommendation_filter,
   } = selectedFilters;
 
-  console.log('selecterfilter', selectedFilters);
+  useEffect(() => {
+    storeSelectedFilters();
+  }, [selectedFilters]);
+
+  //// use to store the the filters data in async storage
+  const storeSelectedFilters = async () => {
+    try {
+      await AsyncStorage.setItem('selected_Filters', JSON.stringify(selectedFilters));
+    } catch (error) {
+      console.log('Error storing selected filters:::', error);
+    }
+  };
+
   function calcOperatorValues(value1, optr, value2) {
     switch (optr) {
       case 'gt':
@@ -197,13 +213,13 @@ export default function TableComponent() {
           } else if (j === 2) {
             testArr.push(isdashboardScreenerSuccess[i][headers[j]].pct);
           } else if (j === 6) {
-            console.log('');
+            // console.log('');
           } else if (j === 7) {
-            console.log('');
+            // console.log('');
           } else if (j === 9 || j === 10) {
-            console.log('');
+            // console.log('');
           } else if (j === 14) {
-            console.log('');
+            // console.log('');
           } else if (j === 15) {
             let temp = JSON.parse(isdashboardScreenerSuccess[i][headers[j]]);
             testArr.push(temp?.year_low || '--');
@@ -221,7 +237,6 @@ export default function TableComponent() {
   };
 
   const handleSortColumn = (data: string) => {
-    console.log('DATA', data);
     if (!['prev_candlestick', 'curr_candlestick'].includes(data)) {
       setSorteeCol(data);
       if (sortDirection === 'asc') {
@@ -239,42 +254,14 @@ export default function TableComponent() {
       );
     }
   };
-  const handleFilterColumn = (value: string, type: string, pattern_value) => {
-    setIsPrevPatternModal(false);
-    setisClicked(false);
-    setisPrevClicked(false);
-    setModalVisible(false);
-    setFilteredData(data);
-    setPatternFilteredData(isPrevData);
-    setSearchTerm('');
-    setPrevSearchTerm('');
-    setCandlestickPatterns(prevState => {
-      return {
-        ...prevState,
-        [type]: value,
-      };
-    });
-    setSelectedFilters(prevState => {
-      return {
-        ...prevState,
-        [pattern_value]: value,
-      };
-    });
-    dispatch(
-      filterData({
-        response: isScreenerSaveData,
-        // pattern: candlestickPatterns,
-        pattern: {...candlestickPatterns, [type]: value},
-      }),
-    );
-  };
+
   const handleAlertSubscribe = async (data: any) => {
     const temp = isdashboardScreenerSuccess.findIndex((item: any) => item?.symbol === data[0]);
     await setActivePrice(isdashboardScreenerSuccess[temp]?.CMP);
     setActiveSymbol(data);
     setShowPriceDialog(true);
   };
-  useEffect(() => {}, []);
+
   const Getdropdown = ({oper_type, oper_value, value_type, input_value}) => {
     return (
       <View
@@ -290,7 +277,6 @@ export default function TableComponent() {
             data={operatorsArray}
             height={350}
             value={oper_value}
-            // onSelect={value =>{}}
             onSelect={value => handleFilterData(value.value, oper_type)}
           />
         </View>
@@ -303,26 +289,25 @@ export default function TableComponent() {
             padding: 5,
           }}>
           <TouchableOpacity>
-            <TextInput
+            <TextInput //use for counter
               style={{
-                // backgroundColor: 'gray',
                 fontSize: 15,
                 fontWeight: '500',
                 color: 'black',
                 alignSelf: 'center',
                 padding: 5,
               }}
+              keyboardType="numeric"
               placeholderTextColor="black"
-              placeholder="0"
               value={input_value}
-              onChangeText={txt =>
-                setSelectedFilters(prev => {
-                  return {
-                    ...prev,
-                    [value_type]: txt,
-                  };
-                })
-              }
+              onChangeText={txt => {
+                dispatch(
+                  setSelectedFilters({
+                    value: txt,
+                    filter_type: value_type,
+                  }),
+                );
+              }}
             />
           </TouchableOpacity>
           <View style={{marginLeft: 10}}>
@@ -339,14 +324,29 @@ export default function TableComponent() {
   };
 
   const handleFilterData = (value: string, oper_type: string) => {
-    console.log('Oper_type', oper_type);
-    console.log('value', value);
-    setSelectedFilters(prevState => {
-      return {
-        ...prevState,
-        [oper_type]: value,
-      };
-    });
+    dispatch(
+      setSelectedFilters({
+        value: value,
+        filter_type: oper_type,
+      }),
+    );
+  };
+  const handleFilterColumn = (value: string, pattern_value) => {
+    setIsPrevPatternModal(false);
+    setisClicked(false);
+    setisPrevClicked(false);
+    setModalVisible(false);
+    setFilteredData(data);
+    setPatternFilteredData(isPrevData);
+    setSearchTerm('');
+    setPrevSearchTerm('');
+
+    dispatch(
+      setSelectedFilters({
+        value: value,
+        filter_type: pattern_value,
+      }),
+    );
   };
   let filteredTableFeed = isdashboardScreenerSuccess.filter(item => {
     // if (!item?.open_gap_pcnt || !item?.year_high) {
@@ -376,15 +376,16 @@ export default function TableComponent() {
     return (
       (item?.previous_pattern === previous_pattern ||
         !previous_pattern ||
-        previous_pattern === 'all') &&
-      (item.pattern === current_pattern || !current_pattern || current_pattern === 'all') &&
+        previous_pattern === 'Select Any') &&
+      (item.pattern === current_pattern || !current_pattern || current_pattern === 'Select Any') &&
       closeOpenPct_Toggle &&
       fiftyTwoWeeksHighToggle &&
       fiftyTwoWeeksLowToggle &&
       date_toggle
     );
   });
-
+  const symblolColumn = filteredTableFeed.map(colData => colData.symbol); /// use for left side show list of symbol
+  
   const getCellContent = (rowIndex: number, rowData: any, item: string) => {
     if (rowIndex === 0) {
       return (
@@ -615,42 +616,32 @@ export default function TableComponent() {
     setisPrevClicked(!isPrevClicked);
     setIsPrevPatternModal(true);
   };
-  const ItemComponent = ({item, index, pattern_value}) => {
-    //current pattern
+  const ItemComponent = (props: any) => {
+    //current pattern dropdown ui
+    const {item, index, pattern_value} = props;
     return (
       <View>
         <TouchableOpacity
           style={[styles.ItemContainer, {backgroundColor: item.id % 2 === 0 ? '#fff' : '#f5f5f5'}]}
           onPress={value => {
             setSelected(item.value);
-            handleFilterColumn(item.value, 'curr_pattern', pattern_value);
-            // setSelectedFilters(prevState => {
-            //   return {
-            //     ...prevState,
-            //     [pattern_value]: item.value,
-            //   };
-            // });
+            handleFilterColumn(item.value, pattern_value);
           }}>
           <Text style={{color: 'black'}}>{item.label}</Text>
         </TouchableOpacity>
       </View>
     );
   };
-  const RenderComponent = ({item, pattern_value}) => {
-    //previous pattern
+  const RenderComponent = (props: any) => {
+    /// previoues candlestick pattern
+    const {item, pattern_value} = props;
     return (
       <View>
         <TouchableOpacity
-          style={styles.ItemContainer}
+          style={[styles.ItemContainer, {backgroundColor: item.id % 2 === 0 ? '#fff' : '#f5f5f5'}]}
           onPress={value => {
             setPrevSelected(item.value);
-            handleFilterColumn(item.value, 'prev_pattern', pattern_value);
-            // setSelectedFilters(prevState => {
-            //   return {
-            //     ...prevState,
-            //     [pattern_value]: item.value,
-            //   };
-            // });
+            handleFilterColumn(item.value, pattern_value);
           }}>
           <Text style={{color: 'black'}}>{item.label}</Text>
         </TouchableOpacity>
@@ -689,27 +680,32 @@ export default function TableComponent() {
   };
   const decrementCounter = (value_type, input_value) => {
     const newValue = parseInt(input_value) - 1;
-    setSelectedFilters(prev => {
-      return {
-        ...prev,
-        [value_type]: newValue.toString(),
-      };
-    });
+    dispatch(
+      setSelectedFilters({
+        value: newValue.toString(),
+        filter_type: value_type,
+      }),
+    );
   };
   const incrementCounter = (value_type, input_value) => {
     const newValue = parseInt(input_value) + 1;
-    setSelectedFilters(prev => {
-      return {
-        ...prev,
-        [value_type]: newValue.toString(),
-      };
-    });
+    dispatch(
+      setSelectedFilters({
+        value: newValue.toString(),
+        filter_type: value_type,
+      }),
+    );
+  };
+
+  const handleWebView = (symbol: any) => {
+    //use for open chart
+    Linking.openURL(`https://in.tradingview.com/chart/dCBY5vIm/?symbol=${symbol}`);
   };
 
   return (
     <View style={styles.container}>
       {/* Left Column */}
-      {showPriceDialog ? (
+      {showPriceDialog ? ( // open modal when we click on bell icon
         <PriceAlertPopup
           isVisible={showPriceDialog}
           onCancel={onCancelAlert}
@@ -756,7 +752,7 @@ export default function TableComponent() {
                   </View>
                 ) : (
                   <Table>
-                    {assetDict.map((rowData: any, index: number) => (
+                    {symblolColumn.map((rowData: any, index: number) => (
                       <View
                         key={index}
                         style={[
@@ -783,18 +779,28 @@ export default function TableComponent() {
                                 flexWrap: 'wrap',
                               },
                             ]}>
-                            {rowData[0]}
+                            {rowData}
                           </Text>
                           <View
                             style={{
                               position: 'absolute',
                               bottom: 0,
-                              width: '85%',
+                              width: '100%',
                               flexDirection: 'row',
                               justifyContent: 'flex-end',
                               alignItems: 'center',
                               left: 0,
                             }}>
+                            <View>
+                              <TouchableWithoutFeedback onPress={() => handleWebView(rowData)}>
+                                <Image // handle webview
+                                  alt=""
+                                  resizeMode="contain"
+                                  style={[styles.alertIcon, {margin: 5, width: 25, height: 25}]}
+                                  source={IMAGES.Chart_icon}
+                                />
+                              </TouchableWithoutFeedback>
+                            </View>
                             {isAlerted(rowData[0]) ? (
                               <View style={{flexDirection: 'row', alignItems: 'center'}}>
                                 <TouchableWithoutFeedback onPress={() => handleAlertEdit(rowData)}>
@@ -868,37 +874,36 @@ export default function TableComponent() {
                                 ]}>
                                 {item.label}
                               </Text>
-                              {index == 0 && (
+                              {index == 0 && ( //all tab
                                 <TouchableOpacity
                                   // onPress={() => handleSortColumn('sell_date')}
                                   onPress={() =>
-                                    setSelectedFilters(prev => {
-                                      return {
-                                        ...prev,
-                                        recommendation_filter: 'All',
-                                      };
-                                    })
+                                    dispatch(
+                                      setSelectedFilters({
+                                        value: 'All',
+                                        filter_type: 'recommendation_filter',
+                                      }),
+                                    )
                                   }
                                   style={{
                                     backgroundColor: COLORS.gray,
                                     alignSelf: 'center',
                                     padding: 2,
                                     borderRadius: 5,
-                                    marginHorizontal: 5,
                                   }}>
                                   <Text>All</Text>
                                 </TouchableOpacity>
                               )}
-                              {index == 0 && (
+                              {index == 0 && ( //sell tab
                                 <TouchableOpacity
                                   // onPress={() => handleSortColumn('sell_date')}
                                   onPress={() =>
-                                    setSelectedFilters(prev => {
-                                      return {
-                                        ...prev,
-                                        recommendation_filter: 'Sell',
-                                      };
-                                    })
+                                    dispatch(
+                                      setSelectedFilters({
+                                        value: 'Sell',
+                                        filter_type: 'recommendation_filter',
+                                      }),
+                                    )
                                   }
                                   style={{
                                     backgroundColor: COLORS.gray,
@@ -911,16 +916,17 @@ export default function TableComponent() {
                                 </TouchableOpacity>
                               )}
 
-                              {index == 0 && (
+                              {index == 0 && ( //buy tab
                                 <TouchableOpacity
                                   // onPress={() => handleSortColumn('buy_date')}
-                                  onPress={() =>
-                                    setSelectedFilters(prev => {
-                                      return {
-                                        ...prev,
-                                        recommendation_filter: 'Buy',
-                                      };
-                                    })
+                                  onPress={
+                                    () =>
+                                      dispatch(
+                                        setSelectedFilters({
+                                          value: 'Buy',
+                                          filter_type: 'recommendation_filter',
+                                        }),
+                                      )
                                   }
                                   style={{
                                     backgroundColor: COLORS.gray,
@@ -931,29 +937,30 @@ export default function TableComponent() {
                                   <Text>Buy</Text>
                                 </TouchableOpacity>
                               )}
-                              {index !== 8 && index !== 9 && (
-                                <Image
-                                  alt=""
-                                  resizeMode="contain"
-                                  style={[
-                                    styles.sortIcon,
-                                    // {tintColor: [0, 1, 2].includes(index) ? '#000' : '#000'},
-                                    {
-                                      tintColor:
-                                        sortDirection === 'asc' && sorteeCol === item.col
-                                          ? COLORS.Binance_red
-                                          : COLORS.Binance_green,
-                                    },
-                                  ]}
-                                  source={
-                                    sortDirection === 'asc' && sorteeCol === item.col
-                                      ? IMAGES.Down_Arrow
-                                      : IMAGES.Up_Arrow
-                                  }
-                                />
-                              )}
+                              {index !== 8 &&
+                                index !== 9 && ( //sorting icon
+                                  <Image
+                                    alt=""
+                                    resizeMode="contain"
+                                    style={[
+                                      styles.sortIcon,
+                                      // {tintColor: [0, 1, 2].includes(index) ? '#000' : '#000'},
+                                      {
+                                        tintColor:
+                                          sortDirection === 'asc' && sorteeCol === item.col
+                                            ? COLORS.Binance_red
+                                            : COLORS.Binance_green,
+                                      },
+                                    ]}
+                                    source={
+                                      sortDirection === 'asc' && sorteeCol === item.col
+                                        ? IMAGES.Down_Arrow
+                                        : IMAGES.Up_Arrow
+                                    }
+                                  />
+                                )}
                             </View>
-                            {index == 8 && (
+                            {index == 8 && ( // previoues candlestick pattern
                               <View style={{width: '90%'}}>
                                 <View
                                   style={{
@@ -974,7 +981,7 @@ export default function TableComponent() {
                                     }}
                                     activeOpacity={0.8}
                                     onPress={openPrev_Pattern_Modal}>
-                                    <Text style={{color: 'black'}}>{prevSelected}</Text>
+                                    <Text style={{color: 'black'}}>{previous_pattern}</Text>
                                     <View>
                                       <Image
                                         alt=""
@@ -1012,7 +1019,7 @@ export default function TableComponent() {
                                           // justifyContent: 'center',
                                           //  alignItems: 'center',
                                         }}>
-                                        <TextInput
+                                        <TextInput //use for search in modal previous pattern
                                           placeholder="search"
                                           style={styles.searchInputs}
                                           onChangeText={prev_pattern_Search}
@@ -1035,7 +1042,7 @@ export default function TableComponent() {
                                 </View>
                               </View>
                             )}
-                            {index == 9 && (
+                            {index == 9 && ( // use for current candlestick pattern dropdown modal
                               <View
                                 style={{
                                   width: '90%',
@@ -1056,7 +1063,7 @@ export default function TableComponent() {
                                   }}
                                   activeOpacity={0.8}
                                   onPress={openModal}>
-                                  <Text style={{color: 'black'}}>{selected}</Text>
+                                  <Text style={{color: 'black'}}>{current_pattern}</Text>
                                   <View>
                                     <Image
                                       alt=""
@@ -1112,12 +1119,11 @@ export default function TableComponent() {
                                 </Modal>
                               </View>
                             )}
-                            {index == 10 && (
+                            {index == 10 && ( //use for open tab dropdown and counter
                               <View>
                                 <Getdropdown
                                   oper_type="close_open_pct_operator" ///operater value <,>
                                   oper_value={selectedFilters.close_open_pct_operator}
-                                  // oper_type={selectedFilters.close_open_pct_operator} ///
                                   value_type="close_open_pct_value" ///textinput value
                                   input_value={selectedFilters.close_open_pct_value}
                                 />
@@ -1128,7 +1134,7 @@ export default function TableComponent() {
                                 <Getdropdown
                                   oper_type="fiftytwo_weeks_high_operator" ///operater value <,>
                                   oper_value={selectedFilters.fiftytwo_weeks_high_operator}
-                                  value_type="fiftytwo_weeks_high_value" ///textinput value
+                                  value_type="fiftytwo_weeks_high_value" ///textinput value type
                                   input_value={selectedFilters.fiftytwo_weeks_high_value}
                                 />
                               </View>

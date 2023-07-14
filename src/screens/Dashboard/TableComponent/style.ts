@@ -26,7 +26,7 @@ const styles = StyleSheet.create({
     tintColor: 'blue',
   },
   leftCol: {
-    width: 90,
+    width: 110,
   },
   rightCol: {
     flex: 1,
@@ -114,7 +114,7 @@ const styles = StyleSheet.create({
   },
   searchInputs: {
     width: '90%',
-    height: 30,
+    height: 40,
     borderRadius: 5,
     borderWidth: 1,
     borderColor: 'gray',
@@ -122,6 +122,7 @@ const styles = StyleSheet.create({
     marginTop: 20,
     paddingLeft: 15,
     color: 'black',
+    fontSize: 15,
   },
 });
 export default styles;

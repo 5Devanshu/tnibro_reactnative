@@ -27,6 +27,7 @@ import {COLORS} from '../../Constants/enums/colorsEnum';
 import DropdownComnComponent from '../../Components/DropdownComponent/DropdownComponent';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import SwitchToggle from 'react-native-switch-toggle';
+import {setClearFilter} from '../../apis/Onboarding/selectedFiltersSlice';
 
 interface Data {
   segment?: string;
@@ -53,7 +54,36 @@ const Dashboard: React.FC<any> = (props: any) => {
     sector: 'all',
     timeframe: '1-d',
   });
-  const [isAutoRefreshEnabled, setAutoRefreshEnabled] = useState(false);
+  const [isAutoRefreshEnabled, setAutoRefreshEnabled] = useState(false); ///use for autorefreshing
+
+  useEffect(() => {
+    // Run the storeClickData function whenever the 'data' variable changes
+    storeClickData();
+  }, [data]);
+  useEffect(() => {
+    // Run the fetchSelectedData function only once when the component mounts
+    fetchSelectedData();
+  }, []);
+  const storeClickData = async () => {
+    // Function to store the clicked data in AsyncStorage
+    try {
+      await AsyncStorage.setItem('segment_Detail', JSON.stringify(data)); // Store the 'data' variable in AsyncStorage as a string
+    } catch (error) {
+      console.log('error storing clicked data:::', error);
+    }
+  };
+  const fetchSelectedData = async () => {
+    // Function to fetch the selected data from AsyncStorage
+    try {
+      const storedData = await AsyncStorage.getItem('segment_Detail'); // Retrieve the stored data from AsyncStorage
+      console.log('stored_dropdown_data:', storedData); // Log the retrieved data
+      if (storedData) {
+        setData(JSON.parse(storedData)); // If the stored data exists, parse it from a string to an object and update the 'data' variable
+      }
+    } catch (error) {
+      console.log('Error retrieving selected dropdown data:', error); // Log an error message if there's an error retrieving the data
+    }
+  };
   const handleToggle = () => {
     setAutoRefreshEnabled(!isAutoRefreshEnabled);
   };
@@ -142,6 +172,19 @@ const Dashboard: React.FC<any> = (props: any) => {
       return {...currentState, [type]: value};
     });
   };
+  // Function to clear filters
+  const clearFilters = async () => {
+    dispatch(setClearFilter()); // Dispatch the "setClearFilter" action to reset the selected filters to initial state
+    // Define an object with empty filter values
+    const emptyFilters = {
+      segment: 'cash',
+      sector: 'all',
+      timeframe: '1-d',
+    };
+    setData(emptyFilters); // Update the data with empty filter values
+    await AsyncStorage.removeItem('segment_Detail'); // Remove the 'segment_Detail' item from AsyncStorage
+  };
+
   return (
     <AppLayout title={CONSTANT_TEXT.DASHBOARD} onBackPress={handleGoBack} isDashboard>
       <View style={{backgroundColor: '#fff', paddingHorizontal: 10, flex: 1}}>
@@ -149,6 +192,7 @@ const Dashboard: React.FC<any> = (props: any) => {
           <DropdownComnComponent
             title="segment"
             data={isDashboardTabDataSuccess?.response?.segment}
+            Value={data.segment}
             defaultValue="cash"
             height={300}
             onSelect={(segment: DropdownItem) => {
@@ -158,6 +202,7 @@ const Dashboard: React.FC<any> = (props: any) => {
           <DropdownComnComponent
             title="sector"
             height={550}
+            Value={data.sector}
             data={isDashboardTabDataSuccess?.response?.sector}
             defaultValue="all"
             onSelect={(sector: DropdownItem) => {
@@ -169,6 +214,7 @@ const Dashboard: React.FC<any> = (props: any) => {
           <DropdownComnComponent
             title="timeframe"
             data={isDashboardTabDataSuccess?.response?.timeframe}
+            Value={data.timeframe}
             defaultValue="1-d"
             height={300}
             onSelect={(timeframe: DropdownItem) => {
@@ -199,8 +245,10 @@ const Dashboard: React.FC<any> = (props: any) => {
               }}
             />
           </View>
-          <TouchableOpacity style={{alignSelf: GlobalStyleValues.CENTER,backgroundColor:'pink',padding:5}}>
-            <Text>Clear filter</Text>
+          <TouchableOpacity
+            style={{alignSelf: GlobalStyleValues.CENTER, backgroundColor: 'pink', padding: 5}}
+            onPress={clearFilters}>
+            <Text style={{color: 'black'}}>Clear filter</Text>
           </TouchableOpacity>
         </View>
         <View style={[styles.tableBox, {height: (height * 80.5) / 100}]}>

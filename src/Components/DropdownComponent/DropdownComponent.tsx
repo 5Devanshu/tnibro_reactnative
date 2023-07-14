@@ -5,7 +5,7 @@ import styles from './style';
 import { COLORS } from '../../Constants/enums/colorsEnum';
 
 const DropdownComnComponent = (props: any) => {
-    const { title, data = [], onSelect, defaultValue = '', height } = props
+    const { title, data = [], onSelect, defaultValue = '', height,Value } = props
 
     const [value, setValue] = useState(defaultValue || '');
     const [isFocus, setIsFocus] = useState(false);
@@ -40,7 +40,7 @@ const DropdownComnComponent = (props: any) => {
                 valueField="value"
                 placeholder={!isFocus ? 'Select items' : '...'}
                 searchPlaceholder="Search..."
-                value={value}
+                value={Value}
                 onFocus={() => setIsFocus(true)}
                 onBlur={() => setIsFocus(false)}
                 onChange={(item) => {

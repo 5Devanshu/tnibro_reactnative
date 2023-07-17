@@ -76,7 +76,7 @@ const Dashboard: React.FC<any> = (props: any) => {
     // Function to fetch the selected data from AsyncStorage
     try {
       const storedData = await AsyncStorage.getItem('segment_Detail'); // Retrieve the stored data from AsyncStorage
-      console.log('stored_dropdown_data:', storedData); // Log the retrieved data
+      // console.log('stored_dropdown_data:', storedData); // Log the retrieved data
       if (storedData) {
         setData(JSON.parse(storedData)); // If the stored data exists, parse it from a string to an object and update the 'data' variable
       }
@@ -94,14 +94,15 @@ const Dashboard: React.FC<any> = (props: any) => {
   }, []);
   const updateFcmToken = async () => {
     const userid = await AsyncStorage.getItem('userId');
-    if (userid && fcmToken) {
+    const oneSignal_userId = await AsyncStorage.getItem('oneSignal_userId');
+    if (userid && oneSignal_userId) {
       dispatch(
         uploadFcmToken({
-          userId: userid,
-          FCM_token: fcmToken?.token,
+          userid: userid,
+          notify_token: oneSignal_userId,
         }),
       );
-      dispatch(getAlert({userId: userid}));
+      dispatch(getAlert({userid: userid}));
     }
   };
 
@@ -124,21 +125,39 @@ const Dashboard: React.FC<any> = (props: any) => {
   const handleGoBack = () => {
     props?.navigation.openDrawer();
   };
-
+  
+  let userid, oneSignal_userId;
   useEffect(() => {
-    if (userData?.id) {
-      if (!isFcmUploadSuccess) {
-        AsyncStorage.getItem('fcmToken').then(value => {
-          dispatch(
-            uploadFcmToken({
-              userId: userData?.id,
-              FCM_token: value,
-            }),
-          );
-        });
+    const fcmTokenSS = async () => {
+      userid = await AsyncStorage.getItem('userId');
+      oneSignal_userId = await AsyncStorage.getItem('oneSignal_userId');
+
+      if (userid && oneSignal_userId) {
+        dispatch(
+          uploadFcmToken({
+            userid: userid,
+            notify_token: oneSignal_userId,
+          }),
+        );
       }
-    }
-  }, [userData]);
+    };
+    fcmTokenSS();
+  }, [userid, oneSignal_userId]);
+  // useEffect(() => {
+  //   if (userData?.id) {
+  //     if (!isFcmUploadSuccess) {
+  //       AsyncStorage.getItem('fcmToken').then(value => {
+  //         dispatch(
+  //           uploadFcmToken({
+  //             userid: userData?.id,
+  //             FCM_token: value,
+  //           }),
+  //         );
+  //       });
+  //     }
+  //   }
+  // }, [userData]);
+
 
   useEffect(() => {
     if (isDashboardTabDataSuccess?.status == 'success') {

@@ -18,7 +18,7 @@ const Stack = createNativeStackNavigator();
 
 export default function Routes() {
   const dispatch = useDispatch();
-
+ 
   const notificationListener = async () => {
     messaging().onNotificationOpenedApp(remoteMessage => {
       console.log(
@@ -76,8 +76,8 @@ export default function Routes() {
   }
 
   useEffect(() => {
-    notificationListener();
-    requestUserPermission()
+    // notificationListener();
+    // requestUserPermission()
   }, []);
 
   return (

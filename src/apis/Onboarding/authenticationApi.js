@@ -145,15 +145,19 @@ function* countriesListApi(action) {
 // }
 
 function* fcmUploadApi(action) {
-  let id = action.payload.userId;
+  let id = action.payload.userid;
+  let notify_token = action.payload.notify_token;
   try {
-    const response = yield call(() => patchRequestAuth(`tnibroapp/fcmtoken?userid=${id}`, {
-      FCM_token: action.payload.FCM_token
-    }));
-    yield put(uploadFcmTokenSuccess(response.data));
+    const response = yield call(() =>
+      patchRequestAuth(`tnibroadmin/one_signal_token?userid=${id}`, {
+        notify_token: notify_token,
+      }),
+    );
+    console.log('RESSSPPPPP', response);
+    yield put(uploadFcmTokenSuccess(response?.data));
   } catch (error) {
     yield put(uploadFcmTokenFailure(error.response));
-    console.log('ERROORRRRrr',error.response)
+    console.log('ERROORRRRrr', error.response);
   }
 }
 

@@ -1,9 +1,44 @@
-import React from 'react'
+import React, {useEffect} from 'react';
 import {Provider as ReduxProvider} from 'react-redux';
 import store from './src/store/store';
 import Routes from './AppRoutes';
+import OneSignal from 'react-native-onesignal';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export default function App() {
+  useEffect(() => {
+    // OneSignal Initialization
+    OneSignal.setAppId('3a7e2c4a-c9e1-4eb1-9257-cbd1130f4c49');
+
+    // promptForPushNotificationsWithUserResponse will show the native iOS or Android notification permission prompt.
+    // We recommend removing the following code and instead using an In-App Message to prompt for notification permission (See step 8)
+    OneSignal.promptForPushNotificationsWithUserResponse();
+
+    //Method for handling notifications received while app in foreground
+    OneSignal.setNotificationWillShowInForegroundHandler(notificationReceivedEvent => {
+      console.log('OneSignal: notification will show in foreground:', notificationReceivedEvent);
+      let notification = notificationReceivedEvent.getNotification();
+      console.log('notification: ', notification);
+      const data = notification.additionalData;
+      console.log('additionalData: ', data);
+      // Complete with null means don't show a notification.
+      notificationReceivedEvent.complete(notification);
+    });
+
+    //Method for handling notifications opened
+    OneSignal.setNotificationOpenedHandler(notification => {
+      console.log('OneSignal: notification opened:', notification);
+    });
+    OneSignal.getDeviceState().then(data => {
+      const oneSignal_userId = data?.userId;
+      //console.log("DEVICE_ID",oneSignal_userId)
+      if (oneSignal_userId) {
+        AsyncStorage.setItem('oneSignal_userId', oneSignal_userId)
+          .then(() => console.log('Data stored successfully in AsyncStorage'))
+          .catch(error => console.log('Error storing data in AsyncStorage:', error));
+      }
+    });
+  }, []);
   return (
     <ReduxProvider store={store}>
       <Routes />

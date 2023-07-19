@@ -15,7 +15,7 @@ import {Formik} from 'formik';
 import * as Yup from 'yup';
 import FormInput from './FormInput';
 import {useDispatch} from 'react-redux';
-import {editAlert, getAlert, resetAlert, setAlert} from '../apis/Onboarding/authenticationSlice';
+import {editAlert, getAlert, resetAlert, setAlert, uploadFcmToken} from '../apis/Onboarding/authenticationSlice';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {useSelector} from 'react-redux';
 import DropdownComponent from '../Components/DropDownPicker';
@@ -72,7 +72,7 @@ const PurchaseAlert = (props: any) => {
       {({handleSubmit, setFieldValue, values, errors, touched, isSubmitting}) => (
         <View>
           <View style={styles.input}>
-            <Text style={styles.tabLabel}>Set Price alert for {symbol[0]}</Text>
+            <Text style={styles.tabLabel}>Set Price alert for {symbol}</Text>
             <DropdownComponent
               title="Select Alert Type"
               data={alertTypes}
@@ -147,7 +147,7 @@ const ValueAlert = (props: any) => {
       {({handleSubmit, setFieldValue, values, errors}) => (
         <View>
           <View style={styles.input}>
-            <Text style={styles.tabLabel}>Set Price alert for {symbol[0]}</Text>
+            <Text style={styles.tabLabel}>Set Price alert for {symbol}</Text>
             <DropdownComponent
               title="Select Alert Type"
               data={alertTypes}
@@ -209,7 +209,7 @@ const intervalTypes = [
 ];
 
 const PriceAlert = (props: any) => {
-  const {isVisible, onCancel, symbol, defaultPrice = '0.0', defaultData = null} = props;
+  const {isVisible, onCancel, symbol, defaultPrice = '0.0', defaultData = null, symbolId} = props;
   const dispatch = useDispatch();
   const [selectedAlertType, setSelectedAlertType] = useState('');
   const authenticationData = useSelector((state: any) => state.authentication);
@@ -222,7 +222,7 @@ const PriceAlert = (props: any) => {
       const reqParams = {
         userid: userId,
         price: values.price,
-        symbol: symbol[0],
+        symbol_id: symbolId,
         alert_type: values?.alert_type?.label,
         timeframe: values?.time_frame || '1-d',
       };
@@ -234,14 +234,23 @@ const PriceAlert = (props: any) => {
     });
   };
 
-  const updateAlerts = () => {
-    AsyncStorage.getItem('userId').then(userId => {
-      dispatch(getAlert({userId}));
-    });
+  const updateAlerts = async () => {
+    let userid = await AsyncStorage.getItem('userId');
+    let oneSignal_userId = await AsyncStorage.getItem('oneSignal_userId');
+
+    if (userid && oneSignal_userId) {
+      dispatch(
+        uploadFcmToken({
+          userid: userid,
+          notify_token: oneSignal_userId,
+        }),
+      );
+      dispatch(getAlert({userid: userid}));
+    }
   };
 
   const handleFinalizeAlert = async () => {
-    await AsyncStorage.setItem('activeSymbol', symbol[0]);
+    await AsyncStorage.setItem('activeSymbol', symbol);
     await updateAlerts();
     handleClose();
   };

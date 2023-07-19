@@ -47,6 +47,7 @@ export default function TableComponent() {
   const [sortDirection, setSortDirection] = useState<any>('asc');
   const [showPriceDialog, setShowPriceDialog] = useState<boolean>(false);
   const [activeSymbol, setActiveSymbol] = useState<string>('');
+  const [symbolId, setSymbolId] = useState<number>();
   const [selectedSymbol, setSelectedSymbol] = useState<string>('');
   const [assetList, setAssetList] = useState<any>([]);
   const [assetDict, setAssetDict] = useState<any>([]);
@@ -255,14 +256,25 @@ export default function TableComponent() {
     }
   };
 
-  const handleAlertSubscribe = async (data: any) => {
-    const temp = isdashboardScreenerSuccess.findIndex((item: any) => item?.symbol === data[0]);
+  const handleAlertSubscribe = async (data: any, symbol_id: number) => {
+    const temp = isdashboardScreenerSuccess.findIndex((item: any) => item?.symbol === data);
     await setActivePrice(isdashboardScreenerSuccess[temp]?.CMP);
     setActiveSymbol(data);
+    setSymbolId(symbol_id);
     setShowPriceDialog(true);
   };
 
-  const Getdropdown = ({oper_type, oper_value, value_type, input_value}) => {
+  const Getdropdown = ({
+    oper_type,
+    oper_value,
+    value_type,
+    input_value,
+  }: {
+    oper_type: string;
+    oper_value: string;
+    value_type: string;
+    input_value: string;
+  }) => {
     return (
       <View
         style={{
@@ -331,7 +343,7 @@ export default function TableComponent() {
       }),
     );
   };
-  const handleFilterColumn = (value: string, pattern_value) => {
+  const handleFilterColumn = (value: string, pattern_value: string) => {
     setIsPrevPatternModal(false);
     setisClicked(false);
     setisPrevClicked(false);
@@ -384,8 +396,13 @@ export default function TableComponent() {
       date_toggle
     );
   });
-  const symblolColumn = filteredTableFeed.map(colData => colData.symbol); /// use for left side show list of symbol
-  
+  const symblolColumn = filteredTableFeed.map(colData => {
+    return {
+      symbol: colData?.symbol,
+      symbol_id: colData?.symbol_id,
+    };
+  }); /// use for left side show list of symbol
+
   const getCellContent = (rowIndex: number, rowData: any, item: string) => {
     if (rowIndex === 0) {
       return (
@@ -578,22 +595,23 @@ export default function TableComponent() {
     setShowPriceDialog(false);
   };
 
-  const updateAlerts = () => {
-    AsyncStorage.getItem('userId').then(userId => {
-      dispatch(getAlert({userId}));
-    });
+  const updateAlerts = async () => {
+    const userid = await AsyncStorage.getItem('userId');
+    if (userid) {
+      dispatch(getAlert({userid: userid}));
+    }
   };
 
-  const handleAlertDelete = (symbol: any) => {
-    const alertIndex = isGetAlertSuccess.findIndex((item: any) => item.symbol === symbol[0]);
+  const handleAlertDelete = (symbol: string, symbol_id: number) => {
+    const alertIndex = isGetAlertSuccess.findIndex((item: any) => item.symbol_id === symbol_id);
     setActiveSymbol(symbol);
     if (alertIndex > -1) {
       dispatch(deleteAlert({id: isGetAlertSuccess[alertIndex]?.id}));
     }
   };
 
-  const handleAlertEdit = async (symbol: any) => {
-    const alertIndex = isGetAlertSuccess.findIndex((item: any) => item.symbol === symbol[0]);
+  const handleAlertEdit = async (symbol: any, symbol_id : number) => {
+    const alertIndex = isGetAlertSuccess.findIndex((item: any) => item.symbol_id === symbol_id);
     setActiveSymbol(symbol);
     if (alertIndex > -1) {
       await setDefaultData(isGetAlertSuccess[alertIndex]);
@@ -601,8 +619,15 @@ export default function TableComponent() {
     }
   };
 
-  const isAlerted = (symbol: string[]) => {
-    const alertIndex = isGetAlertSuccess.findIndex((item: any) => item.symbol === symbol);
+  useEffect(() => {
+    //use this for showing alerts when the page is load
+    AsyncStorage.getItem('userId').then(userid => {
+      dispatch(getAlert({userid}));
+    });
+  }, [getAlert]);
+
+  const isAlerted = (symbol_id: number) => {
+    const alertIndex = isGetAlertSuccess.findIndex((item: any) => item.symbol_id === symbol_id);
     if (alertIndex > -1) {
       return true;
     }
@@ -707,11 +732,12 @@ export default function TableComponent() {
       {/* Left Column */}
       {showPriceDialog ? ( // open modal when we click on bell icon
         <PriceAlertPopup
-          isVisible={showPriceDialog}
+          isVisible={showPriceDialog} //// show modal
           onCancel={onCancelAlert}
-          symbol={activeSymbol}
-          defaultPrice={activePrice}
+          symbol={activeSymbol} //send symbol
+          defaultPrice={activePrice} //send cmp current market price
           defaultData={defaultData}
+          symbolId={symbolId} // send symbol id
         />
       ) : null}
       {0 == 1 ? (
@@ -752,92 +778,94 @@ export default function TableComponent() {
                   </View>
                 ) : (
                   <Table>
-                    {symblolColumn.map((rowData: any, index: number) => (
-                      <View
-                        key={index}
-                        style={[
-                          styles.row,
-                          {backgroundColor: index % 2 === 0 ? '#fff' : '#f5f5f5'},
-                        ]}>
+                    {symblolColumn.map(
+                      ({symbol, symbol_id}: {symbol: string; symbol_id: number}, index: number) => (
                         <View
+                          key={index}
                           style={[
-                            styles.cell,
-                            {
-                              width: 100,
-                              position: 'relative',
-                              flexDirection: 'row',
-                            },
+                            styles.row,
+                            {backgroundColor: index % 2 === 0 ? '#fff' : '#f5f5f5'},
                           ]}>
-                          <Text
+                          <View
                             style={[
-                              styles.text,
+                              styles.cell,
                               {
-                                textAlign: 'left',
-                                marginLeft: 5,
-                                marginTop: 30,
-                                flex: 1,
-                                flexWrap: 'wrap',
+                                width: 100,
+                                position: 'relative',
+                                flexDirection: 'row',
                               },
                             ]}>
-                            {rowData}
-                          </Text>
-                          <View
-                            style={{
-                              position: 'absolute',
-                              bottom: 0,
-                              width: '100%',
-                              flexDirection: 'row',
-                              justifyContent: 'flex-end',
-                              alignItems: 'center',
-                              left: 0,
-                            }}>
-                            <View>
-                              <TouchableWithoutFeedback onPress={() => handleWebView(rowData)}>
-                                <Image // handle webview
-                                  alt=""
-                                  resizeMode="contain"
-                                  style={[styles.alertIcon, {margin: 5, width: 25, height: 25}]}
-                                  source={IMAGES.Chart_icon}
-                                />
-                              </TouchableWithoutFeedback>
-                            </View>
-                            {isAlerted(rowData[0]) ? (
-                              <View style={{flexDirection: 'row', alignItems: 'center'}}>
-                                <TouchableWithoutFeedback onPress={() => handleAlertEdit(rowData)}>
-                                  <Image
+                            <Text
+                              style={[
+                                styles.text,
+                                {
+                                  textAlign: 'left',
+                                  marginLeft: 5,
+                                  marginTop: 30,
+                                  flex: 1,
+                                  flexWrap: 'wrap',
+                                },
+                              ]}>
+                              {symbol}
+                            </Text>
+                            <View
+                              style={{
+                                position: 'absolute',
+                                bottom: 0,
+                                width: '100%',
+                                flexDirection: 'row',
+                                justifyContent: 'flex-end',
+                                alignItems: 'center',
+                                left: 0,
+                              }}>
+                              <View>
+                                <TouchableWithoutFeedback onPress={() => handleWebView(symbol)}>
+                                  <Image // handle webview
                                     alt=""
                                     resizeMode="contain"
                                     style={[styles.alertIcon, {margin: 5, width: 25, height: 25}]}
-                                    source={IMAGES.Edit_Notification}
-                                  />
-                                </TouchableWithoutFeedback>
-                                <TouchableWithoutFeedback
-                                  onPress={() => handleAlertDelete(rowData)}>
-                                  <Image
-                                    alt=""
-                                    resizeMode="contain"
-                                    style={[styles.alertIcon, {margin: 5, tintColor: 'red'}]}
-                                    source={IMAGES.Kill_Notification}
+                                    source={IMAGES.Chart_icon}
                                   />
                                 </TouchableWithoutFeedback>
                               </View>
-                            ) : (
-                              <TouchableWithoutFeedback
-                                onPress={() => handleAlertSubscribe(rowData)}>
-                                <Image
-                                  alt=""
-                                  resizeMode="contain"
-                                  style={[styles.alertIcon, {margin: 5}]}
-                                  source={
-                                    selectedSymbol === rowData[0] ? IMAGES.Bell_Ring : IMAGES.Bell
-                                  }
-                                />
-                              </TouchableWithoutFeedback>
-                            )}
+                              {isAlerted(symbol_id) ? (
+                                <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                                  <TouchableWithoutFeedback onPress={() => handleAlertEdit(symbol,symbol_id)}>
+                                    <Image
+                                      alt=""
+                                      resizeMode="contain"
+                                      style={[styles.alertIcon, {margin: 5, width: 25, height: 25}]}
+                                      source={IMAGES.Edit_Notification}
+                                    />
+                                  </TouchableWithoutFeedback>
+                                  <TouchableWithoutFeedback
+                                    onPress={() => handleAlertDelete(symbol, symbol_id)}>
+                                    <Image
+                                      alt=""
+                                      resizeMode="contain"
+                                      style={[styles.alertIcon, {margin: 5, tintColor: 'red'}]}
+                                      source={IMAGES.Kill_Notification}
+                                    />
+                                  </TouchableWithoutFeedback>
+                                </View>
+                              ) : (
+                                <TouchableWithoutFeedback
+                                  onPress={() => handleAlertSubscribe(symbol, symbol_id)}>
+                                  <Image
+                                    alt=""
+                                    resizeMode="contain"
+                                    style={[styles.alertIcon, {margin: 5}]}
+                                    source={
+                                      selectedSymbol === symbol ? IMAGES.Bell_Ring : IMAGES.Bell
+                                    }
+                                  />
+                                </TouchableWithoutFeedback>
+                              )}
+                            </View>
                           </View>
                         </View>
-                      </View>
-                    ))}
+                      ),
+                    )}
                   </Table>
                 )}
               </ScrollView>
@@ -918,15 +946,13 @@ export default function TableComponent() {
 
                               {index == 0 && ( //buy tab
                                 <TouchableOpacity
-                                  // onPress={() => handleSortColumn('buy_date')}
-                                  onPress={
-                                    () =>
-                                      dispatch(
-                                        setSelectedFilters({
-                                          value: 'Buy',
-                                          filter_type: 'recommendation_filter',
-                                        }),
-                                      )
+                                  onPress={() =>
+                                    dispatch(
+                                      setSelectedFilters({
+                                        value: 'Buy',
+                                        filter_type: 'recommendation_filter',
+                                      }),
+                                    )
                                   }
                                   style={{
                                     backgroundColor: COLORS.gray,

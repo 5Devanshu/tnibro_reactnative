@@ -153,7 +153,6 @@ function* fcmUploadApi(action) {
         notify_token: notify_token,
       }),
     );
-    console.log('RESSSPPPPP', response);
     yield put(uploadFcmTokenSuccess(response?.data));
   } catch (error) {
     yield put(uploadFcmTokenFailure(error.response));
@@ -163,7 +162,7 @@ function* fcmUploadApi(action) {
 
 function* setAlertApi(action) {
   try {
-    const response = yield call(() => postRequestAuth(`tnibroapp/alert`, action.payload));
+    const response = yield call(() => postRequestAuth(API_ENDPOINTS.SET_TNIBROAPP_ALERT, action.payload));
     yield put(setAlertSuccess(response.data));
   } catch (error) {
     yield put(setAlertFailure(error.response));
@@ -172,7 +171,7 @@ function* setAlertApi(action) {
 
 function* getAlertApi(action) {
   try {
-    const response = yield call(() => getRequestAuth(`tnibroapp/alert?userid=` + action.payload.userId));
+    const response = yield call(() => getRequestAuth(`tnibroapp/alert?userid=` + action.payload.userid));
     yield put(getAlertSuccess(response.data));
   } catch (error) {
     yield put(getAlertFailure(error.response));

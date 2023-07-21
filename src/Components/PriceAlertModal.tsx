@@ -15,12 +15,18 @@ import {Formik} from 'formik';
 import * as Yup from 'yup';
 import FormInput from './FormInput';
 import {useDispatch} from 'react-redux';
-import {editAlert, getAlert, resetAlert, setAlert, uploadFcmToken} from '../apis/Onboarding/authenticationSlice';
+import {
+  editAlert,
+  getAlert,
+  resetAlert,
+  setAlert,
+  uploadFcmToken,
+} from '../apis/Onboarding/authenticationSlice';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {useSelector} from 'react-redux';
 import DropdownComponent from '../Components/DropDownPicker';
 import IMAGES from '../Constants/enums/ImagesEnum';
-
+import DeviceInfo from 'react-native-device-info';
 const alertTypes = [
   {label: 'Buy Alert', value: '1'},
   {label: 'Sell Alert', value: '2'},
@@ -215,6 +221,25 @@ const PriceAlert = (props: any) => {
   const authenticationData = useSelector((state: any) => state.authentication);
   const {isAlertLoading, isSetAlertSuccess, isSetAlertError, isEditAlertSuccess} =
     authenticationData;
+  const [deviceDetail, setDeviceDetail] = useState({
+    getUniqueId: '',
+    getDeviceName: '',
+    getDeviceType: '',
+  });
+
+  const getDeviceInfo = async () => {
+    const UniqueId = await DeviceInfo.getUniqueId();
+    const deviceName = await DeviceInfo.getDeviceName();
+    const DeviceType = await DeviceInfo.getDeviceType();
+    setDeviceDetail({
+      getUniqueId: UniqueId,
+      getDeviceName: deviceName,
+      getDeviceType: DeviceType,
+    });
+  };
+  useEffect(() => {
+    getDeviceInfo();
+  }, []);
 
   const handleSubmit = (values: any) => {
     AsyncStorage.setItem('activeSymbol', '');
@@ -243,6 +268,9 @@ const PriceAlert = (props: any) => {
         uploadFcmToken({
           userid: userid,
           notify_token: oneSignal_userId,
+          device_name: deviceDetail.getDeviceName,
+          device_type: deviceDetail.getDeviceType,
+          device_id: deviceDetail.getUniqueId,
         }),
       );
       dispatch(getAlert({userid: userid}));

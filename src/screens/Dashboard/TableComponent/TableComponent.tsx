@@ -53,26 +53,16 @@ export default function TableComponent() {
   const [assetDict, setAssetDict] = useState<any>([]);
   const [defaultData, setDefaultData] = useState<any>(null);
   const [activePrice, setActivePrice] = useState<any>('');
-  const [candlestickPatterns, setCandlestickPatterns] = useState({
-    //use of set candlestick patter
-    prev_pattern: 'all',
-    curr_pattern: 'all',
-  });
   const authenticationData = useSelector((state: any) => state.authentication);
   const {isGetAlertSuccess, isdeleteAlertSuccess} = authenticationData;
   const isDashboardTabData = useSelector((state: any) => state.dashboardscreener);
   const {isdashboardScreenerSuccess, isScreenerSaveData} = isDashboardTabData;
-
-  // console.log('isScreenerSaveData', isScreenerSaveData);
-
-  const [selected, setSelected] = useState('Curr_All'); //NO USE    use for dropdown placeholder CurrentCandlestick
   const [isClicked, setisClicked] = useState(false); // use for down and up arrow in current pattern
   const [modalVisible, setModalVisible] = useState(false);
   const [data, setData] = useState(candlestick_patterns_arr);
   const [filteredData, setFilteredData] = useState(data);
   const [searchTerm, setSearchTerm] = useState('');
   //Previous pattern
-  const [prevSelected, setPrevSelected] = useState('Prev_All'); // NO USE use for dropdown placeholder previousCandlestick
   const [isPrevClicked, setisPrevClicked] = useState(false); /// use for down arrow in previous pattern
   const [isprevPatternModal, setIsPrevPatternModal] = useState(false);
   const [isPrevData, setPrevData] = useState(candlestick_patterns_arr);
@@ -87,8 +77,6 @@ export default function TableComponent() {
         const storedFilters = await AsyncStorage.getItem('selected_Filters');
         if (storedFilters) {
           setSelectedFilters(JSON.parse(storedFilters));
-        } else {
-          //  setSelectedFilters(initialSelectedFiltersState);
         }
       } catch (error) {
         console.log('Error retrieving selected filters:', error);
@@ -610,7 +598,7 @@ export default function TableComponent() {
     }
   };
 
-  const handleAlertEdit = async (symbol: any, symbol_id : number) => {
+  const handleAlertEdit = async (symbol: any, symbol_id: number) => {
     const alertIndex = isGetAlertSuccess.findIndex((item: any) => item.symbol_id === symbol_id);
     setActiveSymbol(symbol);
     if (alertIndex > -1) {
@@ -649,7 +637,6 @@ export default function TableComponent() {
         <TouchableOpacity
           style={[styles.ItemContainer, {backgroundColor: item.id % 2 === 0 ? '#fff' : '#f5f5f5'}]}
           onPress={value => {
-            setSelected(item.value);
             handleFilterColumn(item.value, pattern_value);
           }}>
           <Text style={{color: 'black'}}>{item.label}</Text>
@@ -665,7 +652,6 @@ export default function TableComponent() {
         <TouchableOpacity
           style={[styles.ItemContainer, {backgroundColor: item.id % 2 === 0 ? '#fff' : '#f5f5f5'}]}
           onPress={value => {
-            setPrevSelected(item.value);
             handleFilterColumn(item.value, pattern_value);
           }}>
           <Text style={{color: 'black'}}>{item.label}</Text>
@@ -830,7 +816,8 @@ export default function TableComponent() {
                               </View>
                               {isAlerted(symbol_id) ? (
                                 <View style={{flexDirection: 'row', alignItems: 'center'}}>
-                                  <TouchableWithoutFeedback onPress={() => handleAlertEdit(symbol,symbol_id)}>
+                                  <TouchableWithoutFeedback
+                                    onPress={() => handleAlertEdit(symbol, symbol_id)}>
                                     <Image
                                       alt=""
                                       resizeMode="contain"
@@ -904,7 +891,6 @@ export default function TableComponent() {
                               </Text>
                               {index == 0 && ( //all tab
                                 <TouchableOpacity
-                                  // onPress={() => handleSortColumn('sell_date')}
                                   onPress={() =>
                                     dispatch(
                                       setSelectedFilters({
@@ -924,7 +910,6 @@ export default function TableComponent() {
                               )}
                               {index == 0 && ( //sell tab
                                 <TouchableOpacity
-                                  // onPress={() => handleSortColumn('sell_date')}
                                   onPress={() =>
                                     dispatch(
                                       setSelectedFilters({

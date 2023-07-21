@@ -147,10 +147,18 @@ function* countriesListApi(action) {
 function* fcmUploadApi(action) {
   let id = action.payload.userid;
   let notify_token = action.payload.notify_token;
+  let device_name = action.payload.device_name;
+  let device_type = action.payload.device_type;
+  let device_id = action.payload.device_id;
+
   try {
     const response = yield call(() =>
-      patchRequestAuth(`tnibroadmin/one_signal_token?userid=${id}`, {
+      patchRequestAuth(`tnibroapp/one_signal_token?userid=${id}`, {
         notify_token: notify_token,
+        userid: id,
+        device_name: device_name,
+        device_type: device_type,
+        device_id: device_id
       }),
     );
     yield put(uploadFcmTokenSuccess(response?.data));

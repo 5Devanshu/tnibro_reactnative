@@ -28,7 +28,7 @@ import DropdownComnComponent from '../../Components/DropdownComponent/DropdownCo
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import SwitchToggle from 'react-native-switch-toggle';
 import {setClearFilter} from '../../apis/Onboarding/selectedFiltersSlice';
-
+import DeviceInfo from 'react-native-device-info';
 interface Data {
   segment?: string;
   sector?: string;
@@ -54,8 +54,26 @@ const Dashboard: React.FC<any> = (props: any) => {
     sector: 'all',
     timeframe: '1-d',
   });
-  const [isAutoRefreshEnabled, setAutoRefreshEnabled] = useState(false); ///use for autorefreshing
+  const [isAutoRefreshEnabled, setAutoRefreshEnabled] = useState(true); ///use for autorefreshing
+  const [deviceDetail, setDeviceDetail] = useState({
+    getUniqueId: '',
+    getDeviceName: '',
+    getDeviceType: '',
+  });
 
+  const getDeviceInfo = async () => {
+    const UniqueId = await DeviceInfo.getUniqueId();
+    const deviceName = await DeviceInfo.getDeviceName();
+    const DeviceType = await DeviceInfo.getDeviceType();
+    setDeviceDetail({
+      getUniqueId: UniqueId,
+      getDeviceName: deviceName,
+      getDeviceType: DeviceType,
+    });
+  };
+  useEffect(() => {
+    getDeviceInfo();
+  }, []);
   useEffect(() => {
     // Run the storeClickData function whenever the 'data' variable changes
     storeClickData();
@@ -84,9 +102,42 @@ const Dashboard: React.FC<any> = (props: any) => {
       console.log('Error retrieving selected dropdown data:', error); // Log an error message if there's an error retrieving the data
     }
   };
-  const handleToggle = () => {
+  const handleToggle = async () => {
+    // Function to save the switch state in AsyncStorage
     setAutoRefreshEnabled(!isAutoRefreshEnabled);
+    try {
+      await AsyncStorage.setItem('autoRefreshEnabled', JSON.stringify(!isAutoRefreshEnabled));
+    } catch (error) {
+      console.log('Error saving switch state:', error);
+    }
   };
+  useEffect(() => {
+    const loadToggleState = async () => {
+      try {
+        const storeRefrestState = await AsyncStorage.getItem('autoRefreshEnabled');
+        if (storeRefrestState !== null) {
+          setAutoRefreshEnabled(JSON.parse(storeRefrestState));
+        }
+      } catch (error) {
+        console.log(error);
+      }
+    };
+    loadToggleState();
+  }, []);
+  useEffect(() => {
+    if (isAutoRefreshEnabled) {
+      const interval = setInterval(() => {
+        dispatch(
+          dashboardScreener({
+            segment: data?.segment,
+            sector: data?.sector,
+            timeframe: data?.timeframe,
+          }),
+        );
+      }, 60000);
+      return () => clearInterval(interval);
+    }
+  }, [isAutoRefreshEnabled, data]);
 
   useEffect(() => {
     dispatch(getDashboardTabData());
@@ -95,11 +146,20 @@ const Dashboard: React.FC<any> = (props: any) => {
   const updateFcmToken = async () => {
     const userid = await AsyncStorage.getItem('userId');
     const oneSignal_userId = await AsyncStorage.getItem('oneSignal_userId');
-    if (userid && oneSignal_userId) {
+    if (
+      userid &&
+      oneSignal_userId &&
+      deviceDetail.getDeviceName &&
+      deviceDetail.getDeviceType &&
+      deviceDetail.getUniqueId
+    ) {
       dispatch(
         uploadFcmToken({
           userid: userid,
           notify_token: oneSignal_userId,
+          device_name: deviceDetail.getDeviceName,
+          device_type: deviceDetail.getDeviceType,
+          device_id: deviceDetail.getUniqueId,
         }),
       );
       dispatch(getAlert({userid: userid}));
@@ -125,24 +185,33 @@ const Dashboard: React.FC<any> = (props: any) => {
   const handleGoBack = () => {
     props?.navigation.openDrawer();
   };
-  
+
   let userid, oneSignal_userId;
   useEffect(() => {
     const fcmTokenSS = async () => {
       userid = await AsyncStorage.getItem('userId');
       oneSignal_userId = await AsyncStorage.getItem('oneSignal_userId');
 
-      if (userid && oneSignal_userId) {
+      if (
+        userid &&
+        oneSignal_userId &&
+        deviceDetail.getDeviceName &&
+        deviceDetail.getDeviceType &&
+        deviceDetail.getUniqueId
+      ) {
         dispatch(
           uploadFcmToken({
             userid: userid,
             notify_token: oneSignal_userId,
+            device_name: deviceDetail.getDeviceName,
+            device_type: deviceDetail.getDeviceType,
+            device_id: deviceDetail.getUniqueId,
           }),
         );
       }
     };
     fcmTokenSS();
-  }, [userid, oneSignal_userId]);
+  }, [userid, oneSignal_userId, deviceDetail]);
   // useEffect(() => {
   //   if (userData?.id) {
   //     if (!isFcmUploadSuccess) {
@@ -170,21 +239,6 @@ const Dashboard: React.FC<any> = (props: any) => {
       );
     }
   }, [data, isDashboardTabDataSuccess]);
-
-  useEffect(() => {
-    if (isAutoRefreshEnabled) {
-      const interval = setInterval(() => {
-        dispatch(
-          dashboardScreener({
-            segment: data?.segment,
-            sector: data?.sector,
-            timeframe: data?.timeframe,
-          }),
-        );
-      }, 60000);
-      return () => clearInterval(interval);
-    }
-  }, [isAutoRefreshEnabled, data]);
 
   const handleClickItem = (type: keyof Data, value: string) => {
     setData(currentState => {

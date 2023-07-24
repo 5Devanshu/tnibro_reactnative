@@ -107,5 +107,9 @@ const styles = StyleSheet.create({
         textAlign: 'center',
         marginTop: 20
       },
+      forgotLbl: {
+        color: '#0057ff',
+        textAlign: 'right',
+      },
 })
 export default styles;

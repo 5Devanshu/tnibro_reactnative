@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, {useEffect, useState} from 'react';
 import {
   StyleSheet,
   View,
@@ -11,8 +11,9 @@ import {
   ImageBackground,
   Dimensions,
   KeyboardAvoidingView,
+  Pressable,
 } from 'react-native';
-import { Formik } from 'formik';
+import {Formik} from 'formik';
 import * as Yup from 'yup';
 import { useSelector, useDispatch } from 'react-redux';
 import { login, loginWithPhone } from '../../apis/Onboarding/authenticationSlice';
@@ -31,12 +32,20 @@ const indianUser = {
   phone: '',
 };
 
-let loginTimeout = null
+let loginTimeout = null;
 
 export default function Login({ navigation }) {
   const { width, height } = Dimensions.get('window');
   const authenticationData = useSelector(state => state.authentication);
-  const { countrySelected, isAccessToken, loader, isLoginError, isLoginWithPhoneSuccess ,isLoginWithEmail,isSignupSuccess} = authenticationData;
+  const {
+    countrySelected,
+    isAccessToken,
+    loader,
+    isLoginError,
+    isLoginWithPhoneSuccess,
+    isLoginWithEmail,
+    isSignupSuccess,
+  } = authenticationData;
   const dispatch = useDispatch();
   const [isPasswordHidden, setPasswordHidden] = useState(true);
 
@@ -44,14 +53,14 @@ export default function Login({ navigation }) {
     if (isAccessToken) {
       handleSession();
     }
-    return()=>{
-   console.log('login unmounted');
-    }
+    return () => {
+      console.log('login unmounted');
+    };
   }, [isAccessToken]);
 
   useEffect(() => {
     if (isLoginWithPhoneSuccess?.Details) {
-      navigation.navigate('OtpVerify')
+      navigation.navigate('OtpVerify');
     }
   }, [isLoginWithPhoneSuccess]);
 
@@ -60,12 +69,15 @@ export default function Login({ navigation }) {
       await AsyncStorage.setItem('accessToken', isAccessToken);
       if (countrySelected !== 'India') {
         if (isLoginWithEmail?.response?.email_verified === true){
-          clearTimeout(loginTimeout)
+          clearTimeout(loginTimeout);
           loginTimeout = setTimeout(() => {
-            navigation.push('Home');           
-          }, 1000)
-        }else if(isSignupSuccess?.response?.email_verified === false || isLoginWithEmail?.response?.email_verified === false){
-           navigation.navigate('VerificationScreen'); 
+            navigation.push('Home');
+          }, 1000);
+        } else if (
+          isSignupSuccess?.response?.email_verified === false ||
+          isLoginWithEmail?.response?.email_verified === false
+        ) {
+          navigation.navigate('VerificationScreen');
         }
       }
     } catch (error) {
@@ -104,8 +116,7 @@ export default function Login({ navigation }) {
   const getValidationSchema = () => {
     if (countrySelected !== 'India') {
       return Yup.object().shape({
-        email: Yup.string()
-          .required('Email is Required'),
+        email: Yup.string().required('Email is Required'),
         password: Yup.string().required('Password Required'),
       });
     }
@@ -125,8 +136,11 @@ export default function Login({ navigation }) {
       enabled
       keyboardVerticalOffset={Platform.OS === 'ios' ? (height * 1) / 100 : 30}>
       <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
-        <View style={[styles.container, { marginTop: Platform.OS === 'ios' ? 40 : 0 }]}>
-          <ImageBackground source={IMAGES.Tnibro_Back_Light} resizeMode="stretch" style={{ flex: 1, paddingHorizontal: 30, backgroundColor: '#fff' }}>
+        <View style={[styles.container, {marginTop: Platform.OS === 'ios' ? 40 : 0}]}>
+          <ImageBackground
+            source={IMAGES.Tnibro_Back_Light}
+            resizeMode="stretch"
+            style={{flex: 1, paddingHorizontal: 30, backgroundColor: '#fff'}}>
             <View style={styles.header}>
               <Image source={require('../../assets/logotnibro-new.png')} style={styles.image1} />
             </View>
@@ -135,7 +149,7 @@ export default function Login({ navigation }) {
               initialValues={getInitialValuesSet()}
               onSubmit={handleLogin}
               validationSchema={getValidationSchema()}>
-              {({ handleChange, handleSubmit, values, errors, touched }) => (
+              {({handleChange, handleSubmit, values, errors, touched}) => (
                 <View style={styles.form}>
                   <View style={styles.input}>
                     {countrySelected !== 'India' ? (
@@ -151,7 +165,7 @@ export default function Login({ navigation }) {
                           style={styles.inputControl}
                           value={values.email}
                         />
-                        <Text style={{ color: 'red' }}>{touched.email && errors.email}</Text>
+                        <Text style={{color: 'red'}}>{touched.email && errors.email}</Text>
                       </>
                     ) : (
                       <>
@@ -166,7 +180,7 @@ export default function Login({ navigation }) {
                           style={styles.inputControl}
                           value={values.phone}
                         />
-                        <Text style={{ color: 'red' }}>{touched.phone && errors.phone}</Text>
+                        <Text style={{color: 'red'}}>{touched.phone && errors.phone}</Text>
                       </>
                     )}
                   </View>
@@ -184,7 +198,15 @@ export default function Login({ navigation }) {
                         optionIcon={require('../../assets/eye.png')}
                         onOptionClick={handleOptionClick}
                       />
-                      <Text style={{ color: 'red' }}>{touched.password && errors.password}</Text>
+                      <Text style={{color: 'red'}}>{touched.password && errors.password}</Text>
+                      <View>
+                        <Pressable
+                          onPress={() => {
+                            navigation.navigate('ForgotPasswordScreen');
+                          }}>
+                          <Text style={styles.forgotLbl}>Forgot Password?</Text>
+                        </Pressable>
+                      </View>
                     </View>
                   )}
                   {isLoginError ? <Text style={styles.danger}>{isLoginError}</Text> : null}
@@ -205,12 +227,21 @@ export default function Login({ navigation }) {
                     onPress={() => {
                       navigation.navigate('Signup');
                     }}
-                    style={{ marginTop: 'auto' }}>
+                    style={{marginTop: 'auto'}}>
                     <Text style={styles.formFooter}>
                       {CONSTANT_TEXT.DONT_HAVE_ACCOUNT}
-                      <Text style={{ textDecorationLine: 'underline', color: 'green' }}>{CONSTANT_TEXT.SIGN_UP_HERE}</Text>
+                      <Text style={{textDecorationLine: 'underline', color: 'green'}}>
+                        {CONSTANT_TEXT.SIGN_UP_HERE}
+                      </Text>
                     </Text>
-                    <Text style={[styles.formFooter, { marginTop: 150, color: 'grey', textDecorationLine: 'underline' }]} onPress={onGoBack}>{CONSTANT_TEXT.BACK}</Text>
+                    <Text
+                      style={[
+                        styles.formFooter,
+                        {marginTop: 150, color: 'grey', textDecorationLine: 'underline'},
+                      ]}
+                      onPress={onGoBack}>
+                      {CONSTANT_TEXT.BACK}
+                    </Text>
                   </TouchableOpacity>
                 </View>
               )}
@@ -221,4 +252,3 @@ export default function Login({ navigation }) {
     </KeyboardAvoidingView>
   );
 }
-

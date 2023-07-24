@@ -25,6 +25,9 @@ const IMAGES = {
     Splash_About: require('../../assets/images/splash-about.png'),
     User: require('../../assets/images/user.png'),
     Chart_icon:require('../../assets/images/chart.png'),
-
+    Forgot_Image:require('../../assets/images/forgotimage.jpeg'),
+    Back_Arrow:require('../../assets/images/backarrow.jpeg'),
+    ResetPassword:require('../../assets/images/otppassword.png'),
+    
 }
 export default IMAGES;

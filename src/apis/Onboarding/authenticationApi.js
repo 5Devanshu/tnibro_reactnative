@@ -43,19 +43,40 @@ import {
   editAlertFailure,
   editAlert,
 } from './authenticationSlice';
-import { 
-   verifyEmailOtp,
-   verifyEmailOtpSuccess,
-   verifyEmailOtpFailure,
-  } from './verifyEmailOtpSlice'
+import {verifyEmailOtp, verifyEmailOtpSuccess, verifyEmailOtpFailure} from './verifyEmailOtpSlice';
 import {postRequest, getRequest} from '../axiosClient';
 
-import {getRequestAuth, postRequestAuth, putRequestAuth, patchRequestAuth, deleteRequestAuth} from '../axiosClientAuth';
+import {
+  getRequestAuth,
+  postRequestAuth,
+  putRequestAuth,
+  patchRequestAuth,
+  deleteRequestAuth,
+} from '../axiosClientAuth';
 import axios from 'axios';
-import { getResendEmail, getResendEmailFailure, getResendEmailSuccess } from './resendEmailSlice';
-import { getDashboardTabData ,getDashboardTabDataFailure,getDashboardTabDataSuccess} from './dashboardTabDataSlice';
-import { API_ENDPOINTS } from '../../Constants/enums/apiEnum';
-import { dashboardScreener,dashboardScreenerFailure,dashboardScreenerSuccess } from './dashboardScreenerSlice';
+import {getResendEmail, getResendEmailFailure, getResendEmailSuccess} from './resendEmailSlice';
+import {
+  getDashboardTabData,
+  getDashboardTabDataFailure,
+  getDashboardTabDataSuccess,
+} from './dashboardTabDataSlice';
+import {API_ENDPOINTS} from '../../Constants/enums/apiEnum';
+import {
+  dashboardScreener,
+  dashboardScreenerFailure,
+  dashboardScreenerSuccess,
+} from './dashboardScreenerSlice';
+import {
+  getforgotPasswordEmail,
+  getforgotPasswordEmailSuccess,
+  getforgotPasswordEmailFailure,
+  postVerifyOtp,
+  postVerifyOtpSuccess,
+  postVerifyOtpFailure,
+  patchCnfPassword,
+  patchCnfPasswordSuccess,
+  patchCnfPasswordFailure,
+} from './forgotPasswordSlice';
 
 function UserException(message) {
   this.response;
@@ -67,7 +88,7 @@ function UserException(message) {
 function* loginAPI(action) {
   try {
     const response = yield call(() => postRequest('tnibroapp/enroll', action.payload));
-    console.log('URLloginAPI',response);
+    console.log('URLloginAPI', response);
     yield put(loginSuccess(response.data));
     if (response?.data?.is_email_verified) {
       yield put(getUserDetails());
@@ -80,8 +101,8 @@ function* loginAPI(action) {
 function* loginWithPhoneAPI(action) {
   try {
     // const response = yield call(() => getRequest(`login?phone=${action.payload.phone}`));
-   const response = yield call(() => postRequest('tnibroapp/enroll',action.payload));
-   yield put(loginWithPhoneSuccess(response.data));
+    const response = yield call(() => postRequest('tnibroapp/enroll', action.payload));
+    yield put(loginWithPhoneSuccess(response.data));
     if (response?.data?.is_email_verified) {
       yield put(getUserDetails());
     }
@@ -94,7 +115,7 @@ function* signUpAPI(action) {
   try {
     // const response = yield call(() => postRequest('signup', action.payload)); //oldurl
     const response = yield call(() => postRequest('tnibroapp/enroll', action.payload));
-    console.log('URLsignUpAPI',response);
+    console.log('URLsignUpAPI', response);
     yield put(signUpSuccess(response));
   } catch (error) {
     yield put(signUpFailure(error.response));
@@ -102,9 +123,9 @@ function* signUpAPI(action) {
 }
 
 function* verifyOtpApi(action) {
-    try {
+  try {
     const response = yield call(() => postRequest('enroll/verifyotp', action.payload));
-    console.log('response_verifie',response)
+    console.log('response_verifie', response);
     yield put(verifyOtpSuccess(response));
   } catch (error) {
     yield put(verifyOtpFailure(error.response));
@@ -158,7 +179,7 @@ function* fcmUploadApi(action) {
         userid: id,
         device_name: device_name,
         device_type: device_type,
-        device_id: device_id
+        device_id: device_id,
       }),
     );
     yield put(uploadFcmTokenSuccess(response?.data));
@@ -170,7 +191,9 @@ function* fcmUploadApi(action) {
 
 function* setAlertApi(action) {
   try {
-    const response = yield call(() => postRequestAuth(API_ENDPOINTS.SET_TNIBROAPP_ALERT, action.payload));
+    const response = yield call(() =>
+      postRequestAuth(API_ENDPOINTS.SET_TNIBROAPP_ALERT, action.payload),
+    );
     yield put(setAlertSuccess(response.data));
   } catch (error) {
     yield put(setAlertFailure(error.response));
@@ -179,7 +202,9 @@ function* setAlertApi(action) {
 
 function* getAlertApi(action) {
   try {
-    const response = yield call(() => getRequestAuth(`tnibroapp/alert?userid=` + action.payload.userid));
+    const response = yield call(() =>
+      getRequestAuth(`tnibroapp/alert?userid=` + action.payload.userid),
+    );
     yield put(getAlertSuccess(response.data));
   } catch (error) {
     yield put(getAlertFailure(error.response));
@@ -188,9 +213,10 @@ function* getAlertApi(action) {
 
 function* fetchProfileDataAPI(action) {
   try {
-    const response = yield call(() => getRequestAuth('user/userprofile?userid=' + action.payload.userId, action.payload));///new url
+    const response = yield call(() =>
+      getRequestAuth('user/userprofile?userid=' + action.payload.userId, action.payload),
+    ); ///new url
     yield put(getProfileDataSuccess(response.data));
-    console.log('-----getProfileDataSuccess-------',getProfileDataSuccess);
   } catch (error) {
     yield put(getProfileDataError(error.response));
   }
@@ -198,17 +224,21 @@ function* fetchProfileDataAPI(action) {
 
 function* editProfileDataAPI(action) {
   try {
-    const response = yield call(() => patchRequestAuth('user/userprofile?userid=' + action.payload.userId, action.payload.request));
+    const response = yield call(() =>
+      patchRequestAuth('user/userprofile?userid=' + action.payload.userId, action.payload.request),
+    );
     yield put(editProfileDataSuccess(response.data));
   } catch (error) {
     yield put(editProfileDataError(error.response));
-    console.log('error',error.response);
+    console.log('error', error.response);
   }
 }
 
 function* deleteAlertApi(action) {
   try {
-    const response = yield call(() => deleteRequestAuth(`tnibroapp/alert?alert_id=` + action.payload.id));
+    const response = yield call(() =>
+      deleteRequestAuth(`tnibroapp/alert?alert_id=` + action.payload.id),
+    );
     yield put(deleteAlertSuccess(response.data));
   } catch (error) {
     yield put(deleteAlertFailure(error.response));
@@ -217,44 +247,80 @@ function* deleteAlertApi(action) {
 
 function* editAlertApi(action) {
   try {
-    const response = yield call(() => patchRequestAuth(`tnibroapp/alert?alert_id=` + action.payload.id, action.payload.reqParams));
+    const response = yield call(() =>
+      patchRequestAuth(`tnibroapp/alert?alert_id=` + action.payload.id, action.payload.reqParams),
+    );
     yield put(editAlertSuccess(response.data));
   } catch (error) {
     yield put(editAlertFailure(error.response));
   }
 }
 
-function* verifyEmailOtpApi(action){
-   try{
+function* verifyEmailOtpApi(action) {
+  try {
     const response = yield call(() => postRequest('enroll/emailverify', action.payload));
     yield put(verifyEmailOtpSuccess(response));
-   } catch(error){
+  } catch (error) {
     yield put(verifyEmailOtpFailure(error.response));
-   }
+  }
 }
-function* getResendEmailApi(action){
+function* getResendEmailApi(action) {
   let id = action.payload.userid;
-  try{
-    const response= yield call(() => getRequestAuth(`enroll/emailverify?userid=${id}`, action.payload));
-    yield put(getResendEmailSuccess(response.data));  
-  } catch(error) {
+  try {
+    const response = yield call(() =>
+      getRequestAuth(`enroll/emailverify?userid=${id}`, action.payload),
+    );
+    yield put(getResendEmailSuccess(response.data));
+  } catch (error) {
     yield put(getResendEmailFailure(error.response));
   }
 }
-function* getDashboardTabDataApi(action){
-  try{
-    const response = yield call(()=>getRequestAuth(API_ENDPOINTS.TnibroAppScreener,action.payload));
+function* getDashboardTabDataApi(action) {
+  try {
+    const response = yield call(() =>
+      getRequestAuth(API_ENDPOINTS.TnibroAppScreener, action.payload),
+    );
     yield put(getDashboardTabDataSuccess(response.data));
-  }catch(error){
-    yield put (getDashboardTabDataFailure(error.response));
+  } catch (error) {
+    yield put(getDashboardTabDataFailure(error.response));
   }
 }
-function* dashboardScreenerApi(action){
-  try{
-    const response = yield call(()=>postRequestAuth(API_ENDPOINTS.TnibroApp_Screener,action.payload));
+function* dashboardScreenerApi(action) {
+  try {
+    const response = yield call(() =>
+      postRequestAuth(API_ENDPOINTS.TnibroApp_Screener, action.payload),
+    );
     yield put(dashboardScreenerSuccess(response));
-  }catch(error){
+  } catch (error) {
     yield put(dashboardScreenerFailure(error.response));
+  }
+}
+function* getforgotPasswordEmailApi(action) {
+  let email = action.payload.user_email;
+  try {
+    const response = yield call(() =>
+      getRequestAuth(`enroll/forgot_password?email=${email}`, action.payload),
+    );
+    yield put(getforgotPasswordEmailSuccess(response.data));
+  } catch (error) {
+    yield put(getforgotPasswordEmailFailure(error.response));
+  }
+}
+
+function* postVerifyOtpApi(action) {
+  try {
+    const response = yield call(() => postRequestAuth(`enroll/forgot_password`, action.payload));
+    yield put(postVerifyOtpSuccess(response.data));
+  } catch (error) {
+    yield put(postVerifyOtpFailure(error.response));
+  }
+}
+function* patchCnfPasswordApi(action) {
+  try {
+    const response = yield call(() => patchRequestAuth(`enroll/forgot_password`, action.payload));
+    yield put(patchCnfPasswordSuccess(response.data));
+  } catch (error) {
+    yield put(patchCnfPasswordFailure(error.response));
   }
 }
 
@@ -274,10 +340,13 @@ export default function* rootSaga() {
     takeLatest(getAlert, getAlertApi),
     takeLatest(deleteAlert, deleteAlertApi),
     takeLatest(editAlert, editAlertApi),
-    takeLatest(verifyEmailOtp,verifyEmailOtpApi),
-    takeLatest(getResendEmail,getResendEmailApi),
-    takeLatest(getDashboardTabData,getDashboardTabDataApi),
-    takeLatest(dashboardScreener,dashboardScreenerApi),
+    takeLatest(verifyEmailOtp, verifyEmailOtpApi),
+    takeLatest(getResendEmail, getResendEmailApi),
+    takeLatest(getDashboardTabData, getDashboardTabDataApi),
+    takeLatest(dashboardScreener, dashboardScreenerApi),
+    takeLatest(getforgotPasswordEmail, getforgotPasswordEmailApi),
+    takeLatest(postVerifyOtp, postVerifyOtpApi),
+    takeLatest(patchCnfPassword, patchCnfPasswordApi),
   ]);
 }
 

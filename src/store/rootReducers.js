@@ -4,6 +4,7 @@ import resendEmail from '../apis/Onboarding/resendEmailSlice';
 import dashboardTabData from '../apis/Onboarding/dashboardTabDataSlice';
 import dashboardscreener from '../apis/Onboarding/dashboardScreenerSlice';
 import selectedFilters from '../apis/Onboarding/selectedFiltersSlice';
+import forgotPassword from '../apis/Onboarding/forgotPasswordSlice';
 
 export const rootReducer = {
   authentication,
@@ -11,7 +12,8 @@ export const rootReducer = {
   resendEmail,
   dashboardTabData,
   dashboardscreener,
-  selectedFilters,   //use for clear the filter
+  selectedFilters, //use for clear the filter
+  forgotPassword,
 };
 
 export type RootState = ReturnType<typeof rootReducer>;

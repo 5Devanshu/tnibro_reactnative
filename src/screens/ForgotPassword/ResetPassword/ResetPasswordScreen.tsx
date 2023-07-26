@@ -14,7 +14,7 @@ import {Formik} from 'formik';
 import FormInput from '../../../Components/FormInput';
 import {useDispatch, useSelector} from 'react-redux';
 import {patchCnfPassword, postVerifyOtp} from '../../../apis/Onboarding/forgotPasswordSlice';
-let loginTimeout = null;
+let loginTimeout : number | null = null;
 
 interface ResetPasswordScreenProps {
   navigation: any; // Replace 'any' with appropriate navigation type

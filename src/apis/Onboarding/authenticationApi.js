@@ -77,6 +77,14 @@ import {
   patchCnfPasswordSuccess,
   patchCnfPasswordFailure,
 } from './forgotPasswordSlice';
+import {
+   getSearch,
+   getSearchSuccess, 
+   getSearchFailure,
+   postSearchDetail,
+   postSearchDetailSuccess,
+   postSearchDetailFailure 
+  } from './SearchSlice';
 
 function UserException(message) {
   this.response;
@@ -182,6 +190,7 @@ function* fcmUploadApi(action) {
         device_id: device_id,
       }),
     );
+    console.log('response',response);
     yield put(uploadFcmTokenSuccess(response?.data));
   } catch (error) {
     yield put(uploadFcmTokenFailure(error.response));
@@ -323,6 +332,24 @@ function* patchCnfPasswordApi(action) {
     yield put(patchCnfPasswordFailure(error.response));
   }
 }
+function* getSearchApi(action) {
+  try {
+    const response = yield call(() =>
+      getRequestAuth(`home/searching_stocks?stock=`+ action.payload),
+    );
+    yield put(getSearchSuccess(response.data));
+  } catch (error) {
+    yield put(getSearchFailure(error.response));
+  }
+}
+function* postSearchDetailApi(action) {
+  try {
+    const response = yield call(() => postRequestAuth(`home/searching_stocks`, action.payload));
+    yield put(postSearchDetailSuccess(response.data));
+  } catch (error) {
+    yield put(postSearchDetailFailure(error.response));
+  }
+}
 
 export default function* rootSaga() {
   yield all([
@@ -347,6 +374,8 @@ export default function* rootSaga() {
     takeLatest(getforgotPasswordEmail, getforgotPasswordEmailApi),
     takeLatest(postVerifyOtp, postVerifyOtpApi),
     takeLatest(patchCnfPassword, patchCnfPasswordApi),
+    takeLatest(getSearch, getSearchApi),
+    takeLatest(postSearchDetail, postSearchDetailApi),
   ]);
 }
 

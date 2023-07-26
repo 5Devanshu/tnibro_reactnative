@@ -16,6 +16,8 @@ import VerificationScreen from './src/screens/VerificationLink/VerificationLinkS
 import ForgotPasswordScreen from './src/screens/ForgotPassword/ForgotPassword';
 import ForgotOtpScreen from './src/screens/ForgotPassword/OtpScreen/OtpScreen';
 import ResetPasswordScreen from './src/screens/ForgotPassword/ResetPassword/ResetPasswordScreen';
+import SearchScreen from './src/screens/SearchField/SearchField';
+import SearchDetailScreen from './src/screens/SearchField/SearchDetail/SearchDetail';
 
 const Stack = createNativeStackNavigator();
 
@@ -109,6 +111,8 @@ export default function Routes() {
         <Stack.Screen name="ForgotPasswordScreen" component={ForgotPasswordScreen} options={{headerShown: false}} />
         <Stack.Screen name="ForgotOtpScreen" component={ForgotOtpScreen} options={{headerShown: false}} />
         <Stack.Screen name="ResetPasswordScreen" component={ResetPasswordScreen} options={{headerShown: false}} />
+        <Stack.Screen name="SearchScreen" component={SearchScreen} options={{headerShown: false}} />
+        <Stack.Screen name="SearchDetailScreen" component={SearchDetailScreen} options={{headerShown: false}} />
       </Stack.Navigator>
     </NavigationContainer>
   );

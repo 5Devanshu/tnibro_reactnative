@@ -259,7 +259,16 @@ const Dashboard: React.FC<any> = (props: any) => {
   };
 
   return (
-    <AppLayout title={CONSTANT_TEXT.DASHBOARD} onBackPress={handleGoBack} isDashboard>
+    <AppLayout title={CONSTANT_TEXT.DASHBOARD} onBackPress={handleGoBack} rightControl={() => (
+      <TouchableWithoutFeedback style={{}} onPress={()=>{props?.navigation.navigate('SearchScreen')}}>
+        <Image
+          alt=""
+          resizeMode="contain"
+          style={styles.rightIcon2}
+          source={IMAGES.SearchIcon}
+        />
+      </TouchableWithoutFeedback>
+    )}isDashboard>
       <View style={{backgroundColor: '#fff', paddingHorizontal: 10, flex: 1}}>
         <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
           <DropdownComnComponent

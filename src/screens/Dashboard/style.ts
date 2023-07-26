@@ -96,6 +96,10 @@ const styles = StyleSheet.create({
         elevation: 5,
         marginTop: 10,
         borderRadius: 10
-    }
+    },
+    rightIcon2: {
+        width: 30,
+        height: 30,
+      },
 })
 export default styles;

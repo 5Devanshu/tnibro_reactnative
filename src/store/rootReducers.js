@@ -5,6 +5,7 @@ import dashboardTabData from '../apis/Onboarding/dashboardTabDataSlice';
 import dashboardscreener from '../apis/Onboarding/dashboardScreenerSlice';
 import selectedFilters from '../apis/Onboarding/selectedFiltersSlice';
 import forgotPassword from '../apis/Onboarding/forgotPasswordSlice';
+import searchfield from '../apis/Onboarding/SearchSlice'
 
 export const rootReducer = {
   authentication,
@@ -14,6 +15,7 @@ export const rootReducer = {
   dashboardscreener,
   selectedFilters, //use for clear the filter
   forgotPassword,
+  searchfield,
 };
 
 export type RootState = ReturnType<typeof rootReducer>;

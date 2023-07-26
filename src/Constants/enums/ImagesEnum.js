@@ -28,6 +28,8 @@ const IMAGES = {
     Forgot_Image:require('../../assets/images/forgotimage.jpeg'),
     Back_Arrow:require('../../assets/images/backarrow.jpeg'),
     ResetPassword:require('../../assets/images/otppassword.png'),
+    SearchIcon:require('../../assets/images/search.png'),
+    Back_Icon:require('../../assets/images/backicon.png'),
     
 }
 export default IMAGES;

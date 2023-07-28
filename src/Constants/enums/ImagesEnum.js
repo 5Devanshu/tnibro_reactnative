@@ -30,6 +30,7 @@ const IMAGES = {
     ResetPassword:require('../../assets/images/otppassword.png'),
     SearchIcon:require('../../assets/images/search.png'),
     Back_Icon:require('../../assets/images/backicon.png'),
+    Save_Icon:require('../../assets/images/saveicon.png'),
     
 }
 export default IMAGES;

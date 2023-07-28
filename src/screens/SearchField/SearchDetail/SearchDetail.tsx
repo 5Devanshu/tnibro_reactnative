@@ -29,7 +29,6 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
   const searchDetailData = useSelector(state => state.searchfield);
   const {isSearchDetailSuccess, isloader} = searchDetailData;
   const SearchData = isSearchDetailSuccess?.response?.data;
-  console.log('isSearchDetailSuccess====', isSearchDetailSuccess);
 
   const authenticationData = useSelector((state: any) => state.authentication);
   const {isGetAlertSuccess, isdeleteAlertSuccess} = authenticationData;

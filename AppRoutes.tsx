@@ -18,6 +18,8 @@ import ForgotOtpScreen from './src/screens/ForgotPassword/OtpScreen/OtpScreen';
 import ResetPasswordScreen from './src/screens/ForgotPassword/ResetPassword/ResetPasswordScreen';
 import SearchScreen from './src/screens/SearchField/SearchField';
 import SearchDetailScreen from './src/screens/SearchField/SearchDetail/SearchDetail';
+import CreateWatchListScreen from './src/screens/WatchList/WatchListDetail/WatchListDetail';
+import WatchListTable from './src/screens/WatchList/WatchListTable/WatchListTable'
 
 const Stack = createNativeStackNavigator();
 
@@ -113,6 +115,8 @@ export default function Routes() {
         <Stack.Screen name="ResetPasswordScreen" component={ResetPasswordScreen} options={{headerShown: false}} />
         <Stack.Screen name="SearchScreen" component={SearchScreen} options={{headerShown: false}} />
         <Stack.Screen name="SearchDetailScreen" component={SearchDetailScreen} options={{headerShown: false}} />
+        <Stack.Screen name="CreateWatchListScreen" component={CreateWatchListScreen} options={{headerShown: false}} />
+        <Stack.Screen name="WatchListTable" component={WatchListTable} options={{headerShown: false}} />
       </Stack.Navigator>
     </NavigationContainer>
   );

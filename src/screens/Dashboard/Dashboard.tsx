@@ -260,14 +260,24 @@ const Dashboard: React.FC<any> = (props: any) => {
 
   return (
     <AppLayout title={CONSTANT_TEXT.DASHBOARD} onBackPress={handleGoBack} rightControl={() => (
-      <TouchableWithoutFeedback style={{}} onPress={()=>{props?.navigation.navigate('SearchScreen')}}>
+     <>
+      <TouchableWithoutFeedback style={{marginRight:10,backgroundColor:'red'}} onPress={()=>{props?.navigation.navigate('CreateWatchListScreen')}}>
+        <Image
+          alt=""
+          resizeMode="contain"
+          style={styles.rightIcon2}
+          source={IMAGES.Save_Icon}
+          />
+      </TouchableWithoutFeedback>
+      <TouchableWithoutFeedback style={{marginLeft:10}} onPress={()=>{props?.navigation.navigate('SearchScreen')}}>
         <Image
           alt=""
           resizeMode="contain"
           style={styles.rightIcon2}
           source={IMAGES.SearchIcon}
-        />
+          />
       </TouchableWithoutFeedback>
+      </>
     )}isDashboard>
       <View style={{backgroundColor: '#fff', paddingHorizontal: 10, flex: 1}}>
         <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>

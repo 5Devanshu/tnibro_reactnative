@@ -78,13 +78,27 @@ import {
   patchCnfPasswordFailure,
 } from './forgotPasswordSlice';
 import {
-   getSearch,
-   getSearchSuccess, 
-   getSearchFailure,
-   postSearchDetail,
-   postSearchDetailSuccess,
-   postSearchDetailFailure 
-  } from './SearchSlice';
+  getSearch,
+  getSearchSuccess,
+  getSearchFailure,
+  postSearchDetail,
+  postSearchDetailSuccess,
+  postSearchDetailFailure
+} from './SearchSlice';
+import {
+  getWatchlist,
+  getWatchlistSuccess,
+  getWatchlistFailure,
+  deleteWatchlist,
+  deleteWatchlistSuccess,
+  deleteWatchlistFailure,
+  addWatchList,
+  addWatchListSuccess,
+  addWatchListFailure,
+  editWatchList,
+  editWatchListSuccess,
+  editWatchListFailure,
+} from './watchlistSlice';
 
 function UserException(message) {
   this.response;
@@ -190,7 +204,7 @@ function* fcmUploadApi(action) {
         device_id: device_id,
       }),
     );
-    console.log('response',response);
+    console.log('responseFCM',response);
     yield put(uploadFcmTokenSuccess(response?.data));
   } catch (error) {
     yield put(uploadFcmTokenFailure(error.response));
@@ -350,6 +364,44 @@ function* postSearchDetailApi(action) {
     yield put(postSearchDetailFailure(error.response));
   }
 }
+function* getWatchlistApi(action) {
+  let id = action.payload.userid;
+  try {
+    const response = yield call(() =>
+      getRequestAuth(`watchlist/userwatchlist?userid=${id}`, action.payload),
+    );
+    yield put(getWatchlistSuccess(response.data));
+  } catch (error) {
+    yield put(getWatchlistFailure(error.response));
+  }
+}
+function* deleteWatchlistApi(action) {
+  try {
+    const response = yield call(() =>
+      deleteRequestAuth(`watchlist/userwatchlist?watchlist_id=` + action.payload.watchlist_id),
+    );
+    yield put(deleteWatchlistSuccess(response.data));
+  } catch (error) {
+    yield put(deleteWatchlistFailure(error.response));
+  }
+}
+function* addWatchListApi(action) {
+  try {
+    const response = yield call(() => postRequestAuth(`watchlist/userwatchlist`, action.payload));
+    yield put(addWatchListSuccess(response.data));
+  } catch (error) {
+    yield put(addWatchListFailure(error.response));
+  }
+}
+function* editWatchListApi(action) {
+  let id =  action.payload.watchlist_id;
+  try {
+    const response = yield call(() => patchRequestAuth(`watchlist/userwatchlist?watchlist_id=${id}&edit=true`, action.payload));
+    yield put(editWatchListSuccess(response.data));
+  } catch (error) {
+    yield put(editWatchListFailure(error.response));
+  }
+}
 
 export default function* rootSaga() {
   yield all([
@@ -376,7 +428,9 @@ export default function* rootSaga() {
     takeLatest(patchCnfPassword, patchCnfPasswordApi),
     takeLatest(getSearch, getSearchApi),
     takeLatest(postSearchDetail, postSearchDetailApi),
+    takeLatest(getWatchlist, getWatchlistApi),
+    takeLatest(deleteWatchlist, deleteWatchlistApi),
+    takeLatest(addWatchList,addWatchListApi),
+    takeLatest(editWatchList,editWatchListApi),
   ]);
 }
-
-

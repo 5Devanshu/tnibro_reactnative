@@ -73,7 +73,7 @@ const styles = StyleSheet.create({
   },
   keyboardAvoidingView: {
     backgroundColor: 'transparent',
-    height: '60%',
+    height: '90%',
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
   },

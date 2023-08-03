@@ -34,7 +34,8 @@ import {
 } from './utils';
 import {setSelectedFilters} from '../../../apis/Onboarding/selectedFiltersSlice';
 
-export default function TableComponent() {
+const TableComponent = ({isdashboardScreenerSuccess, isScreenerSaveData}) => {
+  // export default function TableComponent() {
   const leftRef = useRef<ScrollView>(null);
   const rightRef = useRef<ScrollView>(null);
   const [stocksDict, setStocksDict] = useState<any>([]);
@@ -55,8 +56,8 @@ export default function TableComponent() {
   const [activePrice, setActivePrice] = useState<any>('');
   const authenticationData = useSelector((state: any) => state.authentication);
   const {isGetAlertSuccess, isdeleteAlertSuccess} = authenticationData;
-  const isDashboardTabData = useSelector((state: any) => state.dashboardscreener);
-  const {isdashboardScreenerSuccess, isScreenerSaveData} = isDashboardTabData;
+  // const isDashboardTabData = useSelector((state: any) => state.dashboardscreener);
+  // const {isdashboardScreenerSuccess, isScreenerSaveData} = isDashboardTabData;
   const [isClicked, setisClicked] = useState(false); // use for down and up arrow in current pattern
   const [modalVisible, setModalVisible] = useState(false);
   const [data, setData] = useState(candlestick_patterns_arr);
@@ -69,7 +70,9 @@ export default function TableComponent() {
   ///search and filer or previous pattern
   const [patternFilteredData, setPatternFilteredData] = useState(isPrevData);
   const [prevSearchTerm, setPrevSearchTerm] = useState('');
-
+  /////
+  const [tableStocksData, setTableStockeData] = useState(isdashboardScreenerSuccess);
+  // console.log('tableStocks', tableStocksData);
   ///// for filter all dropdown data state
   useEffect(() => {
     const fetchSelectedFilters = async () => {
@@ -233,14 +236,495 @@ export default function TableComponent() {
       } else {
         setSortDirection('asc');
       }
-      dispatch(
-        sortData({
-          response: isdashboardScreenerSuccess,
-          column: data,
-          direction: sortDirection,
-          screenerData: isScreenerSaveData,
-        }),
-      );
+      sortData(isdashboardScreenerSuccess, data, sortDirection, isScreenerSaveData);
+    }
+  };
+  const sortData = (response, column, direction, screenerData) => {
+    console.log('column', column);
+    console.log('direction', direction);
+    console.log('response', response);
+    console.log('screenerData', screenerData);
+
+    console.log('working');
+    // const {
+    //   payload: {response, column, direction, screenerData},
+    // } = action;
+    if (column === 'symbol') {
+      let temp = [...response];
+      if (direction === 'asc') {
+        temp.sort(function (a, b) {
+          if (a.symbol < b.symbol) {
+            return -1;
+          }
+          if (a.symbol > b.symbol) {
+            return 1;
+          }
+          return 0;
+        });
+      } else {
+        temp.sort(function (a, b) {
+          if (a.symbol < b.symbol) {
+            return 1;
+          }
+          if (a.symbol > b.symbol) {
+            return -1;
+          }
+          return 0;
+        });
+      }
+      setTableStockeData(temp);
+    } else if (column === 'All') {
+      let temp = [...screenerData];
+      if (direction === 'asc') {
+        temp.sort((a, b) => {
+          let date1 = new Date(a.recommended?.date);
+          let date2 = new Date(b.recommended?.date);
+          if (date1 < date2) {
+            return -1;
+          } else if (date1 > date2) {
+            return 1;
+          } else {
+            return 0;
+          }
+        });
+      } else {
+        temp.sort((a, b) => {
+          let date1 = new Date(a.recommended?.date);
+          let date2 = new Date(b.recommended?.date);
+          if (date1 < date2) {
+            return 1;
+          } else if (date1 > date2) {
+            return -1;
+          } else {
+            return 0;
+          }
+        });
+      }
+      setTableStockeData(temp);
+    } else if (column === 'buy_date') {
+      let temp = [...screenerData];
+      console.log('Buy_response', screenerData);
+      const buypricesArray = temp.filter(item => item.recommended?.buyprice);
+      if (direction === 'asc') {
+        buypricesArray.sort((a, b) => {
+          let date1 = new Date(a.recommended?.date);
+          let date2 = new Date(b.recommended?.date);
+          if (date1 < date2) {
+            return -1;
+          } else if (date1 > date2) {
+            return 1;
+          } else {
+            return 0;
+          }
+        });
+      } else {
+        buypricesArray.sort((a, b) => {
+          let date1 = new Date(a.recommended?.date);
+          let date2 = new Date(b.recommended?.date);
+          if (date1 < date2) {
+            return 1;
+          } else if (date1 > date2) {
+            return -1;
+          } else {
+            return 0;
+          }
+        });
+      }
+      setTableStockeData(buypricesArray);
+    } else if (column === 'sell_date') {
+      let temp = [...screenerData];
+      const sellpricesArray = temp.filter(item => item.recommended?.sellprice);
+      if (direction === 'asc') {
+        sellpricesArray.sort((a, b) => {
+          let date1 = new Date(a.recommended?.date);
+          let date2 = new Date(b.recommended?.date);
+          if (date1 < date2) {
+            return -1;
+          } else if (date1 > date2) {
+            return 1;
+          } else {
+            return 0;
+          }
+        });
+      } else {
+        sellpricesArray.sort((a, b) => {
+          let date1 = new Date(a.recommended?.date);
+          let date2 = new Date(b.recommended?.date);
+          if (date1 < date2) {
+            return 1;
+          } else if (date1 > date2) {
+            return -1;
+          } else {
+            return 0;
+          }
+        });
+      }
+      setTableStockeData(sellpricesArray);
+    } else if (column === 'hi_low_gain_pct') {
+      let temp = [...response];
+      if (direction === 'asc') {
+        temp.sort(function (a, b) {
+          const num1 = parseFloat(a.recommended?.pct);
+          const num2 = parseFloat(b.recommended?.pct);
+          if (num1 < num2) {
+            return -1;
+          }
+          if (num1 > num2) {
+            return 1;
+          }
+          return 0;
+        });
+      } else {
+        temp.sort(function (a, b) {
+          const num1 = parseFloat(a.recommended?.pct);
+          const num2 = parseFloat(b.recommended?.pct);
+          if (num1 < num2) {
+            return 1;
+          }
+          if (num1 > num2) {
+            return -1;
+          }
+          return 0;
+        });
+      }
+      setTableStockeData(temp);
+    } else if (column === 'curr_price') {
+      let temp = [...response];
+      if (direction === 'asc') {
+        temp.sort(function (a, b) {
+          const num1 = parseFloat(a.close);
+          const num2 = parseFloat(b.close);
+          if (num1 < num2) {
+            return -1;
+          }
+          if (num1 > num2) {
+            return 1;
+          }
+          return 0;
+        });
+      } else {
+        temp.sort(function (a, b) {
+          const num1 = parseFloat(a.close);
+          const num2 = parseFloat(b.close);
+          if (num1 < num2) {
+            return 1;
+          }
+          if (num1 > num2) {
+            return -1;
+          }
+          return 0;
+        });
+      }
+      setTableStockeData(temp);
+    } else if (column === 'price_pct_change') {
+      let temp = [...response];
+      if (direction === 'asc') {
+        temp.sort(function (a, b) {
+          const num1 = parseFloat(a.pChange);
+          const num2 = parseFloat(b.pChange);
+          if (num1 < num2) {
+            return -1;
+          }
+          if (num1 > num2) {
+            return 1;
+          }
+          return 0;
+        });
+      } else {
+        temp.sort(function (a, b) {
+          const num1 = parseFloat(a.pChange);
+          const num2 = parseFloat(b.pChange);
+          if (num1 < num2) {
+            return 1;
+          }
+          if (num1 > num2) {
+            return -1;
+          }
+          return 0;
+        });
+      }
+      setTableStockeData(temp);
+    } else if (column === 'vol_pct') {
+      let temp = [...response];
+      if (direction === 'asc') {
+        temp.sort(function (a, b) {
+          const num1 = parseFloat(a.pvolumeChange);
+          const num2 = parseFloat(b.pvolumeChange);
+          if (num1 < num2) {
+            return -1;
+          }
+          if (num1 > num2) {
+            return 1;
+          }
+          return 0;
+        });
+      } else {
+        temp.sort(function (a, b) {
+          const num1 = parseFloat(a.pvolumeChange);
+          const num2 = parseFloat(b.pvolumeChange);
+          if (num1 < num2) {
+            return 1;
+          }
+          if (num1 > num2) {
+            return -1;
+          }
+          return 0;
+        });
+      }
+      setTableStockeData(temp);
+    } else if (column === 'seven_days_vol_total') {
+      let temp = [...response];
+      if (direction === 'asc') {
+        temp.sort(function (a, b) {
+          const num1 = parseFloat(JSON.parse(a.week_volume_compare)?.volume_pcnt);
+          const num2 = parseFloat(JSON.parse(b.week_volume_compare)?.volume_pcnt);
+          if (num1 < num2) {
+            return -1;
+          }
+          if (num1 > num2) {
+            return 1;
+          }
+          return 0;
+        });
+      } else {
+        temp.sort(function (a, b) {
+          const num1 = parseFloat(JSON.parse(a.week_volume_compare)?.volume_pcnt);
+          const num2 = parseFloat(JSON.parse(b.week_volume_compare)?.volume_pcnt);
+          if (num1 < num2) {
+            return 1;
+          }
+          if (num1 > num2) {
+            return -1;
+          }
+          return 0;
+        });
+      }
+      setTableStockeData(temp);
+    } else if (column === 'seven_days_avg_vol') {
+      //10 days avg volume
+      let temp = [...response];
+      if (direction === 'asc') {
+        temp.sort(function (a, b) {
+          const num1 = parseFloat(a.ten_days_avg_pChange);
+          const num2 = parseFloat(b.ten_days_avg_pChange);
+          if (num1 < num2) {
+            return -1;
+          }
+          if (num1 > num2) {
+            return 1;
+          }
+          return 0;
+        });
+      } else {
+        temp.sort(function (a, b) {
+          const num1 = parseFloat(a.ten_days_avg_pChange);
+          const num2 = parseFloat(b.ten_days_avg_pChange);
+          if (num1 < num2) {
+            return 1;
+          }
+          if (num1 > num2) {
+            return -1;
+          }
+          return 0;
+        });
+      }
+      setTableStockeData(temp);
+    } else if (column === 'vol_greatest_open') {
+      let temp = [...response];
+      if (direction === 'asc') {
+        temp.sort(function (a, b) {
+          const num1 = a.volume_greatest; /// datatype is in number format
+          const num2 = b.volume_greatest;
+          if (num1 < num2) {
+            return -1;
+          }
+          if (num1 > num2) {
+            return 1;
+          }
+          return 0;
+        });
+      } else {
+        temp.sort(function (a, b) {
+          const num1 = a.volume_greatest;
+          const num2 = b.volume_greatest;
+          if (num1 < num2) {
+            return 1;
+          }
+          if (num1 > num2) {
+            return -1;
+          }
+          return 0;
+        });
+      }
+      setTableStockeData(temp);
+    } else if (column === 'open') {
+      let temp = [...response];
+      if (direction === 'asc') {
+        temp.sort(function (a, b) {
+          const num1 = a.open_gap_pcnt; ///open_gap_pcnt is in number format
+          const num2 = b.open_gap_pcnt; ///number datatype
+          if (num1 < num2) {
+            return -1;
+          }
+          if (num1 > num2) {
+            return 1;
+          }
+          return 0;
+        });
+      } else {
+        temp.sort(function (a, b) {
+          const num1 = a.open_gap_pcnt;
+          const num2 = b.open_gap_pcnt;
+          if (num1 < num2) {
+            return 1;
+          }
+          if (num1 > num2) {
+            return -1;
+          }
+          return 0;
+        });
+      }
+      setTableStockeData(temp);
+    } else if (column === 'high') {
+      let temp = [...response];
+      if (direction === 'asc') {
+        temp.sort(function (a, b) {
+          const num1 = parseFloat(a.high); //string format
+          const num2 = parseFloat(b.high);
+          if (num1 < num2) {
+            return -1;
+          }
+          if (num1 > num2) {
+            return 1;
+          }
+          return 0;
+        });
+      } else {
+        temp.sort(function (a, b) {
+          const num1 = parseFloat(a.high);
+          const num2 = parseFloat(b.high);
+          if (num1 < num2) {
+            return 1;
+          }
+          if (num1 > num2) {
+            return -1;
+          }
+          return 0;
+        });
+      }
+      setTableStockeData(temp);
+    } else if (column === 'low') {
+      let temp = [...response];
+      if (direction === 'asc') {
+        temp.sort(function (a, b) {
+          const num1 = parseFloat(a.low);
+          const num2 = parseFloat(b.low);
+          if (num1 < num2) {
+            return -1;
+          }
+          if (num1 > num2) {
+            return 1;
+          }
+          return 0;
+        });
+      } else {
+        temp.sort(function (a, b) {
+          const num1 = parseFloat(a.low);
+          const num2 = parseFloat(b.low);
+          if (num1 < num2) {
+            return 1;
+          }
+          if (num1 > num2) {
+            return -1;
+          }
+          return 0;
+        });
+      }
+      setTableStockeData(temp);
+    } else if (column === 'close') {
+      let temp = [...response];
+      if (direction === 'asc') {
+        temp.sort(function (a, b) {
+          const num1 = parseFloat(a.close);
+          const num2 = parseFloat(b.close);
+          if (num1 < num2) {
+            return -1;
+          }
+          if (num1 > num2) {
+            return 1;
+          }
+          return 0;
+        });
+      } else {
+        temp.sort(function (a, b) {
+          const num1 = parseFloat(a.close);
+          const num2 = parseFloat(b.close);
+          if (num1 < num2) {
+            return 1;
+          }
+          if (num1 > num2) {
+            return -1;
+          }
+          return 0;
+        });
+      }
+      setTableStockeData(temp);
+    } else if (column === 'fiftytwo_week_high') {
+      let temp = [...response];
+      if (direction === 'asc') {
+        temp.sort(function (a, b) {
+          const num1 = parseFloat(JSON.parse(a.year_high)?.year_high_gap_pcnt);
+          const num2 = parseFloat(JSON.parse(b.year_high)?.year_high_gap_pcnt);
+          if (num1 < num2) {
+            return -1;
+          }
+          if (num1 > num2) {
+            return 1;
+          }
+          return 0;
+        });
+      } else {
+        temp.sort(function (a, b) {
+          const num1 = parseFloat(JSON.parse(a.year_high)?.year_high_gap_pcnt);
+          const num2 = parseFloat(JSON.parse(b.year_high)?.year_high_gap_pcnt);
+          if (num1 < num2) {
+            return 1;
+          }
+          if (num1 > num2) {
+            return -1;
+          }
+          return 0;
+        });
+      }
+      setTableStockeData(temp);
+    } else if (column === 'fiftytwo_week_low') {
+      let temp = [...response];
+      if (direction === 'asc') {
+        temp.sort(function (a, b) {
+          const num1 = parseFloat(JSON.parse(a.year_low)?.year_low_gap_pcnt);
+          const num2 = parseFloat(JSON.parse(b.year_low)?.year_low_gap_pcnt);
+          if (num1 < num2) {
+            return -1;
+          }
+          if (num1 > num2) {
+            return 1;
+          }
+          return 0;
+        });
+      } else {
+        temp.sort(function (a, b) {
+          const num1 = parseFloat(JSON.parse(a.year_low)?.year_low_gap_pcnt);
+          const num2 = parseFloat(JSON.parse(b.year_low)?.year_low_gap_pcnt);
+          if (num1 < num2) {
+            return 1;
+          }
+          if (num1 > num2) {
+            return -1;
+          }
+          return 0;
+        });
+      }
+      setTableStockeData(temp);
     }
   };
 
@@ -348,48 +832,54 @@ export default function TableComponent() {
       }),
     );
   };
-  let filteredTableFeed = isdashboardScreenerSuccess.filter(item => {
-    // if (!item?.open_gap_pcnt || !item?.year_high) {
-    //   return true;
-    // }
-    const closeOpenPct_Toggle = calcOperatorValues(
-      item?.open_gap_pcnt,
-      close_open_pct_operator,
-      close_open_pct_value,
-    );
-    const fiftyTwoWeeksHighPcnt = JSON.parse(item?.year_high)?.year_high_gap_pcnt;
-    const fiftyTwoWeeksHighToggle = calcOperatorValues(
-      fiftyTwoWeeksHighPcnt,
-      fiftytwo_weeks_high_operator,
-      fiftytwo_weeks_high_value,
-    );
-    const fiftyTwoWeeksLowPcnt = JSON.parse(item?.year_low)?.year_low_gap_pcnt;
-    const fiftyTwoWeeksLowToggle = calcOperatorValues(
-      fiftyTwoWeeksLowPcnt,
-      fiftytwo_weeks_low_operator,
-      fiftytwo_weeks_low_value,
-    );
-    const date_toggle =
-      recommendation_filter === 'All'
-        ? true
-        : item.recommended?.recommendation === recommendation_filter;
-    return (
-      (item?.previous_pattern === previous_pattern ||
-        !previous_pattern ||
-        previous_pattern === 'Select Any') &&
-      (item.pattern === current_pattern || !current_pattern || current_pattern === 'Select Any') &&
-      closeOpenPct_Toggle &&
-      fiftyTwoWeeksHighToggle &&
-      fiftyTwoWeeksLowToggle &&
-      date_toggle
-    );
-  });
-  const symblolColumn = filteredTableFeed.map(colData => {
-    return {
-      symbol: colData?.symbol,
-      symbol_id: colData?.symbol_id,
-    };
-  }); /// use for left side show list of symbol
+  let filteredTableFeed =
+    tableStocksData &&
+    tableStocksData?.filter(item => {
+      // if (!item?.open_gap_pcnt || !item?.year_high) {
+      //   return true;
+      // }
+      const closeOpenPct_Toggle = calcOperatorValues(
+        item?.open_gap_pcnt,
+        close_open_pct_operator,
+        close_open_pct_value,
+      );
+      const fiftyTwoWeeksHighPcnt = JSON.parse(item?.year_high)?.year_high_gap_pcnt;
+      const fiftyTwoWeeksHighToggle = calcOperatorValues(
+        fiftyTwoWeeksHighPcnt,
+        fiftytwo_weeks_high_operator,
+        fiftytwo_weeks_high_value,
+      );
+      const fiftyTwoWeeksLowPcnt = JSON.parse(item?.year_low)?.year_low_gap_pcnt;
+      const fiftyTwoWeeksLowToggle = calcOperatorValues(
+        fiftyTwoWeeksLowPcnt,
+        fiftytwo_weeks_low_operator,
+        fiftytwo_weeks_low_value,
+      );
+      const date_toggle =
+        recommendation_filter === 'All'
+          ? true
+          : item.recommended?.recommendation === recommendation_filter;
+      return (
+        (item?.previous_pattern === previous_pattern ||
+          !previous_pattern ||
+          previous_pattern === 'all') &&
+        (item.pattern === current_pattern ||
+          !current_pattern ||
+          current_pattern === 'all') &&
+        closeOpenPct_Toggle &&
+        fiftyTwoWeeksHighToggle &&
+        fiftyTwoWeeksLowToggle &&
+        date_toggle
+      );
+    });
+  const symblolColumn =
+    filteredTableFeed &&
+    filteredTableFeed?.map(colData => {
+      return {
+        symbol: colData?.symbol,
+        symbol_id: colData?.symbol_id,
+      };
+    }); /// use for left side show list of symbol
 
   const getCellContent = (rowIndex: number, rowData: any, item: string) => {
     if (rowIndex === 0) {
@@ -526,14 +1016,14 @@ export default function TableComponent() {
       return (
         <>
           <Text style={[styles.text]}>{rowData?.open}</Text>
-          <Text
+          {/* <Text
             style={[
               styles.text,
               {color: rowData?.open_gap_pcnt >= 0 ? COLORS.Binance_green : COLORS.Binance_red},
             ]}>
             {rowData?.open_gap_pcnt}
             {'%'}
-          </Text>
+          </Text> */}
         </>
       );
     } else if (rowIndex === 14) {
@@ -758,101 +1248,108 @@ export default function TableComponent() {
                 style={styles.mainScroll}
                 scrollEnabled={false}
                 showsVerticalScrollIndicator={false}>
-                {isdashboardScreenerSuccess.length === 0 ? (
+                {isdashboardScreenerSuccess && isdashboardScreenerSuccess.length === 0 ? (
                   <View style={{width: '100%', alignItems: 'center'}}>
                     <Text style={styles.noDataLabel}>{''}</Text>
                   </View>
                 ) : (
                   <Table>
-                    {symblolColumn.map(
-                      ({symbol, symbol_id}: {symbol: string; symbol_id: number}, index: number) => (
-                        <View
-                          key={index}
-                          style={[
-                            styles.row,
-                            {backgroundColor: index % 2 === 0 ? '#fff' : '#f5f5f5'},
-                          ]}>
+                    {symblolColumn &&
+                      symblolColumn.map(
+                        (
+                          {symbol, symbol_id}: {symbol: string; symbol_id: number},
+                          index: number,
+                        ) => (
                           <View
+                            key={index}
                             style={[
-                              styles.cell,
-                              {
-                                width: 100,
-                                position: 'relative',
-                                flexDirection: 'row',
-                              },
+                              styles.row,
+                              {backgroundColor: index % 2 === 0 ? '#fff' : '#f5f5f5'},
                             ]}>
-                            <Text
+                            <View
                               style={[
-                                styles.text,
+                                styles.cell,
                                 {
-                                  textAlign: 'left',
-                                  marginLeft: 5,
-                                  marginTop: 30,
-                                  flex: 1,
-                                  flexWrap: 'wrap',
+                                  width: 100,
+                                  position: 'relative',
+                                  flexDirection: 'row',
                                 },
                               ]}>
-                              {symbol}
-                            </Text>
-                            <View
-                              style={{
-                                position: 'absolute',
-                                bottom: 0,
-                                width: '100%',
-                                flexDirection: 'row',
-                                justifyContent: 'flex-end',
-                                alignItems: 'center',
-                                left: 0,
-                              }}>
-                              <View>
-                                <TouchableWithoutFeedback onPress={() => handleWebView(symbol)}>
-                                  <Image // handle webview
-                                    alt=""
-                                    resizeMode="contain"
-                                    style={[styles.alertIcon, {margin: 5, width: 25, height: 25}]}
-                                    source={IMAGES.Chart_icon}
-                                  />
-                                </TouchableWithoutFeedback>
-                              </View>
-                              {isAlerted(symbol_id) ? (
-                                <View style={{flexDirection: 'row', alignItems: 'center'}}>
-                                  <TouchableWithoutFeedback
-                                    onPress={() => handleAlertEdit(symbol, symbol_id)}>
-                                    <Image
+                              <Text
+                                style={[
+                                  styles.text,
+                                  {
+                                    textAlign: 'left',
+                                    marginLeft: 5,
+                                    marginTop: 30,
+                                    flex: 1,
+                                    flexWrap: 'wrap',
+                                  },
+                                ]}>
+                                {symbol}
+                              </Text>
+                              <View
+                                style={{
+                                  position: 'absolute',
+                                  bottom: 0,
+                                  width: '100%',
+                                  flexDirection: 'row',
+                                  justifyContent: 'flex-end',
+                                  alignItems: 'center',
+                                  left: 0,
+                                }}>
+                                <View>
+                                  <TouchableWithoutFeedback onPress={() => handleWebView(symbol)}>
+                                    <Image // handle webview
                                       alt=""
                                       resizeMode="contain"
                                       style={[styles.alertIcon, {margin: 5, width: 25, height: 25}]}
-                                      source={IMAGES.Edit_Notification}
-                                    />
-                                  </TouchableWithoutFeedback>
-                                  <TouchableWithoutFeedback
-                                    onPress={() => handleAlertDelete(symbol, symbol_id)}>
-                                    <Image
-                                      alt=""
-                                      resizeMode="contain"
-                                      style={[styles.alertIcon, {margin: 5, tintColor: 'red'}]}
-                                      source={IMAGES.Kill_Notification}
+                                      source={IMAGES.Chart_icon}
                                     />
                                   </TouchableWithoutFeedback>
                                 </View>
-                              ) : (
-                                <TouchableWithoutFeedback
-                                  onPress={() => handleAlertSubscribe(symbol, symbol_id)}>
-                                  <Image
-                                    alt=""
-                                    resizeMode="contain"
-                                    style={[styles.alertIcon, {margin: 5}]}
-                                    source={
-                                      selectedSymbol === symbol ? IMAGES.Bell_Ring : IMAGES.Bell
-                                    }
-                                  />
-                                </TouchableWithoutFeedback>
-                              )}
+                                {isAlerted(symbol_id) ? (
+                                  <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                                    <TouchableWithoutFeedback
+                                      onPress={() => handleAlertEdit(symbol, symbol_id)}>
+                                      <Image
+                                        alt=""
+                                        resizeMode="contain"
+                                        style={[
+                                          styles.alertIcon,
+                                          {margin: 5, width: 25, height: 25},
+                                        ]}
+                                        source={IMAGES.Edit_Notification}
+                                      />
+                                    </TouchableWithoutFeedback>
+                                    <TouchableWithoutFeedback
+                                      onPress={() => handleAlertDelete(symbol, symbol_id)}>
+                                      <Image
+                                        alt=""
+                                        resizeMode="contain"
+                                        style={[styles.alertIcon, {margin: 5, tintColor: 'red'}]}
+                                        source={IMAGES.Kill_Notification}
+                                      />
+                                    </TouchableWithoutFeedback>
+                                  </View>
+                                ) : (
+                                  <TouchableWithoutFeedback
+                                    onPress={() => handleAlertSubscribe(symbol, symbol_id)}>
+                                    <Image
+                                      alt=""
+                                      resizeMode="contain"
+                                      style={[styles.alertIcon, {margin: 5}]}
+                                      source={
+                                        selectedSymbol === symbol ? IMAGES.Bell_Ring : IMAGES.Bell
+                                      }
+                                    />
+                                  </TouchableWithoutFeedback>
+                                )}
+                              </View>
                             </View>
                           </View>
-                        </View>
-                      ),
-                    )}
+                        ),
+                      )}
                   </Table>
                 )}
               </ScrollView>
@@ -1173,7 +1670,7 @@ export default function TableComponent() {
                         const {y} = e.nativeEvent.contentOffset;
                         leftRef.current?.scrollTo({y, animated: false});
                       }}>
-                      {isdashboardScreenerSuccess.length === 0 ? (
+                      {isdashboardScreenerSuccess && isdashboardScreenerSuccess.length === 0 ? (
                         <View style={{width: '100%', alignItems: 'center', height: '100%'}}>
                           <Image
                             source={IMAGES.Alert}
@@ -1184,31 +1681,32 @@ export default function TableComponent() {
                         </View>
                       ) : (
                         <Table>
-                          {filteredTableFeed.map((rowData: any, index: number) => (
-                            <View
-                              key={`stockTab${index}`}
-                              style={[
-                                styles.row,
-                                {backgroundColor: index % 2 === 0 ? '#fff' : '#f5f5f5'},
-                              ]}>
-                              {tableHeaders.map((item: any, rowIndex: number) => (
-                                <View
-                                  key={`tableHead${rowIndex}`}
-                                  style={[
-                                    styles.cell,
-                                    {
-                                      width: stockTable.widthArr[rowIndex],
-                                      paddingRight: 15,
-                                      backgroundColor: [0, 1, 2].includes(rowIndex)
-                                        ? '#f5f5f5'
-                                        : 'transparent',
-                                    },
-                                  ]}>
-                                  {getCellContent(rowIndex, rowData, item)}
-                                </View>
-                              ))}
-                            </View>
-                          ))}
+                          {filteredTableFeed &&
+                            filteredTableFeed.map((rowData: any, index: number) => (
+                              <View
+                                key={`stockTab${index}`}
+                                style={[
+                                  styles.row,
+                                  {backgroundColor: index % 2 === 0 ? '#fff' : '#f5f5f5'},
+                                ]}>
+                                {tableHeaders.map((item: any, rowIndex: number) => (
+                                  <View
+                                    key={`tableHead${rowIndex}`}
+                                    style={[
+                                      styles.cell,
+                                      {
+                                        width: stockTable.widthArr[rowIndex],
+                                        paddingRight: 15,
+                                        backgroundColor: [0, 1, 2].includes(rowIndex)
+                                          ? '#f5f5f5'
+                                          : 'transparent',
+                                      },
+                                    ]}>
+                                    {getCellContent(rowIndex, rowData, item)}
+                                  </View>
+                                ))}
+                              </View>
+                            ))}
                         </Table>
                       )}
                     </ScrollView>
@@ -1221,4 +1719,5 @@ export default function TableComponent() {
       )}
     </View>
   );
-}
+};
+export default TableComponent;

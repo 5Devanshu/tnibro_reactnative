@@ -4,6 +4,7 @@ import StockView from '../screens/Dashboard/Dashboard';
 import Settings from '../screens/Settings/Settings';
 import Profile from '../screens/Profile/Profile';
 import CustomDrawerContent from '../Components/CustomDrawer';
+import CreateWatchListScreen from '../screens/WatchList/WatchListDetail/WatchListDetail';
 
 const Drawer = createDrawerNavigator();
 
@@ -18,6 +19,7 @@ export default function Home() {
       <Drawer.Screen name="Stocks" component={StockView} />
       <Drawer.Screen name="Settings" component={Settings} />
       <Drawer.Screen name="Profile" component={Profile} />
+      <Drawer.Screen name="WatchList" component={CreateWatchListScreen} />
     </Drawer.Navigator>
   );
 }

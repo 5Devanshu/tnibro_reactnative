@@ -1,6 +1,6 @@
 import IMAGES from '../../../Constants/enums/ImagesEnum';
-import React, {useEffect, useState} from 'react';
-import {Image, TouchableOpacity, Text, View, FlatList} from 'react-native';
+import React, {useCallback, useEffect, useState} from 'react';
+import {Image, TouchableOpacity, Text, View, FlatList, RefreshControl} from 'react-native';
 import WatchListModal from './WatchlistModal';
 import styles from './style';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -11,6 +11,7 @@ import {
   getWatchlist,
   editWatchList,
 } from '../../../apis/Onboarding/watchlistSlice';
+import {StatusBar} from 'react-native';
 
 interface WatchListProps {
   navigation: any;
@@ -27,15 +28,24 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
     isaddWatchlistSuccess,
     iseditWatchListSuccess,
   } = watchListData;
-  console.log('iseditWatchListSuccess-----', iseditWatchListSuccess);
   const [modalVisible, setModalVisible] = useState(false);
   const [editModalVisible, setEditModalVisible] = useState(false);
   const [watlistId, setWatchListId] = useState();
+  const [refreshing, setRefreshing] = useState(false);
 
   const handleOpenModal = () => {
     setModalVisible(true);
   };
 
+  const onRefresh = useCallback(() => {
+    setRefreshing(true);
+    AsyncStorage.getItem('userId').then(userid => {
+      dispatch(getWatchlist({userid: userid}));
+    });
+    setTimeout(() => {
+      setRefreshing(false);
+    }, 1000);
+  }, []);
   const handleCloseModal = () => {
     setModalVisible(false);
   };
@@ -79,8 +89,9 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
     }
   }, [isdeleteWatchlistSuccess]);
 
-  const handleDelete = (id: number) => {
-    dispatch(deleteWatchlist({watchlist_id: id}));
+  const handleDelete = async (id: number) => {
+    const userid = await AsyncStorage.getItem('userId');
+    dispatch(deleteWatchlist({watchlist_id: id, userid: userid}));
   };
   const handleEdit = (id: number) => {
     setEditModalVisible(true);
@@ -100,13 +111,19 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
     return (
       <TouchableOpacity
         style={styles.container}
-        onPress={() => navigation.navigate('WatchListTable')}>
+        onPress={() =>
+          navigation.navigate('WatchListTable', {
+            watchlist_id: item?.id,
+            name: item?.name,
+            description: item?.description,
+          })
+        }>
         <View style={styles.header}>
           <Text style={styles.watchListName}>{item?.name}</Text>
           <Text style={styles.count}>{item?.symbol.length}</Text>
         </View>
         <Text style={styles.description}>{item?.description}</Text>
-        <Text style={styles.alertType}>Alert Type: Buy</Text>
+        <Text style={styles.alertType}>Alert Type:</Text>
         <View style={styles.buttonsContainer}>
           <TouchableOpacity
             style={styles.editButton}
@@ -142,18 +159,33 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
             <Text style={styles.buttonText}>Create New WatchList</Text>
           </TouchableOpacity>
         </View>
+        <View>
+          <Text style={{color: '#000', fontWeight: 'bold', fontSize: 40, paddingVertical: 10}}>
+            Watchlist
+          </Text>
+        </View>
       </>
     );
   };
   return (
     <View style={styles.scrollView}>
+      <StatusBar backgroundColor="white" barStyle="dark-content" />
       <View style={styles.keyboardAvoidingView}>
         <View>
           <FlatList
+            showsHorizontalScrollIndicator={false}
             data={isWatchlistSuccess?.response}
             renderItem={({item}) => <WatchListUI item={item} />}
             keyExtractor={item => item.id}
             ListHeaderComponent={<Header />}
+            refreshControl={
+              <RefreshControl
+                refreshing={refreshing}
+                onRefresh={onRefresh}
+                tintColor="#000"
+                colors={['#000']}
+              />
+            }
           />
         </View>
       </View>

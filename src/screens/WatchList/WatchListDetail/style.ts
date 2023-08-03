@@ -9,6 +9,7 @@ const styles = StyleSheet.create({
     marginHorizontal: 30,
     marginTop: 40,
     backgroundColor: '#fff',
+    flex:1,
   },
   button: {
     backgroundColor: '#007BFF',
@@ -54,16 +55,20 @@ const styles = StyleSheet.create({
     width: '80%',
     fontWeight: '500',
     fontSize: 25,
+    color:'#000'
   },
   count: {
     margin: 5,
     fontSize: 20,
+    color:'#000'
   },
   description: {
     fontSize: 20,
+    color:'#000',
   },
   alertType: {
     fontSize: 15,
+    color:'#000'
   },
   buttonsContainer: {
     flexDirection: 'row',

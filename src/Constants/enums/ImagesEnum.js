@@ -31,6 +31,8 @@ const IMAGES = {
     SearchIcon:require('../../assets/images/search.png'),
     Back_Icon:require('../../assets/images/backicon.png'),
     Save_Icon:require('../../assets/images/saveicon.png'),
+    Add_icon:require('../../assets/images/add_icon.png'),
+    Tick_icon:require('../../assets/images/tick_icon.png'),
     
 }
 export default IMAGES;

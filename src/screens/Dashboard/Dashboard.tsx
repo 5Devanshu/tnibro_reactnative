@@ -44,7 +44,7 @@ const Dashboard: React.FC<any> = (props: any) => {
   const isDashboardTabData = useSelector((state: any) => state.dashboardscreener);
   const {userData, isFcmUploadSuccess, fcmToken} = authenticationData;
   const {isDashboardTabDataError, isDashboardTabDataSuccess} = dashboardTabData;
-  const {isdashboardScreenerSuccess, isTableDataFailure, noTabClickData, loader} =
+  const {isdashboardScreenerSuccess, isTableDataFailure, noTabClickData, loader,isScreenerSaveData} =
     isDashboardTabData;
   const {height} = Dimensions.get('window');
   const dispatch = useDispatch();
@@ -261,14 +261,6 @@ const Dashboard: React.FC<any> = (props: any) => {
   return (
     <AppLayout title={CONSTANT_TEXT.DASHBOARD} onBackPress={handleGoBack} rightControl={() => (
      <>
-      <TouchableWithoutFeedback style={{marginRight:10,backgroundColor:'red'}} onPress={()=>{props?.navigation.navigate('CreateWatchListScreen')}}>
-        <Image
-          alt=""
-          resizeMode="contain"
-          style={styles.rightIcon2}
-          source={IMAGES.Save_Icon}
-          />
-      </TouchableWithoutFeedback>
       <TouchableWithoutFeedback style={{marginLeft:10}} onPress={()=>{props?.navigation.navigate('SearchScreen')}}>
         <Image
           alt=""
@@ -343,7 +335,7 @@ const Dashboard: React.FC<any> = (props: any) => {
             <Text style={{color: 'black'}}>Clear filter</Text>
           </TouchableOpacity>
         </View>
-        <View style={[styles.tableBox, {height: (height * 80.5) / 100}]}>
+        <View style={[styles.tableBox, {height: (height * 69.5) / 100}]}>
           {loader ? (
             <View style={styles.loaderContainer}>
               {isTableDataFailure ? (
@@ -358,7 +350,9 @@ const Dashboard: React.FC<any> = (props: any) => {
               )}
             </View>
           ) : (
-            <TableComponent />
+            <TableComponent
+            isdashboardScreenerSuccess={isdashboardScreenerSuccess}
+            isScreenerSaveData={isScreenerSaveData}/>
           )}
         </View>
       </View>

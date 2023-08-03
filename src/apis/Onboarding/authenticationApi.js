@@ -98,6 +98,18 @@ import {
   editWatchList,
   editWatchListSuccess,
   editWatchListFailure,
+  getWatchlistTable,
+  getWatchlistTableSuccess,
+  getWatchlistTableFailure,
+  getSymbolList,
+  getSymbolListSuccess,
+  getSymbolListFailure,
+  symboleAddedWatchList,
+  symbolAddedSuccess,
+  symbolAddedFailure,
+  deleteSymbol,
+  deleteSymbolSuccess,
+  deleteSymbolFailure,
 } from './watchlistSlice';
 
 function UserException(message) {
@@ -204,7 +216,7 @@ function* fcmUploadApi(action) {
         device_id: device_id,
       }),
     );
-    console.log('responseFCM',response);
+    console.log('responseFCM', response);
     yield put(uploadFcmTokenSuccess(response?.data));
   } catch (error) {
     yield put(uploadFcmTokenFailure(error.response));
@@ -349,7 +361,7 @@ function* patchCnfPasswordApi(action) {
 function* getSearchApi(action) {
   try {
     const response = yield call(() =>
-      getRequestAuth(`home/searching_stocks?stock=`+ action.payload),
+      getRequestAuth(`home/searching_stocks?stock=` + action.payload),
     );
     yield put(getSearchSuccess(response.data));
   } catch (error) {
@@ -365,6 +377,7 @@ function* postSearchDetailApi(action) {
   }
 }
 function* getWatchlistApi(action) {
+  ///listing of all watchlist folder
   let id = action.payload.userid;
   try {
     const response = yield call(() =>
@@ -376,9 +389,15 @@ function* getWatchlistApi(action) {
   }
 }
 function* deleteWatchlistApi(action) {
+  // delete the watchlist folder
+  let id = action.payload.watchlist_id;
+  let userid = action.payload.userid;
   try {
     const response = yield call(() =>
-      deleteRequestAuth(`watchlist/userwatchlist?watchlist_id=` + action.payload.watchlist_id),
+      deleteRequestAuth(
+        `watchlist/userwatchlist?watchlist_id=${id}&remove=true&userid=${userid}`,
+        action.payload,
+      ),
     );
     yield put(deleteWatchlistSuccess(response.data));
   } catch (error) {
@@ -386,6 +405,7 @@ function* deleteWatchlistApi(action) {
   }
 }
 function* addWatchListApi(action) {
+  //add new watchlist folder
   try {
     const response = yield call(() => postRequestAuth(`watchlist/userwatchlist`, action.payload));
     yield put(addWatchListSuccess(response.data));
@@ -394,12 +414,76 @@ function* addWatchListApi(action) {
   }
 }
 function* editWatchListApi(action) {
-  let id =  action.payload.watchlist_id;
+  ///edit the watchlist folder name
+  let id = action.payload.watchlist_id;
   try {
-    const response = yield call(() => patchRequestAuth(`watchlist/userwatchlist?watchlist_id=${id}&edit=true`, action.payload));
+    const response = yield call(() =>
+      patchRequestAuth(`watchlist/userwatchlist?watchlist_id=${id}&edit=true`, action.payload),
+    );
     yield put(editWatchListSuccess(response.data));
   } catch (error) {
     yield put(editWatchListFailure(error.response));
+  }
+}
+function* getWatchlistTableApi(action) {
+  ///all stocks in side the watchlist folder
+  let id = action.payload.watchlist_id;
+  let userid = action.payload.userid;
+  try {
+    const response = yield call(() =>
+      getRequestAuth(`watchlist/userwatchlist?watchlist_id=${id}&userid=${userid}`, action.payload),
+    );
+    yield put(getWatchlistTableSuccess(response.data));
+  } catch (error) {
+    console.log('ERRORR_getWatchlistTableAp', error);
+
+    yield put(getWatchlistTableFailure(error.response));
+  }
+}
+function* getSymbolListApi(action) {
+  /// use to get all the symbol in watchlist folder // search field
+  let userid = action.payload.userid;
+  try {
+    const response = yield call(() =>
+      getRequestAuth(`watchlist/userwatchlist?symbol=true&userid=${userid}`, action.payload),
+    );
+    yield put(getSymbolListSuccess(response.data));
+  } catch (error) {
+    yield put(getSymbolListFailure(error.response));
+  }
+}
+function* symboleWatchListApi(action) {
+  ///when we add any stocks/symbol in our watchlise folder
+  let id = action.payload.watchlist_id;
+  let userid = action.payload.userid;
+
+  try {
+    const response = yield call(() =>
+      patchRequestAuth(
+        `watchlist/userwatchlist?watchlist_id=${id}&&userid=${userid}`,
+        action.payload,
+      ),
+    );
+    yield put(symbolAddedSuccess(response.data));
+  } catch (error) {
+    yield put(symbolAddedFailure(error.response));
+  }
+}
+function* deleteSymbolApi(action) {
+  ///when user delet the symbole
+  let id = action.payload.watchlist_id;
+  let userid = action.payload.userid;
+  try {
+    const response = yield call(() =>
+      patchRequestAuth(`watchlist/userwatchlist?watchlist_id=${id}&remove=true&userid=${userid}`, action.payload),
+    );
+    console.log('RESPONSE_deleteSymbolApi------', response);
+
+    yield put(deleteSymbolSuccess(response.data));
+  } catch (error) {
+    console.log('ERRORR:deleteSymbolApi', error);
+
+    yield put(deleteSymbolFailure(error.response));
   }
 }
 
@@ -430,7 +514,11 @@ export default function* rootSaga() {
     takeLatest(postSearchDetail, postSearchDetailApi),
     takeLatest(getWatchlist, getWatchlistApi),
     takeLatest(deleteWatchlist, deleteWatchlistApi),
-    takeLatest(addWatchList,addWatchListApi),
-    takeLatest(editWatchList,editWatchListApi),
+    takeLatest(addWatchList, addWatchListApi),
+    takeLatest(editWatchList, editWatchListApi),
+    takeLatest(getWatchlistTable, getWatchlistTableApi),
+    takeLatest(getSymbolList, getSymbolListApi),
+    takeLatest(symboleAddedWatchList, symboleWatchListApi),
+    takeLatest(deleteSymbol,deleteSymbolApi),
   ]);
 }

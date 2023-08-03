@@ -2,8 +2,8 @@ import {createSlice} from '@reduxjs/toolkit';
 
 // Initial state for selected filters
 const initialSelectedFiltersState = {
-  previous_pattern: 'Select Any',
-  current_pattern: 'Select Any',
+  previous_pattern: 'all',
+  current_pattern: 'all',
   close_open_pct_operator: '',
   close_open_pct_value: '1',
   fiftytwo_weeks_high_operator: '',

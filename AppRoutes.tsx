@@ -115,7 +115,6 @@ export default function Routes() {
         <Stack.Screen name="ResetPasswordScreen" component={ResetPasswordScreen} options={{headerShown: false}} />
         <Stack.Screen name="SearchScreen" component={SearchScreen} options={{headerShown: false}} />
         <Stack.Screen name="SearchDetailScreen" component={SearchDetailScreen} options={{headerShown: false}} />
-        <Stack.Screen name="CreateWatchListScreen" component={CreateWatchListScreen} options={{headerShown: false}} />
         <Stack.Screen name="WatchListTable" component={WatchListTable} options={{headerShown: false}} />
       </Stack.Navigator>
     </NavigationContainer>

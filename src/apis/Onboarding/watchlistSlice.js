@@ -13,12 +13,27 @@ const initialState = {
   isaddWatchlistError: '',
   iseditWatchListSuccess: '',
   iseditWatchListError: '',
+  isWatchlistTableSuccess: [],
+  isWatchlistTable: [],
+  isWatchlistTableError: '',
+  isDataFailure: '',
+  noTabClickData: false,
+  ///
+  isSymbolListSuccess: '',
+  isSymbolListError: '',
+  //
+  isSymbolSuccess: '',
+  isSymbolError: '',
+  //
+  isdeleteSymbolSuccess: '',
+  isdeleteSymbolError: '',
 };
 
 const totalWatchlistSlice = createSlice({
   name: 'totalWatchlist',
   initialState,
   reducers: {
+    ////show the total watchlist folder
     getWatchlist(state, action) {
       state.isloader = true;
       state.isWatchlistSuccess = '';
@@ -34,6 +49,7 @@ const totalWatchlistSlice = createSlice({
       state.isWatchlistSuccess = '';
       state.isWatchlistError = action?.payload;
     },
+    //use to delet the folder of watchlist
     deleteWatchlist(state, action) {
       state.isdeleteWatchlistLoading = true;
     },
@@ -45,8 +61,9 @@ const totalWatchlistSlice = createSlice({
     deleteWatchlistFailure(state, action) {
       state.isdeleteWatchlistLoading = false;
       state.isdeleteWatchlistSuccess = '';
-      state.isdeleteWatchlistError = action.payload.data;
+      state.isdeleteWatchlistError = action?.payload?.data;
     },
+    //use to add new watchlist folder
     addWatchList(state, action) {
       state.isloading = true;
       state.isaddWatchlistSuccess = '';
@@ -62,6 +79,7 @@ const totalWatchlistSlice = createSlice({
       state.isaddWatchlistSuccess = '';
       state.isaddWatchlistError = action?.payload;
     },
+    ///use to edit the watchlist folder name
     editWatchList(state, action) {
       state.isloading = true;
       state.iseditWatchListSuccess = '';
@@ -76,6 +94,78 @@ const totalWatchlistSlice = createSlice({
       state.isloading = false;
       state.iseditWatchListSuccess = '';
       state.iseditWatchListError = action?.payload;
+    },
+    //// use to show the stocks_table inside the watchlist folder
+    getWatchlistTable(state, action) {
+      state.isloader = true;
+      state.isWatchlistTableSuccess = [];
+      state.isWatchlistTableError = '';
+      state.noTabClickData = false;
+    },
+    getWatchlistTableSuccess(state, action) {
+      const {payload} = action;
+      state.isloader = false;
+      state.isWatchlistTableSuccess = action?.payload?.response;
+      state.isWatchlistTable = action?.payload?.response;
+      state.isWatchlistTableError = '';
+      if (payload?.response.length == 0) {
+        state.noTabClickData = true;
+      }
+    },
+    getWatchlistTableFailure(state, action) {
+      state.isloader = false;
+      state.isWatchlistTableSuccess = '';
+      state.isWatchlistTableError = action?.payload?.data;
+      state.isDataFailure = action?.payload?.statusText;
+    },
+    //use to show the total list of symbol to add in watchlist folder
+    getSymbolList(state, action) {
+      state.isloader = true;
+      state.isSymbolListSuccess = '';
+      state.isSymbolListError = '';
+    },
+    getSymbolListSuccess(state, action) {
+      state.isloader = false;
+      state.isSymbolListSuccess = action?.payload;
+      state.isSymbolListError = '';
+    },
+    getSymbolListFailure(state, action) {
+      state.isloader = false;
+      state.isSymbolListSuccess = '';
+      state.isSymbolListError = action?.payload;
+    },
+    ///// When user add any symbol in watchlist folder
+    symboleAddedWatchList(state, action) {
+      state.isloading = true;
+      state.isSymbolSuccess = '';
+      state.isSymbolError = '';
+    },
+    symbolAddedSuccess(state, action) {
+      state.isloading = false;
+      state.isSymbolSuccess = action?.payload;
+      state.isSymbolError = '';
+    },
+    symbolAddedFailure(state, action) {
+      state.isloading = false;
+      state.isSymbolSuccess = '';
+      state.isSymbolError = action?.payload;
+    },
+    /// wher user delet  symbol in any warchlist folder
+
+    deleteSymbol(state, action) {
+      state.isloading = true;
+      state.isdeleteSymbolSuccess = '';
+      state.isdeleteSymbolError = '';
+    },
+    deleteSymbolSuccess(state, action) {
+      state.isloading = false;
+      state.isdeleteSymbolSuccess = action?.payload;
+      state.isdeleteSymbolError = '';
+    },
+    deleteSymbolFailure(state, action) {
+      state.isloading = false;
+      state.isdeleteSymbolSuccess = '';
+      state.isdeleteSymbolError = action?.payload;
     },
   },
 });
@@ -93,6 +183,18 @@ export const {
   editWatchList,
   editWatchListSuccess,
   editWatchListFailure,
+  getWatchlistTable,
+  getWatchlistTableSuccess,
+  getWatchlistTableFailure,
+  getSymbolList,
+  getSymbolListSuccess,
+  getSymbolListFailure,
+  symboleAddedWatchList,
+  symbolAddedSuccess,
+  symbolAddedFailure,
+  deleteSymbol,
+  deleteSymbolSuccess,
+  deleteSymbolFailure,
 } = totalWatchlistSlice.actions;
 
 export default totalWatchlistSlice.reducer;

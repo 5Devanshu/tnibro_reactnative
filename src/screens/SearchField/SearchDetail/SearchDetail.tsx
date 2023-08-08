@@ -29,7 +29,12 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
   const searchDetailData = useSelector(state => state.searchfield);
   const {isSearchDetailSuccess, isloader} = searchDetailData;
   const SearchData = isSearchDetailSuccess?.response?.data;
-
+  const SearchData1 = SearchData?.week_volume_compare;
+  const SearchData2 = SearchData?.year_low;
+  const SearchData3 = SearchData?.year_high;
+  const parsedObject1 = SearchData && JSON.parse(SearchData1);
+  const parsedObject = SearchData && JSON.parse(SearchData2);
+  const parsedObject3 = SearchData && JSON.parse(SearchData3);
   const authenticationData = useSelector((state: any) => state.authentication);
   const {isGetAlertSuccess, isdeleteAlertSuccess} = authenticationData;
 
@@ -319,17 +324,17 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
                 7 DAYS AVG VOL %
               </Text>
               <Text style={{color: COLORS.Black, marginLeft: 15}}>
-                {SearchData?.week_volume_compare?.volume}
+                {parsedObject1?.volume}
               </Text>
               <Text
                 style={{
                   color:
-                    SearchData?.week_volume_compare?.volume_pcnt >= 0
+                  parsedObject1?.volume_pcnt >= 0
                       ? COLORS.Binance_green
                       : COLORS.Binance_red,
                   marginLeft: 15,
                 }}>
-                {SearchData?.week_volume_compare?.volume_pcnt}
+                {parsedObject1?.volume_pcnt}
               </Text>
             </View>
             <View //10 DAYS AVG VOL %
@@ -430,13 +435,13 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
                 PRE-MARKET OPEN / %
               </Text>
               <Text style={{color: COLORS.Black, marginLeft: 15}}>{SearchData?.open}</Text>
-              <Text
+              {/* <Text
                 style={{
                   color: SearchData?.open_gap_pcnt >= 0 ? COLORS.Binance_green : COLORS.Binance_red,
                   marginLeft: 15,
                 }}>
                 {SearchData?.open_gap_pcnt}%
-              </Text>
+              </Text> */}
             </View>
             <View // HIGH
               style={{
@@ -484,13 +489,13 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
               <Text style={{color: COLORS.Black, fontSize: 15, fontWeight: '500'}}>
                 52 WEEKS HIGH
               </Text>
-              <Text style={{color: COLORS.Black, marginLeft: 15}}>{SearchData?.year_high}</Text>
-              {/* <Text style={{color: COLORS.Black, marginLeft: 15}}>
-              {SearchData?.year_high}
+              <Text style={{color: COLORS.Black, marginLeft: 15}}>{parsedObject3?.year_high}</Text>
+              <Text style={{color: COLORS.Black, marginLeft: 15}}>
+              {parsedObject3?.year_high_gap_pcnt}
             </Text>
             <Text style={{color: COLORS.Black, marginLeft: 15}}>
-              {SearchData?.year_high}
-            </Text> */}
+             {parsedObject3?.year_high_day_ago}
+            </Text>
             </View>
             <View //52 WEEKS LOW
               style={{
@@ -502,9 +507,13 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
               <Text style={{color: COLORS.Black, fontSize: 15, fontWeight: '500'}}>
                 52 WEEKS LOW
               </Text>
-              <Text style={{color: COLORS.Black, marginLeft: 15}}>{SearchData?.year_low}</Text>
-              {/* <Text style={{color: COLORS.Black, marginLeft: 15}}>{SearchData?.year_low}</Text>
-            <Text style={{color: COLORS.Black, marginLeft: 15}}>{SearchData?.year_low}</Text> */}
+              <Text style={{color: COLORS.Black, marginLeft: 15}}>{parsedObject?.year_low}</Text>
+              <Text style={{color: COLORS.Black, marginLeft: 15}}>
+                {parsedObject?.year_low_gap_pcnt}
+              </Text>
+              <Text style={{color: COLORS.Black, marginLeft: 15}}>
+                {parsedObject?.year_low_day_ago}
+              </Text>
             </View>
           </View>
         </View>

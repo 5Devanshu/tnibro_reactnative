@@ -32,12 +32,13 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
   const [editModalVisible, setEditModalVisible] = useState(false);
   const [watlistId, setWatchListId] = useState();
   const [refreshing, setRefreshing] = useState(false);
-
+  
   const handleOpenModal = () => {
     setModalVisible(true);
   };
 
   const onRefresh = useCallback(() => {
+    ///onrefresh show the updated watchlist
     setRefreshing(true);
     AsyncStorage.getItem('userId').then(userid => {
       dispatch(getWatchlist({userid: userid}));
@@ -59,7 +60,7 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
   };
   const getWatchList = async () => {
     //use to show all the listing
-    const userid = await AsyncStorage.getItem('userId');
+    let userid = await AsyncStorage.getItem('userId');
     if (userid) {
       dispatch(getWatchlist({userid: userid}));
     }
@@ -70,8 +71,8 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
   }, []);
 
   const updateWatchlist = async () => {
-    //when user delete || edit || add  the watchlist to show updated  list
-    const userid = await AsyncStorage.getItem('userId');
+    //when user delete || edit || add  the watchlist to show updated list
+    let userid = await AsyncStorage.getItem('userId');
     if (userid) {
       dispatch(getWatchlist({userid: userid}));
     }
@@ -163,6 +164,7 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
           <Text style={{color: '#000', fontWeight: 'bold', fontSize: 40, paddingVertical: 10}}>
             Watchlist
           </Text>
+          {isWatchlistSuccess?.response == 0 && <Text>No Watchlist Present</Text>}
         </View>
       </>
     );
@@ -171,23 +173,21 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
     <View style={styles.scrollView}>
       <StatusBar backgroundColor="white" barStyle="dark-content" />
       <View style={styles.keyboardAvoidingView}>
-        <View>
-          <FlatList
-            showsHorizontalScrollIndicator={false}
-            data={isWatchlistSuccess?.response}
-            renderItem={({item}) => <WatchListUI item={item} />}
-            keyExtractor={item => item.id}
-            ListHeaderComponent={<Header />}
-            refreshControl={
-              <RefreshControl
-                refreshing={refreshing}
-                onRefresh={onRefresh}
-                tintColor="#000"
-                colors={['#000']}
-              />
-            }
-          />
-        </View>
+        <FlatList
+          showsHorizontalScrollIndicator={false}
+          data={isWatchlistSuccess?.response}
+          renderItem={({item}) => <WatchListUI item={item} />}
+          keyExtractor={item => item.id}
+          ListHeaderComponent={<Header />}
+          refreshControl={
+            <RefreshControl
+              refreshing={refreshing}
+              onRefresh={onRefresh}
+              tintColor="#000"
+              colors={['#000']}
+            />
+          }
+        />
       </View>
       <WatchListModal
         isVisible={modalVisible}

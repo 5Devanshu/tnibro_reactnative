@@ -44,8 +44,14 @@ const Dashboard: React.FC<any> = (props: any) => {
   const isDashboardTabData = useSelector((state: any) => state.dashboardscreener);
   const {userData, isFcmUploadSuccess, fcmToken} = authenticationData;
   const {isDashboardTabDataError, isDashboardTabDataSuccess} = dashboardTabData;
-  const {isdashboardScreenerSuccess, isTableDataFailure, noTabClickData, loader,isScreenerSaveData} =
-    isDashboardTabData;
+  const {
+    isdashboardScreenerSuccess,
+    isTableDataFailure,
+    noTabClickData,
+    loader,
+    isScreenerSaveData,
+  } = isDashboardTabData;
+
   const {height} = Dimensions.get('window');
   const dispatch = useDispatch();
 
@@ -226,17 +232,20 @@ const Dashboard: React.FC<any> = (props: any) => {
   //     }
   //   }
   // }, [userData]);
-
+  
 
   useEffect(() => {
     if (isDashboardTabDataSuccess?.status == 'success') {
-      dispatch(
-        dashboardScreener({
-          segment: data?.segment,
-          sector: data?.sector,
-          timeframe: data?.timeframe,
-        }),
-      );
+      AsyncStorage.getItem('userId').then(userid => {
+        dispatch(
+          dashboardScreener({
+            segment: data?.segment,
+            sector: data?.sector,
+            timeframe: data?.timeframe,
+            userid: userid,
+          }),
+        );
+      });
     }
   }, [data, isDashboardTabDataSuccess]);
 
@@ -259,18 +268,26 @@ const Dashboard: React.FC<any> = (props: any) => {
   };
 
   return (
-    <AppLayout title={CONSTANT_TEXT.DASHBOARD} onBackPress={handleGoBack} rightControl={() => (
-     <>
-      <TouchableWithoutFeedback style={{marginLeft:10}} onPress={()=>{props?.navigation.navigate('SearchScreen')}}>
-        <Image
-          alt=""
-          resizeMode="contain"
-          style={styles.rightIcon2}
-          source={IMAGES.SearchIcon}
-          />
-      </TouchableWithoutFeedback>
-      </>
-    )}isDashboard>
+    <AppLayout
+      title={CONSTANT_TEXT.DASHBOARD}
+      onBackPress={handleGoBack}
+      rightControl={() => (
+        <>
+          <TouchableWithoutFeedback
+            style={{marginLeft: 10}}
+            onPress={() => {
+              props?.navigation.navigate('SearchScreen');
+            }}>
+            <Image
+              alt=""
+              resizeMode="contain"
+              style={styles.rightIcon2}
+              source={IMAGES.SearchIcon}
+            />
+          </TouchableWithoutFeedback>
+        </>
+      )}
+      isDashboard>
       <View style={{backgroundColor: '#fff', paddingHorizontal: 10, flex: 1}}>
         <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
           <DropdownComnComponent
@@ -351,8 +368,9 @@ const Dashboard: React.FC<any> = (props: any) => {
             </View>
           ) : (
             <TableComponent
-            isdashboardScreenerSuccess={isdashboardScreenerSuccess}
-            isScreenerSaveData={isScreenerSaveData}/>
+              isdashboardScreenerSuccess={isdashboardScreenerSuccess}
+              isScreenerSaveData={isScreenerSaveData}
+            />
           )}
         </View>
       </View>

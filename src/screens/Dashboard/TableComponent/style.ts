@@ -26,7 +26,7 @@ const styles = StyleSheet.create({
     tintColor: 'blue',
   },
   leftCol: {
-    width: 110,
+    width: 150,
   },
   rightCol: {
     flex: 1,

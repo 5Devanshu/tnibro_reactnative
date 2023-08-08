@@ -1,11 +1,11 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import React, {useEffect, useState} from 'react';
 import {
   getWatchlistTable,
   symboleAddedWatchList,
   deleteSymbol,
 } from '../../../apis/Onboarding/watchlistSlice';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
-import React, {useEffect, useState} from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import {Image} from 'react-native';
 import {
   View,
@@ -21,7 +21,8 @@ import {useDispatch, useSelector} from 'react-redux';
 import {COLORS} from '../../../Constants/enums/colorsEnum';
 import {postSearchDetail} from '../../../apis/Onboarding/SearchSlice';
 
-const ModalComponent = ({visible, onClose, navigation, watchlistid}) => {
+const ModalComponent = (props: any) => {
+  const {visible, onClose, navigation, watchlistid} = props;
   const dispatch = useDispatch();
   const watchListData = useSelector((state: any) => state.totalWatchlist);
   const {isSymbolListSuccess, isSymbolSuccess, isWatchlistTableSuccess, isdeleteSymbolSuccess} =
@@ -97,13 +98,8 @@ const ModalComponent = ({visible, onClose, navigation, watchlistid}) => {
   };
 
   const isAddedSymbol = (symbol: string) => {
-    const alertIndex =
-      isWatchlistTableSuccess &&
-      isWatchlistTableSuccess.findIndex((item: any) => item.symbol === symbol);
-    if (alertIndex > -1) {
-      return true;
-    }
-    return false;
+    const alertIndex = isWatchlistTableSuccess.map(item => item.symbol).includes(symbol);
+    return alertIndex;
   };
   const RenderItem = React.memo((props: any) => {
     const {item} = props;
@@ -217,19 +213,18 @@ const styles = StyleSheet.create({
     borderBottomColor: '#ccc',
   },
   searchcontainer: {
-    width: '90%',
     flexDirection: 'row',
     alignItems: 'center',
-    padding: 5,
     backgroundColor: 'lightgray',
     borderRadius: 30,
+    flex: 1,
   },
   searchInput: {
     color: 'black',
     backgroundColor: 'lightgray',
-    height: 35,
+    padding: 8,
     flex: 1,
-    fontSize: 16,
+    fontSize: 14,
     borderRadius: 30,
   },
   separator: {
@@ -269,4 +264,6 @@ const styles = StyleSheet.create({
   },
 });
 
-export default ModalComponent;
+const SymbolPopup = React.memo(ModalComponent);
+
+export default SymbolPopup;

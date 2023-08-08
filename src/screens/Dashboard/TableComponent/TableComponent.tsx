@@ -33,9 +33,12 @@ import {
   formatDate,
 } from './utils';
 import {setSelectedFilters} from '../../../apis/Onboarding/selectedFiltersSlice';
+import WatchlistPopup from '../../../Components/WatchlistModal/WatchlistModal';
+import {getWatchlist, getWatchlistTable} from '../../../apis/Onboarding/watchlistSlice';
 
-const TableComponent = ({isdashboardScreenerSuccess, isScreenerSaveData}) => {
+const TableComponent = ({isdashboardScreenerSuccess, isScreenerSaveData, watchlist_id}) => {
   // export default function TableComponent() {
+  console.log('watchlist id', watchlist_id);
   const leftRef = useRef<ScrollView>(null);
   const rightRef = useRef<ScrollView>(null);
   const [stocksDict, setStocksDict] = useState<any>([]);
@@ -70,6 +73,10 @@ const TableComponent = ({isdashboardScreenerSuccess, isScreenerSaveData}) => {
   ///search and filer or previous pattern
   const [patternFilteredData, setPatternFilteredData] = useState(isPrevData);
   const [prevSearchTerm, setPrevSearchTerm] = useState('');
+  ///open watchlist
+  const [showWatchlist, setShowWatchlist] = useState<boolean>(false);
+  const [symbol_name, setSymbol_name] = useState<number>();
+
   /////
   const [tableStocksData, setTableStockeData] = useState(isdashboardScreenerSuccess);
   // console.log('tableStocks', tableStocksData);
@@ -240,12 +247,6 @@ const TableComponent = ({isdashboardScreenerSuccess, isScreenerSaveData}) => {
     }
   };
   const sortData = (response, column, direction, screenerData) => {
-    console.log('column', column);
-    console.log('direction', direction);
-    console.log('response', response);
-    console.log('screenerData', screenerData);
-
-    console.log('working');
     // const {
     //   payload: {response, column, direction, screenerData},
     // } = action;
@@ -863,9 +864,7 @@ const TableComponent = ({isdashboardScreenerSuccess, isScreenerSaveData}) => {
         (item?.previous_pattern === previous_pattern ||
           !previous_pattern ||
           previous_pattern === 'all') &&
-        (item.pattern === current_pattern ||
-          !current_pattern ||
-          current_pattern === 'all') &&
+        (item.pattern === current_pattern || !current_pattern || current_pattern === 'all') &&
         closeOpenPct_Toggle &&
         fiftyTwoWeeksHighToggle &&
         fiftyTwoWeeksLowToggle &&
@@ -878,8 +877,36 @@ const TableComponent = ({isdashboardScreenerSuccess, isScreenerSaveData}) => {
       return {
         symbol: colData?.symbol,
         symbol_id: colData?.symbol_id,
+        added_in_watchlist: colData?.added_in_watchlist,
       };
     }); /// use for left side show list of symbol
+
+  const updateWatchlist = symbol => {
+    setTableStockeData(prevState => {
+      return prevState.map(item => {
+        if (item.symbol === symbol) {
+          return {
+            ...item,
+            added_in_watchlist: true,
+          };
+        }
+        return item;
+      });
+    });
+  };
+  const updateWatchlistRemove = symbol => {
+    setTableStockeData(prevState => {
+      return prevState.map(item => {
+        if (item.symbol === symbol) {
+          return {
+            ...item,
+            added_in_watchlist: false,
+          };
+        }
+        return item;
+      });
+    });
+  };
 
   const getCellContent = (rowIndex: number, rowData: any, item: string) => {
     if (rowIndex === 0) {
@@ -1173,6 +1200,34 @@ const TableComponent = ({isdashboardScreenerSuccess, isScreenerSaveData}) => {
     }
   }, [isPrevData, prevSearchTerm]);
 
+  // const getWatchList = async () => {
+  //   //use to show all the listing
+  //   let userid = await AsyncStorage.getItem('userId');
+  //   if (userid) {
+  //     dispatch(getWatchlist({userid: userid}));
+  //   }
+  // };
+  // useEffect(() => {
+  //   // call the function show all the watchlist
+  //   getWatchList();
+  // }, []);
+
+  // const getWatchListTable = async () => {
+  //   // user to show the total stocks table insinde the
+  //   const userid = await AsyncStorage.getItem('userId');
+  //   if (userid) {
+  //     dispatch(
+  //       getWatchlistTable({
+  //         watchlist_id: watchlist_id,
+  //         userid: userid,
+  //       }),
+  //     );
+  //   }
+  // };
+  // useEffect(() => {
+  //   getWatchListTable();
+  // }, []);
+
   const handleSearch = text => {
     setSearchTerm(text);
   };
@@ -1202,7 +1257,13 @@ const TableComponent = ({isdashboardScreenerSuccess, isScreenerSaveData}) => {
     //use for open chart
     Linking.openURL(`https://in.tradingview.com/chart/dCBY5vIm/?symbol=${symbol}`);
   };
-
+  const handleWatchlistBox = async (symbol: any, symbol_id: number) => {
+    setSymbol_name(symbol);
+    setShowWatchlist(true);
+  };
+  const onCancleWatchlist = () => {
+    setShowWatchlist(false);
+  };
   return (
     <View style={styles.container}>
       {/* Left Column */}
@@ -1216,6 +1277,7 @@ const TableComponent = ({isdashboardScreenerSuccess, isScreenerSaveData}) => {
           symbolId={symbolId} // send symbol id
         />
       ) : null}
+
       {0 == 1 ? (
         <Spinner
           visible={true}
@@ -1257,7 +1319,11 @@ const TableComponent = ({isdashboardScreenerSuccess, isScreenerSaveData}) => {
                     {symblolColumn &&
                       symblolColumn.map(
                         (
-                          {symbol, symbol_id}: {symbol: string; symbol_id: number},
+                          {
+                            symbol,
+                            symbol_id,
+                            added_in_watchlist,
+                          }: {symbol: string; symbol_id: number; added_in_watchlist: boolean},
                           index: number,
                         ) => (
                           <View
@@ -1294,7 +1360,7 @@ const TableComponent = ({isdashboardScreenerSuccess, isScreenerSaveData}) => {
                                   bottom: 0,
                                   width: '100%',
                                   flexDirection: 'row',
-                                  justifyContent: 'flex-end',
+                                  //justifyContent: 'flex-end',
                                   alignItems: 'center',
                                   left: 0,
                                 }}>
@@ -1308,6 +1374,41 @@ const TableComponent = ({isdashboardScreenerSuccess, isScreenerSaveData}) => {
                                     />
                                   </TouchableWithoutFeedback>
                                 </View>
+
+                                {added_in_watchlist ? ( /// use for watchlist
+                                  <TouchableWithoutFeedback
+                                    onPress={() => {
+                                      handleWatchlistBox(symbol, symbol_id);
+                                    }}>
+                                    <Image //watchlist icon
+                                      alt=""
+                                      resizeMode="contain"
+                                      style={[
+                                        styles.alertIcon,
+                                        {
+                                          margin: 5,
+                                          width: 22,
+                                          height: 22,
+                                          tintColor: COLORS.Binance_green,
+                                        },
+                                      ]}
+                                      source={IMAGES.Save_Icon}
+                                    />
+                                  </TouchableWithoutFeedback>
+                                ) : (
+                                  <TouchableWithoutFeedback
+                                    onPress={() => {
+                                      handleWatchlistBox(symbol, symbol_id);
+                                    }}>
+                                    <Image //watchlist icon
+                                      alt=""
+                                      resizeMode="contain"
+                                      style={[styles.alertIcon, {margin: 5, width: 22, height: 22}]}
+                                      source={IMAGES.unsaveicon}
+                                    />
+                                  </TouchableWithoutFeedback>
+                                )}
+
                                 {isAlerted(symbol_id) ? (
                                   <View style={{flexDirection: 'row', alignItems: 'center'}}>
                                     <TouchableWithoutFeedback
@@ -1627,7 +1728,7 @@ const TableComponent = ({isdashboardScreenerSuccess, isScreenerSaveData}) => {
                                 </Modal>
                               </View>
                             )}
-                            {index == 10 && ( //use for open tab dropdown and counter
+                            {/* {index == 10 && ( //use for open tab dropdown and counter
                               <View>
                                 <Getdropdown
                                   oper_type="close_open_pct_operator" ///operater value <,>
@@ -1636,7 +1737,7 @@ const TableComponent = ({isdashboardScreenerSuccess, isScreenerSaveData}) => {
                                   input_value={selectedFilters.close_open_pct_value}
                                 />
                               </View>
-                            )}
+                            )} */}
                             {index == 14 && (
                               <View style={{width: '100%'}}>
                                 <Getdropdown
@@ -1717,6 +1818,15 @@ const TableComponent = ({isdashboardScreenerSuccess, isScreenerSaveData}) => {
           </View>
         </>
       )}
+      {showWatchlist ? (
+        <WatchlistPopup
+          isVisible={showWatchlist}
+          onCancel={onCancleWatchlist}
+          symbol_name={symbol_name}
+          updateWatchlistTable={updateWatchlist}
+          updateWatchlistRemove={updateWatchlistRemove}
+        />
+      ) : null}
     </View>
   );
 };

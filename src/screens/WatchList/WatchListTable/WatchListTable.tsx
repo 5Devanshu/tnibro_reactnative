@@ -6,7 +6,7 @@ import {useDispatch, useSelector} from 'react-redux';
 import {Dimensions} from 'react-native';
 import {getSymbolList, getWatchlistTable} from '../../../apis/Onboarding/watchlistSlice';
 import {CONSTANT_TEXT} from '../../../Constants/enums/constantText';
-import ModalComponent from './ModalComponent';
+import SymbolPopup from './ModalComponent';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 interface WatchListProps {
@@ -71,7 +71,7 @@ const WatchListTable: React.FC<WatchListProps> = ({navigation, route}) => {
               Add Symbol
             </Text>
           </TouchableOpacity>
-          <ModalComponent
+          <SymbolPopup
             visible={modalVisible}
             onClose={onCloseModal}
             navigation={navigation}
@@ -117,6 +117,7 @@ const WatchListTable: React.FC<WatchListProps> = ({navigation, route}) => {
             <TableComponent
               isdashboardScreenerSuccess={isWatchlistTableSuccess}
               isScreenerSaveData={isWatchlistTable}
+              watchlist_id={watchlist_id}
             />
           )}
         </View>

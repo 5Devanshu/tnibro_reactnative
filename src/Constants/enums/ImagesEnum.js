@@ -33,6 +33,6 @@ const IMAGES = {
     Save_Icon:require('../../assets/images/saveicon.png'),
     Add_icon:require('../../assets/images/add_icon.png'),
     Tick_icon:require('../../assets/images/tick_icon.png'),
-    
+    unsaveicon:require('../../assets/images/unsaveicon.png'),    
 }
 export default IMAGES;

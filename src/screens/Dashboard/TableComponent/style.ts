@@ -33,7 +33,8 @@ const styles = StyleSheet.create({
     backgroundColor: 'white',
   },
   blankCell: {
-    height: 57,
+    height: 75,
+    // height: 57,
     backgroundColor: '#CCCCCC',
     borderBottomColor: borderColor,
     justifyContent: 'center',
@@ -64,7 +65,7 @@ const styles = StyleSheet.create({
     borderColor: 'silver',
   },
   tableHeader: {
-    height: 65,
+    height: 75,
     justifyContent: 'center',
     //flexDirection: 'row',
     alignItems: 'center',

@@ -30,9 +30,11 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
   } = watchListData;
   const [modalVisible, setModalVisible] = useState(false);
   const [editModalVisible, setEditModalVisible] = useState(false);
-  const [watlistId, setWatchListId] = useState();
+  const [watchlistId, setWatchListId] = useState<number>();
+  const [watchlistname, setWatchlistName] = useState<string>('');
+  const [watchlistDecs, setWatchlistDecs] = useState<string>('');
   const [refreshing, setRefreshing] = useState(false);
-  
+
   const handleOpenModal = () => {
     setModalVisible(true);
   };
@@ -98,8 +100,8 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
     setEditModalVisible(true);
     setWatchListId(id);
   };
-  const handleEditWatchList = (title, Description) => {
-    dispatch(editWatchList({watchlist_id: watlistId, description: Description, name: title}));
+  const handleEditWatchList = (title: string, Description: string) => {
+    dispatch(editWatchList({watchlist_id: watchlistId, description: Description, name: title}));
   };
   useEffect(() => {
     //when use delete the list from the screen the update the list and show the updates watchlist
@@ -189,12 +191,12 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
           }
         />
       </View>
-      <WatchListModal
+      <WatchListModal //creat new modal
         isVisible={modalVisible}
         onClose={handleCloseModal}
         onSave={handleSaveWatchList}
       />
-      <WatchListModal
+      <WatchListModal //edit modal
         isVisible={editModalVisible}
         onClose={closeEditModal}
         onSave={handleEditWatchList}

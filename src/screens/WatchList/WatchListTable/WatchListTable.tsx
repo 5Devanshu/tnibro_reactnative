@@ -18,13 +18,8 @@ const WatchListTable: React.FC<WatchListProps> = ({navigation, route}) => {
   const dispatch = useDispatch();
   const {height} = Dimensions.get('window');
   const watchListData = useSelector((state: any) => state.totalWatchlist);
-  const {
-    isWatchlistTableSuccess,
-    isWatchlistTable,
-    isloader,
-    isDataFailure,
-    noTabClickData,
-  } = watchListData;
+  const {isWatchlistTableSuccess, isWatchlistTable, tableloading, isDataFailure, noTabClickData} =
+    watchListData;
   const [modalVisible, setModalVisible] = useState(false);
 
   useEffect(() => {
@@ -92,7 +87,7 @@ const WatchListTable: React.FC<WatchListProps> = ({navigation, route}) => {
             borderRadius: 10,
             height: (height * 80.5) / 100,
           }}>
-          {isloader ? (
+          {tableloading ? (
             <View style={{height: '100%', justifyContent: 'center', alignItems: 'center'}}>
               {isDataFailure ? (
                 <Text style={{color: 'red', textAlign: 'center', textTransform: 'capitalize'}}>
@@ -117,7 +112,6 @@ const WatchListTable: React.FC<WatchListProps> = ({navigation, route}) => {
             <TableComponent
               isdashboardScreenerSuccess={isWatchlistTableSuccess}
               isScreenerSaveData={isWatchlistTable}
-              watchlist_id={watchlist_id}
             />
           )}
         </View>

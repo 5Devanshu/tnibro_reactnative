@@ -9,6 +9,7 @@ const initialState = {
   isdeleteWatchlistSuccess: '',
   isdeleteWatchlistError: '',
   isloading: false,
+  tableloading:false,
   isaddWatchlistSuccess: '',
   isaddWatchlistError: '',
   iseditWatchListSuccess: '',
@@ -97,14 +98,14 @@ const totalWatchlistSlice = createSlice({
     },
     //// use to show the stocks_table inside the watchlist folder
     getWatchlistTable(state, action) {
-      state.isloader = true;
+      state.tableloading = true;
       state.isWatchlistTableSuccess = [];
       state.isWatchlistTableError = '';
       state.noTabClickData = false;
     },
     getWatchlistTableSuccess(state, action) {
       const {payload} = action;
-      state.isloader = false;
+      state.tableloading = false;
       state.isWatchlistTableSuccess = action?.payload?.response;
       state.isWatchlistTable = action?.payload?.response;
       state.isWatchlistTableError = '';
@@ -113,7 +114,7 @@ const totalWatchlistSlice = createSlice({
       }
     },
     getWatchlistTableFailure(state, action) {
-      state.isloader = false;
+      state.tableloading = false;
       state.isWatchlistTableSuccess = '';
       state.isWatchlistTableError = action?.payload?.data;
       state.isDataFailure = action?.payload?.statusText;

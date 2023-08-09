@@ -54,6 +54,7 @@ const SearchScreen: React.FC<SearchScreenProps> = ({navigation}) => {
               value={searchText}
               placeholder="Enter search term"
               placeholderTextColor="gray"
+              keyboardType='default'
             />
           </View>
         </View>

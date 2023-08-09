@@ -12,11 +12,10 @@ import {
   Linking,
 } from 'react-native';
 import {Table} from 'react-native-table-component';
-import {useSelector} from 'react-redux';
+import {useSelector, useDispatch} from 'react-redux';
 import {deleteAlert, getAlert} from '../../../apis/Onboarding/authenticationSlice';
 import {filterData, sortData} from '../../../apis/Onboarding/dashboardScreenerSlice';
 import Spinner from 'react-native-loading-spinner-overlay';
-import {useDispatch} from 'react-redux';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import PriceAlertPopup from '../../../Components/PriceAlertModal';
 import {COLORS} from '../../../Constants/enums/colorsEnum';
@@ -34,11 +33,15 @@ import {
 } from './utils';
 import {setSelectedFilters} from '../../../apis/Onboarding/selectedFiltersSlice';
 import WatchlistPopup from '../../../Components/WatchlistModal/WatchlistModal';
-import {getWatchlist, getWatchlistTable} from '../../../apis/Onboarding/watchlistSlice';
-
-const TableComponent = ({isdashboardScreenerSuccess, isScreenerSaveData, watchlist_id}) => {
+interface TableComponentProps {
+  isdashboardScreenerSuccess: any;
+  isScreenerSaveData: any; // You should replace 'any' with the actual type for this prop
+}
+const TableComponent: React.FC<TableComponentProps> = ({
+  isdashboardScreenerSuccess,
+  isScreenerSaveData,
+}) => {
   // export default function TableComponent() {
-  console.log('watchlist id', watchlist_id);
   const leftRef = useRef<ScrollView>(null);
   const rightRef = useRef<ScrollView>(null);
   const [stocksDict, setStocksDict] = useState<any>([]);
@@ -76,6 +79,7 @@ const TableComponent = ({isdashboardScreenerSuccess, isScreenerSaveData, watchli
   ///open watchlist
   const [showWatchlist, setShowWatchlist] = useState<boolean>(false);
   const [symbol_name, setSymbol_name] = useState<number>();
+  const [showContent,setShowContent]=useState<boolean>(); // use to show the remove from watchlist box
 
   /////
   const [tableStocksData, setTableStockeData] = useState(isdashboardScreenerSuccess);
@@ -506,7 +510,7 @@ const TableComponent = ({isdashboardScreenerSuccess, isScreenerSaveData, watchli
       let temp = [...response];
       if (direction === 'asc') {
         temp.sort(function (a, b) {
-          const num1 = parseFloat(a.ten_days_avg_pChange);
+          const num1 = parseFloat(a.ten_days_avg_pChange); //string data type
           const num2 = parseFloat(b.ten_days_avg_pChange);
           if (num1 < num2) {
             return -1;
@@ -562,8 +566,8 @@ const TableComponent = ({isdashboardScreenerSuccess, isScreenerSaveData, watchli
       let temp = [...response];
       if (direction === 'asc') {
         temp.sort(function (a, b) {
-          const num1 = a.open_gap_pcnt; ///open_gap_pcnt is in number format
-          const num2 = b.open_gap_pcnt; ///number datatype
+          const num1 = parseFloat(a.open); ///open_gap_pcnt is in number format
+          const num2 = parseFloat(b.open); ///number datatype
           if (num1 < num2) {
             return -1;
           }
@@ -574,8 +578,8 @@ const TableComponent = ({isdashboardScreenerSuccess, isScreenerSaveData, watchli
         });
       } else {
         temp.sort(function (a, b) {
-          const num1 = a.open_gap_pcnt;
-          const num2 = b.open_gap_pcnt;
+          const num1 = parseFloat(a.open); ///parsefloat use for string data type 
+          const num2 = parseFloat(b.open);
           if (num1 < num2) {
             return 1;
           }
@@ -736,7 +740,14 @@ const TableComponent = ({isdashboardScreenerSuccess, isScreenerSaveData, watchli
     setSymbolId(symbol_id);
     setShowPriceDialog(true);
   };
-
+  const handleonChange = (txt, value_type) => {
+    dispatch(
+      setSelectedFilters({
+        value: txt,
+        filter_type: value_type,
+      }),
+    );
+  };
   const Getdropdown = ({
     oper_type,
     oper_value,
@@ -782,25 +793,41 @@ const TableComponent = ({isdashboardScreenerSuccess, isScreenerSaveData, watchli
                 alignSelf: 'center',
                 padding: 5,
               }}
-              keyboardType="numeric"
+              // keyboardType="numeric"
               placeholderTextColor="black"
               value={input_value}
-              onChangeText={txt => {
-                dispatch(
-                  setSelectedFilters({
-                    value: txt,
-                    filter_type: value_type,
-                  }),
-                );
-              }}
+              onChangeText={txt => handleonChange(txt, value_type)}
+              maxLength={4}
             />
           </TouchableOpacity>
           <View style={{marginLeft: 10}}>
             <TouchableOpacity onPress={() => incrementCounter(value_type, input_value)}>
-              <Text style={{color: 'black', fontWeight: '500'}}>+</Text>
+              <Text
+                style={{
+                  color: 'black',
+                  fontWeight: '500',
+                  backgroundColor: 'lightgray',
+                  paddingHorizontal: 5,
+                  fontSize: 15,
+                  textAlign: 'center',
+                }}>
+                +
+              </Text>
             </TouchableOpacity>
-            <TouchableOpacity onPress={() => decrementCounter(value_type, input_value)}>
-              <Text style={{color: 'black', fontWeight: '500'}}>-</Text>
+            <TouchableOpacity
+              style={{marginTop: 3}}
+              onPress={() => decrementCounter(value_type, input_value)}>
+              <Text
+                style={{
+                  color: 'black',
+                  fontWeight: '500',
+                  backgroundColor: 'lightgray',
+                  padding: 2,
+                  fontSize: 15,
+                  textAlign: 'center',
+                }}>
+                -
+              </Text>
             </TouchableOpacity>
           </View>
         </View>
@@ -1200,34 +1227,6 @@ const TableComponent = ({isdashboardScreenerSuccess, isScreenerSaveData, watchli
     }
   }, [isPrevData, prevSearchTerm]);
 
-  // const getWatchList = async () => {
-  //   //use to show all the listing
-  //   let userid = await AsyncStorage.getItem('userId');
-  //   if (userid) {
-  //     dispatch(getWatchlist({userid: userid}));
-  //   }
-  // };
-  // useEffect(() => {
-  //   // call the function show all the watchlist
-  //   getWatchList();
-  // }, []);
-
-  // const getWatchListTable = async () => {
-  //   // user to show the total stocks table insinde the
-  //   const userid = await AsyncStorage.getItem('userId');
-  //   if (userid) {
-  //     dispatch(
-  //       getWatchlistTable({
-  //         watchlist_id: watchlist_id,
-  //         userid: userid,
-  //       }),
-  //     );
-  //   }
-  // };
-  // useEffect(() => {
-  //   getWatchListTable();
-  // }, []);
-
   const handleSearch = text => {
     setSearchTerm(text);
   };
@@ -1257,9 +1256,10 @@ const TableComponent = ({isdashboardScreenerSuccess, isScreenerSaveData, watchli
     //use for open chart
     Linking.openURL(`https://in.tradingview.com/chart/dCBY5vIm/?symbol=${symbol}`);
   };
-  const handleWatchlistBox = async (symbol: any, symbol_id: number) => {
+  const handleWatchlistBox = async (symbol: any, symbol_id: number,added_in_watchlist:boolean) => {
     setSymbol_name(symbol);
     setShowWatchlist(true);
+    setShowContent(added_in_watchlist)
   };
   const onCancleWatchlist = () => {
     setShowWatchlist(false);
@@ -1378,7 +1378,7 @@ const TableComponent = ({isdashboardScreenerSuccess, isScreenerSaveData, watchli
                                 {added_in_watchlist ? ( /// use for watchlist
                                   <TouchableWithoutFeedback
                                     onPress={() => {
-                                      handleWatchlistBox(symbol, symbol_id);
+                                      handleWatchlistBox(symbol, symbol_id,added_in_watchlist);
                                     }}>
                                     <Image //watchlist icon
                                       alt=""
@@ -1825,6 +1825,7 @@ const TableComponent = ({isdashboardScreenerSuccess, isScreenerSaveData, watchli
           symbol_name={symbol_name}
           updateWatchlistTable={updateWatchlist}
           updateWatchlistRemove={updateWatchlistRemove}
+          showContent={showContent}
         />
       ) : null}
     </View>

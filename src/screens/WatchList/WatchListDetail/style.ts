@@ -9,7 +9,7 @@ const styles = StyleSheet.create({
     marginHorizontal: 30,
     marginTop: 40,
     backgroundColor: '#fff',
-    flex:1,
+    flex: 1,
   },
   button: {
     backgroundColor: '#007BFF',
@@ -55,20 +55,20 @@ const styles = StyleSheet.create({
     width: '80%',
     fontWeight: '500',
     fontSize: 25,
-    color:'#000'
+    color: '#000',
   },
   count: {
     margin: 5,
     fontSize: 20,
-    color:'#000'
+    color: '#000',
   },
   description: {
     fontSize: 20,
-    color:'#000',
+    color: '#000',
   },
   alertType: {
     fontSize: 15,
-    color:'#000'
+    color: '#000',
   },
   buttonsContainer: {
     flexDirection: 'row',
@@ -77,22 +77,21 @@ const styles = StyleSheet.create({
   },
   editButton: {
     backgroundColor: '#007BFF',
-    paddingHorizontal: 20,
-    paddingVertical: 8,
+    paddingHorizontal: 10,
     borderRadius: 5,
+    justifyContent: 'center',
   },
   deleteButton: {
     backgroundColor: '#FF3B30',
-    paddingHorizontal: 20,
-    paddingVertical: 8,
+    paddingHorizontal: 10,
     borderRadius: 5,
+    justifyContent: 'center',
   },
   alertButton: {
     backgroundColor: '#34C759',
-    paddingHorizontal: 20,
-    paddingVertical: 8,
+    paddingHorizontal: 10,
     borderRadius: 5,
-    marginHorizontal: 7,
+    justifyContent: 'center',
   },
   buttonText: {
     color: '#fff',

@@ -135,7 +135,7 @@ export const stockTable = {
       col: 'fiftytwo_week_low',
     },
   ],
-  widthArr: [120, 80, 120, 140, 120, 140, 140, 120, 200, 200, 150, 80, 80, 80, 150, 150],
+  widthArr: [120, 80, 120, 140, 120, 140, 140, 120, 200, 200, 150, 80, 80, 80, 190, 190],
 };
 
 export function formatDate(date: string): string {

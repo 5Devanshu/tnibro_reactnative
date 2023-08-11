@@ -9,7 +9,7 @@ const initialState = {
   isdeleteWatchlistSuccess: '',
   isdeleteWatchlistError: '',
   isloading: false,
-  tableloading:false,
+  tableloading: false,
   isaddWatchlistSuccess: '',
   isaddWatchlistError: '',
   iseditWatchListSuccess: '',
@@ -20,6 +20,7 @@ const initialState = {
   isDataFailure: '',
   noTabClickData: false,
   ///
+  isSymbolloader: false,
   isSymbolListSuccess: '',
   isSymbolListError: '',
   //
@@ -28,6 +29,8 @@ const initialState = {
   //
   isdeleteSymbolSuccess: '',
   isdeleteSymbolError: '',
+  isAlertWatchListSuccess: '',
+  isAlertWatchListError: '',
 };
 
 const totalWatchlistSlice = createSlice({
@@ -121,17 +124,17 @@ const totalWatchlistSlice = createSlice({
     },
     //use to show the total list of symbol to add in watchlist folder
     getSymbolList(state, action) {
-      state.isloader = true;
+      state.isSymbolloader = true;
       state.isSymbolListSuccess = '';
       state.isSymbolListError = '';
     },
     getSymbolListSuccess(state, action) {
-      state.isloader = false;
+      state.isSymbolloader = false;
       state.isSymbolListSuccess = action?.payload;
       state.isSymbolListError = '';
     },
     getSymbolListFailure(state, action) {
-      state.isloader = false;
+      state.isSymbolloader = false;
       state.isSymbolListSuccess = '';
       state.isSymbolListError = action?.payload;
     },
@@ -168,6 +171,22 @@ const totalWatchlistSlice = createSlice({
       state.isdeleteSymbolSuccess = '';
       state.isdeleteSymbolError = action?.payload;
     },
+    /// add / Remove Alert in watchlist
+    addAlertWatchList(state, action) {
+      state.isloading = true;
+      state.isAlertWatchListSuccess = '';
+      state.isAlertWatchListError = '';
+    },
+    addAlertWatchListSuccess(state, action) {
+      state.isloading = false;
+      state.isAlertWatchListSuccess = action?.payload;
+      state.isAlertWatchListError = '';
+    },
+    addAlertWatchListFailure(state, action) {
+      state.isloading = false;
+      state.isAlertWatchListSuccess = '';
+      state.isAlertWatchListError = action?.payload?.data;
+    },
   },
 });
 
@@ -196,6 +215,9 @@ export const {
   deleteSymbol,
   deleteSymbolSuccess,
   deleteSymbolFailure,
+  addAlertWatchList,
+  addAlertWatchListSuccess,
+  addAlertWatchListFailure,
 } = totalWatchlistSlice.actions;
 
 export default totalWatchlistSlice.reducer;

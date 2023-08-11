@@ -79,8 +79,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
   ///open watchlist
   const [showWatchlist, setShowWatchlist] = useState<boolean>(false);
   const [symbol_name, setSymbol_name] = useState<number>();
-  const [showContent,setShowContent]=useState<boolean>(); // use to show the remove from watchlist box
-
+  const [showContent, setShowContent] = useState<boolean>(); // use to show the remove from watchlist box
   /////
   const [tableStocksData, setTableStockeData] = useState(isdashboardScreenerSuccess);
   // console.log('tableStocks', tableStocksData);
@@ -578,7 +577,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
         });
       } else {
         temp.sort(function (a, b) {
-          const num1 = parseFloat(a.open); ///parsefloat use for string data type 
+          const num1 = parseFloat(a.open); ///parsefloat use for string data type
           const num2 = parseFloat(b.open);
           if (num1 < num2) {
             return 1;
@@ -1256,10 +1255,14 @@ const TableComponent: React.FC<TableComponentProps> = ({
     //use for open chart
     Linking.openURL(`https://in.tradingview.com/chart/dCBY5vIm/?symbol=${symbol}`);
   };
-  const handleWatchlistBox = async (symbol: any, symbol_id: number,added_in_watchlist:boolean) => {
+  const handleWatchlistBox = async (
+    symbol: any,
+    symbol_id: number,
+    added_in_watchlist: boolean,
+  ) => {
     setSymbol_name(symbol);
     setShowWatchlist(true);
-    setShowContent(added_in_watchlist)
+    setShowContent(added_in_watchlist); // use to show he remove from watchlist
   };
   const onCancleWatchlist = () => {
     setShowWatchlist(false);
@@ -1378,7 +1381,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                 {added_in_watchlist ? ( /// use for watchlist
                                   <TouchableWithoutFeedback
                                     onPress={() => {
-                                      handleWatchlistBox(symbol, symbol_id,added_in_watchlist);
+                                      handleWatchlistBox(symbol, symbol_id, added_in_watchlist);
                                     }}>
                                     <Image //watchlist icon
                                       alt=""
@@ -1398,7 +1401,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                 ) : (
                                   <TouchableWithoutFeedback
                                     onPress={() => {
-                                      handleWatchlistBox(symbol, symbol_id);
+                                      handleWatchlistBox(symbol, symbol_id, added_in_watchlist);
                                     }}>
                                     <Image //watchlist icon
                                       alt=""

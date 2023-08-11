@@ -1,8 +1,8 @@
-import IMAGES from '../../../Constants/enums/ImagesEnum';
-import React, {useCallback, useEffect, useState} from 'react';
+import React, {useCallback, useEffect, useState, useRef} from 'react';
 import {Image, TouchableOpacity, Text, View, FlatList, RefreshControl} from 'react-native';
 import WatchListModal from './WatchlistModal';
 import styles from './style';
+import IMAGES from '../../../Constants/enums/ImagesEnum';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {useDispatch, useSelector} from 'react-redux';
 import {
@@ -12,6 +12,10 @@ import {
   editWatchList,
 } from '../../../apis/Onboarding/watchlistSlice';
 import {StatusBar} from 'react-native';
+import AlertModalPopup from './AlertModal';
+import CustomToast from '../../../utils/Toast';
+import {ActivityIndicator} from 'react-native';
+import {CONSTANT_TEXT} from '../../../Constants/enums/constantText';
 
 interface WatchListProps {
   navigation: any;
@@ -21,19 +25,32 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
 
   const watchListData = useSelector(state => state.totalWatchlist);
   const {
-    isWatchlistSuccess,
-    isWatchlistError,
     isloader,
+    isWatchlistSuccess,
     isdeleteWatchlistSuccess,
     isaddWatchlistSuccess,
     iseditWatchListSuccess,
+    isAlertWatchListError,
+    isAlertWatchListSuccess,
   } = watchListData;
+
+  const errorMsg = isAlertWatchListError?.response; ///use to show tost msg error
+  const [watchlistData, setWatchListData] = useState();
   const [modalVisible, setModalVisible] = useState(false);
   const [editModalVisible, setEditModalVisible] = useState(false);
   const [watchlistId, setWatchListId] = useState<number>();
-  const [watchlistname, setWatchlistName] = useState<string>('');
-  const [watchlistDecs, setWatchlistDecs] = useState<string>('');
   const [refreshing, setRefreshing] = useState(false);
+  const [alertVisible, setAlertVisible] = useState<boolean>(false);
+  const [alertWatchlistId, setAlertID] = useState<number>();
+  const [alertName, setAlertName] = useState<string>('');
+  const [alerStatus, setAlertStatus] = useState({Buy_Alert: null, Sell_Alert: null});
+
+  React.useEffect(() => {
+    if (isWatchlistSuccess) {
+      // use to set the all watchlist in state
+      setWatchListData(isWatchlistSuccess?.response);
+    }
+  }, [isWatchlistSuccess]);
 
   const handleOpenModal = () => {
     setModalVisible(true);
@@ -57,7 +74,13 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
   };
   const handleSaveWatchList = async (title, Description) => {
     const userid = await AsyncStorage.getItem('userId');
-    dispatch(addWatchList({description: Description, name: title, userid: userid}));
+    dispatch(
+      addWatchList({
+        description: Description,
+        name: title,
+        userid: userid,
+      }),
+    );
     console.log(title, Description);
   };
   const getWatchList = async () => {
@@ -91,6 +114,12 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
       updateWatchlist();
     }
   }, [isdeleteWatchlistSuccess]);
+  useEffect(() => {
+    /// when we add or remove any alert the use to show the updated watchlist folder
+    if (isAlertWatchListSuccess) {
+      updateWatchlist();
+    }
+  }, [isAlertWatchListSuccess]);
 
   const handleDelete = async (id: number) => {
     const userid = await AsyncStorage.getItem('userId');
@@ -109,46 +138,91 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
       updateWatchlist();
     }
   }, [iseditWatchListSuccess]);
+  const handleAlert = (id: number, name: string, sell, buy) => {
+    setAlertVisible(true);
+    setAlertID(id);
+    setAlertName(name);
+    setAlertStatus({Buy_Alert: buy, Sell_Alert: sell});
+  };
+  const closeAlertModal = () => {
+    setAlertVisible(false);
+  };
+
   const WatchListUI = (props: any) => {
     const {item} = props;
     return (
-      <TouchableOpacity
-        style={styles.container}
-        onPress={() =>
-          navigation.navigate('WatchListTable', {
-            watchlist_id: item?.id,
-            name: item?.name,
-            description: item?.description,
-          })
-        }>
-        <View style={styles.header}>
-          <Text style={styles.watchListName}>{item?.name}</Text>
-          <Text style={styles.count}>{item?.symbol.length}</Text>
-        </View>
-        <Text style={styles.description}>{item?.description}</Text>
-        <Text style={styles.alertType}>Alert Type:</Text>
-        <View style={styles.buttonsContainer}>
-          <TouchableOpacity
-            style={styles.editButton}
-            onPress={() => {
-              handleEdit(item?.id);
-            }}>
-            <Text style={styles.buttonText}>Edit</Text>
-          </TouchableOpacity>
-          <TouchableOpacity style={styles.alertButton}>
-            <Text style={styles.buttonText}>Add/Remove{'\n'}Alert</Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={styles.deleteButton}
-            onPress={() => {
-              handleDelete(item?.id);
-            }}>
-            <Text style={styles.buttonText}>Delete</Text>
-          </TouchableOpacity>
-        </View>
-      </TouchableOpacity>
+      <>
+        <TouchableOpacity
+          style={styles.container}
+          onPress={() =>
+            navigation.navigate('WatchListTable', {
+              watchlist_id: item?.id,
+              name: item?.name,
+              description: item?.description,
+            })
+          }>
+          <View style={styles.header}>
+            <Text style={styles.watchListName}>{item?.name}</Text>
+            <Text style={styles.count}>{item?.symbol.length}</Text>
+          </View>
+          <View style={{flexDirection: 'row'}}>
+            <Text
+              style={[
+                styles.alertType,
+                {
+                  color: item?.buy_alert === true ? 'black' : 'gray',
+                  fontWeight: item?.buy_alert === true ? '700' : undefined,
+                },
+              ]}>
+              Buy{item?.buy_alert === true ? '🟢' : ''}
+              {'  '}
+            </Text>
+            <Text
+              style={[
+                styles.alertType,
+                {
+                  color: item?.sell_alert === true ? 'black' : 'gray',
+                  fontWeight: item?.sell_alert === true ? '700' : undefined,
+                },
+              ]}>
+              Sell{item?.sell_alert === true ? '🟢' : '  '}
+            </Text>
+          </View>
+          <Text style={styles.description}>{item?.description}</Text>
+
+          <View style={styles.buttonsContainer}>
+            <TouchableOpacity
+              style={styles.editButton}
+              onPress={() => {
+                handleEdit(item?.id);
+              }}>
+              <Text style={styles.buttonText}>Edit</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={styles.alertButton}
+              onPress={() => {
+                handleAlert(item?.id, item?.name, item?.sell_alert, item?.buy_alert);
+              }}
+              // onPress={showToast}
+            >
+              <Text style={styles.buttonText}>Add/Remove{'\n'}Alert</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={styles.deleteButton}
+              onPress={() => {
+                handleDelete(item?.id);
+              }}>
+              <Text style={styles.buttonText}>Delete</Text>
+            </TouchableOpacity>
+          </View>
+        </TouchableOpacity>
+      </>
     );
   };
+  // const handleToastButtonClick = async () => {
+  //   // CustomToast("success", 'This is a success message');
+  //   CustomToast({type: 'success', message: 'This is a success message'});
+  // };
   const Header = () => {
     return (
       <>
@@ -168,29 +242,51 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
           </Text>
           {isWatchlistSuccess?.response == 0 && <Text>No Watchlist Present</Text>}
         </View>
+        {/* <Button title="Show Toast" onPress={handleToastButtonClick} /> */}
       </>
     );
   };
   return (
     <View style={styles.scrollView}>
       <StatusBar backgroundColor="white" barStyle="dark-content" />
-      <View style={styles.keyboardAvoidingView}>
-        <FlatList
-          showsHorizontalScrollIndicator={false}
-          data={isWatchlistSuccess?.response}
-          renderItem={({item}) => <WatchListUI item={item} />}
-          keyExtractor={item => item.id}
-          ListHeaderComponent={<Header />}
-          refreshControl={
-            <RefreshControl
-              refreshing={refreshing}
-              onRefresh={onRefresh}
-              tintColor="#000"
-              colors={['#000']}
-            />
-          }
-        />
-      </View>
+      {isloader ? (
+        <View style={{flex: 1, alignItems: 'center', justifyContent: 'center'}}>
+          <ActivityIndicator size={CONSTANT_TEXT.LARGE} color="blue" />
+        </View>
+      ) : (
+        <View style={styles.keyboardAvoidingView}>
+          {/* <Toast
+          ref={ref => Toast.setRef(ref)}
+          config={{
+            success: ({text1, props, ...rest}) => (
+              <View style={{height: 60, width: '100%', backgroundColor: 'green'}}>
+                <Text>{text1}</Text>
+              </View>
+            ),
+            error: ({text1, props, ...rest}) => (
+              <View style={{height: 60, width: '100%', backgroundColor: 'red'}}>
+                <Text>{text1}</Text>
+              </View>
+            ),
+          }}
+        /> */}
+          <FlatList
+            showsHorizontalScrollIndicator={false}
+            data={watchlistData}
+            renderItem={({item}) => <WatchListUI item={item} />}
+            keyExtractor={item => item.id}
+            ListHeaderComponent={<Header />}
+            refreshControl={
+              <RefreshControl
+                refreshing={refreshing}
+                onRefresh={onRefresh}
+                tintColor="#000"
+                colors={['#000']}
+              />
+            }
+          />
+        </View>
+      )}
       <WatchListModal //creat new modal
         isVisible={modalVisible}
         onClose={handleCloseModal}
@@ -200,6 +296,13 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
         isVisible={editModalVisible}
         onClose={closeEditModal}
         onSave={handleEditWatchList}
+      />
+      <AlertModalPopup //add or remove alert
+        isVisible={alertVisible}
+        onClose={closeAlertModal}
+        alertWatchlistId={alertWatchlistId}
+        alertName={alertName}
+        alerStatus={alerStatus}
       />
     </View>
   );

@@ -83,7 +83,7 @@ import {
   getSearchFailure,
   postSearchDetail,
   postSearchDetailSuccess,
-  postSearchDetailFailure
+  postSearchDetailFailure,
 } from './SearchSlice';
 import {
   getWatchlist,
@@ -110,6 +110,9 @@ import {
   deleteSymbol,
   deleteSymbolSuccess,
   deleteSymbolFailure,
+  addAlertWatchList,
+  addAlertWatchListSuccess,
+  addAlertWatchListFailure,
 } from './watchlistSlice';
 
 function UserException(message) {
@@ -475,15 +478,26 @@ function* deleteSymbolApi(action) {
   let userid = action.payload.userid;
   try {
     const response = yield call(() =>
-      patchRequestAuth(`watchlist/userwatchlist?watchlist_id=${id}&remove=true&userid=${userid}`, action.payload),
+      patchRequestAuth(
+        `watchlist/userwatchlist?watchlist_id=${id}&remove=true&userid=${userid}`,
+        action.payload,
+      ),
     );
-    console.log('RESPONSE_deleteSymbolApi------', response);
-
     yield put(deleteSymbolSuccess(response.data));
   } catch (error) {
-    console.log('ERRORR:deleteSymbolApi', error);
-
     yield put(deleteSymbolFailure(error.response));
+  }
+}
+function* addAlertWatchListApi(action) {
+  //add /Remove aler in watchlist folder
+  let id = action.payload.watchlist_id;
+  try {
+    const response = yield call(() =>
+      postRequestAuth(`watchlist/bulk_alert?watchlist_id=${id}`, action.payload),
+    );
+    yield put(addAlertWatchListSuccess(response.data));
+  } catch (error) {
+    yield put(addAlertWatchListFailure(error.response));
   }
 }
 
@@ -519,6 +533,7 @@ export default function* rootSaga() {
     takeLatest(getWatchlistTable, getWatchlistTableApi),
     takeLatest(getSymbolList, getSymbolListApi),
     takeLatest(symboleAddedWatchList, symboleWatchListApi),
-    takeLatest(deleteSymbol,deleteSymbolApi),
+    takeLatest(deleteSymbol, deleteSymbolApi),
+    takeLatest(addAlertWatchList, addAlertWatchListApi),
   ]);
 }

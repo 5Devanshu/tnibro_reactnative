@@ -63,7 +63,7 @@ const styles = StyleSheet.create({
     color: '#000',
   },
   description: {
-    fontSize: 20,
+    fontSize: 18,
     color: '#000',
   },
   alertType: {

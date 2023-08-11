@@ -8,4 +8,8 @@ export enum COLORS {
   red = '#FF0000',
   Binance_green = '#03A66D',
   Binance_red = '#CF304A',
+  B1 = 'rgb(252,232,230)',
+  B2 = 'rgb(57,195,79)',
+  B3 = 'rgb(216,48,37)',
+  B4 = 'rgb(218,244,222)',
 }

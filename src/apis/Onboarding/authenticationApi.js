@@ -203,6 +203,7 @@ function* countriesListApi(action) {
 // }
 
 function* fcmUploadApi(action) {
+  console.log('ACTION_FCMMM', action);
   let id = action.payload.userid;
   let notify_token = action.payload.notify_token;
   let device_name = action.payload.device_name;

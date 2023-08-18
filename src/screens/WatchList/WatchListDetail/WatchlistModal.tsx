@@ -7,6 +7,8 @@ import {
   TextInput,
   StyleSheet,
   TouchableOpacity,
+  Platform,
+  ScrollView,
 } from 'react-native';
 interface WatchListModalProps {
   isVisible: boolean;
@@ -16,6 +18,7 @@ interface WatchListModalProps {
 const WatchListModal = ({isVisible, onClose, onSave}) => {
   const [inputValue, setInputValue] = useState('');
   const [descriptionValue, setDescriptionValue] = useState('');
+  const [characterCount, setCharacterCount] = useState(0);
 
   const handleInputChange = (txt: string) => {
     setInputValue(txt);
@@ -27,13 +30,23 @@ const WatchListModal = ({isVisible, onClose, onSave}) => {
     onClose();
   };
   const handleDescriptionChange = (txt: string) => {
-    setDescriptionValue(txt);
+    if (txt.length <= 200) {
+      setDescriptionValue(txt);
+      setCharacterCount(txt.length);
+    }
   };
 
   return (
-    <Modal visible={isVisible} transparent animationType="slide">
-      <View style={styles.modalContainer}>
-        <KeyboardAvoidingView behavior="padding" style={styles.keyboardAvoidingView}>
+    <Modal visible={isVisible} transparent={true} animationType="none">
+      <KeyboardAvoidingView
+        style={styles.modalContainer}
+        behavior={Platform.OS === 'ios' ? '' : ''}
+        enabled
+        keyboardVerticalOffset={Platform.OS === 'ios' ? 30 : 30}>
+        <ScrollView
+          style={{flex: 1, alignContent: 'center', width: '100%'}}
+          keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}>
           <View style={styles.modalContent}>
             <Text style={styles.modalTitle}>Create New WatchList</Text>
             <Text style={styles.label}>Name</Text>
@@ -51,6 +64,9 @@ const WatchListModal = ({isVisible, onClose, onSave}) => {
               value={descriptionValue}
               onChangeText={handleDescriptionChange}
             />
+            <Text style={{alignSelf: 'flex-end', color: 'black', marginBottom: 15}}>
+              {characterCount} / 200
+            </Text>
             <View style={styles.buttonsContainer}>
               <TouchableOpacity style={[styles.button, styles.saveButton]} onPress={handleSave}>
                 <Text style={styles.buttonText}>Save</Text>
@@ -60,28 +76,26 @@ const WatchListModal = ({isVisible, onClose, onSave}) => {
               </TouchableOpacity>
             </View>
           </View>
-        </KeyboardAvoidingView>
-      </View>
+        </ScrollView>
+      </KeyboardAvoidingView>
     </Modal>
   );
 };
 const styles = StyleSheet.create({
   modalContainer: {
     flex: 1,
-    justifyContent: 'flex-end',
+    justifyContent: 'center',
+    alignItems: 'center',
+    width: '100%',
     backgroundColor: 'rgba(0, 0, 0, 0.5)',
-  },
-  keyboardAvoidingView: {
-    backgroundColor: 'transparent',
-    height: '90%',
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
   },
   modalContent: {
     backgroundColor: '#F6EEE0',
     borderRadius: 20,
     padding: 20,
-    height: '100%',
+    width: '100%',
+    flex: 1,
+    marginTop: 100,
   },
   modalTitle: {
     fontSize: 18,
@@ -111,7 +125,6 @@ const styles = StyleSheet.create({
     borderRadius: 5,
     padding: 10,
     height: 100,
-    marginBottom: 15,
     fontSize: 18,
     color: '#333',
     textAlignVertical: 'top', // Vertical alignment of text in TextInput

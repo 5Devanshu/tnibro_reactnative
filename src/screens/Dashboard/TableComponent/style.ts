@@ -33,7 +33,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'white',
   },
   blankCell: {
-    height: 75,
+    height: 66,  ///// symbol height
     // height: 57,
     backgroundColor: '#CCCCCC',
     borderBottomColor: borderColor,

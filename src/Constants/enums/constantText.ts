@@ -39,5 +39,5 @@ export enum CONSTANT_TEXT {
   DAYS_AGO = ' days ago',
   DAY_AGO = ' day ago',
   BLANK_FIELD = '---',
-
+  DELETE = 'Delete',
 }

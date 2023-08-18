@@ -24,7 +24,7 @@ const styles = StyleSheet.create({
     shadowRadius: 2,
     elevation: 3,
   },
-  buttonText_2: {
+  buttonText_2: {  //no use
     color: '#fff',
     fontSize: 20,
     fontWeight: '500',

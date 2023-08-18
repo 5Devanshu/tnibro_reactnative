@@ -1,10 +1,12 @@
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {View, Text, StyleSheet, Modal, TouchableOpacity, Image, Button} from 'react-native';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
 import DropDownElement from '../../../screens/Dashboard/DropDownElement';
 import {useDispatch, useSelector} from 'react-redux';
 import {addAlertWatchList} from '../../../apis/Onboarding/watchlistSlice';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import DeviceInfo from 'react-native-device-info';
+import {uploadFcmToken} from '../../../apis/Onboarding/authenticationSlice';
 
 const AlertModal = (props: any) => {
   const {isVisible, onClose, alertWatchlistId, alertName, alerStatus} = props;
@@ -17,6 +19,11 @@ const AlertModal = (props: any) => {
   const [alertType, setAlertType] = useState<string>();
   const [alertInterval, setAlertInterval] = useState<string>();
   const [buttonDisable, setButtonDisable] = useState(true);
+  const [deviceDetail, setDeviceDetail] = useState({
+    getUniqueId: '',
+    getDeviceName: '',
+    getDeviceType: '',
+  });
 
   const AlertInterval = [
     {index: '1', label: '1-Min', value: '1-min'},
@@ -31,17 +38,43 @@ const AlertModal = (props: any) => {
     {id: 0, value: 'Buy Alert', label: 'Buy Alert'},
     {id: 1, value: 'Sell Alert', label: 'Sell Alert'},
   ];
+  const getDeviceInfo = async () => {
+    const UniqueId = await DeviceInfo.getUniqueId();
+    const deviceName = await DeviceInfo.getDeviceName();
+    const DeviceType = await DeviceInfo.getDeviceType();
+    setDeviceDetail({
+      getUniqueId: UniqueId,
+      getDeviceName: deviceName,
+      getDeviceType: DeviceType,
+    });
+  };
+  useEffect(() => {
+    getDeviceInfo();
+  }, []);
   const handleSetAlert = async () => {
     const userid = await AsyncStorage.getItem('userId');
-    dispatch(
-      addAlertWatchList({
-        watchlist_id: alertWatchlistId,
-        alert_request_type: 'add',
-        alert_type: alertType,
-        timeframe: alertInterval,
-        userid: userid,
-      }),
-    );
+    let oneSignal_userId = await AsyncStorage.getItem('oneSignal_userId');
+    if (userid && oneSignal_userId) {
+      console.log('userid', userid, 'oneSignal_userId', oneSignal_userId);
+      dispatch(
+        uploadFcmToken({
+          userid: userid,
+          notify_token: oneSignal_userId,
+          device_name: deviceDetail.getDeviceName,
+          device_type: deviceDetail.getDeviceType,
+          device_id: deviceDetail.getUniqueId,
+        }),
+      );
+      dispatch(
+        addAlertWatchList({
+          watchlist_id: alertWatchlistId,
+          alert_request_type: 'add',
+          alert_type: alertType,
+          timeframe: alertInterval,
+          userid: userid,
+        }),
+      );
+    }
     setButtonDisable(false);
     if (!buttonDisable) {
       onClose();

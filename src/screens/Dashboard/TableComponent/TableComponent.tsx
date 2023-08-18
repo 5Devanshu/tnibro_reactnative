@@ -30,12 +30,18 @@ import {
   tableHeaders,
   stockTable,
   formatDate,
+  Suggestiondata,
 } from './utils';
 import {setSelectedFilters} from '../../../apis/Onboarding/selectedFiltersSlice';
 import WatchlistPopup from '../../../Components/WatchlistModal/WatchlistModal';
+import CustomModal from './HeaderModalDetail';
 interface TableComponentProps {
   isdashboardScreenerSuccess: any;
   isScreenerSaveData: any; // You should replace 'any' with the actual type for this prop
+}
+interface SuggestionData {
+  address: string;
+  link: string;
 }
 const TableComponent: React.FC<TableComponentProps> = ({
   isdashboardScreenerSuccess,
@@ -82,6 +88,8 @@ const TableComponent: React.FC<TableComponentProps> = ({
   const [showContent, setShowContent] = useState<boolean>(); // use to show the remove from watchlist box
   /////
   const [tableStocksData, setTableStockeData] = useState(isdashboardScreenerSuccess);
+  const [headermodalVisible, setHeaderModalVisible] = useState<boolean>(false);
+  const [headerIcon, setHeaderIcon] = useState<SuggestionData | null>(null);
   // console.log('tableStocks', tableStocksData);
   ///// for filter all dropdown data state
   useEffect(() => {
@@ -1267,6 +1275,14 @@ const TableComponent: React.FC<TableComponentProps> = ({
   const onCancleWatchlist = () => {
     setShowWatchlist(false);
   };
+  const handleSuggestion = (index: number) => {
+    setHeaderIcon(Suggestiondata[index]);
+    setHeaderModalVisible(true);
+  };
+  const closeModal = () => {
+    setHeaderModalVisible(false);
+    setHeaderIcon(null);
+  };
   return (
     <View style={styles.container}>
       {/* Left Column */}
@@ -1480,6 +1496,15 @@ const TableComponent: React.FC<TableComponentProps> = ({
                               },
                             ]}>
                             <View style={{flexDirection: 'row'}}>
+                              <TouchableOpacity //question mark tooltip Icon
+                                onPress={() => {
+                                  handleSuggestion(index);
+                                }}>
+                                <Image
+                                  source={item.icon}
+                                  style={{height: 18, width: 15, marginHorizontal: 3}}
+                                />
+                              </TouchableOpacity>
                               <Text
                                 style={[
                                   styles.text,
@@ -1830,6 +1855,9 @@ const TableComponent: React.FC<TableComponentProps> = ({
           updateWatchlistRemove={updateWatchlistRemove}
           showContent={showContent}
         />
+      ) : null}
+      {headermodalVisible ? (
+        <CustomModal visible={headermodalVisible} data={headerIcon} closeModal={closeModal} />
       ) : null}
     </View>
   );

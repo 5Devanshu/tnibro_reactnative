@@ -13,9 +13,9 @@ import {
 } from '../../../apis/Onboarding/watchlistSlice';
 import {StatusBar} from 'react-native';
 import AlertModalPopup from './AlertModal';
-import CustomToast from '../../../utils/Toast';
 import {ActivityIndicator} from 'react-native';
 import {CONSTANT_TEXT} from '../../../Constants/enums/constantText';
+import {useIsFocused} from '@react-navigation/native';
 
 interface WatchListProps {
   navigation: any;
@@ -32,6 +32,8 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
     iseditWatchListSuccess,
     isAlertWatchListError,
     isAlertWatchListSuccess,
+    isSymbolSuccess, //when user add symbol
+    isdeleteSymbolSuccess, // when user delete symbol
   } = watchListData;
 
   const errorMsg = isAlertWatchListError?.response; ///use to show tost msg error
@@ -44,7 +46,7 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
   const [alertWatchlistId, setAlertID] = useState<number>();
   const [alertName, setAlertName] = useState<string>('');
   const [alerStatus, setAlertStatus] = useState({Buy_Alert: null, Sell_Alert: null});
-
+  const isFocused = useIsFocused();
   React.useEffect(() => {
     if (isWatchlistSuccess) {
       // use to set the all watchlist in state
@@ -55,7 +57,7 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
   const handleOpenModal = () => {
     setModalVisible(true);
   };
-
+  
   const onRefresh = useCallback(() => {
     ///onrefresh show the updated watchlist
     setRefreshing(true);
@@ -92,8 +94,8 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
   };
   useEffect(() => {
     // call the function show all the watchlist
-    getWatchList();
-  }, []);
+    if (isFocused) getWatchList();
+  }, [isFocused]);
 
   const updateWatchlist = async () => {
     //when user delete || edit || add  the watchlist to show updated list
@@ -114,6 +116,19 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
       updateWatchlist();
     }
   }, [isdeleteWatchlistSuccess]);
+  // useEffect(() => {
+  //   //when use delete the list from the screen the update the list and show the updates watchlist
+  //   if (isSymbolSuccess) {
+  //     updateWatchlist();
+  //   }
+  // }, [isSymbolSuccess]);
+
+  // useEffect(() => {
+  //   //when use delete the list from the screen the update the list and show the updates watchlist
+  //   if (isdeleteSymbolSuccess) {
+  //     updateWatchlist();
+  //   }
+  // }, [isdeleteSymbolSuccess]);
   useEffect(() => {
     /// when we add or remove any alert the use to show the updated watchlist folder
     if (isAlertWatchListSuccess) {
@@ -212,7 +227,7 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
               onPress={() => {
                 handleDelete(item?.id);
               }}>
-              <Text style={styles.buttonText}>Delete</Text>
+              <Text style={styles.buttonText}>{CONSTANT_TEXT.DELETE}</Text>
             </TouchableOpacity>
           </View>
         </TouchableOpacity>

@@ -325,13 +325,13 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
               </Text>
               <Text style={{color: COLORS.Black, marginLeft: 15}}>
                 {parsedObject1?.volume}
-              </Text>
+                </Text>
               <Text
                 style={{
                   color:
-                  parsedObject1?.volume_pcnt >= 0
-                      ? COLORS.Binance_green
-                      : COLORS.Binance_red,
+                    parsedObject1?.volume_pcnt >= 0
+                    ? COLORS.Binance_green
+                    : COLORS.Binance_red,
                   marginLeft: 15,
                 }}>
                 {parsedObject1?.volume_pcnt}
@@ -491,11 +491,11 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
               </Text>
               <Text style={{color: COLORS.Black, marginLeft: 15}}>{parsedObject3?.year_high}</Text>
               <Text style={{color: COLORS.Black, marginLeft: 15}}>
-              {parsedObject3?.year_high_gap_pcnt}
-            </Text>
-            <Text style={{color: COLORS.Black, marginLeft: 15}}>
-             {parsedObject3?.year_high_day_ago}
-            </Text>
+                {parsedObject3?.year_high_gap_pcnt}
+              </Text>
+              <Text style={{color: COLORS.Black, marginLeft: 15}}>
+                {parsedObject3?.year_high_day_ago}
+              </Text>
             </View>
             <View //52 WEEKS LOW
               style={{
@@ -523,7 +523,6 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
             alignItems: 'center',
             justifyContent: 'center',
             //flex: 1,
-            //  backgroundColor: 'red',
             height: '100%',
           }}>
           <Text style={{color: 'black', fontSize: 25, fontWeight: '500'}}>No results found.</Text>

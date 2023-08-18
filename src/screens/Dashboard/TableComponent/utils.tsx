@@ -73,71 +73,128 @@ export const stockTable = {
     {
       label: '',
       col: 'All',
+      icon: require('../../../assets/images/question.png'),
     },
     {
       label: 'High/low \n %gain',
       col: 'hi_low_gain_pct',
+      icon: require('../../../assets/images/question.png'),
     },
     {
       label: 'Current Price',
       col: 'curr_price',
+      icon: require('../../../assets/images/question.png'),
     },
     {
       label: 'Price % Change',
       col: 'price_pct_change',
+      icon: require('../../../assets/images/question.png'),
     },
     {
       label: 'Volume %',
       col: 'vol_pct',
+      icon: require('../../../assets/images/question.png'),
     },
     {
       label: '7 days Avg \n Volume %',
       col: 'seven_days_vol_total',
+      icon: require('../../../assets/images/question.png'),
     },
     {
       label: '10 days Avg \n Volume %',
       col: 'seven_days_avg_vol',
+      icon: require('../../../assets/images/question.png'),
     },
     {
       label: 'Vol Greatest \n Open days',
       col: 'vol_greatest_open',
+      icon: require('../../../assets/images/question.png'),
     },
     {
       label: 'Previous Candlestick pattern',
       col: 'prev_candlestick',
+      icon: require('../../../assets/images/question.png'),
     },
     {
       label: 'Current Candlestick pattern',
       col: 'curr_candlestick',
+      icon: require('../../../assets/images/question.png'),
     },
     {
       label: 'Open',
       col: 'open',
+      icon: require('../../../assets/images/question.png'),
     },
     {
       label: 'High',
       col: 'high',
+      icon: require('../../../assets/images/question.png'),
     },
     {
       label: 'Low',
       col: 'low',
+      icon: require('../../../assets/images/question.png'),
     },
     {
       label: 'Close',
       col: 'close',
+      icon: require('../../../assets/images/question.png'),
     },
     {
       label: '52 weeks high',
       col: 'fiftytwo_week_high',
+      icon: require('../../../assets/images/question.png'),
     },
     {
       label: '52 weeks low',
       col: 'fiftytwo_week_low',
+      icon: require('../../../assets/images/question.png'),
     },
   ],
-  widthArr: [120, 80, 120, 140, 120, 140, 140, 120, 200, 200, 150, 80, 80, 80, 190, 190],
+  widthArr: [140, 100, 120, 140, 120, 140, 140, 120, 200, 200, 150, 80, 80, 80, 190, 190],
 };
 
 export function formatDate(date: string): string {
   return moment(date).format('MMMM D,YYYY');
 }
+
+export const Suggestiondata = [
+  {address: 'All stocks', link: 'Click here for video tutoria'},
+  {address: 'High / Low % Gain ADD CONTENT', link: 'Click here for video tutoria'},
+  {address: 'Current market Price', link: 'Click here for video tutoria'},
+  {
+    address: 'Price % Change (current close - previous close)/previous close %',
+    link: 'Click here for video tutoria',
+  },
+  {
+    address: 'Volume % (current volume - previous day volume)/ previous volume%',
+    link: 'Click here for video tutoria',
+  },
+  {
+    address: '(current volume - average volume of previous 7 days)/current volume',
+    link: 'Click here for video tutoria',
+  },
+  {
+    address: '(current volume - average volume of previous 10 days-current volume)/current volume',
+    link: 'Click here for video tutoria',
+  },
+  {
+    address: 'Current volume compared to previous n number of days',
+    link: 'Click here for video tutoria',
+  },
+  {address: 'Patterns based on previous candles', link: 'Click here for video tutoria'},
+
+  {address: 'Patterns based on current candles', link: 'Click here for video tutoria'},
+  {address: '(current open - previous close)/previous close', link: 'Click here for video tutoria'},
+  {address: 'Heigh rate', link: 'Click here for video tutoria'},
+  {address: 'Low rate', link: 'Click here for video tutoria'},
+  {address: 'Prev closed data', link: 'Click here for video tutoria'},
+  {
+    address: 'Highest Price & Percentage Needed to achive highest Price in 52 weeks high',
+    link: 'Click here for video tutoria',
+  },
+  {
+    address: 'Lowest Price & Percentage Needed to achieve lowest Price in 52 weeks low',
+    link: 'Click here for video tutoria',
+  },
+];

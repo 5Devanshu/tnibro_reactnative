@@ -11,6 +11,7 @@ import {
   Alert,
   BackHandler,
   TouchableOpacity,
+  StatusBar,
 } from 'react-native';
 import TableComponent from './TableComponent/TableComponent';
 import {useSelector, useDispatch} from 'react-redux';
@@ -29,6 +30,7 @@ import IMAGES from '../../Constants/enums/ImagesEnum';
 import SwitchToggle from 'react-native-switch-toggle';
 import {setClearFilter} from '../../apis/Onboarding/selectedFiltersSlice';
 import DeviceInfo from 'react-native-device-info';
+import {useNavigation} from '@react-navigation/native';
 interface Data {
   segment?: string;
   sector?: string;
@@ -54,6 +56,7 @@ const Dashboard: React.FC<any> = (props: any) => {
 
   const {height} = Dimensions.get('window');
   const dispatch = useDispatch();
+  const navigation = useNavigation();
 
   const [data, setData] = useState<Data>({
     segment: 'cash',
@@ -174,19 +177,40 @@ const Dashboard: React.FC<any> = (props: any) => {
 
   useEffect(() => {
     const backAction = () => {
-      Alert.alert('', CONSTANT_TEXT.ARE_YOUSURE_GO_BACK, [
-        {
-          text: CONSTANT_TEXT.CANCEL,
-          onPress: () => null,
-          style: 'cancel',
-        },
-        {text: 'YES', onPress: () => BackHandler.exitApp()},
-      ]);
-      return true;
+      if (navigation.isFocused()) {
+        Alert.alert('', CONSTANT_TEXT.ARE_YOUSURE_GO_BACK, [
+          {
+            text: CONSTANT_TEXT.CANCEL,
+            onPress: () => null,
+            style: 'cancel',
+          },
+          {
+            text: 'YES',
+            onPress: () => BackHandler.exitApp(),
+          },
+        ]);
+        return true;
+      }
+      return false;
     };
     const backHandler = BackHandler.addEventListener('hardwareBackPress', backAction);
     return () => backHandler.remove();
-  }, []);
+  }, [navigation]);
+  // useEffect(() => {
+  //   const backAction = () => {
+  //     Alert.alert('', CONSTANT_TEXT.ARE_YOUSURE_GO_BACK, [
+  //       {
+  //         text: CONSTANT_TEXT.CANCEL,
+  //         onPress: () => null,
+  //         style: 'cancel',
+  //       },
+  //       {text: 'YES', onPress: () => BackHandler.exitApp()},
+  //     ]);
+  //     return true;
+  //   };
+  //   const backHandler = BackHandler.addEventListener('hardwareBackPress', backAction);
+  //   return () => backHandler.remove();
+  // }, []);
 
   const handleGoBack = () => {
     props?.navigation.openDrawer();
@@ -232,7 +256,6 @@ const Dashboard: React.FC<any> = (props: any) => {
   //     }
   //   }
   // }, [userData]);
-  
 
   useEffect(() => {
     if (isDashboardTabDataSuccess?.status == 'success') {
@@ -288,6 +311,7 @@ const Dashboard: React.FC<any> = (props: any) => {
         </>
       )}
       isDashboard>
+      <StatusBar backgroundColor="white" barStyle="dark-content" />
       <View style={{backgroundColor: '#fff', paddingHorizontal: 10, flex: 1}}>
         <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
           <DropdownComnComponent

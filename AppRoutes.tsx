@@ -20,6 +20,7 @@ import SearchScreen from './src/screens/SearchField/SearchField';
 import SearchDetailScreen from './src/screens/SearchField/SearchDetail/SearchDetail';
 import CreateWatchListScreen from './src/screens/WatchList/WatchListDetail/WatchListDetail';
 import WatchListTable from './src/screens/WatchList/WatchListTable/WatchListTable'
+import Welcome from './src/screens/onBoardingScreen';
 
 const Stack = createNativeStackNavigator();
 
@@ -104,6 +105,11 @@ export default function Routes() {
           component={SelectCountry}
           options={{headerShown: false}}
         />
+            {/* <Stack.Screen
+          name="SelectCountry"
+          component={Welcome}
+          options={{headerShown: false}}
+        /> */}
         <Stack.Screen name="Login" component={Login} />
         <Stack.Screen name="Signup" component={Signup} options={{headerShown: false}} />
         <Stack.Screen name="Home" component={Home} />

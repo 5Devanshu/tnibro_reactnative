@@ -41,8 +41,17 @@ const Splash = ({navigation}) => {
   }
 
   return (
-    <View style={{ flex: 1}}>
-      <ImageBackground source={IMAGES.Tni_Back} resizeMode="cover" style={styles.container}>
+    <View style={{flex: 1}}>
+      <View
+        style={{
+          flex: 1,
+          backgroundColor: '#44BE89',
+          justifyContent: 'center',
+          alignItems: 'center',
+        }}>
+        <Image source={IMAGES.logo_splash} style={styles.logosplash} />
+      </View>
+      {/* <ImageBackground source={IMAGES.Tni_Back} resizeMode="cover" style={styles.container}>
       <StatusBar barStyle="light-content" />
       <View style={styles.splashContainer}>
         <View>
@@ -52,7 +61,7 @@ const Splash = ({navigation}) => {
           <Image source={require('../../assets/splash-about.png')} style={styles.image2} />
         </View>
       </View>
-      </ImageBackground>
+      </ImageBackground> */}
     </View>
   );
 };

@@ -12,4 +12,7 @@ export enum COLORS {
   B2 = 'rgb(57,195,79)',
   B3 = 'rgb(216,48,37)',
   B4 = 'rgb(218,244,222)',
+  PrimaryGreen = '#339502',
+  PrimaryWhite = '#FFFFFF',
+  RGB_255_255_255 = 'rgb(255,255,255)',
 }

@@ -1,5 +1,5 @@
 const IMAGES = {
-
+    
     Alert: require('../../assets/images/alert.png'),
     Arrow: require('../../assets/images/arrow.png'),
     Bell_Ring: require('../../assets/images/bell-ring.png'),
@@ -33,6 +33,11 @@ const IMAGES = {
     Save_Icon:require('../../assets/images/saveicon.png'),
     Add_icon:require('../../assets/images/add_icon.png'),
     Tick_icon:require('../../assets/images/tick_icon.png'),
-    unsaveicon:require('../../assets/images/unsaveicon.png'),    
+    unsaveicon:require('../../assets/images/unsaveicon.png'), 
+    /////// new design
+    logo_splash:require('../../assets/images/acid/Group43.png'),
+    onboarding:require('../../assets/images/onboarding/onboarding.png'),
+    onboarding2:require('../../assets/images/onboarding/onboarding2.png'),
+    onboarding3:require('../../assets/images/onboarding/onboarding3.png'),
 }
 export default IMAGES;

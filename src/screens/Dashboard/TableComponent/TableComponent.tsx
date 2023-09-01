@@ -35,6 +35,8 @@ import {
 import {setSelectedFilters} from '../../../apis/Onboarding/selectedFiltersSlice';
 import WatchlistPopup from '../../../Components/WatchlistModal/WatchlistModal';
 import CustomModal from './HeaderModalDetail';
+import FONTS from '../../../Constants/enums/Fonts';
+import {normalizeFont, scaleHeight, scaleWidth} from '../../../Constants/enums/Dimensions';
 interface TableComponentProps {
   isdashboardScreenerSuccess: any;
   isScreenerSaveData: any; // You should replace 'any' with the actual type for this prop
@@ -1311,7 +1313,14 @@ const TableComponent: React.FC<TableComponentProps> = ({
               {/* Blank Cell */}
               <TouchableWithoutFeedback onPress={() => handleSortColumn('symbol')}>
                 <View style={styles.blankCell}>
-                  <Text style={{color: '#000', fontFamily: 'Montreal-Light'}}>Symbol</Text>
+                  <Text
+                    style={{
+                      color: '#4A5568',
+                      fontFamily: FONTS.RobotoRegular,
+                      fontSize: normalizeFont(12),
+                    }}>
+                    Symbol
+                  </Text>
                   <Image
                     resizeMode="contain"
                     style={[styles.sortIcon, {tintColor: '#000'}]}
@@ -1349,7 +1358,8 @@ const TableComponent: React.FC<TableComponentProps> = ({
                             key={index}
                             style={[
                               styles.row,
-                              {backgroundColor: index % 2 === 0 ? '#fff' : '#f5f5f5'},
+                              // {backgroundColor:COLORS.PrimaryWhite},
+                              {backgroundColor: 'pink'},
                             ]}>
                             <View
                               style={[
@@ -1373,7 +1383,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                 ]}>
                                 {symbol}
                               </Text>
-                              <View
+                              {/* <View
                                 style={{
                                   position: 'absolute',
                                   bottom: 0,
@@ -1465,7 +1475,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                     />
                                   </TouchableWithoutFeedback>
                                 )}
-                              </View>
+                              </View> */}
                             </View>
                           </View>
                         ),

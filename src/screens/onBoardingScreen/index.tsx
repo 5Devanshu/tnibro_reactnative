@@ -4,7 +4,7 @@ import AppIntroSlider from 'react-native-app-intro-slider';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import {scaleHeight, scaleWidth, normalizeFont} from '../../Constants/enums/Dimensions';
 import {COLORS} from '../../Constants/enums/colorsEnum';
-import {FONTS} from '../../Constants/enums/Fonts';
+import FONTS from '../../Constants/enums/Fonts';
 
 const data = [
   {

@@ -25,7 +25,7 @@ import Welcome from './src/screens/onBoardingScreen';
 const Stack = createNativeStackNavigator();
 
 export default function Routes() {
-  StatusBar.setBackgroundColor('#FFFFFF'); // White background color
+  // StatusBar.setBackgroundColor('#DFFFE8F'); // White background color
   StatusBar.setBarStyle('dark-content'); // Dark text color
 
   const dispatch = useDispatch();

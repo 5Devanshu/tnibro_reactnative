@@ -1,27 +1,27 @@
-import React from 'react';
-import {View, Text} from 'react-native';
-import Toast from 'react-native-toast-message';
+// import React from 'react';
+// import {View, Text} from 'react-native';
+// import Toast from 'react-native-toast-message';
 
-const CustomToast = ({type, message}) => {
-  console.log('type', type);
-  console.log('message', message);
+// const CustomToast = ({type, message}) => {
+//   console.log('type', type);
+//   console.log('message', message);
 
-  const backgroundColor = type === 'success' ? '#218C74' : '#E74C3C';
-  const titleColor = type === 'success' ? '#27AE60' : '#C0392B';
+//   const backgroundColor = type === 'success' ? '#218C74' : '#E74C3C';
+//   const titleColor = type === 'success' ? '#27AE60' : '#C0392B';
 
-  Toast.show({
-    type,
-    position: 'top',
-    text1: message,
-    backgroundColor,
-    color: titleColor,
-    duration: 3000,
-  });
+//   Toast.show({
+//     type,
+//     position: 'top',
+//     text1: message,
+//     backgroundColor,
+//     color: titleColor,
+//     duration: 3000,
+//   });
 
-  return null;
-};
+//   return null;
+// };
 
-export default CustomToast;
+// export default CustomToast;
 
 // import React, {useState, useEffect} from 'react';
 // import Toast from 'react-native-toast-message';

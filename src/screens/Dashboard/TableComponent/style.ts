@@ -1,4 +1,6 @@
-import {StyleSheet} from 'react-native';
+import {Platform, StyleSheet} from 'react-native';
+import { COLORS } from '../../../Constants/enums/colorsEnum';
+import { scaleHeight, scaleWidth } from '../../../Constants/enums/Dimensions';
 const borderColor = '#C1C0B9';
 
 const styles = StyleSheet.create({
@@ -13,7 +15,7 @@ const styles = StyleSheet.create({
   tableContainer: {
     flexDirection: 'row',
     backgroundColor: '#eee',
-    borderRadius: 10,
+    // borderRadius: 10,
   },
   sortIcon: {
     width: 10,
@@ -26,21 +28,29 @@ const styles = StyleSheet.create({
     tintColor: 'blue',
   },
   leftCol: {
-    width: 150,
+    width:scaleWidth(92),
   },
   rightCol: {
     flex: 1,
     backgroundColor: 'white',
   },
   blankCell: {
-    height: 66,  ///// symbol height
-    // height: 57,
-    backgroundColor: '#CCCCCC',
-    borderBottomColor: borderColor,
+    height: scaleHeight(54),  ///// symbol height
+    backgroundColor: '#F0F0F0',
+    // borderBottomColor: borderColor,
     justifyContent: 'center',
     alignItems: 'center',
     flexDirection: 'row',
-    borderTopLeftRadius: 10,
+    // borderTopLeftRadius: 10,
+    // elevation: 5, // Adjust the elevation value based on the shadow effect you want
+    // shadowColor: '#2B3F28', // Shadow color
+    // shadowOffset: {
+    //   width: 0,
+    //   height: 0,
+    // },
+    // shadowOpacity: 0.18, // Opacity of the shadow
+    // shadowRadius: 10.60937, // Spread of the shadow
+    borderRadius:4,
   },
   tableStyle: {
     borderWidth: 1,
@@ -50,7 +60,27 @@ const styles = StyleSheet.create({
   head: {height: 60, textAlign: 'center', fontWeight: '400'},
   wrapper: {flexDirection: 'row'},
   title: {flex: 1, backgroundColor: '#f6f8fa'},
-  row: {height: 90, flexDirection: 'row'},
+  row: {
+    height:scaleHeight(54), 
+    flexDirection: 'row',
+    marginTop:scaleHeight(8),
+    backgroundColor:COLORS.PrimaryWhite,
+    // ...Platform.select({
+    //   ios: {
+    //     shadowColor: 'rgba(43, 63, 40, 0.18)',
+    //     shadowOffset: {
+    //       width: 0,
+    //       height: 0,
+    //     },
+    //     shadowOpacity: 1,
+    //     shadowRadius: 10.60937 / 2, // Convert the spread to radius
+    //   },
+    //   android: {
+    //     elevation: 5, // Adjust the elevation value based on the shadow effect you want
+    //   },
+    // }),
+
+  },
   text: {
     textAlign: 'center',
     color: '#000',
@@ -60,9 +90,10 @@ const styles = StyleSheet.create({
   dataWrapper: {marginTop: -1},
   mainScroll: {
     flex: 1,
-    backgroundColor: 'white',
-    borderRightWidth: 1,
-    borderColor: 'silver',
+    backgroundColor: '#F0F1F0',
+    // borderRightWidth: 1,
+    // borderColor: 'silver',
+    marginTop:scaleHeight(8),
   },
   tableHeader: {
     height: 75,

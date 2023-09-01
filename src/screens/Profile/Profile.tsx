@@ -127,7 +127,8 @@ const Profile: React.FC = (props: any) => {
           />
         </TouchableWithoutFeedback>
       )}
-      isDashboard>
+      isDashboard
+      threeLine>
       <KeyboardAvoidingView
         style={styles.keyboardAvoidingView}
         behavior={Platform.OS === 'ios' ? 'padding' : ''}

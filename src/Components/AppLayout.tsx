@@ -1,4 +1,4 @@
-import { setNotification } from '../apis/Onboarding/authenticationSlice';
+import {setNotification} from '../apis/Onboarding/authenticationSlice';
 import React, {useEffect, useState} from 'react';
 import {
   StyleSheet,
@@ -8,11 +8,14 @@ import {
   ImageBackground,
   Text,
   TouchableWithoutFeedback,
+  TouchableOpacity,
 } from 'react-native';
-import { useDispatch } from 'react-redux';
+import {useDispatch} from 'react-redux';
 import ForegroundNotification from './ForegroundNotification';
-import { useSelector } from 'react-redux';
+import {useSelector} from 'react-redux';
 import IMAGES from '../Constants/enums/ImagesEnum';
+import {COLORS} from '../Constants/enums/colorsEnum';
+import FONTS from '../Constants/enums/Fonts';
 
 var Sound = require('react-native-sound');
 interface Props {
@@ -21,6 +24,9 @@ interface Props {
   isDashboard?: boolean;
   rightControl?: any;
   onBackPress: () => void;
+  handleSearch?: () => void;
+  threeLine?: boolean;
+  searchBar?: boolean;
 }
 
 const AppLayout: React.FC<Props> = ({
@@ -29,79 +35,129 @@ const AppLayout: React.FC<Props> = ({
   isDashboard = false,
   rightControl = null,
   onBackPress,
+  handleSearch,
+  threeLine = false,
+  searchBar = false,
 }) => {
-
-  const [soundOkay, setSoundOkay] = useState(false)
+  const [soundOkay, setSoundOkay] = useState(false);
 
   Sound.setCategory('Playback');
-  
-  const dispatch = useDispatch()
+
+  const dispatch = useDispatch();
   const authenticationData = useSelector((state: any) => state.authentication);
-  const { isNotificationShown, notificationText } = authenticationData;
-  
+  const {isNotificationShown, notificationText} = authenticationData;
+
   const handleCloseNotification = () => {
-    dispatch(setNotification({
-      isVisible: false,
-      text: ''
-    }))
-  }
+    dispatch(
+      setNotification({
+        isVisible: false,
+        text: '',
+      }),
+    );
+  };
 
   const playSound = () => {
-    let sound = new Sound('tni_notif.wav', Sound.MAIN_BUNDLE, (error) => {
+    let sound = new Sound('tni_notif.wav', Sound.MAIN_BUNDLE, error => {
       if (error) {
-          console.log('failed to load the sound', error);
+        console.log('failed to load the sound', error);
       } else {
-          sound.play(); // have to put the call to play() in the onload callback
+        sound.play(); // have to put the call to play() in the onload callback
       }
-  });
-  }
+    });
+  };
 
   useEffect(() => {
-    if (isNotificationShown) {  
-      playSound()
+    if (isNotificationShown) {
+      playSound();
     }
-  }, [isNotificationShown, soundOkay])
+  }, [isNotificationShown, soundOkay]);
 
   return (
-    <SafeAreaView style={{flex: 1}}>
-      <ImageBackground source={IMAGES.Tni_Back} resizeMode="cover" style={{ flex: 1 }}>
+    <SafeAreaView style={{flex: 1, backgroundColor: '#DFFFE8'}}>
+      {/* <ImageBackground source={IMAGES.Tni_Back} resizeMode="cover" style={{flex: 1}}> */}
       <View style={styles.header}>
-        <TouchableWithoutFeedback onPress={onBackPress} >
+        <TouchableWithoutFeedback onPress={onBackPress}>
           <View style={styles.backContainer}>
-          <Image
-            alt=""
-            resizeMode="contain"
-            style={styles.backIcon}
-            source={isDashboard ? IMAGES.Menu : require('../assets/arrow.png')}
-          />
+            <Image
+              alt=""
+              resizeMode="contain"
+              style={styles.backIcon}
+              source={threeLine ? IMAGES.Menu : require('../assets/arrow.png')}
+            />
           </View>
         </TouchableWithoutFeedback>
         <View style={styles.titleContainer}>
-          {
-            isDashboard ? 
+          {isDashboard ? (
             <Image
               alt=""
               resizeMode="contain"
               style={styles.headerImg}
               source={IMAGES.Logotnibro}
             />
-            :
-            <Text style={styles.headerTitle}>{title}</Text>
-          }
+          ) : (
+            <>
+              <TouchableOpacity
+                onPress={handleSearch}
+                activeOpacity={1}
+                style={{
+                  borderRadius: 8.162,
+                  borderWidth: 0.816,
+                  borderColor: '#E5E6ED',
+                  backgroundColor: COLORS.PrimaryWhite,
+                  display: 'flex',
+                  paddingVertical: 10.2,
+                  flexDirection: 'row',
+                  paddingLeft: 11,
+                  paddingRight: 55.41,
+                  gap: 15,
+                  alignItems: 'center',
+                }}>
+                <Image source={IMAGES.Search_icon} style={{height: 14, width: 14}} />
+                <Text
+                  style={{
+                    color: '#6D7985',
+                    fontFamily: FONTS.RobotoRegular,
+                    fontSize: 8,
+                    // lineHeight: 10,
+                  }}>
+                  Search any stock, MF (E.g: AXIS BANK)
+                </Text>
+              </TouchableOpacity>
+            </>
+          )}
         </View>
-        <View style={styles.backContainer}></View>
-        {
-          rightControl && rightControl()
-        }
+
+        {/* <View style={styles.backContainer}></View> */}
+        {rightControl && rightControl()}
       </View>
-      <ForegroundNotification isVisible={isNotificationShown} onCancel={handleCloseNotification} data={notificationText} />
-      {
-        isDashboard ?
-        <View style={[styles.container, { paddingHorizontal: 10, backgroundColor: '#fff' }]}>{children}</View>
-        :
-        <View style={[styles.container, { paddingHorizontal: isDashboard ? 0: 10 }]}>{children}</View>
-      }
-      </ImageBackground>
+      <ForegroundNotification
+        isVisible={isNotificationShown}
+        onCancel={handleCloseNotification}
+        data={notificationText}
+      />
+      {isDashboard ? (
+        <View
+          style={[
+            styles.container,
+            {
+              // paddingHorizontal: 10,
+              backgroundColor: '#fff',
+            },
+          ]}>
+          {children}
+        </View>
+      ) : (
+        <View
+          style={[
+            styles.container,
+            {
+              // paddingHorizontal: isDashboard ? 0 : 10
+            },
+          ]}>
+          {children}
+        </View>
+      )}
+      {/* </ImageBackground> */}
     </SafeAreaView>
   );
 };
@@ -111,19 +167,22 @@ const styles = StyleSheet.create({
     flexGrow: 1,
     flexShrink: 1,
     flexBasis: 0,
+    // backgroundColor:'red',
   },
   header: {
-    height: 60,
+    // height: 60,
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 15
+    paddingHorizontal: 30,
+    backgroundColor: COLORS.SecondaryGreen,
+    justifyContent: 'space-between',
   },
   backIcon: {
     width: 20,
     height: 20,
   },
   backContainer: {
-    flex: 1,
+    // flex: 1,
   },
   titleContainer: {
     flex: 8,
@@ -134,7 +193,7 @@ const styles = StyleSheet.create({
   headerTitle: {
     color: '#000',
     fontWeight: '600',
-    fontSize: 18
+    fontSize: 18,
   },
   headerImg: {
     width: 80,

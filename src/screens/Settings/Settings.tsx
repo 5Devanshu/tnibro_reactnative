@@ -34,7 +34,7 @@ const Settings: React.FC = (props: any) => {
   }
 
   return (
-    <AppLayout title={CONSTANT_TEXT.SETTINGS} onBackPress={handleGoBack} isDashboard>
+    <AppLayout title={CONSTANT_TEXT.SETTINGS} onBackPress={handleGoBack} isDashboard threeLine>
       <View style={styles.container}>
         <View style={styles.settingsHeader}>
           <Text style={styles.settingsHeaderTitle}>{CONSTANT_TEXT.SETTINGS}</Text>

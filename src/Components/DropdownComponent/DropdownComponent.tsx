@@ -27,12 +27,12 @@ const DropdownComnComponent = (props: any) => {
             <Dropdown
                 style={[styles.dropdown, isFocus && { borderColor: 'blue' }]}
                 placeholderStyle={styles.placeholderStyle}
-                selectedTextStyle={styles.selectedTextStyle}
+                selectedTextStyle={styles.selectedTextStyle} //
                 itemTextStyle={{color:COLORS.Black}}
                 autoScroll={false}
                 inputSearchStyle={styles.inputSearchStyle}
                 iconStyle={styles.iconStyle}
-                iconColor='black'
+                iconColor={COLORS.PrimaryWhite}
                 data={data}
                 search
                 maxHeight={height}

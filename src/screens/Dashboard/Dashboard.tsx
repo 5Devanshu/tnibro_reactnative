@@ -31,6 +31,8 @@ import SwitchToggle from 'react-native-switch-toggle';
 import {setClearFilter} from '../../apis/Onboarding/selectedFiltersSlice';
 import DeviceInfo from 'react-native-device-info';
 import {useNavigation} from '@react-navigation/native';
+import FONTS from '../../Constants/enums/Fonts';
+import { scaleWidth } from '../../Constants/enums/Dimensions';
 interface Data {
   segment?: string;
   sector?: string;
@@ -215,7 +217,9 @@ const Dashboard: React.FC<any> = (props: any) => {
   const handleGoBack = () => {
     props?.navigation.openDrawer();
   };
-
+  const handleSearch = () => {
+    props?.navigation.navigate('SearchScreen');
+  };
   let userid, oneSignal_userId;
   useEffect(() => {
     const fcmTokenSS = async () => {
@@ -294,26 +298,34 @@ const Dashboard: React.FC<any> = (props: any) => {
     <AppLayout
       title={CONSTANT_TEXT.DASHBOARD}
       onBackPress={handleGoBack}
+      handleSearch={handleSearch}
       rightControl={() => (
         <>
           <TouchableWithoutFeedback
             style={{marginLeft: 10}}
             onPress={() => {
-              props?.navigation.navigate('SearchScreen');
+              // props?.navigation.navigate('SearchScreen');
             }}>
             <Image
               alt=""
               resizeMode="contain"
               style={styles.rightIcon2}
-              source={IMAGES.SearchIcon}
+              source={IMAGES.Notification_icon}
             />
           </TouchableWithoutFeedback>
         </>
       )}
-      isDashboard>
-      <StatusBar backgroundColor="white" barStyle="dark-content" />
-      <View style={{backgroundColor: '#fff', paddingHorizontal: 10, flex: 1}}>
-        <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
+      // isDashboard
+      threeLine>
+      <StatusBar backgroundColor="#DFFFE8" barStyle="dark-content" />
+      <View style={{backgroundColor: '#DFFFE8', marginTop: 30, flex: 1}}>
+        <View
+          style={{
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            backgroundColor: '#DFFFE8',
+            paddingHorizontal: 30,
+          }}>
           <DropdownComnComponent
             title="segment"
             data={isDashboardTabDataSuccess?.response?.segment}
@@ -325,18 +337,6 @@ const Dashboard: React.FC<any> = (props: any) => {
             }}
           />
           <DropdownComnComponent
-            title="sector"
-            height={550}
-            Value={data.sector}
-            data={isDashboardTabDataSuccess?.response?.sector}
-            defaultValue="all"
-            onSelect={(sector: DropdownItem) => {
-              handleClickItem('sector', sector?.value);
-            }}
-          />
-        </View>
-        <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
-          <DropdownComnComponent
             title="timeframe"
             data={isDashboardTabDataSuccess?.response?.timeframe}
             Value={data.timeframe}
@@ -346,37 +346,86 @@ const Dashboard: React.FC<any> = (props: any) => {
               handleClickItem('timeframe', timeframe?.value);
             }}
           />
-          <View style={{alignSelf: GlobalStyleValues.CENTER}}>
-            <Text style={{color: COLORS.Black}}>
-              {CONSTANT_TEXT.AUTO_REFRESH} {isAutoRefreshEnabled ? 'On' : 'Off'}
-            </Text>
-            <SwitchToggle
-              switchOn={isAutoRefreshEnabled}
-              onPress={handleToggle}
-              circleColorOn="white"
-              circleColorOff="white"
-              backgroundColorOn="green"
-              backgroundColorOff="lightgray"
-              containerStyle={{
-                width: 60,
-                height: 30,
-                borderRadius: 25,
-                padding: 5,
-              }}
-              circleStyle={{
-                width: 20,
-                height: 20,
-                borderRadius: 10,
+        </View>
+        <View
+          style={{
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            backgroundColor: '#DFFFE8',
+            // backgroundColor: 'blue',
+            paddingHorizontal: 30,
+            marginTop: 22,
+          }}>
+          <>
+            <DropdownComnComponent
+              title="sector"
+              height={550}
+              Value={data.sector}
+              data={isDashboardTabDataSuccess?.response?.sector}
+              defaultValue="all"
+              onSelect={(sector: DropdownItem) => {
+                handleClickItem('sector', sector?.value);
               }}
             />
-          </View>
-          <TouchableOpacity
-            style={{alignSelf: GlobalStyleValues.CENTER, backgroundColor: 'pink', padding: 5}}
-            onPress={clearFilters}>
-            <Text style={{color: 'black'}}>Clear filter</Text>
-          </TouchableOpacity>
+          </>
+          <>
+            <View
+              style={{
+                alignSelf: 'flex-end',
+                flexDirection: 'column',
+              }}>
+              <View style={{position: 'absolute', top: -15}}>
+                <Text
+                  style={{
+                    color: '#303030',
+                    fontFamily: FONTS.OpenSansRegular,
+                    fontSize: 12,
+                    width: 100,
+                  }}>
+                  {CONSTANT_TEXT.AUTO_REFRESH}
+                </Text>
+              </View>
+              <SwitchToggle
+                switchOn={isAutoRefreshEnabled}
+                onPress={handleToggle}
+                circleColorOn="white"
+                circleColorOff="white"
+                backgroundColorOn={COLORS.PrimaryGreen}
+                backgroundColorOff="lightgray"
+                containerStyle={{
+                  width: 47,
+                  height: 23,
+                  borderRadius: 25,
+                  padding: 5,
+                }}
+                circleStyle={{
+                  width: 16,
+                  height: 16,
+                  borderRadius: 10,
+                }}
+              />
+            </View>
+
+            <TouchableOpacity
+              style={{
+                alignSelf: 'flex-end',
+                backgroundColor: COLORS.PrimaryGreen,
+                paddingVertical: 5,
+                paddingHorizontal: 7,
+              }}
+              onPress={clearFilters}>
+              <Text
+                style={{
+                  color: COLORS.PrimaryWhite,
+                  fontFamily: FONTS.OpenSansRegular,
+                  fontSize: 10,
+                }}>
+                Clear filter
+              </Text>
+            </TouchableOpacity>
+          </>
         </View>
-        <View style={[styles.tableBox, {height: (height * 69.5) / 100}]}>
+        <View style={[styles.tableBox, {height: (height * 76.5) / 100,paddingLeft:scaleWidth(10)}]}>
           {loader ? (
             <View style={styles.loaderContainer}>
               {isTableDataFailure ? (

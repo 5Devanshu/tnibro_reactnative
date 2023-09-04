@@ -109,7 +109,7 @@ const Welcome = props => {
 const styles = StyleSheet.create({
   titleText: {
     color: '#17181A',
-    fontFamily: FONTS.RobotoBold,
+    // fontFamily: FONTS.RobotoBold,
     fontSize: normalizeFont(34),
     // fontStyle:'normal',
     // fontWeight: '700',
@@ -118,7 +118,7 @@ const styles = StyleSheet.create({
   descText: {
     color: '#5D6166',
     textAlign: 'center',
-    fontFamily: FONTS.RobotoRegular,
+    // fontFamily: FONTS.RobotoRegular,
     fontSize: normalizeFont(16),
     // fontWeight: '900', ///////
     lineHeight: scaleHeight(24),

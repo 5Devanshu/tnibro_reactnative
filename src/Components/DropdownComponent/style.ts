@@ -31,7 +31,7 @@ const styles = StyleSheet.create({
         backgroundColor:COLORS.SecondaryGreen,
         fontSize: FixedValue.CONSTANT_VALUE_12,
         color: "#303030",
-        fontFamily:FONTS.OpenSansSemiBold,
+        // fontFamily:FONTS.OpenSansSemiBold,
         left: FixedValue.CONSTANT_VALUE_13,
         top: -10,
         zIndex: FixedValue.CONSTANT_VALUE_999,
@@ -44,7 +44,7 @@ const styles = StyleSheet.create({
     selectedTextStyle: {
         fontSize: FixedValue.CONSTANT_VALUE_12,
         color: Platform.OS === 'ios' ? "#525151" : "#525151",
-        fontFamily:FONTS.OpenSansRegular,
+        // fontFamily:FONTS.OpenSansRegular,
 
     },
     iconStyle: {

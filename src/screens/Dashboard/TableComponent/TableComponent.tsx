@@ -10,6 +10,7 @@ import {
   Modal,
   TextInput,
   Linking,
+  Platform,
 } from 'react-native';
 import {Table} from 'react-native-table-component';
 import {useSelector, useDispatch} from 'react-redux';
@@ -1316,7 +1317,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                   <Text
                     style={{
                       color: '#4A5568',
-                      fontFamily: FONTS.RobotoRegular,
+                      // fontFamily: FONTS.RobotoRegular,
                       fontSize: normalizeFont(12),
                     }}>
                     Symbol
@@ -1357,15 +1358,14 @@ const TableComponent: React.FC<TableComponentProps> = ({
                           <View
                             key={index}
                             style={[
-                              styles.row,
+                              styles.rowbox,
                               // {backgroundColor:COLORS.PrimaryWhite},
-                              {backgroundColor: 'pink'},
                             ]}>
                             <View
                               style={[
                                 styles.cell,
                                 {
-                                  width: 100,
+                                  width: '100%',
                                   position: 'relative',
                                   flexDirection: 'row',
                                 },
@@ -1374,31 +1374,31 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                 style={[
                                   styles.text,
                                   {
-                                    textAlign: 'left',
-                                    marginLeft: 5,
-                                    marginTop: 30,
+                                    // textAlign: 'left',
+                                    // marginLeft: 5,
+                                    marginTop: 10,
                                     flex: 1,
                                     flexWrap: 'wrap',
                                   },
                                 ]}>
                                 {symbol}
                               </Text>
-                              {/* <View
+                              <View
                                 style={{
                                   position: 'absolute',
-                                  bottom: 0,
+                                  bottom: 5,
                                   width: '100%',
                                   flexDirection: 'row',
-                                  //justifyContent: 'flex-end',
+                                  justifyContent: 'center',
                                   alignItems: 'center',
-                                  left: 0,
+                                  // left: 0,
                                 }}>
                                 <View>
                                   <TouchableWithoutFeedback onPress={() => handleWebView(symbol)}>
                                     <Image // handle webview
                                       alt=""
                                       resizeMode="contain"
-                                      style={[styles.alertIcon, {margin: 5, width: 25, height: 25}]}
+                                      style={[styles.alertIcon]}
                                       source={IMAGES.Chart_icon}
                                     />
                                   </TouchableWithoutFeedback>
@@ -1412,15 +1412,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                     <Image //watchlist icon
                                       alt=""
                                       resizeMode="contain"
-                                      style={[
-                                        styles.alertIcon,
-                                        {
-                                          margin: 5,
-                                          width: 22,
-                                          height: 22,
-                                          tintColor: COLORS.Binance_green,
-                                        },
-                                      ]}
+                                      style={[styles.alertIcon]}
                                       source={IMAGES.Save_Icon}
                                     />
                                   </TouchableWithoutFeedback>
@@ -1432,23 +1424,20 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                     <Image //watchlist icon
                                       alt=""
                                       resizeMode="contain"
-                                      style={[styles.alertIcon, {margin: 5, width: 22, height: 22}]}
+                                      style={[styles.alertIcon]}
                                       source={IMAGES.unsaveicon}
                                     />
                                   </TouchableWithoutFeedback>
                                 )}
 
                                 {isAlerted(symbol_id) ? (
-                                  <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                                  <View style={{flexDirection: 'row'}}>
                                     <TouchableWithoutFeedback
                                       onPress={() => handleAlertEdit(symbol, symbol_id)}>
                                       <Image
                                         alt=""
                                         resizeMode="contain"
-                                        style={[
-                                          styles.alertIcon,
-                                          {margin: 5, width: 25, height: 25},
-                                        ]}
+                                        style={[styles.alertIcon]}
                                         source={IMAGES.Edit_Notification}
                                       />
                                     </TouchableWithoutFeedback>
@@ -1457,7 +1446,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                       <Image
                                         alt=""
                                         resizeMode="contain"
-                                        style={[styles.alertIcon, {margin: 5, tintColor: 'red'}]}
+                                        style={[styles.alertIcon]}
                                         source={IMAGES.Kill_Notification}
                                       />
                                     </TouchableWithoutFeedback>
@@ -1468,14 +1457,14 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                     <Image
                                       alt=""
                                       resizeMode="contain"
-                                      style={[styles.alertIcon, {margin: 5}]}
+                                      style={[styles.alertIcon]}
                                       source={
                                         selectedSymbol === symbol ? IMAGES.Bell_Ring : IMAGES.Bell
                                       }
                                     />
                                   </TouchableWithoutFeedback>
                                 )}
-                              </View> */}
+                              </View>
                             </View>
                           </View>
                         ),
@@ -1501,8 +1490,23 @@ const TableComponent: React.FC<TableComponentProps> = ({
                               styles.tableHeader,
                               {
                                 width: stockTable.widthArr[index],
-                                backgroundColor: [0, 1, 2].includes(index) ? '#f5f5f5' : '#CCCCCC',
-                                borderTopRightRadius: item.label === '52 weeks low' ? 10 : 0,
+                                // backgroundColor: [0, 1, 2].includes(index) ? '#f5f5f5' : '#CCCCCC',
+                                backgroundColor: '#E2E2E2',
+                                ...Platform.select({
+                                  ios: {
+                                    shadowColor: 'rgba(43, 63, 40, 0.18)',
+                                    shadowOffset: {
+                                      width: 0,
+                                      height: 0,
+                                    },
+                                    shadowOpacity: 1,
+                                    shadowRadius: 10.60937,
+                                  },
+                                  android: {
+                                    elevation: 5,
+                                  },
+                                }),
+                                // borderTopRightRadius: item.label === '52 weeks low' ? 10 : 0,
                               },
                             ]}>
                             <View style={{flexDirection: 'row'}}>
@@ -1825,7 +1829,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                               <View
                                 key={`stockTab${index}`}
                                 style={[
-                                  styles.row,
+                                  styles.rowbox,
                                   {backgroundColor: index % 2 === 0 ? '#fff' : '#f5f5f5'},
                                 ]}>
                                 {tableHeaders.map((item: any, rowIndex: number) => (
@@ -1836,9 +1840,25 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                       {
                                         width: stockTable.widthArr[rowIndex],
                                         paddingRight: 15,
-                                        backgroundColor: [0, 1, 2].includes(rowIndex)
-                                          ? '#f5f5f5'
-                                          : 'transparent',
+                                        // backgroundColor: [0, 1, 2].includes(rowIndex)
+                                        //   ? '#f5f5f5'
+                                        //   : 'transparent',
+                                        backgroundColor: COLORS.PrimaryWhite,
+                                        // marginTop:8,
+                                        ...Platform.select({
+                                          ios: {
+                                            shadowColor: 'rgba(43, 63, 40, 0.18)',
+                                            shadowOffset: {
+                                              width: 0,
+                                              height: 0,
+                                            },
+                                            shadowOpacity: 1,
+                                            shadowRadius: 10.60937 / 2, // Convert the spread to radius
+                                          },
+                                          android: {
+                                            elevation: 5, // Adjust the elevation value based on the shadow effect you want
+                                          },
+                                        }),
                                       },
                                     ]}>
                                     {getCellContent(rowIndex, rowData, item)}

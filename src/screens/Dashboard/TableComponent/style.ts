@@ -1,12 +1,12 @@
 import {Platform, StyleSheet} from 'react-native';
-import { COLORS } from '../../../Constants/enums/colorsEnum';
-import { scaleHeight, scaleWidth } from '../../../Constants/enums/Dimensions';
+import {COLORS} from '../../../Constants/enums/colorsEnum';
+import {normalizeFont, scaleHeight, scaleWidth} from '../../../Constants/enums/Dimensions';
 const borderColor = '#C1C0B9';
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    elevation: 10,
+    // elevation: 10,
   },
   cell: {
     height: '100%',
@@ -28,76 +28,86 @@ const styles = StyleSheet.create({
     tintColor: 'blue',
   },
   leftCol: {
-    width:scaleWidth(92),
+    width: scaleWidth(110),
+    // width:scaleWidth(122),
   },
   rightCol: {
     flex: 1,
-    backgroundColor: 'white',
+    backgroundColor: '#F0F0F0',
   },
   blankCell: {
-    height: scaleHeight(54),  ///// symbol height
+    height: scaleHeight(54), ///// symbol height
     backgroundColor: '#F0F0F0',
     // borderBottomColor: borderColor,
     justifyContent: 'center',
     alignItems: 'center',
     flexDirection: 'row',
     // borderTopLeftRadius: 10,
-    // elevation: 5, // Adjust the elevation value based on the shadow effect you want
-    // shadowColor: '#2B3F28', // Shadow color
-    // shadowOffset: {
-    //   width: 0,
-    //   height: 0,
-    // },
-    // shadowOpacity: 0.18, // Opacity of the shadow
-    // shadowRadius: 10.60937, // Spread of the shadow
-    borderRadius:4,
+    elevation: 5,
+    shadowColor: '#2B3F28',
+    shadowOffset: {
+      width: 0,
+      height: 0,
+    },
+    shadowOpacity: 0.18,
+    shadowRadius: 10.60937,
+    borderRadius: 4,
+    borderWidth: 1,
+    borderColor: '#F0F0F0',
   },
   tableStyle: {
     borderWidth: 1,
     borderColor,
   },
   slidingTable: {borderWidth: 1, borderColor},
-  head: {height: 60, textAlign: 'center', fontWeight: '400'},
+  head: {
+    height: scaleHeight(54),
+    textAlign: 'center',
+  },
   wrapper: {flexDirection: 'row'},
   title: {flex: 1, backgroundColor: '#f6f8fa'},
-  row: {
-    height:scaleHeight(54), 
+  rowbox: {
+    height: scaleHeight(54),
     flexDirection: 'row',
-    marginTop:scaleHeight(8),
-    backgroundColor:COLORS.PrimaryWhite,
-    // ...Platform.select({
-    //   ios: {
-    //     shadowColor: 'rgba(43, 63, 40, 0.18)',
-    //     shadowOffset: {
-    //       width: 0,
-    //       height: 0,
-    //     },
-    //     shadowOpacity: 1,
-    //     shadowRadius: 10.60937 / 2, // Convert the spread to radius
-    //   },
-    //   android: {
-    //     elevation: 5, // Adjust the elevation value based on the shadow effect you want
-    //   },
-    // }),
-
+    marginTop: scaleHeight(8),
+    backgroundColor: COLORS.PrimaryWhite,
+    ...Platform.select({
+      ios: {
+        shadowColor: 'rgba(43, 63, 40, 0.18)',
+        shadowOffset: {
+          width: 0,
+          height: 0,
+        },
+        shadowOpacity: 1,
+        shadowRadius: 10.60937 / 2, // Convert the spread to radius
+      },
+      android: {
+        elevation: 5, // Adjust the elevation value based on the shadow effect you want
+      },
+    }),
+    borderRadius: 4,
   },
   text: {
     textAlign: 'center',
-    color: '#000',
-    fontSize: 15, //10
-    fontFamily: 'Montreal-Light',
+    color: '#1A1A1A',
+    fontSize: normalizeFont(12),
+    // fontFamily: 'Montreal-Light',
   },
-  dataWrapper: {marginTop: -1},
+  dataWrapper: {
+    // marginTop: -1
+    marginTop: scaleHeight(12),
+  },
   mainScroll: {
     flex: 1,
-    backgroundColor: '#F0F1F0',
+    // backgroundColor: '#F0F1F0',
     // borderRightWidth: 1,
     // borderColor: 'silver',
-    marginTop:scaleHeight(8),
+    marginTop: scaleHeight(8),
   },
   tableHeader: {
-    height: 75,
-    justifyContent: 'center',
+    // height: 75,
+    height: scaleHeight(54),
+    // justifyContent: 'center',
     //flexDirection: 'row',
     alignItems: 'center',
   },
@@ -122,8 +132,9 @@ const styles = StyleSheet.create({
     color: 'white',
   },
   alertIcon: {
-    width: 20,
-    height: 20,
+    width: scaleWidth(22),
+    height: scaleHeight(22),
+    // marginLeft:5
   },
   ArrowIcon: {
     width: 10,

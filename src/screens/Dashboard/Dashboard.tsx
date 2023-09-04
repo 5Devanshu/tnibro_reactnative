@@ -378,7 +378,7 @@ const Dashboard: React.FC<any> = (props: any) => {
                 <Text
                   style={{
                     color: '#303030',
-                    fontFamily: FONTS.OpenSansRegular,
+                    // fontFamily: FONTS.OpenSansRegular,
                     fontSize: 12,
                     width: 100,
                   }}>
@@ -417,7 +417,7 @@ const Dashboard: React.FC<any> = (props: any) => {
               <Text
                 style={{
                   color: COLORS.PrimaryWhite,
-                  fontFamily: FONTS.OpenSansRegular,
+                  // fontFamily: FONTS.OpenSansRegular,
                   fontSize: 10,
                 }}>
                 Clear filter

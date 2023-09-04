@@ -116,7 +116,7 @@ const AppLayout: React.FC<Props> = ({
                 <Text
                   style={{
                     color: '#6D7985',
-                    fontFamily: FONTS.RobotoRegular,
+                    // fontFamily: FONTS.RobotoRegular,
                     fontSize: 8,
                     // lineHeight: 10,
                   }}>

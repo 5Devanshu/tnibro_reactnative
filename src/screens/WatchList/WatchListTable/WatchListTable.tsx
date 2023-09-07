@@ -56,8 +56,8 @@ const WatchListTable: React.FC<WatchListProps> = ({navigation, route}) => {
   };
   return (
     <View style={{flex: 1, backgroundColor: '#fff'}}>
-      <View style={{marginTop: 40, backgroundColor: '#fff', padding: 30, flex: 1}}>
-        <View style={{flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center'}}>
+      <View style={{marginTop: 40, backgroundColor: '#fff',  flex: 1}}>
+        <View style={{flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center',paddingHorizontal: 30,}}>
           <TouchableOpacity onPress={() => navigation.goBack()}>
             <Image source={IMAGES.Back_Icon} style={{height: 30, width: 30}} />
           </TouchableOpacity>
@@ -73,7 +73,7 @@ const WatchListTable: React.FC<WatchListProps> = ({navigation, route}) => {
             watchlistid={watchlist_id}
           />
         </View>
-        <View>
+        <View style={{paddingHorizontal: 30,}}>
           <Text style={{color: '#000', fontWeight: 'bold', fontSize: 35}}>{name}</Text>
           <Text style={{color: '#000', fontWeight: '400', fontSize: 25}}>{description}</Text>
         </View>

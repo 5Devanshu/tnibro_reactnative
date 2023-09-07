@@ -325,10 +325,12 @@ function* getDashboardTabDataApi(action) {
   }
 }
 function* dashboardScreenerApi(action) {
+  let page_no = action.payload.page_no;  
   try {
     const response = yield call(() =>
-      postRequestAuth(API_ENDPOINTS.TnibroApp_Screener, action.payload),
+      postRequestAuth(`tnibroapp/appscreener?page_no=${page_no}&per_page=${20}`, action.payload),
     );
+    console.log('TABLE_RESPONSEEEEEEE----->',response)
     yield put(dashboardScreenerSuccess(response));
   } catch (error) {
     yield put(dashboardScreenerFailure(error.response));

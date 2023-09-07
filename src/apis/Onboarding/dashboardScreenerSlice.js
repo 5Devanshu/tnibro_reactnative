@@ -8,6 +8,9 @@ const initialState = {
   isTableDataFailure: '',
   noTabClickData: false,
   isScreenerSaveData: [],
+  currentState: [],
+  currentPage: 1, // Track current page
+  totalPages: 1, // Total number of pages
 };
 const dashboardScreenerSlice = createSlice({
   name: 'dashboardscreener',
@@ -16,19 +19,24 @@ const dashboardScreenerSlice = createSlice({
     dashboardScreener(state, action) {
       state.loader = true;
       state.isdashboardScreenerError = '';
-      state.isdashboardScreenerSuccess = '';
+      state.isdashboardScreenerSuccess = [];//''
+      state.currentState = '';
       state.noTabClickData = false;
+    },
+    setCurrentPage(state, action) {
+      state.currentPage = action.payload;
     },
     dashboardScreenerSuccess(state, action) {
       const {payload} = action;
       state.loader = false;
       state.isdashboardScreenerError = '';
-      state.isdashboardScreenerSuccess = action.payload?.data?.response;
+      state.isdashboardScreenerSuccess = action.payload?.data;
+      state.totalPages = parseInt(action.payload?.data?.total_length / 20);
       state.isScreenerSaveData = action.payload?.data?.response;
       if (payload.data?.response.length == 0) {
         state.noTabClickData = true;
       }
-      state.isLoginError = '';
+      state.isLoginError = ''; 
     },
     dashboardScreenerFailure(state, action) {
       state.loader = false;
@@ -561,6 +569,7 @@ export const {
   dashboardScreenerFailure,
   sortData,
   filterData,
+  setCurrentPage,
 } = dashboardScreenerSlice.actions;
 
 export default dashboardScreenerSlice.reducer;

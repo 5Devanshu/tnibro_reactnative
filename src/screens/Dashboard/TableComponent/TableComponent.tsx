@@ -15,7 +15,12 @@ import {
 import {Table} from 'react-native-table-component';
 import {useSelector, useDispatch} from 'react-redux';
 import {deleteAlert, getAlert} from '../../../apis/Onboarding/authenticationSlice';
-import {filterData, sortData} from '../../../apis/Onboarding/dashboardScreenerSlice';
+import {
+  dashboardScreener,
+  filterData,
+  setCurrentPage,
+  sortData,
+} from '../../../apis/Onboarding/dashboardScreenerSlice';
 import Spinner from 'react-native-loading-spinner-overlay';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import PriceAlertPopup from '../../../Components/PriceAlertModal';
@@ -41,6 +46,11 @@ import {normalizeFont, scaleHeight, scaleWidth} from '../../../Constants/enums/D
 interface TableComponentProps {
   isdashboardScreenerSuccess: any;
   isScreenerSaveData: any; // You should replace 'any' with the actual type for this prop
+  DData: any;
+  totalPages: any;
+  currentPage: any;
+  tableStocksData:any;
+  setTableStockeData:any;
 }
 interface SuggestionData {
   address: string;
@@ -49,6 +59,11 @@ interface SuggestionData {
 const TableComponent: React.FC<TableComponentProps> = ({
   isdashboardScreenerSuccess,
   isScreenerSaveData,
+  DData,
+  totalPages,
+  currentPage,
+  tableStocksData,
+  setTableStockeData,
 }) => {
   // export default function TableComponent() {
   const leftRef = useRef<ScrollView>(null);
@@ -71,8 +86,6 @@ const TableComponent: React.FC<TableComponentProps> = ({
   const [activePrice, setActivePrice] = useState<any>('');
   const authenticationData = useSelector((state: any) => state.authentication);
   const {isGetAlertSuccess, isdeleteAlertSuccess} = authenticationData;
-  // const isDashboardTabData = useSelector((state: any) => state.dashboardscreener);
-  // const {isdashboardScreenerSuccess, isScreenerSaveData} = isDashboardTabData;
   const [isClicked, setisClicked] = useState(false); // use for down and up arrow in current pattern
   const [modalVisible, setModalVisible] = useState(false);
   const [data, setData] = useState(candlestick_patterns_arr);
@@ -90,11 +103,11 @@ const TableComponent: React.FC<TableComponentProps> = ({
   const [symbol_name, setSymbol_name] = useState<number>();
   const [showContent, setShowContent] = useState<boolean>(); // use to show the remove from watchlist box
   /////
-  const [tableStocksData, setTableStockeData] = useState(isdashboardScreenerSuccess);
+  // const [tableStocksData, setTableStockeData] = useState(isdashboardScreenerSuccess);
   const [headermodalVisible, setHeaderModalVisible] = useState<boolean>(false);
   const [headerIcon, setHeaderIcon] = useState<SuggestionData | null>(null);
-  // console.log('tableStocks', tableStocksData);
-  ///// for filter all dropdown data state
+    // console.log('tableStocks', tableStocksData);
+///// for filter all dropdown data state
   useEffect(() => {
     const fetchSelectedFilters = async () => {
       try {
@@ -743,6 +756,35 @@ const TableComponent: React.FC<TableComponentProps> = ({
     }
   };
 
+  const fetchData = page => {
+    console.log('PAGE=====', page);
+    if (page <= totalPages) {
+      AsyncStorage.getItem('userId')
+        .then(userid => {
+          return dispatch(
+            dashboardScreener({
+              segment: DData?.segment,
+              sector: DData?.sector,
+              userid: userid,
+              timeframe: DData?.timeframe,
+              page_no: page, // Pass the current page
+              per_page: 20,
+            }),
+          );
+        })
+        .then(() => {
+          dispatch(setCurrentPage(page)); // Update the current page
+        })
+        .catch(e => {
+          console.log('error', e);
+        });
+    }
+  };
+  const isCloseToBottom = ({layoutMeasurement, contentOffset, contentSize}) => {
+    // const paddingToBottom = 20;
+    const paddingToBottom = 20;
+    return layoutMeasurement.height + contentOffset.y >= contentSize.height - paddingToBottom;
+  };
   const handleAlertSubscribe = async (data: any, symbol_id: number) => {
     const temp = isdashboardScreenerSuccess.findIndex((item: any) => item?.symbol === data);
     await setActivePrice(isdashboardScreenerSuccess[temp]?.CMP);
@@ -1809,9 +1851,14 @@ const TableComponent: React.FC<TableComponentProps> = ({
                       style={styles.dataWrapper}
                       scrollEventThrottle={16}
                       bounces={false}
-                      onScroll={e => {
-                        const {y} = e.nativeEvent.contentOffset;
+                      onScroll={({nativeEvent}) => {
+                        const {y} = nativeEvent.contentOffset;
                         leftRef.current?.scrollTo({y, animated: false});
+                      }}
+                      onMomentumScrollEnd={(event)=>{
+                        if(isCloseToBottom(event.nativeEvent)){
+                          fetchData(currentPage+1)
+                        }
                       }}>
                       {isdashboardScreenerSuccess && isdashboardScreenerSuccess.length === 0 ? (
                         <View style={{width: '100%', alignItems: 'center', height: '100%'}}>
@@ -1853,10 +1900,10 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                               height: 0,
                                             },
                                             shadowOpacity: 1,
-                                            shadowRadius: 10.60937 / 2, // Convert the spread to radius
+                                            shadowRadius: 10.60937 / 2,
                                           },
                                           android: {
-                                            elevation: 5, // Adjust the elevation value based on the shadow effect you want
+                                            elevation: 5,
                                           },
                                         }),
                                       },

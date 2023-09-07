@@ -54,6 +54,8 @@ const Dashboard: React.FC<any> = (props: any) => {
     noTabClickData,
     loader,
     isScreenerSaveData,
+    totalPages,
+    currentPage,
   } = isDashboardTabData;
 
   const {height} = Dimensions.get('window');
@@ -65,6 +67,7 @@ const Dashboard: React.FC<any> = (props: any) => {
     sector: 'all',
     timeframe: '1-d',
   });
+  const [screenerData, setScreenerData] = React.useState<any[]>([]);
   const [isAutoRefreshEnabled, setAutoRefreshEnabled] = useState(true); ///use for autorefreshing
   const [deviceDetail, setDeviceDetail] = useState({
     getUniqueId: '',
@@ -82,6 +85,9 @@ const Dashboard: React.FC<any> = (props: any) => {
       getDeviceType: DeviceType,
     });
   };
+  useEffect(() => {
+    // console.log('WORKEDD,DASHBOARD+++++');
+  }, []);
   useEffect(() => {
     getDeviceInfo();
   }, []);
@@ -138,13 +144,12 @@ const Dashboard: React.FC<any> = (props: any) => {
   useEffect(() => {
     if (isAutoRefreshEnabled) {
       const interval = setInterval(() => {
-        dispatch(
-          dashboardScreener({
-            segment: data?.segment,
-            sector: data?.sector,
-            timeframe: data?.timeframe,
-          }),
-        );
+        const params = {
+          segment: data?.segment,
+          sector: data?.sector,
+          timeframe: data?.timeframe,
+        };
+        dispatch(dashboardScreener(params));
       }, 60000);
       return () => clearInterval(interval);
     }
@@ -264,17 +269,25 @@ const Dashboard: React.FC<any> = (props: any) => {
   useEffect(() => {
     if (isDashboardTabDataSuccess?.status == 'success') {
       AsyncStorage.getItem('userId').then(userid => {
-        dispatch(
-          dashboardScreener({
-            segment: data?.segment,
-            sector: data?.sector,
-            timeframe: data?.timeframe,
-            userid: userid,
-          }),
-        );
+        let payload = {
+          segment: data?.segment,
+          sector: data?.sector,
+          timeframe: data?.timeframe,
+          userid: userid,
+          page_no: 1,
+          per_page: 20,
+        };
+        dispatch(dashboardScreener(payload));
       });
     }
   }, [data, isDashboardTabDataSuccess]);
+
+  React.useEffect(() => {
+    if (isdashboardScreenerSuccess?.status == 'success') {
+      console.log('NEW_DATA_COMING');
+      setScreenerData(prevData => [...prevData, ...isdashboardScreenerSuccess?.response]);
+    }
+  }, [isdashboardScreenerSuccess?.status]);
 
   const handleClickItem = (type: keyof Data, value: string) => {
     setData(currentState => {
@@ -425,7 +438,8 @@ const Dashboard: React.FC<any> = (props: any) => {
             </TouchableOpacity>
           </>
         </View>
-        <View style={[styles.tableBox, {height: (height * 76.5) / 100,paddingLeft:scaleWidth(10)}]}>
+        <View
+          style={[styles.tableBox, {height: (height * 76.5) / 100, paddingLeft: scaleWidth(10)}]}>
           {loader ? (
             <View style={styles.loaderContainer}>
               {isTableDataFailure ? (
@@ -441,8 +455,13 @@ const Dashboard: React.FC<any> = (props: any) => {
             </View>
           ) : (
             <TableComponent
-              isdashboardScreenerSuccess={isdashboardScreenerSuccess}
+              isdashboardScreenerSuccess={isdashboardScreenerSuccess?.response}
               isScreenerSaveData={isScreenerSaveData}
+              DData={data}
+              totalPages={totalPages}
+              currentPage={currentPage}
+              tableStocksData={screenerData}
+              setTableStockeData={setScreenerData}
             />
           )}
         </View>

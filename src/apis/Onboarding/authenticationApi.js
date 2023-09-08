@@ -179,31 +179,7 @@ function* countriesListApi(action) {
   }
 }
 
-// function* tabListApi(action) {    /////no use
-//   try {
-//     const response = yield call(() => getRequestAuth('tnibroapp/publish_screener?publish=True'));
-//     console.log('respoz_redkfjl',response)
-//     // yield put(getTabsDataSuccess(response.data));
-//   } catch (error) {
-//     // yield put(getTabsDataFailure(error));
-//   }
-// }
-
-// function* tabClickApi(action) {   //// no use
-//   let id = action.payload.id;
-//   let segment = action.payload.segment;
-//   try {
-//     const response = yield call(() => getRequestAuth(`tnibroapp/scanner?id=${id}&segment=${segment}`));
-//     console.log('respoz_000000000000jl',response)
-
-//     // yield put(getTabClickDataSuccess(response.data));
-//   } catch (error) {
-//     // yield put(getTabClickFailure(error.response));
-//   }
-// }
-
 function* fcmUploadApi(action) {
-  console.log('ACTION_FCMMM', action);
   let id = action.payload.userid;
   let notify_token = action.payload.notify_token;
   let device_name = action.payload.device_name;

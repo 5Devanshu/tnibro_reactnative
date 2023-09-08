@@ -8,6 +8,7 @@ import {getSymbolList, getWatchlistTable} from '../../../apis/Onboarding/watchli
 import {CONSTANT_TEXT} from '../../../Constants/enums/constantText';
 import SymbolPopup from './ModalComponent';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import WatchTableComponent from '../../Dashboard/TableComponent/WatchlistTable';
 
 interface WatchListProps {
   navigation: any;
@@ -109,7 +110,7 @@ const WatchListTable: React.FC<WatchListProps> = ({navigation, route}) => {
               </Text>
             </View>
           ) : (
-            <TableComponent
+            <WatchTableComponent
               isdashboardScreenerSuccess={isWatchlistTableSuccess}
               isScreenerSaveData={isWatchlistTable}
             />

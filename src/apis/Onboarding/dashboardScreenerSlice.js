@@ -31,7 +31,7 @@ const dashboardScreenerSlice = createSlice({
       state.loader = false;
       state.isdashboardScreenerError = '';
       state.isdashboardScreenerSuccess = action.payload?.data;
-      state.totalPages = parseInt(action.payload?.data?.total_length / 20);
+      state.totalPages = Math.ceil(action.payload?.data?.total_length / 20);
       state.isScreenerSaveData = action.payload?.data?.response;
       if (payload.data?.response.length == 0) {
         state.noTabClickData = true;

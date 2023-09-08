@@ -16,7 +16,7 @@ import {
 import TableComponent from './TableComponent/TableComponent';
 import {useSelector, useDispatch} from 'react-redux';
 import {uploadFcmToken, getAlert} from '../../apis/Onboarding/authenticationSlice';
-import {dashboardScreener} from '../../apis/Onboarding/dashboardScreenerSlice';
+import {dashboardScreener, setCurrentPage} from '../../apis/Onboarding/dashboardScreenerSlice';
 import {getDashboardTabData} from '../../apis/Onboarding/dashboardTabDataSlice';
 import Spinner from 'react-native-loading-spinner-overlay';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -32,7 +32,7 @@ import {setClearFilter} from '../../apis/Onboarding/selectedFiltersSlice';
 import DeviceInfo from 'react-native-device-info';
 import {useNavigation} from '@react-navigation/native';
 import FONTS from '../../Constants/enums/Fonts';
-import { scaleWidth } from '../../Constants/enums/Dimensions';
+import {scaleWidth} from '../../Constants/enums/Dimensions';
 interface Data {
   segment?: string;
   sector?: string;
@@ -57,6 +57,7 @@ const Dashboard: React.FC<any> = (props: any) => {
     totalPages,
     currentPage,
   } = isDashboardTabData;
+  const [isScrollTrue, setisScrollTrue] = useState<boolean>(false);
 
   const {height} = Dimensions.get('window');
   const dispatch = useDispatch();
@@ -85,9 +86,6 @@ const Dashboard: React.FC<any> = (props: any) => {
       getDeviceType: DeviceType,
     });
   };
-  useEffect(() => {
-    // console.log('WORKEDD,DASHBOARD+++++');
-  }, []);
   useEffect(() => {
     getDeviceInfo();
   }, []);
@@ -283,9 +281,24 @@ const Dashboard: React.FC<any> = (props: any) => {
   }, [data, isDashboardTabDataSuccess]);
 
   React.useEffect(() => {
-    if (isdashboardScreenerSuccess?.status == 'success') {
-      console.log('NEW_DATA_COMING');
-      setScreenerData(prevData => [...prevData, ...isdashboardScreenerSuccess?.response]);
+    if (isScrollTrue) {
+      setScreenerData([]);
+      if (
+        isdashboardScreenerSuccess?.response &&
+        Array.isArray(isdashboardScreenerSuccess.response) &&
+        isdashboardScreenerSuccess?.status == 'success'
+      ) {
+        setScreenerData(isdashboardScreenerSuccess.response);
+        setisScrollTrue(false);
+        dispatch(setCurrentPage(1)); //
+      }
+    } else if (isdashboardScreenerSuccess?.status === 'success') {
+      if (
+        isdashboardScreenerSuccess?.response &&
+        Array.isArray(isdashboardScreenerSuccess.response)
+      ) {
+        setScreenerData(oldData => [...oldData, ...isdashboardScreenerSuccess.response]);
+      }
     }
   }, [isdashboardScreenerSuccess?.status]);
 
@@ -293,6 +306,7 @@ const Dashboard: React.FC<any> = (props: any) => {
     setData(currentState => {
       return {...currentState, [type]: value};
     });
+    setisScrollTrue(true);
   };
   // Function to clear filters
   const clearFilters = async () => {

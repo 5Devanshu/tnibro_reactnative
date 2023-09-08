@@ -758,6 +758,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
 
   const fetchData = page => {
     console.log('PAGE=====', page);
+    console.log('totalPages=====', totalPages);
     if (page <= totalPages) {
       AsyncStorage.getItem('userId')
         .then(userid => {

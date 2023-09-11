@@ -270,7 +270,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
       } else {
         setSortDirection('asc');
       }
-      sortData(isdashboardScreenerSuccess, data, sortDirection, isScreenerSaveData);
+      sortData(tableStocksData, data, sortDirection, isScreenerSaveData);
     }
   };
   const sortData = (response, column, direction, screenerData) => {
@@ -1856,9 +1856,9 @@ const TableComponent: React.FC<TableComponentProps> = ({
                         const {y} = nativeEvent.contentOffset;
                         leftRef.current?.scrollTo({y, animated: false});
                       }}
-                      onMomentumScrollEnd={(event)=>{
-                        if(isCloseToBottom(event.nativeEvent)){
-                          fetchData(currentPage+1)
+                      onMomentumScrollEnd={event => {
+                        if (isCloseToBottom(event.nativeEvent)) {
+                          fetchData(currentPage + 1);
                         }
                       }}>
                       {isdashboardScreenerSuccess && isdashboardScreenerSuccess.length === 0 ? (

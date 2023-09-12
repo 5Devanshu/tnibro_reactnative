@@ -42,5 +42,12 @@ const IMAGES = {
   toggle_On: require('../../assets/images/Toggle/toggleon.png'),
   Search_icon: require('../../assets/images/SearchIcon/search.png'),
   Notification_icon: require('../../assets/images/SearchIcon/notification_icon.png'),
+  All_Logo: require('../../assets/images/AllLogo.png'),
+  Buy_Logo: require('../../assets/images/BuyLogo.png'),
+  Sell_Logo: require('../../assets/images/SellLogo.png'),
+  Sorting_Up: require('../../assets/images/SortingUp.png'),
+  Sorting_Down: require('../../assets/images/SortingDown.png'),
+  increment: require('../../assets/images/increment.png'),
+  decrement: require('../../assets/images/decrement.png'),
 };
 export default IMAGES;

@@ -18,8 +18,8 @@ const styles = StyleSheet.create({
     // borderRadius: 10,
   },
   sortIcon: {
-    width: 10,
-    height: 20,
+    width: 25,
+    height: 25,
     marginHorizontal: 5,
   },
   paginationNavIcon: {
@@ -38,11 +38,11 @@ const styles = StyleSheet.create({
   blankCell: {
     height: scaleHeight(54), ///// symbol height
     backgroundColor: '#F0F0F0',
-    // borderBottomColor: borderColor,
+    // backgroundColor: 'pink',
     justifyContent: 'center',
     alignItems: 'center',
     flexDirection: 'row',
-    // borderTopLeftRadius: 10,
+    borderTopLeftRadius: 10,
     elevation: 5,
     shadowColor: '#2B3F28',
     shadowOffset: {
@@ -61,8 +61,9 @@ const styles = StyleSheet.create({
   },
   slidingTable: {borderWidth: 1, borderColor},
   head: {
-    height: scaleHeight(54),
-    textAlign: 'center',
+    // height: scaleHeight(54),
+    // textAlign: 'center',
+    // backgroundColor: 'red',//////
   },
   wrapper: {flexDirection: 'row'},
   title: {flex: 1, backgroundColor: '#f6f8fa'},
@@ -93,6 +94,18 @@ const styles = StyleSheet.create({
     fontSize: normalizeFont(12),
     // fontFamily: 'Montreal-Light',
   },
+  headertxt: {
+    color: '#0F1419',
+    // textAlign: 'center',
+    fontSize: 11,
+    lineHeight: 17,
+    marginTop:5,
+    // alignSelf:'center',
+    // backgroundColor:'red',
+    // width:'50%',
+    // justifyContent:'center',
+    // alignItems:'center',
+  },
   dataWrapper: {
     // marginTop: -1
     marginTop: scaleHeight(12),
@@ -106,10 +119,12 @@ const styles = StyleSheet.create({
   },
   tableHeader: {
     // height: 75,
-    height: scaleHeight(54),
+    height: scaleHeight(55),
     // justifyContent: 'center',
     //flexDirection: 'row',
-    alignItems: 'center',
+    // alignItems: 'center',
+    //  textAlign: 'center',
+    // backgroundColor: 'red', //////
   },
   paginationContainer: {
     flexDirection: 'row',

@@ -49,8 +49,8 @@ interface TableComponentProps {
   DData: any;
   totalPages: any;
   currentPage: any;
-  tableStocksData:any;
-  setTableStockeData:any;
+  tableStocksData: any;
+  setTableStockeData: any;
 }
 interface SuggestionData {
   address: string;
@@ -106,8 +106,8 @@ const TableComponent: React.FC<TableComponentProps> = ({
   // const [tableStocksData, setTableStockeData] = useState(isdashboardScreenerSuccess);
   const [headermodalVisible, setHeaderModalVisible] = useState<boolean>(false);
   const [headerIcon, setHeaderIcon] = useState<SuggestionData | null>(null);
-    // console.log('tableStocks', tableStocksData);
-///// for filter all dropdown data state
+  console.log('tableStocks', tableStocksData);
+  ///// for filter all dropdown data state
   useEffect(() => {
     const fetchSelectedFilters = async () => {
       try {
@@ -819,7 +819,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
           flexDirection: 'row',
           justifyContent: 'space-between',
           alignItems: 'center',
-          backgroundColor: 'white',
+          // backgroundColor: 'white',
         }}>
         <View style={{width: '50%', backgroundColor: 'white'}}>
           <DropDownElement
@@ -834,53 +834,30 @@ const TableComponent: React.FC<TableComponentProps> = ({
             width: '50%',
             flexDirection: 'row',
             alignItems: 'center',
-            backgroundColor: 'white',
-            padding: 5,
           }}>
           <TouchableOpacity>
             <TextInput //use for counter
               style={{
-                fontSize: 15,
+                fontSize: 12,
                 fontWeight: '500',
                 color: 'black',
                 alignSelf: 'center',
-                padding: 5,
+                paddingLeft: 5,
               }}
-              // keyboardType="numeric"
               placeholderTextColor="black"
               value={input_value}
               onChangeText={txt => handleonChange(txt, value_type)}
               maxLength={4}
             />
           </TouchableOpacity>
-          <View style={{marginLeft: 10}}>
+          <View style={{marginLeft: 10, flexDirection: 'row'}}>
             <TouchableOpacity onPress={() => incrementCounter(value_type, input_value)}>
-              <Text
-                style={{
-                  color: 'black',
-                  fontWeight: '500',
-                  backgroundColor: 'lightgray',
-                  paddingHorizontal: 5,
-                  fontSize: 15,
-                  textAlign: 'center',
-                }}>
-                +
-              </Text>
+              <Image source={IMAGES.increment} style={{height: 20, width: 20}} />
             </TouchableOpacity>
             <TouchableOpacity
-              style={{marginTop: 3}}
-              onPress={() => decrementCounter(value_type, input_value)}>
-              <Text
-                style={{
-                  color: 'black',
-                  fontWeight: '500',
-                  backgroundColor: 'lightgray',
-                  padding: 2,
-                  fontSize: 15,
-                  textAlign: 'center',
-                }}>
-                -
-              </Text>
+              onPress={() => decrementCounter(value_type, input_value)}
+              style={{marginLeft: 3}}>
+              <Image source={IMAGES.decrement} style={{height: 20, width: 20}} />
             </TouchableOpacity>
           </View>
         </View>
@@ -1367,7 +1344,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                   </Text>
                   <Image
                     resizeMode="contain"
-                    style={[styles.sortIcon, {tintColor: '#000'}]}
+                    style={[styles.sortIcon, {tintColor: '#000', width: 10, height: 20}]}
                     source={
                       sortDirection === 'asc' && sorteeCol === 'symbol'
                         ? IMAGES.Down_Arrow
@@ -1529,290 +1506,348 @@ const TableComponent: React.FC<TableComponentProps> = ({
                           onPress={() => handleSortColumn(item.col)}>
                           <View
                             style={[
-                              styles.head,
                               styles.tableHeader,
                               {
                                 width: stockTable.widthArr[index],
                                 // backgroundColor: [0, 1, 2].includes(index) ? '#f5f5f5' : '#CCCCCC',
-                                backgroundColor: '#E2E2E2',
-                                ...Platform.select({
-                                  ios: {
-                                    shadowColor: 'rgba(43, 63, 40, 0.18)',
-                                    shadowOffset: {
-                                      width: 0,
-                                      height: 0,
-                                    },
-                                    shadowOpacity: 1,
-                                    shadowRadius: 10.60937,
-                                  },
-                                  android: {
-                                    elevation: 5,
-                                  },
-                                }),
-                                // borderTopRightRadius: item.label === '52 weeks low' ? 10 : 0,
+                                backgroundColor: '#F0F0F0',
+                                // ...Platform.select({
+                                //   ios: {
+                                //     shadowColor: 'rgba(43, 63, 40, 0.18)',
+                                //     shadowOffset: {
+                                //       width: 0,
+                                //       height: 0,
+                                //     },
+                                //     shadowOpacity: 1,
+                                //     shadowRadius: 10.60937,
+                                //   },
+                                //   android: {
+                                //     elevation: 5,
+                                //   },
+                                // }),
                               },
                             ]}>
-                            <View style={{flexDirection: 'row'}}>
-                              <TouchableOpacity //question mark tooltip Icon
-                                onPress={() => {
-                                  handleSuggestion(index);
-                                }}>
-                                <Image
-                                  source={item.icon}
-                                  style={{height: 18, width: 15, marginHorizontal: 3}}
-                                />
-                              </TouchableOpacity>
-                              <Text
-                                style={[
-                                  styles.text,
-                                  {
-                                    color: [0, 1].includes(index) ? '#000' : '#000',
-                                    fontSize: 14,
-                                  },
-                                ]}>
-                                {item.label}
-                              </Text>
-                              {index == 0 && ( //all tab
-                                <TouchableOpacity
-                                  onPress={() =>
-                                    dispatch(
-                                      setSelectedFilters({
-                                        value: 'All',
-                                        filter_type: 'recommendation_filter',
-                                      }),
-                                    )
-                                  }
-                                  style={{
-                                    backgroundColor: COLORS.gray,
-                                    alignSelf: 'center',
-                                    padding: 2,
-                                    borderRadius: 5,
-                                  }}>
-                                  <Text>All</Text>
-                                </TouchableOpacity>
-                              )}
-                              {index == 0 && ( //sell tab
-                                <TouchableOpacity
-                                  onPress={() =>
-                                    dispatch(
-                                      setSelectedFilters({
-                                        value: 'Sell',
-                                        filter_type: 'recommendation_filter',
-                                      }),
-                                    )
-                                  }
-                                  style={{
-                                    backgroundColor: COLORS.gray,
-                                    alignSelf: 'center',
-                                    padding: 2,
-                                    borderRadius: 5,
-                                    marginHorizontal: 5,
-                                  }}>
-                                  <Text>Sell</Text>
-                                </TouchableOpacity>
-                              )}
-
-                              {index == 0 && ( //buy tab
-                                <TouchableOpacity
-                                  onPress={() =>
-                                    dispatch(
-                                      setSelectedFilters({
-                                        value: 'Buy',
-                                        filter_type: 'recommendation_filter',
-                                      }),
-                                    )
-                                  }
-                                  style={{
-                                    backgroundColor: COLORS.gray,
-                                    alignSelf: 'center',
-                                    padding: 2,
-                                    borderRadius: 5,
-                                  }}>
-                                  <Text>Buy</Text>
-                                </TouchableOpacity>
-                              )}
-                              {index !== 8 &&
-                                index !== 9 && ( //sorting icon
-                                  <Image
-                                    alt=""
-                                    resizeMode="contain"
-                                    style={[
-                                      styles.sortIcon,
-                                      // {tintColor: [0, 1, 2].includes(index) ? '#000' : '#000'},
-                                      {
-                                        tintColor:
-                                          sortDirection === 'asc' && sorteeCol === item.col
-                                            ? COLORS.Binance_red
-                                            : COLORS.Binance_green,
-                                      },
-                                    ]}
-                                    source={
-                                      sortDirection === 'asc' && sorteeCol === item.col
-                                        ? IMAGES.Down_Arrow
-                                        : IMAGES.Up_Arrow
-                                    }
-                                  />
-                                )}
-                            </View>
-                            {index == 8 && ( // previoues candlestick pattern
-                              <View style={{width: '90%'}}>
-                                <View
-                                  style={{
-                                    width: '100%',
-                                    backgroundColor: COLORS.White,
-                                    padding: FixedValue.CONSTANT_VALUE_7,
-                                  }}>
-                                  <TouchableOpacity
-                                    style={{
-                                      height: FixedValue.CONSTANT_VALUE_20,
-                                      borderColor: COLORS.gray,
-                                      borderWidth: FixedValue.CONSTANT_VALUE_1,
-                                      paddingLeft: FixedValue.CONSTANT_VALUE_8,
-                                      backgroundColor: COLORS.White,
-                                      flexDirection: 'row',
-                                      justifyContent: 'space-between',
-                                      alignItems: 'center',
-                                    }}
-                                    activeOpacity={0.8}
-                                    onPress={openPrev_Pattern_Modal}>
-                                    <Text style={{color: 'black'}}>{previous_pattern}</Text>
-                                    <View>
-                                      <Image
-                                        alt=""
-                                        resizeMode="contain"
-                                        style={[
-                                          styles.sortIcon,
-                                          {
-                                            tintColor: 'black',
-                                          },
-                                        ]}
-                                        source={isPrevClicked ? IMAGES.Down_Arrow : IMAGES.Up_Arrow}
-                                      />
-                                    </View>
-                                  </TouchableOpacity>
-                                  <Modal
-                                    visible={isprevPatternModal}
-                                    animationType="slide"
-                                    transparent>
-                                    <TouchableOpacity
-                                      onPress={() => {
-                                        setIsPrevPatternModal(false);
-                                      }}
-                                      style={{
-                                        flex: 1,
-                                        backgroundColor: 'rgba(0,0,0,0.5)',
-                                        justifyContent: 'center',
-                                        alignItems: 'center',
-                                      }}>
-                                      <View
-                                        style={{
-                                          width: '70%',
-                                          height: '50%',
-                                          backgroundColor: '#fff',
-                                          borderRadius: 10,
-                                          // justifyContent: 'center',
-                                          //  alignItems: 'center',
-                                        }}>
-                                        <TextInput //use for search in modal previous pattern
-                                          placeholder="search"
-                                          style={styles.searchInputs}
-                                          onChangeText={prev_pattern_Search}
-                                          value={prevSearchTerm}
-                                        />
-                                        <FlatList
-                                          style={{backgroundColor: '#fff', width: '100%'}}
-                                          data={patternFilteredData}
-                                          renderItem={({item}) => (
-                                            <RenderComponent
-                                              item={item}
-                                              pattern_value="previous_pattern"
-                                            />
-                                          )}
-                                          keyExtractor={item => item.id.toString()}
-                                        />
-                                      </View>
-                                    </TouchableOpacity>
-                                  </Modal>
-                                </View>
-                              </View>
-                            )}
-                            {index == 9 && ( // use for current candlestick pattern dropdown modal
+                            <View style={{flexDirection: 'column'}}>
                               <View
                                 style={{
-                                  width: '90%',
-                                  //height: '20%',
-                                  backgroundColor: COLORS.White,
-                                  padding: FixedValue.CONSTANT_VALUE_7,
+                                  flexDirection: 'row',
+                                  width: '100%',
+                                  justifyContent: 'center',
                                 }}>
-                                <TouchableOpacity
-                                  style={{
-                                    height: FixedValue.CONSTANT_VALUE_20,
-                                    borderColor: COLORS.gray,
-                                    borderWidth: FixedValue.CONSTANT_VALUE_1,
-                                    paddingLeft: FixedValue.CONSTANT_VALUE_8,
-                                    backgroundColor: COLORS.White,
-                                    flexDirection: 'row',
-                                    justifyContent: 'space-between',
-                                    alignItems: 'center',
-                                  }}
-                                  activeOpacity={0.8}
-                                  onPress={openModal}>
-                                  <Text style={{color: 'black'}}>{current_pattern}</Text>
-                                  <View>
+                                <Text style={[styles.headertxt]}>{item.label}</Text>
+                                {index == 14 && (
+                                  <TouchableOpacity //question mark tooltip Icon
+                                    onPress={() => {
+                                      handleSuggestion(index);
+                                    }}
+                                    style={{marginTop: 5}}>
+                                    <Image
+                                      source={item.icon}
+                                      style={{height: 18, width: 15, marginHorizontal: 3}}
+                                    />
+                                  </TouchableOpacity>
+                                )}
+                                {index == 15 && (
+                                  <TouchableOpacity //question mark tooltip Icon
+                                    onPress={() => {
+                                      handleSuggestion(index);
+                                    }}
+                                    style={{marginTop: 5}}>
+                                    <Image
+                                      source={item.icon}
+                                      style={{height: 18, width: 15, marginHorizontal: 3}}
+                                    />
+                                  </TouchableOpacity>
+                                )}
+                              </View>
+                              <View
+                                style={{
+                                  flexDirection: 'row',
+                                  position: 'absolute',
+                                  marginTop: 5,
+                                  width: '100%',
+                                  justifyContent: 'center',
+                                }}>
+                                {index == 0 && ( //all tab
+                                  <TouchableOpacity
+                                    onPress={() =>
+                                      dispatch(
+                                        setSelectedFilters({
+                                          value: 'All',
+                                          filter_type: 'recommendation_filter',
+                                        }),
+                                      )
+                                    }>
+                                    <Image
+                                      source={IMAGES.All_Logo}
+                                      style={{height: 20, width: 20}}
+                                    />
+                                  </TouchableOpacity>
+                                )}
+                                {index == 0 && ( //sell tab
+                                  <TouchableOpacity
+                                    onPress={() =>
+                                      dispatch(
+                                        setSelectedFilters({
+                                          value: 'Sell',
+                                          filter_type: 'recommendation_filter',
+                                        }),
+                                      )
+                                    }
+                                    style={{
+                                      backgroundColor: COLORS.gray,
+                                      marginHorizontal: 5,
+                                    }}>
+                                    <Image
+                                      source={IMAGES.Sell_Logo}
+                                      style={{height: 20, width: 20}}
+                                    />
+                                  </TouchableOpacity>
+                                )}
+
+                                {index == 0 && ( //buy tab
+                                  <TouchableOpacity
+                                    onPress={() =>
+                                      dispatch(
+                                        setSelectedFilters({
+                                          value: 'Buy',
+                                          filter_type: 'recommendation_filter',
+                                        }),
+                                      )
+                                    }
+                                    style={{
+                                      backgroundColor: COLORS.gray,
+                                    }}>
+                                    <Image
+                                      source={IMAGES.Buy_Logo}
+                                      style={{height: 20, width: 20}}
+                                    />
+                                  </TouchableOpacity>
+                                )}
+                              </View>
+                              <View
+                                style={{
+                                  flexDirection: 'row',
+                                  alignItems: 'center',
+                                  justifyContent: 'center',
+                                  marginTop: [0].includes(index) ? 4 : 0,
+                                }}>
+                                {index !== 8 &&
+                                  index !== 9 && ( //sorting icon
                                     <Image
                                       alt=""
                                       resizeMode="contain"
-                                      style={[
-                                        styles.sortIcon,
-                                        {
-                                          tintColor: 'black',
-                                        },
-                                      ]}
-                                      source={isClicked ? IMAGES.Down_Arrow : IMAGES.Up_Arrow}
+                                      style={[styles.sortIcon]}
+                                      source={
+                                        sortDirection === 'asc' && sorteeCol === item.col
+                                          ? IMAGES.Sorting_Down
+                                          : IMAGES.Sorting_Up
+                                      }
                                     />
-                                  </View>
-                                </TouchableOpacity>
-                                <Modal visible={modalVisible} animationType="slide" transparent>
-                                  <TouchableOpacity
+                                  )}
+                                {index !== 14 && index !== 15 && (
+                                  <TouchableOpacity //question mark tooltip Icon
                                     onPress={() => {
-                                      setModalVisible(false);
-                                    }}
-                                    style={{
-                                      flex: 1,
-                                      backgroundColor: 'rgba(0,0,0,0.5)',
-                                      justifyContent: 'center',
-                                      alignItems: 'center',
+                                      handleSuggestion(index);
                                     }}>
+                                    <Image
+                                      source={item.icon}
+                                      style={{height: 18, width: 15, marginHorizontal: 3}}
+                                    />
+                                  </TouchableOpacity>
+                                )}
+                                {index == 8 && ( // previoues candlestick pattern
+                                  <View style={{width: '70%', height: '100%'}}>
                                     <View
                                       style={{
-                                        width: '70%',
-                                        height: '50%',
-                                        backgroundColor: '#fff',
-                                        borderRadius: 10,
+                                        width: '100%',
+                                        backgroundColor: COLORS.White,
+                                        padding: FixedValue.CONSTANT_VALUE_1,
                                       }}>
-                                      <TextInput
-                                        placeholder="search"
-                                        style={styles.searchInputs}
-                                        onChangeText={handleSearch}
-                                        value={searchTerm}
-                                      />
-                                      <FlatList
-                                        style={{backgroundColor: '#fff', width: '100%'}}
-                                        data={filteredData}
-                                        renderItem={({item}) => (
-                                          <ItemComponent
-                                            item={item}
-                                            index={index}
-                                            pattern_value="current_pattern"
+                                      <TouchableOpacity
+                                        style={{
+                                          width: '100%',
+                                          borderColor: COLORS.gray,
+                                          borderWidth: FixedValue.CONSTANT_VALUE_1,
+                                          paddingLeft: FixedValue.CONSTANT_VALUE_8,
+                                          backgroundColor: COLORS.White,
+                                          flexDirection: 'row',
+                                          justifyContent: 'space-between',
+                                          alignItems: 'center',
+                                        }}
+                                        activeOpacity={0.8}
+                                        onPress={openPrev_Pattern_Modal}>
+                                        <Text style={{color: 'black'}} numberOfLines={1}>
+                                          {previous_pattern}
+                                        </Text>
+                                        <View>
+                                          <Image
+                                            alt=""
+                                            resizeMode="contain"
+                                            style={[
+                                              styles.sortIcon,
+                                              {
+                                                tintColor: 'black',
+                                                width: 10,
+                                                height: 20,
+                                              },
+                                            ]}
+                                            source={
+                                              isPrevClicked ? IMAGES.Down_Arrow : IMAGES.Up_Arrow
+                                            }
                                           />
-                                        )}
-                                        keyExtractor={item => item.id.toString()}
-                                      />
+                                        </View>
+                                      </TouchableOpacity>
+                                      <Modal
+                                        visible={isprevPatternModal}
+                                        animationType="slide"
+                                        transparent>
+                                        <TouchableOpacity
+                                          onPress={() => {
+                                            setIsPrevPatternModal(false);
+                                          }}
+                                          style={{
+                                            flex: 1,
+                                            backgroundColor: 'rgba(0,0,0,0.5)',
+                                            justifyContent: 'center',
+                                            alignItems: 'center',
+                                          }}>
+                                          <View
+                                            style={{
+                                              width: '70%',
+                                              height: '50%',
+                                              backgroundColor: '#fff',
+                                              borderRadius: 10,
+                                              // justifyContent: 'center',
+                                              //  alignItems: 'center',
+                                            }}>
+                                            <TextInput //use for search in modal previous pattern
+                                              placeholder="search"
+                                              style={styles.searchInputs}
+                                              onChangeText={prev_pattern_Search}
+                                              value={prevSearchTerm}
+                                            />
+                                            <FlatList
+                                              style={{backgroundColor: '#fff', width: '100%'}}
+                                              data={patternFilteredData}
+                                              renderItem={({item}) => (
+                                                <RenderComponent
+                                                  item={item}
+                                                  pattern_value="previous_pattern"
+                                                />
+                                              )}
+                                              keyExtractor={item => item.id.toString()}
+                                            />
+                                          </View>
+                                        </TouchableOpacity>
+                                      </Modal>
                                     </View>
-                                  </TouchableOpacity>
-                                </Modal>
+                                  </View>
+                                )}
+                                {index == 9 && ( // use for current candlestick pattern dropdown modal
+                                  <View
+                                    style={{
+                                      width: '70%',
+                                      //height: '20%',
+                                      backgroundColor: COLORS.White,
+                                      padding: FixedValue.CONSTANT_VALUE_1,
+                                    }}>
+                                    <TouchableOpacity
+                                      style={{
+                                        width: '100%',
+                                        borderColor: COLORS.gray,
+                                        borderWidth: FixedValue.CONSTANT_VALUE_1,
+                                        paddingLeft: FixedValue.CONSTANT_VALUE_8,
+                                        backgroundColor: COLORS.White,
+                                        flexDirection: 'row',
+                                        justifyContent: 'space-between',
+                                        alignItems: 'center',
+                                      }}
+                                      activeOpacity={0.8}
+                                      onPress={openModal}>
+                                      <Text style={{color: 'black'}} numberOfLines={1}>
+                                        {current_pattern}
+                                      </Text>
+                                      <View>
+                                        <Image
+                                          alt=""
+                                          resizeMode="contain"
+                                          style={[
+                                            styles.sortIcon,
+                                            {
+                                              tintColor: 'black',
+                                              width: 10,
+                                              height: 20,
+                                            },
+                                          ]}
+                                          source={isClicked ? IMAGES.Down_Arrow : IMAGES.Up_Arrow}
+                                        />
+                                      </View>
+                                    </TouchableOpacity>
+                                    <Modal visible={modalVisible} animationType="slide" transparent>
+                                      <TouchableOpacity
+                                        onPress={() => {
+                                          setModalVisible(false);
+                                        }}
+                                        style={{
+                                          flex: 1,
+                                          backgroundColor: 'rgba(0,0,0,0.5)',
+                                          justifyContent: 'center',
+                                          alignItems: 'center',
+                                        }}>
+                                        <View
+                                          style={{
+                                            width: '70%',
+                                            height: '50%',
+                                            backgroundColor: '#fff',
+                                            borderRadius: 10,
+                                          }}>
+                                          <TextInput
+                                            placeholder="search"
+                                            style={styles.searchInputs}
+                                            onChangeText={handleSearch}
+                                            value={searchTerm}
+                                          />
+                                          <FlatList
+                                            style={{backgroundColor: '#fff', width: '100%'}}
+                                            data={filteredData}
+                                            renderItem={({item}) => (
+                                              <ItemComponent
+                                                item={item}
+                                                index={index}
+                                                pattern_value="current_pattern"
+                                              />
+                                            )}
+                                            keyExtractor={item => item.id.toString()}
+                                          />
+                                        </View>
+                                      </TouchableOpacity>
+                                    </Modal>
+                                  </View>
+                                )}
+                                {index == 14 && (
+                                  <View style={{width: '80%'}}>
+                                    <Getdropdown
+                                      oper_type="fiftytwo_weeks_high_operator" ///operater value <,>
+                                      oper_value={selectedFilters.fiftytwo_weeks_high_operator}
+                                      value_type="fiftytwo_weeks_high_value" ///textinput value type
+                                      input_value={selectedFilters.fiftytwo_weeks_high_value}
+                                    />
+                                  </View>
+                                )}
+                                {index == 15 && (
+                                  <View style={{width: '80%'}}>
+                                    <Getdropdown
+                                      oper_type="fiftytwo_weeks_low_operator" ///operater value <,>
+                                      oper_value={selectedFilters.fiftytwo_weeks_low_operator}
+                                      value_type="fiftytwo_weeks_low_value" ///textinput value
+                                      input_value={selectedFilters.fiftytwo_weeks_low_value}
+                                    />
+                                  </View>
+                                )}
                               </View>
-                            )}
+                            </View>
+
                             {/* {index == 10 && ( //use for open tab dropdown and counter
                               <View>
                                 <Getdropdown
@@ -1822,27 +1857,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                   input_value={selectedFilters.close_open_pct_value}
                                 />
                               </View>
-                            )} */}
-                            {index == 14 && (
-                              <View style={{width: '100%'}}>
-                                <Getdropdown
-                                  oper_type="fiftytwo_weeks_high_operator" ///operater value <,>
-                                  oper_value={selectedFilters.fiftytwo_weeks_high_operator}
-                                  value_type="fiftytwo_weeks_high_value" ///textinput value type
-                                  input_value={selectedFilters.fiftytwo_weeks_high_value}
-                                />
-                              </View>
-                            )}
-                            {index == 15 && (
-                              <View>
-                                <Getdropdown
-                                  oper_type="fiftytwo_weeks_low_operator" ///operater value <,>
-                                  oper_value={selectedFilters.fiftytwo_weeks_low_operator}
-                                  value_type="fiftytwo_weeks_low_value" ///textinput value
-                                  input_value={selectedFilters.fiftytwo_weeks_low_value}
-                                />
-                              </View>
-                            )}
+                            )} No use  */}
                           </View>
                         </TouchableWithoutFeedback>
                       ))}

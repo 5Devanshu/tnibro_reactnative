@@ -69,6 +69,7 @@ const Dashboard: React.FC<any> = (props: any) => {
     timeframe: '1-d',
   });
   const [screenerData, setScreenerData] = React.useState<any[]>([]);
+  const [screenerFilterData, setScreenerFilterData] = React.useState<any[]>([]);
   const [isAutoRefreshEnabled, setAutoRefreshEnabled] = useState(true); ///use for autorefreshing
   const [deviceDetail, setDeviceDetail] = useState({
     getUniqueId: '',
@@ -283,12 +284,14 @@ const Dashboard: React.FC<any> = (props: any) => {
   React.useEffect(() => {
     if (isScrollTrue) {
       setScreenerData([]);
+      setScreenerFilterData([]);
       if (
         isdashboardScreenerSuccess?.response &&
         Array.isArray(isdashboardScreenerSuccess.response) &&
         isdashboardScreenerSuccess?.status == 'success'
       ) {
         setScreenerData(isdashboardScreenerSuccess.response);
+        setScreenerFilterData(isScreenerSaveData)
         setisScrollTrue(false);
         dispatch(setCurrentPage(1)); //
       }
@@ -298,6 +301,7 @@ const Dashboard: React.FC<any> = (props: any) => {
         Array.isArray(isdashboardScreenerSuccess.response)
       ) {
         setScreenerData(oldData => [...oldData, ...isdashboardScreenerSuccess.response]);
+        setScreenerFilterData(prevData => [...prevData, ...isScreenerSaveData]);
       }
     }
   }, [isdashboardScreenerSuccess?.status]);
@@ -470,7 +474,7 @@ const Dashboard: React.FC<any> = (props: any) => {
           ) : (
             <TableComponent
               isdashboardScreenerSuccess={isdashboardScreenerSuccess?.response}
-              isScreenerSaveData={isScreenerSaveData}
+              isScreenerSaveData={screenerFilterData}
               DData={data}
               totalPages={totalPages}
               currentPage={currentPage}

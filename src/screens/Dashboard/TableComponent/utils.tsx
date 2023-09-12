@@ -76,7 +76,7 @@ export const stockTable = {
       icon: require('../../../assets/images/question.png'),
     },
     {
-      label: 'High/low \n %gain',
+      label: 'High/low % gain',
       col: 'hi_low_gain_pct',
       icon: require('../../../assets/images/question.png'),
     },
@@ -96,17 +96,17 @@ export const stockTable = {
       icon: require('../../../assets/images/question.png'),
     },
     {
-      label: '7 days Avg \n Volume %',
+      label: '7 days Avg Vol %',
       col: 'seven_days_vol_total',
       icon: require('../../../assets/images/question.png'),
     },
     {
-      label: '10 days Avg \n Volume %',
+      label: '10 days Avg Vol %',
       col: 'seven_days_avg_vol',
       icon: require('../../../assets/images/question.png'),
     },
     {
-      label: 'Vol Greatest \n Open days',
+      label: 'Vol Greatest Open days',
       col: 'vol_greatest_open',
       icon: require('../../../assets/images/question.png'),
     },
@@ -151,11 +151,12 @@ export const stockTable = {
       icon: require('../../../assets/images/question.png'),
     },
   ],
-  widthArr: [140, 100, 120, 140, 120, 140, 140, 120, 200, 200, 150, 80, 80, 80, 190, 190],
+  // widthArr: [140, 100, 120, 140, 120, 140, 140, 120, 200, 200, 150, 80, 80, 80, 190, 190],
+  widthArr: [100, 87, 87, 88, 85, 100, 107, 138, 166, 160, 73, 73, 73, 73, 180, 180],
 };
 
 export function formatDate(date: string): string {
-  return moment(date).format('MMMM D,YYYY');
+  return moment(date).format('MMM D,YYYY');
 }
 
 export const Suggestiondata = [

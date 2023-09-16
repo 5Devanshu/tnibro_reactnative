@@ -46,11 +46,12 @@ import {normalizeFont, scaleHeight, scaleWidth} from '../../../Constants/enums/D
 interface TableComponentProps {
   isdashboardScreenerSuccess: any;
   isScreenerSaveData: any; // You should replace 'any' with the actual type for this prop
-  DData: any;
-  totalPages: any;
-  currentPage: any;
+  // DData: any;
+  // totalPages: any;
+  // currentPage: any;
   tableStocksData: any;
   setTableStockeData: any;
+  noDataFound: boolean;
 }
 interface SuggestionData {
   address: string;
@@ -59,11 +60,12 @@ interface SuggestionData {
 const TableComponent: React.FC<TableComponentProps> = ({
   isdashboardScreenerSuccess,
   isScreenerSaveData,
-  DData,
-  totalPages,
-  currentPage,
+  // DData,
+  // totalPages,
+  // currentPage,
   tableStocksData,
   setTableStockeData,
+  noDataFound,
 }) => {
   // export default function TableComponent() {
   const leftRef = useRef<ScrollView>(null);
@@ -106,7 +108,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
   // const [tableStocksData, setTableStockeData] = useState(isdashboardScreenerSuccess);
   const [headermodalVisible, setHeaderModalVisible] = useState<boolean>(false);
   const [headerIcon, setHeaderIcon] = useState<SuggestionData | null>(null);
-  console.log('tableStocks', tableStocksData);
+  console.log('noDataFound==========TABLEEE', noDataFound);
   ///// for filter all dropdown data state
   useEffect(() => {
     const fetchSelectedFilters = async () => {
@@ -756,36 +758,36 @@ const TableComponent: React.FC<TableComponentProps> = ({
     }
   };
 
-  const fetchData = page => {
-    console.log('PAGE=====', page);
-    console.log('totalPages=====', totalPages);
-    if (page <= totalPages) {
-      AsyncStorage.getItem('userId')
-        .then(userid => {
-          return dispatch(
-            dashboardScreener({
-              segment: DData?.segment,
-              sector: DData?.sector,
-              userid: userid,
-              timeframe: DData?.timeframe,
-              page_no: page, // Pass the current page
-              per_page: 20,
-            }),
-          );
-        })
-        .then(() => {
-          dispatch(setCurrentPage(page)); // Update the current page
-        })
-        .catch(e => {
-          console.log('error', e);
-        });
-    }
-  };
-  const isCloseToBottom = ({layoutMeasurement, contentOffset, contentSize}) => {
-    // const paddingToBottom = 20;
-    const paddingToBottom = 20;
-    return layoutMeasurement.height + contentOffset.y >= contentSize.height - paddingToBottom;
-  };
+  // const fetchData = page => {
+  //   console.log('PAGE=====', page);
+  //   console.log('totalPages=====', totalPages);
+  //   if (page <= totalPages) {
+  //     AsyncStorage.getItem('userId')
+  //       .then(userid => {
+  //         return dispatch(
+  //           dashboardScreener({
+  //             segment: DData?.segment,
+  //             sector: DData?.sector,
+  //             userid: userid,
+  //             timeframe: DData?.timeframe,
+  //             page_no: page, // Pass the current page
+  //             per_page: 20,
+  //           }),
+  //         );
+  //       })
+  //       .then(() => {
+  //         dispatch(setCurrentPage(page)); // Update the current page
+  //       })
+  //       .catch(e => {
+  //         console.log('error', e);
+  //       });
+  //   }
+  // };
+  // const isCloseToBottom = ({layoutMeasurement, contentOffset, contentSize}) => {
+  //   // const paddingToBottom = 20;
+  //   const paddingToBottom = 20;
+  //   return layoutMeasurement.height + contentOffset.y >= contentSize.height - paddingToBottom;
+  // };
   const handleAlertSubscribe = async (data: any, symbol_id: number) => {
     const temp = isdashboardScreenerSuccess.findIndex((item: any) => item?.symbol === data);
     await setActivePrice(isdashboardScreenerSuccess[temp]?.CMP);
@@ -1359,9 +1361,9 @@ const TableComponent: React.FC<TableComponentProps> = ({
                 style={styles.mainScroll}
                 scrollEnabled={false}
                 showsVerticalScrollIndicator={false}>
-                {isdashboardScreenerSuccess && isdashboardScreenerSuccess.length === 0 ? (
+                {noDataFound ? (
                   <View style={{width: '100%', alignItems: 'center'}}>
-                    <Text style={styles.noDataLabel}>{''}</Text>
+                    <Text style={styles.noDataLabel}>No Data Found</Text>
                   </View>
                 ) : (
                   <Table>
@@ -1584,7 +1586,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                     />
                                   </TouchableOpacity>
                                 )}
-                                {index == 0 && ( //sell tab
+                                {/* {index == 0 && ( //sell tab
                                   <TouchableOpacity
                                     onPress={() =>
                                       dispatch(
@@ -1603,9 +1605,9 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                       style={{height: 20, width: 20}}
                                     />
                                   </TouchableOpacity>
-                                )}
+                                )} */}
 
-                                {index == 0 && ( //buy tab
+                                {/* {index == 0 && ( //buy tab
                                   <TouchableOpacity
                                     onPress={() =>
                                       dispatch(
@@ -1623,7 +1625,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                       style={{height: 20, width: 20}}
                                     />
                                   </TouchableOpacity>
-                                )}
+                                )} */}
                               </View>
                               <View
                                 style={{
@@ -1871,11 +1873,12 @@ const TableComponent: React.FC<TableComponentProps> = ({
                         const {y} = nativeEvent.contentOffset;
                         leftRef.current?.scrollTo({y, animated: false});
                       }}
-                      onMomentumScrollEnd={event => {
-                        if (isCloseToBottom(event.nativeEvent)) {
-                          fetchData(currentPage + 1);
-                        }
-                      }}>
+                      // onMomentumScrollEnd={event => {
+                      //   if (isCloseToBottom(event.nativeEvent)) {
+                      //     fetchData(currentPage + 1);
+                      //   }
+                      // }}
+                    >
                       {isdashboardScreenerSuccess && isdashboardScreenerSuccess.length === 0 ? (
                         <View style={{width: '100%', alignItems: 'center', height: '100%'}}>
                           <Image
@@ -1894,6 +1897,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                 style={[
                                   styles.rowbox,
                                   {backgroundColor: index % 2 === 0 ? '#fff' : '#f5f5f5'},
+                                  // {backgroundColor: 'blue',paddingBottom:5},
                                 ]}>
                                 {tableHeaders.map((item: any, rowIndex: number) => (
                                   <View
@@ -1903,10 +1907,9 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                       {
                                         width: stockTable.widthArr[rowIndex],
                                         paddingRight: 15,
-                                        // backgroundColor: [0, 1, 2].includes(rowIndex)
-                                        //   ? '#f5f5f5'
-                                        //   : 'transparent',
-                                        backgroundColor: COLORS.PrimaryWhite,
+                                        backgroundColor: [0, 1, 2].includes(rowIndex)
+                                          ? '#f5f5f5'
+                                          : 'transparent',
                                         // marginTop:8,
                                         ...Platform.select({
                                           ios: {

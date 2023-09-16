@@ -1,3 +1,4 @@
+import {COLORS} from '../../Constants/enums/colorsEnum';
 import {StyleSheet} from 'react-native';
 
 const styles = StyleSheet.create({
@@ -75,7 +76,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   danger: {
-    color: 'red',
+    color: 'black',
     textAlign: 'center',
     textTransform: 'capitalize',
   },
@@ -85,9 +86,9 @@ const styles = StyleSheet.create({
     tintColor: '#CCCCCC',
   },
   noDataLabel: {
-    color: '#CCCCCC',
+    color: 'black',
     fontFamily: 'Montreal-Light',
-    fontSize: 16,
+    fontSize: 26,
   },
   tableBox: {
     borderWidth: 1,

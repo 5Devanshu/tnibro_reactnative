@@ -114,6 +114,7 @@ import {
   addAlertWatchListSuccess,
   addAlertWatchListFailure,
 } from './watchlistSlice';
+import {getGainerData, getGainerDataFailure, getGainerDataSuccess} from './gainerSlice';
 
 function UserException(message) {
   this.response;
@@ -293,7 +294,7 @@ function* getResendEmailApi(action) {
 function* getDashboardTabDataApi(action) {
   try {
     const response = yield call(() =>
-      getRequestAuth(API_ENDPOINTS.TnibroAppScreener, action.payload),
+      postRequestAuth(API_ENDPOINTS.TnibroAppScreener, action.payload),
     );
     yield put(getDashboardTabDataSuccess(response.data));
   } catch (error) {
@@ -301,12 +302,11 @@ function* getDashboardTabDataApi(action) {
   }
 }
 function* dashboardScreenerApi(action) {
-  let page_no = action.payload.page_no;  
+  let page_no = action.payload.page_no;
   try {
     const response = yield call(() =>
       postRequestAuth(`tnibroapp/appscreener?page_no=${page_no}&per_page=${20}`, action.payload),
     );
-    console.log('TABLE_RESPONSEEEEEEE----->',response)
     yield put(dashboardScreenerSuccess(response));
   } catch (error) {
     yield put(dashboardScreenerFailure(error.response));
@@ -479,6 +479,19 @@ function* addAlertWatchListApi(action) {
     yield put(addAlertWatchListFailure(error.response));
   }
 }
+function* getGainerDataApi(action) {
+  /// Top Gainer/Loser Api
+  let segment = action.payload.segment;
+  let category = action.payload.category;
+  try {
+    const response = yield call(() =>
+      getRequestAuth(`home/gainer?segment=${segment}&category=${category}`, action.payload),
+    );
+    yield put(getGainerDataSuccess(response.data));
+  } catch (error) {
+    yield put(getGainerDataFailure(error.response));
+  }
+}
 
 export default function* rootSaga() {
   yield all([
@@ -514,5 +527,6 @@ export default function* rootSaga() {
     takeLatest(symboleAddedWatchList, symboleWatchListApi),
     takeLatest(deleteSymbol, deleteSymbolApi),
     takeLatest(addAlertWatchList, addAlertWatchListApi),
+    takeLatest(getGainerData, getGainerDataApi),
   ]);
 }

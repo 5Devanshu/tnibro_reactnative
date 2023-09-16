@@ -1,7 +1,7 @@
 export enum CONSTANT_TEXT {
   LOGIN = 'Login',
   DASHBOARD = 'Dashboard',
-  NO_DATA_FOUNG = 'No Data Found',
+  NO_DATA_FOUNG = 'No Data Found\nRefresh after some time',
   LOADING = 'Loading...',
   LARGE = 'large',
   ARE_YOUSURE_GO_BACK = 'Are you sure you want to go back?',

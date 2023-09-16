@@ -109,6 +109,7 @@ const styles = StyleSheet.create({
   dataWrapper: {
     // marginTop: -1
     marginTop: scaleHeight(12),
+    marginBottom: scaleHeight(20),
   },
   mainScroll: {
     flex: 1,
@@ -116,6 +117,7 @@ const styles = StyleSheet.create({
     // borderRightWidth: 1,
     // borderColor: 'silver',
     marginTop: scaleHeight(8),
+    marginBottom: scaleHeight(20),
   },
   tableHeader: {
     // height: 75,
@@ -162,7 +164,7 @@ const styles = StyleSheet.create({
     tintColor: '#CCCCCC',
   },
   noDataLabel: {
-    color: '#CCCCCC',
+    color: 'black',
     fontFamily: 'Montreal-Light',
     fontSize: 16,
   },

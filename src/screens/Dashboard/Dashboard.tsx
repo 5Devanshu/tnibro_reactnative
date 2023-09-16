@@ -33,9 +33,16 @@ import DeviceInfo from 'react-native-device-info';
 import {useNavigation} from '@react-navigation/native';
 import FONTS from '../../Constants/enums/Fonts';
 import {scaleWidth} from '../../Constants/enums/Dimensions';
+import HorizontalButtonGroup from './TableComponent/chip';
+import {getGainerData} from '../../apis/Onboarding/gainerSlice';
 interface Data {
   segment?: string;
   sector?: string;
+  timeframe?: string;
+}
+interface SelectedDataProps {
+  segment?: string;
+  recommend_type?: string;
   timeframe?: string;
 }
 interface DropdownItem {
@@ -47,7 +54,14 @@ const Dashboard: React.FC<any> = (props: any) => {
   const dashboardTabData = useSelector((state: any) => state.dashboardTabData);
   const isDashboardTabData = useSelector((state: any) => state.dashboardscreener);
   const {userData, isFcmUploadSuccess, fcmToken} = authenticationData;
-  const {isDashboardTabDataError, isDashboardTabDataSuccess} = dashboardTabData;
+  const {
+    isDashboardTabDataError,
+    TabDataErrorMsg,
+    isDashboardTabDataSuccess,
+    isTabScreenerSaveData,
+    isloader,
+    noDataFound,
+  } = dashboardTabData;
   const {
     isdashboardScreenerSuccess,
     isTableDataFailure,
@@ -57,7 +71,7 @@ const Dashboard: React.FC<any> = (props: any) => {
     totalPages,
     currentPage,
   } = isDashboardTabData;
-  const [isScrollTrue, setisScrollTrue] = useState<boolean>(false);
+  // const [isScrollTrue, setisScrollTrue] = useState<boolean>(false);
 
   const {height} = Dimensions.get('window');
   const dispatch = useDispatch();
@@ -68,7 +82,13 @@ const Dashboard: React.FC<any> = (props: any) => {
     sector: 'all',
     timeframe: '1-d',
   });
+  const [selectData, setSelectData] = useState({
+    segment: 'cash',
+    recommend_type: 'Buy',
+    timeframe: 'today',
+  });
   const [screenerData, setScreenerData] = React.useState<any[]>([]);
+  const [TableData, setTableData] = React.useState<any[]>([]);
   const [screenerFilterData, setScreenerFilterData] = React.useState<any[]>([]);
   const [isAutoRefreshEnabled, setAutoRefreshEnabled] = useState(true); ///use for autorefreshing
   const [deviceDetail, setDeviceDetail] = useState({
@@ -76,7 +96,60 @@ const Dashboard: React.FC<any> = (props: any) => {
     getDeviceName: '',
     getDeviceType: '',
   });
+  const Recommended = [
+    {index: '1', label: 'Buy', value: 'Buy'},
+    {index: '2', label: 'Sell', value: 'Sell'},
+  ];
+  const prevDay = [
+    {index: '1', label: 'Today', value: 'today'},
+    {index: '2', label: '1-day ago', value: '1-day-ago'},
+    {index: '3', label: '2-day ago', value: '2-day-ago'},
+    {index: '4', label: '3-day ago', value: '3-day-ago'},
+  ];
+  const Segment = [
+    {index: '1', label: 'Cash', value: 'cash'},
+    {index: '2', label: 'F&O', value: 'f&o'},
+    {index: '3', label: 'Futures', value: 'futures'},
+    {index: '4', label: 'Mcx', value: 'mcx'},
+    {index: '5', label: 'Nifty50', value: 'nifty50'},
+    {index: '6', label: 'Nifty100', value: 'nifty100'},
+    {index: '6', label: 'Nifty200', value: 'nifty200'},
+    {index: '6', label: 'Nifty500', value: 'nifty500'},
+  ];
+  const Sector = [
+    {index: '1', label: 'All', value: 'all'},
+    {index: '2', label: 'Healthcare', value: 'healthcare'},
+    {index: '3', label: 'Commodities', value: 'commodities'},
+    {index: '4', label: 'Metal', value: 'metal'},
+    {index: '5', label: 'Auto', value: 'auto'},
+    {index: '6', label: 'Fmcg', value: 'fmcg'},
+    {index: '7', label: 'Oil&gas', value: 'oil&gas'},
+    {index: '8', label: 'Finance', value: 'finance'},
+    {index: '9', label: 'Bank', value: 'bank'},
+    {index: '10', label: 'IT', value: 'IT'},
+  ];
+  const handleButton1Press = () => {
+    let parampayload = {
+      segment: selectData.segment,
+      category: 'gainer',
+    };
+    dispatch(getGainerData(parampayload));
+  };
 
+  const handleButton2Press = () => {
+    let parampayload = {
+      segment: selectData.segment,
+      category: 'loser',
+    };
+    dispatch(getGainerData(parampayload));
+  };
+  const handleButton3Press = () => {};
+
+  const Taabs = [
+    {text: 'All', onPress: handleButton3Press},
+    {text: 'Top Gainer', onPress: handleButton1Press},
+    {text: 'Top savers', onPress: handleButton2Press},
+  ];
   const getDeviceInfo = async () => {
     const UniqueId = await DeviceInfo.getUniqueId();
     const deviceName = await DeviceInfo.getDeviceName();
@@ -140,24 +213,47 @@ const Dashboard: React.FC<any> = (props: any) => {
     };
     loadToggleState();
   }, []);
-  useEffect(() => {
-    if (isAutoRefreshEnabled) {
-      const interval = setInterval(() => {
-        const params = {
-          segment: data?.segment,
-          sector: data?.sector,
-          timeframe: data?.timeframe,
-        };
-        dispatch(dashboardScreener(params));
-      }, 60000);
-      return () => clearInterval(interval);
-    }
-  }, [isAutoRefreshEnabled, data]);
+  // useEffect(() => {
+  //   if (isAutoRefreshEnabled) {
+  //     const interval = setInterval(() => {
+  //       const params = {
+  //         segment: data?.segment,
+  //         sector: data?.sector,
+  //         timeframe: data?.timeframe,
+  //       };
+  //       dispatch(dashboardScreener(params));
+  //     }, 60000);
+  //     return () => clearInterval(interval);
+  //   }
+  // }, [isAutoRefreshEnabled, data]);
 
   useEffect(() => {
-    dispatch(getDashboardTabData());
+    AsyncStorage.getItem('userId').then(userid => {
+      let payload = {
+        userid: userid,
+        segment: selectData?.segment,
+        recommend_type: selectData?.recommend_type,
+        timeframe: selectData?.timeframe,
+      };
+      dispatch(getDashboardTabData(payload));
+    });
     updateFcmToken();
   }, []);
+  // useEffect(() => {
+  //   let payload = {
+  //     segment: selectData.segment,
+  //   };
+  //   dispatch(getGainerData(payload));
+  // });
+
+  // const handleOnClick = (payload, title) => {
+  //   console.log
+  //   let parampayload = {
+  //     segment: selectData.segment,
+  //     category: payload,
+  //   };
+  //   dispatch(getGainerData(parampayload));
+  // };
   const updateFcmToken = async () => {
     const userid = await AsyncStorage.getItem('userId');
     const oneSignal_userId = await AsyncStorage.getItem('oneSignal_userId');
@@ -265,65 +361,86 @@ const Dashboard: React.FC<any> = (props: any) => {
   //   }
   // }, [userData]);
 
-  useEffect(() => {
-    if (isDashboardTabDataSuccess?.status == 'success') {
-      AsyncStorage.getItem('userId').then(userid => {
-        let payload = {
-          segment: data?.segment,
-          sector: data?.sector,
-          timeframe: data?.timeframe,
-          userid: userid,
-          page_no: 1,
-          per_page: 20,
-        };
-        dispatch(dashboardScreener(payload));
-      });
-    }
-  }, [data, isDashboardTabDataSuccess]);
-
+  // useEffect(() => {
+  //   if (isDashboardTabDataSuccess?.status == 'success') {
+  //     AsyncStorage.getItem('userId').then(userid => {
+  //       let payload = {
+  //         segment: data?.segment,
+  //         sector: data?.sector,
+  //         timeframe: data?.timeframe,
+  //         userid: userid,
+  //         page_no: 1,
+  //         per_page: 20,
+  //       };
+  //       dispatch(dashboardScreener(payload));
+  //     });
+  //   }
+  // }, [data, isDashboardTabDataSuccess]);
   React.useEffect(() => {
-    if (isScrollTrue) {
-      setScreenerData([]);
-      setScreenerFilterData([]);
-      if (
-        isdashboardScreenerSuccess?.response &&
-        Array.isArray(isdashboardScreenerSuccess.response) &&
-        isdashboardScreenerSuccess?.status == 'success'
-      ) {
-        setScreenerData(isdashboardScreenerSuccess.response);
-        setScreenerFilterData(isScreenerSaveData)
-        setisScrollTrue(false);
-        dispatch(setCurrentPage(1)); //
-      }
-    } else if (isdashboardScreenerSuccess?.status === 'success') {
-      if (
-        isdashboardScreenerSuccess?.response &&
-        Array.isArray(isdashboardScreenerSuccess.response)
-      ) {
-        setScreenerData(oldData => [...oldData, ...isdashboardScreenerSuccess.response]);
-        setScreenerFilterData(prevData => [...prevData, ...isScreenerSaveData]);
-      }
+    if (isDashboardTabDataSuccess?.status === 'success') {
+      setTableData(isDashboardTabDataSuccess?.response);
     }
-  }, [isdashboardScreenerSuccess?.status]);
+  }, [isDashboardTabDataSuccess?.status]);
+  // React.useEffect(() => {
+  //   if (isScrollTrue) {
+  //     setScreenerData([]);
+  //     setScreenerFilterData([]);
+  //     if (
+  //       isdashboardScreenerSuccess?.response &&
+  //       Array.isArray(isdashboardScreenerSuccess.response) &&
+  //       isdashboardScreenerSuccess?.status == 'success'
+  //     ) {
+  //       setScreenerData(isdashboardScreenerSuccess.response);
+  //       setScreenerFilterData(isScreenerSaveData);
+  //       setisScrollTrue(false);
+  //       dispatch(setCurrentPage(1)); //
+  //     }
+  //   } else if (isdashboardScreenerSuccess?.status === 'success') {
+  //     if (
+  //       isdashboardScreenerSuccess?.response &&
+  //       Array.isArray(isdashboardScreenerSuccess.response)
+  //     ) {
+  //       setScreenerData(oldData => [...oldData, ...isdashboardScreenerSuccess.response]);
+  //       setScreenerFilterData(prevData => [...prevData, ...isScreenerSaveData]);
+  //     }
+  //   }
+  // }, [isdashboardScreenerSuccess?.status]);
 
-  const handleClickItem = (type: keyof Data, value: string) => {
-    setData(currentState => {
+  // const handleClickItem = (type: keyof Data, value: string) => {
+  //   setData(currentState => {
+  //     return {...currentState, [type]: value};
+  //   });
+  //   setisScrollTrue(true);
+  // };
+  const handleSelectedItem = (type: keyof SelectedDataProps, value: string) => {
+    setSelectData(currentState => {
       return {...currentState, [type]: value};
     });
-    setisScrollTrue(true);
   };
+  useEffect(() => {
+    AsyncStorage.getItem('userId').then(userid => {
+      let payload = {
+        userid: userid,
+        segment: selectData?.segment,
+        recommend_type: selectData?.recommend_type,
+        timeframe: selectData?.timeframe,
+      };
+      dispatch(getDashboardTabData(payload));
+    });
+  }, [selectData]);
+
   // Function to clear filters
-  const clearFilters = async () => {
-    dispatch(setClearFilter()); // Dispatch the "setClearFilter" action to reset the selected filters to initial state
-    // Define an object with empty filter values
-    const emptyFilters = {
-      segment: 'cash',
-      sector: 'all',
-      timeframe: '1-d',
-    };
-    setData(emptyFilters); // Update the data with empty filter values
-    await AsyncStorage.removeItem('segment_Detail'); // Remove the 'segment_Detail' item from AsyncStorage
-  };
+  // const clearFilters = async () => {
+  //   dispatch(setClearFilter()); // Dispatch the "setClearFilter" action to reset the selected filters to initial state
+  //   // Define an object with empty filter values
+  //   const emptyFilters = {
+  //     segment: 'cash',
+  //     sector: 'all',
+  //     timeframe: '1-d',
+  //   };
+  //   setData(emptyFilters); // Update the data with empty filter values
+  //   await AsyncStorage.removeItem('segment_Detail'); // Remove the 'segment_Detail' item from AsyncStorage
+  // };
 
   return (
     <AppLayout
@@ -359,15 +476,26 @@ const Dashboard: React.FC<any> = (props: any) => {
           }}>
           <DropdownComnComponent
             title="segment"
-            data={isDashboardTabDataSuccess?.response?.segment}
-            Value={data.segment}
+            data={Segment}
+            Value={selectData.segment}
             defaultValue="cash"
             height={300}
             onSelect={(segment: DropdownItem) => {
-              handleClickItem('segment', segment?.value);
+              handleSelectedItem('segment', segment?.value);
             }}
           />
           <DropdownComnComponent
+            title="sector"
+            height={350}
+            // Value={selectData.sector}
+            data={Sector}
+            defaultValue="all"
+            onSelect={(sector: DropdownItem) => {
+              console.log('sector', sector);
+              // handleSelectedItem('sector', sector?.value);
+            }}
+          />
+          {/* <DropdownComnComponent
             title="timeframe"
             data={isDashboardTabDataSuccess?.response?.timeframe}
             Value={data.timeframe}
@@ -376,31 +504,39 @@ const Dashboard: React.FC<any> = (props: any) => {
             onSelect={(timeframe: DropdownItem) => {
               handleClickItem('timeframe', timeframe?.value);
             }}
-          />
+          /> */}
         </View>
         <View
           style={{
             flexDirection: 'row',
             justifyContent: 'space-between',
             backgroundColor: '#DFFFE8',
-            // backgroundColor: 'blue',
             paddingHorizontal: 30,
             marginTop: 22,
           }}>
+          <DropdownComnComponent
+            title="Recommended"
+            height={550}
+            Value={selectData.recommend_type}
+            data={Recommended}
+            defaultValue="all"
+            onSelect={(Recommended: DropdownItem) => {
+              handleSelectedItem('recommend_type', Recommended?.value);
+            }}
+          />
+          <DropdownComnComponent
+            title="Day Frame"
+            height={550}
+            Value={selectData.timeframe}
+            data={prevDay}
+            defaultValue="all"
+            onSelect={(timeframe: DropdownItem) => {
+              handleSelectedItem('timeframe', timeframe?.value);
+            }}
+          />
+
           <>
-            <DropdownComnComponent
-              title="sector"
-              height={550}
-              Value={data.sector}
-              data={isDashboardTabDataSuccess?.response?.sector}
-              defaultValue="all"
-              onSelect={(sector: DropdownItem) => {
-                handleClickItem('sector', sector?.value);
-              }}
-            />
-          </>
-          <>
-            <View
+            {/* <View
               style={{
                 alignSelf: 'flex-end',
                 flexDirection: 'column',
@@ -435,9 +571,9 @@ const Dashboard: React.FC<any> = (props: any) => {
                   borderRadius: 10,
                 }}
               />
-            </View>
+            </View> */}
 
-            <TouchableOpacity
+            {/* <TouchableOpacity
               style={{
                 alignSelf: 'flex-end',
                 backgroundColor: COLORS.PrimaryGreen,
@@ -453,10 +589,23 @@ const Dashboard: React.FC<any> = (props: any) => {
                 }}>
                 Clear filter
               </Text>
-            </TouchableOpacity>
+            </TouchableOpacity> */}
           </>
         </View>
         <View
+          style={{
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            backgroundColor: '#pink',
+            paddingHorizontal: 30,
+            marginTop: 10,
+            // flex:1,
+          }}>
+          <HorizontalButtonGroup
+            Taabs={Taabs}
+          />
+        </View>
+        {/* <View
           style={[styles.tableBox, {height: (height * 76.5) / 100, paddingLeft: scaleWidth(10)}]}>
           {loader ? (
             <View style={styles.loaderContainer}>
@@ -475,11 +624,34 @@ const Dashboard: React.FC<any> = (props: any) => {
             <TableComponent
               isdashboardScreenerSuccess={isdashboardScreenerSuccess?.response}
               isScreenerSaveData={screenerFilterData}
-              DData={data}
-              totalPages={totalPages}
-              currentPage={currentPage}
               tableStocksData={screenerData}
               setTableStockeData={setScreenerData}
+            />
+          )}
+        </View> */}
+
+        <View
+          style={[styles.tableBox, {height: (height * 70.5) / 100, paddingLeft: scaleWidth(10)}]}>
+          {isloader ? (
+            <View style={styles.loaderContainer}>
+              <ActivityIndicator size={CONSTANT_TEXT.LARGE} color="blue" />
+            </View>
+          ) : TabDataErrorMsg ? (
+            <View style={styles.loaderContainer}>
+              <Text style={styles.danger}>{TabDataErrorMsg}</Text>
+            </View>
+          ) : noDataFound ? (
+            <View style={styles.loaderContainer}>
+              <Image source={IMAGES.Alert} style={styles.rightIcon} resizeMode="contain" />
+              <Text style={styles.noDataLabel}>{CONSTANT_TEXT.NO_DATA_FOUNG}</Text>
+            </View>
+          ) : (
+            <TableComponent
+              isdashboardScreenerSuccess={isDashboardTabDataSuccess?.response}
+              isScreenerSaveData={isTabScreenerSaveData?.response}
+              tableStocksData={TableData}
+              setTableStockeData={setTableData}
+              noDataFound={noDataFound}
             />
           )}
         </View>

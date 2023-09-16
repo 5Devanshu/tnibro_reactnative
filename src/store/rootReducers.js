@@ -7,6 +7,7 @@ import selectedFilters from '../apis/Onboarding/selectedFiltersSlice';
 import forgotPassword from '../apis/Onboarding/forgotPasswordSlice';
 import searchfield from '../apis/Onboarding/SearchSlice'
 import totalWatchlist from '../apis/Onboarding/watchlistSlice';
+import gainerdata from '../apis/Onboarding/gainerSlice';
 
 export const rootReducer = {
   authentication,
@@ -18,6 +19,7 @@ export const rootReducer = {
   forgotPassword,
   searchfield,
   totalWatchlist,
+  gainerdata,
 };
 
 export type RootState = ReturnType<typeof rootReducer>;

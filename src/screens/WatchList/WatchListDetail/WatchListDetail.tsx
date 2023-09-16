@@ -116,19 +116,6 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
       updateWatchlist();
     }
   }, [isdeleteWatchlistSuccess]);
-  // useEffect(() => {
-  //   //when use delete the list from the screen the update the list and show the updates watchlist
-  //   if (isSymbolSuccess) {
-  //     updateWatchlist();
-  //   }
-  // }, [isSymbolSuccess]);
-
-  // useEffect(() => {
-  //   //when use delete the list from the screen the update the list and show the updates watchlist
-  //   if (isdeleteSymbolSuccess) {
-  //     updateWatchlist();
-  //   }
-  // }, [isdeleteSymbolSuccess]);
   useEffect(() => {
     /// when we add or remove any alert the use to show the updated watchlist folder
     if (isAlertWatchListSuccess) {

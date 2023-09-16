@@ -115,6 +115,14 @@ import {
   addAlertWatchListFailure,
 } from './watchlistSlice';
 import {getGainerData, getGainerDataFailure, getGainerDataSuccess} from './gainerSlice';
+import {
+  deleteAlertList,
+  deleteAlertListFailure,
+  deleteAlertListSuccess,
+  getTotalAlert,
+  getTotalAlertFailure,
+  getTotalAlertSuccess,
+} from './totalAlertSlice';
 
 function UserException(message) {
   this.response;
@@ -492,6 +500,26 @@ function* getGainerDataApi(action) {
     yield put(getGainerDataFailure(error.response));
   }
 }
+function* getTotalAlertApi(action) {
+  try {
+    const response = yield call(() =>
+      getRequestAuth(`tnibroadmin/alert?userid=` + action.payload.userid),
+    );
+    yield put(getTotalAlertSuccess(response.data));
+  } catch (error) {
+    yield put(getTotalAlertFailure(error.response));
+  }
+}
+function* deleteAlertListApi(action) {
+  try {
+    const response = yield call(() =>
+      deleteRequestAuth(`tnibroapp/alert?alert_id=` + action.payload.alert_id),
+    );
+    yield put(deleteAlertListSuccess(response.data));
+  } catch (error) {
+    yield put(deleteAlertListFailure(error.response));
+  }
+}
 
 export default function* rootSaga() {
   yield all([
@@ -528,5 +556,7 @@ export default function* rootSaga() {
     takeLatest(deleteSymbol, deleteSymbolApi),
     takeLatest(addAlertWatchList, addAlertWatchListApi),
     takeLatest(getGainerData, getGainerDataApi),
+    takeLatest(getTotalAlert, getTotalAlertApi),
+    takeLatest(deleteAlertList, deleteAlertListApi),
   ]);
 }

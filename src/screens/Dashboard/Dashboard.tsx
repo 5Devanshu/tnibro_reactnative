@@ -452,7 +452,7 @@ const Dashboard: React.FC<any> = (props: any) => {
           <TouchableWithoutFeedback
             style={{marginLeft: 10}}
             onPress={() => {
-              // props?.navigation.navigate('SearchScreen');
+              props?.navigation.navigate('AlertScreen');
             }}>
             <Image
               alt=""

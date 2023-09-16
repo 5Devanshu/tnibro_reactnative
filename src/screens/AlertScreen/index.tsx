@@ -1,0 +1,219 @@
+import {useDispatch, useSelector} from 'react-redux';
+import {
+  FlatList,
+  Image,
+  Pressable,
+  RefreshControl,
+  SafeAreaView,
+  StatusBar,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
+import {COLORS} from '../../Constants/enums/colorsEnum';
+import {normalizeFont} from '../../Constants/enums/Dimensions';
+import IMAGES from '../../Constants/enums/ImagesEnum';
+import React, {useCallback, useEffect, useState} from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import {getAlert} from '../../apis/Onboarding/authenticationSlice';
+import {useIsFocused} from '@react-navigation/native';
+import {getTotalAlert, deleteAlertList} from '../../apis/Onboarding/totalAlertSlice';
+
+const AlertScreen = ({navigation}) => {
+  const dispatch = useDispatch();
+  const isFocused = useIsFocused();
+  const authenticationData = useSelector((state: any) => state.totalalert);
+  const {isTotalAlertSuccess, isdeletelAlertLiSuccess} = authenticationData;
+
+  const [alertData, setAlertData] = useState();
+  const [refreshing, setRefreshing] = useState(false);
+  
+  const getAlertList = async () => {
+    //use to show all the Alert listing
+    let userid = await AsyncStorage.getItem('userId');
+    if (userid) {
+      dispatch(getTotalAlert({userid: userid}));
+    }
+  };
+  useEffect(() => {
+    if (isFocused) getAlertList();
+  }, [isFocused]);
+
+  React.useEffect(() => {
+    if (isTotalAlertSuccess) {
+      setAlertData(isTotalAlertSuccess);
+    }
+  }, [isTotalAlertSuccess]);
+
+  const onRefresh = useCallback(() => {
+    ///onrefresh show the updated aler
+    setRefreshing(true);
+    AsyncStorage.getItem('userId').then(userid => {
+      dispatch(getTotalAlert({userid: userid}));
+    });
+    setTimeout(() => {
+      setRefreshing(false);
+    }, 1000);
+  }, []);
+  const handleDelete = (id: number) => {
+    dispatch(deleteAlertList({alert_id: id}));
+  };
+  const updateAlertList = async () => {
+    let userid = await AsyncStorage.getItem('userId');
+    if (userid) {
+      dispatch(getTotalAlert({userid: userid}));
+    }
+  };
+  useEffect(() => {
+    if (isdeletelAlertLiSuccess) {
+      updateAlertList();
+    }
+  }, [isdeletelAlertLiSuccess]);
+  const Header = () => {
+    return (
+      <>
+        <View>
+          <Pressable onPress={() => navigation.goBack()}>
+            <Image source={IMAGES.Back_Icon} style={{height: 30, width: 30}} />
+          </Pressable>
+        </View>
+        <Text style={{color: COLORS.Black, fontWeight: '600', fontSize: normalizeFont(35)}}>
+          Alerts
+        </Text>
+      </>
+    );
+  };
+  const AlertCart = (props: any) => {
+    const {item} = props;
+    return (
+      <>
+        <View
+          style={{
+            backgroundColor: item?.alert_active === true ? '#fffeff' : '#fff6f8',
+            padding: 5,
+            marginBottom: 15,
+            borderLeftWidth: 4,
+            borderLeftColor: item?.alert_active === true ? COLORS.PrimaryGreen : '#f35a4d',
+          }}>
+          <View
+            style={{flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center'}}>
+            <Text style={{color: COLORS.Black, fontWeight: 'bold'}}>Symbol</Text>
+            <View style={{flexDirection: 'row'}}>
+              <Text
+                style={{
+                  backgroundColor: 'lightblue',
+                  padding: 5,
+                  color: COLORS.PrimaryWhite,
+                  fontSize: 12,
+                }}>
+                EDIT
+              </Text>
+              <TouchableOpacity
+                onPress={() => {
+                  handleDelete(item?.id);
+                }}>
+                <Text
+                  style={{
+                    backgroundColor: COLORS.red,
+                    padding: 5,
+                    color: COLORS.PrimaryWhite,
+                    fontSize: 12,
+                    marginLeft: 5,
+                  }}>
+                  DELETE
+                </Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+
+          <Text>{item?.symbol_id?.name}</Text>
+          <View style={{flexDirection: 'row', justifyContent: 'space-between', marginTop: 5}}>
+            <View
+              style={{
+                borderWidth: 1,
+                padding: 5,
+                borderRadius: 5,
+                borderColor: item?.alert_active === true ? COLORS.PrimaryGreen : '#f35a4d',
+              }}>
+              <Text style={{color: COLORS.Black, fontSize: normalizeFont(12), fontWeight: 'bold'}}>
+                Alert Price
+              </Text>
+              <Text
+                style={{
+                  color: COLORS.Black,
+                  fontSize: normalizeFont(10),
+                  textAlign: 'center',
+                  marginTop: 3,
+                }}>
+                {item?.price ? item?.price : '-'}
+              </Text>
+            </View>
+            <View
+              style={{
+                borderWidth: 1,
+                padding: 5,
+                borderRadius: 5,
+                borderColor: item?.alert_active === true ? COLORS.PrimaryGreen : '#f35a4d',
+              }}>
+              <Text style={{color: COLORS.Black, fontSize: normalizeFont(12), fontWeight: 'bold'}}>
+                Alert Type
+              </Text>
+              <Text
+                style={{
+                  color: COLORS.Black,
+                  fontSize: normalizeFont(10),
+                  textAlign: 'center',
+                  marginTop: 3,
+                }}>
+                {item?.alert_type ? item?.alert_type : '-'}
+              </Text>
+            </View>
+            <View
+              style={{
+                borderWidth: 1,
+                padding: 5,
+                borderRadius: 5,
+                borderColor: item?.alert_active === true ? COLORS.PrimaryGreen : '#f35a4d',
+              }}>
+              <Text style={{color: COLORS.Black, fontSize: normalizeFont(12), fontWeight: 'bold'}}>
+                Timeframe
+              </Text>
+              <Text
+                style={{
+                  color: COLORS.Black,
+                  fontSize: normalizeFont(10),
+                  textAlign: 'center',
+                  marginTop: 3,
+                }}>
+                {item?.timeframe ? item?.timeframe : '-'}
+              </Text>
+            </View>
+          </View>
+        </View>
+      </>
+    );
+  };
+  return (
+    <SafeAreaView style={{flex: 1, backgroundColor: COLORS.SecondaryGreen}}>
+      <StatusBar backgroundColor="white" barStyle="dark-content" />
+      <View style={{marginHorizontal: 30, backgroundColor: COLORS.SecondaryGreen, flex: 1}}>
+        <FlatList
+          showsHorizontalScrollIndicator={false}
+          data={alertData}
+          keyExtractor={item => item.id}
+          ListHeaderComponent={<Header />}
+          renderItem={({item}) => <AlertCart item={item} />}
+          refreshControl={
+            <RefreshControl
+              refreshing={refreshing}
+              onRefresh={onRefresh}
+              tintColor="#000"
+              colors={['#000']}
+            />
+          }
+        />
+      </View>
+    </SafeAreaView>
+  );
+};
+export default AlertScreen;

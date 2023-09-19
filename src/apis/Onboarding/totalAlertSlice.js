@@ -7,6 +7,8 @@ const initialState = {
   isTotalAlertSuccess: [],
   isdeletelAlertLiSuccess: '',
   isdeleteAlertLiError: '',
+  iseditAlertLiSuccess: '',
+  iseditAlertLiError: '',
 };
 
 const totalAlertSlice = createSlice({
@@ -38,7 +40,21 @@ const totalAlertSlice = createSlice({
     deleteAlertListFailure(state, action) {
       state.isLoading = false;
       state.isdeletelAlertLiSuccess = '';
-      state.isdeleteAlertLiError = action.payload.data;
+      state.isdeleteAlertLiError = action?.payload?.data;
+    },
+    ////// Edit Alert
+    editAlertList(state, action) {
+      state.isLoading = true;
+    },
+    editAlertListSuccess(state, action) {
+      state.isLoading = false;
+      state.iseditAlertLiSuccess = action?.payload;
+      state.iseditAlertLiError = '';
+    },
+    editAlertListFailure(state, action) {
+      state.isLoading = false;
+      state.iseditAlertLiSuccess = '';
+      state.iseditAlertLiError = action?.payload?.data;
     },
   },
 });
@@ -50,6 +66,9 @@ export const {
   deleteAlertList,
   deleteAlertListSuccess,
   deleteAlertListFailure,
+  editAlertList,
+  editAlertListSuccess,
+  editAlertListFailure,
 } = totalAlertSlice.actions;
 
 export default totalAlertSlice.reducer;

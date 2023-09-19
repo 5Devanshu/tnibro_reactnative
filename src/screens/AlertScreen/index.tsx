@@ -17,7 +17,7 @@ import React, {useCallback, useEffect, useState} from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {getAlert} from '../../apis/Onboarding/authenticationSlice';
 import {useIsFocused} from '@react-navigation/native';
-import {getTotalAlert, deleteAlertList} from '../../apis/Onboarding/totalAlertSlice';
+import {getTotalAlert, deleteAlertList, editAlertList} from '../../apis/Onboarding/totalAlertSlice';
 
 const AlertScreen = ({navigation}) => {
   const dispatch = useDispatch();
@@ -27,7 +27,9 @@ const AlertScreen = ({navigation}) => {
 
   const [alertData, setAlertData] = useState();
   const [refreshing, setRefreshing] = useState(false);
-  
+  const [modalVisible, setModalVisible] = useState<boolean>(false);
+  const [alertId, setAlertId] = useState<number>();
+
   const getAlertList = async () => {
     //use to show all the Alert listing
     let userid = await AsyncStorage.getItem('userId');
@@ -69,6 +71,12 @@ const AlertScreen = ({navigation}) => {
       updateAlertList();
     }
   }, [isdeletelAlertLiSuccess]);
+  const handleEditAlert = (id: number) => {////working on this function
+    console.log('id', id);
+    setModalVisible(true);
+    setAlertId(id);
+  };
+
   const Header = () => {
     return (
       <>
@@ -99,15 +107,20 @@ const AlertScreen = ({navigation}) => {
             style={{flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center'}}>
             <Text style={{color: COLORS.Black, fontWeight: 'bold'}}>Symbol</Text>
             <View style={{flexDirection: 'row'}}>
-              <Text
-                style={{
-                  backgroundColor: 'lightblue',
-                  padding: 5,
-                  color: COLORS.PrimaryWhite,
-                  fontSize: 12,
+              <TouchableOpacity
+                onPress={() => {
+                  handleEditAlert(item?.id);///working on this
                 }}>
-                EDIT
-              </Text>
+                <Text
+                  style={{
+                    backgroundColor: 'lightblue',
+                    padding: 5,
+                    color: COLORS.PrimaryWhite,
+                    fontSize: 12,
+                  }}>
+                  EDIT
+                </Text>
+              </TouchableOpacity>
               <TouchableOpacity
                 onPress={() => {
                   handleDelete(item?.id);

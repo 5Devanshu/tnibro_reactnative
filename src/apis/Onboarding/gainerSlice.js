@@ -22,11 +22,11 @@ const GainerDataSlice = createSlice({
     getGainerDataSuccess(state, action) {
       state.isloader = false;
       state.isGainerDataError = '';
-      state.isGainerDataSuccess = action?.payload;
-      state.isTabScreenerSaveData = action?.payload;
-      if (action?.payload?.response.length == 0) {
-        state.noDataFound = true;
-      }
+      state.isGainerDataSuccess = action?.payload?.response;
+      // state.isTabScreenerSaveData = action?.payload;
+      // if (action?.payload?.response.length == 0) {
+      //   state.noDataFound = true;
+      // }
     },
     getGainerDataFailure(state, action) {
       state.isloader = false;

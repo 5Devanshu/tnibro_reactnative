@@ -119,6 +119,9 @@ import {
   deleteAlertList,
   deleteAlertListFailure,
   deleteAlertListSuccess,
+  editAlertList,
+  editAlertListFailure,
+  editAlertListSuccess,
   getTotalAlert,
   getTotalAlertFailure,
   getTotalAlertSuccess,
@@ -520,6 +523,19 @@ function* deleteAlertListApi(action) {
     yield put(deleteAlertListFailure(error.response));
   }
 }
+///edit alert
+function* editAlertListApi(action) {
+  let id = action.payload.watchlist_id;
+  try {
+    const response = yield call(() =>
+      patchRequestAuth(`tnibroadmin/alert?alert_id=${id}`, action.payload),
+    );
+    console.log('RESPPEDIT', response);
+    yield put(editAlertListSuccess(response.data));
+  } catch (error) {
+    yield put(editAlertListFailure(error.response));
+  }
+}
 
 export default function* rootSaga() {
   yield all([
@@ -558,5 +574,6 @@ export default function* rootSaga() {
     takeLatest(getGainerData, getGainerDataApi),
     takeLatest(getTotalAlert, getTotalAlertApi),
     takeLatest(deleteAlertList, deleteAlertListApi),
+    takeLatest(editAlertList, editAlertListApi),
   ]);
 }

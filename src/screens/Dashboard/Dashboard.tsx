@@ -108,7 +108,7 @@ const Dashboard: React.FC<any> = (props: any) => {
   ];
   const Segment = [
     {index: '1', label: 'Cash', value: 'cash'},
-    {index: '2', label: 'F&O', value: 'f&o'},
+    {index: '2', label: 'F&O', value: 'fo'},
     {index: '3', label: 'Futures', value: 'futures'},
     {index: '4', label: 'Mcx', value: 'mcx'},
     {index: '5', label: 'Nifty50', value: 'nifty50'},
@@ -129,21 +129,21 @@ const Dashboard: React.FC<any> = (props: any) => {
     {index: '10', label: 'IT', value: 'IT'},
   ];
   const handleButton1Press = () => {
-    let parampayload = {
+    props?.navigation.navigate('GainerLooserScreen', {
       segment: selectData.segment,
       category: 'gainer',
-    };
-    dispatch(getGainerData(parampayload));
+    });
   };
 
   const handleButton2Press = () => {
-    let parampayload = {
+    props?.navigation.navigate('GainerLooserScreen', {
       segment: selectData.segment,
       category: 'loser',
-    };
-    dispatch(getGainerData(parampayload));
+    });
   };
-  const handleButton3Press = () => {};
+  const handleButton3Press = () => {
+    alert('under Construction');
+  };
 
   const Taabs = [
     {text: 'All', onPress: handleButton3Press},
@@ -174,7 +174,7 @@ const Dashboard: React.FC<any> = (props: any) => {
   const storeClickData = async () => {
     // Function to store the clicked data in AsyncStorage
     try {
-      await AsyncStorage.setItem('segment_Detail', JSON.stringify(data)); // Store the 'data' variable in AsyncStorage as a string
+      await AsyncStorage.setItem('segment_Detail', JSON.stringify(selectData)); // Store the 'data' variable in AsyncStorage as a string
     } catch (error) {
       console.log('error storing clicked data:::', error);
     }
@@ -185,7 +185,7 @@ const Dashboard: React.FC<any> = (props: any) => {
       const storedData = await AsyncStorage.getItem('segment_Detail'); // Retrieve the stored data from AsyncStorage
       // console.log('stored_dropdown_data:', storedData); // Log the retrieved data
       if (storedData) {
-        setData(JSON.parse(storedData)); // If the stored data exists, parse it from a string to an object and update the 'data' variable
+        setSelectData(JSON.parse(storedData)); // If the stored data exists, parse it from a string to an object and update the 'data' variable
       }
     } catch (error) {
       console.log('Error retrieving selected dropdown data:', error); // Log an error message if there's an error retrieving the data
@@ -213,19 +213,19 @@ const Dashboard: React.FC<any> = (props: any) => {
     };
     loadToggleState();
   }, []);
-  // useEffect(() => {
-  //   if (isAutoRefreshEnabled) {
-  //     const interval = setInterval(() => {
-  //       const params = {
-  //         segment: data?.segment,
-  //         sector: data?.sector,
-  //         timeframe: data?.timeframe,
-  //       };
-  //       dispatch(dashboardScreener(params));
-  //     }, 60000);
-  //     return () => clearInterval(interval);
-  //   }
-  // }, [isAutoRefreshEnabled, data]);
+  useEffect(() => {
+    if (isAutoRefreshEnabled) {
+      const interval = setInterval(() => {
+        let payload = {
+          segment: selectData?.segment,
+          recommend_type: selectData?.recommend_type,
+          timeframe: selectData?.timeframe,
+        };
+        dispatch(getDashboardTabData(payload));
+      }, 60000);
+      return () => clearInterval(interval);
+    }
+  }, [isAutoRefreshEnabled, selectData]);
 
   useEffect(() => {
     AsyncStorage.getItem('userId').then(userid => {
@@ -239,21 +239,7 @@ const Dashboard: React.FC<any> = (props: any) => {
     });
     updateFcmToken();
   }, []);
-  // useEffect(() => {
-  //   let payload = {
-  //     segment: selectData.segment,
-  //   };
-  //   dispatch(getGainerData(payload));
-  // });
 
-  // const handleOnClick = (payload, title) => {
-  //   console.log
-  //   let parampayload = {
-  //     segment: selectData.segment,
-  //     category: payload,
-  //   };
-  //   dispatch(getGainerData(parampayload));
-  // };
   const updateFcmToken = async () => {
     const userid = await AsyncStorage.getItem('userId');
     const oneSignal_userId = await AsyncStorage.getItem('oneSignal_userId');
@@ -525,7 +511,7 @@ const Dashboard: React.FC<any> = (props: any) => {
             }}
           />
           <DropdownComnComponent
-            title="Day Frame"
+            title="Day"
             height={550}
             Value={selectData.timeframe}
             data={prevDay}
@@ -554,7 +540,7 @@ const Dashboard: React.FC<any> = (props: any) => {
               </View>
               <SwitchToggle
                 switchOn={isAutoRefreshEnabled}
-                onPress={handleToggle}
+                 onPress={handleToggle}
                 circleColorOn="white"
                 circleColorOff="white"
                 backgroundColorOn={COLORS.PrimaryGreen}
@@ -603,9 +589,12 @@ const Dashboard: React.FC<any> = (props: any) => {
           }}>
           <HorizontalButtonGroup
             Taabs={Taabs}
+            isAutoRefreshEnabled={isAutoRefreshEnabled}
+            handleToggle={handleToggle}
           />
         </View>
-        {/* <View
+        <>
+          {/* <View
           style={[styles.tableBox, {height: (height * 76.5) / 100, paddingLeft: scaleWidth(10)}]}>
           {loader ? (
             <View style={styles.loaderContainer}>
@@ -629,6 +618,7 @@ const Dashboard: React.FC<any> = (props: any) => {
             />
           )}
         </View> */}
+        </>
 
         <View
           style={[styles.tableBox, {height: (height * 70.5) / 100, paddingLeft: scaleWidth(10)}]}>

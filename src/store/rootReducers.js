@@ -8,7 +8,8 @@ import forgotPassword from '../apis/Onboarding/forgotPasswordSlice';
 import searchfield from '../apis/Onboarding/SearchSlice'
 import totalWatchlist from '../apis/Onboarding/watchlistSlice';
 import gainerdata from '../apis/Onboarding/gainerSlice';
-import totalalert from '../apis/Onboarding/totalAlertSlice'
+import totalalert from '../apis/Onboarding/totalAlertSlice';
+import options from '../apis/Onboarding/OptionsSlice';
 
 export const rootReducer = {
   authentication,
@@ -21,7 +22,8 @@ export const rootReducer = {
   searchfield,
   totalWatchlist,
   gainerdata,
-  totalalert
+  totalalert,
+  options,
 };
 
 export type RootState = ReturnType<typeof rootReducer>;

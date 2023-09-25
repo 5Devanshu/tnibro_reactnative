@@ -23,6 +23,8 @@ import WatchListTable from './src/screens/WatchList/WatchListTable/WatchListTabl
 import Welcome from './src/screens/onBoardingScreen';
 import AlertScreen from './src/screens/AlertScreen';
 import GainerLooserScreen from './src/screens/GainerLooserScreen';
+import OptionScreen from './src/screens/OptionsScreen';
+import OptionDetailScreen from './src/screens/OptionsScreen/OptionDetail';
 
 const Stack = createNativeStackNavigator();
 
@@ -126,6 +128,8 @@ export default function Routes() {
         <Stack.Screen name="WatchListTable" component={WatchListTable} options={{headerShown: false}} />
         <Stack.Screen name="AlertScreen" component={AlertScreen} options={{headerShown: false}} />
         <Stack.Screen name="GainerLooserScreen" component={GainerLooserScreen} options={{headerShown: false}} />
+        <Stack.Screen name="OptionScreen" component={OptionScreen} options={{headerShown: false}} />
+        <Stack.Screen name="OptionDetailScreen" component={OptionDetailScreen} options={{headerShown: false}} />
       </Stack.Navigator>
     </NavigationContainer>
   );

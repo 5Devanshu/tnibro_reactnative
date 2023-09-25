@@ -6,6 +6,7 @@ import {
   TouchableOpacity,
   ActivityIndicator,
   SafeAreaView,
+  Text,
 } from 'react-native';
 import {Table, TableWrapper, Row, Cell} from 'react-native-table-component';
 import {getGainerData} from '../../apis/Onboarding/gainerSlice';
@@ -95,42 +96,53 @@ const GainerLooserScreen = ({route, navigation}) => {
           <ActivityIndicator size={CONSTANT_TEXT.LARGE} color="blue" />
         </View>
       ) : (
-        <ScrollView horizontal={true} style={{marginTop: 5}}>
-          <View>
-            <ScrollView style={styles.dataWrapper}>
-              <Table borderStyle={{borderWidth: 1, borderColor: '#C1C0B9'}}>
-                <Row
-                  data={tableHead}
-                  widthArr={widthArr}
-                  style={styles.header}
-                  textStyle={styles.text}
-                />
-                {mappedData.map((rowData, index) => (
-                  <TableWrapper key={index} style={[styles.row]}>
-                    {rowData.map((cellData, cellIndex) => (
-                      <Cell
-                        key={cellIndex}
-                        data={cellIndex === 1 ? formatDate(cellData) : cellData}
-                        width={100}
-                        textStyle={[
-                          styles.text1,
-                          {
-                            color:
-                              cellIndex === 3
-                                ? cellData >= 0
-                                  ? COLORS.Binance_green
-                                  : COLORS.Binance_red
-                                : 'black',
-                          },
-                        ]}
-                      />
-                    ))}
-                  </TableWrapper>
-                ))}
-              </Table>
-            </ScrollView>
-          </View>
-        </ScrollView>
+        <>
+          <ScrollView horizontal={true} style={{marginTop: 5}}>
+            <View>
+              {category == 'gainer' ? (
+                <Text style={{textAlign: 'center', color: COLORS.Black, fontSize: 20, padding: 5}}>
+                  TOP GAINERS
+                </Text>
+              ) : (
+                <Text style={{textAlign: 'center', color: COLORS.Black, fontSize: 20, padding: 5}}>
+                  SHORT / SELL RECOMMENDATIONS
+                </Text>
+              )}
+              <ScrollView style={styles.dataWrapper}>
+                <Table borderStyle={{borderWidth: 1, borderColor: '#C1C0B9'}}>
+                  <Row
+                    data={tableHead}
+                    widthArr={widthArr}
+                    style={styles.header}
+                    textStyle={styles.text}
+                  />
+                  {mappedData.map((rowData, index) => (
+                    <TableWrapper key={index} style={[styles.row]}>
+                      {rowData.map((cellData, cellIndex) => (
+                        <Cell
+                          key={cellIndex}
+                          data={cellIndex === 1 ? formatDate(cellData) : cellData}
+                          width={100}
+                          textStyle={[
+                            styles.text1,
+                            {
+                              color:
+                                cellIndex === 3
+                                  ? cellData >= 0
+                                    ? COLORS.Binance_green
+                                    : COLORS.Binance_red
+                                  : 'black',
+                            },
+                          ]}
+                        />
+                      ))}
+                    </TableWrapper>
+                  ))}
+                </Table>
+              </ScrollView>
+            </View>
+          </ScrollView>
+        </>
       )}
     </SafeAreaView>
   );

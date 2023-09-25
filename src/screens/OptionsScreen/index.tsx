@@ -1,0 +1,243 @@
+import React, {useEffect, useState} from 'react';
+import {View, Text, FlatList, TouchableOpacity, Image, SafeAreaView} from 'react-native';
+import styles from './styles';
+import IMAGES from '../../Constants/enums/ImagesEnum';
+import {COLORS} from '../../Constants/enums/colorsEnum';
+import {normalizeFont} from '../../Constants/enums/Dimensions';
+import {useDispatch, useSelector} from 'react-redux';
+import {useIsFocused} from '@react-navigation/native';
+import {getOptions} from '../../apis/Onboarding/OptionsSlice';
+
+const OptionScreen = ({navigation}) => {
+  const dispatch = useDispatch();
+  const isFocused = useIsFocused();
+
+  const OptionDataApi = useSelector((state: any) => state.options);
+  const {isOptionSuccess, isOptionError} = OptionDataApi;
+
+  const [optionData, setOptionData] = useState([]);
+  const [selectButton, setSelectButtton] = useState('all');
+
+  // console.log('isOptionSuccess', isOptionSuccess);
+
+  const getOptionList = async () => {
+    dispatch(
+      getOptions({
+        option: true,
+      }),
+    );
+  };
+
+  useEffect(() => {
+    if (isFocused) getOptionList();
+  }, [isFocused]);
+
+  React.useEffect(() => {
+    if (isOptionSuccess) {
+      setOptionData(isOptionSuccess);
+    }
+  }, [isOptionSuccess]);
+
+  const handleFilter = call_value => {
+    // Call functi
+    let newoptionData;
+    console.log('hancle call working');
+    if (call_value == 'calls') {
+      newoptionData = isOptionSuccess.filter(val => {
+        return val?.options === 'Buy Calls';
+      });
+    } else if (call_value == 'puts') {
+      newoptionData = isOptionSuccess.filter(val => {
+        return val?.options === 'Buy Puts';
+      });
+    } else if (call_value == 'all') {
+      newoptionData = isOptionSuccess.filter(val => {
+        return val;
+      });
+    }
+    setOptionData(newoptionData);
+    setSelectButtton(call_value);
+  };
+
+  const Header = () => {
+    return (
+      <View style={{}}>
+        <View>
+          <TouchableOpacity onPress={() => navigation.goBack()}>
+            <Image source={IMAGES.Back_Icon} style={{height: 30, width: 30}} />
+          </TouchableOpacity>
+        </View>
+        <Text
+          style={{
+            color: COLORS.Black,
+            fontWeight: '600',
+            fontSize: normalizeFont(24),
+          }}>
+          OPTION CHAIN
+        </Text>
+        <View style={{flexDirection: 'row', marginTop: 18, marginBottom: 28}}>
+          <TouchableOpacity
+            style={{
+              borderRadius: 10,
+              backgroundColor: selectButton === 'calls' ? '#3EB602' : '#DFF1E5',
+              paddingVertical: 9,
+              paddingHorizontal: 15,
+            }}
+            onPress={() => handleFilter('calls')}>
+            <Text
+              style={{
+                color: selectButton === 'calls' ? COLORS.PrimaryWhite : COLORS.Black,
+                fontSize: 15,
+              }}>
+              Call
+            </Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={{
+              borderRadius: 10,
+              backgroundColor: selectButton === 'puts' ? '#3EB602' : '#DFF1E5',
+              paddingVertical: 9,
+              paddingHorizontal: 15,
+              marginLeft: 8,
+            }}
+            onPress={() => {
+              handleFilter('puts');
+            }}>
+            <Text
+              style={{
+                color: selectButton === 'puts' ? COLORS.PrimaryWhite : COLORS.Black,
+                fontSize: 15,
+              }}>
+              Put
+            </Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={{
+              borderRadius: 10,
+              backgroundColor: selectButton === 'all' ? '#3EB602' : '#DFF1E5',
+              paddingVertical: 9,
+              paddingHorizontal: 15,
+              marginLeft: 10,
+            }}
+            onPress={() => handleFilter('all')}>
+            <Text
+              style={{
+                color: selectButton === 'all' ? COLORS.PrimaryWhite : COLORS.Black,
+                fontSize: 15,
+              }}>
+              All
+            </Text>
+          </TouchableOpacity>
+        </View>
+      </View>
+    );
+  };
+  const RenderItem = ({item}) => (
+    <View
+      style={[
+        styles.itemContainer,
+        {
+          backgroundColor: item?.options === 'Buy Calls' ? '#FFF' : '#FFF6F8',
+          borderLeftColor: item?.options === 'Buy Calls' ? COLORS.PrimaryGreen : '#f35a4d',
+        },
+      ]}>
+      <TouchableOpacity
+        style={{
+          flexDirection: 'row',
+          justifyContent: 'space-between',
+          marginTop: 21,
+          marginBottom: 17,
+        }}
+        onPress={() =>
+          navigation.navigate('OptionDetailScreen', {
+            symbol: item?.symbol,
+            options:item?.options
+
+          })
+        }>
+        <View>
+          <View style={{flexDirection: 'row', alignItems: 'center'}}>
+            <Image
+              source={item?.options === 'Buy Calls' ? IMAGES.EllipseGreen : IMAGES.EllipseRed}
+              style={{height: 8, width: 8, marginHorizontal: 5}}
+            />
+            <Text
+              style={{
+                fontSize: normalizeFont(18),
+                color: COLORS.Black,
+                // lineHeight: 26
+              }}>
+              Symbol
+            </Text>
+          </View>
+          <Text
+            style={{
+              fontSize: normalizeFont(14),
+              color: COLORS.Black,
+              lineHeight: 20,
+              marginHorizontal: 19,
+            }}>
+            {item?.symbol}
+          </Text>
+        </View>
+
+        <View style={{flexDirection: 'row'}}>
+          <View
+            style={{
+              borderWidth: 1,
+              borderRadius: 5,
+              borderColor: item?.options === 'Buy Calls' ? COLORS.PrimaryGreen : '#F5594E',
+              justifyContent: 'center',
+              alignItems: 'center',
+              marginHorizontal: 10,
+              paddingHorizontal: 8,
+              paddingVertical: 14,
+            }}>
+            <Text
+              style={{
+                color: COLORS.Black,
+                fontSize: normalizeFont(11),
+              }}>
+              {item?.recommendation?.date}
+            </Text>
+          </View>
+          <View
+            style={{
+              borderWidth: 1,
+              //   padding: 5,
+              paddingHorizontal: 8,
+              paddingVertical: 14,
+              borderRadius: 5,
+              borderColor: item?.options === 'Buy Calls' ? COLORS.PrimaryGreen : '#F5594E',
+              marginRight: 15,
+            }}>
+            <Text style={{color: COLORS.Black, fontSize: 7, lineHeight: 10}}>Recommendation</Text>
+            <Text
+              style={{
+                color: COLORS.Black,
+                fontSize: normalizeFont(11),
+                textAlign: 'center',
+                lineHeight: 15,
+              }}>
+              {item?.options}
+            </Text>
+          </View>
+        </View>
+      </TouchableOpacity>
+    </View>
+  );
+  return (
+    <SafeAreaView style={styles.container}>
+      <FlatList
+        contentContainerStyle={{marginHorizontal: 30}}
+        showsHorizontalScrollIndicator={false}
+        data={optionData}
+        renderItem={({item}) => <RenderItem item={item} />}
+        ListHeaderComponent={<Header />}
+        keyExtractor={item => item.id}
+      />
+    </SafeAreaView>
+  );
+};
+
+export default OptionScreen;

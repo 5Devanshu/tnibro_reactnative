@@ -52,6 +52,9 @@ interface TableComponentProps {
   tableStocksData: any;
   setTableStockeData: any;
   noDataFound: boolean;
+  selectedStockCategory: any;
+  setSelectedStockCategory: any;
+  selectData: any;
 }
 interface SuggestionData {
   address: string;
@@ -66,6 +69,9 @@ const TableComponent: React.FC<TableComponentProps> = ({
   tableStocksData,
   setTableStockeData,
   noDataFound,
+  selectedStockCategory,
+  setSelectedStockCategory,
+  selectData,
 }) => {
   // export default function TableComponent() {
   const leftRef = useRef<ScrollView>(null);
@@ -108,7 +114,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
   // const [tableStocksData, setTableStockeData] = useState(isdashboardScreenerSuccess);
   const [headermodalVisible, setHeaderModalVisible] = useState<boolean>(false);
   const [headerIcon, setHeaderIcon] = useState<SuggestionData | null>(null);
-  console.log('noDataFound==========TABLEEE', noDataFound);
+
   ///// for filter all dropdown data state
   useEffect(() => {
     const fetchSelectedFilters = async () => {
@@ -866,6 +872,20 @@ const TableComponent: React.FC<TableComponentProps> = ({
       </View>
     );
   };
+  useEffect(() => {
+    console.log('------------WORKING----------------');
+    const filterByCategoriesHandler = () => {
+      if (selectedStockCategory === 'all') {
+        setTableStockeData(isScreenerSaveData);
+      } else {
+        const newStockData = isScreenerSaveData.filter(stockItem => {
+          return stockItem.category_indices.includes(selectedStockCategory);
+        });
+        setTableStockeData(newStockData);
+      }
+    };
+    filterByCategoriesHandler();
+  }, [selectedStockCategory, selectData,]);
 
   const handleFilterData = (value: string, oper_type: string) => {
     dispatch(
@@ -1911,20 +1931,20 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                           ? '#f5f5f5'
                                           : 'transparent',
                                         // marginTop:8,
-                                        ...Platform.select({
-                                          ios: {
-                                            shadowColor: 'rgba(43, 63, 40, 0.18)',
-                                            shadowOffset: {
-                                              width: 0,
-                                              height: 0,
-                                            },
-                                            shadowOpacity: 1,
-                                            shadowRadius: 10.60937 / 2,
-                                          },
-                                          android: {
-                                            elevation: 5,
-                                          },
-                                        }),
+                                        // ...Platform.select({
+                                        //   ios: {
+                                        //     shadowColor: 'rgba(43, 63, 40, 0.18)',
+                                        //     shadowOffset: {
+                                        //       width: 0,
+                                        //       height: 0,
+                                        //     },
+                                        //     shadowOpacity: 1,
+                                        //     shadowRadius: 10.60937 / 2,
+                                        //   },
+                                        //   android: {
+                                        //     elevation: 5,
+                                        //   },
+                                        // }),
                                       },
                                     ]}>
                                     {getCellContent(rowIndex, rowData, item)}

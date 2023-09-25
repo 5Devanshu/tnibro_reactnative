@@ -58,9 +58,13 @@ const HorizontalButtonGroup = ({Taabs, isAutoRefreshEnabled, handleToggle}) => {
       {Taabs.map((Taabs, index) => (
         <TouchableOpacity
           key={index}
-          style={[styles.button, selectedButtonColor === index && styles.selectedButton]}
+          style={[styles.button, 
+            // selectedButtonColor === index && styles.selectedButton
+          ]}
           onPress={() => handleButtonPress(index)}>
-          <Text style={[styles.buttonText, selectedButtonColor === index && styles.selectedTxt]}>
+          <Text style={[styles.buttonText, 
+            // selectedButtonColor === index && styles.selectedTxt
+            ]}>
             {Taabs.text}
           </Text>
         </TouchableOpacity>
@@ -77,7 +81,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#DFF1E5',
     paddingHorizontal: 20,
     paddingVertical: 10,
-    borderRadius: 5,
+    borderRadius: 12,
     marginRight: 10,
   },
   selectedButton: {

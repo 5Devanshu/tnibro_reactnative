@@ -90,6 +90,8 @@ const Dashboard: React.FC<any> = (props: any) => {
   const [screenerData, setScreenerData] = React.useState<any[]>([]);
   const [TableData, setTableData] = React.useState<any[]>([]);
   const [screenerFilterData, setScreenerFilterData] = React.useState<any[]>([]);
+  const [selectedStockCategory, setSelectedStockCategory] = useState('all');
+
   const [isAutoRefreshEnabled, setAutoRefreshEnabled] = useState(true); ///use for autorefreshing
   const [deviceDetail, setDeviceDetail] = useState({
     getUniqueId: '',
@@ -142,11 +144,11 @@ const Dashboard: React.FC<any> = (props: any) => {
     });
   };
   const handleButton3Press = () => {
-    alert('under Construction');
+    props?.navigation.navigate('OptionScreen');
   };
 
   const Taabs = [
-    {text: 'All', onPress: handleButton3Press},
+    {text: 'Options', onPress: handleButton3Press},
     {text: 'Top Gainer', onPress: handleButton1Press},
     {text: 'Top savers', onPress: handleButton2Press},
   ];
@@ -403,6 +405,11 @@ const Dashboard: React.FC<any> = (props: any) => {
       return {...currentState, [type]: value};
     });
   };
+  const handleSectorData = sec => {
+    console.log('sector', sec);
+    setSelectedStockCategory(sec);
+  };
+
   useEffect(() => {
     AsyncStorage.getItem('userId').then(userid => {
       let payload = {
@@ -414,7 +421,7 @@ const Dashboard: React.FC<any> = (props: any) => {
       dispatch(getDashboardTabData(payload));
     });
   }, [selectData]);
-
+  
   // Function to clear filters
   // const clearFilters = async () => {
   //   dispatch(setClearFilter()); // Dispatch the "setClearFilter" action to reset the selected filters to initial state
@@ -473,12 +480,12 @@ const Dashboard: React.FC<any> = (props: any) => {
           <DropdownComnComponent
             title="sector"
             height={350}
-            // Value={selectData.sector}
+            Value={selectedStockCategory}
             data={Sector}
             defaultValue="all"
             onSelect={(sector: DropdownItem) => {
               console.log('sector', sector);
-              // handleSelectedItem('sector', sector?.value);
+              handleSectorData(sector?.value);
             }}
           />
           {/* <DropdownComnComponent
@@ -642,6 +649,9 @@ const Dashboard: React.FC<any> = (props: any) => {
               tableStocksData={TableData}
               setTableStockeData={setTableData}
               noDataFound={noDataFound}
+              selectedStockCategory={selectedStockCategory}
+              setSelectedStockCategory={setSelectedStockCategory}
+              selectData={selectData}
             />
           )}
         </View>

@@ -49,5 +49,7 @@ const IMAGES = {
   Sorting_Down: require('../../assets/images/SortingDown.png'),
   increment: require('../../assets/images/increment.png'),
   decrement: require('../../assets/images/decrement.png'),
+  EllipseGreen: require('../../assets/images/EllipseGreen.png'),
+  EllipseRed: require('../../assets/images/EllipseRed.png'),
 };
 export default IMAGES;

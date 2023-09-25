@@ -34,7 +34,7 @@ const DropdownComnComponent = (props: any) => {
                 iconStyle={styles.iconStyle}
                 iconColor={COLORS.PrimaryWhite}
                 data={data}
-                search
+                // search
                 maxHeight={height}
                 labelField="label"
                 valueField="value"

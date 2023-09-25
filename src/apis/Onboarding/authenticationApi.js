@@ -126,6 +126,20 @@ import {
   getTotalAlertFailure,
   getTotalAlertSuccess,
 } from './totalAlertSlice';
+import {
+  getOptions,
+  getOptionsSuccess,
+  getOptionsFailure,
+  optionchain,
+  optionchainSuccess,
+  optionchainFailure,
+  optionchainSymbol,
+  optionchainSymSuccess,
+  optionchainSymFailure,
+  optionchainTable,
+  optionchainTableSuccess,
+  optionchainTableFailure,
+} from './OptionsSlice';
 
 function UserException(message) {
   this.response;
@@ -536,6 +550,40 @@ function* editAlertListApi(action) {
     yield put(editAlertListFailure(error.response));
   }
 }
+function* getOptionsApi(action) {
+  try {
+    const response = yield call(() =>
+      getRequestAuth(`home/option_stocks?option=true`, action.payload),
+    );
+    yield put(getOptionsSuccess(response.data));
+  } catch (error) {
+    yield put(getOptionsFailure(error.response));
+  }
+}
+function* optionchainApi(action) {
+  try {
+    const response = yield call(() => postRequestAuth(`optionchain/expirydate`, action.payload));
+    yield put(optionchainSuccess(response.data));
+  } catch (error) {
+    yield put(optionchainFailure(error.response));
+  }
+}
+function* optionchainSymbolApi(action) {
+  try {
+    const response = yield call(() => getRequestAuth(`optionchain?symbol=true`, action.payload));
+    yield put(optionchainSymSuccess(response.data));
+  } catch (error) {
+    yield put(optionchainSymFailure(error.response));
+  }
+}
+function* optionchainTableApi(action) {
+  try {
+    const response = yield call(() => postRequestAuth(`optionchain`, action.payload));
+    yield put(optionchainTableSuccess(response.data));
+  } catch (error) {
+    yield put(optionchainTableFailure(error.response));
+  }
+}
 
 export default function* rootSaga() {
   yield all([
@@ -575,5 +623,9 @@ export default function* rootSaga() {
     takeLatest(getTotalAlert, getTotalAlertApi),
     takeLatest(deleteAlertList, deleteAlertListApi),
     takeLatest(editAlertList, editAlertListApi),
+    takeLatest(getOptions, getOptionsApi),
+    takeLatest(optionchain, optionchainApi),
+    takeLatest(optionchainSymbol, optionchainSymbolApi),
+    takeLatest(optionchainTable, optionchainTableApi),
   ]);
 }

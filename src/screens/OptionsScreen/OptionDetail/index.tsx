@@ -21,7 +21,6 @@ import {
   optionchainTable,
 } from '../../../apis/Onboarding/OptionsSlice';
 import DropdownComnComponent from '../../../Components/DropdownComponent/DropdownComponent';
-// import WebViewModal from './WebViewModal'; // Import the modal component
 import {ActivityIndicator} from 'react-native';
 import {CONSTANT_TEXT} from '../../../Constants/enums/constantText';
 
@@ -240,7 +239,6 @@ const OptionDetailScreen: React.FC<OptionListProps> = ({navigation, route}) => {
         ) : (
           <Text style={[styles.cell, styles.cellWidth]}>-</Text>
         )}
-        {/* <WebViewModal visible={modalVisible} onClose={closeModal} url={url} /> */}
       </View>
     );
   };

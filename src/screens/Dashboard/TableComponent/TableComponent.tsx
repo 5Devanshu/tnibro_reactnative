@@ -872,7 +872,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
       </View>
     );
   };
-
+  
 
   const handleFilterData = (value: string, oper_type: string) => {
     dispatch(
@@ -1475,7 +1475,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
 
                                 {isAlerted(symbol_id) ? (
                                   <View style={{flexDirection: 'row'}}>
-                                    <TouchableWithoutFeedback
+                                    {/* <TouchableWithoutFeedback
                                       onPress={() => handleAlertEdit(symbol, symbol_id)}>
                                       <Image
                                         alt=""
@@ -1483,7 +1483,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                         style={[styles.alertIcon]}
                                         source={IMAGES.Edit_Notification}
                                       />
-                                    </TouchableWithoutFeedback>
+                                    </TouchableWithoutFeedback> */}
                                     <TouchableWithoutFeedback
                                       onPress={() => handleAlertDelete(symbol, symbol_id)}>
                                       <Image

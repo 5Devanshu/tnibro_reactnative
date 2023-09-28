@@ -1432,7 +1432,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
 
                                 {isAlerted(symbol_id) ? (
                                   <View style={{flexDirection: 'row'}}>
-                                    <TouchableWithoutFeedback
+                                    {/* <TouchableWithoutFeedback
                                       onPress={() => handleAlertEdit(symbol, symbol_id)}>
                                       <Image
                                         alt=""
@@ -1440,7 +1440,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
                                         style={[styles.alertIcon]}
                                         source={IMAGES.Edit_Notification}
                                       />
-                                    </TouchableWithoutFeedback>
+                                    </TouchableWithoutFeedback> */}
                                     <TouchableWithoutFeedback
                                       onPress={() => handleAlertDelete(symbol, symbol_id)}>
                                       <Image

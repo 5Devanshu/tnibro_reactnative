@@ -539,12 +539,11 @@ function* deleteAlertListApi(action) {
 }
 ///edit alert
 function* editAlertListApi(action) {
-  let id = action.payload.watchlist_id;
+  let id = action.payload.alert_id;
   try {
     const response = yield call(() =>
       patchRequestAuth(`tnibroadmin/alert?alert_id=${id}`, action.payload),
     );
-    console.log('RESPPEDIT', response);
     yield put(editAlertListSuccess(response.data));
   } catch (error) {
     yield put(editAlertListFailure(error.response));

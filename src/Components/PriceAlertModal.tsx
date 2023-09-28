@@ -206,12 +206,12 @@ const ValueAlert = (props: any) => {
 
 const intervalTypes = [
   {id: 1, value: '1-min', label: '1-min'},
-  {id: 2, value: '5-min', label: '5-min'},
-  {id: 3, value: '15-min', label: '15-min'},
-  {id: 4, value: '30-min', label: '30-min'},
-  {id: 5, value: '45-min', label: '45-min'},
-  {id: 6, value: '60-min', label: '60-min'},
-  {id: 7, value: '1-d', label: '1-day'},
+  {id: 2, value: '1-d', label: '1-day'},
+  // {id: 2, value: '5-min', label: '5-min'},
+  // {id: 3, value: '15-min', label: '15-min'},
+  // {id: 4, value: '30-min', label: '30-min'},
+  // {id: 5, value: '45-min', label: '45-min'},
+  // {id: 6, value: '60-min', label: '60-min'},
 ];
 
 const PriceAlert = (props: any) => {

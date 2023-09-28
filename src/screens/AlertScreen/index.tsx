@@ -18,17 +18,20 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import {getAlert} from '../../apis/Onboarding/authenticationSlice';
 import {useIsFocused} from '@react-navigation/native';
 import {getTotalAlert, deleteAlertList, editAlertList} from '../../apis/Onboarding/totalAlertSlice';
+import AlertModalPopup from './EditModal';
 
 const AlertScreen = ({navigation}) => {
   const dispatch = useDispatch();
   const isFocused = useIsFocused();
-  const authenticationData = useSelector((state: any) => state.totalalert);
-  const {isTotalAlertSuccess, isdeletelAlertLiSuccess} = authenticationData;
-
+  const totalalertData = useSelector((state: any) => state.totalalert);
+  const {isTotalAlertSuccess, isdeletelAlertLiSuccess, iseditAlertLiSuccess} = totalalertData;
   const [alertData, setAlertData] = useState();
   const [refreshing, setRefreshing] = useState(false);
   const [modalVisible, setModalVisible] = useState<boolean>(false);
-  const [alertId, setAlertId] = useState<number>();
+  const [alertId, setAlertId] = useState<number>(); // use to store the edit alert id
+  const [alertPrice, setAlertPrice] = useState<string>();
+  const [alertType, setAlertType] = useState<string>();
+  const [defaulTimeframe, setDefaulTimeframe] = useState<string>();
 
   const getAlertList = async () => {
     //use to show all the Alert listing
@@ -71,12 +74,24 @@ const AlertScreen = ({navigation}) => {
       updateAlertList();
     }
   }, [isdeletelAlertLiSuccess]);
-  const handleEditAlert = (id: number) => {
+  const handleEditAlert = (id: number, price: string, alert_type: string, timeframe: string) => {
     ////working on this function
     console.log('id', id);
     setModalVisible(true);
     setAlertId(id);
+    setAlertPrice(price);
+    setAlertType(alert_type);
+    setDefaulTimeframe(timeframe);
   };
+
+  const closeEditModal = () => {
+    setModalVisible(false);
+  };
+  useEffect(() => {
+    if (iseditAlertLiSuccess) {
+      updateAlertList();
+    }
+  }, [iseditAlertLiSuccess]);
 
   const Header = () => {
     return (
@@ -111,23 +126,27 @@ const AlertScreen = ({navigation}) => {
                 source={item?.alert_active === true ? IMAGES.EllipseGreen : IMAGES.EllipseRed}
                 style={{height: 8, width: 8, marginHorizontal: 5}}
               />
-              <Text style={{color: COLORS.Black, fontWeight: 'bold'}}>Alert Active</Text>
+              <Text style={{color: COLORS.Black, fontWeight: 'bold'}}>
+                {item?.alert_active === true ? 'Alert Active' : 'Alert Trigerred'}
+              </Text>
             </View>
             <View style={{flexDirection: 'row'}}>
-              <TouchableOpacity
-                onPress={() => {
-                  handleEditAlert(item?.id); ///working on this
-                }}>
-                <Text
-                  style={{
-                    backgroundColor: '#36B0F4',
-                    padding: 5,
-                    color: COLORS.PrimaryWhite,
-                    fontSize: 12,
+              {/* {item?.alert_active && (
+                <TouchableOpacity
+                  onPress={() => {
+                    handleEditAlert(item?.id, item?.price, item?.alert_type, item?.timeframe); ///working on this
                   }}>
-                  EDIT
-                </Text>
-              </TouchableOpacity>
+                  <Text
+                    style={{
+                      backgroundColor: '#36B0F4',
+                      padding: 5,
+                      color: COLORS.PrimaryWhite,
+                      fontSize: 12,
+                    }}>
+                    EDIT
+                  </Text>
+                </TouchableOpacity>
+              )} */}
               <TouchableOpacity
                 onPress={() => {
                   handleDelete(item?.id);
@@ -241,6 +260,14 @@ const AlertScreen = ({navigation}) => {
           }
         />
       </View>
+      <AlertModalPopup
+        isVisible={modalVisible}
+        onClose={closeEditModal}
+        alertId={alertId}
+        alertPrice={alertPrice}
+        defaultalertType={alertType}
+        defaulTimeframe={defaulTimeframe}
+      />
     </SafeAreaView>
   );
 };

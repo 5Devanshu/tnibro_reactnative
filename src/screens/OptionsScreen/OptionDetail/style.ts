@@ -47,6 +47,11 @@ const styles = StyleSheet.create({
   cellWidth: {
     width: windowWidth / 4, // Divide by the number of columns (4 in this case)
   },
+  loaderContainer: {
+    height: '100%',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
 });
 
 export default styles;

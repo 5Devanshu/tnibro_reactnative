@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from 'react';
-import { StatusBar } from 'react-native';
+import {StatusBar} from 'react-native';
 import SelectCountry from './src/screens/SelectCountry';
 import Login from './src/screens/Login/Login';
 import Signup from './src/screens/Signup/Signup';
@@ -19,12 +19,13 @@ import ResetPasswordScreen from './src/screens/ForgotPassword/ResetPassword/Rese
 import SearchScreen from './src/screens/SearchField/SearchField';
 import SearchDetailScreen from './src/screens/SearchField/SearchDetail/SearchDetail';
 import CreateWatchListScreen from './src/screens/WatchList/WatchListDetail/WatchListDetail';
-import WatchListTable from './src/screens/WatchList/WatchListTable/WatchListTable'
+import WatchListTable from './src/screens/WatchList/WatchListTable/WatchListTable';
 import Welcome from './src/screens/onBoardingScreen';
 import AlertScreen from './src/screens/AlertScreen';
 import GainerLooserScreen from './src/screens/GainerLooserScreen';
 import OptionScreen from './src/screens/OptionsScreen';
 import OptionDetailScreen from './src/screens/OptionsScreen/OptionDetail';
+import ChartScreen from './src/screens/OptionsScreen/OptionDetail/ChartScreen';
 
 const Stack = createNativeStackNavigator();
 
@@ -33,7 +34,7 @@ export default function Routes() {
   StatusBar.setBarStyle('dark-content'); // Dark text color
 
   const dispatch = useDispatch();
- 
+
   const notificationListener = async () => {
     messaging().onNotificationOpenedApp(remoteMessage => {
       console.log(
@@ -73,22 +74,22 @@ export default function Routes() {
       registerAppWithFCM();
     }
   }
-  
+
   async function registerAppWithFCM() {
     await messaging().registerDeviceForRemoteMessages();
     getFcmToken();
   }
-  
-  const getFcmToken = async() => {
-      try {
-          const fcmTokken = await messaging().getToken();
-          if(fcmTokken){
-              dispatch(storeFcmToken({token: fcmTokken}))
-            }
-      } catch(error) {
-          console.log('Error in getting fcmToken--',error)
+
+  const getFcmToken = async () => {
+    try {
+      const fcmTokken = await messaging().getToken();
+      if (fcmTokken) {
+        dispatch(storeFcmToken({token: fcmTokken}));
       }
-  }
+    } catch (error) {
+      console.log('Error in getting fcmToken--', error);
+    }
+  };
 
   useEffect(() => {
     // notificationListener();
@@ -100,16 +101,15 @@ export default function Routes() {
       <Stack.Navigator
         screenOptions={{
           headerShown: false,
-          gestureEnabled: false
-        }}
-        >
+          gestureEnabled: false,
+        }}>
         <Stack.Screen name="Splash" component={Splash} options={{headerShown: false}} />
         <Stack.Screen
           name="SelectCountry"
           component={SelectCountry}
           options={{headerShown: false}}
         />
-            {/* <Stack.Screen
+        {/* <Stack.Screen
           name="SelectCountry"
           component={Welcome}
           options={{headerShown: false}}
@@ -119,17 +119,50 @@ export default function Routes() {
         <Stack.Screen name="Home" component={Home} />
         <Stack.Screen name="OtpVerify" component={Otp} options={{headerShown: false}} />
         <Stack.Screen name="Tnc" component={TermsConditions} options={{headerShown: false}} />
-        <Stack.Screen name="VerificationScreen" component={VerificationScreen} options={{headerShown: false}} />
-        <Stack.Screen name="ForgotPasswordScreen" component={ForgotPasswordScreen} options={{headerShown: false}} />
-        <Stack.Screen name="ForgotOtpScreen" component={ForgotOtpScreen} options={{headerShown: false}} />
-        <Stack.Screen name="ResetPasswordScreen" component={ResetPasswordScreen} options={{headerShown: false}} />
+        <Stack.Screen
+          name="VerificationScreen"
+          component={VerificationScreen}
+          options={{headerShown: false}}
+        />
+        <Stack.Screen
+          name="ForgotPasswordScreen"
+          component={ForgotPasswordScreen}
+          options={{headerShown: false}}
+        />
+        <Stack.Screen
+          name="ForgotOtpScreen"
+          component={ForgotOtpScreen}
+          options={{headerShown: false}}
+        />
+        <Stack.Screen
+          name="ResetPasswordScreen"
+          component={ResetPasswordScreen}
+          options={{headerShown: false}}
+        />
         <Stack.Screen name="SearchScreen" component={SearchScreen} options={{headerShown: false}} />
-        <Stack.Screen name="SearchDetailScreen" component={SearchDetailScreen} options={{headerShown: false}} />
-        <Stack.Screen name="WatchListTable" component={WatchListTable} options={{headerShown: false}} />
+        <Stack.Screen
+          name="SearchDetailScreen"
+          component={SearchDetailScreen}
+          options={{headerShown: false}}
+        />
+        <Stack.Screen
+          name="WatchListTable"
+          component={WatchListTable}
+          options={{headerShown: false}}
+        />
         <Stack.Screen name="AlertScreen" component={AlertScreen} options={{headerShown: false}} />
-        <Stack.Screen name="GainerLooserScreen" component={GainerLooserScreen} options={{headerShown: false}} />
+        <Stack.Screen
+          name="GainerLooserScreen"
+          component={GainerLooserScreen}
+          options={{headerShown: false}}
+        />
         <Stack.Screen name="OptionScreen" component={OptionScreen} options={{headerShown: false}} />
-        <Stack.Screen name="OptionDetailScreen" component={OptionDetailScreen} options={{headerShown: false}} />
+        <Stack.Screen
+          name="OptionDetailScreen"
+          component={OptionDetailScreen}
+          options={{headerShown: false}}
+        />
+        <Stack.Screen name="ChartScreen" component={ChartScreen} options={{headerShown: false}} />
       </Stack.Navigator>
     </NavigationContainer>
   );

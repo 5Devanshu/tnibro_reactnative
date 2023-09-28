@@ -1,6 +1,7 @@
 import {createSlice} from '@reduxjs/toolkit';
 
 const initialState = {
+  loading: false,
   isLoading: false,
   isOptionSuccess: [],
   isOptionError: '',
@@ -19,15 +20,15 @@ const optionsSlice = createSlice({
     getOptions(state, action) {
       // get options stocks list
       // rename to option Stockes
-      state.isLoading = true;
+      state.loading = true;
     },
     getOptionsSuccess(state, action) {
-      state.isLoading = false;
+      state.loading = false;
       state.isOptionSuccess = action?.payload?.response || [];
       state.isOptionError = '';
     },
     getOptionsFailure(state, action) {
-      state.isLoading = false;
+      state.loading = false;
       state.isOptionSuccess = [];
       state.isOptionError = action.payload.data;
     },

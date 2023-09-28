@@ -19,6 +19,11 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: COLORS.SecondaryGreen,
   },
+  loaderContainer: {
+    height: '100%',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
 });
 
 export default styles;

@@ -7,6 +7,7 @@ import {
   Image,
   SafeAreaView,
   ScrollView,
+  Modal,
 } from 'react-native';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
 import {COLORS} from '../../../Constants/enums/colorsEnum';
@@ -20,7 +21,9 @@ import {
   optionchainTable,
 } from '../../../apis/Onboarding/OptionsSlice';
 import DropdownComnComponent from '../../../Components/DropdownComponent/DropdownComponent';
-import WebViewModal from './WebViewModal'; // Import the modal component
+// import WebViewModal from './WebViewModal'; // Import the modal component
+import {ActivityIndicator} from 'react-native';
+import {CONSTANT_TEXT} from '../../../Constants/enums/constantText';
 
 interface OptionListProps {
   navigation: any;
@@ -33,9 +36,9 @@ const OptionDetailScreen: React.FC<OptionListProps> = ({navigation, route}) => {
   const isFocused = useIsFocused();
 
   const OptionchainDataApi = useSelector((state: any) => state.options);
-  const {isOptionchainSuccess, isOptionchainSymbSuccess, isOptionTableSuccess} = OptionchainDataApi;
+  const {isOptionchainSuccess, isOptionchainSymbSuccess, isOptionTableSuccess, isLoading} =
+    OptionchainDataApi;
 
-  // console.log('options-----', options);
   const [optionSymbol, setOptionSymbol] = useState([]);
   const [optExpireData, setOptExpireDate] = useState([]);
 
@@ -205,9 +208,9 @@ const OptionDetailScreen: React.FC<OptionListProps> = ({navigation, route}) => {
           item?.CE?.striker_price ? (
             <TouchableOpacity
               onPress={() =>
-                openModalWithUrl(
-                  `https://faircopy.tnibro.com/charts?symbol=${ce_value}:optionchain`,
-                )
+                navigation.navigate('ChartScreen', {
+                  url: `https://faircopy.tnibro.com/charts/?symbol=${ce_value}:optionchain`,
+                })
               }>
               <Text
                 style={[
@@ -224,78 +227,92 @@ const OptionDetailScreen: React.FC<OptionListProps> = ({navigation, route}) => {
         ) : item?.PE?.striker_price ? (
           <TouchableOpacity
             onPress={() =>
-              openModalWithUrl(`https://faircopy.tnibro.com/charts?symbol=${ce_value}:optionchain`)
-            }>
+              navigation.navigate('ChartScreen', {
+                url: `https://faircopy.tnibro.com/charts/?symbol=${ce_value}:optionchain`,
+              })
+            }
+            // onPress={() =>
+            //   openModalWithUrl(`https://faircopy.tnibro.com/charts?symbol=${ce_value}:optionchain`)
+            // }
+          >
             <Text style={[styles.cell, styles.cellWidth]}>Chart</Text>
           </TouchableOpacity>
         ) : (
           <Text style={[styles.cell, styles.cellWidth]}>-</Text>
         )}
-        <WebViewModal visible={modalVisible} onClose={closeModal} url={url} />
+        {/* <WebViewModal visible={modalVisible} onClose={closeModal} url={url} /> */}
       </View>
     );
   };
   return (
     <SafeAreaView style={styles.container}>
-      <View style={{marginHorizontal: 30}}>
-        <TouchableOpacity onPress={() => navigation.goBack()}>
-          <Image source={IMAGES.Back_Icon} style={{height: 30, width: 30}} />
-        </TouchableOpacity>
-        <Text
-          style={{
-            color: COLORS.Black,
-            fontWeight: '600',
-            fontSize: normalizeFont(24),
-          }}>
-          OPTION CHAIN
-        </Text>
-      </View>
-      <View
-        style={{
-          flexDirection: 'row',
-          justifyContent: 'space-between',
-          backgroundColor: '#DFFFE8',
-          paddingHorizontal: 30,
-          marginVertical: 10,
-        }}>
-        <DropdownComnComponent
-          title="Select Symbol"
-          data={renderSymbol}
-          Value={selectData.symbol}
-          defaultValue="geeeeeeeee"
-          height={300}
-          onSelect={val => {
-            // console.log('-----', val);
-            handleSelectedSymbol('symbol', val?.value);
-          }}
-        />
-        <DropdownComnComponent
-          title="Expiry Date"
-          data={renderDate}
-          Value={selectData.expireDate}
-          defaultValue="cash"
-          height={300}
-          onSelect={val => {
-            handleSelectedItem('expireDate', val.value);
-          }}
-        />
-      </View>
-
-      <ScrollView horizontal>
-        <View>
-          <View style={styles.header}>
-            <Text style={[styles.headerCell, styles.cellWidth]}>LTP</Text>
-            <Text style={[styles.headerCell, styles.cellWidth]}>Strike</Text>
-            <Text style={[styles.headerCell, styles.cellWidth]}>VOL</Text>
-            <Text style={[styles.headerCell, styles.cellWidth]}>CHART</Text>
-          </View>
-          <FlatList
-            data={tableData}
-            renderItem={({item}) => <RenderItem item={item} />}
-            keyExtractor={item => item.index}
-          />
+      {isLoading ? (
+        <View style={styles.loaderContainer}>
+          <ActivityIndicator size={CONSTANT_TEXT.LARGE} color="blue" />
         </View>
-      </ScrollView>
+      ) : (
+        <View>
+          <View style={{marginHorizontal: 30}}>
+            <TouchableOpacity onPress={() => navigation.goBack()}>
+              <Image source={IMAGES.Back_Icon} style={{height: 30, width: 30}} />
+            </TouchableOpacity>
+            <Text
+              style={{
+                color: COLORS.Black,
+                fontWeight: '600',
+                fontSize: normalizeFont(24),
+              }}>
+              OPTION CHAIN
+            </Text>
+          </View>
+          <View
+            style={{
+              flexDirection: 'row',
+              justifyContent: 'space-between',
+              backgroundColor: '#DFFFE8',
+              paddingHorizontal: 30,
+              marginVertical: 10,
+            }}>
+            <DropdownComnComponent
+              title="Select Symbol"
+              data={renderSymbol}
+              Value={selectData.symbol}
+              defaultValue="geeeeeeeee"
+              height={300}
+              onSelect={val => {
+                // console.log('-----', val);
+                handleSelectedSymbol('symbol', val?.value);
+              }}
+            />
+            <DropdownComnComponent
+              title="Expiry Date"
+              data={renderDate}
+              Value={selectData.expireDate}
+              defaultValue="cash"
+              height={300}
+              onSelect={val => {
+                handleSelectedItem('expireDate', val.value);
+              }}
+            />
+          </View>
+
+          <ScrollView horizontal>
+            <View>
+              <View style={styles.header}>
+                <Text style={[styles.headerCell, styles.cellWidth]}>LTP</Text>
+                <Text style={[styles.headerCell, styles.cellWidth]}>Strike</Text>
+                <Text style={[styles.headerCell, styles.cellWidth]}>VOL</Text>
+                <Text style={[styles.headerCell, styles.cellWidth]}>CHART</Text>
+              </View>
+              <FlatList
+                data={tableData}
+                renderItem={({item}) => <RenderItem item={item} />}
+                keyExtractor={item => item.index}
+              />
+            </View>
+          </ScrollView>
+        </View>
+      )}
     </SafeAreaView>
   );
 };

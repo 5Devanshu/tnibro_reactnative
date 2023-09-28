@@ -44,6 +44,7 @@ interface SelectedDataProps {
   segment?: string;
   recommend_type?: string;
   timeframe?: string;
+  sector?: string;
 }
 interface DropdownItem {
   label1: string;
@@ -86,11 +87,12 @@ const Dashboard: React.FC<any> = (props: any) => {
     segment: 'cash',
     recommend_type: 'Buy',
     timeframe: 'today',
+    sector: 'all',
   });
   const [screenerData, setScreenerData] = React.useState<any[]>([]);
   const [TableData, setTableData] = React.useState<any[]>([]);
   const [screenerFilterData, setScreenerFilterData] = React.useState<any[]>([]);
-  const [selectedStockCategory, setSelectedStockCategory] = useState('all');
+  // const [selectedStockCategory, setSelectedStockCategory] = useState('all');
 
   const [isAutoRefreshEnabled, setAutoRefreshEnabled] = useState(true); ///use for autorefreshing
   const [deviceDetail, setDeviceDetail] = useState({
@@ -222,6 +224,7 @@ const Dashboard: React.FC<any> = (props: any) => {
           segment: selectData?.segment,
           recommend_type: selectData?.recommend_type,
           timeframe: selectData?.timeframe,
+          sector: selectData.sector,
         };
         dispatch(getDashboardTabData(payload));
       }, 60000);
@@ -236,6 +239,7 @@ const Dashboard: React.FC<any> = (props: any) => {
         segment: selectData?.segment,
         recommend_type: selectData?.recommend_type,
         timeframe: selectData?.timeframe,
+        sector: selectData.sector,
       };
       dispatch(getDashboardTabData(payload));
     });
@@ -405,10 +409,10 @@ const Dashboard: React.FC<any> = (props: any) => {
       return {...currentState, [type]: value};
     });
   };
-  const handleSectorData = sec => {
-    console.log('sector', sec);
-    setSelectedStockCategory(sec);
-  };
+  // const handleSectorData = sec => {
+  //   console.log('sector', sec);
+  //   // setSelectedStockCategory(sec);
+  // };
 
   useEffect(() => {
     AsyncStorage.getItem('userId').then(userid => {
@@ -417,11 +421,12 @@ const Dashboard: React.FC<any> = (props: any) => {
         segment: selectData?.segment,
         recommend_type: selectData?.recommend_type,
         timeframe: selectData?.timeframe,
+        sector: selectData.sector,
       };
       dispatch(getDashboardTabData(payload));
     });
   }, [selectData]);
-  
+
   // Function to clear filters
   // const clearFilters = async () => {
   //   dispatch(setClearFilter()); // Dispatch the "setClearFilter" action to reset the selected filters to initial state
@@ -480,12 +485,12 @@ const Dashboard: React.FC<any> = (props: any) => {
           <DropdownComnComponent
             title="sector"
             height={350}
-            Value={selectedStockCategory}
             data={Sector}
+            Value={selectData.sector}
             defaultValue="all"
             onSelect={(sector: DropdownItem) => {
               console.log('sector', sector);
-              handleSectorData(sector?.value);
+              handleSelectedItem('sector', sector?.value);
             }}
           />
           {/* <DropdownComnComponent
@@ -649,8 +654,8 @@ const Dashboard: React.FC<any> = (props: any) => {
               tableStocksData={TableData}
               setTableStockeData={setTableData}
               noDataFound={noDataFound}
-              selectedStockCategory={selectedStockCategory}
-              setSelectedStockCategory={setSelectedStockCategory}
+              // selectedStockCategory={selectedStockCategory}
+              // setSelectedStockCategory={setSelectedStockCategory}
               selectData={selectData}
             />
           )}

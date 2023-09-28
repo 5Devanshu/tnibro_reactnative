@@ -7,13 +7,15 @@ import {normalizeFont} from '../../Constants/enums/Dimensions';
 import {useDispatch, useSelector} from 'react-redux';
 import {useIsFocused} from '@react-navigation/native';
 import {getOptions} from '../../apis/Onboarding/OptionsSlice';
+import { ActivityIndicator } from 'react-native';
+import { CONSTANT_TEXT } from '../../Constants/enums/constantText';
 
 const OptionScreen = ({navigation}) => {
   const dispatch = useDispatch();
   const isFocused = useIsFocused();
 
   const OptionDataApi = useSelector((state: any) => state.options);
-  const {isOptionSuccess, isOptionError} = OptionDataApi;
+  const {isOptionSuccess, isOptionError, loading} = OptionDataApi;
 
   const [optionData, setOptionData] = useState([]);
   const [selectButton, setSelectButtton] = useState('all');
@@ -151,8 +153,7 @@ const OptionScreen = ({navigation}) => {
         onPress={() =>
           navigation.navigate('OptionDetailScreen', {
             symbol: item?.symbol,
-            options:item?.options
-
+            options: item?.options,
           })
         }>
         <View>
@@ -228,14 +229,20 @@ const OptionScreen = ({navigation}) => {
   );
   return (
     <SafeAreaView style={styles.container}>
-      <FlatList
-        contentContainerStyle={{marginHorizontal: 30}}
-        showsHorizontalScrollIndicator={false}
-        data={optionData}
-        renderItem={({item}) => <RenderItem item={item} />}
-        ListHeaderComponent={<Header />}
-        keyExtractor={item => item.id}
-      />
+      {loading ? (
+        <View style={styles.loaderContainer}>
+          <ActivityIndicator size={CONSTANT_TEXT.LARGE} color="blue" />
+        </View>
+      ) : (
+        <FlatList
+          contentContainerStyle={{marginHorizontal: 30}}
+          showsHorizontalScrollIndicator={false}
+          data={optionData}
+          renderItem={({item}) => <RenderItem item={item} />}
+          ListHeaderComponent={<Header />}
+          keyExtractor={item => item.id}
+        />
+      )}
     </SafeAreaView>
   );
 };

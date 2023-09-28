@@ -52,8 +52,8 @@ interface TableComponentProps {
   tableStocksData: any;
   setTableStockeData: any;
   noDataFound: boolean;
-  selectedStockCategory: any;
-  setSelectedStockCategory: any;
+  // selectedStockCategory: any;
+  // setSelectedStockCategory: any;
   selectData: any;
 }
 interface SuggestionData {
@@ -69,8 +69,8 @@ const TableComponent: React.FC<TableComponentProps> = ({
   tableStocksData,
   setTableStockeData,
   noDataFound,
-  selectedStockCategory,
-  setSelectedStockCategory,
+  // selectedStockCategory,
+  // setSelectedStockCategory,
   selectData,
 }) => {
   // export default function TableComponent() {
@@ -872,20 +872,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
       </View>
     );
   };
-  useEffect(() => {
-    console.log('------------WORKING----------------');
-    const filterByCategoriesHandler = () => {
-      if (selectedStockCategory === 'all') {
-        setTableStockeData(isScreenerSaveData);
-      } else {
-        const newStockData = isScreenerSaveData.filter(stockItem => {
-          return stockItem.category_indices.includes(selectedStockCategory);
-        });
-        setTableStockeData(newStockData);
-      }
-    };
-    filterByCategoriesHandler();
-  }, [selectedStockCategory, selectData,]);
+
 
   const handleFilterData = (value: string, oper_type: string) => {
     dispatch(
@@ -1328,6 +1315,20 @@ const TableComponent: React.FC<TableComponentProps> = ({
     setHeaderModalVisible(false);
     setHeaderIcon(null);
   };
+  // useEffect(() => {
+  //   console.log('------------WORKING----------------');
+  //   const filterByCategoriesHandler = () => {
+  //     if (selectedStockCategory === 'all') {
+  //       setTableStockeData(isScreenerSaveData);
+  //     } else {
+  //       const newStockData = isScreenerSaveData.filter(stockItem => {
+  //         return stockItem.category_indices.includes(selectedStockCategory);
+  //       });
+  //       setTableStockeData(newStockData);
+  //     }
+  //   };
+  //   filterByCategoriesHandler();
+  // }, [selectedStockCategory, selectData,]);
   return (
     <View style={styles.container}>
       {/* Left Column */}

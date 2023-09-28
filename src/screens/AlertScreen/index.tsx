@@ -71,7 +71,8 @@ const AlertScreen = ({navigation}) => {
       updateAlertList();
     }
   }, [isdeletelAlertLiSuccess]);
-  const handleEditAlert = (id: number) => {////working on this function
+  const handleEditAlert = (id: number) => {
+    ////working on this function
     console.log('id', id);
     setModalVisible(true);
     setAlertId(id);
@@ -105,15 +106,21 @@ const AlertScreen = ({navigation}) => {
           }}>
           <View
             style={{flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center'}}>
-            <Text style={{color: COLORS.Black, fontWeight: 'bold'}}>Symbol</Text>
+            <View style={{flexDirection: 'row', alignItems: 'center'}}>
+              <Image
+                source={item?.alert_active === true ? IMAGES.EllipseGreen : IMAGES.EllipseRed}
+                style={{height: 8, width: 8, marginHorizontal: 5}}
+              />
+              <Text style={{color: COLORS.Black, fontWeight: 'bold'}}>Alert Active</Text>
+            </View>
             <View style={{flexDirection: 'row'}}>
               <TouchableOpacity
                 onPress={() => {
-                  handleEditAlert(item?.id);///working on this
+                  handleEditAlert(item?.id); ///working on this
                 }}>
                 <Text
                   style={{
-                    backgroundColor: 'lightblue',
+                    backgroundColor: '#36B0F4',
                     padding: 5,
                     color: COLORS.PrimaryWhite,
                     fontSize: 12,
@@ -127,7 +134,7 @@ const AlertScreen = ({navigation}) => {
                 }}>
                 <Text
                   style={{
-                    backgroundColor: COLORS.red,
+                    backgroundColor: '#F44336',
                     padding: 5,
                     color: COLORS.PrimaryWhite,
                     fontSize: 12,
@@ -139,7 +146,15 @@ const AlertScreen = ({navigation}) => {
             </View>
           </View>
 
-          <Text>{item?.symbol_id?.name}</Text>
+          <Text
+            style={{
+              fontSize: normalizeFont(14),
+              color: COLORS.Black,
+              lineHeight: 20,
+              marginHorizontal: 19,
+            }}>
+            {item?.symbol_id?.name}
+          </Text>
           <View style={{flexDirection: 'row', justifyContent: 'space-between', marginTop: 5}}>
             <View
               style={{

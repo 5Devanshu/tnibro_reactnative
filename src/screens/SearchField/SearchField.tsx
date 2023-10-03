@@ -30,7 +30,7 @@ const SearchScreen: React.FC<SearchScreenProps> = ({navigation}) => {
 
   const handleOnPress = item => {
     dispatch(postSearchDetail({symbol: item?.name, segment: item?.segment}));
-    navigation.navigate('SearchDetailScreen', {symbol: item?.name, segment: item.segment});
+    navigation.navigate('SearchDetailScreen', {symbol: item?.name, segment: item?.segment});
   };
 
   return (
@@ -67,12 +67,12 @@ const SearchScreen: React.FC<SearchScreenProps> = ({navigation}) => {
             <FlatList
               style={{marginTop: 10}}
               data={searchResults?.response}
-              keyExtractor={item => item.id}
+              keyExtractor={item => item?.id}
               renderItem={({item}) => (
                 <TouchableOpacity
                   style={{
                     marginVertical: 10,
-                    backgroundColor: item?.id % 2 === 0 ? 'lightgray' : 'white',
+                    backgroundColor: item?.id % 2 === 0 ? 'lightgray' : 'lightgray',
                     padding: 15,
                   }}
                   onPress={() => {
@@ -84,7 +84,7 @@ const SearchScreen: React.FC<SearchScreenProps> = ({navigation}) => {
             />
           ) : (
             <View style={{alignItems: 'center', justifyContent: 'center', height: '100%'}}>
-              <Text>No results found.</Text>
+              <Text style={{color: 'black'}}>No results found...</Text>
             </View>
           )}
         </View>
@@ -99,6 +99,7 @@ const styles = StyleSheet.create({
     height: 40,
     flex: 1,
     fontSize: 16,
+    color: 'black',
   },
   searchBox: {
     width: '90%',

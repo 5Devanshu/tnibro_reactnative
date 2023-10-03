@@ -88,7 +88,7 @@ const GainerLooserScreen = ({route, navigation}) => {
 
   return (
     <SafeAreaView style={styles.container}>
-      <TouchableOpacity onPress={() => navigation.goBack()}>
+      <TouchableOpacity onPress={() => navigation.goBack()}  style={{marginHorizontal: 30}}>
         <Image source={IMAGES.Back_Icon} style={{height: 30, width: 30}} />
       </TouchableOpacity>
       {isloader ? (

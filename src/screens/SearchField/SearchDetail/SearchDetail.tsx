@@ -253,7 +253,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
                     <Image
                       alt=""
                       resizeMode="contain"
-                      style={[{margin: 5, width: 23, height: 23, tintColor: 'red'}]}
+                      style={[{margin: 5, width: 23, height: 23}]}
                       source={IMAGES.Kill_Notification}
                     />
                   </TouchableOpacity>

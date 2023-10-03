@@ -43,6 +43,7 @@ const styles = StyleSheet.create({
     padding: 10,
     borderWidth: 1,
     borderColor: '#CCCCCC',
+    color:COLORS.Black,
   },
   cellWidth: {
     width: windowWidth / 4, // Divide by the number of columns (4 in this case)

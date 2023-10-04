@@ -36,7 +36,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
   const {isSearchDetailSuccess, isloader} = searchDetailData;
 
   const SearchData = isSearchDetailSuccess?.response?.data;
-  
+
   const parsedObject1 = SearchData && JSON.parse(SearchData?.week_volume_compare);
   const parsedObject = SearchData && JSON.parse(SearchData?.year_low);
   const parsedObject3 = SearchData && JSON.parse(SearchData?.year_high);
@@ -130,7 +130,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
   };
   const onRefresh = useCallback(() => {
     setRefreshing(true);
-    dispatch(postSearchDetail({symbol: symbol, segment: segment}));
+    dispatch(postSearchDetail({symbol: symbol, segment: segment, timeframe: newFORMATTED_DATE}));
     AsyncStorage.getItem('userId').then(userid => {
       dispatch(getAlert({userid}));
     });

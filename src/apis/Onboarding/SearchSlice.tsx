@@ -48,7 +48,7 @@ const SearchFieldSlice = createSlice({
     },
     /// SearchDetail
     postSearchDetail(state, action) {
-      state.isloader = false;
+      state.isloader = true;
       state.isSearchDetailSuccess = '';
       state.isSearchDetailError = '';
     },

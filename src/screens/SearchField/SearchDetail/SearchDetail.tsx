@@ -10,6 +10,8 @@ import {
   ScrollView,
   RefreshControl,
   ActivityIndicator,
+  Modal,
+  StyleSheet,
 } from 'react-native';
 import {COLORS} from '../../../Constants/enums/colorsEnum';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
@@ -19,6 +21,10 @@ import PriceAlertPopup from '../../../Components/PriceAlertModal';
 import {deleteAlert, getAlert} from '../../../apis/Onboarding/authenticationSlice';
 import {postSearchDetail} from '../../../apis/Onboarding/SearchSlice';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import DatePicker from 'react-native-modern-datepicker';
+import {getFormatedDate} from 'react-native-modern-datepicker';
+import moment from 'moment';
+
 interface SearchDetailProps {
   navigation: any;
   route: any;
@@ -28,15 +34,15 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
   const dispatch = useDispatch();
   const searchDetailData = useSelector(state => state.searchfield);
   const {isSearchDetailSuccess, isloader} = searchDetailData;
+
   const SearchData = isSearchDetailSuccess?.response?.data;
-  const SearchData1 = SearchData?.week_volume_compare;
-  const SearchData2 = SearchData?.year_low;
-  const SearchData3 = SearchData?.year_high;
-  const parsedObject1 = SearchData && JSON.parse(SearchData1);
-  const parsedObject = SearchData && JSON.parse(SearchData2);
-  const parsedObject3 = SearchData && JSON.parse(SearchData3);
+  
+  const parsedObject1 = SearchData && JSON.parse(SearchData?.week_volume_compare);
+  const parsedObject = SearchData && JSON.parse(SearchData?.year_low);
+  const parsedObject3 = SearchData && JSON.parse(SearchData?.year_high);
   const authenticationData = useSelector((state: any) => state.authentication);
   const {isGetAlertSuccess, isdeleteAlertSuccess} = authenticationData;
+  const [stockDetail, setStockDetail] = useState({});
 
   const [refreshing, setRefreshing] = useState(false);
 
@@ -45,6 +51,32 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
   const [symbolId, setSymbolId] = useState<number>();
   const [showPriceDialog, setShowPriceDialog] = useState<boolean>(false);
   const [defaultData, setDefaultData] = useState<any>(null);
+
+  const [openStartDatePicker, setOpenStartDatePicker] = useState(false); /// use for modal
+  const today = new Date();
+  const startDate = getFormatedDate(today.setDate(today.getDate()), 'YYYY/MM/DD');
+  const [selectedStartDate, setSelectedStartDate] = useState(today); /// use for selected date
+
+  const [startedDate, setStartedDate] = useState(startDate); // use to show current date and
+
+  React.useEffect(() => {
+    if (isSearchDetailSuccess) {
+      setStockDetail(isSearchDetailSuccess?.response?.data);
+    }
+  }, [isSearchDetailSuccess]);
+  const newFORMATTED_DATE = moment(selectedStartDate, 'YYYY/MM/DD').format('YYYY-MM-DDTHH:mm:ss');
+
+  function handleChangeStartDate(propDate) {
+    setStartedDate(propDate);
+  }
+
+  const handleOnPressStartDate = () => {
+    setOpenStartDatePicker(true);
+  };
+  const handleCloseModal = () => {
+    setOpenStartDatePicker(false);
+    dispatch(postSearchDetail({symbol: symbol, segment: segment, timeframe: newFORMATTED_DATE}));
+  };
   const handleWebView = (symbol: any) => {
     Linking.openURL(`https://in.tradingview.com/chart/dCBY5vIm/?symbol=${symbol}`);
   };
@@ -106,6 +138,10 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
       setRefreshing(false);
     }, 1000); // Simulating a 1-second delay for demonstration purposes
   }, []);
+
+  function formatDate(date: string): string {
+    return moment(date, 'YYYY/MM/DD').format('dddd, MMM D, YYYY');
+  }
   return (
     <ScrollView
       style={{flex: 1}}
@@ -115,8 +151,6 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
           onRefresh={onRefresh}
           tintColor="#000"
           colors={['#000']}
-          //progressBackgroundColor="#000"
-          // size={{RefreshControl.SIZE.DEFAULT}}
         />
       }>
       <View style={{marginTop: 40, marginHorizontal: 30}}>
@@ -125,7 +159,13 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
         </Pressable>
       </View>
       {isloader ? (
-        <View style={{alignItems: 'center', justifyContent: 'center', height: '100%'}}>
+        <View
+          style={{
+            alignItems: 'center',
+            justifyContent: 'center',
+            height: '100%',
+            flex: 1,
+          }}>
           <ActivityIndicator size={CONSTANT_TEXT.LARGE} color="blue" />
         </View>
       ) : isSearchDetailSuccess?.response &&
@@ -152,34 +192,34 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
                 lineHeight: 40,
                 // backgroundColor: 'red',
               }}>
-              {SearchData?.symbol}
+              {stockDetail?.symbol}
             </Text>
             <Text //showing date
               style={{
                 color: COLORS.Black,
                 fontWeight: '500',
               }}>
-              {SearchData?.recommended?.date}
+              {stockDetail?.recommended?.date}
             </Text>
             <View style={{flexDirection: 'row'}}>
               <Text //showing recomdation
                 style={{
-                  color: SearchData?.recommended?.buyprice
+                  color: stockDetail?.recommended?.buyprice
                     ? COLORS.Binance_green
                     : COLORS.Binance_red,
                   fontWeight: '600',
                 }}>
-                {SearchData?.recommended?.recommendation_signal}
+                {stockDetail?.recommended?.recommendation_signal}
               </Text>
               <Text>{'  '}</Text>
               <Text //showing price
                 style={{
-                  color: SearchData?.recommended?.buyprice
+                  color: stockDetail?.recommended?.buyprice
                     ? COLORS.Binance_green
                     : COLORS.Binance_red,
                   fontWeight: '600',
                 }}>
-                {SearchData?.recommended?.buyprice || SearchData?.recommended?.sellprice}
+                {stockDetail?.recommended?.buyprice || stockDetail?.recommended?.sellprice}
               </Text>
             </View>
 
@@ -192,41 +232,105 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
                 GAIN / SAVE
               </Text>
               <Text style={{color: COLORS.Black, marginLeft: 15, fontSize: 15}}>
-                {SearchData?.recommended?.low || SearchData?.recommended?.high}
+                {stockDetail?.recommended?.low || stockDetail?.recommended?.high}
                 {'  '}
               </Text>
               <View style={{flexDirection: 'row', alignItems: 'center'}}>
                 <Image //down arrow
                   source={
-                    SearchData?.recommended?.color === 'red' ? IMAGES.Down_Arrow : IMAGES.Up_Arrow
+                    stockDetail?.recommended?.color === 'red' ? IMAGES.Down_Arrow : IMAGES.Up_Arrow
                   }
                   style={{
                     width: 10,
                     height: 10,
                     //marginHorizontal: 5,
-                    tintColor: SearchData?.recommended?.color,
+                    tintColor: stockDetail?.recommended?.color,
                   }}
                 />
                 <Text style={{color: COLORS.Binance_green, fontSize: 15, fontWeight: '700'}}>
-                  {SearchData?.recommended?.pct}
+                  {stockDetail?.recommended?.pct}
                 </Text>
               </View>
             </View>
-            <TouchableWithoutFeedback style={{}} onPress={() => handleWebView(SearchData?.symbol)}>
-              <Image ///chart Icon
-                alt=""
-                resizeMode="contain"
-                style={[{width: 45, height: 45, marginTop: 15}]}
-                source={IMAGES.Chart_icon}
-              />
-            </TouchableWithoutFeedback>
+            <View style={{flexDirection: 'row', justifyContent: 'center', alignItems: 'center'}}>
+              <TouchableWithoutFeedback
+                style={{}}
+                onPress={() => handleWebView(stockDetail?.symbol)}>
+                <Image ///chart Icon
+                  alt=""
+                  resizeMode="contain"
+                  style={[{width: 45, height: 45}]}
+                  source={IMAGES.Chart_icon}
+                />
+              </TouchableWithoutFeedback>
+              <TouchableWithoutFeedback onPress={handleOnPressStartDate}>
+                <Image
+                  alt=""
+                  resizeMode="contain"
+                  style={[{width: 35, height: 35}]}
+                  source={IMAGES.calendar}
+                />
+              </TouchableWithoutFeedback>
+            </View>
+            <Modal animationType="slide" transparent={true} visible={openStartDatePicker}>
+              <View style={styles.centeredView}>
+                <View style={styles.modalView}>
+                  <DatePicker
+                    mode="calendar"
+                    selected={startedDate}
+                    onDateChanged={handleChangeStartDate}
+                    onSelectedChange={date => setSelectedStartDate(date)}
+                    options={{
+                      backgroundColor: '#080516',
+                      textHeaderColor: '#469ab6',
+                      textDefaultColor: '#FFFFFF',
+                      selectedTextColor: '#FFF',
+                      mainColor: '#469ab6',
+                      textSecondaryColor: '#FFFFFF',
+                      borderColor: 'rgba(122, 146, 165, 0.1)',
+                    }}
+                  />
+
+                  <TouchableOpacity onPress={handleCloseModal}>
+                    <Text style={{color: 'white', fontWeight: '800', fontSize: 20}}>Close</Text>
+                  </TouchableOpacity>
+                </View>
+              </View>
+            </Modal>
+            <Text style={{color: 'black', fontSize: 12}}>
+              Our Recommendation On or Before{' '}
+              <Text
+                style={{
+                  fontWeight: 'bold',
+                  fontSize: 15,
+                  borderColor: 'black',
+                  borderWidth: 1,
+                  color: 'black',
+                }}>
+                {formatDate(selectedStartDate)}
+              </Text>
+              : {isSearchDetailSuccess?.response?.recommendation?.recommendation_signal} We're
+              recommending {isSearchDetailSuccess?.response?.recommendation?.recommendation_signal}{' '}
+              Signal since:{' '}
+              <Text
+                style={{
+                  fontWeight: 'bold',
+                  fontSize: 15,
+                  borderColor: 'black',
+                  borderWidth: 1,
+                  color: 'black',
+                }}>
+                {formatDate(isSearchDetailSuccess?.response?.recommendation?.date)}
+              </Text>
+            </Text>
+
             <View //bell icon
               style={{
                 flexDirection: 'row',
                 marginTop: 15,
               }}>
               <TouchableOpacity //add alert text
-                onPress={() => handleAlertSubscribe(SearchData?.symbol, SearchData?.symbol_id)}
+                onPress={() => handleAlertSubscribe(stockDetail?.symbol, stockDetail?.symbol_id)}
                 style={{
                   backgroundColor: 'black',
                   alignSelf: 'center',
@@ -274,7 +378,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
               <Text style={{color: COLORS.Black, fontSize: 15, fontWeight: '500'}}>
                 CURRENT PRICE
               </Text>
-              <Text style={{color: COLORS.Black, marginLeft: 15}}>{SearchData?.CMP}</Text>
+              <Text style={{color: COLORS.Black, marginLeft: 15}}>{stockDetail?.CMP}</Text>
             </View>
             <View //current price
               style={{
@@ -287,10 +391,10 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
               <Text style={{color: COLORS.Black, fontSize: 15, fontWeight: '500'}}>% CHANGE</Text>
               <Text
                 style={{
-                  color: SearchData?.pChange >= 0 ? COLORS.Binance_green : COLORS.Binance_red,
+                  color: stockDetail?.pChange >= 0 ? COLORS.Binance_green : COLORS.Binance_red,
                   marginLeft: 15,
                 }}>
-                {SearchData?.pChange}%
+                {stockDetail?.pChange}%
               </Text>
             </View>
             <View //volume %
@@ -302,13 +406,14 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
                 marginBottom: 10,
               }}>
               <Text style={{color: COLORS.Black, fontSize: 15, fontWeight: '500'}}>VOL %</Text>
-              <Text style={{color: COLORS.Black, marginLeft: 15}}>{SearchData?.volume}</Text>
+              <Text style={{color: COLORS.Black, marginLeft: 15}}>{stockDetail?.volume}</Text>
               <Text
                 style={{
-                  color: SearchData?.pvolumeChange >= 0 ? COLORS.Binance_green : COLORS.Binance_red,
+                  color:
+                    stockDetail?.pvolumeChange >= 0 ? COLORS.Binance_green : COLORS.Binance_red,
                   marginLeft: 15,
                 }}>
-                {SearchData?.pvolumeChange}%
+                {stockDetail?.pvolumeChange}%
               </Text>
             </View>
 
@@ -323,15 +428,11 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
               <Text style={{color: COLORS.Black, fontSize: 15, fontWeight: '500'}}>
                 7 DAYS AVG VOL %
               </Text>
-              <Text style={{color: COLORS.Black, marginLeft: 15}}>
-                {parsedObject1?.volume}
-                </Text>
+              <Text style={{color: COLORS.Black, marginLeft: 15}}>{parsedObject1?.volume}</Text>
               <Text
                 style={{
                   color:
-                    parsedObject1?.volume_pcnt >= 0
-                    ? COLORS.Binance_green
-                    : COLORS.Binance_red,
+                    parsedObject1?.volume_pcnt >= 0 ? COLORS.Binance_green : COLORS.Binance_red,
                   marginLeft: 15,
                 }}>
                 {parsedObject1?.volume_pcnt}
@@ -350,17 +451,17 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
               </Text>
               <Text style={{color: COLORS.Black, marginLeft: 15}}>
                 {' '}
-                {SearchData?.ten_days_avgVolume}
+                {stockDetail?.ten_days_avgVolume}
               </Text>
               <Text
                 style={{
                   color:
-                    SearchData?.ten_days_avg_pChange >= 0
+                    stockDetail?.ten_days_avg_pChange >= 0
                       ? COLORS.Binance_green
                       : COLORS.Binance_red,
                   marginLeft: 15,
                 }}>
-                {SearchData?.ten_days_avg_pChange}%
+                {stockDetail?.ten_days_avg_pChange}%
               </Text>
             </View>
             <View //VOL GREATEST OPEN DAYS
@@ -375,8 +476,8 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
                 VOL GREATEST OPEN DAYS
               </Text>
               <Text style={{color: COLORS.Black, marginLeft: 15}}>
-                {SearchData?.volume_greatest}{' '}
-                {SearchData?.volume_greatest > 0 ? CONSTANT_TEXT.DAYS_AGO : CONSTANT_TEXT.DAY_AGO}
+                {stockDetail?.volume_greatest}{' '}
+                {stockDetail?.volume_greatest > 0 ? CONSTANT_TEXT.DAYS_AGO : CONSTANT_TEXT.DAY_AGO}
               </Text>
             </View>
             <View //PREVIOUS DAY CANDLESTICK PATTERN
@@ -397,7 +498,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
                     padding: 7,
                     fontWeight: '600',
                   }}>
-                  {SearchData?.previous_pattern}
+                  {stockDetail?.previous_pattern}
                 </Text>
               </View>
             </View>
@@ -419,7 +520,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
                     padding: 7,
                     fontWeight: '600',
                   }}>
-                  {SearchData?.pattern}
+                  {stockDetail?.pattern}
                 </Text>
               </View>
             </View>
@@ -434,7 +535,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
               <Text style={{color: COLORS.Black, fontSize: 15, fontWeight: '500'}}>
                 PRE-MARKET OPEN / %
               </Text>
-              <Text style={{color: COLORS.Black, marginLeft: 15}}>{SearchData?.open}</Text>
+              <Text style={{color: COLORS.Black, marginLeft: 15}}>{stockDetail?.open}</Text>
               {/* <Text
                 style={{
                   color: SearchData?.open_gap_pcnt >= 0 ? COLORS.Binance_green : COLORS.Binance_red,
@@ -452,7 +553,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
                 marginBottom: 10,
               }}>
               <Text style={{color: COLORS.Black, fontSize: 15, fontWeight: '500'}}>HIGH</Text>
-              <Text style={{color: COLORS.Black, marginLeft: 15}}>{SearchData?.high}</Text>
+              <Text style={{color: COLORS.Black, marginLeft: 15}}>{stockDetail?.high}</Text>
             </View>
             <View // LOW
               style={{
@@ -463,7 +564,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
                 marginBottom: 10,
               }}>
               <Text style={{color: COLORS.Black, fontSize: 15, fontWeight: '500'}}>LOW</Text>
-              <Text style={{color: COLORS.Black, marginLeft: 15}}>{SearchData?.low}</Text>
+              <Text style={{color: COLORS.Black, marginLeft: 15}}>{stockDetail?.low}</Text>
             </View>
             <View //PREV CLOSE
               style={{
@@ -475,7 +576,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
               }}>
               <Text style={{color: COLORS.Black, fontSize: 15, fontWeight: '500'}}>PREV CLOSE</Text>
               <Text style={{color: COLORS.Black, marginLeft: 15}}>
-                {SearchData?.previous_close}
+                {stockDetail?.previous_close}
               </Text>
             </View>
             <View //52 WEEKS HIGH
@@ -531,5 +632,28 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
     </ScrollView>
   );
 };
-
+const styles = StyleSheet.create({
+  centeredView: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  modalView: {
+    margin: 20,
+    backgroundColor: '#080516',
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 20,
+    padding: 35,
+    width: '90%',
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 4,
+    elevation: 5,
+  },
+});
 export default SearchDetailScreen;

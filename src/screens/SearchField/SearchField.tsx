@@ -14,6 +14,7 @@ import IMAGES from '../../Constants/enums/ImagesEnum';
 import {useDispatch, useSelector} from 'react-redux';
 import {setSearchText, getSearch, postSearchDetail} from '../../apis/Onboarding/SearchSlice';
 import {CONSTANT_TEXT} from '../../Constants/enums/constantText';
+import moment from 'moment';
 
 interface SearchScreenProps {
   navigation: any;
@@ -23,14 +24,21 @@ const SearchScreen: React.FC<SearchScreenProps> = ({navigation}) => {
   const dispatch = useDispatch();
   const searchResultsData = useSelector(state => state.searchfield);
   const {searchText, searchResults, loader} = searchResultsData;
+  const searchDate = new Date();
+  const formattedDate = moment(searchDate).format('YYYY-MM-DDTHH:mm:ss');
 
-  useEffect(() => {
-    dispatch(getSearch(searchText));
-  }, [dispatch, searchText]);
+    useEffect(() => {
+      dispatch(getSearch(searchText));
+    }, [dispatch, searchText]);
 
   const handleOnPress = item => {
-    dispatch(postSearchDetail({symbol: item?.name, segment: item?.segment}));
-    navigation.navigate('SearchDetailScreen', {symbol: item?.name, segment: item?.segment});
+    dispatch(
+      postSearchDetail({symbol: item?.name, segment: item?.segment, timeframe: formattedDate}),
+    );
+    navigation.navigate('SearchDetailScreen', {
+      symbol: item?.name,
+      segment: item?.segment,
+    });
   };
 
   return (

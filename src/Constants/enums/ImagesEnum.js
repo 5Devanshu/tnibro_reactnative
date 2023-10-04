@@ -51,5 +51,7 @@ const IMAGES = {
   decrement: require('../../assets/images/decrement.png'),
   EllipseGreen: require('../../assets/images/EllipseGreen.png'),
   EllipseRed: require('../../assets/images/EllipseRed.png'),
+  calendar: require('../../assets/images/calendar.png'),
+  
 };
 export default IMAGES;

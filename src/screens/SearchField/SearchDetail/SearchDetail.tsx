@@ -24,6 +24,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import DatePicker from 'react-native-modern-datepicker';
 import {getFormatedDate} from 'react-native-modern-datepicker';
 import moment from 'moment';
+import {scaleHeight, scaleWidth} from '../../../Constants/enums/Dimensions';
 
 interface SearchDetailProps {
   navigation: any;
@@ -344,7 +345,19 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
               </TouchableOpacity>
               {showAlertIcon && (
                 <>
-                  <TouchableOpacity // bell icon of alert
+                  <TouchableWithoutFeedback
+                    onPress={
+                      () => {}
+                      // handleAlertSubscribe(stockDetail?.symbol, stockDetail?.symbol_id)
+                    }>
+                    <Image
+                      alt=""
+                      resizeMode="contain"
+                      style={{width: scaleWidth(30), height: scaleHeight(30), marginLeft: 5}}
+                      source={IMAGES.Bell_Ring}
+                    />
+                  </TouchableWithoutFeedback>
+                  {/* <TouchableOpacity // bell icon of alert
                     onPress={() => handleAlertEdit()}>
                     <Image
                       alt=""
@@ -360,7 +373,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
                       style={[{margin: 5, width: 23, height: 23}]}
                       source={IMAGES.Kill_Notification}
                     />
-                  </TouchableOpacity>
+                  </TouchableOpacity> */}
                 </>
               )}
             </View>

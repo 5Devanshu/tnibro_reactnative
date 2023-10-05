@@ -1475,10 +1475,30 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                     />
                                   </TouchableWithoutFeedback>
                                 )}
-
                                 {isAlerted(symbol_id) ? (
+                                  <TouchableWithoutFeedback
+                                    onPress={() => handleAlertSubscribe(symbol, symbol_id)}>
+                                    <Image
+                                      alt=""
+                                      resizeMode="contain"
+                                      style={[styles.alertIcon]}
+                                      source={IMAGES.Bell_Ring}
+                                    />
+                                  </TouchableWithoutFeedback>
+                                ) : (
+                                  <TouchableWithoutFeedback
+                                    onPress={() => handleAlertSubscribe(symbol, symbol_id)}>
+                                    <Image
+                                      alt=""
+                                      resizeMode="contain"
+                                      style={[styles.alertIcon]}
+                                      source={IMAGES.Bell}
+                                    />
+                                  </TouchableWithoutFeedback>
+                                )}
+                                {/* {isAlerted(symbol_id) ? (
                                   <View style={{flexDirection: 'row'}}>
-                                    {/* <TouchableWithoutFeedback
+                                    <TouchableWithoutFeedback
                                       onPress={() => handleAlertEdit(symbol, symbol_id)}>
                                       <Image
                                         alt=""
@@ -1486,7 +1506,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                         style={[styles.alertIcon]}
                                         source={IMAGES.Edit_Notification}
                                       />
-                                    </TouchableWithoutFeedback> */}
+                                    </TouchableWithoutFeedback>
                                     <TouchableWithoutFeedback
                                       onPress={() => handleAlertDelete(symbol, symbol_id)}>
                                       <Image
@@ -1509,7 +1529,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                       }
                                     />
                                   </TouchableWithoutFeedback>
-                                )}
+                                )} */}
                               </View>
                             </View>
                           </View>

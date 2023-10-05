@@ -43,6 +43,7 @@ import WatchlistPopup from '../../../Components/WatchlistModal/WatchlistModal';
 import CustomModal from './HeaderModalDetail';
 import FONTS from '../../../Constants/enums/Fonts';
 import {normalizeFont, scaleHeight, scaleWidth} from '../../../Constants/enums/Dimensions';
+import {useIsFocused} from '@react-navigation/native';
 interface TableComponentProps {
   isdashboardScreenerSuccess: any;
   isScreenerSaveData: any; // You should replace 'any' with the actual type for this prop
@@ -114,6 +115,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
   // const [tableStocksData, setTableStockeData] = useState(isdashboardScreenerSuccess);
   const [headermodalVisible, setHeaderModalVisible] = useState<boolean>(false);
   const [headerIcon, setHeaderIcon] = useState<SuggestionData | null>(null);
+  const isFocused = useIsFocused(); // Get the focused state
 
   ///// for filter all dropdown data state
   useEffect(() => {
@@ -872,7 +874,6 @@ const TableComponent: React.FC<TableComponentProps> = ({
       </View>
     );
   };
-  
 
   const handleFilterData = (value: string, oper_type: string) => {
     dispatch(
@@ -1191,11 +1192,13 @@ const TableComponent: React.FC<TableComponentProps> = ({
   };
 
   useEffect(() => {
-    //use this for showing alerts when the page is load
-    AsyncStorage.getItem('userId').then(userid => {
-      dispatch(getAlert({userid}));
-    });
-  }, [getAlert]);
+    // Use this for showing alerts when the page is focused
+    if (isFocused) {
+      AsyncStorage.getItem('userId').then(userid => {
+        dispatch(getAlert({userid}));
+      });
+    }
+  }, [isFocused, getAlert]);
 
   const isAlerted = (symbol_id: number) => {
     const alertIndex = isGetAlertSuccess.findIndex((item: any) => item.symbol_id === symbol_id);

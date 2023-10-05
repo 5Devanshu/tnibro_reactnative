@@ -18,9 +18,9 @@ import {Formik} from 'formik';
 import * as Yup from 'yup';
 import FormInput from '../../Components/FormInput';
 
-// import {addAlertWatchList} from '../../apis/Onboarding/watchlistSlice';
 import DropdownComponent from '../../Components/DropDownPicker';
 import {editAlertList} from '../../apis/Onboarding/totalAlertSlice';
+import moment from 'moment';
 
 const AlertInterval = [
   {index: '1', label: '1-Min', value: '1-min'},
@@ -182,21 +182,27 @@ const SelectPrice = (props: any) => {
   //value alert
 };
 const EditAlertModal = (props: any) => {
-  const {isVisible, onClose, alertId, alertPrice, defaultalertType, defaulTimeframe} = props;
+  const {
+    isVisible,
+    onClose,
+    alertId,
+    alertPrice,
+    defaultalertType,
+    defaulTimeframe,
+  } = props;
   const dispatch = useDispatch();
-  //   const watchListData = useSelector(state => state.totalWatchlist);
 
-  //   const {isAlertWatchListError} = watchListData;
-  //   const errorMsg = isAlertWatchListError?.response; /// use in toast msg
   const [selectedAlertType, setSelectedAlertType] = useState('');
-  console.log('selectedAlertType', selectedAlertType);
-  //   const [alertType, setAlertType] = useState<string>();
+  const currentDateTime = moment().format('DD/MM/YYYY HH:mm:ss');
   const handleSubmit = (values: any) => {
     const reqParams = {
+      alert_id: alertId,
+      alert_active: true,
       alert_type: values?.alert_type?.label,
       price: values.price,
+      set_alert_time: currentDateTime,
+      triggered_alert_time: null,
       timeframe: values?.time_frame || '1-d',
-      alert_id: alertId,
     };
     dispatch(editAlertList(reqParams));
     onClose();
@@ -278,72 +284,6 @@ const EditAlertModal = (props: any) => {
             </View>
           </ScrollView>
         </KeyboardAvoidingView>
-        {/* <TouchableOpacity activeOpacity={1} style={{flex: 1, justifyContent: 'center'}}>
-          <View
-            style={{
-              position: 'relative',
-              margin: 20,
-              backgroundColor: 'white',
-              borderRadius: 10,
-              padding: 25,
-              shadowColor: '#000',
-              shadowOffset: {
-                width: 0,
-                height: 2,
-              },
-              shadowOpacity: 0.25,
-              shadowRadius: 4,
-              elevation: 5,
-            }}>
-            <View style={styles.closeContainer}>
-              <TouchableOpacity
-                onPress={() => {
-                  onClose();
-                  //   setAlertType('');
-                  //   setAlertInterval('');
-                }}>
-                <Image //add cut icon
-                  alt=""
-                  resizeMode="contain"
-                  style={styles.sortIcon}
-                  source={IMAGES.Rejected}
-                />
-              </TouchableOpacity>
-            </View>
-            <View>
-              <Text style={{alignSelf: 'center', color: 'black'}}>Watchlist Alert for</Text>
-              <Text style={{color: 'black', marginTop: 20}}>Select Alert Type</Text>
-              <DropDownElement
-                data={AlertType}
-                height={350}
-                // value={alertType}
-                // onSelect={value => setAlertType(value.value)}
-              />
-              <Text style={{color: 'black', marginTop: 20}}>Select Interval</Text>
-              <DropDownElement
-                data={AlertInterval}
-                height={350}
-                // value={alertInterval}
-                // onSelect={value => setAlertInterval(value.value)}
-              />
-            </View>
-            <View
-              style={{
-                flexDirection: 'row',
-                justifyContent: 'space-between',
-                marginTop: 40,
-                marginBottom: 30,
-              }}>
-              <TouchableOpacity
-                style={[styles.button]}
-                // onPress={handleSetAlert}
-                // disabled={buttonDisable}
-              >
-                <Text style={styles.buttonText}>Save</Text>
-              </TouchableOpacity>
-            </View>
-          </View>
-        </TouchableOpacity> */}
       </View>
     </Modal>
   );

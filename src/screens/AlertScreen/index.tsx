@@ -131,22 +131,20 @@ const AlertScreen = ({navigation}) => {
               </Text>
             </View>
             <View style={{flexDirection: 'row'}}>
-              {/* {item?.alert_active && (
-                <TouchableOpacity
-                  onPress={() => {
-                    handleEditAlert(item?.id, item?.price, item?.alert_type, item?.timeframe); ///working on this
+              <TouchableOpacity
+                onPress={() => {
+                  handleEditAlert(item?.id, item?.price, item?.alert_type, item?.timeframe); ///working on this
+                }}>
+                <Text
+                  style={{
+                    backgroundColor: '#36B0F4',
+                    padding: 5,
+                    color: COLORS.PrimaryWhite,
+                    fontSize: 12,
                   }}>
-                  <Text
-                    style={{
-                      backgroundColor: '#36B0F4',
-                      padding: 5,
-                      color: COLORS.PrimaryWhite,
-                      fontSize: 12,
-                    }}>
-                    EDIT
-                  </Text>
-                </TouchableOpacity>
-              )} */}
+                  EDIT
+                </Text>
+              </TouchableOpacity>
               <TouchableOpacity
                 onPress={() => {
                   handleDelete(item?.id);
@@ -236,6 +234,12 @@ const AlertScreen = ({navigation}) => {
               </Text>
             </View>
           </View>
+          <Text style={{color: COLORS.Black, fontSize: normalizeFont(12), fontWeight: 'bold'}}>
+            Alert Set On: {item?.set_alert_time}
+          </Text>
+          <Text style={{color: COLORS.Black, fontSize: normalizeFont(12), fontWeight: 'bold'}}>
+            Alert Triggered On: {item?.triggered_alert_time}
+          </Text>
         </View>
       </>
     );
@@ -244,21 +248,32 @@ const AlertScreen = ({navigation}) => {
     <SafeAreaView style={{flex: 1, backgroundColor: COLORS.SecondaryGreen}}>
       <StatusBar backgroundColor="white" barStyle="dark-content" />
       <View style={{marginHorizontal: 30, backgroundColor: COLORS.SecondaryGreen, flex: 1}}>
-        <FlatList
-          showsHorizontalScrollIndicator={false}
-          data={alertData}
-          keyExtractor={item => item.id}
-          ListHeaderComponent={<Header />}
-          renderItem={({item}) => <AlertCart item={item} />}
-          refreshControl={
-            <RefreshControl
-              refreshing={refreshing}
-              onRefresh={onRefresh}
-              tintColor="#000"
-              colors={['#000']}
-            />
-          }
-        />
+        {alertData && alertData.length === 0 ? (
+          <View style={{flex: 1}}>
+            <Pressable onPress={() => navigation.goBack()}>
+              <Image source={IMAGES.Back_Icon} style={{height: 30, width: 30}} />
+            </Pressable>
+            <View style={{alignItems: 'center', justifyContent: 'center', flex: 1}}>
+              <Text style={{color: COLORS.Black}}>No Alerts...</Text>
+            </View>
+          </View>
+        ) : (
+          <FlatList
+            showsHorizontalScrollIndicator={false}
+            data={alertData}
+            keyExtractor={item => item.id}
+            ListHeaderComponent={<Header />}
+            renderItem={({item}) => <AlertCart item={item} />}
+            refreshControl={
+              <RefreshControl
+                refreshing={refreshing}
+                onRefresh={onRefresh}
+                tintColor="#000"
+                colors={['#000']}
+              />
+            }
+          />
+        )}
       </View>
       <AlertModalPopup
         isVisible={modalVisible}

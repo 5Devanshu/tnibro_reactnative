@@ -27,6 +27,7 @@ import {useSelector} from 'react-redux';
 import DropdownComponent from '../Components/DropDownPicker';
 import IMAGES from '../Constants/enums/ImagesEnum';
 import DeviceInfo from 'react-native-device-info';
+import moment from 'moment';
 const alertTypes = [
   {label: 'Buy Alert', value: '1'},
   {label: 'Sell Alert', value: '2'},
@@ -240,6 +241,7 @@ const PriceAlert = (props: any) => {
   useEffect(() => {
     getDeviceInfo();
   }, []);
+  const currentDateTime = moment().format('DD/MM/YYYY HH:mm:ss');
 
   const handleSubmit = (values: any) => {
     AsyncStorage.setItem('activeSymbol', '');
@@ -250,6 +252,7 @@ const PriceAlert = (props: any) => {
         symbol_id: symbolId,
         alert_type: values?.alert_type?.label,
         timeframe: values?.time_frame || '1-d',
+        set_alert_time: currentDateTime,
       };
       if (defaultData) {
         dispatch(editAlert({id: defaultData?.id, reqParams}));

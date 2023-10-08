@@ -109,6 +109,10 @@ const Dashboard: React.FC<any> = (props: any) => {
     {index: '2', label: '1-day ago', value: '1-day-ago'},
     {index: '3', label: '2-day ago', value: '2-day-ago'},
     {index: '4', label: '3-day ago', value: '3-day-ago'},
+    {index: '5', label: '4-day ago', value: '4-day-ago'},
+    {index: '6', label: '5-day ago', value: '5-day-ago'},
+    {index: '7', label: '6-day ago', value: '6-day-ago'},
+    {index: '8', label: '7-day ago', value: '7-day-ago'},
   ];
   const Segment = [
     {index: '1', label: 'Cash', value: 'cash'},
@@ -131,6 +135,15 @@ const Dashboard: React.FC<any> = (props: any) => {
     {index: '8', label: 'Finance', value: 'finance'},
     {index: '9', label: 'Bank', value: 'bank'},
     {index: '10', label: 'IT', value: 'IT'},
+    {index: '11', label: 'Industrials', value: 'industrials'},
+    {index: '12', label: 'Pharmaceuticals', value: 'pharmaceuticals'},
+    {index: '13', label: 'Textiles', value: 'textiles'},
+    {index: '14', label: 'Real&estate', value: 'real&estate'},
+    {index: '15', label: 'Media', value: 'media'},
+    {index: '16', label: 'Hotels', value: 'hotels'},
+    {index: '17', label: 'Memiscellaneousdia', value: 'miscellaneous'},
+    {index: '18', label: 'Telecom', value: 'telecom'},
+    {index: '19', label: 'Metals', value: 'metals'},
   ];
   const handleButton1Press = () => {
     props?.navigation.navigate('GainerLooserScreen', {

@@ -206,8 +206,8 @@ const ValueAlert = (props: any) => {
 };
 
 const intervalTypes = [
-  {id: 1, value: '1-min', label: '1-min'},
-  {id: 2, value: '1-d', label: '1-day'},
+  // {id: 1, value: '1-min', label: '1-min'},
+  {id: 1, value: '1-d', label: '1-day'},
   // {id: 2, value: '5-min', label: '5-min'},
   // {id: 3, value: '15-min', label: '15-min'},
   // {id: 4, value: '30-min', label: '30-min'},

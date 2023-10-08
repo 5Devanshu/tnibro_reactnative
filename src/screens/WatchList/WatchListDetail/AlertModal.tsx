@@ -26,8 +26,8 @@ const AlertModal = (props: any) => {
   });
 
   const AlertInterval = [
-    {index: '1', label: '1-Min', value: '1-min'},
-    {index: '2', label: '1-day', value: '1-d'},
+    // {index: '1', label: '1-Min', value: '1-min'},
+    {index: '1', label: '1-day', value: '1-d'},
     // {index: '2', label: '5-Min', value: '5-min'},
     // {index: '3', label: '10-Min', value: '10-min'},
     // {index: '4', label: '15-Min', value: '15-min'},

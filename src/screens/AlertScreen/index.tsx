@@ -15,16 +15,22 @@ import {normalizeFont} from '../../Constants/enums/Dimensions';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import React, {useCallback, useEffect, useState} from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import {getAlert} from '../../apis/Onboarding/authenticationSlice';
 import {useIsFocused} from '@react-navigation/native';
-import {getTotalAlert, deleteAlertList, editAlertList} from '../../apis/Onboarding/totalAlertSlice';
+import {
+  getTotalAlert,
+  deleteAlertList,
+  deleteAlert,
+  resetList,
+} from '../../apis/Onboarding/totalAlertSlice';
 import AlertModalPopup from './EditModal';
+import {ActivityIndicator} from 'react-native';
+import {CONSTANT_TEXT} from '../../Constants/enums/constantText';
 
 const AlertScreen = ({navigation}) => {
   const dispatch = useDispatch();
   const isFocused = useIsFocused();
   const totalalertData = useSelector((state: any) => state.totalalert);
-  const {isTotalAlertSuccess, isdeletelAlertLiSuccess, iseditAlertLiSuccess} = totalalertData;
+  const {isTotalAlertSuccess, totalPages, moreLoading, isLoading} = totalalertData;
   const [alertData, setAlertData] = useState();
   const [refreshing, setRefreshing] = useState(false);
   const [modalVisible, setModalVisible] = useState<boolean>(false);
@@ -32,12 +38,13 @@ const AlertScreen = ({navigation}) => {
   const [alertPrice, setAlertPrice] = useState<string>();
   const [alertType, setAlertType] = useState<string>();
   const [defaulTimeframe, setDefaulTimeframe] = useState<string>();
+  const [offset, setOffset] = useState(1); //use for page
 
   const getAlertList = async () => {
     //use to show all the Alert listing
     let userid = await AsyncStorage.getItem('userId');
     if (userid) {
-      dispatch(getTotalAlert({userid: userid}));
+      dispatch(getTotalAlert({userid: userid, per_page: 10, page_no: offset}));
     }
   };
   useEffect(() => {
@@ -50,30 +57,20 @@ const AlertScreen = ({navigation}) => {
     }
   }, [isTotalAlertSuccess]);
 
-  const onRefresh = useCallback(() => {
-    ///onrefresh show the updated aler
-    setRefreshing(true);
-    AsyncStorage.getItem('userId').then(userid => {
-      dispatch(getTotalAlert({userid: userid}));
-    });
-    setTimeout(() => {
-      setRefreshing(false);
-    }, 1000);
-  }, []);
+  // const onRefresh = useCallback(() => {
+  //   ///onrefresh show the updated aler
+  //   setRefreshing(true);
+  //   AsyncStorage.getItem('userId').then(userid => {
+  //     dispatch(getTotalAlert({userid: userid, per_page: 10, page_no: 1}));
+  //   });
+  //   setTimeout(() => {
+  //     setRefreshing(false);
+  //   }, 1000);
+  // }, []);
   const handleDelete = (id: number) => {
     dispatch(deleteAlertList({alert_id: id}));
+    dispatch(deleteAlert({response: id}));
   };
-  const updateAlertList = async () => {
-    let userid = await AsyncStorage.getItem('userId');
-    if (userid) {
-      dispatch(getTotalAlert({userid: userid}));
-    }
-  };
-  useEffect(() => {
-    if (isdeletelAlertLiSuccess) {
-      updateAlertList();
-    }
-  }, [isdeletelAlertLiSuccess]);
   const handleEditAlert = (id: number, price: string, alert_type: string, timeframe: string) => {
     ////working on this function
     console.log('id', id);
@@ -87,17 +84,17 @@ const AlertScreen = ({navigation}) => {
   const closeEditModal = () => {
     setModalVisible(false);
   };
-  useEffect(() => {
-    if (iseditAlertLiSuccess) {
-      updateAlertList();
-    }
-  }, [iseditAlertLiSuccess]);
 
+  const handleBack = () => {
+    dispatch(resetList());
+    setOffset(1);
+    navigation.goBack();
+  };
   const Header = () => {
     return (
       <>
         <View>
-          <Pressable onPress={() => navigation.goBack()}>
+          <Pressable onPress={handleBack}>
             <Image source={IMAGES.Back_Icon} style={{height: 30, width: 30}} />
           </Pressable>
         </View>
@@ -244,37 +241,68 @@ const AlertScreen = ({navigation}) => {
       </>
     );
   };
+  const fetchMoreData = () => {
+    if (offset < totalPages) {
+      setOffset(offset + 1);
+    }
+  };
+  const requestApi = async () => {
+    let userid = await AsyncStorage.getItem('userId');
+    if (userid) {
+      dispatch(getTotalAlert({userid: userid, per_page: 10, page_no: offset}));
+    }
+  };
+  useEffect(() => {
+    requestApi();
+  }, [offset]);
+
+  const renderEmpty = () => {
+    return (
+      <View style={{flex: 1}}>
+        <View style={{alignItems: 'center', justifyContent: 'center', flex: 1}}>
+          <Text style={{color: COLORS.Black}}>No Alerts...</Text>
+        </View>
+      </View>
+    );
+  };
+  const renderFooter = () => {
+    return <View style={{flex: 1}}>{moreLoading && <ActivityIndicator />}</View>;
+  };
   return (
     <SafeAreaView style={{flex: 1, backgroundColor: COLORS.SecondaryGreen}}>
       <StatusBar backgroundColor="white" barStyle="dark-content" />
-      <View style={{marginHorizontal: 30, backgroundColor: COLORS.SecondaryGreen, flex: 1}}>
-        {alertData && alertData.length === 0 ? (
-          <View style={{flex: 1}}>
-            <Pressable onPress={() => navigation.goBack()}>
-              <Image source={IMAGES.Back_Icon} style={{height: 30, width: 30}} />
-            </Pressable>
-            <View style={{alignItems: 'center', justifyContent: 'center', flex: 1}}>
-              <Text style={{color: COLORS.Black}}>No Alerts...</Text>
-            </View>
-          </View>
-        ) : (
+      {isLoading ? (
+        <View
+          style={{
+            height: '100%',
+            justifyContent: 'center',
+            alignItems: 'center',
+          }}>
+          <ActivityIndicator size={CONSTANT_TEXT.LARGE} color="blue" />
+        </View>
+      ) : (
+        <View style={{marginHorizontal: 30, backgroundColor: COLORS.SecondaryGreen, flex: 1}}>
           <FlatList
             showsHorizontalScrollIndicator={false}
             data={alertData}
             keyExtractor={item => item.id}
             ListHeaderComponent={<Header />}
             renderItem={({item}) => <AlertCart item={item} />}
-            refreshControl={
-              <RefreshControl
-                refreshing={refreshing}
-                onRefresh={onRefresh}
-                tintColor="#000"
-                colors={['#000']}
-              />
-            }
+            ListFooterComponent={renderFooter}
+            ListEmptyComponent={renderEmpty}
+            onEndReachedThreshold={0.2}
+            onEndReached={fetchMoreData}
+            // refreshControl={
+            //   <RefreshControl
+            //     refreshing={refreshing}
+            //     onRefresh={onRefresh}
+            //     tintColor="#000"
+            //     colors={['#000']}
+            //   />
+            // }
           />
-        )}
-      </View>
+        </View>
+      )}
       <AlertModalPopup
         isVisible={modalVisible}
         onClose={closeEditModal}
@@ -282,6 +310,7 @@ const AlertScreen = ({navigation}) => {
         alertPrice={alertPrice}
         defaultalertType={alertType}
         defaulTimeframe={defaulTimeframe}
+        setAlertData={setAlertData}
       />
     </SafeAreaView>
   );

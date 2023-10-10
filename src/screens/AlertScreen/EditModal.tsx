@@ -23,7 +23,7 @@ import {editAlertList} from '../../apis/Onboarding/totalAlertSlice';
 import moment from 'moment';
 
 const AlertInterval = [
-  {index: '1', label: '1-Min', value: '1-min'},
+  // {index: '1', label: '1-Min', value: '1-min'},
   {index: '2', label: '1-day', value: '1-d'},
   //   {index: '2', label: '5-Min', value: '5-min'},
   //   {index: '3', label: '10-Min', value: '10-min'},
@@ -183,12 +183,13 @@ const SelectPrice = (props: any) => {
 };
 const EditAlertModal = (props: any) => {
   const {
-    isVisible,
-    onClose,
-    alertId,
-    alertPrice,
-    defaultalertType,
-    defaulTimeframe,
+    isVisible, 
+    onClose, 
+    alertId, 
+    alertPrice, 
+    defaultalertType, 
+    defaulTimeframe, 
+    setAlertData
   } = props;
   const dispatch = useDispatch();
 
@@ -206,6 +207,24 @@ const EditAlertModal = (props: any) => {
     };
     dispatch(editAlertList(reqParams));
     onClose();
+    setAlertData(currentState => {
+      const newALERTdata = currentState.map(alertItem => {
+        if (alertItem?.id === alertId) {
+          return {
+            ...alertItem,
+            alert_active: true,
+            alert_type: values?.alert_type?.label,
+            price: values.price,
+            set_alert_time: currentDateTime,
+            triggered_alert_time: null,
+            timeframe: values?.time_frame || '1-d',
+          };
+        } else {
+          return alertItem;
+        }
+      });
+      return newALERTdata;
+    });
   };
   const handleClose = async () => {
     setSelectedAlertType('');

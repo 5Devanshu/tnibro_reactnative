@@ -141,7 +141,7 @@ const Dashboard: React.FC<any> = (props: any) => {
     {index: '14', label: 'Real&estate', value: 'real&estate'},
     {index: '15', label: 'Media', value: 'media'},
     {index: '16', label: 'Hotels', value: 'hotels'},
-    {index: '17', label: 'Memiscellaneousdia', value: 'miscellaneous'},
+    {index: '17', label: 'Miscellaneous', value: 'miscellaneous'},
     {index: '18', label: 'Telecom', value: 'telecom'},
     {index: '19', label: 'Metals', value: 'metals'},
   ];

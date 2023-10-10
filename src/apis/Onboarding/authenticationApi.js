@@ -518,9 +518,11 @@ function* getGainerDataApi(action) {
   }
 }
 function* getTotalAlertApi(action) {
+  let userid = action.payload.userid;
+  let page_no = action.payload.page_no;
   try {
     const response = yield call(() =>
-      getRequestAuth(`tnibroadmin/alert?userid=` + action.payload.userid),
+      getRequestAuth(`tnibroapp/pagination_alert?userid=${userid}&per_page=10&page_no=${page_no}` , action.payload.userid),
     );
     yield put(getTotalAlertSuccess(response.data));
   } catch (error) {

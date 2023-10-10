@@ -828,7 +828,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
           width: '90%',
           flexDirection: 'row',
           justifyContent: 'space-between',
-          alignItems: 'center',
+          // alignItems: 'center',
           // backgroundColor: 'white',
         }}>
         <View style={{width: '50%', backgroundColor: 'white'}}>
@@ -843,12 +843,12 @@ const TableComponent: React.FC<TableComponentProps> = ({
           style={{
             width: '50%',
             flexDirection: 'row',
-            alignItems: 'center',
+            // alignItems: 'center',
           }}>
           <TouchableOpacity>
             <TextInput //use for counter
               style={{
-                fontSize: 12,
+                fontSize: 10,
                 fontWeight: '500',
                 color: 'black',
                 alignSelf: 'center',

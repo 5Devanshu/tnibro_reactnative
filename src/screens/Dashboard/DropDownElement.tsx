@@ -54,7 +54,7 @@ const styles = StyleSheet.create({
   container: {
     //flex: FixedValue.CONSTANT_VALUE_1,
     backgroundColor: COLORS.White,
-    padding: FixedValue.CONSTANT_VALUE_7,
+    // padding: FixedValue.CONSTANT_VALUE_7,
   },
   dropdown: {
     height: FixedValue.CONSTANT_VALUE_20,

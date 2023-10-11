@@ -240,7 +240,7 @@ const Dashboard: React.FC<any> = (props: any) => {
           sector: selectData.sector,
         };
         dispatch(getDashboardTabData(payload));
-      }, 300000);
+      }, 60000);//300000
       return () => clearInterval(interval);
     }
   }, [isAutoRefreshEnabled, selectData]);

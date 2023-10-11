@@ -47,7 +47,7 @@ export const operatorsArray = [
 export const tableHeaders = [
   // 'recommended',
   'previous_recommendation',
-  'previous_recommendation',
+  'recommended',
   'close',
   'pChange',
   'pvolumeChange',
@@ -160,42 +160,63 @@ export function formatDate(date: string): string {
 }
 
 export const Suggestiondata = [
-  {address: 'All stocks', link: 'Click here for video tutoria'},
-  {address: 'High / Low % Gain ADD CONTENT', link: 'Click here for video tutoria'},
-  {address: 'Current market Price', link: 'Click here for video tutoria'},
   {
-    address: 'Price % Change (current close - previous close)/previous close %',
+    id: 1,
+    address: `Recommended price by our algorithm. It's a price on which you should either buy / sell the stock or wait for the candle to close. Never jump on any trade and wait for it to come down again`,
     link: 'Click here for video tutoria',
   },
   {
-    address: 'Volume % (current volume - previous day volume)/ previous volume%',
+    id: 2,
+    address: `High / Low made after our recommendation by our algorithm.`,
     link: 'Click here for video tutoria',
   },
   {
-    address: '(current volume - average volume of previous 7 days)/current volume',
+    id: 3,
+    address: `Current market price. Market price shown in this list is appearing late by a couple of mins.`,
     link: 'Click here for video tutoria',
   },
   {
-    address: '(current volume - average volume of previous 10 days-current volume)/current volume',
+    id: 4,
+    address: `This is the difference between yesterday's closing price and current market price. Its shows gain / loss since the previous day of trading closing.    `,
     link: 'Click here for video tutoria',
   },
   {
-    address: 'Current volume compared to previous n number of days',
+    id: 5,
+    address: `It shows total volume and gain or loss of volume since the previous day of trading.`,
     link: 'Click here for video tutoria',
   },
-  {address: 'Patterns based on previous candles', link: 'Click here for video tutoria'},
+  {
+    id: 6,
+    address: `It shows the average volume of the last 7 days and also shows if the current volume is greater or lesser than the last 7 days.`,
+    link: 'Click here for video tutoria',
+  },
+  {
+    id: 7,
+    address: `It shows the average volume of the last 10 days and also shows if the current volume is greater or lesser than the last 10 days.`,
+    link: 'Click here for video tutoria',
+  },
+  {
+    id: 8,
+    address: `This is very important. It shows that the current volume has crossed the last highest volume of specific days.`,
+    link: 'Click here for video tutoria',
+  },
+  {id: 9, address: 'Previous day.', link: 'Click here for video tutoria'},
 
-  {address: 'Patterns based on current candles', link: 'Click here for video tutoria'},
+  {id: 10, address: 'Current Candle', link: 'Click here for video tutoria'},
   {address: '(current open - previous close)/previous close', link: 'Click here for video tutoria'},
   {address: 'Heigh rate', link: 'Click here for video tutoria'},
   {address: 'Low rate', link: 'Click here for video tutoria'},
   {address: 'Prev closed data', link: 'Click here for video tutoria'},
   {
-    address: 'Highest Price & Percentage Needed to achive highest Price in 52 weeks high',
+    id: 14,
+    address: `It shows a 52 week high price with remaining %age from the current price and showing the number of days ago when the 52 week high was made.
+    You can see a dropdown with a search field in the column. By using this drop down you can increase or reduce the no of days to reduce the search.`,
     link: 'Click here for video tutoria',
   },
   {
-    address: 'Lowest Price & Percentage Needed to achieve lowest Price in 52 weeks low',
+    id: 15,
+    address: `It shows a 52 week high price with remaining %age from the current price and showing the number of days ago when the 52 week high was made.
+    You can see a dropdown with a search field in the column. By using this drop down you can increase or reduce the no of days to reduce the search.`,
     link: 'Click here for video tutoria',
   },
 ];

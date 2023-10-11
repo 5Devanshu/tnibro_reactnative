@@ -83,6 +83,7 @@ const PurchaseAlert = (props: any) => {
             <DropdownComponent
               title="Select Alert Type"
               data={alertTypes}
+              placeholder={'Select Alert'}
               defaultValue={values.alert_type}
               onSelect={(value: any) => {
                 setFieldValue('alert_type', value);
@@ -94,6 +95,7 @@ const PurchaseAlert = (props: any) => {
             <DropdownComponent
               title="Select Interval"
               data={intervalTypes}
+              placeholder={'Select Interval'}
               defaultValue={values.time_frame}
               onSelect={(value: any) => {
                 setFieldValue('time_frame', value.value);
@@ -158,6 +160,7 @@ const ValueAlert = (props: any) => {
             <DropdownComponent
               title="Select Alert Type"
               data={alertTypes}
+              placeholder={'Select Alert'}
               defaultValue={values.alert_type}
               onSelect={(value: any) => {
                 setFieldValue('alert_type', value);

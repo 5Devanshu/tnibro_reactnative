@@ -10,16 +10,16 @@ const Drawer = createDrawerNavigator();
 
 export default function Home() {
   return (
-    <Drawer.Navigator
-      initialRouteName="Stocks"
-      drawerContent={CustomDrawerContent}
-      screenOptions={{
-        headerShown: false,
-      }}>
-      <Drawer.Screen name="Stocks" component={StockView} />
-      <Drawer.Screen name="Settings" component={Settings} />
-      <Drawer.Screen name="Profile" component={Profile} />
-      <Drawer.Screen name="WatchList" component={CreateWatchListScreen} />
-    </Drawer.Navigator>
+      <Drawer.Navigator
+        initialRouteName="Stocks"
+        drawerContent={CustomDrawerContent}
+        screenOptions={{
+          headerShown: false,
+        }}>
+        <Drawer.Screen name="Stocks" component={StockView} />
+        {/* <Drawer.Screen name="Settings" component={Settings} /> */}
+        <Drawer.Screen name="Profile" component={Profile} />
+        <Drawer.Screen name="WatchList" component={CreateWatchListScreen} />
+      </Drawer.Navigator>
   );
 }

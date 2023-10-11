@@ -9,16 +9,35 @@ import {
   Dimensions,
 } from 'react-native';
 import IMAGES from '../Constants/enums/ImagesEnum';
-
+import {useDispatch} from 'react-redux';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import {loginReset} from '../apis/Onboarding/authenticationSlice';
 const {height} = Dimensions.get('window');
 const CustomDrawerContent = (props: any) => {
   const {state} = props;
+  const dispatch = useDispatch();
+
+  const removeLocalStorage = () => {
+    AsyncStorage.removeItem('accessToken');
+    AsyncStorage.removeItem('activeSymbol');
+    AsyncStorage.removeItem('emailVerified');
+    AsyncStorage.removeItem('selectedCountry');
+    AsyncStorage.removeItem('userId');
+    AsyncStorage.removeItem('oneSignal_userId');
+    AsyncStorage.removeItem('segment_Detail');
+    AsyncStorage.removeItem('isverified');
+  };
+
+  const handleLogout = async () => {
+    await removeLocalStorage();
+    dispatch(loginReset());
+    setTimeout(() => {
+      props.navigation.push('Splash');
+    }, 1000);
+  };
   return (
     <View style={{flex: 1}}>
-      <ImageBackground
-        source={IMAGES.Tnibro_Back_Light}
-        resizeMode="cover"
-        style={{flex: 1}}>
+      <ImageBackground source={IMAGES.Tnibro_Back_Light} resizeMode="cover" style={{flex: 1}}>
         <View style={styles.routeContainer}>
           <View style={styles.header}>
             <Image source={require('../assets/logotnibro-new.png')} style={styles.image1} />
@@ -40,6 +59,9 @@ const CustomDrawerContent = (props: any) => {
               </TouchableOpacity>
             );
           })}
+          <TouchableOpacity onPress={() => handleLogout()}>
+            <Text style={[styles.selectBtnTxt2, {color: '#000'}]}>logout</Text>
+          </TouchableOpacity>
         </View>
       </ImageBackground>
     </View>
@@ -53,6 +75,13 @@ const styles = StyleSheet.create({
     fontFamily: 'Montreal-Light',
     textAlign: 'center',
     marginTop: 20,
+  },
+  selectBtnTxt2: {
+    color: '#000',
+    fontSize: 20,
+    fontFamily: 'Montreal-Light',
+    marginTop: 20,
+    paddingLeft: 20,
   },
   optionContainer: {
     height: 50,

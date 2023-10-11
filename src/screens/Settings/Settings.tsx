@@ -29,9 +29,9 @@ const Settings: React.FC = (props: any) => {
     }, 1000)
   }
 
-  const goToProfile = () => {
-    props.navigation.navigate('Profile')
-  }
+  // const goToProfile = () => {
+  //   props.navigation.navigate('Profile')
+  // }
 
   return (
     <AppLayout title={CONSTANT_TEXT.SETTINGS} onBackPress={handleGoBack} isDashboard threeLine>
@@ -40,7 +40,7 @@ const Settings: React.FC = (props: any) => {
           <Text style={styles.settingsHeaderTitle}>{CONSTANT_TEXT.SETTINGS}</Text>
         </View>
         <MenuListItem itemIcon={require('../../assets/logout.png')} onClick={() => handleLogout()} title={CONSTANT_TEXT.LOGOUT} />
-        <MenuListItem itemIcon={require('../../assets/user.png')} onClick={() => goToProfile()} title={CONSTANT_TEXT.MY_PROFILE} />
+        {/* <MenuListItem itemIcon={require('../../assets/user.png')} onClick={() => goToProfile()} title={CONSTANT_TEXT.MY_PROFILE} /> */}
       </View>
     </AppLayout>
   );

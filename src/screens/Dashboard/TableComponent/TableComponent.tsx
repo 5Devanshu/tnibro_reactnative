@@ -15,12 +15,12 @@ import {
 import {Table} from 'react-native-table-component';
 import {useSelector, useDispatch} from 'react-redux';
 import {deleteAlert, getAlert} from '../../../apis/Onboarding/authenticationSlice';
-import {
-  dashboardScreener,
-  filterData,
-  setCurrentPage,
-  sortData,
-} from '../../../apis/Onboarding/dashboardScreenerSlice';
+// import {
+//   dashboardScreener,
+//   filterData,
+//   setCurrentPage,
+//   sortData,
+// } from '../../../apis/Onboarding/dashboardScreenerSlice';
 import Spinner from 'react-native-loading-spinner-overlay';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import PriceAlertPopup from '../../../Components/PriceAlertModal';
@@ -271,7 +271,12 @@ const TableComponent: React.FC<TableComponentProps> = ({
       console.log({error});
     }
   };
-
+  useEffect(() => {
+    setTimeout(() => {
+      // console.log('Delayed code executed after 200 milliseconds');
+      // sortData(tableStocksData, 'hi_low_gain_pct', 'asc', isScreenerSaveData);
+    }, 2000);
+  }, []);
   const handleSortColumn = (data: string) => {
     if (!['prev_candlestick', 'curr_candlestick'].includes(data)) {
       setSorteeCol(data);
@@ -402,8 +407,8 @@ const TableComponent: React.FC<TableComponentProps> = ({
       let temp = [...response];
       if (direction === 'asc') {
         temp.sort(function (a, b) {
-          const num1 = parseFloat(a.previous_recommendation?.pct);
-          const num2 = parseFloat(b.previous_recommendation?.pct);
+          const num1 = parseFloat(a.recommended?.pct);
+          const num2 = parseFloat(b.recommended?.pct);
           if (num1 < num2) {
             return -1;
           }
@@ -414,8 +419,8 @@ const TableComponent: React.FC<TableComponentProps> = ({
         });
       } else {
         temp.sort(function (a, b) {
-          const num1 = parseFloat(a.previous_recommendation?.pct);
-          const num2 = parseFloat(b.previous_recommendation?.pct);
+          const num1 = parseFloat(a.recommended?.pct);
+          const num2 = parseFloat(b.recommended?.pct);
           if (num1 < num2) {
             return 1;
           }
@@ -571,8 +576,8 @@ const TableComponent: React.FC<TableComponentProps> = ({
       let temp = [...response];
       if (direction === 'asc') {
         temp.sort(function (a, b) {
-          const num1 = a.volume_greatest; /// datatype is in number format
-          const num2 = b.volume_greatest;
+          const num1 = parseFloat(a.volume_greatest); /// datatype is in string format
+          const num2 = parseFloat(b.volume_greatest);
           if (num1 < num2) {
             return -1;
           }
@@ -583,8 +588,8 @@ const TableComponent: React.FC<TableComponentProps> = ({
         });
       } else {
         temp.sort(function (a, b) {
-          const num1 = a.volume_greatest;
-          const num2 = b.volume_greatest;
+          const num1 = parseFloat(a.volume_greatest);
+          const num2 = parseFloat(b.volume_greatest);
           if (num1 < num2) {
             return 1;
           }
@@ -1370,11 +1375,11 @@ const TableComponent: React.FC<TableComponentProps> = ({
                   </Text>
                   <Image
                     resizeMode="contain"
-                    style={[styles.sortIcon, {tintColor: '#000', width: 10, height: 20}]}
+                    style={[styles.sortIcon]}
                     source={
                       sortDirection === 'asc' && sorteeCol === 'symbol'
-                        ? IMAGES.Down_Arrow
-                        : IMAGES.Up_Arrow
+                        ? IMAGES.Sorting_Down
+                        : IMAGES.Sorting_Up
                     }
                   />
                 </View>
@@ -1387,7 +1392,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                 showsVerticalScrollIndicator={false}>
                 {noDataFound ? (
                   <View style={{width: '100%', alignItems: 'center'}}>
-                    <Text style={styles.noDataLabel}>No Data Found</Text>
+                    <Text style={styles.noDataLabel}>No Data Found..</Text>
                   </View>
                 ) : (
                   <Table>
@@ -1630,46 +1635,6 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                     />
                                   </TouchableOpacity>
                                 )}
-                                {/* {index == 0 && ( //sell tab
-                                  <TouchableOpacity
-                                    onPress={() =>
-                                      dispatch(
-                                        setSelectedFilters({
-                                          value: 'Sell',
-                                          filter_type: 'recommendation_filter',
-                                        }),
-                                      )
-                                    }
-                                    style={{
-                                      backgroundColor: COLORS.gray,
-                                      marginHorizontal: 5,
-                                    }}>
-                                    <Image
-                                      source={IMAGES.Sell_Logo}
-                                      style={{height: 20, width: 20}}
-                                    />
-                                  </TouchableOpacity>
-                                )} */}
-
-                                {/* {index == 0 && ( //buy tab
-                                  <TouchableOpacity
-                                    onPress={() =>
-                                      dispatch(
-                                        setSelectedFilters({
-                                          value: 'Buy',
-                                          filter_type: 'recommendation_filter',
-                                        }),
-                                      )
-                                    }
-                                    style={{
-                                      backgroundColor: COLORS.gray,
-                                    }}>
-                                    <Image
-                                      source={IMAGES.Buy_Logo}
-                                      style={{height: 20, width: 20}}
-                                    />
-                                  </TouchableOpacity>
-                                )} */}
                               </View>
                               <View
                                 style={{
@@ -1951,7 +1916,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                       {
                                         width: stockTable.widthArr[rowIndex],
                                         paddingRight: 15,
-                                        backgroundColor: [0, 1, 2].includes(rowIndex)
+                                        backgroundColor: [0].includes(rowIndex)
                                           ? '#f5f5f5'
                                           : 'transparent',
                                         // marginTop:8,

@@ -86,7 +86,7 @@ const Dashboard: React.FC<any> = (props: any) => {
   const [selectData, setSelectData] = useState({
     segment: 'cash',
     recommend_type: 'Buy',
-    timeframe: 'today',
+    timeframe: 'latest',
     sector: 'all',
   });
   const [screenerData, setScreenerData] = React.useState<any[]>([]);
@@ -105,7 +105,7 @@ const Dashboard: React.FC<any> = (props: any) => {
     {index: '2', label: 'Sell', value: 'Sell'},
   ];
   const prevDay = [
-    {index: '1', label: 'Today', value: 'today'},
+    {index: '1', label: 'Today', value: 'latest'},
     {index: '2', label: '1-day ago', value: '1-day-ago'},
     {index: '3', label: '2-day ago', value: '2-day-ago'},
     {index: '4', label: '3-day ago', value: '3-day-ago'},

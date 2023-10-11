@@ -204,9 +204,9 @@ const TableComponent: React.FC<TableComponentProps> = ({
     try {
       setActivePage(1);
       const headers = [
-        // 'recommended',
-        'recommended',
-        'recommended',
+        // 'previous_recommendation',
+        'previous_recommendation',
+        'previous_recommendation',
         'close',
         'pChange',
         'pvolumeChange',
@@ -235,13 +235,13 @@ const TableComponent: React.FC<TableComponentProps> = ({
         let testArr = [];
         for (let j = 0; j < headers.length; j++) {
           if (j === 0) {
-            if (isdashboardScreenerSuccess[i].recommended.buyprice) {
+            if (isdashboardScreenerSuccess[i].previous_recommendation.buyprice) {
               testArr.push(isdashboardScreenerSuccess[i][headers[j]].date);
             } else {
               testArr.push('--');
             }
           } else if (j === 1) {
-            if (isdashboardScreenerSuccess[i].recommended.sellprice) {
+            if (isdashboardScreenerSuccess[i].previous_recommendation.sellprice) {
               testArr.push(isdashboardScreenerSuccess[i][headers[j]].date);
             } else {
               testArr.push('--');
@@ -315,8 +315,8 @@ const TableComponent: React.FC<TableComponentProps> = ({
       let temp = [...screenerData];
       if (direction === 'asc') {
         temp.sort((a, b) => {
-          let date1 = new Date(a.recommended?.date);
-          let date2 = new Date(b.recommended?.date);
+          let date1 = new Date(a.previous_recommendation?.date);
+          let date2 = new Date(b.previous_recommendation?.date);
           if (date1 < date2) {
             return -1;
           } else if (date1 > date2) {
@@ -327,8 +327,8 @@ const TableComponent: React.FC<TableComponentProps> = ({
         });
       } else {
         temp.sort((a, b) => {
-          let date1 = new Date(a.recommended?.date);
-          let date2 = new Date(b.recommended?.date);
+          let date1 = new Date(a.previous_recommendation?.date);
+          let date2 = new Date(b.previous_recommendation?.date);
           if (date1 < date2) {
             return 1;
           } else if (date1 > date2) {
@@ -342,11 +342,11 @@ const TableComponent: React.FC<TableComponentProps> = ({
     } else if (column === 'buy_date') {
       let temp = [...screenerData];
       console.log('Buy_response', screenerData);
-      const buypricesArray = temp.filter(item => item.recommended?.buyprice);
+      const buypricesArray = temp.filter(item => item.previous_recommendation?.buyprice);
       if (direction === 'asc') {
         buypricesArray.sort((a, b) => {
-          let date1 = new Date(a.recommended?.date);
-          let date2 = new Date(b.recommended?.date);
+          let date1 = new Date(a.previous_recommendation?.date);
+          let date2 = new Date(b.previous_recommendation?.date);
           if (date1 < date2) {
             return -1;
           } else if (date1 > date2) {
@@ -357,8 +357,8 @@ const TableComponent: React.FC<TableComponentProps> = ({
         });
       } else {
         buypricesArray.sort((a, b) => {
-          let date1 = new Date(a.recommended?.date);
-          let date2 = new Date(b.recommended?.date);
+          let date1 = new Date(a.previous_recommendation?.date);
+          let date2 = new Date(b.previous_recommendation?.date);
           if (date1 < date2) {
             return 1;
           } else if (date1 > date2) {
@@ -371,11 +371,11 @@ const TableComponent: React.FC<TableComponentProps> = ({
       setTableStockeData(buypricesArray);
     } else if (column === 'sell_date') {
       let temp = [...screenerData];
-      const sellpricesArray = temp.filter(item => item.recommended?.sellprice);
+      const sellpricesArray = temp.filter(item => item.previous_recommendation?.sellprice);
       if (direction === 'asc') {
         sellpricesArray.sort((a, b) => {
-          let date1 = new Date(a.recommended?.date);
-          let date2 = new Date(b.recommended?.date);
+          let date1 = new Date(a.previous_recommendation?.date);
+          let date2 = new Date(b.previous_recommendation?.date);
           if (date1 < date2) {
             return -1;
           } else if (date1 > date2) {
@@ -386,8 +386,8 @@ const TableComponent: React.FC<TableComponentProps> = ({
         });
       } else {
         sellpricesArray.sort((a, b) => {
-          let date1 = new Date(a.recommended?.date);
-          let date2 = new Date(b.recommended?.date);
+          let date1 = new Date(a.previous_recommendation?.date);
+          let date2 = new Date(b.previous_recommendation?.date);
           if (date1 < date2) {
             return 1;
           } else if (date1 > date2) {
@@ -402,8 +402,8 @@ const TableComponent: React.FC<TableComponentProps> = ({
       let temp = [...response];
       if (direction === 'asc') {
         temp.sort(function (a, b) {
-          const num1 = parseFloat(a.recommended?.pct);
-          const num2 = parseFloat(b.recommended?.pct);
+          const num1 = parseFloat(a.previous_recommendation?.pct);
+          const num2 = parseFloat(b.previous_recommendation?.pct);
           if (num1 < num2) {
             return -1;
           }
@@ -414,8 +414,8 @@ const TableComponent: React.FC<TableComponentProps> = ({
         });
       } else {
         temp.sort(function (a, b) {
-          const num1 = parseFloat(a.recommended?.pct);
-          const num2 = parseFloat(b.recommended?.pct);
+          const num1 = parseFloat(a.previous_recommendation?.pct);
+          const num2 = parseFloat(b.previous_recommendation?.pct);
           if (num1 < num2) {
             return 1;
           }
@@ -926,7 +926,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
       const date_toggle =
         recommendation_filter === 'All'
           ? true
-          : item.recommended?.recommendation === recommendation_filter;
+          : item.previous_recommendation?.recommendation === recommendation_filter;
       return (
         (item?.previous_pattern === previous_pattern ||
           !previous_pattern ||

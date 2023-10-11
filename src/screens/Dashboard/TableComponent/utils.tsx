@@ -46,8 +46,8 @@ export const operatorsArray = [
 
 export const tableHeaders = [
   // 'recommended',
-  'recommended',
-  'recommended',
+  'previous_recommendation',
+  'previous_recommendation',
   'close',
   'pChange',
   'pvolumeChange',

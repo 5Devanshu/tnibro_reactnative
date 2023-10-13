@@ -198,7 +198,7 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
               onPress={() => {
                 handleEdit(item?.id);
               }}>
-              <Text style={styles.buttonText}>Edit</Text>
+              <Text style={styles.buttonText}>EDIT</Text>
             </TouchableOpacity>
             <TouchableOpacity
               style={styles.alertButton}
@@ -207,7 +207,7 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
               }}
               // onPress={showToast}
             >
-              <Text style={styles.buttonText}>Add/Remove{'\n'}Alert</Text>
+              <Text style={styles.buttonText}>Manage Alert</Text>
             </TouchableOpacity>
             <TouchableOpacity
               style={styles.deleteButton}

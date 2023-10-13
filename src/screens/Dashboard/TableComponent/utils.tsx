@@ -63,13 +63,28 @@ export const tableHeaders = [
   'year_high',
   'year_low',
 ];
+export const tableHeaderWatchlist = [
+  // 'recommended',
+  'recommended',
+  'recommended',
+  'close',
+  'pChange',
+  'pvolumeChange',
+  'week_volume_compare',
+  'week_volume_compare',
+  'volume_greatest',
+  'previous_pattern',
+  'pattern',
+  'open',
+  'high',
+  'low',
+  'close',
+  'year_high',
+  'year_low',
+];
 
 export const stockTable = {
   tableHead: [
-    // {
-    //   label: 'Buy',
-    //   col: 'buy_date',
-    // },
     {
       label: '',
       col: 'All',

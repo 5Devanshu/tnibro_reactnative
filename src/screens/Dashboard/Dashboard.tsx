@@ -669,7 +669,7 @@ const Dashboard: React.FC<any> = (props: any) => {
               noDataFound={noDataFound}
               // selectedStockCategory={selectedStockCategory}
               // setSelectedStockCategory={setSelectedStockCategory}
-              selectData={selectData}
+              // selectData={selectData}
             />
           )}
         </View>

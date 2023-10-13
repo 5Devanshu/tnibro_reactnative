@@ -47,15 +47,10 @@ import {useIsFocused} from '@react-navigation/native';
 interface TableComponentProps {
   isdashboardScreenerSuccess: any;
   isScreenerSaveData: any; // You should replace 'any' with the actual type for this prop
-  // DData: any;
-  // totalPages: any;
-  // currentPage: any;
   tableStocksData: any;
   setTableStockeData: any;
   noDataFound: boolean;
-  // selectedStockCategory: any;
-  // setSelectedStockCategory: any;
-  selectData: any;
+  // selectData: any;
 }
 interface SuggestionData {
   address: string;
@@ -64,15 +59,10 @@ interface SuggestionData {
 const TableComponent: React.FC<TableComponentProps> = ({
   isdashboardScreenerSuccess,
   isScreenerSaveData,
-  // DData,
-  // totalPages,
-  // currentPage,
+
   tableStocksData,
   setTableStockeData,
   noDataFound,
-  // selectedStockCategory,
-  // setSelectedStockCategory,
-  selectData,
 }) => {
   // export default function TableComponent() {
   const leftRef = useRef<ScrollView>(null);
@@ -88,7 +78,6 @@ const TableComponent: React.FC<TableComponentProps> = ({
   const [showPriceDialog, setShowPriceDialog] = useState<boolean>(false);
   const [activeSymbol, setActiveSymbol] = useState<string>('');
   const [symbolId, setSymbolId] = useState<number>();
-  const [selectedSymbol, setSelectedSymbol] = useState<string>('');
   const [assetList, setAssetList] = useState<any>([]);
   const [assetDict, setAssetDict] = useState<any>([]);
   const [defaultData, setDefaultData] = useState<any>(null);
@@ -271,12 +260,12 @@ const TableComponent: React.FC<TableComponentProps> = ({
       console.log({error});
     }
   };
-  useEffect(() => {
-    setTimeout(() => {
-      // console.log('Delayed code executed after 200 milliseconds');
-      // sortData(tableStocksData, 'hi_low_gain_pct', 'asc', isScreenerSaveData);
-    }, 2000);
-  }, []);
+  // useEffect(() => {
+  //   setTimeout(() => {
+  //     // console.log('Delayed code executed after 200 milliseconds');
+  //     // sortData(tableStocksData, 'hi_low_gain_pct', 'asc', isScreenerSaveData);
+  //   }, 2000);
+  // }, []);
   const handleSortColumn = (data: string) => {
     if (!['prev_candlestick', 'curr_candlestick'].includes(data)) {
       setSorteeCol(data);
@@ -289,9 +278,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
     }
   };
   const sortData = (response, column, direction, screenerData) => {
-    // const {
-    //   payload: {response, column, direction, screenerData},
-    // } = action;
+
     if (column === 'symbol') {
       let temp = [...response];
       if (direction === 'asc') {
@@ -604,8 +591,8 @@ const TableComponent: React.FC<TableComponentProps> = ({
       let temp = [...response];
       if (direction === 'asc') {
         temp.sort(function (a, b) {
-          const num1 = parseFloat(a.open); ///open_gap_pcnt is in number format
-          const num2 = parseFloat(b.open); ///number datatype
+          const num1 = parseFloat(a.open); ///open_gap_pcnt is in string format
+          const num2 = parseFloat(b.open); ///string datatype
           if (num1 < num2) {
             return -1;
           }
@@ -771,36 +758,6 @@ const TableComponent: React.FC<TableComponentProps> = ({
     }
   };
 
-  // const fetchData = page => {
-  //   console.log('PAGE=====', page);
-  //   console.log('totalPages=====', totalPages);
-  //   if (page <= totalPages) {
-  //     AsyncStorage.getItem('userId')
-  //       .then(userid => {
-  //         return dispatch(
-  //           dashboardScreener({
-  //             segment: DData?.segment,
-  //             sector: DData?.sector,
-  //             userid: userid,
-  //             timeframe: DData?.timeframe,
-  //             page_no: page, // Pass the current page
-  //             per_page: 20,
-  //           }),
-  //         );
-  //       })
-  //       .then(() => {
-  //         dispatch(setCurrentPage(page)); // Update the current page
-  //       })
-  //       .catch(e => {
-  //         console.log('error', e);
-  //       });
-  //   }
-  // };
-  // const isCloseToBottom = ({layoutMeasurement, contentOffset, contentSize}) => {
-  //   // const paddingToBottom = 20;
-  //   const paddingToBottom = 20;
-  //   return layoutMeasurement.height + contentOffset.y >= contentSize.height - paddingToBottom;
-  // };
   const handleAlertSubscribe = async (data: any, symbol_id: number) => {
     const temp = isdashboardScreenerSuccess.findIndex((item: any) => item?.symbol === data);
     await setActivePrice(isdashboardScreenerSuccess[temp]?.CMP);
@@ -846,25 +803,26 @@ const TableComponent: React.FC<TableComponentProps> = ({
         </View>
         <View
           style={{
-            width: '50%',
+            // width: '50%',
             flexDirection: 'row',
             // alignItems: 'center',
           }}>
-          <TouchableOpacity>
+          <>
             <TextInput //use for counter
               style={{
                 fontSize: 10,
                 fontWeight: '500',
                 color: 'black',
-                alignSelf: 'center',
+                // alignSelf: 'center',
                 paddingLeft: 5,
+                textAlignVertical: 'top',
               }}
               placeholderTextColor="black"
               value={input_value}
               onChangeText={txt => handleonChange(txt, value_type)}
               maxLength={4}
             />
-          </TouchableOpacity>
+          </>
           <View style={{marginLeft: 10, flexDirection: 'row'}}>
             <TouchableOpacity onPress={() => incrementCounter(value_type, input_value)}>
               <Image source={IMAGES.increment} style={{height: 20, width: 20}} />
@@ -1026,7 +984,15 @@ const TableComponent: React.FC<TableComponentProps> = ({
               source={rowData[item]?.color === 'red' ? IMAGES.Down_Arrow : IMAGES.Up_Arrow}
               style={[styles.ArrowIcon, {tintColor: rowData[item]?.color}]}
             />
-            <Text style={[styles.text, {textAlign: 'right', color: COLORS.Binance_green}]}>
+            <Text
+              style={[
+                styles.text,
+                {
+                  textAlign: 'right',
+                  color: COLORS.Binance_green,
+                  fontWeight: 'bold',
+                },
+              ]}>
               {rowData[item]?.pct}
             </Text>
           </View>
@@ -1115,14 +1081,6 @@ const TableComponent: React.FC<TableComponentProps> = ({
       return (
         <>
           <Text style={[styles.text]}>{rowData?.open}</Text>
-          {/* <Text
-            style={[
-              styles.text,
-              {color: rowData?.open_gap_pcnt >= 0 ? COLORS.Binance_green : COLORS.Binance_red},
-            ]}>
-            {rowData?.open_gap_pcnt}
-            {'%'}
-          </Text> */}
         </>
       );
     } else if (rowIndex === 14) {
@@ -1323,20 +1281,6 @@ const TableComponent: React.FC<TableComponentProps> = ({
     setHeaderModalVisible(false);
     setHeaderIcon(null);
   };
-  // useEffect(() => {
-  //   console.log('------------WORKING----------------');
-  //   const filterByCategoriesHandler = () => {
-  //     if (selectedStockCategory === 'all') {
-  //       setTableStockeData(isScreenerSaveData);
-  //     } else {
-  //       const newStockData = isScreenerSaveData.filter(stockItem => {
-  //         return stockItem.category_indices.includes(selectedStockCategory);
-  //       });
-  //       setTableStockeData(newStockData);
-  //     }
-  //   };
-  //   filterByCategoriesHandler();
-  // }, [selectedStockCategory, selectData,]);
   return (
     <View style={styles.container}>
       {/* Left Column */}
@@ -1557,6 +1501,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                           onPress={() => handleSortColumn(item.col)}>
                           <View
                             style={[
+                              styles.head,
                               styles.tableHeader,
                               {
                                 width: stockTable.widthArr[index],
@@ -1639,7 +1584,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                               <View
                                 style={{
                                   flexDirection: 'row',
-                                  alignItems: 'center',
+                                  // alignItems: 'center',
                                   justifyContent: 'center',
                                   marginTop: [0].includes(index) ? 4 : 0,
                                 }}>
@@ -1663,7 +1608,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                     }}>
                                     <Image
                                       source={item.icon}
-                                      style={{height: 18, width: 15, marginHorizontal: 3}}
+                                      style={{height: 18, width: 15, marginHorizontal: 3,marginTop:3}}
                                     />
                                   </TouchableOpacity>
                                 )}
@@ -1916,8 +1861,8 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                       {
                                         width: stockTable.widthArr[rowIndex],
                                         paddingRight: 15,
-                                        backgroundColor: [0].includes(rowIndex)
-                                          ? '#f5f5f5'
+                                        backgroundColor: [1].includes(rowIndex)
+                                          ? '#DFFFE8'
                                           : 'transparent',
                                         // marginTop:8,
                                         // ...Platform.select({

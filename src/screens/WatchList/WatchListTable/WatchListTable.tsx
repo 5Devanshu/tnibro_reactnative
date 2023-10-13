@@ -75,8 +75,8 @@ const WatchListTable: React.FC<WatchListProps> = ({navigation, route}) => {
           />
         </View>
         <View style={{paddingHorizontal: 30,}}>
-          <Text style={{color: '#000', fontWeight: 'bold', fontSize: 35}}>{name}</Text>
-          <Text style={{color: '#000', fontWeight: '400', fontSize: 25}}>{description}</Text>
+          <Text style={{color: '#000', fontWeight: 'bold', fontSize: 24}}>{name}</Text>
+          <Text style={{color: '#000', fontWeight: '400', fontSize: 16}}>{description}</Text>
         </View>
         <View
           style={{

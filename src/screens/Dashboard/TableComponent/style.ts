@@ -99,7 +99,7 @@ const styles = StyleSheet.create({
     // textAlign: 'center',
     fontSize: 11,
     lineHeight: 17,
-    marginTop:5,
+    marginTop: 5,
     // alignSelf:'center',
     // backgroundColor:'red',
     // width:'50%',
@@ -121,7 +121,7 @@ const styles = StyleSheet.create({
   },
   tableHeader: {
     // height: 75,
-    height: scaleHeight(55),
+    height: Platform.OS === 'ios' ? scaleHeight(53) : scaleHeight(55),
     // justifyContent: 'center',
     //flexDirection: 'row',
     // alignItems: 'center',

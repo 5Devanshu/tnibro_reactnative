@@ -30,9 +30,9 @@ const HorizontalButtonGroup = ({Taabs, isAutoRefreshEnabled, handleToggle}) => {
               color: '#303030',
               // fontFamily: FONTS.OpenSansRegular,
               fontSize: 12,
-              width: 100,
+              width: 200,
             }}>
-            {CONSTANT_TEXT.AUTO_REFRESH}
+            1 Min {CONSTANT_TEXT.AUTO_REFRESH}
           </Text>
         </View>
         <SwitchToggle
@@ -58,12 +58,15 @@ const HorizontalButtonGroup = ({Taabs, isAutoRefreshEnabled, handleToggle}) => {
       {Taabs.map((Taabs, index) => (
         <TouchableOpacity
           key={index}
-          style={[styles.button, 
+          style={[
+            styles.button,
             // selectedButtonColor === index && styles.selectedButton
           ]}
           onPress={() => handleButtonPress(index)}>
-          <Text style={[styles.buttonText, 
-            // selectedButtonColor === index && styles.selectedTxt
+          <Text
+            style={[
+              styles.buttonText,
+              // selectedButtonColor === index && styles.selectedTxt
             ]}>
             {Taabs.text}
           </Text>

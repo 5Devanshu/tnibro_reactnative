@@ -90,6 +90,21 @@ const AlertScreen = ({navigation}) => {
     setOffset(1);
     navigation.goBack();
   };
+  function formatAlertPrice(alert_type, alert_price, alert_active) {
+    if (!alert_price) {
+      return '-';
+    }
+
+    if (alert_type === 'Price Alert') {
+      return alert_price;
+    }
+
+    if ((alert_type === 'Sell Alert' || alert_type === 'Buy Alert') && alert_active) {
+      return '-';
+    } else {
+      return alert_price;
+    }
+  }
   const Header = () => {
     return (
       <>
@@ -169,27 +184,31 @@ const AlertScreen = ({navigation}) => {
             }}>
             {item?.symbol_id?.name}
           </Text>
-          <View style={{flexDirection: 'row', justifyContent: 'space-between', marginTop: 5}}>
-            <View
-              style={{
-                borderWidth: 1,
-                padding: 5,
-                borderRadius: 5,
-                borderColor: item?.alert_active === true ? COLORS.PrimaryGreen : '#f35a4d',
-              }}>
-              <Text style={{color: COLORS.Black, fontSize: normalizeFont(12), fontWeight: 'bold'}}>
-                Alert Price
-              </Text>
-              <Text
+          <View style={{flexDirection: 'row', justifyContent: 'space-around', marginTop: 5}}>
+            {
+              <View
                 style={{
-                  color: COLORS.Black,
-                  fontSize: normalizeFont(10),
-                  textAlign: 'center',
-                  marginTop: 3,
+                  borderWidth: 1,
+                  padding: 5,
+                  borderRadius: 5,
+                  borderColor: item?.alert_active === true ? COLORS.PrimaryGreen : '#f35a4d',
                 }}>
-                {item?.price ? item?.price : '-'}
-              </Text>
-            </View>
+                <Text
+                  style={{color: COLORS.Black, fontSize: normalizeFont(12), fontWeight: 'bold'}}>
+                  Alert Price
+                </Text>
+                <Text
+                  style={{
+                    color: COLORS.Black,
+                    fontSize: normalizeFont(10),
+                    textAlign: 'center',
+                    marginTop: 3,
+                  }}>
+                  {/* {item?.price ? item?.price : '-'} */}
+                  {formatAlertPrice(item.alert_type, item.price, item.alert_active)}
+                </Text>
+              </View>
+            }
             <View
               style={{
                 borderWidth: 1,

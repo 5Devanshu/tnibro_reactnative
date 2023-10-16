@@ -1,103 +1,120 @@
+import {scaleHeight, scaleWidth, normalizeFont} from '../../../Constants/enums/Dimensions';
+import {COLORS} from '../../../Constants/enums/colorsEnum';
 import {StyleSheet, Platform} from 'react-native';
 
 const styles = StyleSheet.create({
   scrollView: {
     flex: 1,
-    backgroundColor: '#fff',
+    // backgroundColor: COLORS.SecondaryGreen,
   },
   keyboardAvoidingView: {
-    marginHorizontal: 30,
-    marginTop: 40,
-    backgroundColor: '#fff',
+    marginHorizontal: scaleWidth(30),
+    marginTop: scaleHeight(45),
+    // backgroundColor: COLORS.SecondaryGreen,
     flex: 1,
   },
   button: {
-    backgroundColor: '#007BFF',
-    borderRadius: 10,
-    paddingVertical: 12,
-    paddingHorizontal: 24,
-    marginBottom: 10,
+    backgroundColor: '#0079FE',
+    borderRadius: 22,
+    paddingVertical: scaleHeight(8),
+    paddingHorizontal: scaleWidth(10),
+    // marginBottom: 10,
     alignItems: 'center',
-    shadowColor: '#000',
-    shadowOffset: {width: 0, height: 2},
-    shadowOpacity: 0.2,
-    shadowRadius: 2,
-    elevation: 3,
+    // shadowColor: '#000',
+    // shadowOffset: {width: 0, height: 2},
+    // shadowOpacity: 0.2,
+    // shadowRadius: 2,
+    // elevation: 3,
   },
-  buttonText_2: {  //no use
+  buttonText: {
+    color: COLORS.White,
+    fontSize: normalizeFont(12),
+    fontWeight: '500',
+    textAlign: 'center',
+  },
+  buttonText_2: {
+    //no use
     color: '#fff',
     fontSize: 20,
     fontWeight: '500',
   },
   container: {
-    backgroundColor: '#F6EEE0',
-    padding: 10,
-    borderRadius: 10,
-    ...Platform.select({
-      ios: {
-        shadowColor: 'black',
-        shadowOffset: {width: 0, height: 2},
-        shadowOpacity: 0.2,
-        shadowRadius: 2,
-      },
-      android: {
-        elevation: 4,
-      },
-    }),
-    marginBottom: 15,
+    backgroundColor: COLORS.White,
+    // padding: 10,
+    padding: scaleWidth(23),
+    borderRadius: 6,
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 1,
+    },
+    shadowOpacity: 0.22,
+    shadowRadius: 2.22,
+
+    elevation: 3,
+
+    marginBottom: scaleHeight(20),
   },
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
+    // marginTop: scaleHeight(13),
   },
   watchListName: {
-    marginRight: 5,
+    // marginRight: 5,
     width: '80%',
-    fontWeight: '500',
-    fontSize: 25,
-    color: '#000',
+    fontWeight: '600',
+    fontSize: normalizeFont(18),
+    color: '#181818',
+    lineHeight: 27,
   },
   count: {
-    margin: 5,
     fontSize: 20,
     color: '#000',
   },
   description: {
-    fontSize: 18,
-    color: '#000',
+    fontSize: 10,
+    color: '#A5A5A5',
   },
   alertType: {
-    fontSize: 15,
+    fontSize: 13,
     color: '#000',
   },
   buttonsContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginTop: 10,
+    marginTop: scaleHeight(17),
   },
   editButton: {
-    backgroundColor: '#007BFF',
+    backgroundColor: '#36B0F4',
     paddingHorizontal: 10,
+    paddingVertical: 8,
     borderRadius: 5,
     justifyContent: 'center',
   },
   deleteButton: {
-    backgroundColor: '#FF3B30',
+    backgroundColor: '#F44336',
     paddingHorizontal: 10,
     borderRadius: 5,
     justifyContent: 'center',
   },
   alertButton: {
-    backgroundColor: '#34C759',
+    backgroundColor: '#34C85A',
     paddingHorizontal: 10,
+    paddingVertical: 8,
     borderRadius: 5,
     justifyContent: 'center',
   },
-  buttonText: {
-    color: '#fff',
-    fontSize: 12,
+
+  backbutton: {
+    height: scaleHeight(20),
+    width: scaleWidth(20),
+  },
+  txtWatchlist: {
+    color: COLORS.Black,
     fontWeight: 'bold',
-    textAlign: 'center',
+    fontSize: normalizeFont(24),
+    paddingVertical: 10,
   },
 });
 export default styles;

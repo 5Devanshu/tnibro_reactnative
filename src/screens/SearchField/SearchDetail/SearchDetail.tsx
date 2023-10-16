@@ -183,7 +183,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
             />
           ) : null}
 
-          <View style={{justifyContent: 'center', alignItems: 'center'}}>
+          <View style={{justifyContent: 'center'}}>
             <Text ///showing symbol
               style={{
                 color: 'black',
@@ -195,14 +195,19 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
               }}>
               {stockDetail?.symbol}
             </Text>
-            <Text //showing date
+            <Text style={{color: COLORS.Black, fontSize: 12}}>
+              {stockDetail?.recommended?.recommendation_signal} signal given on{' '}
+              {stockDetail?.recommended?.date} at{' '}
+              {stockDetail?.recommended?.buyprice || stockDetail?.recommended?.sellprice}
+            </Text>
+            {/* <Text //showing date
               style={{
                 color: COLORS.Black,
                 fontWeight: '500',
               }}>
               {stockDetail?.recommended?.date}
-            </Text>
-            <View style={{flexDirection: 'row'}}>
+            </Text> */}
+            {/* <View style={{flexDirection: 'row'}}>
               <Text //showing recomdation
                 style={{
                   color: stockDetail?.recommended?.buyprice
@@ -212,7 +217,6 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
                 }}>
                 {stockDetail?.recommended?.recommendation_signal}
               </Text>
-              <Text>{'  '}</Text>
               <Text //showing price
                 style={{
                   color: stockDetail?.recommended?.buyprice
@@ -222,9 +226,38 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
                 }}>
                 {stockDetail?.recommended?.buyprice || stockDetail?.recommended?.sellprice}
               </Text>
+            </View> */}
+            <Text style={{color: COLORS.Black, fontSize: 12, marginTop: 5}}>
+              High/Low made after our recommendation{' '}
+              {stockDetail?.recommended?.low || stockDetail?.recommended?.high}
+            </Text>
+            <View style={{flexDirection: 'row', marginTop: 5}}>
+              <Text style={{color: COLORS.Black, fontSize: 12, alignItems: 'center'}}>
+                GAIN/SAVE{'    '}
+              </Text>
+              <View
+                style={{
+                  flexDirection: 'row',
+                  justifyContent: 'center',
+                }}>
+                <Image //down arrow
+                  source={
+                    stockDetail?.recommended?.color === 'red' ? IMAGES.Down_Arrow : IMAGES.Up_Arrow
+                  }
+                  style={{
+                    width: 10,
+                    height: 10,
+                    //marginHorizontal: 5,
+                    tintColor: stockDetail?.recommended?.color,
+                    marginTop: 3,
+                  }}
+                />
+                <Text style={{color: COLORS.Binance_green, fontSize: 15, fontWeight: '700'}}>
+                  {stockDetail?.recommended?.pct}
+                </Text>
+              </View>
             </View>
-
-            <View //showing gain/save
+            {/* <View //showing gain/save
               style={{
                 flexDirection: 'row',
               }}>
@@ -252,7 +285,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
                   {stockDetail?.recommended?.pct}
                 </Text>
               </View>
-            </View>
+            </View> */}
             <View style={{flexDirection: 'row', justifyContent: 'center', alignItems: 'center'}}>
               <TouchableWithoutFeedback
                 style={{}}
@@ -601,14 +634,20 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
                 marginBottom: 10,
               }}>
               <Text style={{color: COLORS.Black, fontSize: 15, fontWeight: '500'}}>
-                52 WEEKS HIGH
+                52 WEEKS HIGH made {parsedObject3?.year_high_day_ago} days ago
               </Text>
-              <Text style={{color: COLORS.Black, marginLeft: 15}}>{parsedObject3?.year_high}</Text>
+              <Text style={{color: COLORS.Black, marginLeft: 15}}>
+                {parsedObject3?.year_high || CONSTANT_TEXT.BLANK_FIELD}
+              </Text>
               <Text style={{color: COLORS.Black, marginLeft: 15}}>
                 {parsedObject3?.year_high_gap_pcnt}
+                {parsedObject3?.year_high_gap_pcnt > 0 && '%'} Way from 52 Weeks High
               </Text>
               <Text style={{color: COLORS.Black, marginLeft: 15}}>
-                {parsedObject3?.year_high_day_ago}
+                0-{parsedObject3?.year_high_day_ago}
+                {parsedObject3?.year_high_day_ago >= 0
+                  ? CONSTANT_TEXT.DAYS_AGO
+                  : CONSTANT_TEXT.BLANK_FIELD}
               </Text>
             </View>
             <View //52 WEEKS LOW
@@ -619,14 +658,20 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
                 marginBottom: 10,
               }}>
               <Text style={{color: COLORS.Black, fontSize: 15, fontWeight: '500'}}>
-                52 WEEKS LOW
+                52 WEEKS LOW made {parsedObject?.year_low_day_ago} days ago
               </Text>
-              <Text style={{color: COLORS.Black, marginLeft: 15}}>{parsedObject?.year_low}</Text>
+              <Text style={{color: COLORS.Black, marginLeft: 15}}>
+                {parsedObject?.year_low || '---'}
+              </Text>
               <Text style={{color: COLORS.Black, marginLeft: 15}}>
                 {parsedObject?.year_low_gap_pcnt}
+                {parsedObject?.year_low_gap_pcnt && '%'} Way From 52 Weeks Low
               </Text>
               <Text style={{color: COLORS.Black, marginLeft: 15}}>
-                {parsedObject?.year_low_day_ago}
+                0-{parsedObject?.year_low_day_ago}
+                {parsedObject?.year_low_day_ago >= 0
+                  ? CONSTANT_TEXT.DAYS_AGO
+                  : CONSTANT_TEXT.BLANK_FIELD}
               </Text>
             </View>
           </View>

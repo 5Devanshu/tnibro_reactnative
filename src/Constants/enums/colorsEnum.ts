@@ -1,6 +1,6 @@
 export enum COLORS {
-  White = '#fff',
-  Black = '#000',
+  White = '#FFF',
+  Black = '#000000',
   pink = '#ff3e76',
   green = '#3aff16',
   blue = '#4285f4',

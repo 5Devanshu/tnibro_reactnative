@@ -52,6 +52,10 @@ const IMAGES = {
   EllipseGreen: require('../../assets/images/EllipseGreen.png'),
   EllipseRed: require('../../assets/images/EllipseRed.png'),
   calendar: require('../../assets/images/calendar.png'),
-  
+  watcListBackground: require('../../assets/images/watcListBackground.png'),
+  GoNext: require('../../assets/images/GoNext.png'),//nouse
+  deletW: require('../../assets/images/deletW.png'), //nouse
+  EditA: require('../../assets/images/EditA.png'),//nouse
+  BlurBackground: require('../../assets/images/BlurBackground.png'),
 };
 export default IMAGES;

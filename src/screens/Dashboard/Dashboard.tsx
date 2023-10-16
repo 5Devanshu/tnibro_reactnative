@@ -30,11 +30,12 @@ import IMAGES from '../../Constants/enums/ImagesEnum';
 import SwitchToggle from 'react-native-switch-toggle';
 import {setClearFilter} from '../../apis/Onboarding/selectedFiltersSlice';
 import DeviceInfo from 'react-native-device-info';
-import {useNavigation} from '@react-navigation/native';
+import {useIsFocused, useNavigation} from '@react-navigation/native';
 import FONTS from '../../Constants/enums/Fonts';
 import {scaleWidth} from '../../Constants/enums/Dimensions';
 import HorizontalButtonGroup from './TableComponent/chip';
 import {getGainerData} from '../../apis/Onboarding/gainerSlice';
+import {getWatchlist} from '../../apis/Onboarding/watchlistSlice';
 interface Data {
   segment?: string;
   sector?: string;
@@ -76,6 +77,7 @@ const Dashboard: React.FC<any> = (props: any) => {
 
   const {height} = Dimensions.get('window');
   const dispatch = useDispatch();
+  const isFocused = useIsFocused(); // Get the focused state
   const navigation = useNavigation();
 
   const [data, setData] = useState<Data>({
@@ -93,8 +95,9 @@ const Dashboard: React.FC<any> = (props: any) => {
   const [TableData, setTableData] = React.useState<any[]>([]);
   const [screenerFilterData, setScreenerFilterData] = React.useState<any[]>([]);
   // const [selectedStockCategory, setSelectedStockCategory] = useState('all');
-
   const [isAutoRefreshEnabled, setAutoRefreshEnabled] = useState(true); ///use for autorefreshing
+  const watchListData = useSelector((state: any) => state.totalWatchlist);
+  const {isWatchlistSuccess} = watchListData;
   const [deviceDetail, setDeviceDetail] = useState({
     getUniqueId: '',
     getDeviceName: '',
@@ -121,8 +124,8 @@ const Dashboard: React.FC<any> = (props: any) => {
     {index: '4', label: 'Mcx', value: 'mcx'},
     {index: '5', label: 'Nifty50', value: 'nifty50'},
     {index: '6', label: 'Nifty100', value: 'nifty100'},
-    {index: '6', label: 'Nifty200', value: 'nifty200'},
-    {index: '6', label: 'Nifty500', value: 'nifty500'},
+    {index: '7', label: 'Nifty200', value: 'nifty200'},
+    {index: '8', label: 'Nifty500', value: 'nifty500'},
   ];
   const Sector = [
     {index: '1', label: 'All', value: 'all'},
@@ -145,6 +148,22 @@ const Dashboard: React.FC<any> = (props: any) => {
     {index: '18', label: 'Telecom', value: 'telecom'},
     {index: '19', label: 'Metals', value: 'metals'},
   ];
+  useEffect(() => {
+    // call the function show all the watchlist
+    if (isFocused) getWatchlist();
+  }, [isFocused]);
+
+  const renderWatchlist =
+    isWatchlistSuccess &&
+    isWatchlistSuccess?.response.map(item => {
+      return {
+        index: item.id,
+        label: item?.name,
+        value: JSON.stringify(item?.id),
+      };
+    });
+  const CombinedArray = Segment.concat(renderWatchlist);
+
   const handleButton1Press = () => {
     props?.navigation.navigate('GainerLooserScreen', {
       segment: selectData.segment,
@@ -240,7 +259,7 @@ const Dashboard: React.FC<any> = (props: any) => {
           sector: selectData.sector,
         };
         dispatch(getDashboardTabData(payload));
-      }, 60000);//300000
+      }, 60000);
       return () => clearInterval(interval);
     }
   }, [isAutoRefreshEnabled, selectData]);
@@ -487,7 +506,7 @@ const Dashboard: React.FC<any> = (props: any) => {
           }}>
           <DropdownComnComponent
             title="segment"
-            data={Segment}
+            data={CombinedArray}
             Value={selectData.segment}
             defaultValue="cash"
             height={300}

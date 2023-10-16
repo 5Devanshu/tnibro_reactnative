@@ -1,5 +1,13 @@
 import React, {useCallback, useEffect, useState, useRef} from 'react';
-import {Image, TouchableOpacity, Text, View, FlatList, RefreshControl} from 'react-native';
+import {
+  Image,
+  TouchableOpacity,
+  Text,
+  View,
+  FlatList,
+  RefreshControl,
+  ImageBackground,
+} from 'react-native';
 import WatchListModal from './WatchlistModal';
 import styles from './style';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
@@ -16,6 +24,8 @@ import AlertModalPopup from './AlertModal';
 import {ActivityIndicator} from 'react-native';
 import {CONSTANT_TEXT} from '../../../Constants/enums/constantText';
 import {useIsFocused} from '@react-navigation/native';
+import {scaleHeight} from '../../../Constants/enums/Dimensions';
+import {COLORS} from '../../../Constants/enums/colorsEnum';
 
 interface WatchListProps {
   navigation: any;
@@ -57,7 +67,7 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
   const handleOpenModal = () => {
     setModalVisible(true);
   };
-  
+
   const onRefresh = useCallback(() => {
     ///onrefresh show the updated watchlist
     setRefreshing(true);
@@ -164,15 +174,22 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
             })
           }>
           <View style={styles.header}>
-            <Text style={styles.watchListName}>{item?.name}</Text>
-            <Text style={styles.count}>{item?.symbol.length}</Text>
+            <Text style={styles.watchListName} numberOfLines={2}>
+              {item?.name}
+            </Text>
+            <View style={{alignItems: 'center'}}>
+              <Text style={styles.count}>{item?.symbol.length}</Text>
+            </View>
+            {/* <TouchableOpacity onPress={() => navigation.goBack()}>
+                <Image source={IMAGES.GoNext} style={{height: 52, width: 52}} />
+              </TouchableOpacity> */}
           </View>
           <View style={{flexDirection: 'row'}}>
             <Text
               style={[
                 styles.alertType,
                 {
-                  color: item?.buy_alert === true ? 'black' : 'gray',
+                  color: item?.buy_alert === true ? 'black' : '#4E4E4E',
                   fontWeight: item?.buy_alert === true ? '700' : undefined,
                 },
               ]}>
@@ -183,7 +200,7 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
               style={[
                 styles.alertType,
                 {
-                  color: item?.sell_alert === true ? 'black' : 'gray',
+                  color: item?.sell_alert === true ? 'black' : '#4E4E4E',
                   fontWeight: item?.sell_alert === true ? '700' : undefined,
                 },
               ]}>
@@ -230,26 +247,31 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
       <>
         <View>
           <TouchableOpacity onPress={() => navigation.goBack()}>
-            <Image source={IMAGES.Back_Icon} style={{height: 30, width: 30}} />
+            <Image source={IMAGES.Back_Icon} style={styles.backbutton} />
           </TouchableOpacity>
         </View>
-        <View style={{alignItems: 'flex-start', marginBottom: 10}}>
+        <Text style={styles.txtWatchlist}>Watchlist</Text>
+        {/* {isWatchlistSuccess?.response == 0 && (
+          <Text style={{color: '#000'}}>No Watchlist Present</Text>
+        )} */}
+        <View style={{alignItems: 'flex-start', marginBottom: scaleHeight(27)}}>
           <TouchableOpacity style={styles.button} onPress={handleOpenModal}>
             <Text style={styles.buttonText}>Create New WatchList</Text>
           </TouchableOpacity>
-        </View>
-        <View>
-          <Text style={{color: '#000', fontWeight: 'bold', fontSize: 40, paddingVertical: 10}}>
-            Watchlist
-          </Text>
-          {isWatchlistSuccess?.response == 0 && <Text>No Watchlist Present</Text>}
         </View>
         {/* <Button title="Show Toast" onPress={handleToastButtonClick} /> */}
       </>
     );
   };
+  const renderEmpty = () => {
+    return (
+      <View style={{alignItems: 'center', justifyContent: 'center', flex: 1}}>
+        <Text style={{color: COLORS.Black}}>No Watchlist Present...</Text>
+      </View>
+    );
+  };
   return (
-    <View style={styles.scrollView}>
+    <ImageBackground source={IMAGES.watcListBackground} style={styles.scrollView}>
       <StatusBar backgroundColor="white" barStyle="dark-content" />
       {isloader ? (
         <View style={{flex: 1, alignItems: 'center', justifyContent: 'center'}}>
@@ -272,12 +294,14 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
             ),
           }}
         /> */}
+          <Header />
           <FlatList
             showsHorizontalScrollIndicator={false}
             data={watchlistData}
             renderItem={({item}) => <WatchListUI item={item} />}
             keyExtractor={item => item.id}
-            ListHeaderComponent={<Header />}
+            // ListHeaderComponent={<Header />}
+            ListEmptyComponent={renderEmpty}
             refreshControl={
               <RefreshControl
                 refreshing={refreshing}
@@ -306,7 +330,7 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
         alertName={alertName}
         alerStatus={alerStatus}
       />
-    </View>
+    </ImageBackground>
   );
 };
 export default CreateWatchListScreen;

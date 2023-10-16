@@ -44,6 +44,7 @@ import CustomModal from './HeaderModalDetail';
 import FONTS from '../../../Constants/enums/Fonts';
 import {normalizeFont, scaleHeight, scaleWidth} from '../../../Constants/enums/Dimensions';
 import {useIsFocused} from '@react-navigation/native';
+import {getWatchlist} from '../../../apis/Onboarding/watchlistSlice';
 interface TableComponentProps {
   isdashboardScreenerSuccess: any;
   isScreenerSaveData: any; // You should replace 'any' with the actual type for this prop
@@ -59,7 +60,6 @@ interface SuggestionData {
 const TableComponent: React.FC<TableComponentProps> = ({
   isdashboardScreenerSuccess,
   isScreenerSaveData,
-
   tableStocksData,
   setTableStockeData,
   noDataFound,
@@ -99,12 +99,15 @@ const TableComponent: React.FC<TableComponentProps> = ({
   ///open watchlist
   const [showWatchlist, setShowWatchlist] = useState<boolean>(false);
   const [symbol_name, setSymbol_name] = useState<number>();
-  const [showContent, setShowContent] = useState<boolean>(); // use to show the remove from watchlist box
+  // const [showContent, setShowContent] = useState<boolean>(); // use to show the remove from watchlist box
   /////
   // const [tableStocksData, setTableStockeData] = useState(isdashboardScreenerSuccess);
   const [headermodalVisible, setHeaderModalVisible] = useState<boolean>(false);
   const [headerIcon, setHeaderIcon] = useState<SuggestionData | null>(null);
+  const dispatch = useDispatch();
   const isFocused = useIsFocused(); // Get the focused state
+  const watchListData = useSelector((state: any) => state.totalWatchlist);
+  const {isWatchlistSuccess} = watchListData;
 
   ///// for filter all dropdown data state
   useEffect(() => {
@@ -138,7 +141,17 @@ const TableComponent: React.FC<TableComponentProps> = ({
   useEffect(() => {
     storeSelectedFilters();
   }, [selectedFilters]);
-
+  useEffect(() => {
+    // call the function show all the watchlist
+    if (isFocused) getWatchList();
+  }, [isFocused]);
+  const getWatchList = async () => {
+    //use to show all the listing
+    let userid = await AsyncStorage.getItem('userId');
+    if (userid) {
+      dispatch(getWatchlist({userid: userid}));
+    }
+  };
   //// use to store the the filters data in async storage
   const storeSelectedFilters = async () => {
     try {
@@ -164,8 +177,6 @@ const TableComponent: React.FC<TableComponentProps> = ({
         return true;
     }
   }
-
-  const dispatch = useDispatch();
 
   useEffect(() => {
     if (isdeleteAlertSuccess === 'alert successfully deleted') {
@@ -278,7 +289,6 @@ const TableComponent: React.FC<TableComponentProps> = ({
     }
   };
   const sortData = (response, column, direction, screenerData) => {
-
     if (column === 'symbol') {
       let temp = [...response];
       if (direction === 'asc') {
@@ -901,41 +911,57 @@ const TableComponent: React.FC<TableComponentProps> = ({
         date_toggle
       );
     });
+
   const symblolColumn =
     filteredTableFeed &&
     filteredTableFeed?.map(colData => {
       return {
         symbol: colData?.symbol,
         symbol_id: colData?.symbol_id,
-        added_in_watchlist: colData?.added_in_watchlist,
       };
     }); /// use for left side show list of symbol
 
   const updateWatchlist = symbol => {
-    setTableStockeData(prevState => {
-      return prevState.map(item => {
-        if (item.symbol === symbol) {
-          return {
-            ...item,
-            added_in_watchlist: true,
-          };
-        }
-        return item;
-      });
-    });
+    getWatchList();
+    // setTableStockeData(prevState => {
+    //   return prevState.map(item => {
+    //     if (item.symbol === symbol) {
+    //       return {
+    //         ...item,
+    //         added_in_watchlist: true,
+    //       };
+    //     }
+    //     return item;
+    //   });
+    // });
   };
   const updateWatchlistRemove = symbol => {
-    setTableStockeData(prevState => {
-      return prevState.map(item => {
-        if (item.symbol === symbol) {
-          return {
-            ...item,
-            added_in_watchlist: false,
-          };
-        }
-        return item;
-      });
+    getWatchList();
+    // setTableStockeData(prevState => {
+    //   return prevState.map(item => {
+    //     if (item.symbol === symbol) {
+    //       return {
+    //         ...item,
+    //         added_in_watchlist: false,
+    //       };
+    //     }
+    //     return item;
+    //   });
+    // });
+  };
+  const isSymbolAddedToWatchlist = (symbol_name: string) => {
+    if (!isWatchlistSuccess) {
+      return;
+    }
+    // if (!symbol_name || isWatchlistSuccess?.response === 0) return;
+    let isAdded = false;
+    isWatchlistSuccess?.response.forEach(item => {
+      if (item?.symbol.includes(symbol_name)) {
+        isAdded = true;
+        return; // If found, exit the loop early
+      }
     });
+    return isAdded;
   };
 
   const getCellContent = (rowIndex: number, rowData: any, item: string) => {
@@ -1261,14 +1287,9 @@ const TableComponent: React.FC<TableComponentProps> = ({
     //use for open chart
     Linking.openURL(`https://in.tradingview.com/chart/dCBY5vIm/?symbol=${symbol}`);
   };
-  const handleWatchlistBox = async (
-    symbol: any,
-    symbol_id: number,
-    added_in_watchlist: boolean,
-  ) => {
+  const handleWatchlistBox = async (symbol: any, symbol_id: number) => {
     setSymbol_name(symbol);
     setShowWatchlist(true);
-    setShowContent(added_in_watchlist); // use to show he remove from watchlist
   };
   const onCancleWatchlist = () => {
     setShowWatchlist(false);
@@ -1343,11 +1364,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                     {symblolColumn &&
                       symblolColumn.map(
                         (
-                          {
-                            symbol,
-                            symbol_id,
-                            added_in_watchlist,
-                          }: {symbol: string; symbol_id: number; added_in_watchlist: boolean},
+                          {symbol, symbol_id}: {symbol: string; symbol_id: number},
                           index: number,
                         ) => (
                           <View
@@ -1399,10 +1416,10 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                   </TouchableWithoutFeedback>
                                 </View>
 
-                                {added_in_watchlist ? ( /// use for watchlist
+                                {isSymbolAddedToWatchlist(symbol) ? ( /// use for watchlist
                                   <TouchableWithoutFeedback
                                     onPress={() => {
-                                      handleWatchlistBox(symbol, symbol_id, added_in_watchlist);
+                                      handleWatchlistBox(symbol, symbol_id);
                                     }}>
                                     <Image //watchlist icon
                                       alt=""
@@ -1414,7 +1431,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                 ) : (
                                   <TouchableWithoutFeedback
                                     onPress={() => {
-                                      handleWatchlistBox(symbol, symbol_id, added_in_watchlist);
+                                      handleWatchlistBox(symbol, symbol_id);
                                     }}>
                                     <Image //watchlist icon
                                       alt=""
@@ -1608,7 +1625,12 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                     }}>
                                     <Image
                                       source={item.icon}
-                                      style={{height: 18, width: 15, marginHorizontal: 3,marginTop:3}}
+                                      style={{
+                                        height: 18,
+                                        width: 15,
+                                        marginHorizontal: 3,
+                                        marginTop: 3,
+                                      }}
                                     />
                                   </TouchableOpacity>
                                 )}
@@ -1903,7 +1925,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
           symbol_name={symbol_name}
           updateWatchlistTable={updateWatchlist}
           updateWatchlistRemove={updateWatchlistRemove}
-          showContent={showContent}
+          // showContent={isSymbolAddedToWatchlist}
         />
       ) : null}
       {headermodalVisible ? (

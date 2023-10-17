@@ -1,7 +1,6 @@
 import React, {useEffect, useState} from 'react';
 import {
   Modal,
-  StyleSheet,
   Text,
   View,
   TouchableOpacity,
@@ -9,8 +8,8 @@ import {
   Platform,
   KeyboardAvoidingView,
   Image,
-  ImageBackground,
 } from 'react-native';
+import styles from './style';
 import {useSelector, useDispatch} from 'react-redux';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
@@ -19,15 +18,17 @@ import {
   getWatchlist,
   symboleAddedWatchList,
 } from '../../apis/Onboarding/watchlistSlice';
-import DropdownM from './dropDown';
-import WatchListModal from '../../screens/WatchList/WatchListDetail/WatchlistModal';
+import CreateNewWatchlist from '../../screens/WatchList/WatchListDetail/CreateNewWatchlist';
 import IMAGES from '../../Constants/enums/ImagesEnum';
+import WatchListDropdown from './WatchListDropdown';
+import {CONSTANT_TEXT} from '../../Constants/enums/constantText';
+import CommonButton from '../Button/CommonButton';
 
 const WatchListPopUp = (props: any) => {
   const {isVisible, onCancel, symbol_name, updateWatchlistTable, updateWatchlistRemove} = props;
   const dispatch = useDispatch();
   const watchListData = useSelector(state => state.totalWatchlist);
-  const {isWatchlistSuccess, isaddWatchlistSuccess, isdeleteWatchlistSuccess} = watchListData;
+  const {isWatchlistSuccess, isaddWatchlistSuccess} = watchListData;
   const [selectedWatchlist, setSelectedWatchlist] = useState('');
   const [watchlist_id, setWatchlist_id] = useState(''); //use to store the watchlist id to save to watchlist
   const [modalVisible, setModalVisible] = useState(false); //open modal when we click on create new
@@ -48,7 +49,6 @@ const WatchListPopUp = (props: any) => {
   }, []);
 
   const handleWatchlistData = value => {
-    console.log('value', value);
     setSelectedWatchlist(value.name);
     setWatchlist_id(value.id);
   };
@@ -92,13 +92,6 @@ const WatchListPopUp = (props: any) => {
     }
   }, [isaddWatchlistSuccess]);
 
-  // useEffect(() => {
-  //   //when use delete the list from the screen the update the list and show the updates watchlist
-  //   if (isdeleteWatchlistSuccess) {
-  //     updateWatchlist();
-  //   }
-  // }, [isdeleteWatchlistSuccess]);
-
   const handleOpenModal = () => {
     setModalVisible(true);
   };
@@ -108,7 +101,6 @@ const WatchListPopUp = (props: any) => {
   const handleSaveWatchList = async (title, Description) => {
     const userid = await AsyncStorage.getItem('userId');
     dispatch(addWatchList({description: Description, name: title, userid: userid}));
-    // console.log(title, Description);
   };
   const newWatchlistsForActiveSymbol =
     isWatchlistSuccess &&
@@ -122,46 +114,18 @@ const WatchListPopUp = (props: any) => {
       });
   return (
     <Modal
-      animationType="slide"
+      animationType="none"
       transparent={true}
       visible={isVisible}
       onRequestClose={() => onCancel()}>
-      {/* <ImageBackground source={IMAGES.BlurBackground} style={styles.container}> */}
       <KeyboardAvoidingView
-        style={{
-          flex: 1,
-          flexDirection: 'column',
-          justifyContent: 'center',
-          backgroundColor: 'rgba(0,0,0,0.5)',
-        }}
+        style={styles.container}
         behavior={Platform.OS === 'ios' ? '' : ''}
         enabled
         keyboardVerticalOffset={Platform.OS === 'ios' ? 30 : 30}>
         <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
-          <TouchableOpacity
-            activeOpacity={1}
-            onPress={onCancel}
-            style={{
-              flex: 1,
-              justifyContent: 'center',
-              marginTop: 200,
-              backgroundColor: '#red',
-            }}>
-            {/* <View
-              style={{
-                position: 'relative',
-                backgroundColor: '#FFF',
-                margin: 50,
-                borderRadius: 15,
-                shadowColor: '#000',
-                shadowOffset: {
-                  width: 0,
-                  height: 7,
-                },
-                shadowOpacity: 0.41,
-                shadowRadius: 9.11,
-                elevation: 14,
-              }}>
+          <TouchableOpacity activeOpacity={1} onPress={onCancel} style={styles.itemContainer}>
+            <View style={styles.containerCard}>
               <View style={styles.closeContainer}>
                 <TouchableOpacity onPress={() => onCancel()}>
                   <Image //add cut icon
@@ -172,97 +136,51 @@ const WatchListPopUp = (props: any) => {
                   />
                 </TouchableOpacity>
               </View>
-              <Text
-                style={{
-                  textAlign: 'center',
-                  fontSize: 14,
-                  fontWeight: '300',
-                  lineHeight: 28,
-                  color: '#181818',
-                  marginTop: 31,
-                }}>
-                ADD TO WATCHLIST
-              </Text>
-            </View> */}
-            <View
-              style={{
-                position: 'relative',
-                margin: 20,
-                backgroundColor: 'white',
-                borderRadius: 10,
-                padding: 25,
-                shadowColor: '#000',
-                shadowOffset: {
-                  width: 0,
-                  height: 2,
-                },
-                shadowOpacity: 0.25,
-                shadowRadius: 4,
-                elevation: 5,
-              }}>
-           
-              <View style={{borderWidth: 1, borderColor: 'black', marginTop: 5}}>
-                <Text style={{textAlign: 'center', marginTop: 5}}>Save To Watchlist</Text>
-                <View style={{padding: 10}}>
-                  <Text>Choose a watchlist</Text>
-                  <DropdownM
+              <Text style={styles.txtheading}>{CONSTANT_TEXT.ADD_TO_WATCHLIST}</Text>
+              <View style={styles.SecondContainer}>
+                <Text style={styles.txtline}>{CONSTANT_TEXT.SAVE_TO_WATCHLIST}</Text>
+                <View style={styles.containerMargin}>
+                  <Text style={styles.txtheader}>{CONSTANT_TEXT.CHOOSE_A_WATCHLIST}</Text>
+                  <WatchListDropdown
                     data={isWatchlistSuccess?.response}
                     height={350}
                     value={selectedWatchlist}
                     onSelect={value => handleWatchlistData(value)}
                   />
-                  <View
-                    style={{flexDirection: 'row', justifyContent: 'space-between', marginTop: 10}}>
-                    <TouchableOpacity
-                      style={{
-                        backgroundColor: 'green', // Change color as desired
-                        padding: 10,
-                        borderRadius: 5,
-                      }}
-                      onPress={() => {
-                        handleAddSymbol(); //SAVE
-                      }}>
-                      <Text style={{color: 'white', textAlign: 'center'}}>Save</Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                      style={{
-                        backgroundColor: 'blue',
-                        padding: 10,
-                        borderRadius: 5,
-                      }}
-                      onPress={handleOpenModal}>
-                      <Text style={{color: 'white', textAlign: 'center'}}>Create New</Text>
-                    </TouchableOpacity>
-                    <WatchListModal
+                  <View style={styles.mainView}>
+                    <CommonButton text={CONSTANT_TEXT.SAVE} onPress={handleAddSymbol} />
+                    <CommonButton
+                      text={CONSTANT_TEXT.CREATE_NEW}
+                      onPress={handleOpenModal}
+                      backgroundColor="#46B6F5"
+                      marginHorizontal={7}
+                    />
+                    <CreateNewWatchlist //modal
                       isVisible={modalVisible}
                       onClose={handleCloseModal}
                       onSave={handleSaveWatchList}
                     />
                   </View>
                 </View>
-              </View>
-              <View style={{borderWidth: 1, borderColor: 'black', marginTop: 5}}>
-                <Text style={{textAlign: 'center', marginTop: 5}}>Remove from Watchlist</Text>
-                <View style={{padding: 10}}>
-                  <Text>Choose a watchlist</Text>
+                <View style={styles.borderline} />
+                <View style={styles.containerMargin}>
+                  <Text style={styles.txtRemovewatchlist}>
+                    {CONSTANT_TEXT.REMOVE_FROM_WATCHLIST}
+                  </Text>
                   {newWatchlistsForActiveSymbol && (
-                    <DropdownM
+                    <WatchListDropdown
                       data={newWatchlistsForActiveSymbol}
                       height={350}
                       value={removeWatchlist}
                       onSelect={value => handleRemoveWatchlist(value)}
                     />
                   )}
-                  <View style={{flexDirection: 'row', marginTop: 10}}>
-                    <TouchableOpacity
-                      style={{
-                        backgroundColor: 'blue', // Change color as desired
-                        padding: 10,
-                        borderRadius: 5,
-                      }}
-                      onPress={handleDeleteSymbol}>
-                      <Text style={{color: 'white', textAlign: 'center'}}>Remove</Text>
-                    </TouchableOpacity>
+                  <View style={styles.RemoveButtonView}>
+                    <CommonButton
+                      text={CONSTANT_TEXT.REMOVE}
+                      onPress={handleDeleteSymbol}
+                      backgroundColor={'#46B6F5'}
+                    />
                   </View>
                 </View>
               </View>
@@ -270,28 +188,8 @@ const WatchListPopUp = (props: any) => {
           </TouchableOpacity>
         </ScrollView>
       </KeyboardAvoidingView>
-      {/* </ImageBackground> */}
     </Modal>
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: 'rgba(0,0,0,0.5)',
-  },
-  closeContainer: {
-    position: 'absolute',
-    right: -10,
-    top: -10,
-  },
-  sortIcon: {
-    height: 30,
-    width: 30,
-    tintColor: 'green',
-  },
-});
 const WatchlistPopup = React.memo(WatchListPopUp);
 export default WatchlistPopup;

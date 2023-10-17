@@ -40,4 +40,11 @@ export enum CONSTANT_TEXT {
   DAY_AGO = ' day ago',
   BLANK_FIELD = '---',
   DELETE = 'Delete',
+  ADD_TO_WATCHLIST = 'ADD TO WATCHLIST',
+  SAVE_TO_WATCHLIST = 'Save to Watchlist',
+  CHOOSE_A_WATCHLIST = 'Choose a watchlist',
+  CREATE_NEW = 'Create New',
+  REMOVE_FROM_WATCHLIST = 'Remove from Watchlist',
+  REMOVE = 'Remove',
+  
 }

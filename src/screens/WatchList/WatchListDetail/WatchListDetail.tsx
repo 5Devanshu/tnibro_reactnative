@@ -8,7 +8,7 @@ import {
   RefreshControl,
   ImageBackground,
 } from 'react-native';
-import WatchListModal from './WatchlistModal';
+import CreateNewWatchlist from './CreateNewWatchlist';
 import styles from './style';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -313,12 +313,12 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
           />
         </View>
       )}
-      <WatchListModal //creat new modal
+      <CreateNewWatchlist //creat new modal
         isVisible={modalVisible}
         onClose={handleCloseModal}
         onSave={handleSaveWatchList}
       />
-      <WatchListModal //edit modal
+      <CreateNewWatchlist //edit modal
         isVisible={editModalVisible}
         onClose={closeEditModal}
         onSave={handleEditWatchList}

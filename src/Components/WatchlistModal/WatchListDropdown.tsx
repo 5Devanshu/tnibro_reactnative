@@ -5,7 +5,7 @@ import {COLORS} from '../../Constants/enums/colorsEnum';
 import {FixedValue} from '../../Constants/enums/numberEnum';
 import {GlobalStyleValues} from '../../Constants/enums/globalStyleEnum';
 
-const DropdownM = (props: any) => {
+const WatchListDropdown = (props: any) => {
   const {title, data = [], onSelect, defaultValue = '', height, value} = props;
   const [isFocus, setIsFocus] = useState(false);
 
@@ -29,7 +29,7 @@ const DropdownM = (props: any) => {
         iconStyle={styles.iconStyle}
         iconColor="black"
         data={data}
-        search
+        search={false}
         maxHeight={height}
         labelField="name"
         valueField="name"
@@ -50,20 +50,15 @@ const DropdownM = (props: any) => {
 
 const styles = StyleSheet.create({
   container: {
-    //flex: FixedValue.CONSTANT_VALUE_1,
-    backgroundColor: COLORS.White,
-    padding: FixedValue.CONSTANT_VALUE_7,
+    backgroundColor: '#F2F2F2',
   },
   dropdown: {
-    height: FixedValue.CONSTANT_VALUE_20,
-    borderColor: COLORS.gray,
-    borderWidth: FixedValue.CONSTANT_VALUE_1,
+    height: FixedValue.CONSTANT_VALUE_24,
+    borderColor: '#C9C9C9',
+    borderWidth: 0.5,
     paddingLeft: FixedValue.CONSTANT_VALUE_8,
     color: COLORS.Black,
   },
-  // icon: {
-  //    // marginRight: FixedValue.CONSTANT_VALUE_5,
-  // },
   label: {
     position: GlobalStyleValues.ABSOLUTE,
     backgroundColor: COLORS.White,
@@ -75,7 +70,7 @@ const styles = StyleSheet.create({
     color: COLORS.Black,
   },
   placeholderStyle: {
-    fontSize: FixedValue.CONSTANT_VALUE_14,
+    fontSize: FixedValue.CONSTANT_VALUE_8,
     color: Platform.OS === 'ios' ? COLORS.Black : COLORS.Black,
   },
   selectedTextStyle: {
@@ -84,10 +79,11 @@ const styles = StyleSheet.create({
     color: Platform.OS === 'ios' ? COLORS.Black : COLORS.Black,
   },
   iconStyle: {
-    width: FixedValue.CONSTANT_VALUE_20,
-    height: FixedValue.CONSTANT_VALUE_20,
+    width: FixedValue.CONSTANT_VALUE_16,
+    height: FixedValue.CONSTANT_VALUE_16,
     // backgroundColor: COLORS.Black,
     color: Platform.OS === 'ios' ? COLORS.Black : COLORS.Black,
+    marginRight: 14,
   },
   inputSearchStyle: {
     height: FixedValue.CONSTANT_VALUE_20,
@@ -95,4 +91,4 @@ const styles = StyleSheet.create({
     color: COLORS.Black,
   },
 });
-export default DropdownM;
+export default WatchListDropdown;

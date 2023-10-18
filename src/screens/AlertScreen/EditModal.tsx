@@ -12,7 +12,6 @@ import {
   ScrollView,
 } from 'react-native';
 import IMAGES from '../../Constants/enums/ImagesEnum';
-import DropDownElement from '../../screens/Dashboard/DropDownElement';
 import {useDispatch, useSelector} from 'react-redux';
 import {Formik} from 'formik';
 import * as Yup from 'yup';

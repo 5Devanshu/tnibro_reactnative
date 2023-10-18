@@ -6,7 +6,15 @@ import {FixedValue} from '../../Constants/enums/numberEnum';
 import {GlobalStyleValues} from '../../Constants/enums/globalStyleEnum';
 
 const DropDownElement = (props: any) => {
-  const {title, data = [], onSelect, defaultValue = '', height,value} = props;
+  const {
+    title,
+    data = [],
+    onSelect,
+    defaultValue = '',
+    value,
+    height = 20,
+    placeholder = 'Select item',
+  } = props;
 
   // const [value, setValue] = useState(defaultValue || '');
   const [isFocus, setIsFocus] = useState(false);
@@ -22,7 +30,7 @@ const DropDownElement = (props: any) => {
     <View style={styles.container}>
       {/* {renderLabel()} */}
       <Dropdown
-        style={[styles.dropdown, isFocus && {borderColor: 'blue'}]}
+        style={[styles.dropdown, {height}, isFocus && {borderColor: 'blue'}]}
         placeholderStyle={styles.placeholderStyle}
         selectedTextStyle={styles.selectedTextStyle}
         itemTextStyle={{color: COLORS.Black}}
@@ -31,11 +39,12 @@ const DropDownElement = (props: any) => {
         iconStyle={styles.iconStyle}
         iconColor="black"
         data={data}
-        search
-        maxHeight={height}
+        search={false}
+        // maxHeight={height}
         labelField="label"
         valueField="value"
-        placeholder={!isFocus ? 'Select Any' : '...'}
+        // placeholder={!isFocus ? 'Select Any' : '...'}
+        placeholder={placeholder}
         searchPlaceholder="Search..."
         value={value}
         onFocus={() => setIsFocus(true)}
@@ -57,11 +66,12 @@ const styles = StyleSheet.create({
     // padding: FixedValue.CONSTANT_VALUE_7,
   },
   dropdown: {
-    height: FixedValue.CONSTANT_VALUE_20,
-    borderColor: COLORS.gray,
-    borderWidth: FixedValue.CONSTANT_VALUE_1,
+    // height: FixedValue.CONSTANT_VALUE_20,
+    borderColor: '#C9C9C9',
+    borderWidth: 0.5,
     paddingLeft: FixedValue.CONSTANT_VALUE_8,
     color: COLORS.Black,
+    backgroundColor: '#F2F2F2',
   },
   // icon: {
   //    // marginRight: FixedValue.CONSTANT_VALUE_5,
@@ -77,8 +87,8 @@ const styles = StyleSheet.create({
     color: COLORS.Black,
   },
   placeholderStyle: {
-    fontSize: FixedValue.CONSTANT_VALUE_14,
-    color: Platform.OS === 'ios' ? COLORS.Black : COLORS.Black,
+    fontSize: FixedValue.CONSTANT_VALUE_10,
+    color: Platform.OS === 'ios' ? '#C7C7C7' : "#C7C7C7",
   },
   selectedTextStyle: {
     // backgroundColor:'red',
@@ -90,11 +100,12 @@ const styles = StyleSheet.create({
     height: FixedValue.CONSTANT_VALUE_20,
     // backgroundColor: COLORS.Black,
     color: Platform.OS === 'ios' ? COLORS.Black : COLORS.Black,
+    marginRight: 5,
   },
   inputSearchStyle: {
     height: FixedValue.CONSTANT_VALUE_20,
     fontSize: FixedValue.CONSTANT_VALUE_16,
-    color:COLORS.Black
+    color: COLORS.Black,
   },
 });
 export default DropDownElement;

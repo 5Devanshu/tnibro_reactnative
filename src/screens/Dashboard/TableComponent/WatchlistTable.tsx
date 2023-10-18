@@ -34,7 +34,7 @@ import {
 } from './utils';
 import {setSelectedFilters} from '../../../apis/Onboarding/selectedFiltersSlice';
 import WatchlistPopup from '../../../Components/WatchlistModal/WatchlistModal';
-import CustomModal from './HeaderModalDetail';
+import ToolTipModal from './ToolTipModal';
 import FONTS from '../../../Constants/enums/Fonts';
 import {normalizeFont, scaleHeight, scaleWidth} from '../../../Constants/enums/Dimensions';
 import {useIsFocused} from '@react-navigation/native';
@@ -775,7 +775,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
         <View style={{width: '40%', backgroundColor: 'white'}}>
           <DropDownElement
             data={operatorsArray}
-            height={350}
+            // height={350}
             value={oper_value}
             onSelect={value => handleFilterData(value.value, oper_type)}
           />
@@ -1843,7 +1843,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
         />
       ) : null}
       {headermodalVisible ? (
-        <CustomModal visible={headermodalVisible} data={headerIcon} closeModal={closeModal} />
+        <ToolTipModal visible={headermodalVisible} data={headerIcon} closeModal={closeModal} />
       ) : null}
     </View>
   );

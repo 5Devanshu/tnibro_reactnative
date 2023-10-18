@@ -114,7 +114,13 @@ const AlertModal = (props: any) => {
       transparent={true}
       visible={isVisible}
       onRequestClose={() => onClose()}>
-      <View style={{flex: 1, justifyContent: 'center', backgroundColor: 'rgba(0, 0, 0, 0.5)'}}>
+      <View
+        style={{
+          flex: 1,
+          justifyContent: 'center',
+          backgroundColor: 'rgba(0, 0, 0, 0.2)',
+          // backgroundColor: 'white',
+        }}>
         {/* <Toast
           ref={ref => Toast.setRef(ref)}
           config={{
@@ -130,80 +136,121 @@ const AlertModal = (props: any) => {
             ),
           }}
         /> */}
-        <TouchableOpacity activeOpacity={1} style={{flex: 1, justifyContent: 'center'}}>
-          <View
-            style={{
-              position: 'relative',
-              margin: 20,
-              backgroundColor: 'white',
-              borderRadius: 10,
-              padding: 25,
-              shadowColor: '#000',
-              shadowOffset: {
-                width: 0,
-                height: 2,
-              },
-              shadowOpacity: 0.25,
-              shadowRadius: 4,
-              elevation: 5,
-            }}>
-            <View style={styles.closeContainer}>
-              <TouchableOpacity
-                onPress={() => {
-                  onClose();
-                  setAlertType('');
-                  setAlertInterval('');
-                }}>
-                <Image //add cut icon
-                  alt=""
-                  resizeMode="contain"
-                  style={styles.sortIcon}
-                  source={IMAGES.Rejected}
-                />
-              </TouchableOpacity>
-            </View>
-            <View>
-              <Text style={{alignSelf: 'center', color: 'black'}}>
-                Watchlist Alert for {alertName}
-              </Text>
-              <Text style={{color: 'black', marginTop: 20}}>Select Alert Type</Text>
-              <DropDownElement
-                data={AlertType}
-                height={350}
-                value={alertType}
-                onSelect={value => setAlertType(value.value)}
+        <View
+          style={{
+            position: 'relative',
+            backgroundColor: '#FFF',
+            borderRadius: 15,
+            shadowColor: '#000',
+            shadowOffset: {
+              width: 0,
+              height: 7,
+            },
+            shadowOpacity: 0.41,
+            shadowRadius: 9.11,
+            elevation: 14,
+            marginHorizontal: 54,
+          }}>
+          <View style={styles.closeContainer}>
+            <TouchableOpacity
+              onPress={() => {
+                onClose();
+                setAlertType('');
+                setAlertInterval('');
+              }}>
+              <Image //add cut icon
+                alt=""
+                resizeMode="contain"
+                style={styles.sortIcon}
+                source={IMAGES.Rejected}
               />
-              <Text style={{color: 'black', marginTop: 20}}>Select Interval</Text>
-              <DropDownElement
-                data={AlertInterval}
-                height={350}
-                value={alertInterval}
-                onSelect={value => setAlertInterval(value.value)}
-              />
-            </View>
+            </TouchableOpacity>
+          </View>
+          <View>
+            <Text
+              style={{
+                color: '#181818',
+                fontSize: 14,
+                fontWeight: '300',
+                lineHeight: 28,
+                textAlign: 'center',
+                marginTop: 31,
+              }}>
+              Watchlist Alert for {alertName}
+            </Text>
             <View
               style={{
-                flexDirection: 'row',
-                justifyContent: 'space-between',
-                marginTop: 40,
-                marginBottom: 30,
+                backgroundColor: '#FFF',
+                borderRadius: 15,
+                marginTop: 22,
+                shadowColor: '#000',
+                shadowOffset: {
+                  width: 0,
+                  height: 7,
+                },
+                shadowOpacity: 0.41,
+                shadowRadius: 9.11,
+                elevation: 14,
+                paddingHorizontal: 37,
               }}>
-              <TouchableOpacity
-                style={[styles.button, buttonDisable && styles.disabledButton]}
-                onPress={handleSetAlert}
-                disabled={buttonDisable}>
-                <Text style={styles.buttonText}>Set Alert</Text>
-              </TouchableOpacity>
+              <Text
+                style={{
+                  color: '#181818',
+                  marginTop: 35,
+                  fontSize: 12,
+                  fontWeight: '500',
+                  lineHeight: 28,
+                }}>
+                Select Alert Type
+              </Text>
+              <DropDownElement
+                data={AlertType}
+                height={34}
+                value={alertType}
+                onSelect={value => setAlertType(value.value)}
+                placeholder={'Select Alert'}
+              />
+              <Text
+                style={{
+                  color: '#181818',
+                  marginTop: 9,
+                  fontSize: 12,
+                  fontWeight: '500',
+                  lineHeight: 28,
+                }}>
+                Select Interval
+              </Text>
+              <DropDownElement
+                data={AlertInterval}
+                height={34}
+                value={alertInterval}
+                onSelect={value => setAlertInterval(value.value)}
+                placeholder={'Select Interval'}
+              />
+              <View
+                style={{
+                  alignSelf: 'flex-start',
+                  flexDirection: 'row',
+                  marginTop: 22,
+                  marginBottom: 28,
+                }}>
+                <TouchableOpacity
+                  style={[styles.button, buttonDisable && styles.disabledButton]}
+                  onPress={handleSetAlert}
+                  disabled={buttonDisable}>
+                  <Text style={styles.buttonText}>Set Alert</Text>
+                </TouchableOpacity>
 
-              <TouchableOpacity
-                style={[styles.button, !Buy_Alert && !Sell_Alert && styles.disabledButton]}
-                onPress={handleRemoveAlert}
-                disabled={!Buy_Alert && !Sell_Alert}>
-                <Text style={styles.buttonText}>Remove Alert</Text>
-              </TouchableOpacity>
+                <TouchableOpacity
+                  style={[styles.button2, !Buy_Alert && !Sell_Alert && styles.disabledButton]}
+                  onPress={handleRemoveAlert}
+                  disabled={!Buy_Alert && !Sell_Alert}>
+                  <Text style={styles.buttonText}>Remove Alert</Text>
+                </TouchableOpacity>
+              </View>
             </View>
           </View>
-        </TouchableOpacity>
+        </View>
       </View>
     </Modal>
   );
@@ -217,18 +264,27 @@ const styles = StyleSheet.create({
   sortIcon: {
     height: 30,
     width: 30,
-    tintColor: 'green',
+    // tintColor: 'green',
   },
   button: {
-    flex: 1,
-    backgroundColor: 'blue',
-    borderRadius: 5,
+    // flex: 1,
+    backgroundColor: '#46B6F5',
+    borderRadius: 7,
+    padding: 10,
+    marginHorizontal: 5,
+  },
+  button2: {
+    // flex: 1,
+    backgroundColor: '#FF3B2F',
+    borderRadius: 7,
     padding: 10,
     marginHorizontal: 5,
   },
   buttonText: {
-    color: 'white',
+    fontWeight: '500',
     textAlign: 'center',
+    fontSize: 10,
+    color: '#FFF',
   },
   disabledButton: {
     backgroundColor: 'lightgray',

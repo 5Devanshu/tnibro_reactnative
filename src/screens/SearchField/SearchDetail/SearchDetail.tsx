@@ -143,9 +143,292 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
   function formatDate(date: string): string {
     return moment(date, 'YYYY/MM/DD').format('dddd, MMM D, YYYY');
   }
+  const HeaderCard = ({item}) => {
+    return (
+      <View>
+        <Text style={{color: '#438883', fontSize: 26, fontWeight: '700', letterSpacing: -0.508}}>
+          {item?.symbol}
+        </Text>
+        <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
+          <View style={{width: '50%'}}>
+            <View
+              style={{
+                // backgroundColor: 'red',
+                flexDirection: 'row',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+              }}>
+              <View>
+                <Text
+                  style={{
+                    color:
+                      stockDetail?.recommended?.recommendation_signal === 'Buy'
+                        ? COLORS.Binance_green
+                        : COLORS.Binance_red,
+                    fontSize: 10,
+                    fontWeight: '600',
+                    letterSpacing: -0.191,
+                  }}>
+                  {stockDetail?.recommended?.recommendation_signal}{' '}
+                  <Text style={{color: '#414141'}}>signal given on</Text>
+                </Text>
+                <Text
+                  style={{
+                    color: '#414141',
+                    fontSize: 10,
+                    fontWeight: '600',
+                    letterSpacing: -0.191,
+                  }}>
+                  {stockDetail?.recommended?.date} at
+                </Text>
+              </View>
+              <Text
+                style={{
+                  color:
+                    stockDetail?.recommended?.recommendation_signal === 'Buy'
+                      ? COLORS.Binance_green
+                      : COLORS.Binance_red,
+                  fontSize: 14,
+                  fontWeight: '700',
+                  letterSpacing: -0.269,
+                }}>
+                {stockDetail?.recommended?.buyprice || stockDetail?.recommended?.sellprice}
+              </Text>
+            </View>
+            <View
+              style={{
+                flexDirection: 'row',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                marginTop: 4,
+              }}>
+              <Text style={{color: '#414141', fontSize: 10, fontWeight: 300}}>
+                High/Low made after{'\n'}our recommendation
+              </Text>
+              <Text
+                style={{color: '#3BAF88', fontSize: 14, fontWeight: '700', letterSpacing: -0.269}}>
+                {stockDetail?.recommended?.low || stockDetail?.recommended?.high}
+              </Text>
+            </View>
+            <View
+              style={{
+                flexDirection: 'row',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                marginTop: 4,
+              }}>
+              <Text
+                style={{color: '#414141', fontSize: 10, fontWeight: '600', letterSpacing: -0.191}}>
+                GAIN / SAVE
+              </Text>
+              <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                <Image //UP down arrow
+                  source={
+                    stockDetail?.recommended?.color === 'red' ? IMAGES.Down_Arrow : IMAGES.Up_Arrow
+                  }
+                  style={{
+                    width: 10,
+                    height: 10,
+                    tintColor: stockDetail?.recommended?.color,
+                  }}
+                />
+                <Text
+                  style={{
+                    color: '#339502',
+                    fontSize: 14,
+                    fontWeight: '700',
+                    letterSpacing: -0.269,
+                  }}>
+                  {stockDetail?.recommended?.pct}
+                </Text>
+              </View>
+            </View>
+          </View>
+          {/* this is for box */}
+          <View style={{width: '50%', alignItems: 'flex-end'}}>
+            <View style={{flexDirection: 'row'}}>
+              <TouchableWithoutFeedback
+                style={{}}
+                onPress={() => handleWebView(stockDetail?.symbol)}>
+                <Image ///chart Icon
+                  alt=""
+                  resizeMode="contain"
+                  style={[{marginHorizontal: 5, width: 45, height: 45}]}
+                  source={IMAGES.Chart_icon}
+                />
+              </TouchableWithoutFeedback>
+              <TouchableOpacity //add alert text
+                onPress={() => handleAlertSubscribe(stockDetail?.symbol, stockDetail?.symbol_id)}
+                style={{}}>
+                <Image
+                  alt=""
+                  resizeMode="contain"
+                  style={[{width: 45, height: 45}]}
+                  source={IMAGES.Addalert}
+                />
+              </TouchableOpacity>
+            </View>
+            {showAlertIcon && (
+              <View style={{flexDirection: 'row'}}>
+                <TouchableOpacity // bell icon of alert no use
+                  onPress={() => handleAlertEdit()}>
+                  <Image
+                    alt=""
+                    resizeMode="contain"
+                    style={[{marginHorizontal: 5, width: 45, height: 45}]}
+                    source={IMAGES.Edit_Notification}
+                  />
+                </TouchableOpacity>
+                <TouchableOpacity onPress={() => handleDeleteAlert()}>
+                  <Image
+                    alt=""
+                    resizeMode="contain"
+                    style={[{width: 45, height: 45}]}
+                    source={IMAGES.Kill_Notification}
+                  />
+                </TouchableOpacity>
+              </View>
+            )}
+          </View>
+        </View>
+        <View style={{flexDirection: 'row', width: '70%', marginTop: 15, alignItems: 'center'}}>
+          <TouchableWithoutFeedback onPress={handleOnPressStartDate}>
+            <Image
+              alt=""
+              resizeMode="contain"
+              style={[{width: 45, height: 45}]}
+              source={IMAGES.calendar}
+            />
+          </TouchableWithoutFeedback>
+          <Text style={{color: '#666', fontSize: 8, fontWeight: '300', letterSpacing: -0.16}}>
+            You can do backtesting of this stock by selecting date. It will show you the previous
+            recommendation of this app. It will help you to build trust on recommendations.
+          </Text>
+        </View>
+        <View style={{flexDirection: 'row', alignItems: 'center'}}>
+          <Text style={{color: '#666', fontSize: 8, fontStyle: 'italic'}}>
+            Our Recommendation On or Before{'   '}
+          </Text>
+          <Text
+            style={{
+              color: '#000',
+              fontSize: 9,
+              fontStyle: 'normal',
+              fontWeight: '500',
+              letterSpacing: -0.16,
+
+              borderColor: '#339502',
+              borderWidth: 1,
+              padding: 1,
+            }}>
+            {formatDate(selectedStartDate)}
+          </Text>
+          <Text style={{color: '#666', fontSize: 8, fontStyle: 'italic'}}>
+            {' '}
+            {isSearchDetailSuccess?.response?.recommendation?.recommendation_signal}
+          </Text>
+        </View>
+        <View style={{flexDirection: 'row', alignItems: 'center', marginTop: 8}}>
+          <Text style={{color: '#666', fontSize: 8, fontStyle: 'italic'}}>
+            We're recommending{' '}
+            {isSearchDetailSuccess?.response?.recommendation?.recommendation_signal} Signal since:{' '}
+          </Text>
+          <Text
+            style={{
+              color: '#000',
+              fontSize: 9,
+              fontStyle: 'normal',
+              fontWeight: '500',
+              letterSpacing: -0.16,
+
+              borderColor: '#339502',
+              borderWidth: 1,
+              padding: 1,
+            }}>
+            {formatDate(isSearchDetailSuccess?.response?.recommendation?.date)}
+          </Text>
+        </View>
+      </View>
+    );
+  };
+  const ContentDetail = ({item, Detail, Value, check, percent, colors = ''}) => {
+    return (
+      <>
+        <View
+          style={{
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            paddingHorizontal: 32,
+            backgroundColor: '#FFF',
+            marginBottom: 12,
+            borderColor: '#ADADAD',
+            borderWidth: 0.2,
+          }}>
+          <Text style={{paddingVertical: 6, color: '#666', fontSize: 14}}>{Detail}</Text>
+          <View>
+            <View style={{flexDirection: 'row'}}>
+              <Text style={{paddingVertical: 6, color: '#000', fontSize: 15, textAlign: 'right'}}>
+                {Value}
+              </Text>
+              {check && (
+                <Text style={{paddingVertical: 6, color: colors, fontSize: 15}}>
+                  {'  '}
+                  {percent}%
+                </Text>
+              )}
+            </View>
+            {check === 'high' && (
+              <>
+                <Text style={{fontSize: 11, fontStyle: 'italic', color: '#000'}}>
+                  {parsedObject3?.year_high_gap_pcnt}
+                  {parsedObject3?.year_high_gap_pcnt > 0 && '%'} Away from 52 Weeks High
+                </Text>
+                <Text
+                  style={{
+                    textAlign: 'right',
+                    fontSize: 14,
+                    color: '#000',
+                    letterSpacing: -0.28,
+                    fontWeight: '500',
+                  }}>
+                  {' '}
+                  0-{parsedObject3?.year_high_day_ago}
+                  {parsedObject3?.year_high_day_ago >= 0
+                    ? CONSTANT_TEXT.DAYS_AGO
+                    : CONSTANT_TEXT.BLANK_FIELD}
+                </Text>
+              </>
+            )}
+            {check === 'low' && (
+              <>
+                <Text style={{fontSize: 11, fontStyle: 'italic', color: '#000'}}>
+                  {parsedObject?.year_low_gap_pcnt}
+                  {parsedObject?.year_low_gap_pcnt && '%'} Away from 52 Weeks Low
+                </Text>
+                <Text
+                  style={{
+                    textAlign: 'right',
+                    fontSize: 14,
+                    color: '#000',
+                    letterSpacing: -0.28,
+                    fontWeight: '500',
+                  }}>
+                  {' '}
+                  0-{parsedObject?.year_low_day_ago}
+                  {parsedObject?.year_low_day_ago >= 0
+                    ? CONSTANT_TEXT.DAYS_AGO
+                    : CONSTANT_TEXT.BLANK_FIELD}
+                </Text>
+              </>
+            )}
+          </View>
+        </View>
+      </>
+    );
+  };
   return (
     <ScrollView
-      style={{flex: 1}}
+      style={{flex: 1, backgroundColor: '#D0FFDD'}}
       refreshControl={
         <RefreshControl
           refreshing={refreshing}
@@ -154,10 +437,22 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
           colors={['#000']}
         />
       }>
-      <View style={{marginTop: 40, marginHorizontal: 30}}>
+      <View
+        style={{
+          marginTop: 64,
+          marginHorizontal: 32,
+          flexDirection: 'row',
+          alignItems: 'center',
+          flex: 1,
+          // backgroundColor: 'red',
+        }}>
         <Pressable onPress={() => navigation.goBack()}>
           <Image source={IMAGES.Back_Icon} style={{height: 30, width: 30}} />
         </Pressable>
+        <Text
+          style={{flex: 1, textAlign: 'center', color: '#051933', fontSize: 21, fontWeight: '600'}}>
+          Details
+        </Text>
       </View>
       {isloader ? (
         <View
@@ -171,261 +466,112 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
         </View>
       ) : isSearchDetailSuccess?.response &&
         Object.keys(isSearchDetailSuccess?.response).length !== 0 ? (
-        <View style={{marginHorizontal: 30, flex: 1}}>
-          {showPriceDialog ? ( // open modal when we click on bell icon
-            <PriceAlertPopup
-              isVisible={showPriceDialog} //// show modal
-              onCancel={onCancelAlert}
-              symbol={activeSymbol} //send symbol
-              defaultPrice={activePrice} //send cmp current market price
-              defaultData={defaultData}
-              symbolId={symbolId} // send symbol id
-            />
-          ) : null}
-
-          <View style={{justifyContent: 'center'}}>
-            <Text ///showing symbol
-              style={{
-                color: 'black',
-                fontSize: 30,
-                fontWeight: '900',
-                letterSpacing: 2,
-                lineHeight: 40,
-                // backgroundColor: 'red',
-              }}>
-              {stockDetail?.symbol}
-            </Text>
-            <Text style={{color: COLORS.Black, fontSize: 12}}>
-              {stockDetail?.recommended?.recommendation_signal} signal given on{' '}
-              {stockDetail?.recommended?.date} at{' '}
-              {stockDetail?.recommended?.buyprice || stockDetail?.recommended?.sellprice}
-            </Text>
-            {/* <Text //showing date
-              style={{
-                color: COLORS.Black,
-                fontWeight: '500',
-              }}>
-              {stockDetail?.recommended?.date}
-            </Text> */}
-            {/* <View style={{flexDirection: 'row'}}>
-              <Text //showing recomdation
-                style={{
-                  color: stockDetail?.recommended?.buyprice
-                    ? COLORS.Binance_green
-                    : COLORS.Binance_red,
-                  fontWeight: '600',
-                }}>
-                {stockDetail?.recommended?.recommendation_signal}
-              </Text>
-              <Text //showing price
-                style={{
-                  color: stockDetail?.recommended?.buyprice
-                    ? COLORS.Binance_green
-                    : COLORS.Binance_red,
-                  fontWeight: '600',
-                }}>
-                {stockDetail?.recommended?.buyprice || stockDetail?.recommended?.sellprice}
-              </Text>
-            </View> */}
-            <Text style={{color: COLORS.Black, fontSize: 12, marginTop: 5}}>
-              High/Low made after our recommendation{' '}
-              {stockDetail?.recommended?.low || stockDetail?.recommended?.high}
-            </Text>
-            <View style={{flexDirection: 'row', marginTop: 5}}>
-              <Text style={{color: COLORS.Black, fontSize: 12, alignItems: 'center'}}>
-                GAIN/SAVE{'    '}
-              </Text>
-              <View
-                style={{
-                  flexDirection: 'row',
-                  justifyContent: 'center',
-                }}>
-                <Image //down arrow
-                  source={
-                    stockDetail?.recommended?.color === 'red' ? IMAGES.Down_Arrow : IMAGES.Up_Arrow
-                  }
-                  style={{
-                    width: 10,
-                    height: 10,
-                    //marginHorizontal: 5,
-                    tintColor: stockDetail?.recommended?.color,
-                    marginTop: 3,
-                  }}
-                />
-                <Text style={{color: COLORS.Binance_green, fontSize: 15, fontWeight: '700'}}>
-                  {stockDetail?.recommended?.pct}
-                </Text>
-              </View>
-            </View>
-            {/* <View //showing gain/save
-              style={{
-                flexDirection: 'row',
-              }}>
-              <Text
-                style={{color: COLORS.Black, fontSize: 15, textAlign: 'center', fontWeight: '600'}}>
-                GAIN / SAVE
-              </Text>
-              <Text style={{color: COLORS.Black, marginLeft: 15, fontSize: 15}}>
-                {stockDetail?.recommended?.low || stockDetail?.recommended?.high}
-                {'  '}
-              </Text>
-              <View style={{flexDirection: 'row', alignItems: 'center'}}>
-                <Image //down arrow
-                  source={
-                    stockDetail?.recommended?.color === 'red' ? IMAGES.Down_Arrow : IMAGES.Up_Arrow
-                  }
-                  style={{
-                    width: 10,
-                    height: 10,
-                    //marginHorizontal: 5,
-                    tintColor: stockDetail?.recommended?.color,
-                  }}
-                />
-                <Text style={{color: COLORS.Binance_green, fontSize: 15, fontWeight: '700'}}>
-                  {stockDetail?.recommended?.pct}
-                </Text>
-              </View>
-            </View> */}
-            <View style={{flexDirection: 'row', justifyContent: 'center', alignItems: 'center'}}>
-              <TouchableWithoutFeedback
-                style={{}}
-                onPress={() => handleWebView(stockDetail?.symbol)}>
-                <Image ///chart Icon
-                  alt=""
-                  resizeMode="contain"
-                  style={[{width: 45, height: 45}]}
-                  source={IMAGES.Chart_icon}
-                />
-              </TouchableWithoutFeedback>
-              <TouchableWithoutFeedback onPress={handleOnPressStartDate}>
-                <Image
-                  alt=""
-                  resizeMode="contain"
-                  style={[{width: 35, height: 35}]}
-                  source={IMAGES.calendar}
-                />
-              </TouchableWithoutFeedback>
-            </View>
-            <Modal animationType="slide" transparent={true} visible={openStartDatePicker}>
-              <View style={styles.centeredView}>
-                <View style={styles.modalView}>
-                  <DatePicker
-                    mode="calendar"
-                    selected={startedDate}
-                    onDateChanged={handleChangeStartDate}
-                    onSelectedChange={date => setSelectedStartDate(date)}
-                    options={{
-                      backgroundColor: '#080516',
-                      textHeaderColor: '#469ab6',
-                      textDefaultColor: '#FFFFFF',
-                      selectedTextColor: '#FFF',
-                      mainColor: '#469ab6',
-                      textSecondaryColor: '#FFFFFF',
-                      borderColor: 'rgba(122, 146, 165, 0.1)',
-                    }}
-                  />
-
-                  <TouchableOpacity onPress={handleCloseModal}>
-                    <Text style={{color: 'white', fontWeight: '800', fontSize: 20}}>Close</Text>
-                  </TouchableOpacity>
-                </View>
-              </View>
-            </Modal>
-            <Text style={{color: 'black', fontSize: 12}}>
-              Our Recommendation On or Before{' '}
-              <Text
-                style={{
-                  fontWeight: 'bold',
-                  fontSize: 15,
-                  borderColor: 'black',
-                  borderWidth: 1,
-                  color: 'black',
-                }}>
-                {formatDate(selectedStartDate)}
-              </Text>
-              : {isSearchDetailSuccess?.response?.recommendation?.recommendation_signal} We're
-              recommending {isSearchDetailSuccess?.response?.recommendation?.recommendation_signal}{' '}
-              Signal since:{' '}
-              <Text
-                style={{
-                  fontWeight: 'bold',
-                  fontSize: 15,
-                  borderColor: 'black',
-                  borderWidth: 1,
-                  color: 'black',
-                }}>
-                {formatDate(isSearchDetailSuccess?.response?.recommendation?.date)}
-              </Text>
-            </Text>
-
-            <View //bell icon
-              style={{
-                flexDirection: 'row',
-                marginTop: 15,
-              }}>
-              <TouchableOpacity //add alert text
-                onPress={() => handleAlertSubscribe(stockDetail?.symbol, stockDetail?.symbol_id)}
-                style={{
-                  backgroundColor: 'black',
-                  alignSelf: 'center',
-                  borderRadius: 20,
-                  //marginTop: 10,
-                }}>
-                <Text style={{padding: 10, alignItems: 'center', color: 'white'}}>
-                  {' '}
-                  + Add alert
-                </Text>
-              </TouchableOpacity>
-              {showAlertIcon && (
-                <>
-                  <TouchableWithoutFeedback
-                    onPress={
-                      () => {}
-                      // handleAlertSubscribe(stockDetail?.symbol, stockDetail?.symbol_id)
-                    }>
-                    <Image
-                      alt=""
-                      resizeMode="contain"
-                      style={{width: scaleWidth(30), height: scaleHeight(30), marginLeft: 5}}
-                      source={IMAGES.Bell_Ring}
-                    />
-                  </TouchableWithoutFeedback>
-                  {/* <TouchableOpacity // bell icon of alert
-                    onPress={() => handleAlertEdit()}>
-                    <Image
-                      alt=""
-                      resizeMode="contain"
-                      style={[{margin: 5, width: 25, height: 25}]}
-                      source={IMAGES.Edit_Notification}
-                    />
-                  </TouchableOpacity>
-                  <TouchableOpacity onPress={() => handleDeleteAlert()}>
-                    <Image
-                      alt=""
-                      resizeMode="contain"
-                      style={[{margin: 5, width: 23, height: 23}]}
-                      source={IMAGES.Kill_Notification}
-                    />
-                  </TouchableOpacity> */}
-                </>
-              )}
-            </View>
+        <View
+          style={{
+            flex: 1,
+            backgroundColor: '#F4F9F5',
+            borderTopLeftRadius: 30,
+            borderTopRightRadius: 30,
+            marginTop: 30,
+          }}>
+          <View style={{marginHorizontal: 32, marginTop: 28}}>
+            <HeaderCard item={stockDetail} />
+            {/* FAFFFB */}
           </View>
-          <View style={{borderWidth: 1, borderColor: COLORS.Black, marginTop: 15}} />
-          <View style={{marginTop: 15}}>
-            <View //current price
+          <View style={{backgroundColor: '#FAFFFB'}}>
+            <Text
               style={{
-                flexDirection: 'row',
-                backgroundColor: 'white',
-                borderBottomWidth: 1,
-                padding: 5,
-                marginBottom: 10,
+                color: '#000',
+                paddingVertical: 21,
+                marginLeft: 32,
+                fontSize: 17,
               }}>
-              <Text style={{color: COLORS.Black, fontSize: 15, fontWeight: '500'}}>
-                CURRENT PRICE
-              </Text>
-              <Text style={{color: COLORS.Black, marginLeft: 15}}>{stockDetail?.CMP}</Text>
-            </View>
+              stocks details
+            </Text>
+          </View>
+          <View style={{backgroundColor: '#FAFFFB', paddingBottom: 50}}>
+            <ContentDetail item={stockDetail} Detail={'CURRENT PRICE'} Value={stockDetail?.CMP} />
+            <ContentDetail
+              item={stockDetail}
+              Detail={'% CHANGE'}
+              // Value={[stockDetail?.pChange, '%']}
+              check={true}
+              percent={stockDetail?.pChange}
+              colors={stockDetail?.pChange >= 0 ? COLORS.Binance_green : COLORS.Binance_red}
+            />
+            <ContentDetail
+              item={stockDetail}
+              Detail={'VOL %'}
+              Value={[stockDetail?.volume]}
+              check={true}
+              percent={stockDetail?.pvolumeChange}
+              colors={stockDetail?.pvolumeChange >= 0 ? COLORS.Binance_green : COLORS.Binance_red}
+            />
+            <ContentDetail
+              item={stockDetail}
+              Detail={' 7 DAYS AVG VOL %'}
+              Value={[parsedObject1?.volume]}
+              check={true}
+              percent={parsedObject1?.volume_pcnt}
+              colors={parsedObject1?.volume_pcnt >= 0 ? COLORS.Binance_green : COLORS.Binance_red}
+            />
+            <ContentDetail
+              item={stockDetail}
+              Detail={'10 DAYS AVG VOL %'}
+              Value={[stockDetail?.ten_days_avgVolume]}
+              check={true}
+              percent={stockDetail?.ten_days_avg_pChange}
+              colors={
+                stockDetail?.ten_days_avg_pChange >= 0 ? COLORS.Binance_green : COLORS.Binance_red
+              }
+            />
+            <ContentDetail
+              item={stockDetail}
+              Detail={'VOL GREATEST OPEN DAYS'}
+              Value={[
+                stockDetail?.volume_greatest,
+                ' ',
+                stockDetail?.volume_greatest > 0 ? CONSTANT_TEXT.DAYS_AGO : CONSTANT_TEXT.DAY_AGO,
+              ]}
+            />
+            <ContentDetail
+              item={stockDetail}
+              Detail={'PREVIOUS DAY CANDLESTICK'}
+              Value={[stockDetail?.previous_pattern]}
+            />
+            <ContentDetail
+              item={stockDetail}
+              Detail={'CURRENT CANDLESTICK PATTERN'}
+              Value={[stockDetail?.pattern]}
+            />
+            <ContentDetail
+              item={stockDetail}
+              Detail={'PRE-MARKET OPEN / %'}
+              Value={[stockDetail?.open]}
+            />
+            <ContentDetail item={stockDetail} Detail={'HIGH'} Value={[stockDetail?.high]} />
+            <ContentDetail item={stockDetail} Detail={'LOW'} Value={[stockDetail?.low]} />
+            <ContentDetail
+              item={stockDetail}
+              Detail={'PREV CLOSE'}
+              Value={[stockDetail?.previous_close]}
+            />
+            <ContentDetail
+              item={stockDetail}
+              Detail={`52 Weeks High\nmade ${parsedObject3?.year_high_day_ago} days ago.`}
+              Value={[parsedObject3?.year_high || CONSTANT_TEXT.BLANK_FIELD]}
+              check="high"
+            />
+            <ContentDetail
+              item={stockDetail}
+              Detail={`52 Weeks Low\nmade ${parsedObject?.year_low_day_ago} days ago.`}
+              Value={[parsedObject?.year_low || '---']}
+              check="low"
+            />
+          </View>
+
+          {/* <View style={{marginTop: 15}}>
+        
             <View //current price
               style={{
                 flexDirection: 'row',
@@ -582,13 +728,6 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
                 PRE-MARKET OPEN / %
               </Text>
               <Text style={{color: COLORS.Black, marginLeft: 15}}>{stockDetail?.open}</Text>
-              {/* <Text
-                style={{
-                  color: SearchData?.open_gap_pcnt >= 0 ? COLORS.Binance_green : COLORS.Binance_red,
-                  marginLeft: 15,
-                }}>
-                {SearchData?.open_gap_pcnt}%
-              </Text> */}
             </View>
             <View // HIGH
               style={{
@@ -674,7 +813,42 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
                   : CONSTANT_TEXT.BLANK_FIELD}
               </Text>
             </View>
-          </View>
+          </View> */}
+          {showPriceDialog ? ( // open modal when we click on bell icon
+            <PriceAlertPopup
+              isVisible={showPriceDialog} //// show modal
+              onCancel={onCancelAlert}
+              symbol={activeSymbol} //send symbol
+              defaultPrice={activePrice} //send cmp current market price
+              defaultData={defaultData}
+              symbolId={symbolId} // send symbol id
+            />
+          ) : null}
+          <Modal animationType="slide" transparent={true} visible={openStartDatePicker}>
+            <View style={styles.centeredView}>
+              <View style={styles.modalView}>
+                <DatePicker
+                  mode="calendar"
+                  selected={startedDate}
+                  onDateChanged={handleChangeStartDate}
+                  onSelectedChange={date => setSelectedStartDate(date)}
+                  options={{
+                    backgroundColor: '#080516',
+                    textHeaderColor: '#469ab6',
+                    textDefaultColor: '#FFFFFF',
+                    selectedTextColor: '#FFF',
+                    mainColor: '#469ab6',
+                    textSecondaryColor: '#FFFFFF',
+                    borderColor: 'rgba(122, 146, 165, 0.1)',
+                  }}
+                />
+
+                <TouchableOpacity onPress={handleCloseModal}>
+                  <Text style={{color: 'white', fontWeight: '800', fontSize: 20}}>Close</Text>
+                </TouchableOpacity>
+              </View>
+            </View>
+          </Modal>
         </View>
       ) : (
         <View

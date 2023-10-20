@@ -57,5 +57,6 @@ const IMAGES = {
   deletW: require('../../assets/images/deletW.png'), //nouse
   EditA: require('../../assets/images/EditA.png'),//nouse
   BlurBackground: require('../../assets/images/BlurBackground.png'),
+  Addalert: require('../../assets/images/Addalert.png'),
 };
 export default IMAGES;

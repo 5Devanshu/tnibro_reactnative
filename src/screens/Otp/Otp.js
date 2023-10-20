@@ -14,11 +14,12 @@ import {
 
 import OTPInputView from '@twotalltotems/react-native-otp-input';
 import {useDispatch, useSelector} from 'react-redux';
-import {loginWithPhone, verifyOtp} from '../../apis/Onboarding/authenticationSlice';
+import {loginWithPhone, uploadFcmToken, verifyOtp} from '../../apis/Onboarding/authenticationSlice';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import styles from './style';
 import { CONSTANT_TEXT } from '../../Constants/enums/constantText';
 import IMAGES from '../../Constants/enums/ImagesEnum';
+import DeviceInfo from 'react-native-device-info';
 
 let timeout =  null
 export default function Otp({navigation}) {
@@ -32,8 +33,14 @@ export default function Otp({navigation}) {
     loader,
     usedPhone,
     isLoginWithPhoneSuccess,
-    countrySelected
+    countrySelected,
+    isOtpVerifySuccess,
   } = authenticationData;
+  const [deviceDetail, setDeviceDetail] = useState({
+    getUniqueId: '',
+    getDeviceName: '',
+    getDeviceType: '',
+  });
   const [otpCode, setOtpCode] = useState('');
 
   const [errorMessage, setErrorMessage] = useState('');
@@ -99,15 +106,47 @@ export default function Otp({navigation}) {
     };
     dispatch(loginWithPhone(requestBody));
   };
-
+  const getDeviceInfo = async () => {
+    const UniqueId = await DeviceInfo.getUniqueId();
+    const deviceName = await DeviceInfo.getDeviceName();
+    const DeviceType = await DeviceInfo.getDeviceType();
+    setDeviceDetail({
+      getUniqueId: UniqueId,
+      getDeviceName: deviceName,
+      getDeviceType: DeviceType,
+    });
+  };
+  useEffect(() => {
+    getDeviceInfo();
+  }, []);
+  useEffect(() => {
+    if (isOtpVerifySuccess) {
+      AsyncStorage.getItem('oneSignal_userId').then(oneSignal_userId => {
+        dispatch(
+          uploadFcmToken({
+            userid: isOtpVerifySuccess?.response?.id,
+            notify_token: oneSignal_userId,
+            device_name: deviceDetail.getDeviceName,
+            device_type: deviceDetail.getDeviceType,
+            device_id: deviceDetail.getUniqueId,
+          }),
+        );
+      });
+    }
+  }, [isOtpVerifySuccess]);
   return (
     <ScrollView style={{backgroundColor: '#fff'}}>
       <KeyboardAvoidingView behavior="position" style={styles.mainCon}>
         <View style={{padding: 20}}></View>
         <ImageBackground
-             source={IMAGES.Tnibro_Back_Light}
-            resizeMode="stretch"
-            style={{flex: 1, paddingHorizontal: 30, backgroundColor: '#fff', marginTop: Platform.OS === 'ios' ? 40 : 0}}>
+          source={IMAGES.Tnibro_Back_Light}
+          resizeMode="stretch"
+          style={{
+            flex: 1,
+            paddingHorizontal: 30,
+            backgroundColor: '#fff',
+            marginTop: Platform.OS === 'ios' ? 40 : 0,
+          }}>
           <View>
             <Image source={require('../../assets/logotnibro-new.png')} style={styles.image1} />
           </View>
@@ -116,7 +155,7 @@ export default function Otp({navigation}) {
               <Text style={styles.selectBtnTxt}>{CONSTANT_TEXT.VERIFY_OTP}</Text>
               <View style={styles.forgotDes}>
                 <Text style={[styles.forgotDesLbl, {marginTop: 20}]}>
-                  {CONSTANT_TEXT.PLEASE_ENTER_CODE} 
+                  {CONSTANT_TEXT.PLEASE_ENTER_CODE}
                 </Text>
                 <Text style={styles.forgotDesLbl}> +91 {isLoginWithPhoneSuccess?.phone || signupData?.phoneno}</Text>
               </View>
@@ -158,7 +197,7 @@ export default function Otp({navigation}) {
               </View>
             </View>
           </View>
-          </ImageBackground>
+        </ImageBackground>
       </KeyboardAvoidingView>
     </ScrollView>
   );

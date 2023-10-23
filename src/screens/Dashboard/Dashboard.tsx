@@ -116,6 +116,7 @@ const Dashboard: React.FC<any> = (props: any) => {
     {index: '6', label: '5-day ago', value: '5-day-ago'},
     {index: '7', label: '6-day ago', value: '6-day-ago'},
     {index: '8', label: '7-day ago', value: '7-day-ago'},
+    {index: '9', label: 'Older', value: 'older'},
   ];
   const Segment = [
     {index: '1', label: 'Cash', value: 'cash'},

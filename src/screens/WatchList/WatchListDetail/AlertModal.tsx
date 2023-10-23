@@ -3,7 +3,7 @@ import {View, Text, StyleSheet, Modal, TouchableOpacity, Image, Button} from 're
 import IMAGES from '../../../Constants/enums/ImagesEnum';
 import DropDownElement from '../../../screens/Dashboard/DropDownElement';
 import {useDispatch, useSelector} from 'react-redux';
-import {addAlertWatchList} from '../../../apis/Onboarding/watchlistSlice';
+import {addAlertWatchList, getWatchlist} from '../../../apis/Onboarding/watchlistSlice';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import DeviceInfo from 'react-native-device-info';
 import {uploadFcmToken} from '../../../apis/Onboarding/authenticationSlice';
@@ -74,6 +74,7 @@ const AlertModal = (props: any) => {
           userid: userid,
         }),
       );
+      dispatch(getWatchlist({userid: userid})); /// update the state instead of dispatch
     }
     setButtonDisable(false);
     if (!buttonDisable) {

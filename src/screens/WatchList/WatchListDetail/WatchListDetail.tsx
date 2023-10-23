@@ -56,6 +56,8 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
   const [alertWatchlistId, setAlertID] = useState<number>();
   const [alertName, setAlertName] = useState<string>('');
   const [alerStatus, setAlertStatus] = useState({Buy_Alert: null, Sell_Alert: null});
+  const [watchlistdetail, setWatchListDetail] = useState({Name: '', Desc: ''});
+
   const isFocused = useIsFocused();
   React.useEffect(() => {
     if (isWatchlistSuccess) {
@@ -137,12 +139,23 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
     const userid = await AsyncStorage.getItem('userId');
     dispatch(deleteWatchlist({watchlist_id: id, userid: userid}));
   };
-  const handleEdit = (id: number) => {
-    setEditModalVisible(true);
+  const handleEdit = (id: number, name: string, desc: string) => {
+    setWatchListDetail({Name: name, Desc: desc});
     setWatchListId(id);
+    setEditModalVisible(true);
   };
   const handleEditWatchList = (title: string, Description: string) => {
-    dispatch(editWatchList({watchlist_id: watchlistId, description: Description, name: title}));
+    if (title === '') {
+      dispatch(
+        editWatchList({
+          watchlist_id: watchlistId,
+          description: Description,
+          name: watchlistdetail?.Name,
+        }),
+      );
+    } else {
+      dispatch(editWatchList({watchlist_id: watchlistId, description: Description, name: title}));
+    }
   };
   useEffect(() => {
     //when use delete the list from the screen the update the list and show the updates watchlist
@@ -213,7 +226,7 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
             <TouchableOpacity
               style={styles.editButton}
               onPress={() => {
-                handleEdit(item?.id);
+                handleEdit(item?.id, item?.name, item?.description);
               }}>
               <Text style={styles.buttonText}>EDIT</Text>
             </TouchableOpacity>
@@ -271,7 +284,7 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
     );
   };
   return (
-    <ImageBackground source={IMAGES.watcListBackground} style={styles.scrollView}>
+    <View style={styles.scrollView}>
       <StatusBar backgroundColor="white" barStyle="dark-content" />
       {isloader ? (
         <View style={{flex: 1, alignItems: 'center', justifyContent: 'center'}}>
@@ -318,11 +331,15 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
         onClose={handleCloseModal}
         onSave={handleSaveWatchList}
       />
-      <CreateNewWatchlist //edit modal
-        isVisible={editModalVisible}
-        onClose={closeEditModal}
-        onSave={handleEditWatchList}
-      />
+      {!!watchlistdetail?.Name && (
+        <CreateNewWatchlist //edit modal
+          isVisible={editModalVisible}
+          onClose={closeEditModal}
+          onSave={handleEditWatchList}
+          textHeader={'Edit watchlist name and description'}
+          watchlistdetail={watchlistdetail}
+        />
+      )}
       <AlertModalPopup //add or remove alert
         isVisible={alertVisible}
         onClose={closeAlertModal}
@@ -330,7 +347,7 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
         alertName={alertName}
         alerStatus={alerStatus}
       />
-    </ImageBackground>
+    </View>
   );
 };
 export default CreateWatchListScreen;

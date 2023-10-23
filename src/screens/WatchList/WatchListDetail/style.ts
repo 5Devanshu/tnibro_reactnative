@@ -5,7 +5,7 @@ import {StyleSheet, Platform} from 'react-native';
 const styles = StyleSheet.create({
   scrollView: {
     flex: 1,
-    // backgroundColor: COLORS.SecondaryGreen,
+    backgroundColor: COLORS.SecondaryGreen,
   },
   keyboardAvoidingView: {
     marginHorizontal: scaleWidth(30),

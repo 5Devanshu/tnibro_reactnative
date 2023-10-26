@@ -196,8 +196,8 @@ const styles = StyleSheet.create({
     fontSize: 18,
   },
   headerImg: {
-    width: 80,
-    height: 80,
+    width: 100,
+    // height: 80,
     alignSelf: 'center',
   },
 });

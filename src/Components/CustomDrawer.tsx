@@ -40,7 +40,7 @@ const CustomDrawerContent = (props: any) => {
       <ImageBackground source={IMAGES.Tnibro_Back_Light} resizeMode="cover" style={{flex: 1}}>
         <View style={styles.routeContainer}>
           <View style={styles.header}>
-            <Image source={require('../assets/logotnibro-new.png')} style={styles.image1} />
+            <Image source={IMAGES.Logotnibro_New} style={styles.image1} />
           </View>
           {state?.routes.map((item: any, index: number) => {
             return (

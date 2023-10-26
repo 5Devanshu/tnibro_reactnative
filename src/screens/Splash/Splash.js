@@ -1,56 +1,53 @@
 import React, {useEffect} from 'react';
 import {View, Image, StyleSheet, StatusBar, ImageBackground, Dimensions} from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useDispatch, useSelector } from 'react-redux';
-import { setInternalToken } from '../../apis/Onboarding/authenticationSlice';
-import { requestUserPermission } from '../../utils/notificationServices';
+import {useDispatch, useSelector} from 'react-redux';
+import {setInternalToken} from '../../apis/Onboarding/authenticationSlice';
+import {requestUserPermission} from '../../utils/notificationServices';
 import styles from './style';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 
 const {width} = Dimensions.get('window');
 const Splash = ({navigation}) => {
-  const dispatch = useDispatch()
+  const dispatch = useDispatch();
 
   useEffect(() => {
     requestUserPermission();
-  }, [])
+  }, []);
 
   useEffect(() => {
-    handleAutoNavigate()
+    handleAutoNavigate();
   }, [navigation]);
 
-  const handleAutoNavigate = async() => {
-    var token = await AsyncStorage.getItem('accessToken')
-    var emailVerified = await AsyncStorage.getItem('emailVerified')
-    var selectedCountry = await AsyncStorage.getItem('selectedCountry')
+  const handleAutoNavigate = async () => {
+    var token = await AsyncStorage.getItem('accessToken');
+    var emailVerified = await AsyncStorage.getItem('emailVerified');
+    var selectedCountry = await AsyncStorage.getItem('selectedCountry');
     setTimeout(() => {
-      try{
-        if(!token){
+      try {
+        if (!token) {
           navigation.navigate('SelectCountry');
-         }else if(selectedCountry === 'India' || emailVerified === 'true'){
-          dispatch(setInternalToken(token))
+        } else if (selectedCountry === 'India' || emailVerified === 'true') {
+          dispatch(setInternalToken(token));
           navigation.navigate('Home');
-         } else {
-          console.log("Else part execute")
+        } else {
+          console.log('Else part execute');
           navigation.navigate('SelectCountry');
         }
-      }catch(error) {
-        console.log(error)
+      } catch (error) {
+        console.log(error);
       }
     }, 4000);
-  }
+  };
 
   return (
     <View style={{flex: 1}}>
-      <View
-        style={{
-          flex: 1,
-          backgroundColor: '#44BE89',
-          justifyContent: 'center',
-          alignItems: 'center',
-        }}>
-        <Image source={IMAGES.logo_splash} style={styles.logosplash} />
-      </View>
+      <ImageBackground source={IMAGES.splashBackground} resizeMode="cover" style={styles.container}>
+        {/* <StatusBar barStyle="light-content" /> */}
+        <View style={styles.splashContainer}>
+          <Image source={IMAGES.logo_splash} style={styles.logosplash} />
+        </View>
+      </ImageBackground>
       {/* <ImageBackground source={IMAGES.Tni_Back} resizeMode="cover" style={styles.container}>
       <StatusBar barStyle="light-content" />
       <View style={styles.splashContainer}>

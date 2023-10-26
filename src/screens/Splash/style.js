@@ -26,8 +26,8 @@ const styles = StyleSheet.create({
     aspectRatio: 7,
   },
   logosplash: {
-    height: scaleHeight(FixedValue.CONSTANT_VALUE_182),
-    width: scaleWidth(FixedValue.CONSTANT_VALUE_182),
+    height: scaleHeight(FixedValue.CONSTANT_VALUE_300),
+    width: scaleWidth(FixedValue.CONSTANT_VALUE_300),
   },
 });
 export default styles;

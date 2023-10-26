@@ -148,7 +148,7 @@ export default function Otp({navigation}) {
             marginTop: Platform.OS === 'ios' ? 40 : 0,
           }}>
           <View>
-            <Image source={require('../../assets/logotnibro-new.png')} style={styles.image1} />
+            <Image source={IMAGES.Logotnibro_New} style={styles.image1} />
           </View>
           <View style={{bottom: 30}}>
             <View style={styles.container}>

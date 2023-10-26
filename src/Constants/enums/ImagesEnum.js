@@ -35,6 +35,7 @@ const IMAGES = {
   unsaveicon: require('../../assets/images/unsaveicon.png'),
   /////// new design
   logo_splash: require('../../assets/images/acid/Group43.png'),
+  splashBackground: require('../../assets/images/acid/splashBackground.jpg'),
   onboarding: require('../../assets/images/onboarding/onboarding.png'),
   onboarding2: require('../../assets/images/onboarding/onboarding2.png'),
   onboarding3: require('../../assets/images/onboarding/onboarding3.png'),

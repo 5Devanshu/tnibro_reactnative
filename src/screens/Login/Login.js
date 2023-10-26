@@ -142,7 +142,7 @@ export default function Login({ navigation }) {
             resizeMode="stretch"
             style={{flex: 1, paddingHorizontal: 30, backgroundColor: '#fff'}}>
             <View style={styles.header}>
-              <Image source={require('../../assets/logotnibro-new.png')} style={styles.image1} />
+              <Image source={IMAGES.Logotnibro_New} style={styles.image1} />
             </View>
             <Text style={styles.selectBtnTxt}>{CONSTANT_TEXT.SIGN_IN}</Text>
             <Formik

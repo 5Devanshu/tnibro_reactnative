@@ -15,13 +15,14 @@ import {
 } from 'react-native';
 import {Formik} from 'formik';
 import * as Yup from 'yup';
-import { useSelector, useDispatch } from 'react-redux';
-import { login, loginWithPhone } from '../../apis/Onboarding/authenticationSlice';
+import {useSelector, useDispatch} from 'react-redux';
+import {login, loginWithPhone, uploadFcmToken} from '../../apis/Onboarding/authenticationSlice';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import FormInput from '../../Components/FormInput';
 import styles from './style';
-import { CONSTANT_TEXT } from '../../Constants/enums/constantText';
+import {CONSTANT_TEXT} from '../../Constants/enums/constantText';
 import IMAGES from '../../Constants/enums/ImagesEnum';
+import DeviceInfo from 'react-native-device-info';
 
 const abroadUser = {
   email: '',
@@ -34,8 +35,13 @@ const indianUser = {
 
 let loginTimeout = null;
 
-export default function Login({ navigation }) {
-  const { width, height } = Dimensions.get('window');
+export default function Login({navigation}) {
+  const {width, height} = Dimensions.get('window');
+  const [deviceDetail, setDeviceDetail] = useState({
+    getUniqueId: '',
+    getDeviceName: '',
+    getDeviceType: '',
+  });
   const authenticationData = useSelector(state => state.authentication);
   const {
     countrySelected,
@@ -84,6 +90,36 @@ export default function Login({ navigation }) {
       console.log('HSERR::', error);
     }
   };
+  const getDeviceInfo = async () => {
+    const UniqueId = await DeviceInfo.getUniqueId();
+    const deviceName = await DeviceInfo.getDeviceName();
+    const DeviceType = await DeviceInfo.getDeviceType();
+    setDeviceDetail({
+      getUniqueId: UniqueId,
+      getDeviceName: deviceName,
+      getDeviceType: DeviceType,
+    });
+  };
+  useEffect(() => {
+    getDeviceInfo();
+  }, []);
+  useEffect(() => {
+    if (isLoginWithEmail) {
+      if (isLoginWithEmail?.response?.email_verified === true) {
+        AsyncStorage.getItem('oneSignal_userId').then(oneSignal_userId => {
+          dispatch(
+            uploadFcmToken({
+              userid: isLoginWithEmail?.response?.id,
+              notify_token: oneSignal_userId,
+              device_name: deviceDetail.getDeviceName,
+              device_type: deviceDetail.getDeviceType,
+              device_id: deviceDetail.getUniqueId,
+            }),
+          );
+        });
+      }
+    }
+  }, [isLoginWithEmail]);
 
   const handleOptionClick = () => {
     setPasswordHidden(!isPasswordHidden);

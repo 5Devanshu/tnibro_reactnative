@@ -12,6 +12,8 @@ import {useDispatch} from 'react-redux';
 import Dropdown from '../Components/DropDown';
 import { countriesData } from '../constants';
 import IMAGES from "../Constants/enums/ImagesEnum";
+import OneSignal from 'react-native-onesignal';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export default function SelectCountry({navigation}) {
   const [selectedCountry, setSelectedCountry] = useState(null);
@@ -30,6 +32,34 @@ export default function SelectCountry({navigation}) {
       console.log('HCSERR::', error);
     }
   };
+  useEffect(() => {
+    // OneSignal.setAppId('3a7e2c4a-c9e1-4eb1-9257-cbd1130f4c49'); //production
+    OneSignal.setAppId('87badf4c-4538-49b8-884c-aa6ee6809b62'); ///staging
+
+    OneSignal.promptForPushNotificationsWithUserResponse();
+
+    OneSignal.setNotificationWillShowInForegroundHandler(notificationReceivedEvent => {
+      console.log('OneSignal: notification will show in foreground:', notificationReceivedEvent);
+      let notification = notificationReceivedEvent.getNotification();
+      console.log('notification: ', notification);
+      const data = notification.additionalData;
+      console.log('additionalData: ', data);
+      notificationReceivedEvent.complete(notification);
+    });
+
+    OneSignal.setNotificationOpenedHandler(notification => {
+      console.log('OneSignal: notification opened:', notification);
+    });
+    OneSignal.getDeviceState().then(data => {
+      const oneSignal_userId = data?.userId;
+      console.log("DEVICE_ID",oneSignal_userId)
+      if (oneSignal_userId) {
+        AsyncStorage.setItem('oneSignal_userId', oneSignal_userId)
+          .then(() => console.log('Data stored successfully in AsyncStorage'))
+          .catch(error => console.log('Error storing data in AsyncStorage:', error));
+      }
+    });
+  }, []);
 
   return (
     <View style={{flex: 1, paddingHorizontal: 20, backgroundColor: '#fff'}}>

@@ -21,6 +21,8 @@ import styles from './style';
 import {CONSTANT_TEXT} from '../../Constants/enums/constantText';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import {COLORS} from '../../Constants/enums/colorsEnum';
+import DeviceInfo from 'react-native-device-info';
+import { uploadFcmToken } from '../../apis/Onboarding/authenticationSlice';
 
 let timeout = null;
 const VerificationScreen = ({navigation}) => {
@@ -28,11 +30,15 @@ const VerificationScreen = ({navigation}) => {
   const authenticationData = useSelector(state => state.authentication);
   const verifyemailOtpData = useSelector(state => state.verifyemailOtp);
   const {isSignupSuccess, loader, isLoginWithEmail} = authenticationData;
-  const {isemailOtpVerifyError, isverified} = verifyemailOtpData;
+  const {isemailOtpVerifyError, isverified, isemailOtpVerifySuccess} = verifyemailOtpData;
 
   const [otpCode, setOtpCode] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
-
+  const [deviceDetail, setDeviceDetail] = useState({
+    getUniqueId: '',
+    getDeviceName: '',
+    getDeviceType: '',
+  });
   const handleVerifyOtp = () => {
     if (otpCode.length < 6) {
       setErrorMessage('OTP invalid');
@@ -92,6 +98,34 @@ const VerificationScreen = ({navigation}) => {
       }),
     );
   };
+  const getDeviceInfo = async () => {
+    const UniqueId = await DeviceInfo.getUniqueId();
+    const deviceName = await DeviceInfo.getDeviceName();
+    const DeviceType = await DeviceInfo.getDeviceType();
+    setDeviceDetail({
+      getUniqueId: UniqueId,
+      getDeviceName: deviceName,
+      getDeviceType: DeviceType,
+    });
+  };
+  useEffect(() => {
+    getDeviceInfo();
+  }, []);
+  useEffect(() => {
+    if (isemailOtpVerifySuccess) {
+      AsyncStorage.getItem('oneSignal_userId').then(oneSignal_userId => {
+        dispatch(
+          uploadFcmToken({
+            userid: isemailOtpVerifySuccess?.data?.user_details?.id,
+            notify_token: oneSignal_userId,
+            device_name: deviceDetail.getDeviceName,
+            device_type: deviceDetail.getDeviceType,
+            device_id: deviceDetail.getUniqueId,
+          }),
+        );
+      });
+    }
+  }, [isemailOtpVerifySuccess]);
 
   return (
     <ScrollView style={{backgroundColor: '#fff', flex: 1}}>
@@ -114,7 +148,10 @@ const VerificationScreen = ({navigation}) => {
                 <Text style={[styles.forgotDesLbl, {marginTop: 20}]}>
                   {CONSTANT_TEXT.PLEASE_ENTER_CODE}
                 </Text>
-                <Text style={styles.forgotDesLbl}>{isSignupSuccess?.response?.email}</Text>
+                <Text style={styles.forgotDesLbl}>
+                  {isSignupSuccess?.response?.email}
+                  {isLoginWithEmail?.response?.email}
+                </Text>
               </View>
               <View style={styles.formCon}>
                 {/* enter otp here */}

@@ -1284,8 +1284,11 @@ const TableComponent: React.FC<TableComponentProps> = ({
   };
 
   const handleWebView = (symbol: any) => {
+    const formattedSymbol = symbol.replaceAll('-', '_');
     //use for open chart
-    Linking.openURL(`https://in.tradingview.com/chart/dCBY5vIm/?symbol=${symbol}`);
+    Linking.openURL(
+      `https://in.tradingview.com/chart/?symbol=NSE%3A${formattedSymbol}&interval=1D`,
+    );
   };
   const handleWatchlistBox = async (symbol: any, symbol_id: number) => {
     setSymbol_name(symbol);

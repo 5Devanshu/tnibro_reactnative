@@ -15,12 +15,12 @@ import {
   ImageBackground,
   KeyboardAvoidingView,
 } from 'react-native';
-import BouncyCheckbox from "react-native-bouncy-checkbox";
+import BouncyCheckbox from 'react-native-bouncy-checkbox';
 import {useSelector, useDispatch} from 'react-redux';
 import FormInput from '../../Components/FormInput';
 import {PASSWORD_REGEX} from '../../constants';
 import styles from './style';
-import { CONSTANT_TEXT } from '../../Constants/enums/constantText';
+import {CONSTANT_TEXT} from '../../Constants/enums/constantText';
 import IMAGES from '../..//Constants/enums/ImagesEnum';
 
 const abroadUser = {
@@ -32,16 +32,18 @@ const indianUser = {
   phoneno: '',
 };
 
-let signupTimeout = null
+let signupTimeout = null;
 
 export default function Login({navigation}) {
   const {height} = Dimensions.get('window');
   const authenticationData = useSelector(state => state.authentication);
-  const {countrySelected, isSignupSuccess, loader, isSignupError, isAccessToken} = authenticationData;
+  const {countrySelected, isSignupSuccess, loader, isSignupError, isAccessToken} =
+    authenticationData;
   const dispatch = useDispatch();
   const [isPasswordHidden, setPasswordHidden] = useState(true);
   const [errorMessage, setErrorMessage] = useState('');
   const [isTncChecked, setIsTncChecked] = useState(false);
+  const [isSendMsg, setIsSendMsg] = useState(false)
 
   const handleOptionClick = () => {
     setPasswordHidden(!isPasswordHidden);
@@ -91,11 +93,11 @@ export default function Login({navigation}) {
     if (isSignupSuccess) {
       if (countrySelected === 'India') {
         navigation.navigate('OtpVerify');
-      }else if ( countrySelected !== 'India') {
-        if(isSignupSuccess?.response?.email_verified === true){
+      } else if (countrySelected !== 'India') {
+        if (isSignupSuccess?.response?.email_verified === true) {
           navigation.navigate('Home');
-        }else if(isSignupSuccess?.response?.email_verified === false){
-        navigation.navigate('VerificationScreen'); 
+        } else if (isSignupSuccess?.response?.email_verified === false) {
+          navigation.navigate('VerificationScreen');
         }
       }
     }
@@ -184,68 +186,81 @@ export default function Login({navigation}) {
                       <Text style={{color: 'red'}}>{touched.email && errors.email}</Text>
                     </>
                   )}
-                {
-                  countrySelected !== 'India' ?
-                  <>
-                    <Text style={styles.inputLabel}>{CONSTANT_TEXT.PASSWORD}</Text>
-                    <FormInput
-                      autoCorrect={false}
-                      onChangeText={handleChange('password')}
-                      placeholder="Password"
-                      placeholderTextColor="#6b7280"
-                      style={styles.inputControl}
-                      value={values.password}
-                      secureTextEntry={isPasswordHidden}
-                      optionIcon={require('../../assets/eye.png')}
-                      onOptionClick={handleOptionClick}
-                    />
-                    <Text style={{color: 'red'}}>{touched.password && errors.password}</Text>
-                  </>
-                  :
-                  null
-                }
+                  {countrySelected !== 'India' ? (
+                    <>
+                      <Text style={styles.inputLabel}>{CONSTANT_TEXT.PASSWORD}</Text>
+                      <FormInput
+                        autoCorrect={false}
+                        onChangeText={handleChange('password')}
+                        placeholder="Password"
+                        placeholderTextColor="#6b7280"
+                        style={styles.inputControl}
+                        value={values.password}
+                        secureTextEntry={isPasswordHidden}
+                        optionIcon={require('../../assets/eye.png')}
+                        onOptionClick={handleOptionClick}
+                      />
+                      <Text style={{color: 'red'}}>{touched.password && errors.password}</Text>
+                    </>
+                  ) : null}
                   <View style={styles.tncWrapper}>
                     <BouncyCheckbox
                       size={25}
                       fillColor="green"
                       unfillColor="#FFFFFF"
-                      iconStyle={{ borderColor: "green" }}
-                      innerIconStyle={{ borderWidth: 2 }}
-                      onPress={(isChecked) => setIsTncChecked(isChecked)}
+                      iconStyle={{borderColor: 'green'}}
+                      innerIconStyle={{borderWidth: 2}}
+                      onPress={isChecked => setIsTncChecked(isChecked)}
                       disableText
                     />
                     <Text style={styles.tncTxtWrapper}>
                       {' '}
-                     {CONSTANT_TEXT.I_ACCEPT_THE}{' '}
+                      {CONSTANT_TEXT.I_ACCEPT_THE}{' '}
                       <Text style={styles.tncLink} onPress={goToTerms}>
                         {CONSTANT_TEXT.TERMS_AND_CONDITION}
                       </Text>
                     </Text>
                   </View>
+                  {countrySelected === 'India' ? (
+                    <View style={styles.tncWrapper}>
+                      <BouncyCheckbox
+                        size={25}
+                        fillColor="green"
+                        unfillColor="#FFFFFF"
+                        iconStyle={{borderColor: 'green'}}
+                        innerIconStyle={{borderWidth: 2}}
+                        onPress={isChecked => setIsSendMsg(isChecked)}
+                        disableText
+                      />
+                      <Text style={styles.tncTxtWrapper}>Send the notification on whatsapp</Text>
+                    </View>
+                  ) : null}
                   {isSignupError || errorMessage ? (
                     <Text style={styles.danger}>{isSignupError || errorMessage}</Text>
                   ) : null}
                   <View style={styles.formAction}>
-                {loader ? (
-                  <View style={styles.btn}>
-                    <ActivityIndicator size="small" color="#fff" />
+                    {loader ? (
+                      <View style={styles.btn}>
+                        <ActivityIndicator size="small" color="#fff" />
+                      </View>
+                    ) : (
+                      <TouchableOpacity onPress={handleSubmit}>
+                        <View style={styles.btn}>
+                          <Text style={styles.btnText}>{CONSTANT_TEXT.SIGN_UP}</Text>
+                        </View>
+                      </TouchableOpacity>
+                    )}
                   </View>
-                ) : (
-                  <TouchableOpacity onPress={handleSubmit}>
-                    <View style={styles.btn}>
-                      <Text style={styles.btnText}>{CONSTANT_TEXT.SIGN_UP}</Text>
-                    </View>
-                  </TouchableOpacity>
-                )}
-              </View>
                   <TouchableOpacity
                     onPress={() => {
                       navigation.navigate('Login');
                     }}
                     style={{marginTop: 'auto'}}>
                     <Text style={styles.formFooter}>
-                      {CONSTANT_TEXT.ALREADY_HAVE_ACCOUNT} 
-                      <Text style={{textDecorationLine: 'underline', color:'green'}}>{CONSTANT_TEXT.SIGN_IN_HERE}</Text>
+                      {CONSTANT_TEXT.ALREADY_HAVE_ACCOUNT}
+                      <Text style={{textDecorationLine: 'underline', color: 'green'}}>
+                        {CONSTANT_TEXT.SIGN_IN_HERE}
+                      </Text>
                     </Text>
                   </TouchableOpacity>
                 </View>
@@ -257,5 +272,3 @@ export default function Login({navigation}) {
     </KeyboardAvoidingView>
   );
 }
-
-

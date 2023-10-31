@@ -151,7 +151,7 @@ function UserException(message) {
 function* loginAPI(action) {
   try {
     const response = yield call(() => postRequest('tnibroapp/enroll', action.payload));
-    console.log('URLloginAPI', response);
+    // console.log('URLloginAPI', response);
     yield put(loginSuccess(response.data));
     if (response?.data?.is_email_verified) {
       yield put(getUserDetails());
@@ -222,7 +222,7 @@ function* fcmUploadApi(action) {
         device_id: device_id,
       }),
     );
-    console.log('responseFCM', response);
+    // console.log('responseFCM', response);
     yield put(uploadFcmTokenSuccess(response?.data));
   } catch (error) {
     yield put(uploadFcmTokenFailure(error.response));

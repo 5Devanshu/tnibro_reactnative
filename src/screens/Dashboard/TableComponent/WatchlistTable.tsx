@@ -1763,7 +1763,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
                     </ScrollView>
                     <ScrollView
                       ref={rightRef}
-                      style={styles.dataWrapper}
+                      style={[styles.dataWrapper, {marginTop: scaleHeight(14)}]}
                       scrollEventThrottle={16}
                       bounces={false}
                       onScroll={e => {

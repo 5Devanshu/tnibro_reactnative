@@ -1,0 +1,97 @@
+import {Dimensions, StyleSheet} from 'react-native';
+const {height} = Dimensions.get('window');
+import {scaleHeight, scaleWidth, normalizeFont} from '../../../Constants/enums/Dimensions';
+import {COLORS} from '../../../Constants/enums/colorsEnum';
+
+const styles = StyleSheet.create({
+  safeArea: {
+    flex: 1,
+    backgroundColor: '#E5FFED',
+  },
+  backgroundcolor: {
+    backgroundColor: '#FFFFFF',
+  },
+  container: {
+    paddingHorizontal: 30,
+    backgroundColor: '#E5FFED',
+    borderBottomLeftRadius: 40,
+    borderBottomRightRadius: 40,
+    marginBottom: 20,
+  },
+  backIcon: {
+    height: 30,
+    width: 30,
+    tintColor: '#339502',
+  },
+  header: {
+    color: '#333333',
+    fontWeight: '700',
+    fontSize: 22,
+    marginTop: 31,
+  },
+  description: {
+    color: '#7D7D7D',
+    fontWeight: '400',
+    fontSize: 13,
+    lineHeight: 22,
+    marginTop: 5,
+  },
+  symContainer: {
+    alignItems: 'flex-start',
+    marginBottom: 26,
+    marginTop: 32,
+  },
+  symButton: {
+    backgroundColor: '#0079FE',
+    display: 'flex',
+    borderRadius: 22,
+    alignItems: 'center',
+    flexDirection: 'row',
+    paddingHorizontal: 22,
+    paddingVertical: 14,
+  },
+  symbolText: {
+    color: '#FFFFFF',
+    fontSize: 14,
+    fontWeight: '700',
+  },
+  plusIcon: {
+    height: 13.53,
+    width: 13.53,
+    marginLeft: 8,
+  },
+  tableContainer: {
+    borderWidth: 1,
+    borderColor: '#f5f5f5',
+    backgroundColor: '#FFFFFF',
+    elevation: 5,
+    borderRadius: 10,
+    height: (height * 65.5) / 100,
+    paddingHorizontal: 10,
+  },
+  loaderContainer: {
+    height: '100%',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  textError: {
+    color: 'red',
+    textAlign: 'center',
+    textTransform: 'capitalize',
+  },
+  nodataContainer: {
+    width: '100%',
+    alignItems: 'center',
+  },
+  imageNodata: {
+    width: 50,
+    height: 50,
+    tintColor: '#CCCCCC',
+  },
+  textNoData: {
+    color: '#CCCCCC',
+    fontFamily: 'Montreal-Light',
+    fontSize: 16,
+  },
+});
+export default styles;

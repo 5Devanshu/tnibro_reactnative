@@ -8,13 +8,17 @@ import {
   KeyboardAvoidingView,
   Image,
   ScrollView,
+  TouchableWithoutFeedback,
 } from 'react-native';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
 import {Formik} from 'formik';
 import FormInput from '../../../Components/FormInput';
 import {useDispatch, useSelector} from 'react-redux';
 import {patchCnfPassword, postVerifyOtp} from '../../../apis/Onboarding/forgotPasswordSlice';
-let loginTimeout : number | null = null;
+import {Platform} from 'react-native';
+import {normalizeFont, scaleHeight} from '../../../Constants/enums/Dimensions';
+
+let loginTimeout: number | null = null;
 
 interface ResetPasswordScreenProps {
   navigation: any; // Replace 'any' with appropriate navigation type
@@ -25,8 +29,6 @@ const ResetPasswordScreen: React.FC<ResetPasswordScreenProps> = ({navigation, ro
   const {email} = route.params;
   const resetpasswordData = useSelector(state => state.forgotPassword);
   const {isCnfPasswordSuccess, isCnfPasswordError} = resetpasswordData;
-  console.log('SUCCESSisCnfPasswordSuccess::::', isCnfPasswordSuccess);
-  console.log('FAIL_isCnfPasswordError::::', isCnfPasswordError);
 
   const [isPasswordHidden, setPasswordHidden] = useState(true);
   const dispatch = useDispatch();
@@ -63,56 +65,62 @@ const ResetPasswordScreen: React.FC<ResetPasswordScreenProps> = ({navigation, ro
   const getValidationSchema = () => {};
 
   return (
-    <ScrollView style={{backgroundColor: '#fff', flex: 1}}>
+    <ScrollView style={styles.container}>
       <KeyboardAvoidingView behavior="position" style={styles.mainCon}>
-        <View style={{padding: 20, margin: 10}}>
-          <Pressable onPress={() => navigation.goBack()}>
-            <Image source={IMAGES.Back_Arrow} style={{height: 30, width: 30}} />
+        <View style={styles.backButton_containe}>
+          <Pressable onPress={() => navigation.goBack()} hitSlop={styles.hitslop}>
+            <Image source={IMAGES.Back_Icon} style={styles.backIcon} />
           </Pressable>
         </View>
-        <View style={{position: 'relative'}}>
-          <View style={styles.loginIcon}>
-            <Image source={IMAGES.ResetPassword} style={{height: 300, width: 300}} />
-          </View>
-
-          <View style={styles.container}>
-            <View style={styles.loginLblCon}>
-              <Text style={styles.loginLbl}>Reset {'   '} Password</Text>
-            </View>
-          </View>
-
+        <View style={styles.content}>
+          <Text style={styles.headline}>Reset your password</Text>
+          <Text style={styles.title}>Enter your new password</Text>
           <Formik
             initialValues={{password: '', cfmpassword: ''}}
             onSubmit={handleOnSubmit}
             validationSchema={getValidationSchema()}>
             {({handleChange, handleSubmit, values, errors, touched}) => (
-              <View style={styles.textCon}>
-                <FormInput
-                  autoCorrect={false}
-                  onChangeText={handleChange('password')}
-                  placeholder="New Password"
-                  placeholderTextColor="#6b7280"
-                  style={styles.textInput}
-                  secureTextEntry={isPasswordHidden}
-                  value={values.password}
-                  optionIcon={IMAGES.Eye}
-                  onOptionClick={handleOptionClick}
-                />
-                <Text style={{color: 'red'}}>{touched.password && errors.password}</Text>
-                <FormInput
-                  autoCorrect={false}
-                  onChangeText={handleChange('cfmpassword')}
-                  placeholder="Confirm Password"
-                  placeholderTextColor="#6b7280"
-                  style={styles.textInput}
-                  secureTextEntry={isPasswordHidden}
-                  value={values.cfmpassword}
-                  optionIcon={IMAGES.Eye}
-                  onOptionClick={handleOptionClick}
-                />
-                <View style={[{marginTop: 30}]}>
-                  <Pressable onPress={handleSubmit} style={styles.LoginBtn}>
-                    <Text style={styles.loginBtnLbl}>Submit</Text>
+              <View>
+                <Text style={styles.label}>New Password</Text>
+                <View style={styles.textInputView}>
+                  <TextInput
+                    autoCapitalize="none"
+                    autoCorrect={false}
+                    keyboardType="default"
+                    onChangeText={handleChange('password')}
+                    placeholder="******"
+                    placeholderTextColor="#DEDEDE"
+                    secureTextEntry={isPasswordHidden}
+                    value={values.password}
+                    style={styles.TextInputstyle}
+                    // optionIcon={IMAGES.Eye}
+                    // onOptionClick={handleOptionClick}
+                  />
+                  <TouchableWithoutFeedback onPress={handleOptionClick}>
+                    <Text style={styles.textShow}>Show</Text>
+                  </TouchableWithoutFeedback>
+                </View>
+                <Text style={styles.errorText}>{touched.password && errors.password}</Text>
+                <Text style={styles.text_confirmpass}>Confirm Password</Text>
+                <View style={styles.textInputView}>
+                  <TextInput
+                    autoCapitalize="none"
+                    autoCorrect={false}
+                    keyboardType="default"
+                    onChangeText={handleChange('cfmpassword')}
+                    placeholder="*****"
+                    placeholderTextColor="#DEDEDE"
+                    secureTextEntry={isPasswordHidden}
+                    value={values.cfmpassword}
+                    style={styles.TextInputstyle}
+                  />
+                  <TouchableWithoutFeedback onPress={handleOptionClick}>
+                    <Text style={styles.textShow}>Show</Text>
+                  </TouchableWithoutFeedback>
+                </View>
+                <View style={{marginTop: 78}}>
+                  <Pressable style={styles.VerifyBtn} onPress={handleSubmit}>
+                    <Text style={styles.VerifyBtnLbl}>Verify</Text>
                   </Pressable>
                 </View>
               </View>
@@ -125,123 +133,97 @@ const ResetPasswordScreen: React.FC<ResetPasswordScreenProps> = ({navigation, ro
 };
 
 const styles = StyleSheet.create({
-  mainCon: {
-    backgroundColor: '#fff',
+  container: {
+    backgroundColor: '#E5FFED',
     flex: 1,
   },
-  loginIcon: {
-    alignSelf: 'center',
+  mainCon: {
+    backgroundColor: '#E5FFED',
+    flex: 1,
+    marginBottom: 200,
   },
-  formCon: {
-    flexDirection: 'column',
-    justifyContent: 'space-around',
+  backButton_containe: {
+    marginTop: Platform.OS === 'ios' ? 60 : 30,
+    marginHorizontal: 32,
   },
-  container: {
-    paddingHorizontal: 20,
+  hitslop: {
+    top: 20,
+    bottom: 20,
+    left: 50,
+    right: 50,
   },
-  loginLblCon: {
+  backIcon: {
+    height: scaleHeight(30),
+    width: 30,
+  },
+  content: {
     position: 'relative',
-    // bottom: 40,
+    marginHorizontal: 32,
   },
-  loginLbl: {
-    color: '#000',
-    fontSize: 40,
+  headline: {
+    marginTop: scaleHeight(70),
+    color: '#17181A',
+    fontSize: normalizeFont(24),
+    fontWeight: '700',
   },
-  at: {
-    alignSelf: 'center',
-    width: '10%',
+  title: {
+    color: '#5D6166',
+    fontSize: normalizeFont(14),
+    fontWeight: '400',
+    marginTop: scaleHeight(12),
+    marginBottom: 40,
   },
-  show: {
-    alignSelf: 'center',
-    width: '10%',
-    position: 'relative',
-    right: 20,
-    zIndex: 10,
+  label: {
+    color: '#5D6166',
+    fontSize: normalizeFont(12),
+    fontWeight: '400',
   },
-  textBoxCon: {
+  textInputView: {
     flexDirection: 'row',
+    flex: 1,
+    backgroundColor: '#FFFFFF',
     justifyContent: 'space-between',
+    alignItems: 'center',
+    width: '100%',
+    marginTop: 8,
   },
-  textCon: {
-    // width: '90%',
-    marginHorizontal: 20,
-  },
-  passCon: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-  },
-  textInput: {
-    borderBottomColor: '#aaa',
-    borderWidth: 1,
-    borderTopWidth: 0,
-    borderLeftWidth: 0,
-    borderRightWidth: 0,
-    color: '#000',
+  TextInputstyle: {
+    backgroundColor: '#FFFFFF',
+    color: '#5D6166',
+    paddingVertical: 14,
+    paddingHorizontal: 16,
     fontSize: 16,
-    height: 40,
-  },
-  forgotAction: {
-    paddingVertical: 20,
-  },
-  registerCon: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    paddingTop: 10,
-  },
-  registerLbl: {
-    color: '#0057ff',
-  },
-  registerNew: {
-    color: '#aaa',
-  },
-  forgotLbl: {
-    color: '#0057ff',
-    textAlign: 'right',
-  },
-  LoginBtn: {
-    backgroundColor: '#0057ff',
-    borderRadius: 20,
-  },
-  loginBtnLbl: {
-    textAlign: 'center',
-    fontSize: 20,
-    fontWeight: '300',
-    color: '#000',
-    paddingVertical: 10,
-  },
-  devider: {
-    borderBottomColor: '#aaa',
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    marginTop: 20,
-  },
-  or: {
-    color: '#aaa',
-    textAlign: 'center',
-    backgroundColor: '#fff',
-    width: 60,
+    borderRadius: 12,
+    width: '85%',
+  }, ////
+  VerifyBtn: {
+    ///nouse
+    backgroundColor: '#339502',
+    borderRadius: 16,
     alignSelf: 'center',
-    position: 'relative',
-    bottom: 13,
   },
-  deviderCon: {
-    paddingVertical: 10,
-  },
-  googleIconCon: {
-    flexDirection: 'row',
-    backgroundColor: '#eee',
-    justifyContent: 'center',
-    paddingVertical: 15,
-    borderRadius: 20,
-    paddingHorizontal: 30,
-  },
-  googleLbl: {
-    color: '#000',
+  VerifyBtnLbl: {
     textAlign: 'center',
-    paddingHorizontal: 30,
+    fontSize: normalizeFont(16),
+    color: '#fff',
+    paddingVertical: 20,
+    paddingHorizontal: 78,
   },
-  settingIcon: {
-    width: 20,
-    height: 20,
+  /////
+  textShow: {
+    textAlign: 'right',
+    marginRight: 16,
+    fontSize: 14,
+    color: '#5D6166',
+  },
+  errorText: {
+    color: 'red',
+  },
+  text_confirmpass: {
+    color: '#5D6166',
+    fontSize: 12,
+    fontWeight: '400',
+    marginTop: 20,
   },
 });
 

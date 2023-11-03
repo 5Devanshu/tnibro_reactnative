@@ -25,6 +25,7 @@ import {
 import AlertModalPopup from './EditModal';
 import {ActivityIndicator} from 'react-native';
 import {CONSTANT_TEXT} from '../../Constants/enums/constantText';
+import styles from './style';
 
 const AlertScreen = ({navigation}) => {
   const dispatch = useDispatch();
@@ -110,12 +111,10 @@ const AlertScreen = ({navigation}) => {
       <>
         <View>
           <Pressable onPress={handleBack}>
-            <Image source={IMAGES.Back_Icon} style={{height: 30, width: 30}} />
+            <Image source={IMAGES.Back_Icon} style={styles.back_button} />
           </Pressable>
         </View>
-        <Text style={{color: COLORS.Black, fontWeight: '600', fontSize: normalizeFont(35)}}>
-          Alerts
-        </Text>
+        <Text style={styles.header_text}>{CONSTANT_TEXT.ALERTS}</Text>
       </>
     );
   };
@@ -124,21 +123,20 @@ const AlertScreen = ({navigation}) => {
     return (
       <>
         <View
-          style={{
-            backgroundColor: item?.alert_active === true ? '#fffeff' : '#fff6f8',
-            padding: 5,
-            marginBottom: 15,
-            borderLeftWidth: 4,
-            borderLeftColor: item?.alert_active === true ? COLORS.PrimaryGreen : '#f35a4d',
-          }}>
-          <View
-            style={{flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center'}}>
-            <View style={{flexDirection: 'row', alignItems: 'center'}}>
+          style={[
+            styles.item_Container,
+            {
+              backgroundColor: item?.alert_active === true ? '#fffeff' : '#fff6f8',
+              borderLeftColor: item?.alert_active === true ? COLORS.PrimaryGreen : '#f35a4d',
+            },
+          ]}>
+          <View style={styles.item_Content}>
+            <View style={styles.Alertactive_container}>
               <Image
                 source={item?.alert_active === true ? IMAGES.EllipseGreen : IMAGES.EllipseRed}
-                style={{height: 8, width: 8, marginHorizontal: 5}}
+                style={styles.image_EllipseGreen}
               />
-              <Text style={{color: COLORS.Black, fontWeight: 'bold'}}>
+              <Text style={styles.text_alert_Active}>
                 {item?.alert_active === true ? 'Alert Active' : 'Alert Trigerred'}
               </Text>
             </View>
@@ -147,114 +145,60 @@ const AlertScreen = ({navigation}) => {
                 onPress={() => {
                   handleEditAlert(item?.id, item?.price, item?.alert_type, item?.timeframe); ///working on this
                 }}>
-                <Text
-                  style={{
-                    backgroundColor: '#36B0F4',
-                    padding: 5,
-                    color: COLORS.PrimaryWhite,
-                    fontSize: 12,
-                  }}>
-                  EDIT
-                </Text>
+                <Text style={styles.Text_Edit}>EDIT</Text>
               </TouchableOpacity>
               <TouchableOpacity
                 onPress={() => {
                   handleDelete(item?.id);
                 }}>
-                <Text
-                  style={{
-                    backgroundColor: '#F44336',
-                    padding: 5,
-                    color: COLORS.PrimaryWhite,
-                    fontSize: 12,
-                    marginLeft: 5,
-                  }}>
-                  DELETE
-                </Text>
+                <Text style={styles.Text_Delete}>DELETE</Text>
               </TouchableOpacity>
             </View>
           </View>
 
-          <Text
-            style={{
-              fontSize: normalizeFont(14),
-              color: COLORS.Black,
-              lineHeight: 20,
-              marginHorizontal: 19,
-            }}>
-            {item?.symbol_id?.name}
-          </Text>
-          <View style={{flexDirection: 'row', justifyContent: 'space-around', marginTop: 5}}>
-            {
-              <View
-                style={{
-                  borderWidth: 1,
-                  padding: 5,
-                  borderRadius: 5,
-                  borderColor: item?.alert_active === true ? COLORS.PrimaryGreen : '#f35a4d',
-                }}>
-                <Text
-                  style={{color: COLORS.Black, fontSize: normalizeFont(12), fontWeight: 'bold'}}>
-                  Alert Price
-                </Text>
-                <Text
-                  style={{
-                    color: COLORS.Black,
-                    fontSize: normalizeFont(10),
-                    textAlign: 'center',
-                    marginTop: 3,
-                  }}>
-                  {/* {item?.price ? item?.price : '-'} */}
-                  {formatAlertPrice(item.alert_type, item.price, item.alert_active)}
-                </Text>
-              </View>
-            }
+          <Text style={styles.symbol_name}>{item?.symbol_id?.name}</Text>
+          <View style={styles.AlertPrice_container}>
             <View
-              style={{
-                borderWidth: 1,
-                padding: 5,
-                borderRadius: 5,
-                borderColor: item?.alert_active === true ? COLORS.PrimaryGreen : '#f35a4d',
-              }}>
-              <Text style={{color: COLORS.Black, fontSize: normalizeFont(12), fontWeight: 'bold'}}>
-                Alert Type
-              </Text>
-              <Text
-                style={{
-                  color: COLORS.Black,
-                  fontSize: normalizeFont(10),
-                  textAlign: 'center',
-                  marginTop: 3,
-                }}>
-                {item?.alert_type ? item?.alert_type : '-'}
+              style={[
+                styles.AlertPrice_Content,
+                {
+                  borderColor: item?.alert_active === true ? COLORS.PrimaryGreen : '#f35a4d',
+                },
+              ]}>
+              <Text style={styles.alertPrice}>Alert Price</Text>
+              <Text style={styles.txt_Price}>
+                {/* {item?.price ? item?.price : '-'} */}
+                {formatAlertPrice(item.alert_type, item.price, item.alert_active)}
               </Text>
             </View>
+
             <View
-              style={{
-                borderWidth: 1,
-                padding: 5,
-                borderRadius: 5,
-                borderColor: item?.alert_active === true ? COLORS.PrimaryGreen : '#f35a4d',
-              }}>
-              <Text style={{color: COLORS.Black, fontSize: normalizeFont(12), fontWeight: 'bold'}}>
-                Timeframe
-              </Text>
-              <Text
-                style={{
-                  color: COLORS.Black,
-                  fontSize: normalizeFont(10),
-                  textAlign: 'center',
-                  marginTop: 3,
-                }}>
-                {item?.timeframe ? item?.timeframe : '-'}
-              </Text>
+              style={[
+                styles.AlertPrice_Content,
+                {
+                  borderColor: item?.alert_active === true ? COLORS.PrimaryGreen : '#f35a4d',
+                },
+              ]}>
+              <Text style={styles.alertPrice}>Alert Type</Text>
+              <Text style={styles.txt_Price}>{item?.alert_type ? item?.alert_type : '-'}</Text>
+            </View>
+            <View
+              style={[
+                styles.AlertPrice_Content,
+                {
+                  borderColor: item?.alert_active === true ? COLORS.PrimaryGreen : '#f35a4d',
+                },
+              ]}>
+              <Text style={styles.alertPrice}>Timeframe</Text>
+              <Text style={styles.txt_Price}>{item?.timeframe ? item?.timeframe : '-'}</Text>
             </View>
           </View>
-          <Text style={{color: COLORS.Black, fontSize: normalizeFont(12), fontWeight: 'bold'}}>
-            Alert Set On: {item?.set_alert_time}
+          <Text style={styles.text_AlertSet}>
+            Alert Set On: <Text style={styles.text_alertTime}>{item?.set_alert_time}</Text>
           </Text>
-          <Text style={{color: COLORS.Black, fontSize: normalizeFont(12), fontWeight: 'bold'}}>
-            Alert Triggered On: {item?.triggered_alert_time}
+          <Text style={styles.text_AlertSet}>
+            Alert Triggered On:
+            <Text style={styles.text_alertTime}> {item?.triggered_alert_time}</Text>
           </Text>
         </View>
       </>
@@ -277,30 +221,25 @@ const AlertScreen = ({navigation}) => {
 
   const renderEmpty = () => {
     return (
-      <View style={{flex: 1}}>
-        <View style={{alignItems: 'center', justifyContent: 'center', flex: 1}}>
-          <Text style={{color: COLORS.Black}}>No Alerts...</Text>
+      <View style={styles.flex}>
+        <View style={styles.emptyView}>
+          <Text style={{color: COLORS.Black}}>{CONSTANT_TEXT.NO_ALERT}</Text>
         </View>
       </View>
     );
   };
   const renderFooter = () => {
-    return <View style={{flex: 1}}>{moreLoading && <ActivityIndicator />}</View>;
+    return <View style={styles.flex}>{moreLoading && <ActivityIndicator />}</View>;
   };
   return (
-    <SafeAreaView style={{flex: 1, backgroundColor: COLORS.SecondaryGreen}}>
+    <SafeAreaView style={styles.container}>
       <StatusBar backgroundColor="white" barStyle="dark-content" />
       {isLoading ? (
-        <View
-          style={{
-            height: '100%',
-            justifyContent: 'center',
-            alignItems: 'center',
-          }}>
+        <View style={styles.loader_Container}>
           <ActivityIndicator size={CONSTANT_TEXT.LARGE} color="blue" />
         </View>
       ) : (
-        <View style={{marginHorizontal: 30, backgroundColor: COLORS.SecondaryGreen, flex: 1}}>
+        <View style={styles.list_Container}>
           <FlatList
             showsHorizontalScrollIndicator={false}
             data={alertData}

@@ -43,14 +43,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     flexDirection: 'row',
     borderTopLeftRadius: 10,
-    elevation: 5,
-    shadowColor: '#2B3F28',
-    shadowOffset: {
-      width: 0,
-      height: 0,
-    },
-    shadowOpacity: 0.18,
-    shadowRadius: 10.60937,
+    // elevation: 5,
+    // shadowColor: '#2B3F28',
+    // shadowOffset: {
+    //   width: 0,
+    //   height: 0,
+    // },
+    // shadowOpacity: 0.18,
+    // shadowRadius: 10.60937,
     borderRadius: 4,
     borderWidth: 1,
     borderColor: '#F0F0F0',
@@ -72,20 +72,20 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     marginTop: scaleHeight(8),
     backgroundColor: COLORS.PrimaryWhite,
-    ...Platform.select({
-      ios: {
-        shadowColor: 'rgba(43, 63, 40, 0.18)',
-        shadowOffset: {
-          width: 0,
-          height: 0,
-        },
-        shadowOpacity: 1,
-        shadowRadius: 10.60937 / 2, // Convert the spread to radius
-      },
-      android: {
-        elevation: 5, // Adjust the elevation value based on the shadow effect you want
-      },
-    }),
+    // ...Platform.select({
+    //   ios: {
+    //     shadowColor: 'rgba(43, 63, 40, 0.18)',
+    //     shadowOffset: {
+    //       width: 0,
+    //       height: 0,
+    //     },
+    //     shadowOpacity: 1,
+    //     shadowRadius: 10.60937 / 2, // Convert the spread to radius
+    //   },
+    //   android: {
+    //     elevation: 5, // Adjust the elevation value based on the shadow effect you want
+    //   },
+    // }),
     borderRadius: 4,
   },
   text: {
@@ -108,7 +108,7 @@ const styles = StyleSheet.create({
   },
   dataWrapper: {
     // marginTop: -1
-    marginTop: scaleHeight(12),
+    marginTop: scaleHeight(10),
     marginBottom: scaleHeight(20),
   },
   mainScroll: {

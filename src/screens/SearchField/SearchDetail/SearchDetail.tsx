@@ -146,14 +146,13 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
   const HeaderCard = ({item}) => {
     return (
       <View>
-        <Text style={{color: '#438883', fontSize: 26, fontWeight: '700', letterSpacing: -0.508}}>
+        <Text style={{color: '#438883', fontSize: 26, fontWeight: '700', letterSpacing: -0.508,}}>
           {item?.symbol}
         </Text>
-        <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
-          <View style={{width: '50%'}}>
+        <View style={{flexDirection: 'row', justifyContent: 'space-between',marginTop:12}}>
+          <View style={{width: '60%'}}>
             <View
               style={{
-                // backgroundColor: 'red',
                 flexDirection: 'row',
                 justifyContent: 'space-between',
                 alignItems: 'center',
@@ -165,7 +164,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
                       stockDetail?.recommended?.recommendation_signal === 'Buy'
                         ? COLORS.Binance_green
                         : COLORS.Binance_red,
-                    fontSize: 10,
+                    fontSize: 11,
                     fontWeight: '600',
                     letterSpacing: -0.191,
                   }}>
@@ -175,7 +174,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
                 <Text
                   style={{
                     color: '#414141',
-                    fontSize: 10,
+                    fontSize: 11,
                     fontWeight: '600',
                     letterSpacing: -0.191,
                   }}>
@@ -188,7 +187,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
                     stockDetail?.recommended?.recommendation_signal === 'Buy'
                       ? COLORS.Binance_green
                       : COLORS.Binance_red,
-                  fontSize: 14,
+                  fontSize: 16,
                   fontWeight: '700',
                   letterSpacing: -0.269,
                 }}>
@@ -202,11 +201,17 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
                 alignItems: 'center',
                 marginTop: 4,
               }}>
-              <Text style={{color: '#414141', fontSize: 10, fontWeight: 300}}>
+              <Text style={{color: '#414141', fontSize: 11, fontWeight: 300}}>
                 High/Low made after{'\n'}our recommendation
               </Text>
               <Text
-                style={{color: '#3BAF88', fontSize: 14, fontWeight: '700', letterSpacing: -0.269}}>
+                style={{
+                  color: '#3BAF88',
+                  fontSize: 16,
+                  fontWeight: '700',
+                  letterSpacing: -0.269,
+                  textAlign: 'right',
+                }}>
                 {stockDetail?.recommended?.low || stockDetail?.recommended?.high}
               </Text>
             </View>
@@ -218,7 +223,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
                 marginTop: 4,
               }}>
               <Text
-                style={{color: '#414141', fontSize: 10, fontWeight: '600', letterSpacing: -0.191}}>
+                style={{color: '#414141', fontSize: 11, fontWeight: '600', letterSpacing: -0.191}}>
                 GAIN / SAVE
               </Text>
               <View style={{flexDirection: 'row', alignItems: 'center'}}>
@@ -235,7 +240,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
                 <Text
                   style={{
                     color: '#339502',
-                    fontSize: 14,
+                    fontSize: 16,
                     fontWeight: '700',
                     letterSpacing: -0.269,
                   }}>
@@ -244,8 +249,8 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
               </View>
             </View>
           </View>
-          {/* this is for box */}
-          <View style={{width: '50%', alignItems: 'flex-end'}}>
+          {/* this is for Alert box */}
+          <View style={{width: '30%', alignItems: 'flex-end'}}>
             <View style={{flexDirection: 'row'}}>
               <TouchableWithoutFeedback
                 style={{}}
@@ -253,7 +258,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
                 <Image ///chart Icon
                   alt=""
                   resizeMode="contain"
-                  style={[{marginHorizontal: 5, width: 45, height: 45}]}
+                  style={[{width: 34, height: 34}]}
                   source={IMAGES.Chart_icon}
                 />
               </TouchableWithoutFeedback>
@@ -263,19 +268,19 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
                 <Image
                   alt=""
                   resizeMode="contain"
-                  style={[{width: 45, height: 45}]}
+                  style={[{width: 34, height: 34,marginLeft:10}]}
                   source={IMAGES.Addalert}
                 />
               </TouchableOpacity>
             </View>
             {showAlertIcon && (
-              <View style={{flexDirection: 'row'}}>
+              <View style={{flexDirection: 'row',marginTop:5}}>
                 <TouchableOpacity // bell icon of alert no use
                   onPress={() => handleAlertEdit()}>
                   <Image
                     alt=""
                     resizeMode="contain"
-                    style={[{marginHorizontal: 5, width: 45, height: 45}]}
+                    style={[{width: 34, height: 34}]}
                     source={IMAGES.Edit_Notification}
                   />
                 </TouchableOpacity>
@@ -283,7 +288,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
                   <Image
                     alt=""
                     resizeMode="contain"
-                    style={[{width: 45, height: 45}]}
+                    style={[{width: 34, height: 34,marginLeft:10}]}
                     source={IMAGES.Kill_Notification}
                   />
                 </TouchableOpacity>
@@ -291,22 +296,48 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
             )}
           </View>
         </View>
-        <View style={{flexDirection: 'row', width: '70%', marginTop: 15, alignItems: 'center'}}>
+        {/* backend testing */}
+        <Text
+          style={{
+            color: '#438883',
+            fontSize: 13,
+            fontWeight: '700',
+            letterSpacing: -0.254,
+            marginTop: 16,            
+          }}>
+          Backend Testing
+        </Text>
+        <View
+          style={{
+            flexDirection: 'row',
+            width: '90%',
+            alignItems:'center',
+            marginTop:6
+          }}>
           <TouchableWithoutFeedback onPress={handleOnPressStartDate}>
             <Image
               alt=""
               resizeMode="contain"
-              style={[{width: 45, height: 45}]}
+              style={[{width: 34, height: 34}]}
               source={IMAGES.calendar}
             />
           </TouchableWithoutFeedback>
-          <Text style={{color: '#666', fontSize: 8, fontWeight: '300', letterSpacing: -0.16}}>
+          <Text
+            style={{
+              color: '#454545',
+              fontSize: 11,
+              fontWeight: '400',
+              letterSpacing: -0.2,
+              alignSelf: 'center',
+              marginLeft:14
+            }}>
             You can do backtesting of this stock by selecting date. It will show you the previous
             recommendation of this app. It will help you to build trust on recommendations.
           </Text>
         </View>
-        <View style={{flexDirection: 'row', alignItems: 'center'}}>
-          <Text style={{color: '#666', fontSize: 8, fontStyle: 'italic'}}>
+        {/* Our Recommendation On or Before */}
+        <View style={{flexDirection: 'row', alignItems: 'center',marginTop:20,}}>
+          <Text style={{color: '#666', fontSize: 9, fontStyle: 'italic'}}>
             Our Recommendation On or Before{'   '}
           </Text>
           <Text
@@ -316,19 +347,19 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
               fontStyle: 'normal',
               fontWeight: '500',
               letterSpacing: -0.16,
-
               borderColor: '#339502',
-              borderWidth: 1,
+              borderWidth: 1, 
               padding: 1,
             }}>
             {formatDate(selectedStartDate)}
           </Text>
-          <Text style={{color: '#666', fontSize: 8, fontStyle: 'italic'}}>
+          <Text style={{color: '#666', fontSize: 9, fontStyle: 'italic'}}>
             {' '}
             {isSearchDetailSuccess?.response?.recommendation?.recommendation_signal}
           </Text>
         </View>
-        <View style={{flexDirection: 'row', alignItems: 'center', marginTop: 8}}>
+        {/* We're recommending */}
+        <View style={{flexDirection: 'row', alignItems: 'center', marginTop: 8,marginBottom:10}}>
           <Text style={{color: '#666', fontSize: 8, fontStyle: 'italic'}}>
             We're recommending{' '}
             {isSearchDetailSuccess?.response?.recommendation?.recommendation_signal} Signal since:{' '}
@@ -444,7 +475,6 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
           flexDirection: 'row',
           alignItems: 'center',
           flex: 1,
-          // backgroundColor: 'red',
         }}>
         <Pressable onPress={() => navigation.goBack()}>
           <Image source={IMAGES.Back_Icon} style={{height: 30, width: 30}} />
@@ -469,7 +499,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
         <View
           style={{
             flex: 1,
-            backgroundColor: '#F4F9F5',
+            backgroundColor: '#F4F9F5',//
             borderTopLeftRadius: 30,
             borderTopRightRadius: 30,
             marginTop: 30,

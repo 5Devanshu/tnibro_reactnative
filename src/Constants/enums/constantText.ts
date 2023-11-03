@@ -46,5 +46,9 @@ export enum CONSTANT_TEXT {
   CREATE_NEW = 'Create New',
   REMOVE_FROM_WATCHLIST = 'Remove from Watchlist',
   REMOVE = 'Remove',
-  
+  ALERTS = 'Alerts',
+  NO_ALERT = 'No Alerts...',
+  GET_CODE = 'Get Code',
+  VERIFY_YOUR_OTP = 'Verify your OTP',
+  ENTER_OTP = 'Enter OTP',
 }

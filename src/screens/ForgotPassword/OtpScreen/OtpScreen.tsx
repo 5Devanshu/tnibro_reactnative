@@ -7,9 +7,12 @@ import {
   KeyboardAvoidingView,
   Image,
   ScrollView,
+  Platform,
 } from 'react-native';
-import OTPInputView from '@twotalltotems/react-native-otp-input';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
+import {CONSTANT_TEXT} from '../../../Constants/enums/constantText';
+import {normalizeFont, scaleHeight, scaleWidth} from '../../../Constants/enums/Dimensions';
+import OTPInputView from '@twotalltotems/react-native-otp-input';
 import {useDispatch, useSelector} from 'react-redux';
 import {postVerifyOtp} from '../../../apis/Onboarding/forgotPasswordSlice';
 
@@ -19,10 +22,11 @@ interface ForgotOTPProps {
 }
 
 const ForgotOtpScreen: React.FC<ForgotOTPProps> = ({navigation, route}) => {
+  
   let timeout = null;
   const {email} = route.params;
   const [errorMessage, setErrorMessage] = useState('');
-  const fogotpasswordData = useSelector(state => state.forgotPassword);
+  const fogotpasswordData = useSelector((state: any) => state.forgotPassword);
   const {ispostVerifyOtpSuccess, ispostVerifyOtpError} = fogotpasswordData;
   const dispatch = useDispatch();
   const [otpCode, setOtpCode] = useState('');
@@ -57,43 +61,40 @@ const ForgotOtpScreen: React.FC<ForgotOTPProps> = ({navigation, route}) => {
   }, [ispostVerifyOtpSuccess]);
 
   return (
-    <ScrollView style={{backgroundColor: '#fff', flex: 1}}>
+    <ScrollView style={styles.container}>
       <KeyboardAvoidingView behavior="position" style={styles.mainCon}>
-        <View style={{padding: 20, marginTop: 20}}>
-          <Pressable onPress={() => navigation.goBack(null)}>
-            <Image source={IMAGES.Back_Arrow} style={{height: 30, width: 30}} />
+        <View style={styles.backButton_containe}>
+          <Pressable onPress={() => navigation.goBack()} hitSlop={styles.hitslop}>
+            <Image source={IMAGES.Back_Icon} style={styles.backIcon} />
           </Pressable>
         </View>
-        <View style={{position: 'relative'}}>
-          <View style={styles.loginIcon}>
-            <Image source={IMAGES.Forgot_Image} style={{height: 320, width: 320}} />
+
+        <View style={styles.content}>
+          <Text style={styles.headline}>{CONSTANT_TEXT.VERIFY_YOUR_OTP}</Text>
+          <Text style={styles.title}>
+            A 6 digit OTP code has been sent to {email} enter the code to continue.{' '}
+          </Text>
+          <Text style={styles.label}>{CONSTANT_TEXT.ENTER_OTP}</Text>
+          <View style={{alignItems: 'center'}}>
+            <OTPInputView
+              style={styles.otpInput}
+              pinCount={6}
+              autoFocusOnLoad={false}
+              codeInputFieldStyle={styles.codeinputfield}
+              onCodeFilled={handleCodeFill}
+            />
           </View>
-          <View style={styles.container}>
-            <View style={styles.loginLblCon}>
-              <Text style={styles.loginLbl}>Enter OTP?</Text>
-            </View>
-            <View style={styles.forgotDes}>
-              <Text style={styles.forgotDesLbl}>An 6 digit code has been sent to</Text>
-              <Text style={styles.forgotDesLbl}>{email}</Text>
-            </View>
-            <View style={styles.formCon}>
-              <OTPInputView
-                style={{width: '80%', height: 70}} //widdth: '100%', height: 200, paddingHorizontal: 30
-                pinCount={6}
-                autoFocusOnLoad={false}
-                codeInputFieldStyle={{color: '#000'}}
-                onCodeFilled={handleCodeFill}
-              />
-              {/* show error */}
-              <View style={styles.error_style}>
-                {ispostVerifyOtpError ? (
-                  <Text style={styles.danger}>{ispostVerifyOtpError?.response}</Text>
-                ) : null}
-              </View>
-              <Pressable onPress={handleVerifyOtp}>
-                <Text style={styles.registerLbl}>submit</Text>
-              </Pressable>
-            </View>
+          {/* show error */}
+          <View>
+            {ispostVerifyOtpError ? (
+              <Text style={styles.danger}>{ispostVerifyOtpError?.response}</Text>
+            ) : null}
+          </View>
+
+          <View style={{marginTop: 44}}>
+            <Pressable style={styles.VerifyBtn} onPress={handleVerifyOtp}>
+              <Text style={styles.VerifyBtnLbl}>{CONSTANT_TEXT.VERIFY}</Text>
+            </Pressable>
           </View>
         </View>
       </KeyboardAvoidingView>
@@ -102,43 +103,73 @@ const ForgotOtpScreen: React.FC<ForgotOTPProps> = ({navigation, route}) => {
 };
 
 const styles = StyleSheet.create({
+  container: {
+    backgroundColor: '#E5FFED',
+    flex: 1,
+  },
   mainCon: {
-    backgroundColor: '#fff',
+    backgroundColor: '#E5FFED',
     flex: 1,
     marginBottom: 200,
   },
-  loginIcon: {
+  backButton_containe: {
+    marginTop: Platform.OS === 'ios' ? 60 : 30,
+    marginHorizontal: 32,
+  },
+  hitslop: {
+    top: 20,
+    bottom: 20,
+    left: 50,
+    right: 50,
+  },
+  backIcon: {
+    height: scaleHeight(30),
+    width: 30,
+  },
+  content: {
+    position: 'relative',
+    marginHorizontal: 32,
+  },
+  headline: {
+    marginTop: scaleHeight(70),
+    color: '#17181A',
+    fontSize: normalizeFont(24),
+    fontWeight: '700',
+  },
+  title: {
+    color: '#8B9199',
+    fontSize: normalizeFont(14),
+    fontWeight: '400',
+    marginTop: scaleHeight(12),
+    marginBottom: 34,
+  },
+  label: {
+    color: '#5D6166',
+    fontSize: normalizeFont(14),
+    fontWeight: '400',
+  },
+  otpInput: {
+    height: scaleHeight(70),
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  codeinputfield: {
+    color: '#5D6166',
+    fontWeight: '400',
+    fontSize: normalizeFont(24),
+    backgroundColor: '#FFFFFF',
+  },
+  VerifyBtn: {
+    backgroundColor: '#339502',
+    borderRadius: 16,
     alignSelf: 'center',
   },
-  formCon: {
-    alignItems: 'center',
-  },
-  container: {
-    paddingHorizontal: 20,
-    marginTop: 50,
-  },
-  loginLblCon: {
-    position: 'relative',
-    bottom: 40,
-  },
-  loginLbl: {
-    color: '#000',
-    fontSize: 40,
-  },
-  forgotDes: {
-    position: 'relative',
-    bottom: 35,
-  },
-  forgotDesLbl: {
-    color: '#000',
-  },
-  registerLbl: {
-    color: '#0057ff',
-    fontSize: 20,
-    fontWeight: '300',
-  },
-  error_style: {
-    height: 50,
+  VerifyBtnLbl: {
+    textAlign: 'center',
+    fontSize: normalizeFont(16),
+    color: '#fff',
+    paddingVertical: 20,
+    paddingHorizontal: 78,
   },
   danger: {
     color: 'red',

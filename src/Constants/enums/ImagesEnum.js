@@ -55,7 +55,7 @@ const IMAGES = {
   calendar: require('../../assets/images/calendar.png'),
   watcListBackground: require('../../assets/images/watcListBackground.png'),
   GoNext: require('../../assets/images/GoNext.png'),//nouse
-  deletW: require('../../assets/images/deletW.png'), //nouse
+  PlusSymbol: require('../../assets/images/PlusSymbol.png'),
   EditA: require('../../assets/images/EditA.png'),//nouse
   BlurBackground: require('../../assets/images/BlurBackground.png'),
   Addalert: require('../../assets/images/Addalert.png'),

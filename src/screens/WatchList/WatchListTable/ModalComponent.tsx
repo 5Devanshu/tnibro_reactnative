@@ -1,24 +1,27 @@
 import React, {useEffect, useState} from 'react';
 import {
-  getWatchlistTable,
-  symboleAddedWatchList,
-  deleteSymbol,
-} from '../../../apis/Onboarding/watchlistSlice';
-import IMAGES from '../../../Constants/enums/ImagesEnum';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import {Image} from 'react-native';
-import {
   View,
-  Modal,
   TouchableOpacity,
   Text,
   FlatList,
   StyleSheet,
   KeyboardAvoidingView,
   TextInput,
+  Image,
+  Platform,
+  Keyboard,
 } from 'react-native';
-import {useDispatch, useSelector} from 'react-redux';
+import IMAGES from '../../../Constants/enums/ImagesEnum';
 import {COLORS} from '../../../Constants/enums/colorsEnum';
+import {normalizeFont, scaleHeight, scaleWidth} from '../../../Constants/enums/Dimensions';
+import Modal from 'react-native-modal';
+import {useDispatch, useSelector} from 'react-redux';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import {
+  getWatchlistTable,
+  symboleAddedWatchList,
+  deleteSymbol,
+} from '../../../apis/Onboarding/watchlistSlice';
 import {postSearchDetail} from '../../../apis/Onboarding/SearchSlice';
 
 const ModalComponent = (props: any) => {
@@ -92,19 +95,26 @@ const ModalComponent = (props: any) => {
   };
   const handleDeleteSymbol = async (item: string) => {
     ///delete symbol function
-    /// dispatch the delete symbol api ... when we add any sumbol
+    /// dispatch the delete symbol api ... when we remove any symbol
     const userid = await AsyncStorage.getItem('userId');
     dispatch(deleteSymbol({userid: userid, symbol: item, watchlist_id: watchlistid}));
   };
 
+  // const isAddedSymbol = (symbol: string) => {
+  //   const alertIndex = isWatchlistTableSuccess.map(item => item.symbol).includes(symbol);
+  //   return alertIndex;
+  // };
   const isAddedSymbol = (symbol: string) => {
-    const alertIndex = isWatchlistTableSuccess.map(item => item.symbol).includes(symbol);
-    return alertIndex;
+    const alertIndex = isWatchlistTableSuccess.findIndex((item: any) => item?.symbol === symbol);
+    if (alertIndex > -1) {
+      return true;
+    }
+    return false;
   };
   const RenderItem = React.memo((props: any) => {
-    const {item} = props;
+    const {item, index} = props;
     return (
-      <View style={styles.container}>
+      <View style={{backgroundColor: index % 2 === 0 ? '#F9F9F9' : '#FFFFFF'}}>
         <TouchableOpacity
           style={styles.itemContainer}
           onPress={() => {
@@ -128,10 +138,7 @@ const ModalComponent = (props: any) => {
               onPress={() => {
                 handleDeleteSymbol(item?.name); ////delete symbol
               }}>
-              <Image
-                style={[styles.icon, {tintColor: COLORS.Binance_green}]}
-                source={IMAGES.Tick_icon}
-              />
+              <Image style={styles.icon} source={IMAGES.Tick_icon} />
             </TouchableOpacity>
           )}
         </TouchableOpacity>
@@ -139,128 +146,146 @@ const ModalComponent = (props: any) => {
     );
   });
   return (
-    <Modal animationType="slide" transparent visible={visible} onRequestClose={() => onClose()}>
-      <View style={styles.modalContainer}>
-        <KeyboardAvoidingView
-          behavior="padding"
-          style={{
-            backgroundColor: 'transparent',
-            height: '95%',
-            borderTopLeftRadius: 20,
-            borderTopRightRadius: 20,
-          }}>
-          <View style={styles.modalContent}>
-            <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
-              <View style={styles.searchcontainer}>
-                <Image
-                  alt=""
-                  resizeMode="contain"
-                  style={{height: 20, width: 20, marginRight: 8}}
-                  source={IMAGES.SearchIcon}
-                />
-                <TextInput
-                  style={styles.searchInput}
-                  placeholder="Search..."
-                  onChangeText={text => setSearchQuery(text)}
-                  value={searchQuery}
-                  placeholderTextColor={'#fff'}
-                />
-              </View>
-              <TouchableOpacity onPress={() => onClose()} style={styles.closeButton}>
-                <Text style={styles.closeButtonText}>Close</Text>
-              </TouchableOpacity>
-            </View>
-            <FlatList
-              data={data}
-              renderItem={({item}) => <RenderItem item={item} />}
-              keyExtractor={(item, index) => index.toString()}
-              ItemSeparatorComponent={() => <View style={styles.separator} />}
+    <Modal
+      isVisible={visible}
+      onBackButtonPress={() => onClose()}
+      onSwipeComplete={() => onClose()}
+      onBackdropPress={() => onClose()}
+      style={styles.bottomModal}
+      propagateSwipe={true}
+      animationIn="slideInUp"
+      animationOut="slideOutDown"
+      backdropTransitionOutTiming={0}
+      animationInTiming={400}
+      animationOutTiming={400}
+      swipeDirection="down"
+      backdropOpacity={Platform.OS === 'android' ? 0.05 : 0.15}>
+      <KeyboardAvoidingView
+        enabled
+        behavior={Platform.OS === 'android' ? undefined : 'padding'}
+        style={styles.KeyboardAvoidingViewStyle}>
+        <TouchableOpacity
+          hitSlop={styles.hitslop}
+          onPress={() => {
+            Keyboard.dismiss();
+            onClose();
+          }}
+          style={styles.modalClose}
+        />
+
+        <View style={styles.modalContent}>
+          <View style={styles.searchBox}>
+            <Image
+              alt=""
+              resizeMode="contain"
+              style={styles.searchIcon}
+              source={IMAGES.SearchIcon}
+            />
+            <TextInput
+              style={[
+                styles.searchInput,
+                {fontSize: searchQuery ? normalizeFont(12) : normalizeFont(10)},
+              ]}
+              onChangeText={text => setSearchQuery(text)}
+              value={searchQuery}
+              placeholder="Search any stock,MF(E.g:AXIS BANK)"
+              placeholderTextColor="gray"
+              keyboardType="default"
             />
           </View>
-        </KeyboardAvoidingView>
-      </View>
+
+          <FlatList
+            style={styles.listContainer}
+            data={data}
+            renderItem={({item, index}) => <RenderItem item={item} index={index} />}
+            keyExtractor={(item, index) => index.toString()}
+          />
+        </View>
+      </KeyboardAvoidingView>
     </Modal>
   );
 };
 
 const styles = StyleSheet.create({
-  modalContainer: {
-    flex: 1,
+  KeyboardAvoidingViewStyle: {
+    backgroundColor: '#F2F2F2',
+    height: '90%',
+    borderTopLeftRadius: 24,
+    borderTopRightRadius: 24,
+    position: 'absolute',
+    bottom: 0,
+    width: '100%',
+    paddingBottom: scaleHeight(45),
+    paddingHorizontal: scaleWidth(35),
+  },
+  hitslop: {
+    top: 20,
+    bottom: 20,
+    left: 20,
+    right: 20,
+  },
+  modalClose: {
+    height: scaleHeight(4),
+    width: scaleWidth(20),
+    alignSelf: 'center',
+    marginTop: scaleHeight(15),
+    backgroundColor: COLORS.gray,
+    borderRadius: 4,
+  },
+  searchIcon: {
+    height: 15,
+    width: 15,
+    marginRight: 16,
+    tintColor: '#6D7985',
+  },
+  bottomModal: {
+    height: 200,
     justifyContent: 'flex-end',
-    // alignItems: 'center',
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    marginHorizontal: 0,
+    marginBottom: 0,
   },
   modalContent: {
-    backgroundColor: '#fff',
-    padding: 20,
-    marginHorizontal: 10,
-    borderRadius: 10,
+    backgroundColor: '#F2F2F2',
     height: '100%',
   },
-  closeButton: {
-    alignSelf: 'center',
-  },
-  closeButtonText: {
-    color: 'blue',
-    fontSize: 16,
-    fontWeight: 'bold',
-  },
-  listItem: {
-    color: '#000',
-    paddingVertical: 8,
-    paddingHorizontal: 10,
-    borderBottomWidth: 1,
-    borderBottomColor: '#ccc',
-  },
-  searchcontainer: {
+  searchBox: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'lightgray',
-    borderRadius: 30,
-    flex: 1,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 8,
+    paddingHorizontal: 8,
+    marginTop: 26,
+    paddingVertical: Platform.OS === 'ios' ? 12 : 0,
+    borderWidth: 0.1,
+    borderColor: '#E5E6ED',
   },
   searchInput: {
-    color: 'black',
-    backgroundColor: 'lightgray',
-    padding: 8,
     flex: 1,
-    fontSize: 14,
-    borderRadius: 30,
-  },
-  separator: {
-    height: 1,
-    backgroundColor: '#ccc',
-  },
-  container: {
-    paddingHorizontal: 10,
-    backgroundColor: '#f9f9f9',
-    borderRadius: 10,
-    marginBottom: 10,
-    elevation: 5,
-    shadowColor: '#000',
-    shadowOffset: {width: 0, height: 2},
-    shadowOpacity: 0.25,
-    shadowRadius: 3.84,
+    fontSize: 16,
+    color: 'black',
   },
   itemContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingVertical: 15,
+    paddingVertical: 11,
   },
   itemName: {
-    fontSize: 16,
-    fontWeight: 'bold',
-    color: '#333',
+    fontSize: normalizeFont(15),
+    fontWeight: '500',
+    color: '#333333',
+    lineHeight: 28.717,
+    marginLeft: 24,
   },
   iconContainer: {
-    backgroundColor: '#ddd',
-    borderRadius: 20,
-    padding: 10,
+    marginRight: 24,
   },
   icon: {
-    height: 20,
-    width: 20,
+    height: 32,
+    width: 32,
+  },
+  listContainer: {
+    borderRadius: 16,
+    marginTop: 27,
   },
 });
 

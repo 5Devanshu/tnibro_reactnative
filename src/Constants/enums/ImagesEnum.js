@@ -54,10 +54,16 @@ const IMAGES = {
   EllipseRed: require('../../assets/images/EllipseRed.png'),
   calendar: require('../../assets/images/calendar.png'),
   watcListBackground: require('../../assets/images/watcListBackground.png'),
-  GoNext: require('../../assets/images/GoNext.png'),//nouse
+  GoNext: require('../../assets/images/GoNext.png'), //nouse
   PlusSymbol: require('../../assets/images/PlusSymbol.png'),
-  EditA: require('../../assets/images/EditA.png'),//nouse
+  EditA: require('../../assets/images/EditA.png'), //nouse
   BlurBackground: require('../../assets/images/BlurBackground.png'),
   Addalert: require('../../assets/images/Addalert.png'),
+  Referaimage: require('../../assets/images/Referaimage.png'),
+  facebook: require('../../assets/images/facebook.png'),
+  telegram: require('../../assets/images/telegram.png'),
+  whatsapp: require('../../assets/images/whatsapp.png'),
+  ArrowUP: require('../../assets/images/ArrowUP.png'),
+  ArrowDown: require('../../assets/images/ArrowDown.png'),
 };
 export default IMAGES;

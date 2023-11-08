@@ -120,12 +120,14 @@ export default function Login({navigation}) {
         requestBody = {
           phoneno: values.phoneno,
           country: countrySelected,
+          // signup referal code
         };
       } else {
         requestBody = {
           email: values.email,
           password: values.password,
           country: countrySelected,
+          //signup referal code
         };
       }
       dispatch(signUp(requestBody));

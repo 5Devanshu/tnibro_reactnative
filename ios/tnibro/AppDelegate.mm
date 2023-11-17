@@ -1,5 +1,5 @@
 #import "AppDelegate.h"
-
+#import <RNFBDynamicLinksAppDelegateInterceptor.h>
 #import <React/RCTBundleURLProvider.h>
 #import <Firebase.h>
 
@@ -8,6 +8,7 @@
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
   [FIRApp configure];
+  [RNFBDynamicLinksAppDelegateInterceptor sharedInstance];
   self.moduleName = @"tnibro";
   return [super application:application didFinishLaunchingWithOptions:launchOptions];
 }

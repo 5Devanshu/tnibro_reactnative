@@ -25,8 +25,9 @@ import DeviceInfo from 'react-native-device-info';
 import { uploadFcmToken } from '../../apis/Onboarding/authenticationSlice';
 
 let timeout = null;
-const VerificationScreen = ({navigation}) => {
+const VerificationScreen = ({navigation,route}) => {
   const dispatch = useDispatch();
+  // const { referred_by, } = route?.params;
   const authenticationData = useSelector(state => state.authentication);
   const verifyemailOtpData = useSelector(state => state.verifyemailOtp);
   const {isSignupSuccess, loader, isLoginWithEmail} = authenticationData;
@@ -48,6 +49,7 @@ const VerificationScreen = ({navigation}) => {
           verifyEmailOtp({
             otp: otpCode,
             userid: isLoginWithEmail?.response?.id.toString(),
+            //refered by send 
           }),
         );
       } else {

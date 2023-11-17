@@ -10,18 +10,13 @@ import {
   SafeAreaView,
   ScrollView,
   TouchableOpacity,
-  Linking,
   Platform,
 } from 'react-native';
 import styles from './style';
 import IMAGES from '../../Constants/enums/ImagesEnum';
-import {normalizeFont, scaleHeight, scaleWidth} from '../../Constants/enums/Dimensions';
 import Share from 'react-native-share';
-import {useSelector} from 'react-redux';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import dynamicLinks, {FirebaseDynamicLinksTypes} from '@react-native-firebase/dynamic-links';
-
-import {ReactNativeFirebase} from '@react-native-firebase/app';
 
 const ReferScreen = ({navigation}) => {
   const [referralCode, setReferralCode] = useState('');
@@ -43,27 +38,6 @@ const ReferScreen = ({navigation}) => {
     },
   ]);
 
-  const authenticationData = useSelector(state => state.authentication);
-  const {
-    isSignupSuccess,
-    isLoginWithPhoneSuccess,
-    countrySelected,
-    isOtpVerifySuccess,
-    isLoginWithEmail,
-  } = authenticationData;
-
-  // const handleSession = async () => {
-  //   let userid = await AsyncStorage.getItem('userId');
-  //   let oneSignal_userId = await AsyncStorage.getItem('oneSignal_userId');
-  //   let referralcode = await AsyncStorage.getItem('referralcode');
-  //   try {
-  //     console.log('referralcode-', referralcode);
-  //   } catch (error) {
-  //     console.log('HSERR::', error);
-  //   }
-  // };
-  // handleSession();
-
   useEffect(() => {
     const setGeneratedReferralCode = async () => {
       const generatedReferralCode = await generateReferralCode();
@@ -77,23 +51,28 @@ const ReferScreen = ({navigation}) => {
     return referralcode; // Replace with your code generation logic
   };
 
+  // Function to share the referral code and link
   const shareReferralCode = async () => {
-    const getLink = await generateLink();
-    const message = `Join our app using my referral code: ${referralCode}`;
-    const options = {
-      title: 'Share Referral Code',
-      message: message,
-      url: getLink,
-      failOnCancel: false,
-    };
+    const referralCode = await generateReferralCode();
     try {
+      const link = await generateLink();
+      const message = `Join our app using my referral code: ${referralCode}`;
+      const options = {
+        title: 'Share Referral Code',
+        message: message,
+        url: link, // Share the link with the referral code
+        failOnCancel: false,
+      };
+     
       const result = await Share.open(options);
-      console.log(`Stock Yaari Referral code shared successfully',${result}`);
+      console.log('Referral code shared successfully:', result);
     } catch (error) {
       console.error('Error sharing referral code:', error);
     }
   };
+
   const generateLink = async () => {
+    //first
     try {
       const referralCode = await AsyncStorage.getItem('referralcode');
       const Link = await dynamicLinks().buildShortLink(
@@ -103,13 +82,16 @@ const ReferScreen = ({navigation}) => {
           android: {
             packageName: 'com.tnibro',
           },
+          ios:{
+            appStoreId:'12345678',
+            bundleId:'org.reactjs.native.example.tnibro'
+          }
         },
         dynamicLinks.ShortLinkType.DEFAULT,
       );
-      console.log('LINKK', Link);
       return Link;
     } catch (error) {
-      console.log('Error', error);
+      console.log('generateLink_Error', error);
     }
   };
   const shareToWhatsApp = async () => {
@@ -121,6 +103,7 @@ const ReferScreen = ({navigation}) => {
         title: 'Share Referral Code',
         message: message,
         url: `whatsapp://send?text=${encodeURIComponent(message + ' ' + getLink)}`, // Format the URL for WhatsApp
+        //       url: getLink,
         failOnCancel: false,
       };
       const result = await Share.shareSingle(options);
@@ -128,94 +111,7 @@ const ReferScreen = ({navigation}) => {
     } catch (error) {
       console.error('Error sharing referral code:', error);
     }
-  };
-
-  ///
-  // const shareToWhatsApp = async () => {
-  //   const getLink = await generateLink();
-  //   const message = `Join our app using my referral code: ${referralCode}`;
-  //   const whatsappMessage = `${message} ${getLink}`;
-
-  //   const url = `whatsapp://send?text=${encodeURIComponent(whatsappMessage)}`;
-
-  //   Linking.canOpenURL(url)
-  //     .then((supported) => {
-  //       if (supported) {
-  //         return Linking.openURL(url);
-  //       } else {
-  //         console.log("WhatsApp is not installed on your device.");
-  //       }
-  //     })
-  //     .catch((error) => console.error('Error opening WhatsApp:', error));
-  // };
-  ////
-  // const generateLink = async () => {
-  //   try {
-  //     const referralCode = await AsyncStorage.getItem('referralcode');
-  //     const link = new DynamicLink('https://tnibro.page.link').android
-  //       .setPackageName('com.tnibro.android')
-  //       .ios.setBundleId('com.yourapp.ios')
-  //       .setDomainUriPrefix('https://yourapp.page.link')
-  //       .social.setImageUrl('https://example.com/image.png')
-  //       .analytics.setCampaign('referral')
-  //       .android.setFallbackUrl('https://play.google.com/store/apps/details?id=com.yourapp.android')
-  //       .ios.setFallbackUrl('https://apps.apple.com/app/id123456789')
-  //       .parameter('referralCode', referralCode);
-  //     const dynamicLink = await Firebase.dynamicLinks().buildShortLink(
-  //       ShortDynamicLinkType.UNGUESSABLE,
-  //       link,
-  //     );
-  //     console.log('Generated Dynamic Link: ', dynamicLink);
-  //     return dynamicLink;
-  //   } catch (error) {
-  //     console.log('Error generating dynamic link: ', error);
-  //     return null;
-  //   }
-  // };
-
-  // const shareToWhatsApp = async () => { /// share whatsapp
-  //   const getLink = await generateLink();
-  //   const shareMessage = 'Download our app with referral code: your-referral-code'; // Replace with your referral code
-
-  //   try {
-  //     const shareOptions = {
-  //       social: Share.Social.WHATSAPP,
-  //       url: getLink,
-  //       message: shareMessage,
-  //     };
-  //     await Share.shareSingle(shareOptions);
-  //   } catch (error) {
-  //     console.error('WHATSAPP_ERRORR', error);
-  //   }
-  // };
-
-  // const shareToWhatsApp = async () => {
-  //   // const message = 'Hello, this i÷s a WhatsApp message!';
-  //   const referralCode = await AsyncStorage.getItem('referralcode');
-  //   const message = `Join our app using my referral code: ${referralCode}`;
-  //   const whatsappURL = `whatsapp://send?text=${encodeURIComponent(message)}`;
-  //   const getLink = await generateLink();
-
-  //   const options = {
-  //     title: 'Share Referral Code',
-  //     message: message,
-  //     url: getLink,
-  //     failOnCancel: false,
-  //   };
-
-  //   try {
-  //     // Check if WhatsApp is installed on the device
-  //     const isWhatsAppInstalled = await Linking.canOpenURL(whatsappURL);
-  //     if (isWhatsAppInstalled) {
-  //       await Share.open(options);
-  //     } else {
-  //       const playStoreLink = 'https://play.google.com/store/apps/details?id=com.whatsapp';
-  //       Linking.openURL(playStoreLink);
-  //     }
-  //   } catch (error) {
-  //     console.error('Error sharing referral code:', error);
-  //   }
-  // };
+  };  
 
   const shareToFacebook = async () => {
     const shareMessage = 'Download our app with referral code: your-referral-code'; // Replace with your referral code

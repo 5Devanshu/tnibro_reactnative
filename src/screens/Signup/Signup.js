@@ -34,8 +34,10 @@ const indianUser = {
 
 let signupTimeout = null;
 
-export default function Login({navigation}) {
+export default function Login({navigation,route}) {
   const {height} = Dimensions.get('window');
+  const { referred_by, } = route?.params;
+  
   const authenticationData = useSelector(state => state.authentication);
   const {countrySelected, isSignupSuccess, loader, isSignupError, isAccessToken} =
     authenticationData;
@@ -92,12 +94,12 @@ export default function Login({navigation}) {
   useEffect(() => {
     if (isSignupSuccess) {
       if (countrySelected === 'India') {
-        navigation.navigate('OtpVerify');
+        navigation.navigate('OtpVerify', {referred_by: referred_by});
       } else if (countrySelected !== 'India') {
         if (isSignupSuccess?.response?.email_verified === true) {
           navigation.navigate('Home');
         } else if (isSignupSuccess?.response?.email_verified === false) {
-          navigation.navigate('VerificationScreen');
+          navigation.navigate('VerificationScreen', {referred_by: referred_by});
         }
       }
     }

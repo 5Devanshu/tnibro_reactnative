@@ -22,8 +22,9 @@ import IMAGES from '../../Constants/enums/ImagesEnum';
 import DeviceInfo from 'react-native-device-info';
 
 let timeout =  null
-export default function Otp({navigation}) {
+export default function Otp({navigation,route}) {
   const dispatch = useDispatch();
+  const { referred_by, } = route?.params;
   const authenticationData = useSelector(state => state.authentication);
   const {
     isSignupSuccess,
@@ -56,6 +57,7 @@ export default function Otp({navigation}) {
             otp: otpCode,
             phoneno: `91${isLoginWithPhoneSuccess?.phone}`,
             country: countrySelected,
+            referred_by:referred_by
           }),
         );
       } else {
@@ -65,6 +67,7 @@ export default function Otp({navigation}) {
             otp: otpCode,
             phoneno: `91${signupData?.phoneno}`,
             country: countrySelected,
+            referred_by:referred_by
           }),
         );
       }

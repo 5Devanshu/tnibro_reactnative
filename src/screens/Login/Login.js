@@ -23,6 +23,7 @@ import styles from './style';
 import {CONSTANT_TEXT} from '../../Constants/enums/constantText';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import DeviceInfo from 'react-native-device-info';
+import dynamicLinks from '@react-native-firebase/dynamic-links';
 
 const abroadUser = {
   email: '',
@@ -42,6 +43,7 @@ export default function Login({navigation}) {
     getDeviceName: '',
     getDeviceType: '',
   });
+  const [referralCode, setReferralCode] = useState(null);
   const authenticationData = useSelector(state => state.authentication);
   const {
     countrySelected,
@@ -66,7 +68,7 @@ export default function Login({navigation}) {
 
   useEffect(() => {
     if (isLoginWithPhoneSuccess?.Details) {
-      navigation.navigate('OtpVerify');
+      navigation.navigate('OtpVerify', {referred_by: referralCode});
     }
   }, [isLoginWithPhoneSuccess]);
 
@@ -74,7 +76,7 @@ export default function Login({navigation}) {
     try {
       await AsyncStorage.setItem('accessToken', isAccessToken);
       if (countrySelected !== 'India') {
-        if (isLoginWithEmail?.response?.email_verified === true){
+        if (isLoginWithEmail?.response?.email_verified === true) {
           clearTimeout(loginTimeout);
           loginTimeout = setTimeout(() => {
             navigation.push('Home');
@@ -83,7 +85,7 @@ export default function Login({navigation}) {
           isSignupSuccess?.response?.email_verified === false ||
           isLoginWithEmail?.response?.email_verified === false
         ) {
-          navigation.navigate('VerificationScreen');
+          navigation.navigate('VerificationScreen', {referred_by: referralCode}); //send refered by
         }
       }
     } catch (error) {
@@ -137,6 +139,7 @@ export default function Login({navigation}) {
       let requestBody = {
         phoneno: values.phone,
         country: countrySelected,
+        referred_by: referralCode,
       };
       dispatch(loginWithPhone(requestBody));
     } else {
@@ -144,6 +147,7 @@ export default function Login({navigation}) {
         email: values.email,
         password: values.password,
         country: countrySelected,
+        referred_by: referralCode,
       };
       dispatch(login(requestBody));
     }
@@ -165,6 +169,45 @@ export default function Login({navigation}) {
     navigation.goBack();
   };
 
+  useEffect(() => {
+    dynamicLinks()
+      .getInitialLink()
+      .then(link => {
+        console.log('Background_Link Handling', link);
+      })
+      .catch(error => {
+        console.log('errorr:', error);
+      });
+  }, []);
+  const HandleDeepLinking = () => {
+    console.log('HandleDeepLinking_LOGIN');
+    const handleLink = async link => {
+      try {
+        console.log('Received link:', link);
+        if (link.url) {
+          let referralCodee = link;
+          let Id = link.url.split('mVFa').pop();
+          console.log('ID_LINK_LOGIN:', link);
+          console.log('Id:', Id);
+          setReferralCode(Id);
+        }
+      } catch (error) {
+        console.log('Error handling deep link:', error);
+      }
+    };
+
+    useEffect(() => {
+      const unsubscribe = dynamicLinks().onLink(handleLink);
+      return () => {
+        console.log('Unsubscribed from dynamic links');
+        unsubscribe;
+      };
+    }, []);
+    return null;
+  };
+  // useEffect(() => {
+  //   HandleDeepLinking()
+  // },[]);
   return (
     <KeyboardAvoidingView
       style={styles.keyboardAvoidingView}
@@ -173,6 +216,7 @@ export default function Login({navigation}) {
       keyboardVerticalOffset={Platform.OS === 'ios' ? (height * 1) / 100 : 30}>
       <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
         <View style={[styles.container, {marginTop: Platform.OS === 'ios' ? 40 : 0}]}>
+          <HandleDeepLinking />
           <ImageBackground
             source={IMAGES.Tnibro_Back_Light}
             resizeMode="stretch"
@@ -261,7 +305,7 @@ export default function Login({navigation}) {
                   </View>
                   <TouchableOpacity
                     onPress={() => {
-                      navigation.navigate('Signup');
+                      navigation.navigate('Signup', {referred_by: referralCode});
                     }}
                     style={{marginTop: 'auto'}}>
                     <Text style={styles.formFooter}>

@@ -124,7 +124,7 @@ const styles = StyleSheet.create({
   sortIcon: {
     height: 30,
     width: 30,
-    tintColor: 'green',
+    // tintColor: 'green',
   },
   closeContainer: {
     position: 'absolute',

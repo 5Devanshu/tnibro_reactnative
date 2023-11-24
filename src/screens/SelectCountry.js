@@ -33,8 +33,8 @@ export default function SelectCountry({navigation}) {
     }
   };
   useEffect(() => {
-    // OneSignal.setAppId('3a7e2c4a-c9e1-4eb1-9257-cbd1130f4c49'); //production
-    OneSignal.setAppId('87badf4c-4538-49b8-884c-aa6ee6809b62'); ///staging
+    OneSignal.setAppId('3a7e2c4a-c9e1-4eb1-9257-cbd1130f4c49'); //production
+    // OneSignal.setAppId('87badf4c-4538-49b8-884c-aa6ee6809b62'); ///staging
 
     OneSignal.promptForPushNotificationsWithUserResponse();
 

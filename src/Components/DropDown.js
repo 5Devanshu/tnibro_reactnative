@@ -40,6 +40,7 @@ const Dropdown = ({data, onSelect}) => {
         <Text style={styles.country}>{item.country}</Text>
         <Flag code={item?.iso} size={32} />
       </View>
+      <Text style={[styles.country,{marginTop:10}]}>More to come</Text>
     </TouchableOpacity>
   );
 
@@ -95,7 +96,8 @@ const styles = StyleSheet.create({
     position: 'absolute',
     backgroundColor: '#fff',
     width: Dimensions.get('window').width - 40,
-    height: '55%',
+    // height: '55%',
+    height: '10%',
     marginHorizontal: 20,
     shadowColor: '#000000',
     shadowRadius: 4,

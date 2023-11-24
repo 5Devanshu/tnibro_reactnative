@@ -183,7 +183,7 @@ const Dashboard: React.FC<any> = (props: any) => {
   };
 
   const Taabs = [
-    {text: 'Options', onPress: handleButton3Press},
+    // {text: 'Options', onPress: handleButton3Press}, // 
     {text: 'Top Gainer', onPress: handleButton1Press},
     {text: 'Top savers', onPress: handleButton2Press},
   ];

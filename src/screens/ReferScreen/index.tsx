@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, {FC, useEffect, useState} from 'react';
 import {
   Text,
   View,
@@ -18,7 +18,10 @@ import Share from 'react-native-share';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import dynamicLinks, {FirebaseDynamicLinksTypes} from '@react-native-firebase/dynamic-links';
 
-const ReferScreen = ({navigation}) => {
+interface ReferScreenProps {
+  navigation: any;
+}
+const ReferScreen : FC<ReferScreenProps> = ({navigation}) => {
   const [referralCode, setReferralCode] = useState('');
   console.log('referralCode-', referralCode);
 

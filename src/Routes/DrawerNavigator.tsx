@@ -6,6 +6,7 @@ import Profile from '../screens/Profile/Profile';
 import CustomDrawerContent from '../Components/CustomDrawer';
 import CreateWatchListScreen from '../screens/WatchList/WatchListDetail/WatchListDetail';
 import ReferScreen from '../screens/ReferScreen';
+import HelpScreen from '../screens/HelpScreen';
 
 const Drawer = createDrawerNavigator();
 
@@ -22,6 +23,7 @@ export default function Home() {
         <Drawer.Screen name="Profile" component={Profile} />
         <Drawer.Screen name="WatchList" component={CreateWatchListScreen} />
         <Drawer.Screen name='Refer & Earn' component={ReferScreen}/>
+        <Drawer.Screen name='Help' component={HelpScreen}/>
       </Drawer.Navigator>
   );
 }

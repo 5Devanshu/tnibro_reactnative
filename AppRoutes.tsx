@@ -26,6 +26,9 @@ import GainerLooserScreen from './src/screens/GainerLooserScreen';
 import OptionScreen from './src/screens/OptionsScreen';
 import OptionDetailScreen from './src/screens/OptionsScreen/OptionDetail';
 import ChartScreen from './src/screens/OptionsScreen/OptionDetail/ChartScreen';
+import DeactivateScreen from './src/screens/HelpScreen/DeactivateAccount';
+import DeactiveOtpScreen from './src/screens/HelpScreen/DeactivateAccount/DeactiveOtpScreen';
+import DeactiveSubmit from './src/screens/HelpScreen/DeactivateAccount/DeactiveSubmit';
 
 const Stack = createNativeStackNavigator();
 
@@ -163,6 +166,9 @@ export default function Routes() {
           options={{headerShown: false}}
         />
         <Stack.Screen name="ChartScreen" component={ChartScreen} options={{headerShown: false}} />
+        <Stack.Screen name="DeactivateScreen" component={DeactivateScreen} options={{headerShown: false}} />
+        <Stack.Screen name="DeactiveOtpScreen" component={DeactiveOtpScreen} options={{headerShown: false}} />
+        <Stack.Screen name="DeactiveSubmit" component={DeactiveSubmit} options={{headerShown: false}} />
       </Stack.Navigator>
     </NavigationContainer>
   );

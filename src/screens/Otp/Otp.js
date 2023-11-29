@@ -17,14 +17,15 @@ import {useDispatch, useSelector} from 'react-redux';
 import {loginWithPhone, uploadFcmToken, verifyOtp} from '../../apis/Onboarding/authenticationSlice';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import styles from './style';
-import { CONSTANT_TEXT } from '../../Constants/enums/constantText';
+import {CONSTANT_TEXT} from '../../Constants/enums/constantText';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import DeviceInfo from 'react-native-device-info';
+import {ActivationVerify} from '../../apis/Onboarding/ActivationSlice';
 
-let timeout =  null
-export default function Otp({navigation,route}) {
+let timeout = null;
+export default function Otp({navigation, route}) {
   const dispatch = useDispatch();
-  const { referred_by, } = route?.params;
+  const {referred_by, isphoneno} = route?.params;
   const authenticationData = useSelector(state => state.authentication);
   const {
     isSignupSuccess,
@@ -37,6 +38,10 @@ export default function Otp({navigation,route}) {
     countrySelected,
     isOtpVerifySuccess,
   } = authenticationData;
+
+  const activationIdData = useSelector(state => state.activationId);
+  const {isaccountActivateSuccess} = activationIdData;
+
   const [deviceDetail, setDeviceDetail] = useState({
     getUniqueId: '',
     getDeviceName: '',
@@ -55,19 +60,28 @@ export default function Otp({navigation,route}) {
           verifyOtp({
             session_id: isLoginWithPhoneSuccess?.Details,
             otp: otpCode,
-            phoneno: `91${isLoginWithPhoneSuccess?.phone}`,
+            phoneno: `${isLoginWithPhoneSuccess?.phone}`,
             country: countrySelected,
-            referred_by:referred_by
+            referred_by: referred_by,
           }),
         );
-      } else {
+      } else if (isSignupSuccess?.Detail) {
         dispatch(
           verifyOtp({
             session_id: isSignupSuccess?.Details,
             otp: otpCode,
             phoneno: `91${signupData?.phoneno}`,
             country: countrySelected,
-            referred_by:referred_by
+            referred_by: referred_by,
+          }),
+        );
+      } else {
+        dispatch(
+          ActivationVerify({
+            session_id: isaccountActivateSuccess?.Details,
+            otp: otpCode,
+            phone: `91${isphoneno}`,
+            action: 'activate',
           }),
         );
       }
@@ -76,10 +90,10 @@ export default function Otp({navigation,route}) {
 
   useEffect(() => {
     if (isAccessToken) {
-      clearTimeout(timeout)
+      clearTimeout(timeout);
       timeout = setTimeout(() => {
         handleSession();
-      }, 1000)
+      }, 1000);
     }
   }, [isAccessToken]);
 
@@ -160,7 +174,11 @@ export default function Otp({navigation,route}) {
                 <Text style={[styles.forgotDesLbl, {marginTop: 20}]}>
                   {CONSTANT_TEXT.PLEASE_ENTER_CODE}
                 </Text>
-                <Text style={styles.forgotDesLbl}> +91 {isLoginWithPhoneSuccess?.phone || signupData?.phoneno}</Text>
+                <Text style={styles.forgotDesLbl}>
+                  {' '}
+                  {isLoginWithPhoneSuccess?.phone || signupData?.phoneno}
+                  {isphoneno}
+                </Text>
               </View>
               <View style={styles.formCon}>
                 <OTPInputView

@@ -10,6 +10,8 @@ import totalWatchlist from '../apis/Onboarding/watchlistSlice';
 import gainerdata from '../apis/Onboarding/gainerSlice';
 import totalalert from '../apis/Onboarding/totalAlertSlice';
 import options from '../apis/Onboarding/OptionsSlice';
+import deactivateId from '../apis/Onboarding/DeactivateSlice';
+import activationId from '../apis/Onboarding/ActivationSlice';
 
 export const rootReducer = {
   authentication,
@@ -24,6 +26,8 @@ export const rootReducer = {
   gainerdata,
   totalalert,
   options,
+  deactivateId,
+  activationId,
 };
 
 export type RootState = ReturnType<typeof rootReducer>;

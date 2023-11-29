@@ -120,7 +120,7 @@ export default function Login({navigation,route}) {
       let requestBody = null;
       if (countrySelected === 'India') {
         requestBody = {
-          phoneno: values.phoneno,
+          phoneno: `91${values.phoneno}`,
           country: countrySelected,
           // signup referal code
         };

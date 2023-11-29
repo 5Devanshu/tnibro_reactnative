@@ -24,6 +24,8 @@ import {CONSTANT_TEXT} from '../../Constants/enums/constantText';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import DeviceInfo from 'react-native-device-info';
 import dynamicLinks from '@react-native-firebase/dynamic-links';
+import DeactivateModal from '../HelpScreen/DeactivateModal';
+import {AccountActivation} from '../../apis/Onboarding/ActivationSlice';
 
 const abroadUser = {
   email: '',
@@ -43,6 +45,7 @@ export default function Login({navigation}) {
     getDeviceName: '',
     getDeviceType: '',
   });
+  const [visibleModal, setVisibleModal] = useState(false);
   const [referralCode, setReferralCode] = useState(null);
   const authenticationData = useSelector(state => state.authentication);
   const {
@@ -54,8 +57,11 @@ export default function Login({navigation}) {
     isLoginWithEmail,
     isSignupSuccess,
   } = authenticationData;
+  const activationIdData = useSelector(state => state.activationId);
+  const {isaccountActivateSuccess} = activationIdData;
   const dispatch = useDispatch();
   const [isPasswordHidden, setPasswordHidden] = useState(true);
+  const [isphoneno, setPhoneno] = useState('');
 
   useEffect(() => {
     if (isAccessToken) {
@@ -71,6 +77,21 @@ export default function Login({navigation}) {
       navigation.navigate('OtpVerify', {referred_by: referralCode});
     }
   }, [isLoginWithPhoneSuccess]);
+
+  useEffect(() => {
+    if (isaccountActivateSuccess?.Details) {
+      navigation.navigate('OtpVerify', {isphoneno: isphoneno});
+    }
+  }, [isaccountActivateSuccess]);
+  
+
+  useEffect(() => { // open deactivate popup modal
+    if (isLoginError === 'User is deactivated') {
+      //User is deactivated
+      setVisibleModal(true);
+    }
+  }, [isLoginError]);
+
 
   const handleSession = async () => {
     try {
@@ -135,9 +156,10 @@ export default function Login({navigation}) {
   };
 
   const handleLogin = values => {
+    setPhoneno(values.phone);
     if (countrySelected === 'India') {
       let requestBody = {
-        phoneno: values.phone,
+        phoneno: `91${values.phone}`,
         country: countrySelected,
         referred_by: referralCode,
       };
@@ -205,9 +227,20 @@ export default function Login({navigation}) {
     }, []);
     return null;
   };
-  // useEffect(() => {
-  //   HandleDeepLinking()
-  // },[]);
+
+  const closeMode = () => {
+    setVisibleModal(false);
+  };
+  const handleOnpressActivate = () => {
+    if (countrySelected === 'India') {
+      let requestBody = {
+        phone: `91${isphoneno}`,
+      };
+      dispatch(AccountActivation(requestBody));
+    }
+    closeMode()
+  };
+
   return (
     <KeyboardAvoidingView
       style={styles.keyboardAvoidingView}
@@ -328,6 +361,16 @@ export default function Login({navigation}) {
             </Formik>
           </ImageBackground>
         </View>
+        {visibleModal ? (
+          <DeactivateModal
+            visible={visibleModal}
+            data={'Your Account is Deactivated please activate your account'}
+            closeModal={closeMode}
+            handleOnprss={handleOnpressActivate}
+            isshow={false}
+            showactivatebutton={true}
+          />
+        ) : null}
       </ScrollView>
     </KeyboardAvoidingView>
   );

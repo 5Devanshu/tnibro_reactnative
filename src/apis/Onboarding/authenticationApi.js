@@ -140,6 +140,25 @@ import {
   optionchainTableSuccess,
   optionchainTableFailure,
 } from './OptionsSlice';
+import {
+  DeactivateWithPhone,
+  DeactivatePhoneSuccess,
+  DeactivatePhoneFailure,
+  DeactivateVerify,
+  DeactivateVerifyFailure,
+  DeactivateVerifySuccess,
+  DeactivateFeedback,
+  DeactivateFeedbackSuccess,
+  DeactivateFeedbackFailure,
+} from './DeactivateSlice';
+import {
+  AccountActivation,
+  AccountActivationFailure,
+  AccountActivationSuccess,
+  ActivationVerify,
+  ActivationVerifyFailure,
+  ActivationVerifySuccess,
+} from './ActivationSlice';
 
 function UserException(message) {
   this.response;
@@ -522,7 +541,10 @@ function* getTotalAlertApi(action) {
   let page_no = action.payload.page_no;
   try {
     const response = yield call(() =>
-      getRequestAuth(`tnibroapp/pagination_alert?userid=${userid}&per_page=10&page_no=${page_no}` , action.payload.userid),
+      getRequestAuth(
+        `tnibroapp/pagination_alert?userid=${userid}&per_page=10&page_no=${page_no}`,
+        action.payload.userid,
+      ),
     );
     yield put(getTotalAlertSuccess(response.data));
   } catch (error) {
@@ -585,6 +607,52 @@ function* optionchainTableApi(action) {
     yield put(optionchainTableFailure(error.response));
   }
 }
+function* DeactivateWithPhoneApi(action) {
+  try {
+    const response = yield call(() => postRequestAuth('user/account_deactivation', action.payload));
+    yield put(DeactivatePhoneSuccess(response.data));
+  } catch (error) {
+    yield put(DeactivatePhoneFailure(error.response));
+  }
+}
+function* DeactivateVerifyApi(action) {
+  try {
+    const response = yield call(() =>
+      postRequestAuth(`user/deactivation_verification`, action.payload),
+    );
+    yield put(DeactivateVerifySuccess(response.data));
+  } catch (error) {
+    yield put(DeactivateVerifyFailure(error.response));
+  }
+}
+function* DeactivateFeedbackApi(action) {
+  try {
+    const response = yield call(() =>
+      postRequestAuth(`user/deactivation_feedback`, action.payload),
+    );
+    yield put(DeactivateFeedbackSuccess(response.data));
+  } catch (error) {
+    yield put(DeactivateFeedbackFailure(error.response));
+  }
+}
+function* AccountActivationApi(action) {
+  try {
+    const response = yield call(() => postRequestAuth(`user/account_activation`, action.payload));
+    yield put(AccountActivationSuccess(response.data));
+  } catch (error) {
+    yield put(AccountActivationFailure(error.response));
+  }
+}
+function* ActivationVerifyApi(action) {
+  try {
+    const response = yield call(() =>
+      postRequestAuth(`user/activation_verification`, action.payload),
+    );
+    yield put(ActivationVerifySuccess(response.data));
+  } catch (error) {
+    yield put(ActivationVerifyFailure(error.response));
+  }
+}
 
 export default function* rootSaga() {
   yield all([
@@ -628,5 +696,10 @@ export default function* rootSaga() {
     takeLatest(optionchain, optionchainApi),
     takeLatest(optionchainSymbol, optionchainSymbolApi),
     takeLatest(optionchainTable, optionchainTableApi),
+    takeLatest(DeactivateWithPhone, DeactivateWithPhoneApi),
+    takeLatest(DeactivateVerify, DeactivateVerifyApi), //
+    takeLatest(DeactivateFeedback, DeactivateFeedbackApi),
+    takeLatest(AccountActivation, AccountActivationApi),
+    takeLatest(ActivationVerify, ActivationVerifyApi),
   ]);
 }

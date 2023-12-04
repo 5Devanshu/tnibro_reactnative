@@ -72,6 +72,14 @@ const styles = StyleSheet.create({
     fontSize: 20,
     color: '#000',
   },
+  count2: {
+    fontSize: 12,
+    color: '#FFFFFF',
+    textAlign: 'center',
+    fontWeight: '500',
+    paddingHorizontal: 4,
+    paddingVetical: 2,
+  },
   description: {
     fontSize: 10,
     color: '#A5A5A5',

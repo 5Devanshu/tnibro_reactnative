@@ -126,7 +126,7 @@ const DeactivateScreen: React.FC<DeactivateScreenProps> = ({navigation, route}) 
   return (
     <KeyboardAvoidingView
       style={styles.keyboardAvoidingView}
-      behavior={Platform.OS === 'ios' ? 'padding' : ''}
+      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       enabled
       keyboardVerticalOffset={Platform.OS === 'ios' ? (height * 1) / 100 : 30}>
       <ScrollView
@@ -174,22 +174,24 @@ const DeactivateScreen: React.FC<DeactivateScreenProps> = ({navigation, route}) 
                 alignItems: 'center',
               }}>
               <View
-                style={{backgroundColor: '#FFFFFF', paddingHorizontal: 20, paddingVertical: 10}}>
+                style={{backgroundColor: '#FFFFFF', paddingHorizontal: 20, paddingVertical: 10,borderRadius:12}}>
                 <Flag code={'IN'} size={32} />
               </View>
               <View
                 style={{
                   backgroundColor: '#FFFFFF',
                   paddingHorizontal: 20,
-                  paddingVertical: 15,
+                  paddingVertical: Platform.OS === 'ios' ? 15 : 0,
                   marginHorizontal: 5,
                   flex: 1,
                   flexDirection: 'row',
+                  borderRadius:12
                 }}>
                 <Text style={styles.input1}>91+</Text>
                 <TextInput
                   style={styles.input}
                   placeholder="Enter phone number"
+                  placeholderTextColor={'gray'}
                   keyboardType="phone-pad"
                   value={phoneNumber}
                   onChangeText={handleInputChange}

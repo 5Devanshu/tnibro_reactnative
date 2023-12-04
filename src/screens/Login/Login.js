@@ -26,6 +26,7 @@ import DeviceInfo from 'react-native-device-info';
 import dynamicLinks from '@react-native-firebase/dynamic-links';
 import DeactivateModal from '../HelpScreen/DeactivateModal';
 import {AccountActivation} from '../../apis/Onboarding/ActivationSlice';
+import Toast from 'react-native-toast-message';
 
 const abroadUser = {
   email: '',
@@ -83,10 +84,16 @@ export default function Login({navigation}) {
       navigation.navigate('OtpVerify', {isphoneno: isphoneno});
     }
   }, [isaccountActivateSuccess]);
-  
 
-  useEffect(() => { // open deactivate popup modal
+  useEffect(() => {
     if (isLoginError === 'User is deactivated') {
+      Toast.show({
+        type: 'error',
+        text1: isLoginError,
+        // text2: 'hello second',
+        autoHide: true,
+        visibilityTime: 4000,
+      });
       //User is deactivated
       setVisibleModal(true);
     }
@@ -221,7 +228,7 @@ export default function Login({navigation}) {
     useEffect(() => {
       const unsubscribe = dynamicLinks().onLink(handleLink);
       return () => {
-        console.log('Unsubscribed from dynamic links');
+        // console.log('Unsubscribed from dynamic links');
         unsubscribe;
       };
     }, []);
@@ -238,7 +245,7 @@ export default function Login({navigation}) {
       };
       dispatch(AccountActivation(requestBody));
     }
-    closeMode()
+    closeMode();
   };
 
   return (
@@ -359,6 +366,12 @@ export default function Login({navigation}) {
                 </View>
               )}
             </Formik>
+            <Toast
+              // config={toastConfig}
+              ref={ref => {
+                Toast.setRef(ref);
+              }}
+            />
           </ImageBackground>
         </View>
         {visibleModal ? (

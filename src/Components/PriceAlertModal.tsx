@@ -28,6 +28,8 @@ import DropdownComponent from '../Components/DropDownPicker';
 import IMAGES from '../Constants/enums/ImagesEnum';
 import DeviceInfo from 'react-native-device-info';
 import moment from 'moment';
+import Toast from 'react-native-toast-message';
+
 const alertTypes = [
   {label: 'Buy Alert', value: '1'},
   {label: 'Sell Alert', value: '2'},
@@ -241,6 +243,18 @@ const PriceAlert = (props: any) => {
       getDeviceType: DeviceType,
     });
   };
+  useEffect(() => {
+    if (isSetAlertError) {
+      Toast.show({
+        position: 'top',
+        type: 'error',
+        text1: 'Alert Msg',
+        text2: isSetAlertError?.response,
+        autoHide: true,
+        visibilityTime: 4000,
+      });
+    }
+  }, [isSetAlertError]);
   useEffect(() => {
     getDeviceInfo();
   }, []);

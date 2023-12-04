@@ -4,6 +4,7 @@ import store from './src/store/store';
 import Routes from './AppRoutes';
 import OneSignal from 'react-native-onesignal';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import Toast from 'react-native-toast-message';
 
 export default function App() {
   useEffect(() => {
@@ -43,6 +44,7 @@ export default function App() {
   return (
     <ReduxProvider store={store}>
       <Routes />
+      <Toast />
     </ReduxProvider>
   );
 }

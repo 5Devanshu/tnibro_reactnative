@@ -24,6 +24,8 @@ import {
 } from '../../../apis/Onboarding/DeactivateSlice';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {TouchableOpacity} from 'react-native';
+import Toast from 'react-native-toast-message';
+
 interface DeactiveOtpScreenProps {
   navigation: any;
   route: any;
@@ -66,6 +68,12 @@ const DeactiveOtpScreen: React.FC<DeactiveOtpScreenProps> = ({navigation, route}
   };
   useEffect(() => {
     if (isdeactivateotpSuccess) {
+      Toast.show({
+        type: 'success',
+        text1: isdeactivateotpSuccess?.response,
+        autoHide: true,
+        visibilityTime: 4000,
+      });
       AsyncStorage.getItem('userId').then(userId => {
         dispatch(
           DeactivateFeedback({
@@ -143,6 +151,12 @@ const DeactiveOtpScreen: React.FC<DeactiveOtpScreenProps> = ({navigation, route}
             </View>
           </View>
         </View>
+        <Toast
+          // config={toastConfig}
+          ref={ref => {
+            Toast.setRef(ref);
+          }}
+        />
         {visibleModal ? (
           <DeactivateModal
             visible={visibleModal}

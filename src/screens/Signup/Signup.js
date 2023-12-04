@@ -225,7 +225,7 @@ export default function Login({navigation,route}) {
                       </Text>
                     </Text>
                   </View>
-                  {countrySelected === 'India' ? (
+                  {/* {countrySelected === 'India' ? (
                     <View style={styles.tncWrapper}>
                       <BouncyCheckbox
                         size={25}
@@ -238,7 +238,7 @@ export default function Login({navigation,route}) {
                       />
                       <Text style={styles.tncTxtWrapper}>Send the notification on whatsapp</Text>
                     </View>
-                  ) : null}
+                  ) : null} */}
                   {isSignupError || errorMessage ? (
                     <Text style={styles.danger}>{isSignupError || errorMessage}</Text>
                   ) : null}

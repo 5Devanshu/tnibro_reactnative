@@ -1,107 +1,91 @@
-// import React from 'react';
-// import {View, Text} from 'react-native';
-// import Toast from 'react-native-toast-message';
+// // import Toast from 'react-native-toast-message';
 
-// const CustomToast = ({type, message}) => {
-//   console.log('type', type);
-//   console.log('message', message);
+// // // toastNotCompleteProfile:({text,onPress}:ToastConfigParams:any)=>{
+// // //     const theme= useAllSelector(selectTheme)
+// // // }
 
-//   const backgroundColor = type === 'success' ? '#218C74' : '#E74C3C';
-//   const titleColor = type === 'success' ? '#27AE60' : '#C0392B';
+// // export const showCustomToast = (message: string, hasError: boolean) => {
+// //   return Toast.show({
+// //     type: ToastType.customToast,
+// //     text1: message,
+// //     props: {isError: hasError},
+// //   });
+// // };
+// import { useState, forwardRef, useImperativeHandle } from 'react';
+// import { View, Text, } from 'react-native';
+// import Animated, { FadeInUp, FadeOutUp } from 'react-native-reanimated';
+// import { FontAwesome5 } from '@expo/vector-icons';
 
-//   Toast.show({
-//     type,
-//     position: 'top',
-//     text1: message,
-//     backgroundColor,
-//     color: titleColor,
-//     duration: 3000,
-//   });
+// const ToastMessage = forwardRef(({ type, text, description, timeout = 1000 }, ref) => {
 
-//   return null;
-// };
+//     const [isVisible, setIsVisible] = useState(false);
 
-// export default CustomToast;
-
-// import React, {useState, useEffect} from 'react';
-// import Toast from 'react-native-toast-message';
-
-// export const showToast = (isSuccess, message) => {
-//   const backgroundColor = isSuccess ? '#218C74' : '#E74C3C';
-//   const titleColor = isSuccess ? '#27AE60' : '#C0392B';
-
-//   Toast.show({
-//     type: isSuccess ? 'success' : 'error',
-//     position: 'top',
-//     text1: message,
-//     backgroundColor,
-//     color: titleColor,
-//     duration: 3000,
-//   });
-// };
-// import {showMessage} from 'react-native-flash-message';
-// import {COLORS} from '../Constants/enums/colorsEnum';
-
-// const ToastHandler = (isSuccess, message) => {
-//   const [isConnected, setIsConnected] = useState(true);
-
-//   useEffect(() => {
-//     // Add logic to determine connectivity and update isConnected state
-//     // For example, you might use the navigator.onLine property or some other method
-//     // setIsConnected(navigator.onLine);
-//   }, []);
-//   useEffect(() => {
-//     if (!isConnected) {
-//       return;
+//     const TOAST_TYPE = {
+//         success: {
+//             backgroundColor: '#2ecc71',
+//             icon: 'check-circle'
+//         },
+//         danger: {
+//             backgroundColor: '#e74c3c',
+//             icon: 'exclamation-circle'
+//         },
+//         info: {
+//             backgroundColor: '#3498db',
+//             icon: 'info-circle'
+//         },
+//         warning: {
+//             backgroundColor: '#f39c12',
+//             icon: 'exclamation-triangle'
+//         }
 //     }
-//     const backgroundColor = isSuccess ? COLORS.B4 : COLORS.B1;
-//     const titleColor = isSuccess ? COLORS.B2 : COLORS.B3;
-//     // const titleFont = FONTS.WorkSansRegular;
-//     const titleFontSize = 14;
-//     showMessage({
-//       message,
-//       style: {
-//         backgroundColor,
-//         alignItems: 'center',
-//       },
-//       titleStyle: {
-//         color: titleColor,
-//         fontSize: titleFontSize,
-//         // fontFamily: titleFont,
-//       },
-//       duration: 5000,
-//       icon: isSuccess ? 'success' : 'danger',
-//     });
-//   }, [isConnected, isSuccess, message]);
 
-//   return null; // Since this is a static function, no rendering is needed
-// };
+//     const showToast = () => {
+//         setIsVisible(true);
+//         const timer = setTimeout(() => {
+//             setIsVisible(false);
+//             clearTimeout(timer);
+//         }, timeout);
+//     };
 
-// export default ToastHandler;
+//     useImperativeHandle(ref, () => ({
+//         show: showToast
+//     }));
 
-// import {COLORS} from '../Constants/enums/colorsEnum';
-// import React from 'react';
-// import {View, Text, Button} from 'react-native';
-// import Toast from 'react-native-toast-message';
-// import {showMessage} from 'react-native-flash-message';
 
-// export const setConnectionStatus = status => (isConnected = status);
+//     const backgroundColor = TOAST_TYPE[type].backgroundColor;
+//     const icon = TOAST_TYPE[type].icon;
 
-// export const ToastHandler = (isSuccess, message) => {
-//   console.log('isSuccess', isSuccess);
-//   console.log('message', message);
-//   return showMessage({
-//     message,
-//     style: {
-//       backgroundColor: isSuccess ? COLORS.B4 : COLORS.B1,
-//       alignItems: 'center',
-//     },
-//     titleStyle: {
-//       color: isSuccess ? COLORS.B2 : COLORS.B3,
-//       fontSize: 14,
-//       // fontFamily: FONTS.WorkSansRegular,
-//     },
-//     duration: 5000,
-//     icon: isSuccess ? 'success' : 'danger',
-//   });
-// };
+//     return (
+//         <>
+//             {isVisible && <Animated.View style={{
+//                 position: 'absolute',
+//                 top: 50,
+//                 width: '90%', height: 100, backgroundColor: backgroundColor, borderRadius: 10,
+//                 padding: 12,
+//                 flexDirection: 'row',
+//                 alignItems: 'center',
+//                 shadowColor: "#000",
+//                 shadowOffset: {
+//                     width: 0,
+//                     height: 2,
+//                 },
+//                 shadowOpacity: 0.25,
+//                 shadowRadius: 3.84,
+//                 elevation: 5,
+//             }}
+//                 entering={FadeInUp.delay(200)}
+//                 exiting={FadeOutUp}
+//             >
+//                 <FontAwesome5 name={icon} size={40} color="#FFF" />
+
+//                 <View style={{ marginLeft: 12 }}>
+//                     <Text style={{ fontSize: 18, fontWeight: '600', color: '#FFF' }}>{text}</Text>
+//                     <Text style={{ fontSize: 16, fontWeight: '400', color: '#FFF' }}>{description}</Text>
+//                 </View>
+//             </Animated.View >}
+//         </>
+//     )
+// });
+
+// export default ToastMessage;
+

@@ -11,6 +11,7 @@
 		13B07FBC1A68108700A75B9A /* AppDelegate.mm in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB01A68108700A75B9A /* AppDelegate.mm */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
+		1F780FB02B0771C00080B12E /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 1F780FAF2B0771C00080B12E /* GoogleService-Info.plist */; };
 		1F9F895A2AEBA04F005DB0FC /* mixkitbell.wav in Resources */ = {isa = PBXBuildFile; fileRef = 1F9F89592AEBA04F005DB0FC /* mixkitbell.wav */; };
 		1FFA92192A6140660048EC9E /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FFA92182A6140660048EC9E /* NotificationService.swift */; };
 		1FFA921D2A6140660048EC9E /* OneSignalNotificationServiceExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 1FFA92162A6140660048EC9E /* OneSignalNotificationServiceExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
@@ -18,7 +19,6 @@
 		6D6F60B2F7D642A1AEF1BF38 /* Montreal-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 4B206E7467D14034875B0E57 /* Montreal-Light.ttf */; };
 		7A7A839F554F4C3E9CEFB0A9 /* Montreal-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = C0E24A7D1E7240588F923C1F /* Montreal-Medium.ttf */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
-		BA502BED2992AA7A00F38B0B /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = BA502BEC2992AA7A00F38B0B /* GoogleService-Info.plist */; };
 		BAE925E829D5B10900BD03B1 /* tni_notif.wav in Resources */ = {isa = PBXBuildFile; fileRef = BAE925DD29D5A82000BD03B1 /* tni_notif.wav */; };
 		FA950B59F8C7915C55B013C9 /* libPods-OneSignalNotificationServiceExtension.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 07275CD0DCC75657C3293310 /* libPods-OneSignalNotificationServiceExtension.a */; };
 		FC352B23DCCC85B03DD7E44B /* libPods-tnibro-tnibroTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = A012EDEE5FDE58E90DC59166 /* libPods-tnibro-tnibroTests.a */; };
@@ -67,6 +67,7 @@
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = tnibro/Info.plist; sourceTree = "<group>"; };
 		13B07FB71A68108700A75B9A /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = tnibro/main.m; sourceTree = "<group>"; };
 		1CE52F0DF1E8EE75A694A48C /* Pods-tnibro.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tnibro.release.xcconfig"; path = "Target Support Files/Pods-tnibro/Pods-tnibro.release.xcconfig"; sourceTree = "<group>"; };
+		1F780FAF2B0771C00080B12E /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = "GoogleService-Info.plist"; path = "../../../Downloads/GoogleService-Info.plist"; sourceTree = "<group>"; };
 		1F9F89592AEBA04F005DB0FC /* mixkitbell.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = mixkitbell.wav; path = ../../../Downloads/mixkitbell.wav; sourceTree = "<group>"; };
 		1FFA92162A6140660048EC9E /* OneSignalNotificationServiceExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = OneSignalNotificationServiceExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		1FFA92182A6140660048EC9E /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
@@ -78,7 +79,6 @@
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = tnibro/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		8409A0E20292F576AE2CA571 /* Pods-OneSignalNotificationServiceExtension.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-OneSignalNotificationServiceExtension.release.xcconfig"; path = "Target Support Files/Pods-OneSignalNotificationServiceExtension/Pods-OneSignalNotificationServiceExtension.release.xcconfig"; sourceTree = "<group>"; };
 		A012EDEE5FDE58E90DC59166 /* libPods-tnibro-tnibroTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-tnibro-tnibroTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
-		BA502BEC2992AA7A00F38B0B /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		BA58566829DB69320024826E /* tnibro.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = tnibro.entitlements; path = tnibro/tnibro.entitlements; sourceTree = "<group>"; };
 		BAE925DD29D5A82000BD03B1 /* tni_notif.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = tni_notif.wav; sourceTree = "<group>"; };
 		C0DC3ABFECFB411D35B37B86 /* Pods-OneSignalNotificationServiceExtension.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-OneSignalNotificationServiceExtension.debug.xcconfig"; path = "Target Support Files/Pods-OneSignalNotificationServiceExtension/Pods-OneSignalNotificationServiceExtension.debug.xcconfig"; sourceTree = "<group>"; };
@@ -136,12 +136,12 @@
 		13B07FAE1A68108700A75B9A /* tnibro */ = {
 			isa = PBXGroup;
 			children = (
+				1F780FAF2B0771C00080B12E /* GoogleService-Info.plist */,
 				BA58566829DB69320024826E /* tnibro.entitlements */,
 				13B07FAF1A68108700A75B9A /* AppDelegate.h */,
 				13B07FB01A68108700A75B9A /* AppDelegate.mm */,
 				13B07FB51A68108700A75B9A /* Images.xcassets */,
 				13B07FB61A68108700A75B9A /* Info.plist */,
-				BA502BEC2992AA7A00F38B0B /* GoogleService-Info.plist */,
 				81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */,
 				13B07FB71A68108700A75B9A /* main.m */,
 			);
@@ -349,11 +349,11 @@
 			files = (
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
-				BA502BED2992AA7A00F38B0B /* GoogleService-Info.plist in Resources */,
 				1F9F895A2AEBA04F005DB0FC /* mixkitbell.wav in Resources */,
 				7A7A839F554F4C3E9CEFB0A9 /* Montreal-Medium.ttf in Resources */,
 				6D6F60B2F7D642A1AEF1BF38 /* Montreal-Light.ttf in Resources */,
 				BAE925E829D5B10900BD03B1 /* tni_notif.wav in Resources */,
+				1F780FB02B0771C00080B12E /* GoogleService-Info.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -832,6 +832,7 @@
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"DEBUG=1",
 					"$(inherited)",
+					_LIBCPP_ENABLE_CXX17_REMOVED_UNARY_BINARY_FUNCTION,
 				);
 				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
@@ -857,6 +858,10 @@
 					"-DFOLLY_NO_CONFIG",
 					"-DFOLLY_MOBILE=1",
 					"-DFOLLY_USE_LIBCPP=1",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					" ",
 				);
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
@@ -899,6 +904,10 @@
 				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "";
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					_LIBCPP_ENABLE_CXX17_REMOVED_UNARY_BINARY_FUNCTION,
+				);
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
@@ -921,6 +930,10 @@
 					"-DFOLLY_NO_CONFIG",
 					"-DFOLLY_MOBILE=1",
 					"-DFOLLY_USE_LIBCPP=1",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					" ",
 				);
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;

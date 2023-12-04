@@ -14,13 +14,14 @@ import {
 
 import OTPInputView from '@twotalltotems/react-native-otp-input';
 import {useDispatch, useSelector} from 'react-redux';
-import {loginWithPhone, uploadFcmToken, verifyOtp} from '../../apis/Onboarding/authenticationSlice';
+import {loginReset, loginWithPhone, uploadFcmToken, verifyOtp} from '../../apis/Onboarding/authenticationSlice';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import styles from './style';
 import {CONSTANT_TEXT} from '../../Constants/enums/constantText';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import DeviceInfo from 'react-native-device-info';
-import {ActivationVerify} from '../../apis/Onboarding/ActivationSlice';
+import {ActivationVerify, loginActivation} from '../../apis/Onboarding/ActivationSlice';
+import Toast from 'react-native-toast-message';
 
 let timeout = null;
 export default function Otp({navigation, route}) {
@@ -40,7 +41,9 @@ export default function Otp({navigation, route}) {
   } = authenticationData;
 
   const activationIdData = useSelector(state => state.activationId);
-  const {isaccountActivateSuccess} = activationIdData;
+  const {isaccountActivateSuccess, isactivationVerifySuccess, isactivationVerifyError} =
+    activationIdData;
+  console.log('isactivationVerifyError', isactivationVerifyError);
 
   const [deviceDetail, setDeviceDetail] = useState({
     getUniqueId: '',
@@ -96,6 +99,25 @@ export default function Otp({navigation, route}) {
       }, 1000);
     }
   }, [isAccessToken]);
+
+  const removeLocalStorage = () => {
+    AsyncStorage.removeItem('selectedCountry');
+  };
+  const handleLogout = async () => {
+    await removeLocalStorage();
+    dispatch(loginActivation());
+    dispatch(loginReset());
+    navigation.push('Splash',{navigation:navigation}); //Splash  SelectCountry
+  };
+
+  useEffect(() => {
+    if (isactivationVerifySuccess) {
+      clearTimeout(timeout);
+      timeout = setTimeout(() => {
+        handleLogout();
+      }, 1000);
+    }
+  }, [isactivationVerifySuccess]);
 
   const handleCodeFill = code => {
     setOtpCode(code.toString());
@@ -190,8 +212,10 @@ export default function Otp({navigation, route}) {
                   onCodeFilled={handleCodeFill}
                 />
                 <View style={{height: 50}}>
-                  {errorMessage || isOtpVerifyError ? (
-                    <Text style={styles.danger}>{errorMessage || isOtpVerifyError}</Text>
+                  {errorMessage || isOtpVerifyError || isactivationVerifyError ? (
+                    <Text style={styles.danger}>
+                      {errorMessage || isOtpVerifyError || isactivationVerifyError?.data?.response}
+                    </Text>
                   ) : null}
                 </View>
                 <TouchableOpacity onPress={handleVerifyOtp}>
@@ -218,6 +242,12 @@ export default function Otp({navigation, route}) {
               </View>
             </View>
           </View>
+          <Toast
+            // config={toastConfig}
+            ref={ref => {
+              Toast.setRef(ref);
+            }}
+          />
         </ImageBackground>
       </KeyboardAvoidingView>
     </ScrollView>

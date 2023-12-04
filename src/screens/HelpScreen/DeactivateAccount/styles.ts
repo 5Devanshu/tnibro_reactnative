@@ -80,7 +80,7 @@ const styles = StyleSheet.create({
   checkmark: {
     color: '#339502',
   },
-  labelContainer: {
+  labelContainer: { 
     flex: 1,
   },
   label: {
@@ -93,6 +93,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '400',
     marginRight: 5,
+    alignSelf:'center' 
   },
   input: {
     color: '#000',

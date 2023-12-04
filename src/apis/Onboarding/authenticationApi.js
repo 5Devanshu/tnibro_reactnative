@@ -387,7 +387,7 @@ function* patchCnfPasswordApi(action) {
 function* getSearchApi(action) {
   try {
     const response = yield call(() =>
-      getRequestAuth(`home/searching_stocks?stock=` + action.payload),
+      getRequestAuth(`home/app/searching_stocks?stock=` + action.payload),
     );
     yield put(getSearchSuccess(response.data));
   } catch (error) {
@@ -396,7 +396,7 @@ function* getSearchApi(action) {
 }
 function* postSearchDetailApi(action) {
   try {
-    const response = yield call(() => postRequestAuth(`home/searching_stocks`, action.payload));
+    const response = yield call(() => postRequestAuth(`home/app/searching_stocks`, action.payload));
     yield put(postSearchDetailSuccess(response.data));
   } catch (error) {
     yield put(postSearchDetailFailure(error.response));
@@ -645,9 +645,7 @@ function* AccountActivationApi(action) {
 }
 function* ActivationVerifyApi(action) {
   try {
-    const response = yield call(() =>
-      postRequestAuth(`user/activation_verification`, action.payload),
-    );
+    const response = yield call(() => postRequest(`user/activation_verification`, action.payload));
     yield put(ActivationVerifySuccess(response.data));
   } catch (error) {
     yield put(ActivationVerifyFailure(error.response));

@@ -21,7 +21,7 @@ import dynamicLinks, {FirebaseDynamicLinksTypes} from '@react-native-firebase/dy
 interface ReferScreenProps {
   navigation: any;
 }
-const ReferScreen : FC<ReferScreenProps> = ({navigation}) => {
+const ReferScreen: FC<ReferScreenProps> = ({navigation}) => {
   const [referralCode, setReferralCode] = useState('');
   console.log('referralCode-', referralCode);
 
@@ -66,7 +66,7 @@ const ReferScreen : FC<ReferScreenProps> = ({navigation}) => {
         url: link, // Share the link with the referral code
         failOnCancel: false,
       };
-     
+
       const result = await Share.open(options);
       console.log('Referral code shared successfully:', result);
     } catch (error) {
@@ -85,10 +85,10 @@ const ReferScreen : FC<ReferScreenProps> = ({navigation}) => {
           android: {
             packageName: 'com.tnibro',
           },
-          ios:{
-            appStoreId:'12345678',
-            bundleId:'org.reactjs.native.example.tnibro'
-          }
+          ios: {
+            appStoreId: '12345678',
+            bundleId: 'org.reactjs.native.example.tnibro',
+          },
         },
         dynamicLinks.ShortLinkType.DEFAULT,
       );
@@ -102,30 +102,36 @@ const ReferScreen : FC<ReferScreenProps> = ({navigation}) => {
     const message = `Join our app using my referral code: ${referralCode}`;
     try {
       const options = {
-        social: Share.Social.WHATSAPP,
-        title: 'Share Referral Code',
+        title: 'Share Referral Code via whatsapp',
         message: message,
-        url: `whatsapp://send?text=${encodeURIComponent(message + ' ' + getLink)}`, // Format the URL for WhatsApp
-        //       url: getLink,
+        // url: `whatsapp://send?text=${encodeURIComponent(message + ' ' + getLink)}`, // Format the URL for WhatsApp
+        url: getLink,
         failOnCancel: false,
+        social: Share.Social.WHATSAPP,
       };
       const result = await Share.shareSingle(options);
       console.log(`Stock Yaari Referral code shared successfully',${result}`);
     } catch (error) {
       console.error('Error sharing referral code:', error);
     }
-  };  
+  };
 
   const shareToFacebook = async () => {
-    const shareMessage = 'Download our app with referral code: your-referral-code'; // Replace with your referral code
+    const getLink = await generateLink();
+    const message = `Join our app using my referral code: ${referralCode}`;
     try {
-      const shareOptions = {
+      const options = {
+        title: 'Share Referral Code via whatsapp',
+        message: message,
+        // url: `whatsapp://send?text=${encodeURIComponent(message + ' ' + getLink)}`, // Format the URL for WhatsApp
+        url: getLink,
+        failOnCancel: false,
         social: Share.Social.FACEBOOK,
-        message: shareMessage,
       };
-      await Share.shareSingle(shareOptions);
+      const result = await Share.shareSingle(options);
+      console.log(`Stock Yaari Referral code shared successfully',${result}`);
     } catch (error) {
-      console.error('FACEBOOK_ERROR', error);
+      console.error('Error sharing referral code:', error);
     }
   };
 

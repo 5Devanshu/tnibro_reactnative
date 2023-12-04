@@ -26,6 +26,7 @@ import {CONSTANT_TEXT} from '../../../Constants/enums/constantText';
 import {useIsFocused} from '@react-navigation/native';
 import {scaleHeight} from '../../../Constants/enums/Dimensions';
 import {COLORS} from '../../../Constants/enums/colorsEnum';
+import Toast from 'react-native-toast-message';
 
 interface WatchListProps {
   navigation: any;
@@ -44,6 +45,7 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
     isAlertWatchListSuccess,
     isSymbolSuccess, //when user add symbol
     isdeleteSymbolSuccess, // when user delete symbol
+    isaddWatchlistError,
   } = watchListData;
 
   const errorMsg = isAlertWatchListError?.response; ///use to show tost msg error
@@ -172,6 +174,48 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
   const closeAlertModal = () => {
     setAlertVisible(false);
   };
+  useEffect(() => {
+    if (isaddWatchlistError) {
+      Toast.show({
+        position: 'top',
+        type: 'error',
+        text1: 'Watchlist Msg',
+        text2: isaddWatchlistError?.data?.response,
+        autoHide: true,
+        visibilityTime: 4000,
+      });
+    }
+  }, [isaddWatchlistError]);
+  const toastConfig = {
+    success: internalState => (
+      <View
+        style={{
+          width: '90%',
+          backgroundColor: '#FFFFFF',
+          paddingHorizontal: 10,
+          paddingVertical: 20,
+          borderLeftColor: 'green',
+          borderLeftWidth: 2,
+        }}>
+        <Text style={{color: '#000', fontWeight: '600'}}>{internalState.text1}</Text>
+        <Text style={{color: '#000', fontWeight: '400'}}>{internalState.text2}</Text>
+      </View>
+    ),
+    error: internalState => (
+      <View
+        style={{
+          width: '90%',
+          backgroundColor: '#FF3B3F',
+          paddingHorizontal: 10,
+          paddingVertical: 20,
+        }}>
+        <Text style={{color: '#FFFFFF', fontWeight: '600'}}>{internalState.text1}</Text>
+        <Text style={{color: '#FFFFFF', fontWeight: '400'}}>{internalState.text2}</Text>
+      </View>
+    ),
+    info: () => {},
+    any_cuntom_type: () => {},
+  };
 
   const WatchListUI = (props: any) => {
     const {item} = props;
@@ -190,7 +234,11 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
             <Text style={styles.watchListName} numberOfLines={2}>
               {item?.name}
             </Text>
-            <View style={{alignItems: 'center'}}>
+            <View style={{alignItems: 'center',}}>
+              <View style={{  backgroundColor:'#34C85A',borderRadius:5}}>
+
+              <Text style={styles.count2}>Add/Edit{'\n'}Symbol</Text>
+              </View>
               <Text style={styles.count}>{item?.symbol.length}</Text>
             </View>
             {/* <TouchableOpacity onPress={() => navigation.goBack()}>
@@ -292,22 +340,13 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
         </View>
       ) : (
         <View style={styles.keyboardAvoidingView}>
-          {/* <Toast
-          ref={ref => Toast.setRef(ref)}
-          config={{
-            success: ({text1, props, ...rest}) => (
-              <View style={{height: 60, width: '100%', backgroundColor: 'green'}}>
-                <Text>{text1}</Text>
-              </View>
-            ),
-            error: ({text1, props, ...rest}) => (
-              <View style={{height: 60, width: '100%', backgroundColor: 'red'}}>
-                <Text>{text1}</Text>
-              </View>
-            ),
-          }}
-        /> */}
           <Header />
+          <Toast
+            config={toastConfig}
+            ref={ref => {
+              Toast.setRef(ref);
+            }}
+          />
           <FlatList
             showsHorizontalScrollIndicator={false}
             data={watchlistData}
@@ -332,7 +371,7 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
         onSave={handleSaveWatchList}
       />
       {!!watchlistdetail?.Name && (
-        <CreateNewWatchlist //edit modal
+        <CreateNewWatchlist //edit watchlist modal
           isVisible={editModalVisible}
           onClose={closeEditModal}
           onSave={handleEditWatchList}

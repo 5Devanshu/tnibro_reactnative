@@ -31,14 +31,34 @@ const ModalComponent = (props: any) => {
   const {isSymbolListSuccess, isSymbolSuccess, isWatchlistTableSuccess, isdeleteSymbolSuccess} =
     watchListData;
   const listing = isSymbolListSuccess?.response;
-  const [data, setData] = useState(listing);
-  const [originalData, setOriginalData] = useState(listing);
+  const watchlistSymbols = isWatchlistTableSuccess.map(item => item.symbol);
+  const newListing =
+    isSymbolListSuccess &&
+    isSymbolListSuccess?.response?.map(value => {
+      if (watchlistSymbols.includes(value?.name)) {
+        return {
+          name: value.name,
+          segment: value.segment,
+          id: value.id,
+          isAdded: true,
+        };
+      } else {
+        return {
+          name: value.name,
+          segment: value.segment,
+          id: value.id,
+          isAdded: false,
+        };
+      }
+    });
+  const [data, setData] = useState(newListing);
+  const [originalData, setOriginalData] = useState(newListing);
   const [searchQuery, setSearchQuery] = useState('');
 
   const showElement = () => {
     if (isSymbolListSuccess?.response) {
-      setData(listing);
-      setOriginalData(listing);
+      setData(newListing);
+      setOriginalData(newListing);
     }
   };
   useEffect(() => {
@@ -88,16 +108,40 @@ const ModalComponent = (props: any) => {
     }
   }, [searchQuery, originalData]);
 
-  const handleAddSymbol = async (item: string) => {
+  const handleAddSymbol = async (item: string, id: string) => {
     /// dispatch the add symbol api ... when we add any sumbol
     const userid = await AsyncStorage.getItem('userId');
     dispatch(symboleAddedWatchList({userid: userid, symbol: [item], watchlist_id: watchlistid}));
+    setData(prevState => {
+      return prevState.map(value => {
+        if (value.id === id) {
+          return {
+            ...value,
+            isAdded: true,
+          };
+        } else {
+          return value;
+        }
+      });
+    });
   };
-  const handleDeleteSymbol = async (item: string) => {
+  const handleDeleteSymbol = async (item: string, id: string) => {
     ///delete symbol function
     /// dispatch the delete symbol api ... when we remove any symbol
     const userid = await AsyncStorage.getItem('userId');
     dispatch(deleteSymbol({userid: userid, symbol: item, watchlist_id: watchlistid}));
+    setData(prevState => {
+      return prevState.map(value => {
+        if (value.id === id) {
+          return {
+            ...value,
+            isAdded: false,
+          };
+        } else {
+          return value;
+        }
+      });
+    });
   };
 
   // const isAddedSymbol = (symbol: string) => {
@@ -123,16 +167,34 @@ const ModalComponent = (props: any) => {
             onClose();
           }}>
           <Text style={styles.itemName}>{item?.name}</Text>
-          {!isAddedSymbol(item?.name) && (
+          {/* {!isAddedSymbol(item?.name) && (
             <TouchableOpacity
               style={styles.iconContainer}
               onPress={() => {
-                handleAddSymbol(item?.name); ///add symbol
+                handleAddSymbol(item?.name, item?.id); ///add symbol
+              }}>
+              <Image style={styles.icon} source={IMAGES.Add_icon} />
+            </TouchableOpacity>
+          )} */}
+          {item?.isAdded === true ? (
+            <TouchableOpacity
+              style={styles.iconContainer}
+              onPress={() => {
+                handleDeleteSymbol(item?.name, item?.id); ////delete symbol
+              }}>
+              {/* <Image style={styles.icon} source={IMAGES.Tick_icon} /> */}
+              <Image style={styles.icon} source={IMAGES.Tick} />
+            </TouchableOpacity>
+          ) : (
+            <TouchableOpacity
+              style={styles.iconContainer}
+              onPress={() => {
+                handleAddSymbol(item?.name, item?.id); ///add symbol
               }}>
               <Image style={styles.icon} source={IMAGES.Add_icon} />
             </TouchableOpacity>
           )}
-          {isAddedSymbol(item?.name) && (
+          {/* { (
             <TouchableOpacity
               style={styles.iconContainer}
               onPress={() => {
@@ -140,7 +202,7 @@ const ModalComponent = (props: any) => {
               }}>
               <Image style={styles.icon} source={IMAGES.Tick_icon} />
             </TouchableOpacity>
-          )}
+          )} */}
         </TouchableOpacity>
       </View>
     );

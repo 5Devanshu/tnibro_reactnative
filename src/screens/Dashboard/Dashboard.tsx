@@ -36,6 +36,8 @@ import {scaleWidth} from '../../Constants/enums/Dimensions';
 import HorizontalButtonGroup from './TableComponent/chip';
 import {getGainerData} from '../../apis/Onboarding/gainerSlice';
 import {getWatchlist} from '../../apis/Onboarding/watchlistSlice';
+import Toast from 'react-native-toast-message';
+
 interface Data {
   segment?: string;
   sector?: string;
@@ -183,7 +185,7 @@ const Dashboard: React.FC<any> = (props: any) => {
   };
 
   const Taabs = [
-    // {text: 'Options', onPress: handleButton3Press}, // 
+    // {text: 'Options', onPress: handleButton3Press}, //
     {text: 'Top Gainer', onPress: handleButton1Press},
     {text: 'Top savers', onPress: handleButton2Press},
   ];
@@ -472,7 +474,36 @@ const Dashboard: React.FC<any> = (props: any) => {
   //   setData(emptyFilters); // Update the data with empty filter values
   //   await AsyncStorage.removeItem('segment_Detail'); // Remove the 'segment_Detail' item from AsyncStorage
   // };
-
+  const toastConfig = {
+    success: internalState => (
+      <View
+        style={{
+          width: '90%',
+          backgroundColor: '#FFFFFF',
+          paddingHorizontal: 10,
+          paddingVertical: 20,
+          borderLeftColor: 'green',
+          borderLeftWidth: 2,
+        }}>
+        <Text style={{color: '#000', fontWeight: '600'}}>{internalState.text1}</Text>
+        <Text style={{color: '#000', fontWeight: '400'}}>{internalState.text2}</Text>
+      </View>
+    ),
+    error: internalState => (
+      <View
+        style={{
+          width: '90%',
+          backgroundColor: '#FF3B3F',
+          paddingHorizontal: 10,
+          paddingVertical: 20,
+        }}>
+        <Text style={{color: '#FFFFFF', fontWeight: '600'}}>{internalState.text1}</Text>
+        <Text style={{color: '#FFFFFF', fontWeight: '400'}}>{internalState.text2}</Text>
+      </View>
+    ),
+    info: () => {},
+    any_cuntom_type: () => {},
+  };
   return (
     <AppLayout
       title={CONSTANT_TEXT.DASHBOARD}
@@ -693,6 +724,12 @@ const Dashboard: React.FC<any> = (props: any) => {
             />
           )}
         </View>
+        <Toast
+          config={toastConfig}
+          ref={ref => {
+            Toast.setRef(ref);
+          }}
+        />
       </View>
     </AppLayout>
   );

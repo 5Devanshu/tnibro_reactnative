@@ -273,6 +273,7 @@ const authenticationSlice = createSlice({
       state.isdeleteAlertLoading = false
       state.isdeleteAlertError = ''
       state.isdeleteAlertSuccess = ''
+      state.isSetAlertError=''
     },
     setNotification(state, action) {
       state.isNotificationShown = action.payload.isVisible,

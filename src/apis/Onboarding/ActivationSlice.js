@@ -46,6 +46,14 @@ const ActivationSlice = createSlice({
       state.isactivationVerifySuccess = '';
       state.isactivationVerifyError = action.payload;
     },
+    loginActivation(state) {
+      state.loader = false;
+      state.isaccountActivateSuccess = '';
+      state.isaccountActivateError = '';
+      state.isloader = false;
+      state.isactivationVerifySuccess = '';
+      state.isactivationVerifyError = '';
+    },
   },
 });
 
@@ -56,6 +64,7 @@ export const {
   ActivationVerify,
   ActivationVerifySuccess,
   ActivationVerifyFailure,
+  loginActivation,
 } = ActivationSlice.actions;
 
 export default ActivationSlice.reducer;

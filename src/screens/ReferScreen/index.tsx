@@ -11,6 +11,7 @@ import {
   ScrollView,
   TouchableOpacity,
   Platform,
+  Linking,
 } from 'react-native';
 import styles from './style';
 import IMAGES from '../../Constants/enums/ImagesEnum';
@@ -80,7 +81,7 @@ const ReferScreen: FC<ReferScreenProps> = ({navigation}) => {
       const referralCode = await AsyncStorage.getItem('referralcode');
       const Link = await dynamicLinks().buildShortLink(
         {
-          link: `https://tnibro.page.link/mVFa${referralCode}`,
+          link: `https://tnibro.page.link/mVFa?ref=${referralCode}`,
           domainUriPrefix: 'https://tnibro.page.link',
           android: {
             packageName: 'com.tnibro',
@@ -101,51 +102,138 @@ const ReferScreen: FC<ReferScreenProps> = ({navigation}) => {
     const getLink = await generateLink();
     const message = `Join our app using my referral code: ${referralCode}`;
     try {
-      const options = {
-        title: 'Share Referral Code via whatsapp',
-        message: message,
-        // url: `whatsapp://send?text=${encodeURIComponent(message + ' ' + getLink)}`, // Format the URL for WhatsApp
-        url: getLink,
-        failOnCancel: false,
-        social: Share.Social.WHATSAPP,
-      };
-      const result = await Share.shareSingle(options);
+      Linking.openURL(`whatsapp://send?text=${message + ' ' + getLink}`);
       console.log(`Stock Yaari Referral code shared successfully',${result}`);
     } catch (error) {
       console.error('Error sharing referral code:', error);
     }
   };
+  const shareToTelegram = async () => {
+    const getLink = await generateLink();
+    const message = `Join our app using my referral code: ${referralCode}`;
 
+    try {
+      Linking.openURL(`tg://msg?text=${message + ' ' + getLink}`);
+      // const url = `tg://msg?text=${encodeURIComponent(message + ' ' + getLink)}`;
+    } catch (error) {
+      console.error('Error sharing referral code:', error);
+    }
+  };
   const shareToFacebook = async () => {
     const getLink = await generateLink();
     const message = `Join our app using my referral code: ${referralCode}`;
+    // const facebookShareUrl = `https://www.facebook.com/dialog/share?app_id=YOUR_FACEBOOK_APP_ID&display=page&href=${(getLink)}&quote=${(message)}`;
+    const facebookShareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
+      getLink,
+    )}&quote=${encodeURIComponent(message)}`;
     try {
-      const options = {
-        title: 'Share Referral Code via whatsapp',
-        message: message,
-        // url: `whatsapp://send?text=${encodeURIComponent(message + ' ' + getLink)}`, // Format the URL for WhatsApp
-        url: getLink,
-        failOnCancel: false,
-        social: Share.Social.FACEBOOK,
-      };
-      const result = await Share.shareSingle(options);
-      console.log(`Stock Yaari Referral code shared successfully',${result}`);
+      await Linking.openURL(facebookShareUrl);
+      console.log('Opened Facebook for sharing');
     } catch (error) {
-      console.error('Error sharing referral code:', error);
+      console.error('Error opening Facebook for sharing:', error);
+
+      // If the Facebook app is not installed, attempt to open in the browser
+      const facebookBrowserUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
+        getLink,
+      )}&quote=${encodeURIComponent(message)}`;
+      try {
+        await Linking.openURL(facebookBrowserUrl);
+        console.log('Opened Facebook in the browser for sharing');
+      } catch (browserError) {
+        console.error('Error opening Facebook in the browser for sharing:', browserError);
+      }
+    }
+    //main code
+    // try {
+    //   Linking.openURL(`fb://profile/${message + ' ' + getLink}`);
+    // } catch (error) {
+    //   console.error('Error sharing referral code:', error);
+    // }
+  };
+  const shareToTwitter = async () => {
+    const getLink = await generateLink();
+    const message = `Join our app using my referral code: ${referralCode}`;
+    try {
+      // Open Twitter for sending a direct message
+      const twitterDirectMessageUrl = `twitter://messages/compose?text=${encodeURIComponent(
+        message + ' ' + getLink,
+      )}`;
+      await Linking.openURL(twitterDirectMessageUrl);
+      console.log('Opened Twitter for sending a direct message');
+    } catch (error) {
+      console.error('Error opening Twitter for sending a direct message:', error);
+      // If the Twitter app is not installed, attempt to open in the browser
+      const twitterBrowserUrl = `https://twitter.com/messages/compose?text=${encodeURIComponent(
+        message + ' ' + getLink,
+      )}`;
+      try {
+        await Linking.openURL(twitterBrowserUrl);
+        console.log('Opened Twitter in the browser for sending a direct message');
+      } catch (browserError) {
+        console.error(
+          'Error opening Twitter in the browser for sending a direct message:',
+          browserError,
+        );
+      }
+
+      // try {
+      //   // Open Twitter for posting a tweet
+      //   const twitterPostUrl = `twitter://post?message=${encodeURIComponent(message + ' ' + getLink)}`;
+      //   await Linking.openURL(twitterPostUrl);
+      //   console.log('Opened Twitter for posting a tweet');
+      // } catch (error) {
+      //   console.error('Error opening Twitter for posting a tweet:', error);
+
+      //   // If the Twitter app is not installed, attempt to open in the browser
+      //   const twitterBrowserUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(message + ' ' + getLink)}`;
+      //   try {
+      //     await Linking.openURL(twitterBrowserUrl);
+      //     console.log('Opened Twitter in the browser for posting a tweet');
+      //   } catch (browserError) {
+      //     console.error('Error opening Twitter in the browser for posting a tweet:', browserError);
+      //   }
+      // }
     }
   };
-
-  const shareToTelegram = async () => {
-    const shareMessage = 'Download our app with referral code: your-referral-code'; // Replace with your referral code
+  const shareToLinkedin = async () => {
+    const getLink = await generateLink();
+    const message = `Join our app using my referral code: ${referralCode}`;
+    const linkedinUrl = `https://www.linkedin.com/shareArticle?url=${encodeURIComponent(
+      getLink,
+    )}&title=${encodeURIComponent(message)}`;
+    try {
+      // Open LinkedIn for sharing content
+      await Linking.openURL(linkedinUrl);
+      console.log('Opened LinkedIn for sharing content');
+    } catch (error) {
+      console.error('Error opening LinkedIn for sharing content:', error);
+    }
+  };
+  const shareToInstagram = async () => {
+    const getLink = await generateLink();
+    const message = `Join our app using my referral code: ${referralCode}`;
 
     try {
-      const shareOptions = {
-        social: Share.Social.TELEGRAM,
-        message: shareMessage,
-      };
-      await Share.shareSingle(shareOptions);
+      // Open Instagram for sharing a message
+      // const instagramUrl = `instagram://msg?text=${message + ' ' + getLink}`;
+      const instagramUrl = `instagram://msg?text=${message} ${getLink}`;
+      await Linking.openURL(instagramUrl);
+      console.log('Opened Instagram for sharing a message');
     } catch (error) {
-      console.error('TELEGRAM_ERROR', error);
+      console.error('Error opening Instagram for sharing a message:', error);
+      // If the Instagram app is not installed, attempt to open in the browser
+      const instagramBrowserUrl = `https://www.instagram.com/direct/inbox/?text=${encodeURIComponent(
+        message + ' ' + getLink,
+      )}`;
+      try {
+        await Linking.openURL(instagramBrowserUrl);
+        console.log('Opened Instagram in the browser for sharing a message');
+      } catch (browserError) {
+        console.error(
+          'Error opening Instagram in the browser for sharing a message:',
+          browserError,
+        );
+      }
     }
   };
   const copyToClipboard = async () => {
@@ -189,19 +277,24 @@ const ReferScreen: FC<ReferScreenProps> = ({navigation}) => {
                 everytime!
               </Text>
               {/* your referal code CPTY490LMJGN */}
-              <View style={styles.codeContainer}>
-                <View>
-                  <Text style={styles.text_referalCode}>Your referral code</Text>
+              <TouchableOpacity style={styles.codeContainer} onPress={shareReferralCode}>
+                {/* <View>
                   <Text style={styles.referalCode}>{referralCode}</Text>
-                </View>
-                <TouchableOpacity
+                <Text style={styles.text_referalCode}>Invite a friend and you each get benefit</Text>
+
+                </View> */}
+                {/* <TouchableOpacity
                   style={styles.TouchableShareCode}
                   activeOpacity={1}
                   onPress={copyToClipboard}>
                   <Text style={styles.textShare}>SHARE</Text>
                   <Text style={styles.textCode}>CODE</Text>
-                </TouchableOpacity>
-              </View>
+                </TouchableOpacity> */}
+                <Text style={styles.referalCode}>SHARE</Text>
+                <Text style={styles.text_referalCode}>
+                  Invite a friend and you each get benefit
+                </Text>
+              </TouchableOpacity>
               {/* Shareyour refera code */}
               <TouchableOpacity onPress={shareReferralCode}>
                 <Text style={styles.textShareyoucode}>Share your referral code</Text>
@@ -210,37 +303,40 @@ const ReferScreen: FC<ReferScreenProps> = ({navigation}) => {
               <View style={styles.socialmediaContainer}>
                 <TouchableOpacity //telegram
                   style={styles.telegramContainer} //telegram
-                  onPress={shareToTelegram}>
-                  <Image source={IMAGES.telegram} style={styles.socialmediaIcon} />
-                  <Text style={styles.textstyle}>Telegram</Text>
+                  onPress={shareToFacebook}>
+                  <Image source={IMAGES.facebook} style={styles.socialmediaIcon} />
                 </TouchableOpacity>
-                <TouchableOpacity //facebook
-                  onPress={shareToFacebook}
+                <TouchableOpacity //twitter
+                  onPress={shareToTwitter}
+                  style={[styles.telegramContainer]}>
+                  <Image source={IMAGES.twitter} style={styles.socialmediaIcon} />
+                </TouchableOpacity>
+                <TouchableOpacity //linkedin
+                  onPress={shareToLinkedin}
+                  style={[styles.telegramContainer]}>
+                  <Image source={IMAGES.linkedin} style={styles.socialmediaIcon} />
+                </TouchableOpacity>
+                {/* <TouchableOpacity //instagram
+                  onPress={shareToInstagram}
+                  style={[styles.telegramContainer]}>
+                  <Image source={IMAGES.instagram} style={styles.socialmediaIcon} />
+                </TouchableOpacity> */}
+                <TouchableOpacity //telegram
+                  onPress={shareToTelegram}
                   style={[
                     styles.telegramContainer,
-                    {
-                      backgroundColor: '#0773F5',
-                      marginHorizontal: 10,
-                    },
                   ]}>
-                  <Image source={IMAGES.facebook} style={styles.socialmediaIcon} />
-                  <Text style={styles.textstyle}>Facebook</Text>
+                  <Image source={IMAGES.telegram} style={styles.socialmediaIcon} />
                 </TouchableOpacity>
                 <TouchableOpacity //whatsapp
                   onPress={shareToWhatsApp}
-                  style={[
-                    styles.telegramContainer,
-                    {
-                      backgroundColor: '#1FA900',
-                    },
-                  ]}>
+                  style={[styles.telegramContainer]}>
                   <Image source={IMAGES.whatsapp} style={styles.socialmediaIcon} />
-                  <Text style={styles.textstyle}>Whatsapp</Text>
                 </TouchableOpacity>
               </View>
             </View>
           </View>
-          <View style={styles.bottomContainer}>
+          {/* <View style={styles.bottomContainer}>
             <View style={styles.bottomcontent}>
               <FlatList
                 data={faqs}
@@ -248,7 +344,7 @@ const ReferScreen: FC<ReferScreenProps> = ({navigation}) => {
                 renderItem={renderFAQItem}
               />
             </View>
-          </View>
+          </View> */}
         </ScrollView>
       </SafeAreaView>
     </ImageBackground>

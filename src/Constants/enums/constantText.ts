@@ -51,4 +51,11 @@ export enum CONSTANT_TEXT {
   GET_CODE = 'Get Code',
   VERIFY_YOUR_OTP = 'Verify your OTP',
   ENTER_OTP = 'Enter OTP',
+  DEACTIVATE_DES = 'Please be aware that deactivating your StockYaari account involves the loss of access to the app, necessitating a activation your account. Make sure you have considered these consequences before proceeding with the deactivation process.',
+  HELP = 'Help',
+  HELP_DESC = "Welcome to StockYaari! We're here to guide you through the features and functionality of our application. If you have any questions or need assistance, you've come to the right place.",
+  NO = 'No',
+  YES = 'Yes',
+  ACTIVATE = 'Activate',
+  YOU_HAVE_NO_LONGER = 'You will no longer have access to the StockYaari app without Activation.',
 }

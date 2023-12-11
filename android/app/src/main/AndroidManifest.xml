@@ -19,6 +19,7 @@
         android:windowSoftInputMode="adjustResize|adjustPan"
         android:screenOrientation="portrait"
         android:exported="true">
+        <meta-data android:name="asset_statements" android:resource="@string/asset_statements" />
         <intent-filter>
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />

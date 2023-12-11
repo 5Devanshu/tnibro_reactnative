@@ -9,8 +9,8 @@ import Toast from 'react-native-toast-message';
 export default function App() {
   useEffect(() => {
     // OneSignal Initialization
-    // OneSignal.setAppId('3a7e2c4a-c9e1-4eb1-9257-cbd1130f4c49'); //production
-    OneSignal.setAppId('87badf4c-4538-49b8-884c-aa6ee6809b62'); ///staging
+    OneSignal.setAppId('3a7e2c4a-c9e1-4eb1-9257-cbd1130f4c49'); //production
+    // OneSignal.setAppId('87badf4c-4538-49b8-884c-aa6ee6809b62'); ///staging
 
     // promptForPushNotificationsWithUserResponse will show the native iOS or Android notification permission prompt.
     // We recommend removing the following code and instead using an In-App Message to prompt for notification permission (See step 8)
@@ -31,15 +31,20 @@ export default function App() {
     OneSignal.setNotificationOpenedHandler(notification => {
       console.log('OneSignal: notification opened:', notification);
     });
-    OneSignal.getDeviceState().then(data => {
-      const oneSignal_userId = data?.userId;
-      //console.log("DEVICE_ID",oneSignal_userId)
-      if (oneSignal_userId) {
-        AsyncStorage.setItem('oneSignal_userId', oneSignal_userId)
-          .then(() => console.log('Data stored successfully in AsyncStorage'))
-          .catch(error => console.log('Error storing data in AsyncStorage:', error));
-      }
-    });
+    const timeout = setTimeout(() => {
+      OneSignal.getDeviceState().then(data => {
+        const oneSignal_userId = data?.userId;
+        //console.log("DEVICE_ID",oneSignal_userId)
+        if (oneSignal_userId) {
+          AsyncStorage.setItem('oneSignal_userId', oneSignal_userId)
+            .then(() => console.log('Data stored successfully in AsyncStorage'))
+            .catch(error => console.log('Error storing data in AsyncStorage:', error));
+        }
+      });
+    }, 15000);
+    return () => {
+      clearTimeout(timeout);
+    };
   }, []);
   return (
     <ReduxProvider store={store}>

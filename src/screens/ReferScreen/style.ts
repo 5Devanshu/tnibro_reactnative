@@ -58,12 +58,11 @@ const styles = StyleSheet.create({
     marginTop: 19,
     paddingVertical: 5,
     paddingHorizontal: 11,
-    flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
   },
   text_referalCode: {
-    color: '#868686',
+    color: '#5C5C5C',
     fontSize: 8,
     fontWeight: '300',
     letterSpacing: -0.171,
@@ -71,11 +70,11 @@ const styles = StyleSheet.create({
     lineHeight: 11,
   },
   referalCode: {
-    color: '#339502',
-    fontSize: 16,
-    fontWeight: '600',
-    lineHeight: 22,
-    letterSpacing: -0.327,
+    color: '#5E5E5E',
+    fontSize: 18,
+    fontWeight: '800',
+    // lineHeight: 22,
+    letterSpacing: -0.36,
   },
   TouchableShareCode: {
     alignItems: 'center',
@@ -116,16 +115,18 @@ const styles = StyleSheet.create({
   },
 
   telegramContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#13A6DD',
-    borderRadius: 48,
-    paddingVertical: 6,
-    paddingHorizontal: 6,
+    // flexDirection: 'row',
+    // alignItems: 'center',
+    // backgroundColor: '#13A6DD',
+    // borderRadius: 48,
+    // paddingVertical: 6,
+    // paddingHorizontal: 6,
+    // height:34,
+    // width:23
   },
   socialmediaIcon: {
-    height: 12,
-    width: 12,
+    height: scaleWidth(35),
+    width: scaleWidth(35),
     marginRight: 6,
   },
   textstyle: {

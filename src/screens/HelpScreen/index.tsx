@@ -3,6 +3,7 @@ import {View, Text, ScrollView, TouchableOpacity, Image, FlatList} from 'react-n
 import styles from './styles';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import DeactivateModal from './DeactivateModal';
+import { CONSTANT_TEXT } from '../../Constants/enums/constantText';
 
 interface HomeScreenProps {
   navigation: any;
@@ -12,38 +13,47 @@ const HelpScreen: FC<HomeScreenProps> = ({navigation}) => {
   const [visibleModal, setVisibleModal] = useState<boolean>(false);
   const [faqs, setFaqs] = useState([
     {
-      question: 'What is Stock yaari',
-      answer:
-        'Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industrys standard dummy text ever since',
+      question: '1. What is StockYaari?',
+      answer: `StockYaari is a trading prediction app designed to assist users in making informed decisions in the stock market. It provides a platform where users can create a watchlist for their preferred shares,receive alerts for buying and selling, and stay updated on the performance of top gainers and losers in the stock market. The app aims to offer valuable insights and information to help users navigate the complexities of trading, allowing them to make more informed decisions about their investment strategies. `,
     },
     {
-      question: 'How to use Stock yaari',
-      answer: `Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since`,
+      question: 'How to Use StockYaari?',
+      answer: `To use StockYaari, follow these steps:\n
+a. Download and install the StockYaari app on your device.\n
+b. Sign up for an account or log in if you already have one.\n
+c. Explore the app features to familiarize yourself with its functionalities.\n
+d. Create a watchlist by selecting your preferred shares or stocks.\n
+e. Set up alerts for buying and selling based on your trading preferences.\n
+f. Stay informed about market trends and updates provided by StockYaari.`,
     },
     {
-      question: 'How to create your watchlist',
-      answer: `Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since`,
+      question: 'How to create a watchlist in the StockYaari App?',
+      answer: `Establishing your own Watch List on StockYaari is easy:\n
+a. Log in to your StockYaari account.\n
+b. Navigate to the "Watchlist" section within the app.\n
+c. Browse and select the shares you want to include in your watchlist.\n
+d. Save your selections to create a personalized watchlist.\n
+e. Receive timely updates and insights on the performance of your chosen stocks.`,
     },
     {
-      question: 'Who to use Stock yaari',
-      answer: `Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since`,
+      question: 'Who is eligible to use the StockYaari app?',
+      answer: `The StockYaari app is accessible to anyone interested in trading and seeking to make informed decisions in the stock market. Whether you are a novice or an experienced investor, the app is designed to cater to a broad range of users looking to create watchlists, receive alerts, and stay informed about stock market trends, making it suitable for individuals at various levels of expertise in the world of trading.`,
     },
     {
       question: 'If you wish to deactivate account',
-      answer: `Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since`,
+      answer: `a. Log in to your StockYaari account.\n
+b. Go to the account settings.\n
+c. Look for the option to deactivate or close your account.\n
+d. Follow the provided instructions to complete the deactivation process.\n
+e. Note that deactivating your account will result in the loss of access to StockYaari features and data associated with your account.`,
     },
   ]);
   const HeaderLine = () => {
     return (
       <>
-        <Text style={styles.txtHelp}>Help</Text>
-        <Text style={styles.txttitle}>
-          we’re here to help you with anything and everyting on stock yaari{' '}
-        </Text>
+        <Text style={styles.txtHelp}>{CONSTANT_TEXT.HELP}</Text>
         <Text style={styles.txtDescription}>
-          Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has
-          been the industry's standard dummy text ever since the 1500s, when an unknown Lorem Ipsum
-          is simply dummy text of the printing and typesetting industry.
+         {CONSTANT_TEXT.HELP_DESC}
         </Text>
       </>
     );
@@ -95,7 +105,6 @@ const HelpScreen: FC<HomeScreenProps> = ({navigation}) => {
           <HeaderLine />
         </View>
       </View>
-      <View style={{}}>
         <Text style={styles.faqTxt}>FAQ</Text>
         <View style={styles.bottomContainer}>
           <FlatList
@@ -104,11 +113,10 @@ const HelpScreen: FC<HomeScreenProps> = ({navigation}) => {
             renderItem={renderFAQItem}
           />
         </View>
-      </View>
       {visibleModal ? (
         <DeactivateModal
           visible={visibleModal}
-          data={'Deactivate Account Are you sure '}
+          data={'Are you sure you want to deactivate your StockYaari account?'}
           closeModal={closeMode}
           handleOnprss={handleOnprss}
           isshow={true}

@@ -43,7 +43,6 @@ export default function Otp({navigation, route}) {
   const activationIdData = useSelector(state => state.activationId);
   const {isaccountActivateSuccess, isactivationVerifySuccess, isactivationVerifyError} =
     activationIdData;
-  console.log('isactivationVerifyError', isactivationVerifyError);
 
   const [deviceDetail, setDeviceDetail] = useState({
     getUniqueId: '',
@@ -159,7 +158,7 @@ export default function Otp({navigation, route}) {
     getDeviceInfo();
   }, []);
   useEffect(() => {
-    if (isOtpVerifySuccess) {
+    if (isOtpVerifySuccess) {     
       AsyncStorage.getItem('oneSignal_userId').then(oneSignal_userId => {
         dispatch(
           uploadFcmToken({

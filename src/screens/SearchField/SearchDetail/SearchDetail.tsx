@@ -87,6 +87,9 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
       dispatch(getAlert({userid: userid}));
     }
   };
+  function formatdDate(date: string): string {
+    return moment(date).format('MMM D,YYYY');
+  }
   useEffect(() => {
     //use this for showing alerts when the page is load
     AsyncStorage.getItem('userId').then(userid => {
@@ -161,14 +164,14 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
                 <Text
                   style={{
                     color:
-                      stockDetail?.recommended?.recommendation_signal === 'Buy'
+                    item?.recommended?.recommendation_signal === 'Buy'
                         ? COLORS.Binance_green
                         : COLORS.Binance_red,
                     fontSize: 11,
                     fontWeight: '600',
                     letterSpacing: -0.191,
                   }}>
-                  {stockDetail?.recommended?.recommendation_signal}{' '}
+                  {item?.recommended?.recommendation_signal}{' '}
                   <Text style={{color: '#414141'}}>signal given on</Text>
                 </Text>
                 <Text
@@ -178,20 +181,20 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
                     fontWeight: '600',
                     letterSpacing: -0.191,
                   }}>
-                  {stockDetail?.recommended?.date} at
+                  {formatdDate(item?.recommended?.date)} at
                 </Text>
               </View>
               <Text
                 style={{
                   color:
-                    stockDetail?.recommended?.recommendation_signal === 'Buy'
+                  item?.recommended?.recommendation_signal === 'Buy'
                       ? COLORS.Binance_green
                       : COLORS.Binance_red,
                   fontSize: 16,
                   fontWeight: '700',
                   letterSpacing: -0.269,
                 }}>
-                {stockDetail?.recommended?.buyprice || stockDetail?.recommended?.sellprice}
+                {item?.recommended?.buyprice || item?.recommended?.sellprice}
               </Text>
             </View>
             <View
@@ -201,7 +204,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
                 alignItems: 'center',
                 marginTop: 4,
               }}>
-              <Text style={{color: '#414141', fontSize: 11, fontWeight: 300}}>
+              <Text style={{color: '#414141', fontSize: 11, fontWeight: "300"}}>
                 High/Low made after{'\n'}our recommendation
               </Text>
               <Text
@@ -212,7 +215,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
                   letterSpacing: -0.269,
                   textAlign: 'right',
                 }}>
-                {stockDetail?.recommended?.low || stockDetail?.recommended?.high}
+                {item?.recommended?.low || item?.recommended?.high}
               </Text>
             </View>
             <View
@@ -229,12 +232,12 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
               <View style={{flexDirection: 'row', alignItems: 'center'}}>
                 <Image //UP down arrow
                   source={
-                    stockDetail?.recommended?.color === 'red' ? IMAGES.Down_Arrow : IMAGES.Up_Arrow
+                    item?.recommended?.color === 'red' ? IMAGES.Down_Arrow : IMAGES.Up_Arrow
                   }
                   style={{
                     width: 10,
                     height: 10,
-                    tintColor: stockDetail?.recommended?.color,
+                    tintColor: item?.recommended?.color,
                   }}
                 />
                 <Text
@@ -244,7 +247,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
                     fontWeight: '700',
                     letterSpacing: -0.269,
                   }}>
-                  {stockDetail?.recommended?.pct}
+                  {item?.recommended?.pct}
                 </Text>
               </View>
             </View>
@@ -355,14 +358,14 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
           </Text>
           <Text style={{color: '#666', fontSize: 9, fontStyle: 'italic'}}>
             {' '}
-            {isSearchDetailSuccess?.response?.recommendation?.recommendation_signal}
+            {item?.recommended?.recommendation_signal}
           </Text>
         </View>
         {/* We're recommending */}
         <View style={{flexDirection: 'row', alignItems: 'center', marginTop: 8,marginBottom:10}}>
           <Text style={{color: '#666', fontSize: 8, fontStyle: 'italic'}}>
             We're recommending{' '}
-            {isSearchDetailSuccess?.response?.recommendation?.recommendation_signal} Signal since:{' '}
+            {item?.recommended?.recommendation_signal} Signal since:{' '}
           </Text>
           <Text
             style={{
@@ -376,7 +379,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
               borderWidth: 1,
               padding: 1,
             }}>
-            {formatDate(isSearchDetailSuccess?.response?.recommendation?.date)}
+            {formatDate(item?.recommended?.date)}
           </Text>
         </View>
       </View>

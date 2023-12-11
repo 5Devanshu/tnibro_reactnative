@@ -1,6 +1,7 @@
 import React from 'react';
 import {View, Modal, Text, StyleSheet, TouchableOpacity, Image} from 'react-native';
 import IMAGES from '../../Constants/enums/ImagesEnum';
+import {CONSTANT_TEXT} from '../../Constants/enums/constantText';
 
 const DeactivateModal = (props: any) => {
   const {
@@ -10,6 +11,8 @@ const DeactivateModal = (props: any) => {
     handleOnprss,
     isshow = false,
     showactivatebutton = false,
+    description = '',
+    isshowconfirm,
   } = props;
 
   return (
@@ -30,91 +33,23 @@ const DeactivateModal = (props: any) => {
               />
             </TouchableOpacity>
           </View>
-          <Text
-            style={{
-              marginTop: 36,
-              textAlign: 'center',
-              color: '#696969',
-              fontSize: 22,
-              fontWeight: '500',
-            }}>
-            {data}
-          </Text>
-          <Text
-            style={{
-              marginTop: 20,
-              paddingHorizontal: 25.16,
-              textAlign: 'center',
-              color: '#5D6166',
-              fontSize: 15,
-              fontWeight: '400',
-            }}>
-            Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum
-            has been the industry's standard dummy text ever since the 1500s, when an unknown
-          </Text>
-          {isshow && (
-            <View
-              style={{
-                flexDirection: 'row',
-                alignItems: 'center',
-                justifyContent: 'center',
-                marginTop: 24,
-                marginBottom: 36,
-              }}>
-              <TouchableOpacity
-                style={{borderRadius: 10, backgroundColor: '#339502'}}
-                onPress={() => closeModal()}>
-                <Text
-                  style={{
-                    color: '#FFF',
-                    fontSize: 13,
-                    fontWeight: '600',
-                    lineHeight: 17,
-                    paddingHorizontal: 30,
-                    paddingVertical: 9,
-                  }}>
-                  no
-                </Text>
+          <Text style={styles.txtHeader}>{data}</Text>
+          {isshowconfirm && <Text style={styles.txtDesc}>{description}</Text>}
+          {isshow && <Text style={styles.txtDesc}>{CONSTANT_TEXT.YOU_HAVE_NO_LONGER}</Text>}
+          {(isshow || isshowconfirm) && (
+            <View style={styles.ViewContainer}>
+              <TouchableOpacity style={styles.viewtouchable} onPress={() => closeModal()}>
+                <Text style={styles.textNo}>{CONSTANT_TEXT.NO}</Text>
               </TouchableOpacity>
-              <TouchableOpacity
-                style={{borderRadius: 10, backgroundColor: '#EDEDED', marginLeft: 5}}
-                onPress={() => handleOnprss()}>
-                <Text
-                  style={{
-                    color: '#A09F9F',
-                    fontSize: 13,
-                    fontWeight: '600',
-                    lineHeight: 17,
-                    paddingHorizontal: 30,
-                    paddingVertical: 9,
-                  }}>
-                  yes
-                </Text>
+              <TouchableOpacity style={styles.yesContainer} onPress={() => handleOnprss()}>
+                <Text style={styles.textYes}>{CONSTANT_TEXT.YES}</Text>
               </TouchableOpacity>
             </View>
           )}
           {showactivatebutton && (
-            <View
-              style={{
-                alignItems: 'center',
-                justifyContent: 'center',
-                marginTop: 24,
-                marginBottom: 36,
-              }}>
-              <TouchableOpacity
-                style={{borderRadius: 10, backgroundColor: '#339502', marginLeft: 5}}
-                onPress={() => handleOnprss()}>
-                <Text
-                  style={{
-                    color: '#fff',
-                    fontSize: 13,
-                    fontWeight: '600',
-                    lineHeight: 17,
-                    paddingHorizontal: 30,
-                    paddingVertical: 9,
-                  }}>
-                  Activate
-                </Text>
+            <View style={styles.ActiveateContainer}>
+              <TouchableOpacity style={styles.ActivateContainer} onPress={() => handleOnprss()}>
+                <Text style={styles.textNo}>{CONSTANT_TEXT.ACTIVATE}</Text>
               </TouchableOpacity>
             </View>
           )}
@@ -129,21 +64,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignContent: 'center',
     backgroundColor: 'rgba(0,0,0,0.2)',
-  },
-  textline: {
-    fontSize: 16,
-    marginBottom: 10,
-    color: '#5B5B5B',
-    fontWeight: '400',
-    textAlign: 'center',
-    lineHeight: 20,
-  },
-  textModalLink: {
-    color: '#339502',
-    fontSize: 16,
-    textDecorationLine: 'underline',
-    alignSelf: 'center',
-    fontWeight: '400',
   },
   closeContainer: {
     position: 'absolute',
@@ -167,5 +87,53 @@ const styles = StyleSheet.create({
     shadowRadius: 9.11,
     elevation: 14,
   },
+  txtHeader: {
+    marginTop: 36,
+    textAlign: 'center',
+    color: '#696969',
+    fontSize: 22,
+    fontWeight: '500',
+    paddingHorizontal: 5,
+  },
+  txtDesc: {
+    marginTop: 20,
+    paddingHorizontal: 25.16,
+    textAlign: 'center',
+    color: '#5D6166',
+    fontSize: 15,
+    fontWeight: '400',
+  },
+  ViewContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 24,
+    marginBottom: 36,
+  },
+  viewtouchable: {borderRadius: 10, backgroundColor: '#339502'},
+  textNo: {
+    color: '#FFF',
+    fontSize: 13,
+    fontWeight: '600',
+    lineHeight: 17,
+    paddingHorizontal: 30,
+    paddingVertical: 9,
+  },
+  yesContainer: {borderRadius: 10, backgroundColor: '#EDEDED', marginLeft: 5},
+  textYes: {
+    color: '#A09F9F',
+    fontSize: 13,
+    fontWeight: '600',
+    lineHeight: 17,
+    paddingHorizontal: 30,
+    paddingVertical: 9,
+  },
+  ActiveateContainer: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 24,
+    marginBottom: 36,
+  },
+  ActivateContainer: {borderRadius: 10, backgroundColor: '#339502', marginLeft: 5},
 });
 export default DeactivateModal;

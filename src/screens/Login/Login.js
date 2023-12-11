@@ -39,7 +39,8 @@ const indianUser = {
 
 let loginTimeout = null;
 
-export default function Login({navigation}) {
+export default function Login({navigation,route}) {
+  const { customData,name } = route.params;
   const {width, height} = Dimensions.get('window');
   const [deviceDetail, setDeviceDetail] = useState({
     getUniqueId: '',
@@ -63,7 +64,7 @@ export default function Login({navigation}) {
   const dispatch = useDispatch();
   const [isPasswordHidden, setPasswordHidden] = useState(true);
   const [isphoneno, setPhoneno] = useState('');
-
+  // console.log('countrySelected--',countrySelected);
   useEffect(() => {
     if (isAccessToken) {
       handleSession();
@@ -75,7 +76,7 @@ export default function Login({navigation}) {
 
   useEffect(() => {
     if (isLoginWithPhoneSuccess?.Details) {
-      navigation.navigate('OtpVerify', {referred_by: referralCode});
+      navigation.navigate('OtpVerify', {referred_by: customData});
     }
   }, [isLoginWithPhoneSuccess]);
 
@@ -113,7 +114,7 @@ export default function Login({navigation}) {
           isSignupSuccess?.response?.email_verified === false ||
           isLoginWithEmail?.response?.email_verified === false
         ) {
-          navigation.navigate('VerificationScreen', {referred_by: referralCode}); //send refered by
+          navigation.navigate('VerificationScreen', {referred_by: customData}); //send refered by
         }
       }
     } catch (error) {
@@ -168,7 +169,7 @@ export default function Login({navigation}) {
       let requestBody = {
         phoneno: `91${values.phone}`,
         country: countrySelected,
-        referred_by: referralCode,
+        referred_by: customData,
       };
       dispatch(loginWithPhone(requestBody));
     } else {
@@ -176,7 +177,7 @@ export default function Login({navigation}) {
         email: values.email,
         password: values.password,
         country: countrySelected,
-        referred_by: referralCode,
+        referred_by: customData,
       };
       dispatch(login(requestBody));
     }
@@ -214,8 +215,7 @@ export default function Login({navigation}) {
       try {
         console.log('Received link:', link);
         if (link.url) {
-          let referralCodee = link;
-          let Id = link.url.split('mVFa').pop();
+          let Id = link.url.split('mVFa?ref=').pop();
           console.log('ID_LINK_LOGIN:', link);
           console.log('Id:', Id);
           setReferralCode(Id);
@@ -228,7 +228,7 @@ export default function Login({navigation}) {
     useEffect(() => {
       const unsubscribe = dynamicLinks().onLink(handleLink);
       return () => {
-        // console.log('Unsubscribed from dynamic links');
+        console.log('Unsubscribed from dynamic links');
         unsubscribe;
       };
     }, []);
@@ -264,6 +264,8 @@ export default function Login({navigation}) {
             <View style={styles.header}>
               <Image source={IMAGES.Logotnibro_New} style={styles.image1} />
             </View>
+            {/* <Text style={{color:'#000'}}>{customData?customData : null}</Text> */}
+            {/* <Text style={{color:'#000'}}>-{name}</Text> */}
             <Text style={styles.selectBtnTxt}>{CONSTANT_TEXT.SIGN_IN}</Text>
             <Formik
               initialValues={getInitialValuesSet()}
@@ -345,7 +347,7 @@ export default function Login({navigation}) {
                   </View>
                   <TouchableOpacity
                     onPress={() => {
-                      navigation.navigate('Signup', {referred_by: referralCode});
+                      navigation.navigate('Signup', {referred_by: customData});
                     }}
                     style={{marginTop: 'auto'}}>
                     <Text style={styles.formFooter}>

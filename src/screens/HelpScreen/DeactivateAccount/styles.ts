@@ -29,10 +29,6 @@ const styles = StyleSheet.create({
     width: 30,
     tintColor: '#339502',
   },
-  bottomContainer: {
-    marginTop: 19,
-    marginBottom: Platform.OS === 'ios' ? 0 : 50,
-  },
   backbtnView: {
     paddingBottom: 39,
     marginHorizontal: 32,
@@ -49,16 +45,6 @@ const styles = StyleSheet.create({
     fontWeight: '400',
     marginTop: 16,
   },
-  ////
-  container: {
-    // flex: 1,
-    // justifyContent: 'center',
-    // padding: 20,
-  },
-  selectAllText: {
-    fontSize: 18,
-    marginBottom: 10,
-  },
   checkboxContainer: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -74,13 +60,10 @@ const styles = StyleSheet.create({
     backgroundColor: '#EEE',
     marginLeft: 13,
   },
-  checked: {
-    // backgroundColor: '#000',
-  },
   checkmark: {
     color: '#339502',
   },
-  labelContainer: { 
+  labelContainer: {
     flex: 1,
   },
   label: {
@@ -93,7 +76,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '400',
     marginRight: 5,
-    alignSelf:'center' 
+    alignSelf: 'center',
   },
   input: {
     color: '#000',
@@ -112,6 +95,42 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     fontSize: 16,
     color: '#fff',
+  },
+  Checkboxcontainer: {
+    backgroundColor: '#fff',
+    marginTop: 20,
+    paddingTop: 15,
+  },
+  phoneno: {
+    color: '#5D6166',
+    fontSize: 12,
+    fontWeight: '400',
+    marginTop: 38,
+    marginBottom: 10,
+  },
+  maincontainerphone: {
+    flexDirection: 'row',
+    flex: 1,
+    alignItems: 'center',
+  },
+  flagContainer: {
+    backgroundColor: '#FFFFFF',
+    paddingHorizontal: 20,
+    paddingVertical: 10,
+    borderRadius: 12,
+  },
+  phonetexbox: {
+    backgroundColor: '#FFFFFF',
+    paddingHorizontal: 20,
+    paddingVertical: Platform.OS === 'ios' ? 15 : 0,
+    marginHorizontal: 5,
+    flex: 1,
+    flexDirection: 'row',
+    borderRadius: 12,
+  },
+  errorMsg: {
+    color: 'red',
+    textAlign: 'center',
   },
 });
 export default styles;

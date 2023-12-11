@@ -32,9 +32,9 @@ const DeactiveSubmit: React.FC<DeactiveSubmitProps> = ({navigation, route}) => {
     AsyncStorage.removeItem('accessToken');
     AsyncStorage.removeItem('activeSymbol');
     AsyncStorage.removeItem('emailVerified');
-    AsyncStorage.removeItem('selectedCountry');
+    // AsyncStorage.removeItem('selectedCountry');
     AsyncStorage.removeItem('userId');
-    AsyncStorage.removeItem('oneSignal_userId');
+    // AsyncStorage.removeItem('oneSignal_userId');
     AsyncStorage.removeItem('segment_Detail');
     AsyncStorage.removeItem('isverified');
   };
@@ -57,21 +57,20 @@ const DeactiveSubmit: React.FC<DeactiveSubmitProps> = ({navigation, route}) => {
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}>
         <View style={styles.safeArea}>
-          <View style={styles.backButton_containe}>
-            {/* <Pressable onPress={() => navigation.goBack()} hitSlop={styles.hitslop}>
-              <Image source={IMAGES.Back_Icon} style={styles.backIcon} />
-            </Pressable> */}
-          </View>
-
+          {/* <View style={styles.backButton_containe}>
+          </View> */}
           <View style={styles.content}>
             <Text style={styles.headline}>Your account is deactivated</Text>
+            {/* <Text style={styles.title}>
+              Your account has been deactivated. We appreciate your time with us and hope to welcome
+              you back soon. To access your account again, simply login again. If you have any
+              questions or need assistance, feel free to contact our support team.
+            </Text> */}
             <Text style={styles.title}>
-              Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem text
-              ever since the 1500s, when an unknown{' '}
-            </Text>
-            <Text style={styles.title}>
-              Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem text
-              ever since the 1500s, when an unknown{' '}
+              Your account has been deleted. We appreciate your time with us and hope to welcome you
+              back soon. To access your account again, simply log in using your user ID and
+              password. If you have any questions or need assistance, feel free to contact our
+              support team.
             </Text>
 
             <View style={{marginTop: 44, marginBottom: 58}}>
@@ -121,7 +120,9 @@ const styles = StyleSheet.create({
   },
   content: {
     position: 'relative',
-    marginHorizontal: 28,
+    marginHorizontal: 30,
+    marginTop: Platform.OS === 'ios' ? 60 : 30,
+    // marginHorizontal: 32,
   },
   headline: {
     marginTop: scaleHeight(28),
@@ -134,7 +135,7 @@ const styles = StyleSheet.create({
     fontSize: normalizeFont(14),
     fontWeight: '400',
     marginTop: scaleHeight(16),
-    marginBottom: 63,
+    marginBottom: 30,
   },
   label: {
     color: '#5D6166',

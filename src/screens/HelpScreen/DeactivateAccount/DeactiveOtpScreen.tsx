@@ -9,13 +9,14 @@ import {
   ScrollView,
   Platform,
   ActivityIndicator,
+  TouchableOpacity,
+  Dimensions,
 } from 'react-native';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
 import {CONSTANT_TEXT} from '../../../Constants/enums/constantText';
 import {normalizeFont, scaleHeight, scaleWidth} from '../../../Constants/enums/Dimensions';
 import OTPInputView from '@twotalltotems/react-native-otp-input';
 import {useDispatch, useSelector} from 'react-redux';
-import {Dimensions} from 'react-native';
 import DeactivateModal from '../DeactivateModal';
 import {
   DeactivateFeedback,
@@ -23,7 +24,6 @@ import {
   resetDeactivatePhone,
 } from '../../../apis/Onboarding/DeactivateSlice';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import {TouchableOpacity} from 'react-native';
 import Toast from 'react-native-toast-message';
 
 interface DeactiveOtpScreenProps {
@@ -109,7 +109,7 @@ const DeactiveOtpScreen: React.FC<DeactiveOtpScreenProps> = ({navigation, route}
   return (
     <KeyboardAvoidingView
       style={styles.keyboardAvoidingView}
-      behavior={Platform.OS === 'ios' ? 'padding' : ''}
+      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       enabled
       keyboardVerticalOffset={Platform.OS === 'ios' ? (height * 1) / 100 : 30}>
       <ScrollView
@@ -160,10 +160,11 @@ const DeactiveOtpScreen: React.FC<DeactiveOtpScreenProps> = ({navigation, route}
         {visibleModal ? (
           <DeactivateModal
             visible={visibleModal}
-            data={' Deactivate Account Are you sure ?'}
+            data={'Confirm Account Deactivation'}
+            description={CONSTANT_TEXT.DEACTIVATE_DES}
             closeModal={closeMode}
             handleOnprss={handleOnprss}
-            isshow={true}
+            isshowconfirm={true}
           />
         ) : null}
       </ScrollView>
@@ -179,11 +180,6 @@ const styles = StyleSheet.create({
   flex: {
     flex: 1,
     backgroundColor: '#FFFFFF',
-  },
-  mainCon: {
-    backgroundColor: '#E5FFED',
-    flex: 1,
-    marginBottom: 200,
   },
   safeArea: {
     backgroundColor: '#E5FFED',
@@ -248,8 +244,6 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     fontSize: normalizeFont(16),
     color: '#fff',
-    // paddingVertical: 20,
-    // paddingHorizontal: 78,
   },
   danger: {
     color: 'red',

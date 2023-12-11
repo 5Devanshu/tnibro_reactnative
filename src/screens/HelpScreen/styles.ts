@@ -37,8 +37,10 @@ const styles = StyleSheet.create({
     color: '#9F9F9F',
     fontSize: 12,
     fontWeight: '300',
-    lineHeight: 12,
+    lineHeight: 16,
     letterSpacing: -0.16,
+    marginTop:5,
+    textAlign:'left'
   },
   textanswer2: {
     color: '#000',
@@ -81,12 +83,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     marginTop: 28,
   },
-  txttitle: {
-    color: '#5C5C5C',
-    fontSize: 24,
-    fontWeight: '500',
-    marginTop: 22,
-  },
+
   txtDescription: {
     color: '#5D6166',
     fontSize: 14,

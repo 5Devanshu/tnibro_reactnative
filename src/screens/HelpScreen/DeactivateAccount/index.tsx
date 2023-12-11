@@ -93,8 +93,9 @@ const DeactivateScreen: React.FC<DeactivateScreenProps> = ({navigation, route}) 
       <>
         <Text style={styles.txtHelp}>Deactivate account</Text>
         <Text style={styles.txttitle}>
-          Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem text ever
-          since the 1500s, when an unknown
+          We value your feedback! Please take a moment to let us know the reason for deactivating
+          your StockYaari account. Your insights are important in helping us enhance our services
+          and address any concerns you may have. Thank you for sharing your feedback with us.
         </Text>
         <Text style={{marginTop: 40, color: '#5D6166', fontSize: 12, fontWeight: '400'}}>
           Why you want to Deactivate account !
@@ -105,18 +106,13 @@ const DeactivateScreen: React.FC<DeactivateScreenProps> = ({navigation, route}) 
   const CustomCheckBox = ({label, checked, onChange}) => {
     return (
       <TouchableOpacity style={styles.checkboxContainer} onPress={onChange}>
-        <View style={[styles.checkbox, checked && styles.checked]}>
-          {checked && <Text style={styles.checkmark}>✓</Text>}
-        </View>
+        <View style={[styles.checkbox]}>{checked && <Text style={styles.checkmark}>✓</Text>}</View>
         <View style={styles.labelContainer}>
           <Text style={styles.label}>{label}</Text>
         </View>
       </TouchableOpacity>
     );
   };
-  // const Checked_data = options.filter(value => {
-  //   return value?.checked === true;
-  // });
   const Checked_data = options
     .filter(option => option.checked === true)
     .map(option => option.code)
@@ -142,7 +138,7 @@ const DeactivateScreen: React.FC<DeactivateScreenProps> = ({navigation, route}) 
               <Image source={IMAGES.Back_Icon} style={styles.backIcon} />
             </TouchableOpacity>
             <HeaderLine />
-            <View style={{backgroundColor: '#fff', marginTop: 20, paddingTop: 15}}>
+            <View style={styles.Checkboxcontainer}>
               {/* <View style={styles.container}> */}
               {/* <TouchableOpacity onPress={toggleAllOptions}>
                   <Text style={styles.selectAllText}>Select/Deselect All</Text>
@@ -157,36 +153,12 @@ const DeactivateScreen: React.FC<DeactivateScreenProps> = ({navigation, route}) 
               ))}
               {/* </View> */}
             </View>
-            <Text
-              style={{
-                color: '#5D6166',
-                fontSize: 12,
-                fontWeight: '400',
-                marginTop: 38,
-                marginBottom: 10,
-              }}>
-              Phone Number
-            </Text>
-            <View
-              style={{
-                flexDirection: 'row',
-                flex: 1,
-                alignItems: 'center',
-              }}>
-              <View
-                style={{backgroundColor: '#FFFFFF', paddingHorizontal: 20, paddingVertical: 10,borderRadius:12}}>
+            <Text style={styles.phoneno}>Phone Number</Text>
+            <View style={styles.maincontainerphone}>
+              <View style={styles.flagContainer}>
                 <Flag code={'IN'} size={32} />
               </View>
-              <View
-                style={{
-                  backgroundColor: '#FFFFFF',
-                  paddingHorizontal: 20,
-                  paddingVertical: Platform.OS === 'ios' ? 15 : 0,
-                  marginHorizontal: 5,
-                  flex: 1,
-                  flexDirection: 'row',
-                  borderRadius:12
-                }}>
+              <View style={styles.phonetexbox}>
                 <Text style={styles.input1}>91+</Text>
                 <TextInput
                   style={styles.input}
@@ -198,7 +170,7 @@ const DeactivateScreen: React.FC<DeactivateScreenProps> = ({navigation, route}) 
                 />
               </View>
             </View>
-            <Text style={{color: 'red', textAlign: 'center'}}>{errormsg}</Text>
+            <Text style={styles.errorMsg}>{errormsg}</Text>
             <Pressable
               style={[styles.LoginBtn, {opacity: isButtonDisable ? 0.5 : 1}]}
               onPress={handleSubmit}

@@ -63,6 +63,9 @@ const IMAGES = {
   facebook: require('../../assets/images/facebook.png'),
   telegram: require('../../assets/images/telegram.png'),
   whatsapp: require('../../assets/images/whatsapp.png'),
+  instagram: require('../../assets/images/instagram.png'),
+  linkedin: require('../../assets/images/linkedin.png'),
+  twitter: require('../../assets/images/twitter.png'),
   ArrowUP: require('../../assets/images/ArrowUP.png'),
   ArrowDown: require('../../assets/images/ArrowDown.png'),
 };

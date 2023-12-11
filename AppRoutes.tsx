@@ -29,10 +29,13 @@ import ChartScreen from './src/screens/OptionsScreen/OptionDetail/ChartScreen';
 import DeactivateScreen from './src/screens/HelpScreen/DeactivateAccount';
 import DeactiveOtpScreen from './src/screens/HelpScreen/DeactivateAccount/DeactiveOtpScreen';
 import DeactiveSubmit from './src/screens/HelpScreen/DeactivateAccount/DeactiveSubmit';
+import dynamicLinks from '@react-native-firebase/dynamic-links';
 
 const Stack = createNativeStackNavigator();
 
 export default function Routes() {
+  const [referralCode, setReferralCode] = useState(null);
+
   // StatusBar.setBackgroundColor('#DFFFE8F'); // White background color
   StatusBar.setBarStyle('dark-content'); // Dark text color
 
@@ -98,7 +101,22 @@ export default function Routes() {
     // notificationListener();
     // requestUserPermission()
   }, []);
-
+  useEffect(() => {
+    dynamicLinks()
+      .getInitialLink()
+      .then(link => {
+        console.log('Background_Link_AppRoutes', link);
+        if (link.url) {
+          let URLId = link.url.split('mVFa?ref=').pop();
+          console.log('ID_LINK_LOGIN:', link);
+          console.log('Id:', URLId);
+          setReferralCode(URLId);
+        }
+      })
+      .catch(error => {
+        console.log('errorr:', error);
+      });
+  }, []);
   return (
     <NavigationContainer>
       <Stack.Navigator
@@ -117,7 +135,8 @@ export default function Routes() {
           component={Welcome}
           options={{headerShown: false}}
         /> */}
-        <Stack.Screen name="Login" component={Login} />
+        <Stack.Screen name="Login" component={Login}
+         initialParams={{ customData: referralCode ,name:'bala'}} />
         <Stack.Screen name="Signup" component={Signup} options={{headerShown: false}} />
         <Stack.Screen name="Home" component={Home} />
         <Stack.Screen name="OtpVerify" component={Otp} options={{headerShown: false}} />

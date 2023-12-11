@@ -1735,7 +1735,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
                                     </Modal>
                                   </View>
                                 )}
-                                {index == 14 && (
+                                {/* {index == 14 && (
                                   <View style={{width: '80%'}}>
                                     <Getdropdown
                                       oper_type="fiftytwo_weeks_high_operator" ///operater value <,>
@@ -1744,8 +1744,8 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
                                       input_value={selectedFilters.fiftytwo_weeks_high_value}
                                     />
                                   </View>
-                                )}
-                                {index == 15 && (
+                                )} */}
+                                {/* {index == 15 && (
                                   <View style={{width: '80%'}}>
                                     <Getdropdown
                                       oper_type="fiftytwo_weeks_low_operator" ///operater value <,>
@@ -1754,7 +1754,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
                                       input_value={selectedFilters.fiftytwo_weeks_low_value}
                                     />
                                   </View>
-                                )}
+                                )} */}
                               </View>
                             </View>
                           </View>

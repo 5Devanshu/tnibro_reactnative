@@ -23,7 +23,7 @@ const CustomDrawerContent = (props: any) => {
     AsyncStorage.removeItem('emailVerified');
     AsyncStorage.removeItem('selectedCountry');
     AsyncStorage.removeItem('userId');
-    AsyncStorage.removeItem('oneSignal_userId');
+    // AsyncStorage.removeItem('oneSignal_userId');
     AsyncStorage.removeItem('segment_Detail');
     AsyncStorage.removeItem('isverified');
   };

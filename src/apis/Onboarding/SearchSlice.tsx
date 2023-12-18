@@ -46,7 +46,7 @@ const SearchFieldSlice = createSlice({
       state.loader = false;
       state.error = action.payload;
     },
-    /// SearchDetail
+    /// SearchDetail after click on stock
     postSearchDetail(state, action) {
       state.isloader = true;
       state.isSearchDetailSuccess = '';

@@ -11,7 +11,6 @@ import {
   RefreshControl,
   ActivityIndicator,
   Modal,
-  StyleSheet,
 } from 'react-native';
 import {COLORS} from '../../../Constants/enums/colorsEnum';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
@@ -25,6 +24,7 @@ import DatePicker from 'react-native-modern-datepicker';
 import {getFormatedDate} from 'react-native-modern-datepicker';
 import moment from 'moment';
 import {scaleHeight, scaleWidth} from '../../../Constants/enums/Dimensions';
+import styles from './style';
 
 interface SearchDetailProps {
   navigation: any;
@@ -43,7 +43,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
   const parsedObject3 = SearchData && JSON.parse(SearchData?.year_high);
   const authenticationData = useSelector((state: any) => state.authentication);
   const {isGetAlertSuccess, isdeleteAlertSuccess} = authenticationData;
-  const [stockDetail, setStockDetail] = useState({});
+  const [stockDetail, setStockDetail] = useState();
 
   const [refreshing, setRefreshing] = useState(false);
 
@@ -57,7 +57,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
   const today = new Date();
   const startDate = getFormatedDate(today.setDate(today.getDate()), 'YYYY/MM/DD');
   const [selectedStartDate, setSelectedStartDate] = useState(today); /// use for selected date
-
+ console.log('selectedStartDate',selectedStartDate)
   const [startedDate, setStartedDate] = useState(startDate); // use to show current date and
 
   React.useEffect(() => {
@@ -149,87 +149,61 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
   const HeaderCard = ({item}) => {
     return (
       <View>
-        <Text allowFontScaling={false} style={{color: '#438883', fontSize: 26, fontWeight: '700', letterSpacing: -0.508}}>
+        <Text allowFontScaling={false} style={styles.SymbolName}>
           {item?.symbol}
         </Text>
-        <View style={{flexDirection: 'row', justifyContent: 'space-between', marginTop: 12}}>
+        <View style={styles.BuysignalView}>
           <View style={{width: '60%'}}>
-            <View
-              style={{
-                flexDirection: 'row',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-              }}>
+            <View style={styles.signalView}>
               <View>
-                <Text allowFontScaling={false}
-                  style={{
+                <Text
+                  allowFontScaling={false}
+                  style={[
+                    styles.signalText,
+                    {
+                      color:
+                        item?.recommended?.recommendation_signal === 'Buy'
+                          ? COLORS.Binance_green
+                          : COLORS.Binance_red,
+                    },
+                  ]}>
+                  {item?.recommended?.recommendation_signal}
+                  {' '}
+                  <Text allowFontScaling={false} style={styles.txtBlackColor}>
+                    signal given on
+                  </Text>
+                </Text>
+                <Text allowFontScaling={false} style={styles.signalDate}>
+                  {formatdDate(item?.recommended?.date)} at
+                </Text>
+              </View>
+              <Text
+                allowFontScaling={false}
+                style={[
+                  styles.txtPrice,
+                  {
                     color:
                       item?.recommended?.recommendation_signal === 'Buy'
                         ? COLORS.Binance_green
                         : COLORS.Binance_red,
-                    fontSize: 15,
-                    fontWeight: '600',
-                    letterSpacing: -0.191,
-                  }}>
-                  {item?.recommended?.recommendation_signal}{' '}
-                  <Text allowFontScaling={false} style={{color: '#414141'}}>signal given on</Text>
-                </Text>
-                <Text allowFontScaling={false}
-                  style={{
-                    color: '#414141',
-                    fontSize: 15,
-                    fontWeight: '600',
-                    letterSpacing: -0.191,
-                  }}>
-                  {formatdDate(item?.recommended?.date)} at
-                </Text>
-              </View>
-              <Text allowFontScaling={false}
-                style={{
-                  color:
-                    item?.recommended?.recommendation_signal === 'Buy'
-                      ? COLORS.Binance_green
-                      : COLORS.Binance_red,
-                  fontSize: 16,
-                  fontWeight: '700',
-                  letterSpacing: -0.269,
-                }}>
+                  },
+                ]}>
                 {item?.recommended?.buyprice || item?.recommended?.sellprice}
               </Text>
             </View>
-            <View
-              style={{
-                flexDirection: 'row',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                marginTop: 4,
-              }}>
-              <Text allowFontScaling={false} style={{color: '#414141', fontSize: 13, fontWeight: '300'}}>
+            <View style={styles.HighLowView}>
+              <Text allowFontScaling={false} style={styles.HighLowText}>
                 High/Low made after{'\n'}our recommendation
               </Text>
-              <Text allowFontScaling={false}
-                style={{
-                  color: '#3BAF88',
-                  fontSize: 16,
-                  fontWeight: '700',
-                  letterSpacing: -0.269,
-                  textAlign: 'right',
-                }}>
+              <Text allowFontScaling={false} style={styles.HighLowPrice}>
                 {item?.recommended?.low || item?.recommended?.high}
               </Text>
             </View>
-            <View
-              style={{
-                flexDirection: 'row',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                marginTop: 4,
-              }}>
-              <Text allowFontScaling={false}
-                style={{color: '#414141', fontSize: 15, fontWeight: '600', letterSpacing: -0.191}}>
+            <View style={styles.HighLowView}>
+              <Text allowFontScaling={false} style={styles.GainSaveText}>
                 GAIN / SAVE
               </Text>
-              <View style={{flexDirection: 'row', alignItems: 'center'}}>
+              <View style={styles.pctView}>
                 <Image //UP down arrow
                   source={item?.recommended?.color === 'red' ? IMAGES.Down_Arrow : IMAGES.Up_Arrow}
                   style={{
@@ -238,13 +212,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
                     tintColor: item?.recommended?.color,
                   }}
                 />
-                <Text allowFontScaling={false}
-                  style={{
-                    color: '#339502',
-                    fontSize: 16,
-                    fontWeight: '700',
-                    letterSpacing: -0.269,
-                  }}>
+                <Text allowFontScaling={false} style={styles.Percentage}>
                   {item?.recommended?.pct}
                 </Text>
               </View>
@@ -298,115 +266,74 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
           </View>
         </View>
         {/* backend testing */}
-        <Text allowFontScaling={false}
-          style={{
-            color: '#438883',
-            fontSize: 18,
-            fontWeight: '700',
-            letterSpacing: -0.254,
-            marginTop: 16,
-          }}>
+        <Text allowFontScaling={false} style={styles.backtesting}>
           Back Testing
         </Text>
-        <View
-          style={{
-            flexDirection: 'row',
-            width: '90%',
-            alignItems: 'center',
-            marginTop: 6,
-          }}>
+        <View style={styles.backtestingcontainer}>
           <TouchableWithoutFeedback onPress={handleOnPressStartDate}>
             <Image
               alt=""
               resizeMode="contain"
-              style={[{width: 60, height: 60}]}
+              style={{width: 60, height: 60}}
               source={IMAGES.calendar}
             />
           </TouchableWithoutFeedback>
-          <Text allowFontScaling={false}
-            style={{
-              color: '#454545',
-              fontSize: 15,
-              fontWeight: '400',
-              letterSpacing: -0.2,
-              alignSelf: 'center',
-              marginLeft: 14,
-              width:'85%'
-            }}>
-            You can do backtesting of this stock by selecting date. It will show you the previous
-            recommendation of this app. It will help you to build trust on recommendations.
+          <Text allowFontScaling={false} style={styles.backtesingDes}>
+            {CONSTANT_TEXT.BACK_TESING_DEC}
           </Text>
         </View>
         {/* Our Recommendation On or Before */}
         <View
           style={{
-            // alignItems: 'center',
             marginTop: 20,
           }}>
-          <Text allowFontScaling={false} style={{color: '#666', fontSize: 15, fontStyle: 'italic'}}>
+          <Text allowFontScaling={false} style={styles.txt_SignalSince}>
             Our Recommendation On or Before
           </Text>
-          <View style={{flexDirection: 'row', alignItems: 'center'}}>
-            <Text allowFontScaling={false}
-              style={{
-                color: '#000',
-                fontSize: 15,
-                fontStyle: 'normal',
-                fontWeight: '500',
-                letterSpacing: -0.16,
-                borderColor: '#339502',
-                borderWidth: 1,
-                padding: 1,
-              }}>
+          <View style={styles.Reccom_View}>
+            <Text allowFontScaling={false} style={styles.recommendationDate}>
               {'  '}
               {formatDate(selectedStartDate)}
               {'  '}
             </Text>
-            <Text allowFontScaling={false}
-              style={{
-                color:
-                  isSearchDetailSuccess?.response?.recommendation?.recommendation_signal === 'Buy'
-                    ? '#339502'
-                    : COLORS.Binance_red,
-                fontStyle: 'italic',
-                fontSize: 20,
-                fontWeight: '800',
-              }}>
+            <Text
+              allowFontScaling={false}
+              style={[
+                styles.Txtrecommendation_Signal,
+                {
+                  color:
+                    isSearchDetailSuccess?.response?.recommendation?.recommendation_signal === 'Buy'
+                      ? '#339502'
+                      : COLORS.Binance_red,
+                },
+              ]}>
               {'  '} {isSearchDetailSuccess?.response?.recommendation?.recommendation_signal}
             </Text>
           </View>
         </View>
         {/* We're recommending */}
         <View style={{marginTop: 8, marginBottom: 10}}>
-          <Text allowFontScaling={false} style={{color: '#666', fontSize: 15, fontStyle: 'italic'}}>
+          <Text allowFontScaling={false} style={styles.txt_SignalSince}>
             We're recommending{' '}
           </Text>
-          <View style={{flexDirection: 'row', alignItems: 'center'}}>
-            <Text allowFontScaling={false}
-              style={{
-                color:
-                  isSearchDetailSuccess?.response?.recommendation?.recommendation_signal === 'Buy'
-                    ? '#339502'
-                    : COLORS.Binance_red,
-                fontSize: 20,
-                fontWeight: '800',
-                fontStyle: 'italic',
-              }}>
+          <View style={styles.Reccom_View}>
+            <Text
+              allowFontScaling={false}
+              style={[
+                styles.Txtrecommendation_Signal,
+                {
+                  color:
+                    isSearchDetailSuccess?.response?.recommendation?.recommendation_signal === 'Buy'
+                      ? '#339502'
+                      : COLORS.Binance_red,
+                },
+              ]}>
               {isSearchDetailSuccess?.response?.recommendation?.recommendation_signal}{' '}
             </Text>
-            <Text allowFontScaling={false} style={{color: '#666', fontSize: 15, fontStyle: 'italic'}}>Signal since:</Text>
-            <Text allowFontScaling={false}
-              style={{
-                color: '#000',
-                fontSize: 15,
-                fontStyle: 'normal',
-                fontWeight: '500',
-                letterSpacing: -0.16,
-
-                borderColor: '#339502',
-                borderWidth: 1,
-                padding: 1,
-              }}>
+            <Text allowFontScaling={false} style={styles.txt_SignalSince}>
+              Signal since:
+            </Text>
+            <Text allowFontScaling={false} style={styles.recommendationDate}>
               {'  '}
               {formatDate(isSearchDetailSuccess?.response?.recommendation?.date)}
               {'  '}
@@ -416,27 +343,29 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
       </View>
     );
   };
-  const ContentDetail = ({item, Detail, Value, check, percent, colors = ''}) => {
+  // const ContentDetail = ({item, Detail, Value, check, percent, colors = ''}) => {
+  const ContentDetail: React.FC<{
+    Detail: string;
+    Value: string | number;
+    check: boolean | string;
+    percent: number;
+    colors?: string;
+  }> = ({Detail, Value, check, percent, colors = ''}) => {
     return (
       <>
-        <View
-          style={{
-            flexDirection: 'row',
-            justifyContent: 'space-between',
-            paddingHorizontal: 32,
-            backgroundColor: '#FFF',
-            marginBottom: 12,
-            borderColor: '#ADADAD',
-            borderWidth: 0.2,
-          }}>
-          <Text allowFontScaling={false} style={{paddingVertical: 6, color: '#666', fontSize: 14}}>{Detail}</Text>
-          <View>
+        <View style={styles.Maincontainer}>
+          <Text allowFontScaling={false} style={styles.DetailText}>
+            {Detail}
+          </Text>
+          <View style={{justifyContent: 'center'}}>
             <View style={{flexDirection: 'row'}}>
-              <Text allowFontScaling={false} style={{paddingVertical: 6, color: '#000', fontSize: 14, textAlign: 'right'}}>
+              <Text allowFontScaling={false} style={styles.textValue}>
                 {Value}
               </Text>
               {check && (
-                <Text allowFontScaling={false} style={{paddingVertical: 6, color: colors, fontSize: 14}}>
+                <Text
+                  allowFontScaling={false}
+                  style={{paddingVertical: 6, color: colors, fontSize: 14}}>
                   {'  '}
                   {percent}%
                 </Text>
@@ -444,11 +373,14 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
             </View>
             {check === 'high' && (
               <>
-                <Text allowFontScaling={false} style={{fontSize: 11, fontStyle: 'italic', color: '#000'}}>
+                <Text
+                  allowFontScaling={false}
+                  style={{fontSize: 11, fontStyle: 'italic', color: '#000'}}>
                   {parsedObject3?.year_high_gap_pcnt}
                   {parsedObject3?.year_high_gap_pcnt > 0 && '%'} Away from 52 Weeks High
                 </Text>
-                <Text allowFontScaling={false}
+                <Text
+                  allowFontScaling={false}
                   style={{
                     textAlign: 'right',
                     fontSize: 14,
@@ -466,11 +398,14 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
             )}
             {check === 'low' && (
               <>
-                <Text allowFontScaling={false} style={{fontSize: 11, fontStyle: 'italic', color: '#000'}}>
+                <Text
+                  allowFontScaling={false}
+                  style={{fontSize: 11, fontStyle: 'italic', color: '#000'}}>
                   {parsedObject?.year_low_gap_pcnt}
                   {parsedObject?.year_low_gap_pcnt && '%'} Away from 52 Weeks Low
                 </Text>
-                <Text allowFontScaling={false}
+                <Text
+                  allowFontScaling={false}
                   style={{
                     textAlign: 'right',
                     fontSize: 14,
@@ -493,7 +428,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
   };
   return (
     <ScrollView
-      style={{flex: 1, backgroundColor: '#D0FFDD'}}
+      style={styles.scrollContainer}
       refreshControl={
         <RefreshControl
           refreshing={refreshing}
@@ -502,69 +437,36 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
           colors={['#000']}
         />
       }>
-      <View
-        style={{
-          marginTop: 64,
-          marginHorizontal: 32,
-          flexDirection: 'row',
-          alignItems: 'center',
-          flex: 1,
-        }}>
-        <Pressable onPress={() => navigation.goBack()}>
-          <Image source={IMAGES.Back_Icon} style={{height: 30, width: 30}} />
+      <View style={styles.backIconContainer}>
+        <Pressable onPress={() => navigation.goBack()} hitSlop={styles.hitSlop}>
+          <Image source={IMAGES.Back_Icon} style={styles.backIcon} />
         </Pressable>
-        <Text allowFontScaling={false}
-          style={{flex: 1, textAlign: 'center', color: '#051933', fontSize: 21, fontWeight: '600'}}>
+        <Text allowFontScaling={false} style={styles.heardertext}>
           Details
         </Text>
       </View>
       {isloader ? (
-        <View
-          style={{
-            alignItems: 'center',
-            justifyContent: 'center',
-            height: '100%',
-            flex: 1,
-          }}>
+        <View style={styles.ActivityIndicator}>
           <ActivityIndicator size={CONSTANT_TEXT.LARGE} color="blue" />
         </View>
       ) : isSearchDetailSuccess?.response &&
         Object.keys(isSearchDetailSuccess?.response).length !== 0 ? (
-        <View
-          style={{
-            flex: 1,
-            backgroundColor: '#F4F9F5', //
-            borderTopLeftRadius: 30,
-            borderTopRightRadius: 30,
-            marginTop: 30,
-          }}>
-          <View style={{marginHorizontal: 32, marginTop: 28}}>
+        <View style={styles.container}>
+          <View style={styles.headerView}>
             <HeaderCard item={stockDetail} />
-            {/* FAFFFB */}
           </View>
-          <View style={{backgroundColor: '#FAFFFB'}}>
-            <Text allowFontScaling={false}
-              style={{
-                color: '#000',
-                paddingVertical: 21,
-                marginLeft: 32,
-                fontSize: 17,
-              }}>
+          <View style={styles.stockDetailContainer}>
+            <Text allowFontScaling={false} style={styles.txtStockDetail}>
               stocks details
             </Text>
-          </View>
-          <View style={{backgroundColor: '#FAFFFB', paddingBottom: 50}}>
-            <ContentDetail item={stockDetail} Detail={'CURRENT PRICE'} Value={stockDetail?.CMP} />
+            <ContentDetail Detail={'CURRENT PRICE'} Value={stockDetail?.CMP} />
             <ContentDetail
-              item={stockDetail}
               Detail={'% CHANGE'}
-              // Value={[stockDetail?.pChange, '%']}
               check={true}
               percent={stockDetail?.pChange}
               colors={stockDetail?.pChange >= 0 ? COLORS.Binance_green : COLORS.Binance_red}
             />
             <ContentDetail
-              item={stockDetail}
               Detail={'VOL %'}
               Value={[stockDetail?.volume]}
               check={true}
@@ -572,7 +474,6 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
               colors={stockDetail?.pvolumeChange >= 0 ? COLORS.Binance_green : COLORS.Binance_red}
             />
             <ContentDetail
-              item={stockDetail}
               Detail={' 7 DAYS AVG VOL %'}
               Value={[parsedObject1?.volume]}
               check={true}
@@ -580,8 +481,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
               colors={parsedObject1?.volume_pcnt >= 0 ? COLORS.Binance_green : COLORS.Binance_red}
             />
             <ContentDetail
-              item={stockDetail}
-              Detail={'10 DAYS AVG VOL %'}
+              Detail={'10 DAYS AVG\nVOL %'}
               Value={[stockDetail?.ten_days_avgVolume]}
               check={true}
               percent={stockDetail?.ten_days_avg_pChange}
@@ -590,294 +490,32 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
               }
             />
             <ContentDetail
-              item={stockDetail}
-              Detail={'VOL GREATEST OPEN DAYS'}
+              Detail={'VOL GREATEST\nOPEN DAYS'}
               Value={[
                 stockDetail?.volume_greatest,
-                ' ',
                 stockDetail?.volume_greatest > 0 ? CONSTANT_TEXT.DAYS_AGO : CONSTANT_TEXT.DAY_AGO,
               ]}
             />
             <ContentDetail
-              item={stockDetail}
-              Detail={'PREVIOUS DAY CANDLESTICK'}
+              Detail={'PREVIOUS DAY\nCANDLESTICK PATTERN'}
               Value={[stockDetail?.previous_pattern]}
             />
+            <ContentDetail Detail={'CURRENT CANDLESTICK\nPATTERN'} Value={[stockDetail?.pattern]} />
+            <ContentDetail Detail={'PRE-MARKET OPEN / %'} Value={[stockDetail?.open]} />
+            <ContentDetail Detail={'HIGH'} Value={[stockDetail?.high]} />
+            <ContentDetail Detail={'LOW'} Value={[stockDetail?.low]} />
+            <ContentDetail Detail={'PREV CLOSE'} Value={[stockDetail?.previous_close]} />
             <ContentDetail
-              item={stockDetail}
-              Detail={'CURRENT CANDLESTICK PATTERN'}
-              Value={[stockDetail?.pattern]}
-            />
-            <ContentDetail
-              item={stockDetail}
-              Detail={'PRE-MARKET OPEN / %'}
-              Value={[stockDetail?.open]}
-            />
-            <ContentDetail item={stockDetail} Detail={'HIGH'} Value={[stockDetail?.high]} />
-            <ContentDetail item={stockDetail} Detail={'LOW'} Value={[stockDetail?.low]} />
-            <ContentDetail
-              item={stockDetail}
-              Detail={'PREV CLOSE'}
-              Value={[stockDetail?.previous_close]}
-            />
-            <ContentDetail
-              item={stockDetail}
               Detail={`52 Weeks High\nmade ${parsedObject3?.year_high_day_ago} days ago.`}
               Value={[parsedObject3?.year_high || CONSTANT_TEXT.BLANK_FIELD]}
               check="high"
             />
             <ContentDetail
-              item={stockDetail}
               Detail={`52 Weeks Low\nmade ${parsedObject?.year_low_day_ago} days ago.`}
               Value={[parsedObject?.year_low || '---']}
               check="low"
             />
           </View>
-
-          {/* <View style={{marginTop: 15}}>
-        
-            <View //current price
-              style={{
-                flexDirection: 'row',
-                backgroundColor: 'white',
-                borderBottomWidth: 1,
-                padding: 5,
-                marginBottom: 10,
-              }}>
-              <Text style={{color: COLORS.Black, fontSize: 15, fontWeight: '500'}}>% CHANGE</Text>
-              <Text
-                style={{
-                  color: stockDetail?.pChange >= 0 ? COLORS.Binance_green : COLORS.Binance_red,
-                  marginLeft: 15,
-                }}>
-                {stockDetail?.pChange}%
-              </Text>
-            </View>
-            <View //volume %
-              style={{
-                flexDirection: 'row',
-                backgroundColor: 'white',
-                borderBottomWidth: 1,
-                padding: 5,
-                marginBottom: 10,
-              }}>
-              <Text style={{color: COLORS.Black, fontSize: 15, fontWeight: '500'}}>VOL %</Text>
-              <Text style={{color: COLORS.Black, marginLeft: 15}}>{stockDetail?.volume}</Text>
-              <Text
-                style={{
-                  color:
-                    stockDetail?.pvolumeChange >= 0 ? COLORS.Binance_green : COLORS.Binance_red,
-                  marginLeft: 15,
-                }}>
-                {stockDetail?.pvolumeChange}%
-              </Text>
-            </View>
-
-            <View //7 DAYS AVG VOL %
-              style={{
-                flexDirection: 'row',
-                backgroundColor: 'white',
-                borderBottomWidth: 1,
-                padding: 5,
-                marginBottom: 10,
-              }}>
-              <Text style={{color: COLORS.Black, fontSize: 15, fontWeight: '500'}}>
-                7 DAYS AVG VOL %
-              </Text>
-              <Text style={{color: COLORS.Black, marginLeft: 15}}>{parsedObject1?.volume}</Text>
-              <Text
-                style={{
-                  color:
-                    parsedObject1?.volume_pcnt >= 0 ? COLORS.Binance_green : COLORS.Binance_red,
-                  marginLeft: 15,
-                }}>
-                {parsedObject1?.volume_pcnt}
-              </Text>
-            </View>
-            <View //10 DAYS AVG VOL %
-              style={{
-                flexDirection: 'row',
-                backgroundColor: 'white',
-                borderBottomWidth: 1,
-                padding: 5,
-                marginBottom: 10,
-              }}>
-              <Text style={{color: COLORS.Black, fontSize: 15, fontWeight: '500'}}>
-                10 DAYS AVG VOL %
-              </Text>
-              <Text style={{color: COLORS.Black, marginLeft: 15}}>
-                {' '}
-                {stockDetail?.ten_days_avgVolume}
-              </Text>
-              <Text
-                style={{
-                  color:
-                    stockDetail?.ten_days_avg_pChange >= 0
-                      ? COLORS.Binance_green
-                      : COLORS.Binance_red,
-                  marginLeft: 15,
-                }}>
-                {stockDetail?.ten_days_avg_pChange}%
-              </Text>
-            </View>
-            <View //VOL GREATEST OPEN DAYS
-              style={{
-                flexDirection: 'row',
-                backgroundColor: 'white',
-                borderBottomWidth: 1,
-                padding: 5,
-                marginBottom: 10,
-              }}>
-              <Text style={{color: COLORS.Black, fontSize: 15, fontWeight: '500'}}>
-                VOL GREATEST OPEN DAYS
-              </Text>
-              <Text style={{color: COLORS.Black, marginLeft: 15}}>
-                {stockDetail?.volume_greatest}{' '}
-                {stockDetail?.volume_greatest > 0 ? CONSTANT_TEXT.DAYS_AGO : CONSTANT_TEXT.DAY_AGO}
-              </Text>
-            </View>
-            <View //PREVIOUS DAY CANDLESTICK PATTERN
-              style={{
-                backgroundColor: 'white',
-                borderBottomWidth: 1,
-                padding: 5,
-                marginBottom: 10,
-                alignContent: 'center',
-              }}>
-              <Text style={{color: COLORS.Black, fontSize: 15, fontWeight: '500'}}>
-                PREVIOUS DAY CANDLESTICK
-              </Text>
-              <View style={{alignSelf: 'flex-start', backgroundColor: 'purple', borderRadius: 10}}>
-                <Text
-                  style={{
-                    color: COLORS.White,
-                    padding: 7,
-                    fontWeight: '600',
-                  }}>
-                  {stockDetail?.previous_pattern}
-                </Text>
-              </View>
-            </View>
-            <View // CURRENT CANDLESTICK PATTERN
-              style={{
-                backgroundColor: 'white',
-                borderBottomWidth: 1,
-                padding: 5,
-                marginBottom: 10,
-                alignContent: 'center',
-              }}>
-              <Text style={{color: COLORS.Black, fontSize: 15, fontWeight: '500'}}>
-                CURRENT CANDLESTICK PATTERN
-              </Text>
-              <View style={{alignSelf: 'flex-start', backgroundColor: 'purple', borderRadius: 10}}>
-                <Text
-                  style={{
-                    color: COLORS.White,
-                    padding: 7,
-                    fontWeight: '600',
-                  }}>
-                  {stockDetail?.pattern}
-                </Text>
-              </View>
-            </View>
-            <View //PRE-MARKET OPEN / %
-              style={{
-                flexDirection: 'row',
-                backgroundColor: 'white',
-                borderBottomWidth: 1,
-                padding: 5,
-                marginBottom: 10,
-              }}>
-              <Text style={{color: COLORS.Black, fontSize: 15, fontWeight: '500'}}>
-                PRE-MARKET OPEN / %
-              </Text>
-              <Text style={{color: COLORS.Black, marginLeft: 15}}>{stockDetail?.open}</Text>
-            </View>
-            <View // HIGH
-              style={{
-                flexDirection: 'row',
-                backgroundColor: 'white',
-                borderBottomWidth: 1,
-                padding: 5,
-                marginBottom: 10,
-              }}>
-              <Text style={{color: COLORS.Black, fontSize: 15, fontWeight: '500'}}>HIGH</Text>
-              <Text style={{color: COLORS.Black, marginLeft: 15}}>{stockDetail?.high}</Text>
-            </View>
-            <View // LOW
-              style={{
-                flexDirection: 'row',
-                backgroundColor: 'white',
-                borderBottomWidth: 1,
-                padding: 5,
-                marginBottom: 10,
-              }}>
-              <Text style={{color: COLORS.Black, fontSize: 15, fontWeight: '500'}}>LOW</Text>
-              <Text style={{color: COLORS.Black, marginLeft: 15}}>{stockDetail?.low}</Text>
-            </View>
-            <View //PREV CLOSE
-              style={{
-                flexDirection: 'row',
-                backgroundColor: 'white',
-                borderBottomWidth: 1,
-                padding: 5,
-                marginBottom: 10,
-              }}>
-              <Text style={{color: COLORS.Black, fontSize: 15, fontWeight: '500'}}>PREV CLOSE</Text>
-              <Text style={{color: COLORS.Black, marginLeft: 15}}>
-                {stockDetail?.previous_close}
-              </Text>
-            </View>
-            <View //52 WEEKS HIGH
-              style={{
-                // flexDirection: 'row',
-                backgroundColor: 'white',
-                borderBottomWidth: 1,
-                padding: 5,
-                marginBottom: 10,
-              }}>
-              <Text style={{color: COLORS.Black, fontSize: 15, fontWeight: '500'}}>
-                52 WEEKS HIGH made {parsedObject3?.year_high_day_ago} days ago
-              </Text>
-              <Text style={{color: COLORS.Black, marginLeft: 15}}>
-                {parsedObject3?.year_high || CONSTANT_TEXT.BLANK_FIELD}
-              </Text>
-              <Text style={{color: COLORS.Black, marginLeft: 15}}>
-                {parsedObject3?.year_high_gap_pcnt}
-                {parsedObject3?.year_high_gap_pcnt > 0 && '%'} Way from 52 Weeks High
-              </Text>
-              <Text style={{color: COLORS.Black, marginLeft: 15}}>
-                0-{parsedObject3?.year_high_day_ago}
-                {parsedObject3?.year_high_day_ago >= 0
-                  ? CONSTANT_TEXT.DAYS_AGO
-                  : CONSTANT_TEXT.BLANK_FIELD}
-              </Text>
-            </View>
-            <View //52 WEEKS LOW
-              style={{
-                backgroundColor: 'white',
-                borderBottomWidth: 1,
-                padding: 5,
-                marginBottom: 10,
-              }}>
-              <Text style={{color: COLORS.Black, fontSize: 15, fontWeight: '500'}}>
-                52 WEEKS LOW made {parsedObject?.year_low_day_ago} days ago
-              </Text>
-              <Text style={{color: COLORS.Black, marginLeft: 15}}>
-                {parsedObject?.year_low || '---'}
-              </Text>
-              <Text style={{color: COLORS.Black, marginLeft: 15}}>
-                {parsedObject?.year_low_gap_pcnt}
-                {parsedObject?.year_low_gap_pcnt && '%'} Way From 52 Weeks Low
-              </Text>
-              <Text style={{color: COLORS.Black, marginLeft: 15}}>
-                0-{parsedObject?.year_low_day_ago}
-                {parsedObject?.year_low_day_ago >= 0
-                  ? CONSTANT_TEXT.DAYS_AGO
-                  : CONSTANT_TEXT.BLANK_FIELD}
-              </Text>
-            </View>
-          </View> */}
           {showPriceDialog ? ( // open modal when we click on bell icon
             <PriceAlertPopup
               isVisible={showPriceDialog} //// show modal
@@ -906,50 +544,26 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
                     borderColor: 'rgba(122, 146, 165, 0.1)',
                   }}
                 />
-
                 <TouchableOpacity onPress={handleCloseModal}>
-                  <Text allowFontScaling={false} style={{color: 'white', fontWeight: '800', fontSize: 20}}>Close</Text>
+                  <Text
+                    allowFontScaling={false}
+                    style={{color: 'white', fontWeight: '800', fontSize: 20}}>
+                    Close
+                  </Text>
                 </TouchableOpacity>
               </View>
             </View>
           </Modal>
         </View>
       ) : (
-        <View
-          style={{
-            alignItems: 'center',
-            justifyContent: 'center',
-            //flex: 1,
-            height: '100%',
-          }}>
-          <Text allowFontScaling={false} style={{color: 'black', fontSize: 25, fontWeight: '500'}}>No results found.</Text>
+        <View style={styles.noResultContainer}>
+          <Text allowFontScaling={false} style={styles.TxtNoResult}>
+            No results found.
+          </Text>
         </View>
       )}
     </ScrollView>
   );
 };
-const styles = StyleSheet.create({
-  centeredView: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  modalView: {
-    margin: 20,
-    backgroundColor: '#080516',
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: 20,
-    padding: 35,
-    width: '90%',
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.25,
-    shadowRadius: 4,
-    elevation: 5,
-  },
-});
+
 export default SearchDetailScreen;

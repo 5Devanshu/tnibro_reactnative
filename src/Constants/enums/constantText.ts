@@ -36,8 +36,8 @@ export enum CONSTANT_TEXT {
   ALREADY_HAVE_ACCOUNT = 'Already have an account?',
   SIGN_IN_HERE = ' Sign in Here',
   AUTO_REFRESH = 'Refresh',
-  DAYS_AGO = ' days ago',
-  DAY_AGO = ' day ago',
+  DAYS_AGO = ' days ago',
+  DAY_AGO = ' day ago',
   BLANK_FIELD = '---',
   DELETE = 'Delete',
   ADD_TO_WATCHLIST = 'ADD TO WATCHLIST',
@@ -58,4 +58,5 @@ export enum CONSTANT_TEXT {
   YES = 'Yes',
   ACTIVATE = 'Activate',
   YOU_HAVE_NO_LONGER = 'You will no longer have access to the StockYaari app without Activation.',
+  BACK_TESING_DEC = 'You can do backtesting of this stock by selecting date. It will show you the previous recommendation of this app. It will help you to build trust on recommendations.',
 }

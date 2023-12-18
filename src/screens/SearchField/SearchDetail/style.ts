@@ -1,0 +1,193 @@
+import {Platform} from 'react-native';
+import {StyleSheet} from 'react-native';
+
+const styles = StyleSheet.create({
+  scrollContainer: {
+    flex: 1,
+    backgroundColor: '#D0FFDD',
+  },
+  hitSlop: {
+    top: 20,
+    bottom: 20,
+    left: 50,
+    right: 50,
+  },
+  backIconContainer: {
+    marginTop: 64,
+    marginHorizontal: 32,
+    flexDirection: 'row',
+    alignItems: 'center',
+    flex: 1,
+  },
+  backIcon: {
+    height: 30,
+    width: 30,
+    // tintColor: '#339502',
+  },
+  heardertext: {
+    flex: 1,
+    textAlign: 'center',
+    color: '#051933',
+    fontSize: 21,
+    fontWeight: '600',
+  },
+  Maincontainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingHorizontal: 32,
+    backgroundColor: '#FFF',
+    marginBottom: 12,
+    borderColor: '#ADADAD',
+    borderWidth: 0.2,
+  },
+  ActivityIndicator: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: '100%',
+    flex: 1,
+  },
+  container: {
+    flex: 1,
+    backgroundColor: '#F4F9F5', //
+    borderTopLeftRadius: 30,
+    borderTopRightRadius: 30,
+    marginTop: 30,
+  },
+  headerView: {
+    marginHorizontal: 32,
+    marginTop: 28,
+  },
+  txtStockDetail: {
+    color: '#000',
+    paddingVertical: 21,
+    marginLeft: 32,
+    fontSize: 17,
+  },
+  stockDetailContainer: {
+    backgroundColor: '#FAFFFB',
+    paddingBottom: 50,
+  },
+  noResultContainer: {alignItems: 'center', justifyContent: 'center', height: '100%'},
+  TxtNoResult: {color: 'black', fontSize: 25, fontWeight: '500'},
+  SymbolName: {color: '#438883', fontSize: 26, fontWeight: '700', letterSpacing: -0.508},
+  backtesting: {
+    color: '#438883',
+    fontSize: 18,
+    fontWeight: '700',
+    letterSpacing: -0.254,
+    marginTop: 16,
+  },
+  backtestingcontainer: {
+    flexDirection: 'row',
+    width: '90%',
+    alignItems: 'center',
+    marginTop: 6,
+  },
+  backtesingDes: {
+    color: '#454545',
+    fontSize: 15,
+    fontWeight: '400',
+    letterSpacing: -0.2,
+    alignSelf: 'center',
+    marginLeft: 14,
+    width: '85%',
+  },
+  BuysignalView: {flexDirection: 'row', justifyContent: 'space-between', marginTop: 12},
+
+  signalView: {flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center'},
+  signalText: {fontSize: 15, fontWeight: '600', letterSpacing: -0.191},
+  signalDate: {
+    color: '#414141',
+    fontSize: 15,
+    fontWeight: '600',
+    letterSpacing: -0.191,
+  },
+
+  txtBlackColor: {color: '#414141'},
+  txtPrice: {fontSize: 16, fontWeight: '700', letterSpacing: -0.269},
+  HighLowView: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginTop: 4,
+  },
+  HighLowText: {color: '#414141', fontSize: 13, fontWeight: '300'},
+  HighLowPrice: {
+    color: '#3BAF88',
+    fontSize: 16,
+    fontWeight: '700',
+    letterSpacing: -0.269,
+    textAlign: 'right',
+  },
+  GainSaveText: {color: '#414141', fontSize: 15, fontWeight: '600', letterSpacing: -0.191},
+  Percentage: {
+    color: '#339502',
+    fontSize: 16,
+    fontWeight: '700',
+    letterSpacing: -0.269,
+  },
+  pctView: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  Reccom_View: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  Txtrecommendation_Signal: {
+    fontSize: 20,
+    fontWeight: '800',
+    fontStyle: 'italic',
+  },
+  txt_SignalSince: {
+    color: '#666',
+    fontSize: 15,
+    fontStyle: 'italic',
+  },
+  recommendationDate: {
+    color: '#000',
+    fontSize: 15,
+    fontStyle: 'normal',
+    fontWeight: '500',
+    letterSpacing: -0.16,
+    borderColor: '#339502',
+    borderWidth: 1,
+    padding: 1,
+  },
+
+  centeredView: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  textValue: {
+    paddingVertical: 6,
+    color: '#000',
+    fontSize: 14,
+    textAlign: 'right',
+    // alignSelf:'center',
+  },
+  DetailText: {
+    paddingVertical: 6,
+    color: '#666',
+    fontSize: 14,
+  },
+  modalView: {
+    margin: 20,
+    backgroundColor: '#080516',
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 20,
+    padding: 35,
+    width: '90%',
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 4,
+    elevation: 5,
+  },
+});
+export default styles;

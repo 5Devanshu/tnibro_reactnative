@@ -9,27 +9,27 @@ import FONTS from '../../Constants/enums/Fonts';
 const data = [
   {
     title: 'Trade like a pro!',
-    text: 'Lorem Ipsum is simply dummy text of the printing and typesetting.',
+    text: 'Welcome to StockYaari, your gateway to in-depth stocks analysis. Explore a wealth of data, trends, and insights to make informed decisions',
     image: IMAGES.onboarding,
   },
   {
     title: 'Secured & Reliable',
-    text: 'Lorem Ipsum is simply dummy text of the printing and typesetting.',
+    text: 'Welcome to StockYaari, your fortress for secured and reliable stock analytics. Trust in a platform built with your security in mind. Our robust infrastructure ensures the reliability you need for accurate stock analysis',
     image: IMAGES.onboarding2,
   },
   {
     title: 'Start Growing',
-    text: 'Lorem Ipsum is simply dummy text of the printing and typesetting.',
+    text: 'Embark on a journey of growth with StockYaari. Start building and growing your investment portfolio strategically. Your financial future begins here.',
     image: IMAGES.onboarding3,
   },
 ];
-const Welcome = props => {
+const onBoardingScreen = ({navigation}) => {
   const renderItem = ({item}) => {
     return (
       <View style={{flex: 1, marginHorizontal: 32, marginTop: 59}}>
         <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
-          <Image source={IMAGES.Logotnibro} style={{height: 21.14, width: 75}} />
-          <Text
+          <Image source={IMAGES.Logotnibro} style={{height: 21.14, width: '50%'}} />
+          {/* <Text allowFontScaling={false}
             style={{
               fontWeight: '400',
               fontSize: 15.33,
@@ -37,17 +37,21 @@ const Welcome = props => {
               color: COLORS.PrimaryGreen,
             }}>
             login
-          </Text>
+          </Text> */}
         </View>
         <View style={{alignItems: 'center'}}>
           <Image source={item.image} style={styles.mainImage} resizeMode={'contain'} />
           <View style={styles.parentTitleText}>
-            <Text style={styles.titleText}>{item.title}</Text>
-            <Text style={styles.descText}>{item.text}</Text>
-            <Text style={styles.Logintext}>
-              Already have an account?{' '}
-              <Text style={{color: COLORS.PrimaryGreen, fontWeight: '600'}}>Login</Text>
+            <Text allowFontScaling={false} style={styles.titleText}>
+              {item.title}
             </Text>
+            <Text allowFontScaling={false} style={styles.descText}>
+              {item.text}
+            </Text>
+            {/* <Text allowFontScaling={false} style={styles.Logintext}>
+              Already have an account?{' '}
+              <Text allowFontScaling={false} style={{color: COLORS.PrimaryGreen, fontWeight: '600'}}>Login</Text>
+            </Text> */}
           </View>
         </View>
       </View>
@@ -58,7 +62,9 @@ const Welcome = props => {
     return (
       <View style={{flexDirection: 'row', alignItems: 'center'}}>
         <View style={styles.rightTextWrapper}>
-          <Text style={styles.rightText}>NEXT</Text>
+          <Text allowFontScaling={false} style={styles.rightText}>
+            NEXT
+          </Text>
         </View>
         {/* <Image source={IMAGES.arrowRight} style={styles.arrowRight} /> */}
       </View>
@@ -66,8 +72,12 @@ const Welcome = props => {
   };
   const renderDoneButton = () => {
     return (
-      <TouchableOpacity style={styles.donContinerr}>
-        <Text style={styles.doneButtonText}>START</Text>
+      <TouchableOpacity
+        style={styles.donContinerr}
+        onPress={() => navigation.navigate('SelectCountry')}>
+        <Text allowFontScaling={false} style={styles.doneButtonText}>
+          START
+        </Text>
       </TouchableOpacity>
     );
   };
@@ -75,7 +85,9 @@ const Welcome = props => {
     return (
       <>
         <View style={styles.leftTextWrapper}>
-          <Text style={styles.leftText}>SKIP</Text>
+          <Text allowFontScaling={false} style={styles.leftText}>
+            SKIP
+          </Text>
         </View>
       </>
     );
@@ -157,7 +169,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   donContinerr: {
-    flex:1,
+    flex: 1,
     backgroundColor: COLORS.PrimaryGreen,
     borderRadius: scaleWidth(16),
     alignSelf: 'center',
@@ -187,4 +199,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default Welcome;
+export default onBoardingScreen;

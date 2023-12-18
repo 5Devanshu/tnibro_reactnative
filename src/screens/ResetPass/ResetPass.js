@@ -29,15 +29,15 @@ export default function Otp() {
           <View style={{bottom: 30}}>
             <View style={styles.container}>
               <View style={styles.loginLblCon}>
-                <Text style={styles.loginLbl}>Forgot Password?</Text>
+                <Text allowFontScaling={false} style={styles.loginLbl}>Forgot Password?</Text>
               </View>
               <View style={styles.forgotDes}>
-                <Text style={styles.forgotDesLbl}>
+                <Text allowFontScaling={false} style={styles.forgotDesLbl}>
                   Please enter the registered{' '}
                   {countrySelected === 'India' ? (
-                    <Text> phone number </Text>
+                    <Text allowFontScaling={false}> phone number</Text>
                   ) : (
-                    <Text> emailId </Text>
+                    <Text allowFontScaling={false}> emailId</Text>
                   )}
                 </Text>
               </View>
@@ -57,6 +57,7 @@ export default function Otp() {
                     {countrySelected === 'India' ? (
                       <View style={styles.input}>
                         <TextInput
+                         allowFontScaling={false}
                           autoCapitalize="none"
                           autoCorrect={false}
                           keyboardType="numeric"
@@ -66,11 +67,12 @@ export default function Otp() {
                           style={styles.inputControl}
                           value={form.email}
                         />
-                        <Text style={{color: 'red'}}>{touched.phone && errors.phone}</Text>
+                        <Text allowFontScaling={false} style={{color: 'red'}}>{touched.phone && errors.phone}</Text>
                       </View>
                     ) : (
                       <View style={styles.input}>
                         <TextInput
+                         allowFontScaling={false}
                           autoCapitalize="none"
                           autoCorrect={false}
                           keyboardType="email-address"
@@ -80,7 +82,7 @@ export default function Otp() {
                           style={styles.inputControl}
                           value={values.email}
                         />
-                        <Text style={{color: 'red'}}>{touched.email && errors.email}</Text>
+                        <Text allowFontScaling={false} style={{color: 'red'}}>{touched.email && errors.email}</Text>
                       </View>
                     )}
 
@@ -90,7 +92,7 @@ export default function Otp() {
                           handleSubmit;
                         }}>
                         <View style={styles.btn}>
-                          <Text style={styles.btnText}>Verify</Text>
+                          <Text allowFontScaling={false} style={styles.btnText}>Verify</Text>
                         </View>
                       </TouchableOpacity>
                     </View>
@@ -101,10 +103,10 @@ export default function Otp() {
                         gap: 100,
                       }}>
                       <Pressable>
-                        <Text style={styles.registerLbl}>Resend OTP</Text>
+                        <Text allowFontScaling={false} style={styles.registerLbl}>Resend OTP</Text>
                       </Pressable>
                       <Pressable>
-                        <Text style={styles.registerLbl}>
+                        <Text allowFontScaling={false} style={styles.registerLbl}>
                           {countrySelected === 'India' ? 'Change Number' : 'Change Email'}
                         </Text>
                       </Pressable>

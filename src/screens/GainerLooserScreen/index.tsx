@@ -100,17 +100,18 @@ const GainerLooserScreen = ({route, navigation}) => {
           <ScrollView horizontal={true} style={{marginTop: 5}}>
             <View>
               {category == 'gainer' ? (
-                <Text style={{textAlign: 'center', color: COLORS.Black, fontSize: 20, padding: 5}}>
+                <Text allowFontScaling={false} style={{textAlign: 'center', color: COLORS.Black, fontSize: 20, padding: 5}}>
                   TOP GAINERS
                 </Text>
               ) : (
-                <Text style={{textAlign: 'center', color: COLORS.Black, fontSize: 20, padding: 5}}>
+                <Text allowFontScaling={false} style={{textAlign: 'center', color: COLORS.Black, fontSize: 20, padding: 5}}>
                   SHORT / SELL RECOMMENDATIONS
                 </Text>
               )}
               <ScrollView style={styles.dataWrapper}>
                 <Table borderStyle={{borderWidth: 1, borderColor: '#C1C0B9'}}>
                   <Row
+                    allowFontScaling={false}
                     data={tableHead}
                     widthArr={widthArr}
                     style={styles.header}
@@ -120,6 +121,7 @@ const GainerLooserScreen = ({route, navigation}) => {
                     <TableWrapper key={index} style={[styles.row]}>
                       {rowData.map((cellData, cellIndex) => (
                         <Cell
+                          allowFontScaling={false}
                           key={cellIndex}
                           data={cellIndex === 1 ? formatDate(cellData) : cellData}
                           width={100}

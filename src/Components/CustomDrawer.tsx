@@ -48,7 +48,7 @@ const CustomDrawerContent = (props: any) => {
                 key={`drawer_item${index}`}
                 onPress={() => props.navigation.navigate(item?.name)}>
                 <View style={styles.optionContainer}>
-                  <Text
+                  <Text allowFontScaling={false}
                     style={[
                       styles.selectBtnTxt,
                       {color: index === state.index ? 'green' : '#000'},
@@ -60,7 +60,7 @@ const CustomDrawerContent = (props: any) => {
             );
           })}
           <TouchableOpacity onPress={() => handleLogout()}>
-            <Text style={[styles.selectBtnTxt2, {color: '#000'}]}>logout</Text>
+            <Text allowFontScaling={false} style={[styles.selectBtnTxt2, {color: '#000'}]}>logout</Text>
           </TouchableOpacity>
         </View>
       </ImageBackground>

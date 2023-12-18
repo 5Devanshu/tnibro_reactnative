@@ -33,23 +33,23 @@ const DeactivateModal = (props: any) => {
               />
             </TouchableOpacity>
           </View>
-          <Text style={styles.txtHeader}>{data}</Text>
-          {isshowconfirm && <Text style={styles.txtDesc}>{description}</Text>}
-          {isshow && <Text style={styles.txtDesc}>{CONSTANT_TEXT.YOU_HAVE_NO_LONGER}</Text>}
+          <Text allowFontScaling={false} style={styles.txtHeader}>{data}</Text>
+          {isshowconfirm && <Text allowFontScaling={false} style={styles.txtDesc}>{description}</Text>}
+          {isshow && <Text allowFontScaling={false} style={styles.txtDesc}>{CONSTANT_TEXT.YOU_HAVE_NO_LONGER}</Text>}
           {(isshow || isshowconfirm) && (
             <View style={styles.ViewContainer}>
               <TouchableOpacity style={styles.viewtouchable} onPress={() => closeModal()}>
-                <Text style={styles.textNo}>{CONSTANT_TEXT.NO}</Text>
+                <Text allowFontScaling={false} style={styles.textNo}>{CONSTANT_TEXT.NO}</Text>
               </TouchableOpacity>
               <TouchableOpacity style={styles.yesContainer} onPress={() => handleOnprss()}>
-                <Text style={styles.textYes}>{CONSTANT_TEXT.YES}</Text>
+                <Text allowFontScaling={false} style={styles.textYes}>{CONSTANT_TEXT.YES}</Text>
               </TouchableOpacity>
             </View>
           )}
           {showactivatebutton && (
             <View style={styles.ActiveateContainer}>
               <TouchableOpacity style={styles.ActivateContainer} onPress={() => handleOnprss()}>
-                <Text style={styles.textNo}>{CONSTANT_TEXT.ACTIVATE}</Text>
+                <Text allowFontScaling={false} style={styles.textNo}>{CONSTANT_TEXT.ACTIVATE}</Text>
               </TouchableOpacity>
             </View>
           )}

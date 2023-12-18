@@ -37,10 +37,10 @@ const Dropdown = ({data, onSelect}) => {
       ]}
       onPress={() => onItemPress(item)}>
       <View style={styles.listItemContainer}>
-        <Text style={styles.country}>{item.country}</Text>
+        <Text allowFontScaling={false} style={styles.country}>{item.country}</Text>
         <Flag code={item?.iso} size={32} />
       </View>
-      <Text style={[styles.country,{marginTop:10}]}>More to come</Text>
+      <Text allowFontScaling={false} style={[styles.country,{marginTop:10}]}>More to come</Text>
     </TouchableOpacity>
   );
 
@@ -67,9 +67,9 @@ const Dropdown = ({data, onSelect}) => {
         {renderDropdown()}
         <View style={styles.selectBtn}>
           {selectedCountry ? (
-            <Text style={styles.selectBtnTxt}>{selectedCountry?.country}</Text>
+            <Text allowFontScaling={false} style={styles.selectBtnTxt}>{selectedCountry?.country}</Text>
           ) : (
-            <Text style={styles.selectBtnTxt}>Select your Country</Text>
+            <Text allowFontScaling={false} style={styles.selectBtnTxt}>Select your Country</Text>
           )}
         </View>
       </LinearGradient>

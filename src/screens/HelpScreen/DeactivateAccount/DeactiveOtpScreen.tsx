@@ -124,11 +124,11 @@ const DeactiveOtpScreen: React.FC<DeactiveOtpScreenProps> = ({navigation, route}
           </View>
 
           <View style={styles.content}>
-            <Text style={styles.headline}>{CONSTANT_TEXT.VERIFY_YOUR_OTP}</Text>
-            <Text style={styles.title}>
+            <Text allowFontScaling={false} style={styles.headline}>{CONSTANT_TEXT.VERIFY_YOUR_OTP}</Text>
+            <Text allowFontScaling={false} style={styles.title}>
               A 6 digit OTP code has been sent to {phone} enter the code to continue.{' '}
             </Text>
-            <Text style={styles.label}>{CONSTANT_TEXT.ENTER_OTP}</Text>
+            <Text allowFontScaling={false} style={styles.label}>{CONSTANT_TEXT.ENTER_OTP}</Text>
             <View style={{alignItems: 'center'}}>
               <OTPInputView
                 style={styles.otpInput}
@@ -138,14 +138,14 @@ const DeactiveOtpScreen: React.FC<DeactiveOtpScreenProps> = ({navigation, route}
                 onCodeFilled={handleCodeFill}
               />
             </View>
-            <View>{errorMessage ? <Text style={styles.danger}>{errorMessage}</Text> : null}</View>
+            <View>{errorMessage ? <Text allowFontScaling={false} style={styles.danger}>{errorMessage}</Text> : null}</View>
 
             <View style={{marginTop: 44, marginBottom: 58}}>
               <TouchableOpacity style={styles.VerifyBtn} onPress={handleVerifyOtp}>
                 {isloader ? (
                   <ActivityIndicator size="small" color="#fff" />
                 ) : (
-                  <Text style={styles.VerifyBtnLbl}>{CONSTANT_TEXT.VERIFY}</Text>
+                  <Text allowFontScaling={false} style={styles.VerifyBtnLbl}>{CONSTANT_TEXT.VERIFY}</Text>
                 )}
               </TouchableOpacity>
             </View>
@@ -230,8 +230,9 @@ const styles = StyleSheet.create({
   codeinputfield: {
     color: '#5D6166',
     fontWeight: '400',
-    fontSize: normalizeFont(24),
+    fontSize: normalizeFont(20),
     backgroundColor: '#FFFFFF',
+    allowFontScaling: false,
   },
   VerifyBtn: {
     backgroundColor: '#339502',

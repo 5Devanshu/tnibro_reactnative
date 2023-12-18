@@ -18,7 +18,7 @@ const MenuItem: React.FC<Props> = ({
         {itemIcon ? (
           <Image alt="" resizeMode="contain" style={styles.settingIcon} source={itemIcon} />
         ) : null}
-        <Text style={styles.settingsItemText}>{title}</Text>
+        <Text allowFontScaling={false} style={styles.settingsItemText}>{title}</Text>
       </View>
     );
   }
@@ -28,7 +28,7 @@ const MenuItem: React.FC<Props> = ({
         {itemIcon ? (
           <Image alt="" resizeMode="contain" style={styles.settingIcon} source={itemIcon} />
         ) : null}
-        <Text style={styles.settingsItemText}>{title}</Text>
+        <Text allowFontScaling={false} style={styles.settingsItemText}>{title}</Text>
       </View>
     </TouchableWithoutFeedback>
   );

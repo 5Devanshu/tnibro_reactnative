@@ -26,13 +26,15 @@ const Splash = ({navigation}) => {
     setTimeout(() => {
       try {
         if (!token) {
-          navigation.navigate('SelectCountry');
+          // navigation.navigate('SelectCountry');
+          navigation.navigate('onBoardingScreen');
         } else if (selectedCountry === 'India' || emailVerified === 'true') {
           dispatch(setInternalToken(token));
           navigation.navigate('Home');
         } else {
           console.log('Else part execute');
-          navigation.navigate('SelectCountry');
+          // navigation.navigate('SelectCountry');//onBoardingScreen
+          navigation.navigate('onBoardingScreen');//
         }
       } catch (error) {
         console.log(error);

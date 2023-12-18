@@ -13,7 +13,7 @@ const DropdownComnComponent = (props: any) => {
     const renderLabel = () => {
         if (value || isFocus) {
             return (
-                <Text style={[styles.label, isFocus && { color: 'blue' }]}>
+                <Text allowFontScaling={false} style={[styles.label, isFocus && { color: 'blue' }]}>
                     {title}
                 </Text>
             );
@@ -25,6 +25,7 @@ const DropdownComnComponent = (props: any) => {
         <View style={styles.container}>
             {renderLabel()}
             <Dropdown
+                allowFontScaling={false}
                 style={[styles.dropdown, isFocus && { borderColor: 'blue' }]}
                 placeholderStyle={styles.placeholderStyle}
                 selectedTextStyle={styles.selectedTextStyle} //

@@ -62,6 +62,7 @@ const SearchScreen: React.FC<SearchScreenProps> = ({navigation}) => {
             source={IMAGES.SearchIcon}
           />
           <TextInput
+            allowFontScaling={false}
             style={[styles.input, {fontSize: searchText ? normalizeFont(16) : normalizeFont(12)}]}
             onChangeText={text => dispatch(setSearchText(text.toUpperCase()))}
             value={searchText}
@@ -91,7 +92,7 @@ const SearchScreen: React.FC<SearchScreenProps> = ({navigation}) => {
                     onPress={() => {
                       handleOnPress(item);
                     }}>
-                    <Text
+                    <Text allowFontScaling={false}
                       style={{
                         color: '#333333',
                         marginLeft: 15,
@@ -105,7 +106,7 @@ const SearchScreen: React.FC<SearchScreenProps> = ({navigation}) => {
             />
           ) : (
             <View style={{alignItems: 'center', justifyContent: 'center', height: '100%'}}>
-              <Text style={{color: 'black'}}>No results found...</Text>
+              <Text allowFontScaling={false} style={{color: 'black'}}>No results found...</Text>
             </View>
           )}
         </View>

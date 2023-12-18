@@ -18,9 +18,9 @@ const Terms = ({navigation}) => {
           <Image source={IMAGES.Back_Icon} style={{height: 30, width: 30}} />
         </Pressable>
 
-          <Text style={styles.capitalLetter}>Terms and Conditions</Text>
-          <Text style={styles.capitalLetter2}>Welcome to TNIBRO! {'\n'}</Text>
-          <Text style={styles.detail}>
+          <Text allowFontScaling={false} style={styles.capitalLetter}>Terms and Conditions</Text>
+          <Text allowFontScaling={false} style={styles.capitalLetter2}>Welcome to TNIBRO! {'\n'}</Text>
+          <Text allowFontScaling={false}style={styles.detail}>
             These terms and conditions outline the rules and regulations for the use of TNIBRO's
             Website, located at https://tnibro.com/. By accessing this website, we assume you accept
             these terms and conditions. Do not continue to use TNIBRO if you do not agree to take
@@ -38,23 +38,23 @@ const Terms = ({navigation}) => {
             as referring to same.
             {'\n'}
           </Text>
-          <Text style={styles.header}>Cookies</Text>
-          <Text style={styles.detail}>
+          <Text allowFontScaling={false} style={styles.header}>Cookies</Text>
+          <Text allowFontScaling={false} style={styles.detail}>
             We employ the use of cookies. By accessing TNIBRO, you agreed to use cookies in
             agreement with the TNIBRO's Privacy Policy. Most interactive websites use cookies to let
             us retrieve the user's details for each visit. Cookies are used by our website to enable
             the functionality of certain areas to make it easier for people visiting our website.
             Some of our affiliate/advertising partners may also use cookies. {'\n'}
           </Text>
-          <Text style={styles.header}>License</Text>
-          <Text style={styles.detail}>
+          <Text allowFontScaling={false} style={styles.header}>License</Text>
+          <Text allowFontScaling={false} style={styles.detail}>
             Unless otherwise stated, TNIBRO and/or its licensors own the intellectual property
             rights for all material on TNIBRO. All intellectual property rights are reserved. You
             may access this from TNIBRO for your own personal use subjected to restrictions set in
             these terms and conditions. {'\n'}
           </Text>
-          <Text style={styles.header}>You must not:</Text>
-          <Text style={styles.detail}>
+          <Text allowFontScaling={false} style={styles.header}>You must not:</Text>
+          <Text allowFontScaling={false} style={styles.detail}>
             Republish material from TNIBRO Sell, rent or sub-license material from TNIBRO Reproduce,
             duplicate or copy material from TNIBRO Redistribute content from TNIBRO This Agreement
             shall begin on the date hereof. Our Terms and Conditions were created with the help of
@@ -113,29 +113,29 @@ const Terms = ({navigation}) => {
             logo or other artwork will be allowed for linking absent a trademark license agreement.{' '}
             {'\n'}
           </Text>
-          <Text style={styles.header}>iFrames </Text>
-          <Text style={styles.detail}>
+          <Text allowFontScaling={false} style={styles.header}>iFrames </Text>
+          <Text allowFontScaling={false} style={styles.detail}>
             Without prior approval and written permission, you may not create frames around our Web
             Pages that alter in any way the visual presentation or appearance of our website. {'\n'}
           </Text>
-          <Text style={styles.header}>Content Liability </Text>
-          <Text style={styles.detail}>
+          <Text allowFontScaling={false} style={styles.header}>Content Liability </Text>
+          <Text allowFontScaling={false} style={styles.detail}>
             We shall not be held responsible for any content that appears on your Website. You agree
             to protect and defend us against all claims that are rising on your Website. No link(s)
             should appear on any Website that may be interpreted as libelous, obscene or criminal,
             or which infringes, otherwise violates, or advocates the infringement or other violation
             of, any third party rights. {'\n'}
           </Text>
-          <Text style={styles.header}>Reservation of Rights</Text>
-          <Text style={styles.detail}>
+          <Text allowFontScaling={false} style={styles.header}>Reservation of Rights</Text>
+          <Text allowFontScaling={false} style={styles.detail}>
             We reserve the right to request that you remove all links or any particular link to our
             website. You approve to immediately remove all links to our Website upon request. We
             also reserve the right to amend these terms and conditions and it's linking policy at
             any time. By continuously linking to our website, you agree to be bound to and follow
             these linking terms and conditions. {'\n'}
           </Text>
-          <Text style={styles.header}>Removal of links from our website</Text>
-          <Text style={styles.detail}>
+          <Text allowFontScaling={false} style={styles.header}>Removal of links from our website</Text>
+          <Text allowFontScaling={false} style={styles.detail}>
             If you find any link on our website that is offensive for any reason, you are free to
             contact and inform us any moment. We will consider requests to remove links but we are
             not obligated to or so or to respond to you directly. {'\n'} We do not ensure that the
@@ -143,8 +143,8 @@ const Terms = ({navigation}) => {
             nor do we promise to ensure that the website remains available or that the material on
             the website is kept up to date. {'\n'}
           </Text>
-          <Text style={styles.header}>Recommended Stocks</Text>
-          <Text style={styles.detail}>
+          <Text allowFontScaling={false} style={styles.header}>Recommended Stocks</Text>
+          <Text allowFontScaling={false} style={styles.detail}>
             Stocks recommended on application / web is completely providing by an algorithm and we
             do not suggest any stock / options chain on manual basis, and these recommendations are
             for education and training purpose. We strongly suggest you to do your own research
@@ -153,8 +153,8 @@ const Terms = ({navigation}) => {
             website. {'\n'} Calculation done and provided for any stock is for research and training
             purpose which will help you to take decisions. {'\n'}
           </Text>
-          <Text style={styles.header}>Disclaimer</Text>
-          <Text style={styles.detail}>
+          <Text allowFontScaling={false} style={styles.header}>Disclaimer</Text>
+          <Text allowFontScaling={false} style={styles.detail}>
             To the maximum extent permitted by applicable law, we exclude all representations,
             warranties and conditions relating to our website and the use of this website. Nothing
             in this disclaimer will: {'\n'} limit or exclude our or your liability for death or

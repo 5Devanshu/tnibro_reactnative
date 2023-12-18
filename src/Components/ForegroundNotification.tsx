@@ -20,12 +20,12 @@ const NotificationBox = (props: any) => {
               />
             </TouchableOpacity>
           </View>
-          <Text style={styles.title}>Price Alert</Text>
-          <Text style={styles.notificationBody}>{data}</Text>
+          <Text allowFontScaling={false} style={styles.title}>Price Alert</Text>
+          <Text allowFontScaling={false} style={styles.notificationBody}>{data}</Text>
           <View style={styles.btnContainer}>
             <TouchableOpacity onPress={onCancel}>
               <View style={styles.submitBtn}>
-                <Text style={styles.submitBtnTxt}>Got It</Text>
+                <Text allowFontScaling={false} style={styles.submitBtnTxt}>Got It</Text>
               </View>
             </TouchableOpacity>
           </View>

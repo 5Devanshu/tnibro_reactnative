@@ -37,8 +37,8 @@ const styles = StyleSheet.create({
   },
   blankCell: {
     height: scaleHeight(54), ///// symbol height
-    backgroundColor: '#F0F0F0',
-    // backgroundColor: 'pink',
+    backgroundColor: '#F0F0F0', 
+        // backgroundColor: 'pink',
     justifyContent: 'center',
     alignItems: 'center',
     flexDirection: 'row',
@@ -70,7 +70,7 @@ const styles = StyleSheet.create({
   rowbox: {
     height: scaleHeight(54),
     flexDirection: 'row',
-    marginTop: scaleHeight(8),
+    marginTop: scaleHeight(9),
     backgroundColor: COLORS.PrimaryWhite,
     // ...Platform.select({
     //   ios: {
@@ -108,7 +108,7 @@ const styles = StyleSheet.create({
   },
   dataWrapper: {
     // marginTop: -1
-    marginTop: scaleHeight(10),
+    marginTop: scaleHeight(6),//early 10
     marginBottom: scaleHeight(20),
   },
   mainScroll: {
@@ -116,7 +116,7 @@ const styles = StyleSheet.create({
     // backgroundColor: '#F0F1F0',
     // borderRightWidth: 1,
     // borderColor: 'silver',
-    marginTop: scaleHeight(8),
+    // marginTop: scaleHeight(9), /////toppp-------------------uncomment
     marginBottom: scaleHeight(20),
   },
   tableHeader: {

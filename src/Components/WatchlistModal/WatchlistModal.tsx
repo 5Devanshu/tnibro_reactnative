@@ -136,11 +136,11 @@ const WatchListPopUp = (props: any) => {
                   />
                 </TouchableOpacity>
               </View>
-              <Text style={styles.txtheading}>{CONSTANT_TEXT.ADD_TO_WATCHLIST}</Text>
+              <Text allowFontScaling={false}style={styles.txtheading}>{CONSTANT_TEXT.ADD_TO_WATCHLIST}</Text>
               <View style={styles.SecondContainer}>
-                <Text style={styles.txtline}>{CONSTANT_TEXT.SAVE_TO_WATCHLIST}</Text>
+                <Text  allowFontScaling={false} style={styles.txtline}>{CONSTANT_TEXT.SAVE_TO_WATCHLIST}</Text>
                 <View style={styles.containerMargin}>
-                  <Text style={styles.txtheader}>{CONSTANT_TEXT.CHOOSE_A_WATCHLIST}</Text>
+                  <Text allowFontScaling={false} style={styles.txtheader}>{CONSTANT_TEXT.CHOOSE_A_WATCHLIST}</Text>
                   <WatchListDropdown
                     data={isWatchlistSuccess?.response}
                     height={350}
@@ -164,7 +164,7 @@ const WatchListPopUp = (props: any) => {
                 </View>
                 <View style={styles.borderline} />
                 <View style={styles.containerMargin}>
-                  <Text style={styles.txtRemovewatchlist}>
+                  <Text allowFontScaling={false} style={styles.txtRemovewatchlist}>
                     {CONSTANT_TEXT.REMOVE_FROM_WATCHLIST}
                   </Text>
                   {newWatchlistsForActiveSymbol && (

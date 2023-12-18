@@ -59,16 +59,17 @@ const ForgotPasswordScreen = ({navigation}) => {
           </Pressable>
         </View>
         <View style={styles.forgotPasswordContainer}>
-          <Text style={styles.headline}>Forgot Password</Text>
-          <Text style={styles.title}>Enter your email to continue</Text>
+          <Text allowFontScaling={false} style={styles.headline}>Forgot Password</Text>
+          <Text allowFontScaling={false} style={styles.title}>Enter your email to continue</Text>
           <Formik
             initialValues={{email: ''}}
             onSubmit={handleOnSubmit}
             validationSchema={getValidationSchema()}>
             {({handleChange, handleSubmit, values, errors, touched}) => (
               <View>
-                <Text style={styles.emailheader}>{CONSTANT_TEXT.EMAIL_ADDRESS}</Text>
+                <Text allowFontScaling={false} style={styles.emailheader}>{CONSTANT_TEXT.EMAIL_ADDRESS}</Text>
                 <TextInput
+                  allowFontScaling={false}
                   autoCapitalize="none"
                   autoCorrent={false}
                   keyboardType="email-address"
@@ -78,10 +79,10 @@ const ForgotPasswordScreen = ({navigation}) => {
                   value={values.email}
                   style={styles.imputfield}
                 />
-                <Text style={styles.error}>{touched.email && isFogotPasswordError?.response}</Text>
+                <Text allowFontScaling={false} style={styles.error}>{touched.email && isFogotPasswordError?.response}</Text>
                 <View style={styles.margintop}>
                   <Pressable style={styles.LoginBtn} onPress={handleSubmit}>
-                    <Text style={styles.loginBtnLbl}>{CONSTANT_TEXT.GET_CODE}</Text>
+                    <Text allowFontScaling={false} style={styles.loginBtnLbl}>{CONSTANT_TEXT.GET_CODE}</Text>
                   </Pressable>
                 </View>
               </View>

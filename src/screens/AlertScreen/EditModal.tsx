@@ -76,7 +76,7 @@ const SelectBuy_Sell = (props: any) => {
       {({handleSubmit, setFieldValue, values, errors}) => (
         <View>
           <View style={styles.input}>
-            <Text style={styles.tabLabel}>Set Alert for</Text>
+            <Text allowFontScaling={false} style={styles.tabLabel}>Set Alert for</Text>
             <DropdownComponent
               title="Select Alert Type"
               data={AlertIal}
@@ -96,12 +96,12 @@ const SelectBuy_Sell = (props: any) => {
                 setFieldValue('time_frame', value.value);
               }}
             />
-            <Text style={{color: 'red'}}>{errors.time_frame}</Text>
+            <Text allowFontScaling={false} style={{color: 'red'}}>{errors.time_frame}</Text>
           </View>
           <View style={styles.formAction}>
             <TouchableOpacity onPress={handleSubmit}>
               <View style={styles.btn}>
-                <Text style={styles.btnText}>Set Alert</Text>
+                <Text allowFontScaling={false} style={styles.btnText}>Set Alert</Text>
               </View>
             </TouchableOpacity>
           </View>
@@ -136,7 +136,7 @@ const SelectPrice = (props: any) => {
       {({handleSubmit, setFieldValue, values, errors}) => (
         <View>
           <View style={styles.input}>
-            <Text style={styles.tabLabel}>Set Alert for</Text>
+            <Text allowFontScaling={false} style={styles.tabLabel}>Set Alert for</Text>
             <DropdownComponent
               title="Select Alert Type"
               data={AlertIal}
@@ -149,7 +149,7 @@ const SelectPrice = (props: any) => {
           </View>
           {selectedAlertType === 'Price Alert' || defaultalertType === 'Price Alert' ? (
             <View style={styles.input}>
-              <Text style={styles.inputLabel}>Enter the price for which you want to set alert</Text>
+              <Text allowFontScaling={false} style={styles.inputLabel}>Enter the price for which you want to set alert</Text>
               <FormInput
                 autoCapitalize="none"
                 autoCorrect={false}
@@ -170,7 +170,7 @@ const SelectPrice = (props: any) => {
           <View style={styles.formAction}>
             <TouchableOpacity onPress={handleSubmit}>
               <View style={styles.btn}>
-                <Text style={styles.btnText}>Set Alert</Text>
+                <Text allowFontScaling={false} style={styles.btnText}>Set Alert</Text>
               </View>
             </TouchableOpacity>
           </View>

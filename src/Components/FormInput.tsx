@@ -6,6 +6,7 @@ const InputBox: React.FC = (props: any) => {
   return (
     <View style={styles.inputContainer}>
       <TextInput
+       allowFontScaling={false}
         {...props}
         style={[styles.textInput, {color: isDisabled ? 'silver' : '#000'}]}
         editable={isDisabled ? false: true}

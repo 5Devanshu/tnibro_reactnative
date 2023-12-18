@@ -113,6 +113,9 @@ import {
   addAlertWatchList,
   addAlertWatchListSuccess,
   addAlertWatchListFailure,
+  getSearchSymbol,
+  getSearchSymbolSuccess,
+  getSearchSymbolFailure,
 } from './watchlistSlice';
 import {getGainerData, getGainerDataFailure, getGainerDataSuccess} from './gainerSlice';
 import {
@@ -471,11 +474,23 @@ function* getSymbolListApi(action) {
   let userid = action.payload.userid;
   try {
     const response = yield call(() =>
-      getRequestAuth(`watchlist/userwatchlist?symbol=true&userid=${userid}`, action.payload),
+    getRequestAuth(`watchlist/userwatchlist?symbol=true&userid=${userid}`, action.payload),
+      // getRequestAuth(`watchlist/app/userwatchlist?per_page=${10}&page_no=${action.payload.pageNo}`, action.payload), //new api with paginatiom
     );
     yield put(getSymbolListSuccess(response.data));
   } catch (error) {
     yield put(getSymbolListFailure(error.response));
+  }
+}
+function* getSearchSymbolApi(){
+  // let userid = action.payload.userid;
+  try {
+    const response = yield call(() =>
+      getRequestAuth(`watchlist/app/userwatchlist?stock_name=`+ action.payload),
+    );
+    yield put(getSearchSymbolSuccess(response.data));
+  } catch (error) {
+    yield put(getSearchSymbolFailure(error.response));
   }
 }
 function* symboleWatchListApi(action) {
@@ -683,6 +698,7 @@ export default function* rootSaga() {
     takeLatest(editWatchList, editWatchListApi),
     takeLatest(getWatchlistTable, getWatchlistTableApi),
     takeLatest(getSymbolList, getSymbolListApi),
+    takeLatest(getSearchSymbol,getSearchSymbolApi),
     takeLatest(symboleAddedWatchList, symboleWatchListApi),
     takeLatest(deleteSymbol, deleteSymbolApi),
     takeLatest(addAlertWatchList, addAlertWatchListApi),

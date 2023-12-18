@@ -153,7 +153,7 @@ export default function Login({navigation,route}) {
             <View style={styles.header}>
               <Image source={IMAGES.Logotnibro_New} style={styles.image1} />
             </View>
-            <Text style={styles.selectBtnTxt}>{CONSTANT_TEXT.REGISTER}</Text>
+            <Text allowFontScaling={false} style={styles.selectBtnTxt}>{CONSTANT_TEXT.REGISTER}</Text>
             <Formik
               initialValues={getInitialValuesSet()}
               onSubmit={handleSignup}
@@ -172,11 +172,11 @@ export default function Login({navigation,route}) {
                         style={styles.inputControl}
                         value={values.phoneno}
                       />
-                      <Text style={{color: 'red'}}>{touched.phoneno && errors.phoneno}</Text>
+                      <Text allowFontScaling={false} style={{color: 'red'}}>{touched.phoneno && errors.phoneno}</Text>
                     </>
                   ) : (
                     <>
-                      <Text style={styles.inputLabel}>{CONSTANT_TEXT.EMAIL_USERNAME}</Text>
+                      <Text allowFontScaling={false} style={styles.inputLabel}>{CONSTANT_TEXT.EMAIL_USERNAME}</Text>
                       <FormInput
                         autoCapitalize="none"
                         autoCorrect={false}
@@ -187,12 +187,12 @@ export default function Login({navigation,route}) {
                         style={styles.inputControl}
                         value={values.email}
                       />
-                      <Text style={{color: 'red'}}>{touched.email && errors.email}</Text>
+                      <Text allowFontScaling={false} style={{color: 'red'}}>{touched.email && errors.email}</Text>
                     </>
                   )}
                   {countrySelected !== 'India' ? (
                     <>
-                      <Text style={styles.inputLabel}>{CONSTANT_TEXT.PASSWORD}</Text>
+                      <Text allowFontScaling={false} style={styles.inputLabel}>{CONSTANT_TEXT.PASSWORD}</Text>
                       <FormInput
                         autoCorrect={false}
                         onChangeText={handleChange('password')}
@@ -204,7 +204,7 @@ export default function Login({navigation,route}) {
                         optionIcon={require('../../assets/eye.png')}
                         onOptionClick={handleOptionClick}
                       />
-                      <Text style={{color: 'red'}}>{touched.password && errors.password}</Text>
+                      <Text allowFontScaling={false} style={{color: 'red'}}>{touched.password && errors.password}</Text>
                     </>
                   ) : null}
                   <View style={styles.tncWrapper}>
@@ -217,10 +217,10 @@ export default function Login({navigation,route}) {
                       onPress={isChecked => setIsTncChecked(isChecked)}
                       disableText
                     />
-                    <Text style={styles.tncTxtWrapper}>
+                    <Text allowFontScaling={false} style={styles.tncTxtWrapper}>
                       {' '}
                       {CONSTANT_TEXT.I_ACCEPT_THE}{' '}
-                      <Text style={styles.tncLink} onPress={goToTerms}>
+                      <Text allowFontScaling={false} style={styles.tncLink} onPress={goToTerms}>
                         {CONSTANT_TEXT.TERMS_AND_CONDITION}
                       </Text>
                     </Text>
@@ -240,7 +240,7 @@ export default function Login({navigation,route}) {
                     </View>
                   ) : null} */}
                   {isSignupError || errorMessage ? (
-                    <Text style={styles.danger}>{isSignupError || errorMessage}</Text>
+                    <Text allowFontScaling={false} style={styles.danger}>{isSignupError || errorMessage}</Text>
                   ) : null}
                   <View style={styles.formAction}>
                     {loader ? (
@@ -250,7 +250,7 @@ export default function Login({navigation,route}) {
                     ) : (
                       <TouchableOpacity onPress={handleSubmit}>
                         <View style={styles.btn}>
-                          <Text style={styles.btnText}>{CONSTANT_TEXT.SIGN_UP}</Text>
+                          <Text allowFontScaling={false} style={styles.btnText}>{CONSTANT_TEXT.SIGN_UP}</Text>
                         </View>
                       </TouchableOpacity>
                     )}
@@ -260,9 +260,9 @@ export default function Login({navigation,route}) {
                       navigation.navigate('Login');
                     }}
                     style={{marginTop: 'auto'}}>
-                    <Text style={styles.formFooter}>
+                    <Text allowFontScaling={false} style={styles.formFooter}>
                       {CONSTANT_TEXT.ALREADY_HAVE_ACCOUNT}
-                      <Text style={{textDecorationLine: 'underline', color: 'green'}}>
+                      <Text allowFontScaling={false} style={{textDecorationLine: 'underline', color: 'green'}}>
                         {CONSTANT_TEXT.SIGN_IN_HERE}
                       </Text>
                     </Text>

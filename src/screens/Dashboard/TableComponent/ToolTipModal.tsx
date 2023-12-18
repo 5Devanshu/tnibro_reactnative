@@ -42,7 +42,7 @@ const ToolTipModal = (props: any) => {
                 marginVertical: 41,
                 marginHorizontal: 28,
               }}>
-              <Text style={styles.textline}>{data?.address}</Text>
+              <Text allowFontScaling={false} style={styles.textline}>{data?.address}</Text>
               {/* <TouchableOpacity onPress={() => Linking.openURL(data.link)}>
                 <Text style={styles.textModalLink}>{data.link}</Text>
               </TouchableOpacity> */}

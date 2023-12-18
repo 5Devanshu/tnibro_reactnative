@@ -21,7 +21,7 @@ const initialState = {
   noTabClickData: false,
   ///
   isSymbolloader: false,
-  isSymbolListSuccess: '',
+  isSymbolListSuccess: [],
   isSymbolListError: '',
   //
   isSymbolSuccess: '',
@@ -31,6 +31,10 @@ const initialState = {
   isdeleteSymbolError: '',
   isAlertWatchListSuccess: '',
   isAlertWatchListError: '',
+  //
+  isSearchSymbolSuccess:'',
+  isSearchSymbolError:'',
+  isSymbolloaderrr:false
 };
 
 const totalWatchlistSlice = createSlice({
@@ -125,7 +129,7 @@ const totalWatchlistSlice = createSlice({
     //use to show the total list of symbol to add in watchlist folder
     getSymbolList(state, action) {
       state.isSymbolloader = true;
-      state.isSymbolListSuccess = '';
+      state.isSymbolListSuccess = [];
       state.isSymbolListError = '';
     },
     getSymbolListSuccess(state, action) {
@@ -135,8 +139,24 @@ const totalWatchlistSlice = createSlice({
     },
     getSymbolListFailure(state, action) {
       state.isSymbolloader = false;
-      state.isSymbolListSuccess = '';
+      state.isSymbolListSuccess = [];
       state.isSymbolListError = action?.payload;
+    },
+    //// use to search the stock in watchlist 
+    getSearchSymbol(state, action) {
+      state.isSymbolloaderrr = true;
+      state.isSearchSymbolSuccess = '';
+      state.isSearchSymbolError = '';
+    },
+    getSearchSymbolSuccess(state, action) {
+      state.isSymbolloaderrr = false;
+      state.isSearchSymbolSuccess = action?.payload;
+      state.isSearchSymbolError = '';
+    },
+    getSearchSymbolFailure(state, action) {
+      state.isSymbolloaderrr = false;
+      state.isSearchSymbolSuccess = '';
+      state.isSearchSymbolError = action?.payload;
     },
     ///// When user add any symbol in watchlist folder
     symboleAddedWatchList(state, action) {
@@ -218,6 +238,9 @@ export const {
   addAlertWatchList,
   addAlertWatchListSuccess,
   addAlertWatchListFailure,
+  getSearchSymbol,
+  getSearchSymbolSuccess,
+  getSearchSymbolFailure,
 } = totalWatchlistSlice.actions;
 
 export default totalWatchlistSlice.reducer;

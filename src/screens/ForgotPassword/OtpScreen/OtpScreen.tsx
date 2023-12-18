@@ -70,11 +70,11 @@ const ForgotOtpScreen: React.FC<ForgotOTPProps> = ({navigation, route}) => {
         </View>
 
         <View style={styles.content}>
-          <Text style={styles.headline}>{CONSTANT_TEXT.VERIFY_YOUR_OTP}</Text>
-          <Text style={styles.title}>
+          <Text allowFontScaling={false} style={styles.headline}>{CONSTANT_TEXT.VERIFY_YOUR_OTP}</Text>
+          <Text allowFontScaling={false} style={styles.title}>
             A 6 digit OTP code has been sent to {email} enter the code to continue.{' '}
           </Text>
-          <Text style={styles.label}>{CONSTANT_TEXT.ENTER_OTP}</Text>
+          <Text allowFontScaling={false} style={styles.label}>{CONSTANT_TEXT.ENTER_OTP}</Text>
           <View style={{alignItems: 'center'}}>
             <OTPInputView
               style={styles.otpInput}
@@ -87,13 +87,13 @@ const ForgotOtpScreen: React.FC<ForgotOTPProps> = ({navigation, route}) => {
           {/* show error */}
           <View>
             {ispostVerifyOtpError ? (
-              <Text style={styles.danger}>{ispostVerifyOtpError?.response}</Text>
+              <Text allowFontScaling={false} style={styles.danger}>{ispostVerifyOtpError?.response}</Text>
             ) : null}
           </View>
 
           <View style={{marginTop: 44}}>
             <Pressable style={styles.VerifyBtn} onPress={handleVerifyOtp}>
-              <Text style={styles.VerifyBtnLbl}>{CONSTANT_TEXT.VERIFY}</Text>
+              <Text allowFontScaling={false} style={styles.VerifyBtnLbl}>{CONSTANT_TEXT.VERIFY}</Text>
             </Pressable>
           </View>
         </View>

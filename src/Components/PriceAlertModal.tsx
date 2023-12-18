@@ -81,7 +81,7 @@ const PurchaseAlert = (props: any) => {
       {({handleSubmit, setFieldValue, values, errors, touched, isSubmitting}) => (
         <View>
           <View style={styles.input}>
-            <Text style={styles.tabLabel}>Set Price alert for {symbol}</Text>
+            <Text allowFontScaling={false} style={styles.tabLabel}>Set Price alert for {symbol}</Text>
             <DropdownComponent
               title="Select Alert Type"
               data={alertTypes}
@@ -103,7 +103,7 @@ const PurchaseAlert = (props: any) => {
                 setFieldValue('time_frame', value.value);
               }}
             />
-            <Text style={{color: 'red'}}>{errors.time_frame}</Text>
+            <Text allowFontScaling={false} style={{color: 'red'}}>{errors.time_frame}</Text>
           </View>
           <View style={styles.formAction}>
             {isAlertLoading ? (
@@ -113,7 +113,7 @@ const PurchaseAlert = (props: any) => {
             ) : (
               <TouchableOpacity onPress={handleSubmit}>
                 <View style={styles.btn}>
-                  <Text style={styles.btnText}>Set Alert</Text>
+                  <Text allowFontScaling={false} style={styles.btnText}>Set Alert</Text>
                 </View>
               </TouchableOpacity>
             )}
@@ -158,7 +158,7 @@ const ValueAlert = (props: any) => {
       {({handleSubmit, setFieldValue, values, errors}) => (
         <View>
           <View style={styles.input}>
-            <Text style={styles.tabLabel}>Set Price alert for {symbol}</Text>
+            <Text allowFontScaling={false} style={styles.tabLabel}>Set Price alert for {symbol}</Text>
             <DropdownComponent
               title="Select Alert Type"
               data={alertTypes}
@@ -172,7 +172,7 @@ const ValueAlert = (props: any) => {
           </View>
           {selectedAlertType === 'Price Alert' || defaultData?.alert_type === 'Price Alert' ? (
             <View style={styles.input}>
-              <Text style={styles.inputLabel}>Enter the price for which you want to set alert</Text>
+              <Text allowFontScaling={false} style={styles.inputLabel}>Enter the price for which you want to set alert</Text>
               <FormInput
                 autoCapitalize="none"
                 autoCorrect={false}
@@ -188,7 +188,7 @@ const ValueAlert = (props: any) => {
                 value={values.price}
                 maxLength={10}
               />
-              <Text style={{color: 'red'}}>{errors?.price}</Text>
+              <Text allowFontScaling={false} style={{color: 'red'}}>{errors?.price}</Text>
             </View>
           ) : null}
           <View style={styles.formAction}>
@@ -199,7 +199,7 @@ const ValueAlert = (props: any) => {
             ) : (
               <TouchableOpacity onPress={handleSubmit}>
                 <View style={styles.btn}>
-                  <Text style={styles.btnText}>Set Alert</Text>
+                  <Text allowFontScaling={false} style={styles.btnText}>Set Alert</Text>
                 </View>
               </TouchableOpacity>
             )}

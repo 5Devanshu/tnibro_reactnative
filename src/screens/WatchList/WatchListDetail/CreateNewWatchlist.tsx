@@ -87,7 +87,7 @@ const CreateNewWatchlist = React.memo(
                     />
                   </TouchableOpacity>
                 </View>
-                <Text style={styles.textHeader}>{textHeader}</Text>
+                <Text allowFontScaling={false} style={styles.textHeader}>{textHeader}</Text>
                 <View
                   style={{
                     marginTop: 22,
@@ -104,16 +104,18 @@ const CreateNewWatchlist = React.memo(
                     elevation: 14,
                     paddingHorizontal: 37,
                   }}>
-                  <Text style={styles.nameLabel}>Name</Text>
+                  <Text allowFontScaling={false} style={styles.nameLabel}>Name</Text>
                   <TextInput
+                   allowFontScaling={false}
                     placeholderTextColor={'#959595'}
                     style={styles.input}
                     value={inputValue}
                     onChangeText={handleInputChange}
                     placeholder="Enter watchlist name"
                   />
-                  <Text style={styles.nameLabel}>Description</Text>
+                  <Text allowFontScaling={false} style={styles.nameLabel}>Description</Text>
                   <TextInput
+                    allowFontScaling={false}
                     placeholderTextColor={'#959595'}
                     style={styles.textArea}
                     multiline
@@ -121,7 +123,7 @@ const CreateNewWatchlist = React.memo(
                     value={descriptionValue}
                     onChangeText={handleDescriptionChange}
                   />
-                  <Text style={{alignSelf: 'flex-end', color: 'black', fontSize: 10}}>
+                  <Text allowFontScaling={false} style={{alignSelf: 'flex-end', color: 'black', fontSize: 10}}>
                     {characterCount} / 200
                   </Text>
                   <View style={styles.mainView}>
@@ -140,7 +142,7 @@ const CreateNewWatchlist = React.memo(
                       onPress={handleSave}
                       disabled={!inputValue || !descriptionValue} // Disable the button if either input field is empty
                     >
-                      <Text
+                      <Text allowFontScaling={false}
                         style={[
                           {color: '#FFF', fontWeight: '500', textAlign: 'center', fontSize: 10},
                         ]}>

@@ -21,7 +21,7 @@ const DropDownElement = (props: any) => {
 
   const renderLabel = () => {
     if (value || isFocus) {
-      return <Text style={[styles.label, isFocus && {color: 'blue'}]}>{title}</Text>;
+      return <Text allowFontScaling={false} style={[styles.label, isFocus && {color: 'blue'}]}>{title}</Text>;
     }
     return null;
   };

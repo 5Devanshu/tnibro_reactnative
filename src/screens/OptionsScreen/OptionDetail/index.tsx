@@ -160,7 +160,7 @@ const OptionDetailScreen: React.FC<OptionListProps> = ({navigation, route}) => {
     );
     return (
       <View style={styles.row}>
-        <Text style={[styles.cell, styles.cellWidth]}>
+        <Text allowFontScaling={false} style={[styles.cell, styles.cellWidth]}>
           {options === 'Buy Calls'
             ? item?.CE?.ltp
               ? item?.CE?.ltp
@@ -169,7 +169,7 @@ const OptionDetailScreen: React.FC<OptionListProps> = ({navigation, route}) => {
             ? item?.PE?.ltp
             : '-'}
         </Text>
-        <Text
+        <Text allowFontScaling={false}
           style={[
             styles.cell,
             styles.cellWidth,
@@ -193,7 +193,7 @@ const OptionDetailScreen: React.FC<OptionListProps> = ({navigation, route}) => {
             ? item?.PE?.striker_price
             : '-'}
         </Text>
-        <Text style={[styles.cell, styles.cellWidth]}>
+        <Text allowFontScaling={false} style={[styles.cell, styles.cellWidth]}>
           {options === 'Buy Calls'
             ? item?.CE?.volume
               ? item?.CE?.volume
@@ -211,7 +211,7 @@ const OptionDetailScreen: React.FC<OptionListProps> = ({navigation, route}) => {
                   url: `https://faircopy.tnibro.com/charts/?symbol=${ce_value}:optionchain`,
                 })
               }>
-              <Text
+              <Text allowFontScaling={false}
                 style={[
                   styles.cell,
                   styles.cellWidth,
@@ -221,7 +221,7 @@ const OptionDetailScreen: React.FC<OptionListProps> = ({navigation, route}) => {
               </Text>
             </TouchableOpacity>
           ) : (
-            <Text style={[styles.cell, styles.cellWidth]}>-</Text>
+            <Text allowFontScaling={false} style={[styles.cell, styles.cellWidth]}>-</Text>
           )
         ) : item?.PE?.striker_price ? (
           <TouchableOpacity
@@ -234,10 +234,10 @@ const OptionDetailScreen: React.FC<OptionListProps> = ({navigation, route}) => {
             //   openModalWithUrl(`https://faircopy.tnibro.com/charts?symbol=${ce_value}:optionchain`)
             // }
           >
-            <Text style={[styles.cell, styles.cellWidth]}>Chart</Text>
+            <Text allowFontScaling={false} style={[styles.cell, styles.cellWidth]}>Chart</Text>
           </TouchableOpacity>
         ) : (
-          <Text style={[styles.cell, styles.cellWidth]}>-</Text>
+          <Text allowFontScaling={false} style={[styles.cell, styles.cellWidth]}>-</Text>
         )}
       </View>
     );
@@ -254,7 +254,7 @@ const OptionDetailScreen: React.FC<OptionListProps> = ({navigation, route}) => {
             <TouchableOpacity onPress={() => navigation.goBack()}>
               <Image source={IMAGES.Back_Icon} style={{height: 30, width: 30}} />
             </TouchableOpacity>
-            <Text
+            <Text allowFontScaling={false}
               style={{
                 color: COLORS.Black,
                 fontWeight: '600',
@@ -297,10 +297,10 @@ const OptionDetailScreen: React.FC<OptionListProps> = ({navigation, route}) => {
           <ScrollView horizontal>
             <View>
               <View style={styles.header}>
-                <Text style={[styles.headerCell, styles.cellWidth]}>LTP</Text>
-                <Text style={[styles.headerCell, styles.cellWidth]}>Strike</Text>
-                <Text style={[styles.headerCell, styles.cellWidth]}>VOL</Text>
-                <Text style={[styles.headerCell, styles.cellWidth]}>CHART</Text>
+                <Text allowFontScaling={false} style={[styles.headerCell, styles.cellWidth]}>LTP</Text>
+                <Text allowFontScaling={false} style={[styles.headerCell, styles.cellWidth]}>Strike</Text>
+                <Text allowFontScaling={false} style={[styles.headerCell, styles.cellWidth]}>VOL</Text>
+                <Text allowFontScaling={false} style={[styles.headerCell, styles.cellWidth]}>CHART</Text>
               </View>
               <FlatList
                 data={tableData}

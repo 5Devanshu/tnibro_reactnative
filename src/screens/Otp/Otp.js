@@ -190,12 +190,12 @@ export default function Otp({navigation, route}) {
           </View>
           <View style={{bottom: 30}}>
             <View style={styles.container}>
-              <Text style={styles.selectBtnTxt}>{CONSTANT_TEXT.VERIFY_OTP}</Text>
+              <Text allowFontScaling={false} style={styles.selectBtnTxt}>{CONSTANT_TEXT.VERIFY_OTP}</Text>
               <View style={styles.forgotDes}>
-                <Text style={[styles.forgotDesLbl, {marginTop: 20}]}>
+                <Text allowFontScaling={false} style={[styles.forgotDesLbl, {marginTop: 20}]}>
                   {CONSTANT_TEXT.PLEASE_ENTER_CODE}
                 </Text>
-                <Text style={styles.forgotDesLbl}>
+                <Text allowFontScaling={false} style={styles.forgotDesLbl}>
                   {' '}
                   {isLoginWithPhoneSuccess?.phone || signupData?.phoneno}
                   {isphoneno}
@@ -212,7 +212,7 @@ export default function Otp({navigation, route}) {
                 />
                 <View style={{height: 50}}>
                   {errorMessage || isOtpVerifyError || isactivationVerifyError ? (
-                    <Text style={styles.danger}>
+                    <Text allowFontScaling={false} style={styles.danger}>
                       {errorMessage || isOtpVerifyError || isactivationVerifyError?.data?.response}
                     </Text>
                   ) : null}
@@ -222,7 +222,7 @@ export default function Otp({navigation, route}) {
                     {loader ? (
                       <ActivityIndicator size="small" color="#fff" />
                     ) : (
-                      <Text style={styles.btnText}>{CONSTANT_TEXT.VERIFY}</Text>
+                      <Text allowFontScaling={false} style={styles.btnText}>{CONSTANT_TEXT.VERIFY}</Text>
                     )}
                   </View>
                 </TouchableOpacity>
@@ -232,10 +232,10 @@ export default function Otp({navigation, route}) {
                     gap: 100,
                   }}>
                   <Pressable onPress={handleResend}>
-                    <Text style={styles.registerLbl}>{CONSTANT_TEXT.RESEND_OTP}</Text>
+                    <Text allowFontScaling={false} style={styles.registerLbl}>{CONSTANT_TEXT.RESEND_OTP}</Text>
                   </Pressable>
                   <Pressable onPress={onGoBack}>
-                    <Text style={styles.registerLbl}>{CONSTANT_TEXT.GO_BACK}</Text>
+                    <Text allowFontScaling={false} style={styles.registerLbl}>{CONSTANT_TEXT.GO_BACK}</Text>
                   </Pressable>
                 </View>
               </View>

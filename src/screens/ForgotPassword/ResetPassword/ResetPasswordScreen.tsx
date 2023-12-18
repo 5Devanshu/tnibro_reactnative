@@ -73,17 +73,18 @@ const ResetPasswordScreen: React.FC<ResetPasswordScreenProps> = ({navigation, ro
           </Pressable>
         </View>
         <View style={styles.content}>
-          <Text style={styles.headline}>Reset your password</Text>
-          <Text style={styles.title}>Enter your new password</Text>
+          <Text allowFontScaling={false} style={styles.headline}>Reset your password</Text>
+          <Text allowFontScaling={false} style={styles.title}>Enter your new password</Text>
           <Formik
             initialValues={{password: '', cfmpassword: ''}}
             onSubmit={handleOnSubmit}
             validationSchema={getValidationSchema()}>
             {({handleChange, handleSubmit, values, errors, touched}) => (
               <View>
-                <Text style={styles.label}>New Password</Text>
+                <Text allowFontScaling={false} style={styles.label}>New Password</Text>
                 <View style={styles.textInputView}>
                   <TextInput
+                    allowFontScaling={false}
                     autoCapitalize="none"
                     autoCorrect={false}
                     keyboardType="default"
@@ -97,13 +98,14 @@ const ResetPasswordScreen: React.FC<ResetPasswordScreenProps> = ({navigation, ro
                     // onOptionClick={handleOptionClick}
                   />
                   <TouchableWithoutFeedback onPress={handleOptionClick}>
-                    <Text style={styles.textShow}>Show</Text>
+                    <Text allowFontScaling={false} style={styles.textShow}>Show</Text>
                   </TouchableWithoutFeedback>
                 </View>
-                <Text style={styles.errorText}>{touched.password && errors.password}</Text>
-                <Text style={styles.text_confirmpass}>Confirm Password</Text>
+                <Text allowFontScaling={false} style={styles.errorText}>{touched.password && errors.password}</Text>
+                <Text allowFontScaling={false} style={styles.text_confirmpass}>Confirm Password</Text>
                 <View style={styles.textInputView}>
                   <TextInput
+                    allowFontScaling={false}
                     autoCapitalize="none"
                     autoCorrect={false}
                     keyboardType="default"
@@ -115,12 +117,12 @@ const ResetPasswordScreen: React.FC<ResetPasswordScreenProps> = ({navigation, ro
                     style={styles.TextInputstyle}
                   />
                   <TouchableWithoutFeedback onPress={handleOptionClick}>
-                    <Text style={styles.textShow}>Show</Text>
+                    <Text allowFontScaling={false} style={styles.textShow}>Show</Text>
                   </TouchableWithoutFeedback>
                 </View>
                 <View style={{marginTop: 78}}>
                   <Pressable style={styles.VerifyBtn} onPress={handleSubmit}>
-                    <Text style={styles.VerifyBtnLbl}>Verify</Text>
+                    <Text allowFontScaling={false} style={styles.VerifyBtnLbl}>Verify</Text>
                   </Pressable>
                 </View>
               </View>

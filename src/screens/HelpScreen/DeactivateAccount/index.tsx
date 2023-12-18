@@ -91,13 +91,13 @@ const DeactivateScreen: React.FC<DeactivateScreenProps> = ({navigation, route}) 
   const HeaderLine = () => {
     return (
       <>
-        <Text style={styles.txtHelp}>Deactivate account</Text>
-        <Text style={styles.txttitle}>
+        <Text allowFontScaling={false} style={styles.txtHelp}>Deactivate account</Text>
+        <Text allowFontScaling={false}style={styles.txttitle}>
           We value your feedback! Please take a moment to let us know the reason for deactivating
           your StockYaari account. Your insights are important in helping us enhance our services
           and address any concerns you may have. Thank you for sharing your feedback with us.
         </Text>
-        <Text style={{marginTop: 40, color: '#5D6166', fontSize: 12, fontWeight: '400'}}>
+        <Text allowFontScaling={false} style={{marginTop: 40, color: '#5D6166', fontSize: 12, fontWeight: '400'}}>
           Why you want to Deactivate account !
         </Text>
       </>
@@ -106,9 +106,9 @@ const DeactivateScreen: React.FC<DeactivateScreenProps> = ({navigation, route}) 
   const CustomCheckBox = ({label, checked, onChange}) => {
     return (
       <TouchableOpacity style={styles.checkboxContainer} onPress={onChange}>
-        <View style={[styles.checkbox]}>{checked && <Text style={styles.checkmark}>✓</Text>}</View>
+        <View style={[styles.checkbox]}>{checked && <Text allowFontScaling={false} style={styles.checkmark}>✓</Text>}</View>
         <View style={styles.labelContainer}>
-          <Text style={styles.label}>{label}</Text>
+          <Text allowFontScaling={false} style={styles.label}>{label}</Text>
         </View>
       </TouchableOpacity>
     );
@@ -153,14 +153,15 @@ const DeactivateScreen: React.FC<DeactivateScreenProps> = ({navigation, route}) 
               ))}
               {/* </View> */}
             </View>
-            <Text style={styles.phoneno}>Phone Number</Text>
+            <Text allowFontScaling={false} style={styles.phoneno}>Phone Number</Text>
             <View style={styles.maincontainerphone}>
               <View style={styles.flagContainer}>
                 <Flag code={'IN'} size={32} />
               </View>
               <View style={styles.phonetexbox}>
-                <Text style={styles.input1}>91+</Text>
+                <Text allowFontScaling={false} style={styles.input1}>91+</Text>
                 <TextInput
+                  allowFontScaling={false}
                   style={styles.input}
                   placeholder="Enter phone number"
                   placeholderTextColor={'gray'}
@@ -170,7 +171,7 @@ const DeactivateScreen: React.FC<DeactivateScreenProps> = ({navigation, route}) 
                 />
               </View>
             </View>
-            <Text style={styles.errorMsg}>{errormsg}</Text>
+            <Text allowFontScaling={false} style={styles.errorMsg}>{errormsg}</Text>
             <Pressable
               style={[styles.LoginBtn, {opacity: isButtonDisable ? 0.5 : 1}]}
               onPress={handleSubmit}
@@ -178,7 +179,7 @@ const DeactivateScreen: React.FC<DeactivateScreenProps> = ({navigation, route}) 
               {loader ? (
                 <ActivityIndicator size="small" color="#fff" />
               ) : (
-                <Text style={styles.loginBtnLbl}>{CONSTANT_TEXT.GET_CODE}</Text>
+                <Text allowFontScaling={false} style={styles.loginBtnLbl}>{CONSTANT_TEXT.GET_CODE}</Text>
               )}
             </Pressable>
           </View>

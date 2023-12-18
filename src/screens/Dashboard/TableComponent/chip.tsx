@@ -26,6 +26,7 @@ const HorizontalButtonGroup = ({Taabs, isAutoRefreshEnabled, handleToggle}) => {
         }}>
         <View style={{position: 'absolute', top: -15}}>
           <Text
+           allowFontScaling={false}
             style={{
               color: '#303030',
               // fontFamily: FONTS.OpenSansRegular,
@@ -64,6 +65,7 @@ const HorizontalButtonGroup = ({Taabs, isAutoRefreshEnabled, handleToggle}) => {
           ]}
           onPress={() => handleButtonPress(index)}>
           <Text
+           allowFontScaling={false}
             style={[
               styles.buttonText,
               // selectedButtonColor === index && styles.selectedTxt

@@ -168,7 +168,7 @@ const AlertModal = (props: any) => {
             </TouchableOpacity>
           </View>
           <View>
-            <Text
+            <Text allowFontScaling={false}
               style={{
                 color: '#181818',
                 fontSize: 14,
@@ -194,7 +194,7 @@ const AlertModal = (props: any) => {
                 elevation: 14,
                 paddingHorizontal: 37,
               }}>
-              <Text
+              <Text allowFontScaling={false}
                 style={{
                   color: '#181818',
                   marginTop: 35,
@@ -211,7 +211,7 @@ const AlertModal = (props: any) => {
                 onSelect={value => setAlertType(value.value)}
                 placeholder={'Select Alert'}
               />
-              <Text
+              <Text allowFontScaling={false}
                 style={{
                   color: '#181818',
                   marginTop: 9,
@@ -239,14 +239,14 @@ const AlertModal = (props: any) => {
                   style={[styles.button, buttonDisable && styles.disabledButton]}
                   onPress={handleSetAlert}
                   disabled={buttonDisable}>
-                  <Text style={styles.buttonText}>Set Alert</Text>
+                  <Text allowFontScaling={false} style={styles.buttonText}>Set Alert</Text>
                 </TouchableOpacity>
 
                 <TouchableOpacity
                   style={[styles.button2, !Buy_Alert && !Sell_Alert && styles.disabledButton]}
                   onPress={handleRemoveAlert}
                   disabled={!Buy_Alert && !Sell_Alert}>
-                  <Text style={styles.buttonText}>Remove Alert</Text>
+                  <Text allowFontScaling={false} style={styles.buttonText}>Remove Alert</Text>
                 </TouchableOpacity>
               </View>
             </View>

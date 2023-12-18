@@ -9,6 +9,7 @@ import {
   Text,
   TouchableWithoutFeedback,
   TouchableOpacity,
+  Platform,
 } from 'react-native';
 import {useDispatch} from 'react-redux';
 import ForegroundNotification from './ForegroundNotification';
@@ -73,7 +74,7 @@ const AppLayout: React.FC<Props> = ({
   }, [isNotificationShown, soundOkay]);
 
   return (
-    <SafeAreaView style={{flex: 1, backgroundColor: '#DFFFE8'}}>
+    <SafeAreaView style={{flex: 1,backgroundColor: '#DFFFE8' }}>
       {/* <ImageBackground source={IMAGES.Tni_Back} resizeMode="cover" style={{flex: 1}}> */}
       <View style={styles.header}>
         <TouchableWithoutFeedback onPress={onBackPress}>
@@ -114,6 +115,7 @@ const AppLayout: React.FC<Props> = ({
                 }}>
                 <Image source={IMAGES.Search_icon} style={{height: 14, width: 14}} />
                 <Text
+                  allowFontScaling={false}
                   style={{
                     color: '#6D7985',
                     // fontFamily: FONTS.RobotoRegular,
@@ -176,6 +178,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 30,
     backgroundColor: COLORS.SecondaryGreen,
     justifyContent: 'space-between',
+    marginTop: Platform.OS === 'ios' ? 0 : 28,
   },
   backIcon: {
     width: 20,

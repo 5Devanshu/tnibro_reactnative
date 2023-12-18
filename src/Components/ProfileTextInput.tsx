@@ -6,6 +6,7 @@ const Input: React.FC = (props: any) => {
 
   return (
     <TextInput
+      allowFontScaling={false}
       autoCorrect={false}
       onChangeText={onChange}
       placeholder={placeHolder}

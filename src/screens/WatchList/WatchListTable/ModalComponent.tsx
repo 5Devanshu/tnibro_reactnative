@@ -30,7 +30,7 @@ const ModalComponent = (props: any) => {
   const watchListData = useSelector((state: any) => state.totalWatchlist);
   const {isSymbolListSuccess, isSymbolSuccess, isWatchlistTableSuccess, isdeleteSymbolSuccess} =
     watchListData;
-  const listing = isSymbolListSuccess?.response;
+    const listing = isSymbolListSuccess?.response;
   const watchlistSymbols = isWatchlistTableSuccess.map(item => item.symbol);
   const newListing =
     isSymbolListSuccess &&
@@ -166,23 +166,13 @@ const ModalComponent = (props: any) => {
             navigation.navigate('SearchDetailScreen', {symbol: item?.name, segment: item?.segment});
             onClose();
           }}>
-          <Text style={styles.itemName}>{item?.name}</Text>
-          {/* {!isAddedSymbol(item?.name) && (
-            <TouchableOpacity
-              style={styles.iconContainer}
-              onPress={() => {
-                handleAddSymbol(item?.name, item?.id); ///add symbol
-              }}>
-              <Image style={styles.icon} source={IMAGES.Add_icon} />
-            </TouchableOpacity>
-          )} */}
+          <Text allowFontScaling={false} style={styles.itemName}>{item?.name}</Text>
           {item?.isAdded === true ? (
             <TouchableOpacity
               style={styles.iconContainer}
               onPress={() => {
                 handleDeleteSymbol(item?.name, item?.id); ////delete symbol
               }}>
-              {/* <Image style={styles.icon} source={IMAGES.Tick_icon} /> */}
               <Image style={styles.icon} source={IMAGES.Tick} />
             </TouchableOpacity>
           ) : (
@@ -194,15 +184,6 @@ const ModalComponent = (props: any) => {
               <Image style={styles.icon} source={IMAGES.Add_icon} />
             </TouchableOpacity>
           )}
-          {/* { (
-            <TouchableOpacity
-              style={styles.iconContainer}
-              onPress={() => {
-                handleDeleteSymbol(item?.name); ////delete symbol
-              }}>
-              <Image style={styles.icon} source={IMAGES.Tick_icon} />
-            </TouchableOpacity>
-          )} */}
         </TouchableOpacity>
       </View>
     );

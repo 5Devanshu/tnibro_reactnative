@@ -20,7 +20,7 @@ import SearchScreen from './src/screens/SearchField/SearchField';
 import SearchDetailScreen from './src/screens/SearchField/SearchDetail/SearchDetail';
 import CreateWatchListScreen from './src/screens/WatchList/WatchListDetail/WatchListDetail';
 import WatchListTable from './src/screens/WatchList/WatchListTable/WatchListTable';
-import Welcome from './src/screens/onBoardingScreen';
+import onBoardingScreen from './src/screens/onBoardingScreen';
 import AlertScreen from './src/screens/AlertScreen';
 import GainerLooserScreen from './src/screens/GainerLooserScreen';
 import OptionScreen from './src/screens/OptionsScreen';
@@ -126,15 +126,15 @@ export default function Routes() {
         }}>
         <Stack.Screen name="Splash" component={Splash} options={{headerShown: false}} />
         <Stack.Screen
+          name="onBoardingScreen"
+          component={onBoardingScreen}
+          options={{headerShown: false}}
+        />
+        <Stack.Screen
           name="SelectCountry"
           component={SelectCountry}
           options={{headerShown: false}}
         />
-        {/* <Stack.Screen
-          name="SelectCountry"
-          component={Welcome}
-          options={{headerShown: false}}
-        /> */}
         <Stack.Screen name="Login" component={Login}
          initialParams={{ customData: referralCode ,name:'bala'}} />
         <Stack.Screen name="Signup" component={Signup} options={{headerShown: false}} />

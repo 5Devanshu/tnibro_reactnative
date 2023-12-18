@@ -146,7 +146,7 @@ const Profile: React.FC = (props: any) => {
           ) : (
             <View style={styles.container}>
               <View style={[styles.settingsHeader, {marginVertical: 10}]}>
-                <Text style={styles.settingsHeaderTitle}>{CONSTANT_TEXT.PROFILE}</Text>
+                <Text allowFontScaling={false} style={styles.settingsHeaderTitle}>{CONSTANT_TEXT.PROFILE}</Text>
               </View>
               <>
                 {editMode ? (
@@ -158,6 +158,7 @@ const Profile: React.FC = (props: any) => {
                       <>
                         <MenuListItem title={CONSTANT_TEXT.NAME} isStatic />
                         <FormInput
+                          allowFontScaling={false}
                           autoCapitalize="none"
                           autoCorrect={false}
                           onChangeText={handleChange('username')}
@@ -166,10 +167,11 @@ const Profile: React.FC = (props: any) => {
                           style={styles.inputControl}
                           value={values.username}
                         />
-                        <Text style={{color: 'red'}}>{touched.username && errors.username}</Text>
+                        <Text allowFontScaling={false} style={{color: 'red'}}>{touched.username && errors.username}</Text>
                         <>
                           <MenuListItem title={CONSTANT_TEXT.EMAIL} isStatic />
                           <FormInput
+                            allowFontScaling={false}
                             autoCapitalize="none"
                             autoCorrect={false}
                             onChangeText={handleChange('email')}
@@ -179,11 +181,12 @@ const Profile: React.FC = (props: any) => {
                             value={values.email}
                             isDisabled={getProfileSuccess?.email ? true : false}
                           />
-                          <Text style={{color: 'red'}}>{touched.email && errors.email}</Text>
+                          <Text allowFontScaling={false} style={{color: 'red'}}>{touched.email && errors.email}</Text>
                         </>
                         <>
                         <MenuListItem title={CONSTANT_TEXT.PHONE} isStatic />
                           <FormInput
+                            allowFontScaling={false}
                             autoCapitalize="none"
                             autoCorrect={false}
                             keyboardType="number-pad"
@@ -194,7 +197,7 @@ const Profile: React.FC = (props: any) => {
                             value={values.phoneno}
                             isDisabled={getProfileSuccess?.email ? false : true}
                           />
-                          <Text style={{color: 'red'}}>{touched.phoneno && errors.phoneno}</Text>
+                          <Text allowFontScaling={false} style={{color: 'red'}}>{touched.phoneno && errors.phoneno}</Text>
                         </>
                         <View style={styles.formAction}>
                           {editProfileLoader ? (
@@ -205,10 +208,10 @@ const Profile: React.FC = (props: any) => {
                             <>
                               <TouchableOpacity onPress={handleSubmit}>
                                 <View style={styles.btn}>
-                                  <Text style={styles.btnText}>{CONSTANT_TEXT.SAVE}</Text>
+                                  <Text allowFontScaling={false} style={styles.btnText}>{CONSTANT_TEXT.SAVE}</Text>
                                 </View>
                               </TouchableOpacity>
-                              <Text style={{color: 'green', marginTop: 20, textAlign: 'center'}}>{editProfileSuccess === CONSTANT_TEXT.SUCCESS ? CONSTANT_TEXT.PROFILE_SAVE: ''}</Text>
+                              <Text allowFontScaling={false} style={{color: 'green', marginTop: 20, textAlign: 'center'}}>{editProfileSuccess === CONSTANT_TEXT.SUCCESS ? CONSTANT_TEXT.PROFILE_SAVE: ''}</Text>
                             </>
                           )}
                         </View>
@@ -218,13 +221,13 @@ const Profile: React.FC = (props: any) => {
                 ) : (
                   <>
                     <MenuListItem title={CONSTANT_TEXT.NAME} isStatic />
-                    <Text style={styles.profileText}>{getProfileSuccess?.username || 'N/A'}</Text>
+                    <Text allowFontScaling={false} style={styles.profileText}>{getProfileSuccess?.username || 'N/A'}</Text>
                     <MenuListItem title={CONSTANT_TEXT.EMAIL} isStatic />
-                    <Text style={styles.profileText}>
+                    <Text allowFontScaling={false} style={styles.profileText}>
                       {getProfileSuccess?.email || 'N/A'}
                     </Text>
                     <MenuListItem title={CONSTANT_TEXT.PHONE} isStatic />
-                    <Text style={styles.profileText}>
+                    <Text allowFontScaling={false} style={styles.profileText}>
                       {getProfileSuccess?.phoneno || 'N/A'}
                     </Text>
                   </>

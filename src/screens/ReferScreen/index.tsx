@@ -251,11 +251,11 @@ const ReferScreen: FC<ReferScreenProps> = ({navigation}) => {
     <View>
       <TouchableOpacity onPress={() => toggleFAQ(index)}>
         <View style={styles.FAQcontainer}>
-          <Text style={styles.textquestion}>{item.question}</Text>
+          <Text allowFontScaling={false} style={styles.textquestion}>{item.question}</Text>
           <Image source={item.expanded ? IMAGES.ArrowUP : IMAGES.ArrowDown} />
         </View>
       </TouchableOpacity>
-      {item.expanded && <Text style={styles.textanswer}>{item.answer}</Text>}
+      {item.expanded && <Text allowFontScaling={false} style={styles.textanswer}>{item.answer}</Text>}
     </View>
   );
   return (
@@ -269,10 +269,10 @@ const ReferScreen: FC<ReferScreenProps> = ({navigation}) => {
               style={styles.backIconstyle}>
               <Image source={IMAGES.Back_Icon} style={styles.backIcon} />
             </TouchableOpacity>
-            <Text style={styles.header}>Refer your friends & earn</Text>
+            <Text allowFontScaling={false} style={styles.header}>Refer your friends & earn</Text>
             <Image source={IMAGES.Referaimage} style={styles.referalImage} />
             <View style={styles.viewContainer}>
-              <Text style={styles.TextRewaed}>
+              <Text allowFontScaling={false} style={styles.TextRewaed}>
                 Your friend gets 100 timespoint on sing up and you get 100 timespoints too
                 everytime!
               </Text>
@@ -290,14 +290,14 @@ const ReferScreen: FC<ReferScreenProps> = ({navigation}) => {
                   <Text style={styles.textShare}>SHARE</Text>
                   <Text style={styles.textCode}>CODE</Text>
                 </TouchableOpacity> */}
-                <Text style={styles.referalCode}>SHARE</Text>
-                <Text style={styles.text_referalCode}>
+                <Text allowFontScaling={false} style={styles.referalCode}>SHARE</Text>
+                <Text allowFontScaling={false} style={styles.text_referalCode}>
                   Invite a friend and you each get benefit
                 </Text>
               </TouchableOpacity>
               {/* Shareyour refera code */}
               <TouchableOpacity onPress={shareReferralCode}>
-                <Text style={styles.textShareyoucode}>Share your referral code</Text>
+                <Text allowFontScaling={false} style={styles.textShareyoucode}>Share your referral code</Text>
               </TouchableOpacity>
               {/* Social media */}
               <View style={styles.socialmediaContainer}>

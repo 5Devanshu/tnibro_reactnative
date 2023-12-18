@@ -51,8 +51,8 @@ e. Note that deactivating your account will result in the loss of access to Stoc
   const HeaderLine = () => {
     return (
       <>
-        <Text style={styles.txtHelp}>{CONSTANT_TEXT.HELP}</Text>
-        <Text style={styles.txtDescription}>
+        <Text allowFontScaling={false} style={styles.txtHelp}>{CONSTANT_TEXT.HELP}</Text>
+        <Text allowFontScaling={false} style={styles.txtDescription}>
          {CONSTANT_TEXT.HELP_DESC}
         </Text>
       </>
@@ -79,16 +79,16 @@ e. Note that deactivating your account will result in the loss of access to Stoc
     <View style={styles.FaqContainer}>
       <TouchableOpacity onPress={() => toggleFAQ(index)}>
         <View style={styles.FAQcontainer}>
-          <Text style={styles.txtquestion}>{item.question}</Text>
+          <Text allowFontScaling={false} style={styles.txtquestion}>{item.question}</Text>
           <Image source={item.expanded ? IMAGES.ArrowUP : IMAGES.ArrowDown} />
         </View>
       </TouchableOpacity>
-      {item.expanded && <Text style={styles.textanswer}>{item.answer}</Text>}
+      {item.expanded && <Text allowFontScaling={false} style={styles.textanswer}>{item.answer}</Text>}
       <TouchableOpacity
         onPress={() => {
           openModal();
         }}>
-        {item.expanded && index == 4 && <Text style={styles.textanswer2}>Deactive</Text>}
+        {item.expanded && index == 4 && <Text allowFontScaling={false} style={styles.textanswer2}>Deactive</Text>}
       </TouchableOpacity>
     </View>
   );
@@ -105,7 +105,7 @@ e. Note that deactivating your account will result in the loss of access to Stoc
           <HeaderLine />
         </View>
       </View>
-        <Text style={styles.faqTxt}>FAQ</Text>
+        <Text allowFontScaling={false} style={styles.faqTxt}>FAQ</Text>
         <View style={styles.bottomContainer}>
           <FlatList
             data={faqs}

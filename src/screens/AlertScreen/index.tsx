@@ -114,7 +114,7 @@ const AlertScreen = ({navigation}) => {
             <Image source={IMAGES.Back_Icon} style={styles.back_button} />
           </Pressable>
         </View>
-        <Text style={styles.header_text}>{CONSTANT_TEXT.ALERTS}</Text>
+        <Text allowFontScaling={false} style={styles.header_text}>{CONSTANT_TEXT.ALERTS}</Text>
       </>
     );
   };
@@ -136,7 +136,7 @@ const AlertScreen = ({navigation}) => {
                 source={item?.alert_active === true ? IMAGES.EllipseGreen : IMAGES.EllipseRed}
                 style={styles.image_EllipseGreen}
               />
-              <Text style={styles.text_alert_Active}>
+              <Text allowFontScaling={false} style={styles.text_alert_Active}>
                 {item?.alert_active === true ? 'Alert Active' : 'Alert Trigerred'}
               </Text>
             </View>
@@ -145,18 +145,18 @@ const AlertScreen = ({navigation}) => {
                 onPress={() => {
                   handleEditAlert(item?.id, item?.price, item?.alert_type, item?.timeframe); ///working on this
                 }}>
-                <Text style={styles.Text_Edit}>EDIT</Text>
+                <Text allowFontScaling={false} style={styles.Text_Edit}>EDIT</Text>
               </TouchableOpacity>
               <TouchableOpacity
                 onPress={() => {
                   handleDelete(item?.id);
                 }}>
-                <Text style={styles.Text_Delete}>DELETE</Text>
+                <Text allowFontScaling={false} style={styles.Text_Delete}>DELETE</Text>
               </TouchableOpacity>
             </View>
           </View>
 
-          <Text style={styles.symbol_name}>{item?.symbol_id?.name}</Text>
+          <Text allowFontScaling={false} style={styles.symbol_name}>{item?.symbol_id?.name}</Text>
           <View style={styles.AlertPrice_container}>
             <View
               style={[
@@ -165,8 +165,8 @@ const AlertScreen = ({navigation}) => {
                   borderColor: item?.alert_active === true ? COLORS.PrimaryGreen : '#f35a4d',
                 },
               ]}>
-              <Text style={styles.alertPrice}>Alert Price</Text>
-              <Text style={styles.txt_Price}>
+              <Text allowFontScaling={false} style={styles.alertPrice}>Alert Price</Text>
+              <Text allowFontScaling={false} style={styles.txt_Price}>
                 {/* {item?.price ? item?.price : '-'} */}
                 {formatAlertPrice(item.alert_type, item.price, item.alert_active)}
               </Text>
@@ -179,8 +179,8 @@ const AlertScreen = ({navigation}) => {
                   borderColor: item?.alert_active === true ? COLORS.PrimaryGreen : '#f35a4d',
                 },
               ]}>
-              <Text style={styles.alertPrice}>Alert Type</Text>
-              <Text style={styles.txt_Price}>{item?.alert_type ? item?.alert_type : '-'}</Text>
+              <Text allowFontScaling={false} style={styles.alertPrice}>Alert Type</Text>
+              <Text allowFontScaling={false} style={styles.txt_Price}>{item?.alert_type ? item?.alert_type : '-'}</Text>
             </View>
             <View
               style={[
@@ -189,16 +189,16 @@ const AlertScreen = ({navigation}) => {
                   borderColor: item?.alert_active === true ? COLORS.PrimaryGreen : '#f35a4d',
                 },
               ]}>
-              <Text style={styles.alertPrice}>Timeframe</Text>
-              <Text style={styles.txt_Price}>{item?.timeframe ? item?.timeframe : '-'}</Text>
+              <Text allowFontScaling={false} style={styles.alertPrice}>Timeframe</Text>
+              <Text allowFontScaling={false} style={styles.txt_Price}>{item?.timeframe ? item?.timeframe : '-'}</Text>
             </View>
           </View>
-          <Text style={styles.text_AlertSet}>
-            Alert Set On: <Text style={styles.text_alertTime}>{item?.set_alert_time}</Text>
+          <Text allowFontScaling={false} style={styles.text_AlertSet}>
+            Alert Set On: <Text allowFontScaling={false} style={styles.text_alertTime}>{item?.set_alert_time}</Text>
           </Text>
-          <Text style={styles.text_AlertSet}>
+          <Text allowFontScaling={false} style={styles.text_AlertSet}>
             Alert Triggered On:
-            <Text style={styles.text_alertTime}> {item?.triggered_alert_time}</Text>
+            <Text allowFontScaling={false} style={styles.text_alertTime}> {item?.triggered_alert_time}</Text>
           </Text>
         </View>
       </>
@@ -223,7 +223,7 @@ const AlertScreen = ({navigation}) => {
     return (
       <View style={styles.flex}>
         <View style={styles.emptyView}>
-          <Text style={{color: COLORS.Black}}>{CONSTANT_TEXT.NO_ALERT}</Text>
+          <Text allowFontScaling={false} style={{color: COLORS.Black}}>{CONSTANT_TEXT.NO_ALERT}</Text>
         </View>
       </View>
     );

@@ -69,7 +69,7 @@ const OptionScreen = ({navigation}) => {
             <Image source={IMAGES.Back_Icon} style={{height: 30, width: 30}} />
           </TouchableOpacity>
         </View>
-        <Text
+        <Text allowFontScaling={false}
           style={{
             color: COLORS.Black,
             fontWeight: '600',
@@ -86,7 +86,7 @@ const OptionScreen = ({navigation}) => {
               paddingHorizontal: 15,
             }}
             onPress={() => handleFilter('calls')}>
-            <Text
+            <Text allowFontScaling={false}
               style={{
                 color: selectButton === 'calls' ? COLORS.PrimaryWhite : COLORS.Black,
                 fontSize: 15,
@@ -105,7 +105,7 @@ const OptionScreen = ({navigation}) => {
             onPress={() => {
               handleFilter('puts');
             }}>
-            <Text
+            <Text allowFontScaling={false}
               style={{
                 color: selectButton === 'puts' ? COLORS.PrimaryWhite : COLORS.Black,
                 fontSize: 15,
@@ -122,7 +122,7 @@ const OptionScreen = ({navigation}) => {
               marginLeft: 10,
             }}
             onPress={() => handleFilter('all')}>
-            <Text
+            <Text allowFontScaling={false}
               style={{
                 color: selectButton === 'all' ? COLORS.PrimaryWhite : COLORS.Black,
                 fontSize: 15,
@@ -162,7 +162,7 @@ const OptionScreen = ({navigation}) => {
               source={item?.options === 'Buy Calls' ? IMAGES.EllipseGreen : IMAGES.EllipseRed}
               style={{height: 8, width: 8, marginHorizontal: 5}}
             />
-            <Text
+            <Text allowFontScaling={false}
               style={{
                 fontSize: normalizeFont(18),
                 color: COLORS.Black,
@@ -171,7 +171,7 @@ const OptionScreen = ({navigation}) => {
               Symbol
             </Text>
           </View>
-          <Text
+          <Text allowFontScaling={false}
             style={{
               fontSize: normalizeFont(14),
               color: COLORS.Black,
@@ -194,7 +194,7 @@ const OptionScreen = ({navigation}) => {
               paddingHorizontal: 8,
               paddingVertical: 14,
             }}>
-            <Text
+            <Text allowFontScaling={false}
               style={{
                 color: COLORS.Black,
                 fontSize: normalizeFont(11),
@@ -212,8 +212,8 @@ const OptionScreen = ({navigation}) => {
               borderColor: item?.options === 'Buy Calls' ? COLORS.PrimaryGreen : '#F5594E',
               marginRight: 15,
             }}>
-            <Text style={{color: COLORS.Black, fontSize: 7, lineHeight: 10}}>Recommendation</Text>
-            <Text
+            <Text allowFontScaling={false} style={{color: COLORS.Black, fontSize: 7, lineHeight: 10}}>Recommendation</Text>
+            <Text allowFontScaling={false}
               style={{
                 color: COLORS.Black,
                 fontSize: normalizeFont(11),

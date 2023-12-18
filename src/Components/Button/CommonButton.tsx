@@ -26,7 +26,7 @@ const CommonButton = ({
         },
       ]}
       onPress={onPress}>
-      <Text style={[styles.buttonText, {fontSize}]}>{text}</Text>
+      <Text allowFontScaling={false} style={[styles.buttonText, {fontSize}]}>{text}</Text>
     </TouchableOpacity>
   );
 };

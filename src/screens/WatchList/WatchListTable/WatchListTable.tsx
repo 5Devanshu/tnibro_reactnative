@@ -75,11 +75,11 @@ const WatchListTable: React.FC<WatchListProps> = ({navigation, route}) => {
             style={{marginTop: Platform.OS === 'ios' ? 0 : 30}}>
             <Image source={IMAGES.Back_Icon} style={styles.backIcon} />
           </TouchableOpacity>
-          <Text style={styles.header}>{name}</Text>
-          <Text style={styles.description}>{description}</Text>
+          <Text allowFontScaling={false} style={styles.header}>{name}</Text>
+          <Text allowFontScaling={false} style={styles.description}>{description}</Text>
           <View style={styles.symContainer}>
             <TouchableOpacity onPress={onAddWatchlistPress} style={styles.symButton}>
-              <Text style={styles.symbolText}>Add Symbol</Text>
+              <Text allowFontScaling={false} style={styles.symbolText}>Add Symbol</Text>
               <Image source={IMAGES.PlusSymbol} style={styles.plusIcon} />
             </TouchableOpacity>
           </View>
@@ -94,7 +94,7 @@ const WatchListTable: React.FC<WatchListProps> = ({navigation, route}) => {
           {tableloading ? (
             <View style={styles.loaderContainer}>
               {isDataFailure ? (
-                <Text style={styles.textError}>{isDataFailure}</Text>
+                <Text allowFontScaling={false} style={styles.textError}>{isDataFailure}</Text>
               ) : (
                 <ActivityIndicator size={CONSTANT_TEXT.LARGE} color="blue" />
               )}
@@ -102,7 +102,7 @@ const WatchListTable: React.FC<WatchListProps> = ({navigation, route}) => {
           ) : noTabClickData ? (
             <View style={styles.nodataContainer}>
               <Image source={IMAGES.Alert} style={styles.imageNodata} resizeMode="contain" />
-              <Text style={styles.textNoData}>{CONSTANT_TEXT.NO_DATA_FOUNG}</Text>
+              <Text allowFontScaling={false} style={styles.textNoData}>{CONSTANT_TEXT.NO_DATA_FOUNG}</Text>
             </View>
           ) : (
             <WatchTableComponent

@@ -946,13 +946,13 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
         <>
           {rowData[item]?.buyprice ? (
             <>
-              <Text style={[styles.text, {textAlign: 'right', color: COLORS.Binance_green}]}>
+              <Text allowFontScaling={false} style={[styles.text, {textAlign: 'right', color: COLORS.Binance_green}]}>
                 {rowData[item]?.recommendation}
               </Text>
-              <Text style={[styles.text, {textAlign: 'right', color: COLORS.Binance_green}]}>
+              <Text allowFontScaling={false} style={[styles.text, {textAlign: 'right', color: COLORS.Binance_green}]}>
                 {rowData[item]?.buyprice || '---'}
               </Text>
-              <Text style={[styles.text, {textAlign: 'right'}]}>
+              <Text allowFontScaling={false} style={[styles.text, {textAlign: 'right'}]}>
                 {formatDate(rowData[item]?.date)}
               </Text>
             </>
@@ -960,13 +960,13 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
             <>
               {rowData[item]?.sellprice ? (
                 <>
-                  <Text style={[styles.text, {textAlign: 'right', color: COLORS.Binance_red}]}>
+                  <Text allowFontScaling={false} style={[styles.text, {textAlign: 'right', color: COLORS.Binance_red}]}>
                     {rowData[item]?.recommendation}
                   </Text>
-                  <Text style={[styles.text, {textAlign: 'right', color: COLORS.Binance_red}]}>
+                  <Text allowFontScaling={false} style={[styles.text, {textAlign: 'right', color: COLORS.Binance_red}]}>
                     {rowData[item]?.sellprice || '---'}
                   </Text>
-                  <Text style={[styles.text, {textAlign: 'right'}]}>
+                  <Text allowFontScaling={false} style={[styles.text, {textAlign: 'right'}]}>
                     {formatDate(rowData[item]?.date)}
                   </Text>
                 </>
@@ -978,7 +978,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
     } else if (rowIndex === 1) {
       return (
         <>
-          <Text style={[styles.text, {textAlign: 'right', color: COLORS.Black}]}>
+          <Text allowFontScaling={false} style={[styles.text, {textAlign: 'right', color: COLORS.Black}]}>
             {rowData[item]?.high || rowData[item]?.low}
           </Text>
           <View style={{flexDirection: 'row', justifyContent: 'flex-end'}}>
@@ -986,7 +986,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
               source={rowData[item]?.color === 'red' ? IMAGES.Down_Arrow : IMAGES.Up_Arrow}
               style={[styles.ArrowIcon, {tintColor: rowData[item]?.color}]}
             />
-            <Text
+            <Text allowFontScaling={false}
               style={[
                 styles.text,
                 {textAlign: 'right', color: COLORS.Binance_green, fontWeight: 'bold'},
@@ -999,7 +999,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
     } else if (rowIndex === 3) {
       return (
         <>
-          <Text
+          <Text allowFontScaling={false}
             style={[
               styles.text,
               {
@@ -1015,8 +1015,8 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
     } else if (rowIndex === 4) {
       return (
         <>
-          <Text style={[styles.text]}>{rowData?.volume}</Text>
-          <Text
+          <Text allowFontScaling={false} style={[styles.text]}>{rowData?.volume}</Text>
+          <Text allowFontScaling={false}
             style={[
               styles.text,
               {
@@ -1033,8 +1033,8 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
       let volObject = JSON.parse(rowData[item]);
       return (
         <>
-          <Text style={[styles.text]}>{volObject?.volume}</Text>
-          <Text
+          <Text allowFontScaling={false} style={[styles.text]}>{volObject?.volume}</Text>
+          <Text allowFontScaling={false}
             style={[
               styles.text,
               {
@@ -1051,8 +1051,8 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
       let volObject = JSON.parse(rowData[item]);
       return (
         <>
-          <Text style={[styles.text]}>{rowData?.ten_days_avgVolume}</Text>
-          <Text
+          <Text allowFontScaling={false} style={[styles.text]}>{rowData?.ten_days_avgVolume}</Text>
+          <Text allowFontScaling={false}
             style={[
               styles.text,
               {
@@ -1069,7 +1069,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
     } else if (rowIndex === 7) {
       return (
         <>
-          <Text style={[styles.text, {textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center'}]}>
+          <Text allowFontScaling={false} style={[styles.text, {textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center'}]}>
             {rowData?.volume_greatest}
             {rowData?.volume_greatest > 0 ? CONSTANT_TEXT.DAYS_AGO : CONSTANT_TEXT.DAY_AGO}
           </Text>
@@ -1078,21 +1078,21 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
     } else if (rowIndex === 10) {
       return (
         <>
-          <Text style={[styles.text]}>{rowData?.open}</Text>
+          <Text allowFontScaling={false} style={[styles.text]}>{rowData?.open}</Text>
         </>
       );
     } else if (rowIndex === 14) {
       let temp = JSON.parse(rowData[item]);
       return (
         <>
-          <Text style={[styles.text, {textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center'}]}>
+          <Text allowFontScaling={false} style={[styles.text, {textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center'}]}>
             {temp?.year_high || CONSTANT_TEXT.BLANK_FIELD}
           </Text>
-          <Text style={[styles.text]}>
+          <Text allowFontScaling={false} style={[styles.text]}>
             {temp?.year_high_gap_pcnt || CONSTANT_TEXT.BLANK_FIELD}
             {temp?.year_high_gap_pcnt > 0 && '%'}
           </Text>
-          <Text style={[styles.text]}>
+          <Text allowFontScaling={false} style={[styles.text]}>
             {temp?.year_high_day_ago}
             {temp?.year_high_day_ago >= 0 ? CONSTANT_TEXT.DAYS_AGO : CONSTANT_TEXT.BLANK_FIELD}
           </Text>
@@ -1102,14 +1102,14 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
       let temp = JSON.parse(rowData[item]);
       return (
         <>
-          <Text style={[styles.text, {textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center'}]}>
+          <Text allowFontScaling={false} style={[styles.text, {textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center'}]}>
             {temp?.year_low || '---'}
           </Text>
-          <Text style={[styles.text]}>
+          <Text allowFontScaling={false} style={[styles.text]}>
             {temp?.year_low_gap_pcnt || CONSTANT_TEXT.BLANK_FIELD}
             {temp?.year_low_gap_pcnt && '%'}
           </Text>
-          <Text style={[styles.text]}>
+          <Text allowFontScaling={false} style={[styles.text]}>
             {temp?.year_low_day_ago}
             {temp?.year_low_day_ago >= 0 ? CONSTANT_TEXT.DAYS_AGO : CONSTANT_TEXT.BLANK_FIELD}
           </Text>
@@ -1117,7 +1117,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
       );
     } else {
       return (
-        <Text style={[styles.text, {textAlign: [8, 9].includes(rowIndex) ? 'center' : 'center'}]}>
+        <Text allowFontScaling={false} style={[styles.text, {textAlign: [8, 9].includes(rowIndex) ? 'center' : 'center'}]}>
           {rowData[item]}
         </Text>
       );
@@ -1186,7 +1186,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
           onPress={value => {
             handleFilterColumn(item.value, pattern_value);
           }}>
-          <Text style={{color: 'black'}}>{item.label}</Text>
+          <Text allowFontScaling={false} style={{color: 'black'}}>{item.label}</Text>
         </TouchableOpacity>
       </View>
     );
@@ -1201,7 +1201,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
           onPress={value => {
             handleFilterColumn(item.value, pattern_value);
           }}>
-          <Text style={{color: 'black'}}>{item.label}</Text>
+          <Text allowFontScaling={false} style={{color: 'black'}}>{item.label}</Text>
         </TouchableOpacity>
       </View>
     );
@@ -1307,7 +1307,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
               {/* Blank Cell */}
               <TouchableWithoutFeedback onPress={() => handleSortColumn('symbol')}>
                 <View style={styles.blankCell}>
-                  <Text
+                  <Text allowFontScaling={false}
                     style={{
                       color: '#4A5568',
                       // fontFamily: FONTS.RobotoRegular,
@@ -1334,7 +1334,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
                 showsVerticalScrollIndicator={false}>
                 {isdashboardScreenerSuccess && isdashboardScreenerSuccess.length === 0 ? (
                   <View style={{width: '100%', alignItems: 'center'}}>
-                    <Text style={styles.noDataLabel}>{''}No Data Found.</Text>
+                    <Text allowFontScaling={false} style={styles.noDataLabel}>{''}No Data Found.</Text>
                   </View>
                 ) : (
                   <Table>
@@ -1363,7 +1363,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
                                   flexDirection: 'row',
                                 },
                               ]}>
-                              <Text
+                              <Text allowFontScaling={false}
                                 style={[
                                   styles.text,
                                   {
@@ -1480,7 +1480,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
                                   width: '100%',
                                   justifyContent: 'center',
                                 }}>
-                                <Text style={[styles.headertxt]}>{item?.label}</Text>
+                                <Text allowFontScaling={false} style={[styles.headertxt]}>{item?.label}</Text>
                                 {index == 14 && (
                                   <TouchableOpacity //question mark tooltip Icon
                                     onPress={() => {
@@ -1587,7 +1587,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
                                         }}
                                         activeOpacity={0.8}
                                         onPress={openPrev_Pattern_Modal}>
-                                        <Text style={{color: 'black'}} numberOfLines={1}>
+                                        <Text allowFontScaling={false} style={{color: 'black'}} numberOfLines={1}>
                                           {previous_pattern}
                                         </Text>
                                         <View>
@@ -1675,7 +1675,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
                                       }}
                                       activeOpacity={0.8}
                                       onPress={openModal}>
-                                      <Text style={{color: 'black'}} numberOfLines={1}>
+                                      <Text allowFontScaling={false} style={{color: 'black'}} numberOfLines={1}>
                                         {current_pattern}
                                       </Text>
                                       <View>
@@ -1763,7 +1763,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
                     </ScrollView>
                     <ScrollView
                       ref={rightRef}
-                      style={[styles.dataWrapper, {marginTop: scaleHeight(14)}]}
+                      style={[styles.dataWrapper, {marginTop: scaleHeight(0)}]}
                       scrollEventThrottle={16}
                       bounces={false}
                       onScroll={e => {
@@ -1777,7 +1777,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
                             style={styles.rightIcon}
                             resizeMode="contain"
                           />
-                          <Text style={styles.noDataLabel}>{CONSTANT_TEXT.NO_DATA_FOUNG}</Text>
+                          <Text allowFontScaling={false} style={styles.noDataLabel}>{CONSTANT_TEXT.NO_DATA_FOUNG}</Text>
                         </View>
                       ) : (
                         <Table>

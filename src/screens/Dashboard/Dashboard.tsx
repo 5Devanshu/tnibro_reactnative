@@ -12,6 +12,7 @@ import {
   BackHandler,
   TouchableOpacity,
   StatusBar,
+  Platform,
 } from 'react-native';
 import TableComponent from './TableComponent/TableComponent';
 import {useSelector, useDispatch} from 'react-redux';
@@ -485,8 +486,12 @@ const Dashboard: React.FC<any> = (props: any) => {
           borderLeftColor: 'green',
           borderLeftWidth: 2,
         }}>
-        <Text style={{color: '#000', fontWeight: '600'}}>{internalState.text1}</Text>
-        <Text style={{color: '#000', fontWeight: '400'}}>{internalState.text2}</Text>
+        <Text allowFontScaling={false} style={{color: '#000', fontWeight: '600'}}>
+          {internalState.text1}
+        </Text>
+        <Text allowFontScaling={false} style={{color: '#000', fontWeight: '400'}}>
+          {internalState.text2}
+        </Text>
       </View>
     ),
     error: internalState => (
@@ -497,8 +502,12 @@ const Dashboard: React.FC<any> = (props: any) => {
           paddingHorizontal: 10,
           paddingVertical: 20,
         }}>
-        <Text style={{color: '#FFFFFF', fontWeight: '600'}}>{internalState.text1}</Text>
-        <Text style={{color: '#FFFFFF', fontWeight: '400'}}>{internalState.text2}</Text>
+        <Text allowFontScaling={false} style={{color: '#FFFFFF', fontWeight: '600'}}>
+          {internalState.text1}
+        </Text>
+        <Text allowFontScaling={false} style={{color: '#FFFFFF', fontWeight: '400'}}>
+          {internalState.text2}
+        </Text>
       </View>
     ),
     info: () => {},
@@ -697,19 +706,29 @@ const Dashboard: React.FC<any> = (props: any) => {
         </>
 
         <View
-          style={[styles.tableBox, {height: (height * 70.5) / 100, paddingLeft: scaleWidth(10)}]}>
+          style={[
+            styles.tableBox,
+            {
+              height: Platform.OS === 'ios' ? (height * 70.5) / 100 : (height * 68.5) / 100,
+              paddingLeft: scaleWidth(10),
+            },
+          ]}>
           {isloader ? (
             <View style={styles.loaderContainer}>
               <ActivityIndicator size={CONSTANT_TEXT.LARGE} color="blue" />
             </View>
           ) : TabDataErrorMsg ? (
             <View style={styles.loaderContainer}>
-              <Text style={styles.danger}>{TabDataErrorMsg}</Text>
+              <Text allowFontScaling={false} style={styles.danger}>
+                {TabDataErrorMsg}
+              </Text>
             </View>
           ) : noDataFound ? (
             <View style={styles.loaderContainer}>
               <Image source={IMAGES.Alert} style={styles.rightIcon} resizeMode="contain" />
-              <Text style={styles.noDataLabel}>{CONSTANT_TEXT.NO_DATA_FOUNG}</Text>
+              <Text allowFontScaling={false} style={styles.noDataLabel}>
+                {CONSTANT_TEXT.NO_DATA_FOUNG}
+              </Text>
             </View>
           ) : (
             <TableComponent

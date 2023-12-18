@@ -37,7 +37,7 @@ const Settings: React.FC = (props: any) => {
     <AppLayout title={CONSTANT_TEXT.SETTINGS} onBackPress={handleGoBack} isDashboard threeLine>
       <View style={styles.container}>
         <View style={styles.settingsHeader}>
-          <Text style={styles.settingsHeaderTitle}>{CONSTANT_TEXT.SETTINGS}</Text>
+          <Text allowFontScaling={false} style={styles.settingsHeaderTitle}>{CONSTANT_TEXT.SETTINGS}</Text>
         </View>
         <MenuListItem itemIcon={require('../../assets/logout.png')} onClick={() => handleLogout()} title={CONSTANT_TEXT.LOGOUT} />
         {/* <MenuListItem itemIcon={require('../../assets/user.png')} onClick={() => goToProfile()} title={CONSTANT_TEXT.MY_PROFILE} /> */}

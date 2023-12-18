@@ -143,14 +143,14 @@ const VerificationScreen = ({navigation,route}) => {
           </View>
           <View style={styles.bottomStyle}>
             <View style={styles.container}>
-              <Text style={styles.selectBtnTxt}>{CONSTANT_TEXT.VERIFY_OTP}</Text>
+              <Text allowFontScaling={false} style={styles.selectBtnTxt}>{CONSTANT_TEXT.VERIFY_OTP}</Text>
               {/* text verify otp */}
               <View style={styles.forgotDes}>
                 {/* txt  */}
-                <Text style={[styles.forgotDesLbl, {marginTop: 20}]}>
+                <Text allowFontScaling={false} style={[styles.forgotDesLbl, {marginTop: 20}]}>
                   {CONSTANT_TEXT.PLEASE_ENTER_CODE}
                 </Text>
-                <Text style={styles.forgotDesLbl}>
+                <Text allowFontScaling={false} style={styles.forgotDesLbl}>
                   {isSignupSuccess?.response?.email}
                   {isLoginWithEmail?.response?.email}
                 </Text>
@@ -158,6 +158,7 @@ const VerificationScreen = ({navigation,route}) => {
               <View style={styles.formCon}>
                 {/* enter otp here */}
                 <OTPInputView
+                  allowFontScaling={false}
                   style={styles.otpStyling}
                   pinCount={6}
                   autoFocusOnLoad={false}
@@ -168,7 +169,7 @@ const VerificationScreen = ({navigation,route}) => {
                 {/* show error */}
                 <View style={styles.error_style}>
                   {errorMessage || isemailOtpVerifyError ? (
-                    <Text style={styles.danger}>{errorMessage || isemailOtpVerifyError}</Text>
+                    <Text allowFontScaling={false} style={styles.danger}>{errorMessage || isemailOtpVerifyError}</Text>
                   ) : null}
                 </View>
                 {/* verify button */}
@@ -177,7 +178,7 @@ const VerificationScreen = ({navigation,route}) => {
                     {loader ? (
                       <ActivityIndicator size="small" color={COLORS.White} />
                     ) : (
-                      <Text style={styles.btnText}>{CONSTANT_TEXT.VERIFY}</Text>
+                      <Text allowFontScaling={false} style={styles.btnText}>{CONSTANT_TEXT.VERIFY}</Text>
                     )}
                   </View>
                 </TouchableOpacity>
@@ -189,11 +190,11 @@ const VerificationScreen = ({navigation,route}) => {
                   }}>
                     {/* resend otp text */}
                   <Pressable onPress={handleResend}>
-                    <Text style={styles.registerLbl}>{CONSTANT_TEXT.RESEND_OTP}</Text>
+                    <Text allowFontScaling={false} style={styles.registerLbl}>{CONSTANT_TEXT.RESEND_OTP}</Text>
                   </Pressable>
                   {/* go back txt */}
                   <Pressable onPress={onGoBack}>
-                    <Text style={styles.registerLbl}>{CONSTANT_TEXT.GO_BACK}</Text>
+                    <Text allowFontScaling={false} style={styles.registerLbl}>{CONSTANT_TEXT.GO_BACK}</Text>
                   </Pressable>
                 </View>
               </View>

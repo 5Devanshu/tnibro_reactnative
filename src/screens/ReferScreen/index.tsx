@@ -269,7 +269,7 @@ const ReferScreen: FC<ReferScreenProps> = ({navigation}) => {
               style={styles.backIconstyle}>
               <Image source={IMAGES.Back_Icon} style={styles.backIcon} />
             </TouchableOpacity>
-            <Text allowFontScaling={false} style={styles.header}>Refer your friends & earn</Text>
+            <Text allowFontScaling={false} style={styles.header}>Refer your friends</Text>
             <Image source={IMAGES.Referaimage} style={styles.referalImage} />
             <View style={styles.viewContainer}>
               <Text allowFontScaling={false} style={styles.TextRewaed}>

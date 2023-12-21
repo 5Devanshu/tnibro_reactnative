@@ -20,11 +20,12 @@ import PriceAlertPopup from '../../../Components/PriceAlertModal';
 import {deleteAlert, getAlert} from '../../../apis/Onboarding/authenticationSlice';
 import {postSearchDetail} from '../../../apis/Onboarding/SearchSlice';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import DatePicker from 'react-native-modern-datepicker';
+import DatePicker from 'react-native-date-picker';
 import {getFormatedDate} from 'react-native-modern-datepicker';
 import moment from 'moment';
 import {scaleHeight, scaleWidth} from '../../../Constants/enums/Dimensions';
 import styles from './style';
+import {date} from 'yup';
 
 interface SearchDetailProps {
   navigation: any;
@@ -34,7 +35,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
   const {segment, symbol} = route.params;
   const dispatch = useDispatch();
   const searchDetailData = useSelector(state => state.searchfield);
-  const {isSearchDetailSuccess, isloader} = searchDetailData;
+  const {isSearchDetailSuccess, isloader, isSearchDetailError} = searchDetailData;
 
   const SearchData = isSearchDetailSuccess?.response?.data;
 
@@ -52,31 +53,27 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
   const [symbolId, setSymbolId] = useState<number>();
   const [showPriceDialog, setShowPriceDialog] = useState<boolean>(false);
   const [defaultData, setDefaultData] = useState<any>(null);
+  const [open, setOpen] = useState(false);
 
-  const [openStartDatePicker, setOpenStartDatePicker] = useState(false); /// use for modal
   const today = new Date();
-  const startDate = getFormatedDate(today.setDate(today.getDate()), 'YYYY/MM/DD');
+  // const startDate = getFormatedDate(today.setDate(today.getDate()), 'YYYY/MM/DD');
   const [selectedStartDate, setSelectedStartDate] = useState(today); /// use for selected date
- console.log('selectedStartDate',selectedStartDate)
-  const [startedDate, setStartedDate] = useState(startDate); // use to show current date and
 
+  const [startedDate, setStartedDate] = useState(today); //startDate// use to show current date and
   React.useEffect(() => {
     if (isSearchDetailSuccess) {
       setStockDetail(isSearchDetailSuccess?.response?.data);
     }
   }, [isSearchDetailSuccess]);
-  const newFORMATTED_DATE = moment(selectedStartDate, 'YYYY/MM/DD').format('YYYY-MM-DDTHH:mm:ss');
-
-  function handleChangeStartDate(propDate) {
-    setStartedDate(propDate);
-  }
-
   const handleOnPressStartDate = () => {
-    setOpenStartDatePicker(true);
+    ///open the calender
+    setOpen(true);
   };
-  const handleCloseModal = () => {
-    setOpenStartDatePicker(false);
-    dispatch(postSearchDetail({symbol: symbol, segment: segment, timeframe: newFORMATTED_DATE}));
+
+  const handleCloseModal = date => {
+    const newFORMATTED_DATE = moment(date, 'YYYY/MM/DD').format('YYYY-MM-DDTHH:mm:ss');
+    // on close date calendar
+    dispatch(postSearchDetail({symbol: symbol, segment: segment, timeframe: newFORMATTED_DATE})); //date dispatch
   };
   const handleWebView = (symbol: any) => {
     Linking.openURL(`https://in.tradingview.com/chart/dCBY5vIm/?symbol=${symbol}`);
@@ -133,6 +130,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
     setShowPriceDialog(true);
   };
   const onRefresh = useCallback(() => {
+    const newFORMATTED_DATE = moment(startedDate, 'YYYY/MM/DD').format('YYYY-MM-DDTHH:mm:ss');
     setRefreshing(true);
     dispatch(postSearchDetail({symbol: symbol, segment: segment, timeframe: newFORMATTED_DATE}));
     AsyncStorage.getItem('userId').then(userid => {
@@ -271,7 +269,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
         </Text>
         <View style={styles.backtestingcontainer}>
           <TouchableWithoutFeedback onPress={handleOnPressStartDate}>
-            <Image
+            <Image //calendar
               alt=""
               resizeMode="contain"
               style={{width: 60, height: 60}}
@@ -333,11 +331,15 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
             <Text allowFontScaling={false} style={styles.txt_SignalSince}>
               Signal since:
             </Text>
-            <Text allowFontScaling={false} style={styles.recommendationDate}>
-              {'  '}
-              {formatDate(isSearchDetailSuccess?.response?.recommendation?.date)}
-              {'  '}
-            </Text>
+            {isSearchDetailError ? (
+              <Text style={[styles.TxtNoResult2]}>Date is out of range</Text>
+            ) : (
+              <Text allowFontScaling={false} style={styles.recommendationDate}>
+                {'  '}
+                {formatDate(isSearchDetailSuccess?.response?.recommendation?.date)}
+                {'  '}
+              </Text>
+            )}
           </View>
         </View>
       </View>
@@ -449,8 +451,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
         <View style={styles.ActivityIndicator}>
           <ActivityIndicator size={CONSTANT_TEXT.LARGE} color="blue" />
         </View>
-      ) : isSearchDetailSuccess?.response &&
-        Object.keys(isSearchDetailSuccess?.response).length !== 0 ? (
+      ) : (
         <View style={styles.container}>
           <View style={styles.headerView}>
             <HeaderCard item={stockDetail} />
@@ -526,40 +527,22 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
               symbolId={symbolId} // send symbol id
             />
           ) : null}
-          <Modal animationType="slide" transparent={true} visible={openStartDatePicker}>
-            <View style={styles.centeredView}>
-              <View style={styles.modalView}>
-                <DatePicker
-                  mode="calendar"
-                  selected={startedDate}
-                  onDateChanged={handleChangeStartDate}
-                  onSelectedChange={date => setSelectedStartDate(date)}
-                  options={{
-                    backgroundColor: '#080516',
-                    textHeaderColor: '#469ab6',
-                    textDefaultColor: '#FFFFFF',
-                    selectedTextColor: '#FFF',
-                    mainColor: '#469ab6',
-                    textSecondaryColor: '#FFFFFF',
-                    borderColor: 'rgba(122, 146, 165, 0.1)',
-                  }}
-                />
-                <TouchableOpacity onPress={handleCloseModal}>
-                  <Text
-                    allowFontScaling={false}
-                    style={{color: 'white', fontWeight: '800', fontSize: 20}}>
-                    Close
-                  </Text>
-                </TouchableOpacity>
-              </View>
-            </View>
-          </Modal>
-        </View>
-      ) : (
-        <View style={styles.noResultContainer}>
-          <Text allowFontScaling={false} style={styles.TxtNoResult}>
-            No results found.
-          </Text>
+          <DatePicker
+            mode="date"
+            modal
+            open={open}
+            maximumDate={new Date()}
+            // minimumDate={new Date('2021-01-01')}
+            date={startedDate}
+            onConfirm={date => {
+              setOpen(false);
+              setSelectedStartDate(date);
+              handleCloseModal(date);
+            }}
+            onCancel={() => {
+              setOpen(false);
+            }}
+          />
         </View>
       )}
     </ScrollView>

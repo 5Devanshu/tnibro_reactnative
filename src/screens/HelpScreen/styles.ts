@@ -34,12 +34,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   textanswer: {
-    color: '#9F9F9F',
-    fontSize: 12,
+    color: '#4D4D4D',
+    fontSize: 14,
     fontWeight: '300',
-    lineHeight: 16,
+    lineHeight: 20,
     letterSpacing: -0.16,
-    marginTop:5,
+    marginTop:10,
     textAlign:'left'
   },
   textanswer2: {
@@ -71,7 +71,7 @@ const styles = StyleSheet.create({
     paddingRight: 45,
   },
   txtquestion: {
-    color: '#666',
+    color: '#323232',
     fontSize: 14,
     fontWeight: '400',
     letterSpacing: -0.297,

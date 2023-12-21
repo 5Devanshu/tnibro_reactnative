@@ -22,7 +22,7 @@ export default function Home() {
         {/* <Drawer.Screen name="Settings" component={Settings} /> */}
         <Drawer.Screen name="Profile" component={Profile} />
         <Drawer.Screen name="WatchList" component={CreateWatchListScreen} />
-        <Drawer.Screen name='Refer & Earn' component={ReferScreen}/>
+        <Drawer.Screen name='Refer Your Friend' component={ReferScreen}/>
         <Drawer.Screen name='Help' component={HelpScreen}/>
       </Drawer.Navigator>
   );

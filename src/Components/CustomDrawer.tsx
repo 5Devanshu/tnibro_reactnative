@@ -12,6 +12,7 @@ import IMAGES from '../Constants/enums/ImagesEnum';
 import {useDispatch} from 'react-redux';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {loginReset} from '../apis/Onboarding/authenticationSlice';
+import { CONSTANT_TEXT } from '../Constants/enums/constantText';
 const {height} = Dimensions.get('window');
 const CustomDrawerContent = (props: any) => {
   const {state} = props;
@@ -60,7 +61,7 @@ const CustomDrawerContent = (props: any) => {
             );
           })}
           <TouchableOpacity onPress={() => handleLogout()}>
-            <Text allowFontScaling={false} style={[styles.selectBtnTxt2, {color: '#000'}]}>logout</Text>
+            <Text allowFontScaling={false} style={[styles.selectBtnTxt2, {color: '#000'}]}>{CONSTANT_TEXT.LOGOUT}</Text>
           </TouchableOpacity>
         </View>
       </ImageBackground>

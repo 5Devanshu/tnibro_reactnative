@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, {useEffect, useState, useRef} from 'react';
 import {
   View,
   Text,
@@ -6,11 +6,10 @@ import {
   TextInput,
   TouchableOpacity,
   FlatList,
-  StyleSheet,
   ActivityIndicator,
   StatusBar,
-  Platform,
-  SafeAreaView
+  SafeAreaView,
+  TouchableHighlight,
 } from 'react-native';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import {normalizeFont} from '../../Constants/enums/Dimensions';
@@ -18,22 +17,30 @@ import {CONSTANT_TEXT} from '../../Constants/enums/constantText';
 import {useDispatch, useSelector} from 'react-redux';
 import {setSearchText, getSearch, postSearchDetail} from '../../apis/Onboarding/SearchSlice';
 import moment from 'moment';
+import styles from './style';
 
 interface SearchScreenProps {
   navigation: any;
 }
 
 const SearchScreen: React.FC<SearchScreenProps> = ({navigation}) => {
+  const textInputRef = useRef<TextInput | null>(null); // Specify the type of ref
   const dispatch = useDispatch();
   const searchResultsData = useSelector(state => state.searchfield);
   const {searchText, searchResults, loader} = searchResultsData;
   const searchDate = new Date();
   const formattedDate = moment(searchDate).format('YYYY-MM-DDTHH:mm:ss');
+  const [searchQuery, setSearchQuery] = useState('');
 
   useEffect(() => {
     dispatch(getSearch(searchText));
   }, [dispatch, searchText]);
 
+  useEffect(() => {
+    if (textInputRef.current) {
+      textInputRef.current.focus();
+    }
+  }, []);
   const handleOnPress = item => {
     dispatch(
       postSearchDetail({symbol: item?.name, segment: item?.segment, timeframe: formattedDate}),
@@ -43,70 +50,82 @@ const SearchScreen: React.FC<SearchScreenProps> = ({navigation}) => {
       segment: item?.segment,
     });
   };
+  useEffect(() => {
+    const handleonChange = () => {
+      dispatch(setSearchText(searchQuery));
+    };
+    handleonChange();
+  }, [searchQuery]);
 
+  const clearText = () => {
+    setSearchQuery('');
+    // Focus on the text input after clearing
+    textInputRef.current.focus();
+  };
   return (
-    <SafeAreaView style={{flex: 1, backgroundColor: '#E5FFED'}}>
-      <View style={{marginHorizontal: 37, flex: 1}}>
+    <SafeAreaView style={styles.safeAreaContainer}>
+      <View style={styles.mainView}>
         <StatusBar backgroundColor="white" barStyle="dark-content" />
-        <TouchableOpacity
+        <TouchableOpacity //backbutton
           onPress={() => navigation.goBack()}
-          hitSlop={{top: 20, bottom: 20, left: 50, right: 50}}
-          style={{marginTop: Platform.OS === 'ios' ? 0 : 30}}>
-          <Image source={IMAGES.Back_Icon} style={{height: 30, width: 30, tintColor: '#339502'}} />
+          hitSlop={styles.hitSlop}
+          style={styles.backButtonContainer}>
+          <Image source={IMAGES.Back_Icon} style={styles.backButton} />
         </TouchableOpacity>
         <View style={styles.searchBox}>
-          <Image
-            alt=""
-            resizeMode="contain"
-            style={{height: 15, width: 15, marginRight: 16, tintColor: '#6D7985'}}
-            source={IMAGES.SearchIcon}
-          />
+          <Image alt="" resizeMode="contain" style={styles.searchIcon} source={IMAGES.SearchIcon} />
           <TextInput
+            ref={textInputRef}
             allowFontScaling={false}
             style={[styles.input, {fontSize: searchText ? normalizeFont(16) : normalizeFont(12)}]}
-            onChangeText={text => dispatch(setSearchText(text.toUpperCase()))}
+            // onChangeText={text => dispatch(setSearchText(text.toUpperCase()))}
+            onChangeText={text => setSearchQuery(text)}
             value={searchText}
             placeholder="Search any stock,MF(E.g:AXIS BANK)"
             placeholderTextColor="gray"
             keyboardType="default"
+            autoCorrect={false}
           />
+          <TouchableOpacity onPress={clearText}>
+            <Image
+              alt=""
+              resizeMode="contain"
+              style={styles.searchIcon}
+              source={IMAGES.ErrorSign}
+            />
+          </TouchableOpacity>
         </View>
-        <View style={{backgroundColor: '#FFFFFF', marginTop: 16, borderRadius: 16, height: '85%'}}>
+        <View style={styles.container}>
           {loader ? (
-            <View style={{alignItems: 'center', justifyContent: 'center', height: '100%'}}>
+            <View style={styles.ActivityIndicatorView}>
               <ActivityIndicator size={CONSTANT_TEXT.LARGE} color="blue" />
             </View>
           ) : searchResults?.response && searchResults?.response.length > 0 ? (
             <FlatList
-              // contentContainerStyle={{backgroundColor: 'pink'}}
-              style={{marginTop: 21, marginBottom: 30}}
+              style={styles.FlatlistStyle}
               data={searchResults?.response}
               keyExtractor={item => item?.id}
               renderItem={({item}) => (
                 <View>
-                  <TouchableOpacity
-                    style={{
-                      marginVertical: 2,
-                      padding: 15,
-                    }}
+                  <TouchableHighlight
+                    style={styles.touchableView}
                     onPress={() => {
                       handleOnPress(item);
-                    }}>
-                    <Text allowFontScaling={false}
-                      style={{
-                        color: '#333333',
-                        marginLeft: 15,
-                        fontSize: normalizeFont(14),
-                      }}>
+                    }}
+                    underlayColor="#BFF1B2" // Highlight color
+                  >
+                    <Text allowFontScaling={false} style={styles.symbolName}>
                       {item?.name}
                     </Text>
-                  </TouchableOpacity>
+                  </TouchableHighlight>
                 </View>
               )}
             />
           ) : (
-            <View style={{alignItems: 'center', justifyContent: 'center', height: '100%'}}>
-              <Text allowFontScaling={false} style={{color: 'black'}}>No results found...</Text>
+            <View style={styles.noResultView}>
+              <Text allowFontScaling={false} style={{color: 'black'}}>
+                No results found...
+              </Text>
             </View>
           )}
         </View>
@@ -114,29 +133,5 @@ const SearchScreen: React.FC<SearchScreenProps> = ({navigation}) => {
     </SafeAreaView>
   );
 };
-const styles = StyleSheet.create({
-  input: {
-    // borderColor: 'black',
-    // backgroundColor: 'lightgray',
-    // height: 40,
-    flex: 1,
-    // fontSize: 16,
-    color: 'black',
-    // borderWidth:3
-    // backgroundColor: 'red',
-  },
-  searchBox: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#FFFFFF',
-    borderRadius: 8,
-    paddingHorizontal: 8,
-    // marginHorizontal: 4,
-    marginTop: Platform.OS === 'ios' ? 22 : 26,
-    paddingVertical: Platform.OS === 'ios' ? 12 : 0,
-    borderWidth: 1,
-    borderColor: '#E5E6ED',
-  },
-});
 
 export default SearchScreen;

@@ -1,3 +1,4 @@
+import {COLORS} from '../../../Constants/enums/colorsEnum';
 import {Platform} from 'react-native';
 import {StyleSheet} from 'react-native';
 
@@ -17,7 +18,6 @@ const styles = StyleSheet.create({
     marginHorizontal: 32,
     flexDirection: 'row',
     alignItems: 'center',
-    flex: 1,
   },
   backIcon: {
     height: 30,
@@ -67,8 +67,20 @@ const styles = StyleSheet.create({
     backgroundColor: '#FAFFFB',
     paddingBottom: 50,
   },
-  noResultContainer: {alignItems: 'center', justifyContent: 'center', height: '100%'},
-  TxtNoResult: {color: 'black', fontSize: 25, fontWeight: '500'},
+  noResultContainer: {
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  TxtNoResult: {
+    color: '#000',
+    fontSize: 25,
+    fontWeight: '500',
+  },
+  TxtNoResult2: {
+    color: COLORS.red,
+    fontSize: 20,
+    fontWeight: '500',
+  },
   SymbolName: {color: '#438883', fontSize: 26, fontWeight: '700', letterSpacing: -0.508},
   backtesting: {
     color: '#438883',

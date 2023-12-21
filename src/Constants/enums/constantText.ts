@@ -26,7 +26,7 @@ export enum CONSTANT_TEXT {
   SUCCESS = 'success',
   PROFILE_SAVE = 'Profile Saved',
   SETTINGS = 'Settings',
-  LOGOUT = 'LogOut',
+  LOGOUT = 'Logout',
   MY_PROFILE = 'My Profile',
   REGISTER = 'Register',
   EMAIL_USERNAME = 'Email/Username',

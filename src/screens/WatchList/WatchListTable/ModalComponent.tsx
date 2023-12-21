@@ -30,7 +30,7 @@ const ModalComponent = (props: any) => {
   const watchListData = useSelector((state: any) => state.totalWatchlist);
   const {isSymbolListSuccess, isSymbolSuccess, isWatchlistTableSuccess, isdeleteSymbolSuccess} =
     watchListData;
-    const listing = isSymbolListSuccess?.response;
+  const listing = isSymbolListSuccess?.response;
   const watchlistSymbols = isWatchlistTableSuccess.map(item => item.symbol);
   const newListing =
     isSymbolListSuccess &&
@@ -163,10 +163,11 @@ const ModalComponent = (props: any) => {
           style={styles.itemContainer}
           onPress={() => {
             dispatch(postSearchDetail({symbol: item?.name, segment: item?.segment}));
-            navigation.navigate('SearchDetailScreen', {symbol: item?.name, segment: item?.segment});
             onClose();
           }}>
-          <Text allowFontScaling={false} style={styles.itemName}>{item?.name}</Text>
+          <Text allowFontScaling={false} style={styles.itemName}>
+            {item?.name}
+          </Text>
           {item?.isAdded === true ? (
             <TouchableOpacity
               style={styles.iconContainer}
@@ -225,6 +226,7 @@ const ModalComponent = (props: any) => {
               source={IMAGES.SearchIcon}
             />
             <TextInput
+              allowFontScaling={false}
               style={[
                 styles.searchInput,
                 {fontSize: searchQuery ? normalizeFont(12) : normalizeFont(10)},

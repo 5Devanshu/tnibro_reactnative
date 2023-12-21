@@ -86,7 +86,7 @@ const SearchScreen: React.FC<SearchScreenProps> = ({navigation}) => {
             keyboardType="default"
             autoCorrect={false}
           />
-          <TouchableOpacity onPress={clearText}>
+          <TouchableOpacity onPress={clearText} hitSlop={styles.hitSlop}>
             <Image
               alt=""
               resizeMode="contain"

@@ -26,6 +26,7 @@ import moment from 'moment';
 import {scaleHeight, scaleWidth} from '../../../Constants/enums/Dimensions';
 import styles from './style';
 import {date} from 'yup';
+import { handleWebViewLink } from '../../../utils/linkings';
 
 interface SearchDetailProps {
   navigation: any;
@@ -76,7 +77,11 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
     dispatch(postSearchDetail({symbol: symbol, segment: segment, timeframe: newFORMATTED_DATE})); //date dispatch
   };
   const handleWebView = (symbol: any) => {
+    const formattedSymbol = symbol.replaceAll('-', '_');
     Linking.openURL(`https://in.tradingview.com/chart/dCBY5vIm/?symbol=${symbol}`);
+    // Linking.openURL(
+    //   `https://in.tradingview.com/chart/?symbol=NSE%3A${formattedSymbol}&interval=1D`,
+    // );
   };
   const updateAlerts = async () => {
     const userid = await AsyncStorage.getItem('userId');
@@ -221,7 +226,8 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
             <View style={{flexDirection: 'row'}}>
               <TouchableWithoutFeedback
                 style={{}}
-                onPress={() => handleWebView(stockDetail?.symbol)}>
+                onPress={() => handleWebViewLink(stockDetail?.symbol)}
+                >
                 <Image ///chart Icon
                   alt=""
                   resizeMode="contain"

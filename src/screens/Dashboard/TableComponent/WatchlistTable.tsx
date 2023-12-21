@@ -38,6 +38,8 @@ import ToolTipModal from './ToolTipModal';
 import FONTS from '../../../Constants/enums/Fonts';
 import {normalizeFont, scaleHeight, scaleWidth} from '../../../Constants/enums/Dimensions';
 import {useIsFocused} from '@react-navigation/native';
+import { handleWebViewLink } from '../../../utils/linkings';
+
 interface TableComponentProps {
   isdashboardScreenerSuccess: any;
   isScreenerSaveData: any; // You should replace 'any' with the actual type for this prop
@@ -960,10 +962,14 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
             <>
               {rowData[item]?.sellprice ? (
                 <>
-                  <Text allowFontScaling={false} style={[styles.text, {textAlign: 'right', color: COLORS.Binance_red}]}>
+                  <Text
+                    allowFontScaling={false}
+                    style={[styles.text, {textAlign: 'right', color: COLORS.Binance_red}]}>
                     {rowData[item]?.recommendation}
                   </Text>
-                  <Text allowFontScaling={false} style={[styles.text, {textAlign: 'right', color: COLORS.Binance_red}]}>
+                  <Text
+                    allowFontScaling={false}
+                    style={[styles.text, {textAlign: 'right', color: COLORS.Binance_red}]}>
                     {rowData[item]?.sellprice || '---'}
                   </Text>
                   <Text allowFontScaling={false} style={[styles.text, {textAlign: 'right'}]}>
@@ -978,7 +984,9 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
     } else if (rowIndex === 1) {
       return (
         <>
-          <Text allowFontScaling={false} style={[styles.text, {textAlign: 'right', color: COLORS.Black}]}>
+          <Text
+            allowFontScaling={false}
+            style={[styles.text, {textAlign: 'right', color: COLORS.Black}]}>
             {rowData[item]?.high || rowData[item]?.low}
           </Text>
           <View style={{flexDirection: 'row', justifyContent: 'flex-end'}}>
@@ -986,7 +994,8 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
               source={rowData[item]?.color === 'red' ? IMAGES.Down_Arrow : IMAGES.Up_Arrow}
               style={[styles.ArrowIcon, {tintColor: rowData[item]?.color}]}
             />
-            <Text allowFontScaling={false}
+            <Text
+              allowFontScaling={false}
               style={[
                 styles.text,
                 {textAlign: 'right', color: COLORS.Binance_green, fontWeight: 'bold'},
@@ -999,7 +1008,8 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
     } else if (rowIndex === 3) {
       return (
         <>
-          <Text allowFontScaling={false}
+          <Text
+            allowFontScaling={false}
             style={[
               styles.text,
               {
@@ -1015,8 +1025,11 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
     } else if (rowIndex === 4) {
       return (
         <>
-          <Text allowFontScaling={false} style={[styles.text]}>{rowData?.volume}</Text>
-          <Text allowFontScaling={false}
+          <Text allowFontScaling={false} style={[styles.text]}>
+            {rowData?.volume}
+          </Text>
+          <Text
+            allowFontScaling={false}
             style={[
               styles.text,
               {
@@ -1033,8 +1046,11 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
       let volObject = JSON.parse(rowData[item]);
       return (
         <>
-          <Text allowFontScaling={false} style={[styles.text]}>{volObject?.volume}</Text>
-          <Text allowFontScaling={false}
+          <Text allowFontScaling={false} style={[styles.text]}>
+            {volObject?.volume}
+          </Text>
+          <Text
+            allowFontScaling={false}
             style={[
               styles.text,
               {
@@ -1051,8 +1067,11 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
       let volObject = JSON.parse(rowData[item]);
       return (
         <>
-          <Text allowFontScaling={false} style={[styles.text]}>{rowData?.ten_days_avgVolume}</Text>
-          <Text allowFontScaling={false}
+          <Text allowFontScaling={false} style={[styles.text]}>
+            {rowData?.ten_days_avgVolume}
+          </Text>
+          <Text
+            allowFontScaling={false}
             style={[
               styles.text,
               {
@@ -1069,7 +1088,9 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
     } else if (rowIndex === 7) {
       return (
         <>
-          <Text allowFontScaling={false} style={[styles.text, {textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center'}]}>
+          <Text
+            allowFontScaling={false}
+            style={[styles.text, {textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center'}]}>
             {rowData?.volume_greatest}
             {rowData?.volume_greatest > 0 ? CONSTANT_TEXT.DAYS_AGO : CONSTANT_TEXT.DAY_AGO}
           </Text>
@@ -1078,14 +1099,18 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
     } else if (rowIndex === 10) {
       return (
         <>
-          <Text allowFontScaling={false} style={[styles.text]}>{rowData?.open}</Text>
+          <Text allowFontScaling={false} style={[styles.text]}>
+            {rowData?.open}
+          </Text>
         </>
       );
     } else if (rowIndex === 14) {
       let temp = JSON.parse(rowData[item]);
       return (
         <>
-          <Text allowFontScaling={false} style={[styles.text, {textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center'}]}>
+          <Text
+            allowFontScaling={false}
+            style={[styles.text, {textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center'}]}>
             {temp?.year_high || CONSTANT_TEXT.BLANK_FIELD}
           </Text>
           <Text allowFontScaling={false} style={[styles.text]}>
@@ -1102,7 +1127,9 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
       let temp = JSON.parse(rowData[item]);
       return (
         <>
-          <Text allowFontScaling={false} style={[styles.text, {textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center'}]}>
+          <Text
+            allowFontScaling={false}
+            style={[styles.text, {textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center'}]}>
             {temp?.year_low || '---'}
           </Text>
           <Text allowFontScaling={false} style={[styles.text]}>
@@ -1117,7 +1144,9 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
       );
     } else {
       return (
-        <Text allowFontScaling={false} style={[styles.text, {textAlign: [8, 9].includes(rowIndex) ? 'center' : 'center'}]}>
+        <Text
+          allowFontScaling={false}
+          style={[styles.text, {textAlign: [8, 9].includes(rowIndex) ? 'center' : 'center'}]}>
           {rowData[item]}
         </Text>
       );
@@ -1186,7 +1215,9 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
           onPress={value => {
             handleFilterColumn(item.value, pattern_value);
           }}>
-          <Text allowFontScaling={false} style={{color: 'black'}}>{item.label}</Text>
+          <Text allowFontScaling={false} style={{color: 'black'}}>
+            {item.label}
+          </Text>
         </TouchableOpacity>
       </View>
     );
@@ -1201,7 +1232,9 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
           onPress={value => {
             handleFilterColumn(item.value, pattern_value);
           }}>
-          <Text allowFontScaling={false} style={{color: 'black'}}>{item.label}</Text>
+          <Text allowFontScaling={false} style={{color: 'black'}}>
+            {item.label}
+          </Text>
         </TouchableOpacity>
       </View>
     );
@@ -1255,10 +1288,15 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
     );
   };
 
-  const handleWebView = (symbol: any) => {
-    //use for open chart
-    Linking.openURL(`https://in.tradingview.com/chart/dCBY5vIm/?symbol=${symbol}`);
-  };
+  // const handleWebView = (symbol: any) => {
+  //   //use for open chart
+  //   // Linking.openURL(`https://in.tradingview.com/chart/dCBY5vIm/?symbol=${symbol}`);
+  //   const formattedSymbol = symbol.replaceAll('-', '_');
+  //   //use for open chart
+  //   Linking.openURL(
+  //     `https://in.tradingview.com/chart/?symbol=NSE%3A${formattedSymbol}&interval=1D`,
+  //   );
+  // };
   const handleWatchlistBox = async (
     symbol: any,
     symbol_id: number,
@@ -1307,7 +1345,8 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
               {/* Blank Cell */}
               <TouchableWithoutFeedback onPress={() => handleSortColumn('symbol')}>
                 <View style={styles.blankCell}>
-                  <Text allowFontScaling={false}
+                  <Text
+                    allowFontScaling={false}
                     style={{
                       color: '#4A5568',
                       // fontFamily: FONTS.RobotoRegular,
@@ -1334,7 +1373,9 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
                 showsVerticalScrollIndicator={false}>
                 {isdashboardScreenerSuccess && isdashboardScreenerSuccess.length === 0 ? (
                   <View style={{width: '100%', alignItems: 'center'}}>
-                    <Text allowFontScaling={false} style={styles.noDataLabel}>{''}No Data Found.</Text>
+                    <Text allowFontScaling={false} style={styles.noDataLabel}>
+                      {''}No Data Found.
+                    </Text>
                   </View>
                 ) : (
                   <Table>
@@ -1363,7 +1404,8 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
                                   flexDirection: 'row',
                                 },
                               ]}>
-                              <Text allowFontScaling={false}
+                              <Text
+                                allowFontScaling={false}
                                 style={[
                                   styles.text,
                                   {
@@ -1387,7 +1429,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
                                   // left: 0,
                                 }}>
                                 <View>
-                                  <TouchableWithoutFeedback onPress={() => handleWebView(symbol)}>
+                                  <TouchableWithoutFeedback onPress={() => handleWebViewLink(symbol)}>
                                     <Image // handle webview
                                       alt=""
                                       resizeMode="contain"
@@ -1480,7 +1522,9 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
                                   width: '100%',
                                   justifyContent: 'center',
                                 }}>
-                                <Text allowFontScaling={false} style={[styles.headertxt]}>{item?.label}</Text>
+                                <Text allowFontScaling={false} style={[styles.headertxt]}>
+                                  {item?.label}
+                                </Text>
                                 {index == 14 && (
                                   <TouchableOpacity //question mark tooltip Icon
                                     onPress={() => {
@@ -1587,7 +1631,10 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
                                         }}
                                         activeOpacity={0.8}
                                         onPress={openPrev_Pattern_Modal}>
-                                        <Text allowFontScaling={false} style={{color: 'black'}} numberOfLines={1}>
+                                        <Text
+                                          allowFontScaling={false}
+                                          style={{color: 'black'}}
+                                          numberOfLines={1}>
                                           {previous_pattern}
                                         </Text>
                                         <View>
@@ -1675,7 +1722,10 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
                                       }}
                                       activeOpacity={0.8}
                                       onPress={openModal}>
-                                      <Text allowFontScaling={false} style={{color: 'black'}} numberOfLines={1}>
+                                      <Text
+                                        allowFontScaling={false}
+                                        style={{color: 'black'}}
+                                        numberOfLines={1}>
                                         {current_pattern}
                                       </Text>
                                       <View>
@@ -1777,7 +1827,9 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
                             style={styles.rightIcon}
                             resizeMode="contain"
                           />
-                          <Text allowFontScaling={false} style={styles.noDataLabel}>{CONSTANT_TEXT.NO_DATA_FOUNG}</Text>
+                          <Text allowFontScaling={false} style={styles.noDataLabel}>
+                            {CONSTANT_TEXT.NO_DATA_FOUNG}
+                          </Text>
                         </View>
                       ) : (
                         <Table>

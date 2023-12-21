@@ -45,6 +45,8 @@ import FONTS from '../../../Constants/enums/Fonts';
 import {normalizeFont, scaleHeight, scaleWidth} from '../../../Constants/enums/Dimensions';
 import {useIsFocused} from '@react-navigation/native';
 import {getWatchlist} from '../../../apis/Onboarding/watchlistSlice';
+import { handleWebViewLink } from '../../../utils/linkings';
+
 interface TableComponentProps {
   isdashboardScreenerSuccess: any;
   isScreenerSaveData: any; // You should replace 'any' with the actual type for this prop
@@ -1283,13 +1285,13 @@ const TableComponent: React.FC<TableComponentProps> = ({
     );
   };
 
-  const handleWebView = (symbol: any) => {
-    const formattedSymbol = symbol.replaceAll('-', '_');
-    //use for open chart
-    Linking.openURL(
-      `https://in.tradingview.com/chart/?symbol=NSE%3A${formattedSymbol}&interval=1D`,
-    );
-  };
+  // const handleWebView = (symbol: any) => {
+  //   const formattedSymbol = symbol.replaceAll('-', '_');
+  //   //use for open chart
+  //   Linking.openURL(
+  //     `https://in.tradingview.com/chart/?symbol=NSE%3A${formattedSymbol}&interval=1D`,
+  //   );
+  // };
   const handleWatchlistBox = async (symbol: any, symbol_id: number) => {
     setSymbol_name(symbol);
     setShowWatchlist(true);
@@ -1409,7 +1411,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                   // left: 0,
                                 }}>
                                 <View>
-                                  <TouchableWithoutFeedback onPress={() => handleWebView(symbol)}>
+                                  <TouchableWithoutFeedback onPress={() => handleWebViewLink(symbol)}>
                                     <Image // handle webview
                                       alt=""
                                       resizeMode="contain"

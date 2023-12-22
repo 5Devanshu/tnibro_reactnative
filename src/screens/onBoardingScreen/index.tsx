@@ -14,13 +14,18 @@ const data = [
   },
   {
     title: 'Secured & Reliable',
-    text: 'Welcome to StockYaari, your fortress for secured and reliable stock analytics. Trust in a platform built with your security in mind. Our robust infrastructure ensures the reliability you need for accurate stock analysis',
+    text: 'Trust in a platform built with your security in mind. Our robust infrastructure ensures the reliability you need for accurate stock analysis',
     image: IMAGES.onboarding2,
   },
   {
     title: 'Start Growing',
     text: 'Embark on a journey of growth with StockYaari. Start building and growing your investment portfolio strategically. Your financial future begins here.',
     image: IMAGES.onboarding3,
+  },
+  {
+    title: 'Watch Our Tutorial',
+    text: 'Explore and enhance your experience by watching our tutorial – your gateway to discovering all the features at your fingertips',
+    image: IMAGES.onboarding4,
   },
 ];
 const onBoardingScreen = ({navigation}) => {
@@ -102,7 +107,7 @@ const onBoardingScreen = ({navigation}) => {
         showSkipButton={true}
         renderDoneButton={renderDoneButton}
         renderNextButton={renderNextButton}
-        renderSkipButton={renderPrevButton}
+        // renderSkipButton={renderPrevButton}
         dotStyle={{
           backgroundColor: '#FFFFFF',
           // width: 10,

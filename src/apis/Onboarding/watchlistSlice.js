@@ -23,6 +23,8 @@ const initialState = {
   isSymbolloader: false,
   isSymbolListSuccess: [],
   isSymbolListError: '',
+  totalPages: 1, //for pagination
+  moreLoading: false, //for pagination
   //
   isSymbolSuccess: '',
   isSymbolError: '',
@@ -131,16 +133,25 @@ const totalWatchlistSlice = createSlice({
       state.isSymbolloader = true;
       state.isSymbolListSuccess = [];
       state.isSymbolListError = '';
+      // if (action?.payload?.page_no === 1) {
+      //   state.isSymbolloader = true;
+      // } else {
+      //   state.moreLoading = true;
+      // }
     },
     getSymbolListSuccess(state, action) {
       state.isSymbolloader = false;
       state.isSymbolListSuccess = action?.payload;
       state.isSymbolListError = '';
+      // state.isSymbolListSuccess = [...state.isSymbolListSuccess, ...action?.payload?.response];
+      // state.moreLoading = false;
+      // state.totalPages = Math.ceil(action.payload?.total_length / 10);
     },
     getSymbolListFailure(state, action) {
       state.isSymbolloader = false;
       state.isSymbolListSuccess = [];
       state.isSymbolListError = action?.payload;
+      // state.moreLoading = false;
     },
     //// use to search the stock in watchlist 
     getSearchSymbol(state, action) {

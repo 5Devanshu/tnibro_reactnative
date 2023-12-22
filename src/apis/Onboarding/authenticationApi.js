@@ -472,17 +472,18 @@ function* getWatchlistTableApi(action) {
 function* getSymbolListApi(action) {
   /// use to get all the symbol in watchlist folder // search field
   let userid = action.payload.userid;
+  let page_no = action.payload.page_no;
   try {
     const response = yield call(() =>
     getRequestAuth(`watchlist/userwatchlist?symbol=true&userid=${userid}`, action.payload),
-      // getRequestAuth(`watchlist/app/userwatchlist?per_page=${10}&page_no=${action.payload.pageNo}`, action.payload), //new api with paginatiom
+    // getRequestAuth(`watchlist/app/userwatchlist?per_page=10&page_no=${page_no}`, action.payload), //new api with paginatiom
     );
     yield put(getSymbolListSuccess(response.data));
   } catch (error) {
     yield put(getSymbolListFailure(error.response));
   }
 }
-function* getSearchSymbolApi(){
+function* getSearchSymbolApi(action){
   // let userid = action.payload.userid;
   try {
     const response = yield call(() =>

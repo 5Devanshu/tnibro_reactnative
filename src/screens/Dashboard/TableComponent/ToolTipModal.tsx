@@ -13,20 +13,7 @@ const ToolTipModal = (props: any) => {
       animationType="none">
       <View style={styles.modalContent}>
         {data && (
-          <View
-            style={{
-              borderRadius: 15,
-              backgroundColor: '#FFF',
-              marginHorizontal: 54,
-              shadowColor: '#000',
-              shadowOffset: {
-                width: 0,
-                height: 7,
-              },
-              shadowOpacity: 0.41,
-              shadowRadius: 9.11,
-              elevation: 14,
-            }}>
+          <View style={styles.mainView}>
             <View style={styles.closeContainer}>
               <TouchableOpacity onPress={() => closeModal()}>
                 <Image //add cut icon
@@ -38,11 +25,10 @@ const ToolTipModal = (props: any) => {
               </TouchableOpacity>
             </View>
             <View
-              style={{
-                marginVertical: 41,
-                marginHorizontal: 28,
-              }}>
-              <Text allowFontScaling={false} style={styles.textline}>{data?.address}</Text>
+              style={styles.adderssView}>
+              <Text allowFontScaling={false} style={styles.textline}>
+                {data?.address}
+              </Text>
               {/* <TouchableOpacity onPress={() => Linking.openURL(data.link)}>
                 <Text style={styles.textModalLink}>{data.link}</Text>
               </TouchableOpacity> */}
@@ -60,6 +46,19 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignContent: 'center',
     backgroundColor: 'rgba(0,0,0,0.2)',
+  },
+  mainView: {
+    borderRadius: 15,
+    backgroundColor: '#FFF',
+    marginHorizontal: 54,
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 7,
+    },
+    shadowOpacity: 0.41,
+    shadowRadius: 9.11,
+    elevation: 14,
   },
   textline: {
     fontSize: 16,
@@ -84,6 +83,10 @@ const styles = StyleSheet.create({
   sortIcon: {
     height: 30,
     width: 30,
+  },
+  adderssView:{
+    marginVertical: 41,
+    marginHorizontal: 28,
   },
 });
 

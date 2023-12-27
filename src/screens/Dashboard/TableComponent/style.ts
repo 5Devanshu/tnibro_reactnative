@@ -1,6 +1,8 @@
 import {Platform, StyleSheet} from 'react-native';
 import {COLORS} from '../../../Constants/enums/colorsEnum';
 import {normalizeFont, scaleHeight, scaleWidth} from '../../../Constants/enums/Dimensions';
+import {FixedValue} from '../../../Constants/enums/numberEnum';
+
 const borderColor = '#C1C0B9';
 
 const styles = StyleSheet.create({
@@ -37,8 +39,8 @@ const styles = StyleSheet.create({
   },
   blankCell: {
     height: scaleHeight(54), ///// symbol height
-    backgroundColor: '#F0F0F0', 
-        // backgroundColor: 'pink',
+    backgroundColor: '#F0F0F0',
+    // backgroundColor: 'pink',
     justifyContent: 'center',
     alignItems: 'center',
     flexDirection: 'row',
@@ -183,6 +185,59 @@ const styles = StyleSheet.create({
     paddingLeft: 15,
     color: 'black',
     fontSize: 15,
+  },
+  ///new table
+  nodataView: {width: '100%', alignItems: 'center', height: '100%'},
+  patternView: {
+    width: '70%',
+    height: '50%',
+    backgroundColor: '#fff',
+    borderRadius: 10,
+  },
+  flatListStyle: {backgroundColor: '#fff', width: '100%'},
+  modalContainer: {
+    flex: 1,
+    backgroundColor: 'rgba(0,0,0,0.5)',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  candlestick: {
+    width: '100%',
+    borderColor: COLORS.gray,
+    borderWidth: FixedValue.CONSTANT_VALUE_1,
+    paddingLeft: FixedValue.CONSTANT_VALUE_8,
+    backgroundColor: COLORS.White,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  IconContainer: {
+    position: 'absolute',
+    bottom: 5,
+    width: '100%',
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  txtsymbolName: {
+    textAlign: 'center',
+    color: '#1A1A1A',
+    fontSize: normalizeFont(12),
+    marginTop: 10,
+    flex: 1,
+    flexWrap: 'wrap',
+    // fontFamily: 'Montreal-Light',
+  },
+  tabheaderText: {
+    flexDirection: 'row',
+    width: '100%',
+    justifyContent: 'center',
+  },
+  sortIcon2: {
+    tintColor: 'black',
+    width: 10,
+    height: 20,
+    marginHorizontal: 5,
   },
 });
 export default styles;

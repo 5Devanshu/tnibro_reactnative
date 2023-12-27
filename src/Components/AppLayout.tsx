@@ -115,7 +115,7 @@ const AppLayout: React.FC<Props> = ({
                 }}>
                 <Image source={IMAGES.Search_icon} style={{height: 14, width: 14}} />
                 <Text
-                  allowFontScaling={false}
+                  // allowFontScaling={false}
                   style={{
                     color: '#6D7985',
                     // fontFamily: FONTS.RobotoRegular,

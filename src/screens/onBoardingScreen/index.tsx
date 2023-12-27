@@ -104,7 +104,7 @@ const onBoardingScreen = ({navigation}) => {
         keyExtractor={keyExtractor}
         renderItem={renderItem}
         data={data}
-        showSkipButton={true}
+        // showSkipButton={true}
         renderDoneButton={renderDoneButton}
         renderNextButton={renderNextButton}
         // renderSkipButton={renderPrevButton}

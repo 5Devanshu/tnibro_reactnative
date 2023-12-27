@@ -9,18 +9,10 @@ import {
   FlatList,
   Modal,
   TextInput,
-  Linking,
-  Platform,
 } from 'react-native';
 import {Table} from 'react-native-table-component';
 import {useSelector, useDispatch} from 'react-redux';
 import {deleteAlert, getAlert} from '../../../apis/Onboarding/authenticationSlice';
-// import {
-//   dashboardScreener,
-//   filterData,
-//   setCurrentPage,
-//   sortData,
-// } from '../../../apis/Onboarding/dashboardScreenerSlice';
 import Spinner from 'react-native-loading-spinner-overlay';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import PriceAlertPopup from '../../../Components/PriceAlertModal';
@@ -41,11 +33,10 @@ import {
 import {setSelectedFilters} from '../../../apis/Onboarding/selectedFiltersSlice';
 import WatchlistPopup from '../../../Components/WatchlistModal/WatchlistModal';
 import ToolTipModal from './ToolTipModal';
-import FONTS from '../../../Constants/enums/Fonts';
 import {normalizeFont, scaleHeight, scaleWidth} from '../../../Constants/enums/Dimensions';
 import {useIsFocused} from '@react-navigation/native';
 import {getWatchlist} from '../../../apis/Onboarding/watchlistSlice';
-import { handleWebViewLink } from '../../../utils/linkings';
+import {handleWebViewLink} from '../../../utils/linkings';
 
 interface TableComponentProps {
   isdashboardScreenerSuccess: any;
@@ -53,7 +44,6 @@ interface TableComponentProps {
   tableStocksData: any;
   setTableStockeData: any;
   noDataFound: boolean;
-  // selectData: any;
 }
 interface SuggestionData {
   address: string;
@@ -101,9 +91,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
   ///open watchlist
   const [showWatchlist, setShowWatchlist] = useState<boolean>(false);
   const [symbol_name, setSymbol_name] = useState<number>();
-  // const [showContent, setShowContent] = useState<boolean>(); // use to show the remove from watchlist box
   /////
-  // const [tableStocksData, setTableStockeData] = useState(isdashboardScreenerSuccess);
   const [headermodalVisible, setHeaderModalVisible] = useState<boolean>(false);
   const [headerIcon, setHeaderIcon] = useState<SuggestionData | null>(null);
   const dispatch = useDispatch();
@@ -206,7 +194,6 @@ const TableComponent: React.FC<TableComponentProps> = ({
     try {
       setActivePage(1);
       const headers = [
-        // 'previous_recommendation',
         'previous_recommendation',
         'previous_recommendation',
         'close',
@@ -273,12 +260,6 @@ const TableComponent: React.FC<TableComponentProps> = ({
       console.log({error});
     }
   };
-  // useEffect(() => {
-  //   setTimeout(() => {
-  //     // console.log('Delayed code executed after 200 milliseconds');
-  //     // sortData(tableStocksData, 'hi_low_gain_pct', 'asc', isScreenerSaveData);
-  //   }, 2000);
-  // }, []);
   const handleSortColumn = (data: string) => {
     if (!['prev_candlestick', 'curr_candlestick'].includes(data)) {
       setSorteeCol(data);
@@ -406,8 +387,8 @@ const TableComponent: React.FC<TableComponentProps> = ({
       let temp = [...response];
       if (direction === 'asc') {
         temp.sort(function (a, b) {
-          const num1 = parseFloat(a.recommended?.pct);
-          const num2 = parseFloat(b.recommended?.pct);
+          const num1 = parseFloat(a.previous_recommendation?.pct);
+          const num2 = parseFloat(b.previous_recommendation?.pct);
           if (num1 < num2) {
             return -1;
           }
@@ -418,8 +399,8 @@ const TableComponent: React.FC<TableComponentProps> = ({
         });
       } else {
         temp.sort(function (a, b) {
-          const num1 = parseFloat(a.recommended?.pct);
-          const num2 = parseFloat(b.recommended?.pct);
+          const num1 = parseFloat(a.previous_recommendation?.pct);
+          const num2 = parseFloat(b.previous_recommendation?.pct);
           if (num1 < num2) {
             return 1;
           }
@@ -777,87 +758,6 @@ const TableComponent: React.FC<TableComponentProps> = ({
     setSymbolId(symbol_id);
     setShowPriceDialog(true);
   };
-  const handleonChange = (txt, value_type) => {
-    dispatch(
-      setSelectedFilters({
-        value: txt,
-        filter_type: value_type,
-      }),
-    );
-  };
-  const Getdropdown = ({
-    oper_type,
-    oper_value,
-    value_type,
-    input_value,
-  }: {
-    oper_type: string;
-    oper_value: string;
-    value_type: string;
-    input_value: string;
-  }) => {
-    return (
-      <View
-        style={{
-          width: '90%',
-          flexDirection: 'row',
-          justifyContent: 'space-between',
-          // alignItems: 'center',
-          // backgroundColor: 'white',
-        }}>
-        <View style={{width: '50%', backgroundColor: 'white'}}>
-          <DropDownElement
-            data={operatorsArray}
-            // height={350}
-            value={oper_value}
-            onSelect={value => handleFilterData(value.value, oper_type)}
-          />
-        </View>
-        <View
-          style={{
-            // width: '50%',
-            flexDirection: 'row',
-            // alignItems: 'center',
-          }}>
-          <>
-            <TextInput //use for counter
-              style={{
-                fontSize: 10,
-                fontWeight: '500',
-                color: 'black',
-                // alignSelf: 'center',
-                paddingLeft: 5,
-                textAlignVertical: 'top',
-              }}
-              placeholderTextColor="black"
-              value={input_value}
-              onChangeText={txt => handleonChange(txt, value_type)}
-              maxLength={4}
-            />
-          </>
-          <View style={{marginLeft: 10, flexDirection: 'row'}}>
-            <TouchableOpacity onPress={() => incrementCounter(value_type, input_value)}>
-              <Image source={IMAGES.increment} style={{height: 20, width: 20}} />
-            </TouchableOpacity>
-            <TouchableOpacity
-              onPress={() => decrementCounter(value_type, input_value)}
-              style={{marginLeft: 3}}>
-              <Image source={IMAGES.decrement} style={{height: 20, width: 20}} />
-            </TouchableOpacity>
-          </View>
-        </View>
-      </View>
-    );
-  };
-
-  const handleFilterData = (value: string, oper_type: string) => {
-    dispatch(
-      setSelectedFilters({
-        value: value,
-        filter_type: oper_type,
-      }),
-    );
-  };
   const handleFilterColumn = (value: string, pattern_value: string) => {
     setIsPrevPatternModal(false);
     setisClicked(false);
@@ -881,23 +781,23 @@ const TableComponent: React.FC<TableComponentProps> = ({
       // if (!item?.open_gap_pcnt || !item?.year_high) {
       //   return true;
       // }
-      const closeOpenPct_Toggle = calcOperatorValues(
-        item?.open_gap_pcnt,
-        close_open_pct_operator,
-        close_open_pct_value,
-      );
-      const fiftyTwoWeeksHighPcnt = JSON.parse(item?.year_high)?.year_high_gap_pcnt;
-      const fiftyTwoWeeksHighToggle = calcOperatorValues(
-        fiftyTwoWeeksHighPcnt,
-        fiftytwo_weeks_high_operator,
-        fiftytwo_weeks_high_value,
-      );
-      const fiftyTwoWeeksLowPcnt = JSON.parse(item?.year_low)?.year_low_gap_pcnt;
-      const fiftyTwoWeeksLowToggle = calcOperatorValues(
-        fiftyTwoWeeksLowPcnt,
-        fiftytwo_weeks_low_operator,
-        fiftytwo_weeks_low_value,
-      );
+      // const closeOpenPct_Toggle = calcOperatorValues(
+      //   item?.open_gap_pcnt,
+      //   close_open_pct_operator,
+      //   close_open_pct_value,
+      // );
+      // const fiftyTwoWeeksHighPcnt = JSON.parse(item?.year_high)?.year_high_gap_pcnt;
+      // const fiftyTwoWeeksHighToggle = calcOperatorValues(
+      //   fiftyTwoWeeksHighPcnt,
+      //   fiftytwo_weeks_high_operator,
+      //   fiftytwo_weeks_high_value,
+      // );
+      // const fiftyTwoWeeksLowPcnt = JSON.parse(item?.year_low)?.year_low_gap_pcnt;
+      // const fiftyTwoWeeksLowToggle = calcOperatorValues(
+      //   fiftyTwoWeeksLowPcnt,
+      //   fiftytwo_weeks_low_operator,
+      //   fiftytwo_weeks_low_value,
+      // );
       const date_toggle =
         recommendation_filter === 'All'
           ? true
@@ -907,9 +807,9 @@ const TableComponent: React.FC<TableComponentProps> = ({
           !previous_pattern ||
           previous_pattern === 'all') &&
         (item.pattern === current_pattern || !current_pattern || current_pattern === 'all') &&
-        closeOpenPct_Toggle &&
-        fiftyTwoWeeksHighToggle &&
-        fiftyTwoWeeksLowToggle &&
+        // closeOpenPct_Toggle &&
+        // fiftyTwoWeeksHighToggle &&
+        // fiftyTwoWeeksLowToggle &&
         date_toggle
       );
     });
@@ -925,31 +825,9 @@ const TableComponent: React.FC<TableComponentProps> = ({
 
   const updateWatchlist = symbol => {
     getWatchList();
-    // setTableStockeData(prevState => {
-    //   return prevState.map(item => {
-    //     if (item.symbol === symbol) {
-    //       return {
-    //         ...item,
-    //         added_in_watchlist: true,
-    //       };
-    //     }
-    //     return item;
-    //   });
-    // });
   };
   const updateWatchlistRemove = symbol => {
     getWatchList();
-    // setTableStockeData(prevState => {
-    //   return prevState.map(item => {
-    //     if (item.symbol === symbol) {
-    //       return {
-    //         ...item,
-    //         added_in_watchlist: false,
-    //       };
-    //     }
-    //     return item;
-    //   });
-    // });
   };
   const isSymbolAddedToWatchlist = (symbol_name: string) => {
     if (!isWatchlistSuccess) {
@@ -972,10 +850,14 @@ const TableComponent: React.FC<TableComponentProps> = ({
         <>
           {rowData[item]?.buyprice ? (
             <>
-              <Text allowFontScaling={false} style={[styles.text, {textAlign: 'right', color: COLORS.Binance_green}]}>
+              <Text
+                allowFontScaling={false}
+                style={[styles.text, {textAlign: 'right', color: COLORS.Binance_green}]}>
                 {rowData[item]?.recommendation}
               </Text>
-              <Text allowFontScaling={false} style={[styles.text, {textAlign: 'right', color: COLORS.Binance_green}]}>
+              <Text
+                allowFontScaling={false}
+                style={[styles.text, {textAlign: 'right', color: COLORS.Binance_green}]}>
                 {rowData[item]?.buyprice || '---'}
               </Text>
               <Text allowFontScaling={false} style={[styles.text, {textAlign: 'right'}]}>
@@ -986,10 +868,14 @@ const TableComponent: React.FC<TableComponentProps> = ({
             <>
               {rowData[item]?.sellprice ? (
                 <>
-                  <Text allowFontScaling={false} style={[styles.text, {textAlign: 'right', color: COLORS.Binance_red}]}>
+                  <Text
+                    allowFontScaling={false}
+                    style={[styles.text, {textAlign: 'right', color: COLORS.Binance_red}]}>
                     {rowData[item]?.recommendation}
                   </Text>
-                  <Text allowFontScaling={false} style={[styles.text, {textAlign: 'right', color: COLORS.Binance_red}]}>
+                  <Text
+                    allowFontScaling={false}
+                    style={[styles.text, {textAlign: 'right', color: COLORS.Binance_red}]}>
                     {rowData[item]?.sellprice || '---'}
                   </Text>
                   <Text allowFontScaling={false} style={[styles.text, {textAlign: 'right'}]}>
@@ -1012,7 +898,8 @@ const TableComponent: React.FC<TableComponentProps> = ({
               source={rowData[item]?.color === 'red' ? IMAGES.Down_Arrow : IMAGES.Up_Arrow}
               style={[styles.ArrowIcon, {tintColor: rowData[item]?.color}]}
             />
-            <Text allowFontScaling={false}
+            <Text
+              allowFontScaling={false}
               style={[
                 styles.text,
                 {
@@ -1029,7 +916,8 @@ const TableComponent: React.FC<TableComponentProps> = ({
     } else if (rowIndex === 3) {
       return (
         <>
-          <Text allowFontScaling={false}
+          <Text
+            allowFontScaling={false}
             style={[
               styles.text,
               {
@@ -1045,8 +933,11 @@ const TableComponent: React.FC<TableComponentProps> = ({
     } else if (rowIndex === 4) {
       return (
         <>
-          <Text allowFontScaling={false} style={[styles.text]}>{rowData?.volume}</Text>
-          <Text allowFontScaling={false}
+          <Text allowFontScaling={false} style={[styles.text]}>
+            {rowData?.volume}
+          </Text>
+          <Text
+            allowFontScaling={false}
             style={[
               styles.text,
               {
@@ -1063,8 +954,11 @@ const TableComponent: React.FC<TableComponentProps> = ({
       let volObject = JSON.parse(rowData[item]);
       return (
         <>
-          <Text allowFontScaling={false} style={[styles.text]}>{volObject?.volume}</Text>
-          <Text allowFontScaling={false}
+          <Text allowFontScaling={false} style={[styles.text]}>
+            {volObject?.volume}
+          </Text>
+          <Text
+            allowFontScaling={false}
             style={[
               styles.text,
               {
@@ -1081,8 +975,11 @@ const TableComponent: React.FC<TableComponentProps> = ({
       let volObject = JSON.parse(rowData[item]);
       return (
         <>
-          <Text allowFontScaling={false} style={[styles.text]}>{rowData?.ten_days_avgVolume}</Text>
-          <Text allowFontScaling={false}
+          <Text allowFontScaling={false} style={[styles.text]}>
+            {rowData?.ten_days_avgVolume}
+          </Text>
+          <Text
+            allowFontScaling={false}
             style={[
               styles.text,
               {
@@ -1099,7 +996,9 @@ const TableComponent: React.FC<TableComponentProps> = ({
     } else if (rowIndex === 7) {
       return (
         <>
-          <Text allowFontScaling={false} style={[styles.text, {textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center'}]}>
+          <Text
+            allowFontScaling={false}
+            style={[styles.text, {textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center'}]}>
             {rowData?.volume_greatest}
             {rowData?.volume_greatest > 0 ? CONSTANT_TEXT.DAYS_AGO : CONSTANT_TEXT.DAY_AGO}
           </Text>
@@ -1108,14 +1007,18 @@ const TableComponent: React.FC<TableComponentProps> = ({
     } else if (rowIndex === 10) {
       return (
         <>
-          <Text allowFontScaling={false} style={[styles.text]}>{rowData?.open}</Text>
+          <Text allowFontScaling={false} style={[styles.text]}>
+            {rowData?.open}
+          </Text>
         </>
       );
     } else if (rowIndex === 14) {
       let temp = JSON.parse(rowData[item]);
       return (
         <>
-          <Text allowFontScaling={false} style={[styles.text, {textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center'}]}>
+          <Text
+            allowFontScaling={false}
+            style={[styles.text, {textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center'}]}>
             {temp?.year_high || CONSTANT_TEXT.BLANK_FIELD}
           </Text>
           <Text allowFontScaling={false} style={[styles.text]}>
@@ -1132,7 +1035,9 @@ const TableComponent: React.FC<TableComponentProps> = ({
       let temp = JSON.parse(rowData[item]);
       return (
         <>
-          <Text allowFontScaling={false} style={[styles.text, {textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center'}]}>
+          <Text
+            allowFontScaling={false}
+            style={[styles.text, {textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center'}]}>
             {temp?.year_low || '---'}
           </Text>
           <Text allowFontScaling={false} style={[styles.text]}>
@@ -1147,7 +1052,9 @@ const TableComponent: React.FC<TableComponentProps> = ({
       );
     } else {
       return (
-        <Text allowFontScaling={false} style={[styles.text, {textAlign: [8, 9].includes(rowIndex) ? 'center' : 'center'}]}>
+        <Text
+          allowFontScaling={false}
+          style={[styles.text, {textAlign: [8, 9].includes(rowIndex) ? 'center' : 'center'}]}>
           {rowData[item]}
         </Text>
       );
@@ -1162,23 +1069,6 @@ const TableComponent: React.FC<TableComponentProps> = ({
     const userid = await AsyncStorage.getItem('userId');
     if (userid) {
       dispatch(getAlert({userid: userid}));
-    }
-  };
-
-  const handleAlertDelete = (symbol: string, symbol_id: number) => {
-    const alertIndex = isGetAlertSuccess.findIndex((item: any) => item.symbol_id === symbol_id);
-    setActiveSymbol(symbol);
-    if (alertIndex > -1) {
-      dispatch(deleteAlert({id: isGetAlertSuccess[alertIndex]?.id}));
-    }
-  };
-
-  const handleAlertEdit = async (symbol: any, symbol_id: number) => {
-    const alertIndex = isGetAlertSuccess.findIndex((item: any) => item.symbol_id === symbol_id);
-    setActiveSymbol(symbol);
-    if (alertIndex > -1) {
-      await setDefaultData(isGetAlertSuccess[alertIndex]);
-      setShowPriceDialog(true);
     }
   };
 
@@ -1212,26 +1102,30 @@ const TableComponent: React.FC<TableComponentProps> = ({
     return (
       <View>
         <TouchableOpacity
-          style={[styles.ItemContainer, {backgroundColor: item.id % 2 === 0 ? '#fff' : '#f5f5f5'}]}
+          style={[styles.ItemContainer, {backgroundColor: index % 2 === 0 ? '#fff' : '#f5f5f5'}]}
           onPress={value => {
             handleFilterColumn(item.value, pattern_value);
           }}>
-          <Text allowFontScaling={false} style={{color: 'black'}}>{item.label}</Text>
+          <Text allowFontScaling={false} style={{color: 'black'}}>
+            {item.label}
+          </Text>
         </TouchableOpacity>
       </View>
     );
   };
   const RenderComponent = (props: any) => {
     /// previoues candlestick pattern
-    const {item, pattern_value} = props;
+    const {item, pattern_value, index} = props;
     return (
       <View>
         <TouchableOpacity
-          style={[styles.ItemContainer, {backgroundColor: item.id % 2 === 0 ? '#fff' : '#f5f5f5'}]}
+          style={[styles.ItemContainer, {backgroundColor: index % 2 === 0 ? '#fff' : '#f5f5f5'}]}
           onPress={value => {
             handleFilterColumn(item.value, pattern_value);
           }}>
-          <Text allowFontScaling={false} style={{color: 'black'}}>{item.label}</Text>
+          <Text allowFontScaling={false} style={{color: 'black'}}>
+            {item.label}
+          </Text>
         </TouchableOpacity>
       </View>
     );
@@ -1266,32 +1160,6 @@ const TableComponent: React.FC<TableComponentProps> = ({
   const prev_pattern_Search = text => {
     setPrevSearchTerm(text);
   };
-  const decrementCounter = (value_type, input_value) => {
-    const newValue = parseInt(input_value) - 1;
-    dispatch(
-      setSelectedFilters({
-        value: newValue.toString(),
-        filter_type: value_type,
-      }),
-    );
-  };
-  const incrementCounter = (value_type, input_value) => {
-    const newValue = parseInt(input_value) + 1;
-    dispatch(
-      setSelectedFilters({
-        value: newValue.toString(),
-        filter_type: value_type,
-      }),
-    );
-  };
-
-  // const handleWebView = (symbol: any) => {
-  //   const formattedSymbol = symbol.replaceAll('-', '_');
-  //   //use for open chart
-  //   Linking.openURL(
-  //     `https://in.tradingview.com/chart/?symbol=NSE%3A${formattedSymbol}&interval=1D`,
-  //   );
-  // };
   const handleWatchlistBox = async (symbol: any, symbol_id: number) => {
     setSymbol_name(symbol);
     setShowWatchlist(true);
@@ -1335,7 +1203,8 @@ const TableComponent: React.FC<TableComponentProps> = ({
               {/* Blank Cell */}
               <TouchableWithoutFeedback onPress={() => handleSortColumn('symbol')}>
                 <View style={styles.blankCell}>
-                  <Text allowFontScaling={false}
+                  <Text
+                    allowFontScaling={false}
                     style={{
                       color: '#4A5568',
                       // fontFamily: FONTS.RobotoRegular,
@@ -1362,7 +1231,9 @@ const TableComponent: React.FC<TableComponentProps> = ({
                 showsVerticalScrollIndicator={false}>
                 {noDataFound ? (
                   <View style={{width: '100%', alignItems: 'center'}}>
-                    <Text allowFontScaling={false} style={styles.noDataLabel}>No Data Found..</Text>
+                    <Text allowFontScaling={false} style={styles.noDataLabel}>
+                      No Data Found..
+                    </Text>
                   </View>
                 ) : (
                   <Table>
@@ -1376,7 +1247,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                             key={index}
                             style={[
                               styles.rowbox,
-                             // {backgroundColor:COLORS.PrimaryWhite},
+                              // {backgroundColor:COLORS.PrimaryWhite},
                             ]}>
                             <View
                               style={[
@@ -1387,31 +1258,13 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                   flexDirection: 'row',
                                 },
                               ]}>
-                              <Text allowFontScaling={false}
-                                style={[
-                                  styles.text,
-                                  {
-                                    // textAlign: 'left',
-                                    // marginLeft: 5,
-                                    marginTop: 10,
-                                    flex: 1,
-                                    flexWrap: 'wrap',
-                                  },
-                                ]}>
+                              <Text allowFontScaling={false} style={styles.txtsymbolName}>
                                 {symbol}
                               </Text>
-                              <View
-                                style={{
-                                  position: 'absolute',
-                                  bottom: 5,
-                                  width: '100%',
-                                  flexDirection: 'row',
-                                  justifyContent: 'center',
-                                  alignItems: 'center',
-                                  // left: 0,
-                                }}>
+                              <View style={styles.IconContainer}>
                                 <View>
-                                  <TouchableWithoutFeedback onPress={() => handleWebViewLink(symbol)}>
+                                  <TouchableWithoutFeedback
+                                    onPress={() => handleWebViewLink(symbol)}>
                                     <Image // handle webview
                                       alt=""
                                       resizeMode="contain"
@@ -1467,40 +1320,6 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                     />
                                   </TouchableWithoutFeedback>
                                 )}
-                                {/* {isAlerted(symbol_id) ? (
-                                  <View style={{flexDirection: 'row'}}>
-                                    <TouchableWithoutFeedback
-                                      onPress={() => handleAlertEdit(symbol, symbol_id)}>
-                                      <Image
-                                        alt=""
-                                        resizeMode="contain"
-                                        style={[styles.alertIcon]}
-                                        source={IMAGES.Edit_Notification}
-                                      />
-                                    </TouchableWithoutFeedback>
-                                    <TouchableWithoutFeedback
-                                      onPress={() => handleAlertDelete(symbol, symbol_id)}>
-                                      <Image
-                                        alt=""
-                                        resizeMode="contain"
-                                        style={[styles.alertIcon]}
-                                        source={IMAGES.Kill_Notification}
-                                      />
-                                    </TouchableWithoutFeedback>
-                                  </View>
-                                ) : (
-                                  <TouchableWithoutFeedback
-                                    onPress={() => handleAlertSubscribe(symbol, symbol_id)}>
-                                    <Image
-                                      alt=""
-                                      resizeMode="contain"
-                                      style={[styles.alertIcon]}
-                                      source={
-                                        selectedSymbol === symbol ? IMAGES.Bell_Ring : IMAGES.Bell
-                                      }
-                                    />
-                                  </TouchableWithoutFeedback>
-                                )} */}
                               </View>
                             </View>
                           </View>
@@ -1527,32 +1346,14 @@ const TableComponent: React.FC<TableComponentProps> = ({
                               styles.tableHeader,
                               {
                                 width: stockTable.widthArr[index],
-                                // backgroundColor: [0, 1, 2].includes(index) ? '#f5f5f5' : '#CCCCCC',
                                 backgroundColor: '#F0F0F0',
-                                // ...Platform.select({
-                                //   ios: {
-                                //     shadowColor: 'rgba(43, 63, 40, 0.18)',
-                                //     shadowOffset: {
-                                //       width: 0,
-                                //       height: 0,
-                                //     },
-                                //     shadowOpacity: 1,
-                                //     shadowRadius: 10.60937,
-                                //   },
-                                //   android: {
-                                //     elevation: 5,
-                                //   },
-                                // }),
                               },
                             ]}>
                             <View style={{flexDirection: 'column'}}>
-                              <View
-                                style={{
-                                  flexDirection: 'row',
-                                  width: '100%',
-                                  justifyContent: 'center',
-                                }}>
-                                <Text allowFontScaling={false} style={[styles.headertxt]}>{item.label}</Text>
+                              <View style={styles.tabheaderText}>
+                                <Text allowFontScaling={false} style={[styles.headertxt]}>
+                                  {item.label}
+                                </Text>
                                 {index == 14 && (
                                   <TouchableOpacity //question mark tooltip Icon
                                     onPress={() => {
@@ -1578,7 +1379,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                   </TouchableOpacity>
                                 )}
                               </View>
-                              <View
+                              {/* <View
                                 style={{
                                   flexDirection: 'row',
                                   position: 'absolute',
@@ -1602,11 +1403,10 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                     />
                                   </TouchableOpacity>
                                 )}
-                              </View>
+                              </View> */}
                               <View
                                 style={{
                                   flexDirection: 'row',
-                                  // alignItems: 'center',
                                   justifyContent: 'center',
                                   marginTop: [0].includes(index) ? 4 : 0,
                                 }}>
@@ -1648,33 +1448,20 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                         padding: FixedValue.CONSTANT_VALUE_1,
                                       }}>
                                       <TouchableOpacity
-                                        style={{
-                                          width: '100%',
-                                          borderColor: COLORS.gray,
-                                          borderWidth: FixedValue.CONSTANT_VALUE_1,
-                                          paddingLeft: FixedValue.CONSTANT_VALUE_8,
-                                          backgroundColor: COLORS.White,
-                                          flexDirection: 'row',
-                                          justifyContent: 'space-between',
-                                          alignItems: 'center',
-                                        }}
+                                        style={styles.candlestick}
                                         activeOpacity={0.8}
                                         onPress={openPrev_Pattern_Modal}>
-                                        <Text allowFontScaling={false} style={{color: 'black'}} numberOfLines={1}>
+                                        <Text
+                                          allowFontScaling={false}
+                                          style={{color: 'black'}}
+                                          numberOfLines={1}>
                                           {previous_pattern}
                                         </Text>
                                         <View>
                                           <Image
                                             alt=""
                                             resizeMode="contain"
-                                            style={[
-                                              styles.sortIcon,
-                                              {
-                                                tintColor: 'black',
-                                                width: 10,
-                                                height: 20,
-                                              },
-                                            ]}
+                                            style={[styles.sortIcon2]}
                                             source={
                                               isPrevClicked ? IMAGES.Down_Arrow : IMAGES.Up_Arrow
                                             }
@@ -1701,22 +1488,22 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                               height: '50%',
                                               backgroundColor: '#fff',
                                               borderRadius: 10,
-                                              // justifyContent: 'center',
-                                              //  alignItems: 'center',
                                             }}>
                                             <TextInput //use for search in modal previous pattern
-                                              placeholder="search"
+                                              placeholder="search Patterns"
                                               style={styles.searchInputs}
                                               onChangeText={prev_pattern_Search}
                                               value={prevSearchTerm}
+                                              placeholderTextColor={COLORS.gray}
                                             />
                                             <FlatList
                                               style={{backgroundColor: '#fff', width: '100%'}}
                                               data={patternFilteredData}
-                                              renderItem={({item}) => (
+                                              renderItem={({item, index}) => (
                                                 <RenderComponent
                                                   item={item}
                                                   pattern_value="previous_pattern"
+                                                  index={index}
                                                 />
                                               )}
                                               keyExtractor={item => item.id.toString()}
@@ -1731,7 +1518,6 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                   <View
                                     style={{
                                       width: '70%',
-                                      //height: '20%',
                                       backgroundColor: COLORS.White,
                                       padding: FixedValue.CONSTANT_VALUE_1,
                                     }}>
@@ -1748,7 +1534,10 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                       }}
                                       activeOpacity={0.8}
                                       onPress={openModal}>
-                                      <Text allowFontScaling={false} style={{color: 'black'}} numberOfLines={1}>
+                                      <Text
+                                        allowFontScaling={false}
+                                        style={{color: 'black'}}
+                                        numberOfLines={1}>
                                         {current_pattern}
                                       </Text>
                                       <View>
@@ -1772,29 +1561,19 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                         onPress={() => {
                                           setModalVisible(false);
                                         }}
-                                        style={{
-                                          flex: 1,
-                                          backgroundColor: 'rgba(0,0,0,0.5)',
-                                          justifyContent: 'center',
-                                          alignItems: 'center',
-                                        }}>
-                                        <View
-                                          style={{
-                                            width: '70%',
-                                            height: '50%',
-                                            backgroundColor: '#fff',
-                                            borderRadius: 10,
-                                          }}>
+                                        style={styles.modalContainer}>
+                                        <View style={styles.patternView}>
                                           <TextInput
                                             placeholder="search"
                                             style={styles.searchInputs}
                                             onChangeText={handleSearch}
                                             value={searchTerm}
+                                            placeholderTextColor={COLORS.gray}
                                           />
                                           <FlatList
-                                            style={{backgroundColor: '#fff', width: '100%'}}
+                                            style={styles.flatListStyle}
                                             data={filteredData}
-                                            renderItem={({item}) => (
+                                            renderItem={({item, index}) => (
                                               <ItemComponent
                                                 item={item}
                                                 index={index}
@@ -1808,39 +1587,8 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                     </Modal>
                                   </View>
                                 )}
-                                {/* {index == 14 && (
-                                  <View style={{width: '80%'}}>
-                                    <Getdropdown
-                                      oper_type="fiftytwo_weeks_high_operator" ///operater value <,>
-                                      oper_value={selectedFilters.fiftytwo_weeks_high_operator}
-                                      value_type="fiftytwo_weeks_high_value" ///textinput value type
-                                      input_value={selectedFilters.fiftytwo_weeks_high_value}
-                                    />
-                                  </View>
-                                )} */}
-                                {/* {index == 15 && (
-                                  <View style={{width: '80%'}}>
-                                    <Getdropdown
-                                      oper_type="fiftytwo_weeks_low_operator" ///operater value <,>
-                                      oper_value={selectedFilters.fiftytwo_weeks_low_operator}
-                                      value_type="fiftytwo_weeks_low_value" ///textinput value
-                                      input_value={selectedFilters.fiftytwo_weeks_low_value}
-                                    />
-                                  </View>
-                                )} */}
                               </View>
                             </View>
-
-                            {/* {index == 10 && ( //use for open tab dropdown and counter
-                              <View>
-                                <Getdropdown
-                                  oper_type="close_open_pct_operator" ///operater value <,>
-                                  oper_value={selectedFilters.close_open_pct_operator}
-                                  value_type="close_open_pct_value" ///textinput value
-                                  input_value={selectedFilters.close_open_pct_value}
-                                />
-                              </View>
-                            )} No use  */}
                           </View>
                         </TouchableWithoutFeedback>
                       ))}
@@ -1861,13 +1609,15 @@ const TableComponent: React.FC<TableComponentProps> = ({
                       // }}
                     >
                       {isdashboardScreenerSuccess && isdashboardScreenerSuccess.length === 0 ? (
-                        <View style={{width: '100%', alignItems: 'center', height: '100%'}}>
+                        <View style={styles.nodataView}>
                           <Image
                             source={IMAGES.Alert}
                             style={styles.rightIcon}
                             resizeMode="contain"
                           />
-                          <Text allowFontScaling={false} style={styles.noDataLabel}>{CONSTANT_TEXT.NO_DATA_FOUNG}</Text>
+                          <Text allowFontScaling={false} style={styles.noDataLabel}>
+                            {CONSTANT_TEXT.NO_DATA_FOUNG}
+                          </Text>
                         </View>
                       ) : (
                         <Table>
@@ -1878,7 +1628,6 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                 style={[
                                   styles.rowbox,
                                   {backgroundColor: index % 2 === 0 ? '#fff' : '#f5f5f5'},
-                                  // {backgroundColor: 'blue',paddingBottom:5},
                                 ]}>
                                 {tableHeaders.map((item: any, rowIndex: number) => (
                                   <View
@@ -1891,21 +1640,6 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                         backgroundColor: [1].includes(rowIndex)
                                           ? '#DFFFE8'
                                           : 'transparent',
-                                        // marginTop:8,
-                                        // ...Platform.select({
-                                        //   ios: {
-                                        //     shadowColor: 'rgba(43, 63, 40, 0.18)',
-                                        //     shadowOffset: {
-                                        //       width: 0,
-                                        //       height: 0,
-                                        //     },
-                                        //     shadowOpacity: 1,
-                                        //     shadowRadius: 10.60937 / 2,
-                                        //   },
-                                        //   android: {
-                                        //     elevation: 5,
-                                        //   },
-                                        // }),
                                       },
                                     ]}>
                                     {getCellContent(rowIndex, rowData, item)}

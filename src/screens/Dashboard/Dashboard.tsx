@@ -406,9 +406,19 @@ const Dashboard: React.FC<any> = (props: any) => {
   // }, [data, isDashboardTabDataSuccess]);
   React.useEffect(() => {
     if (isDashboardTabDataSuccess?.status === 'success') {
-      setTableData(isDashboardTabDataSuccess?.response);
+      const temp =
+        isDashboardTabDataSuccess?.response.length > 0 ? isDashboardTabDataSuccess?.response : [];
+      const temp22 =
+        isDashboardTabDataSuccess?.response &&
+        temp?.slice().sort((a, b) => {
+          const num1 = parseFloat(a.previous_recommendation?.pct);
+          const num2 = parseFloat(b.previous_recommendation?.pct);
+          return num2 - num1;
+        });
+      // setTableData(isDashboardTabDataSuccess?.response);
+      setTableData(temp22);
     }
-  }, [isDashboardTabDataSuccess?.status]);
+  }, [isDashboardTabDataSuccess?.response]);
   // React.useEffect(() => {
   //   if (isScrollTrue) {
   //     setScreenerData([]);

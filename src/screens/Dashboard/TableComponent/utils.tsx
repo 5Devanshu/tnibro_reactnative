@@ -85,7 +85,7 @@ export const tableHeaderWatchlist = [
 export const stockTable = {
   tableHead: [
     {
-      label: '',
+      label: 'All',
       col: 'All',
       icon: require('../../../assets/images/question.png'),
     },

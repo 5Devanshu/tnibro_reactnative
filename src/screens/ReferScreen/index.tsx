@@ -18,13 +18,19 @@ import IMAGES from '../../Constants/enums/ImagesEnum';
 import Share from 'react-native-share';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import dynamicLinks, {FirebaseDynamicLinksTypes} from '@react-native-firebase/dynamic-links';
+import {useDispatch, useSelector} from 'react-redux';
+import {referalDetail} from '../../apis/Onboarding/verifyEmailOtpSlice';
+import {useIsFocused} from '@react-navigation/native';
 
 interface ReferScreenProps {
   navigation: any;
 }
 const ReferScreen: FC<ReferScreenProps> = ({navigation}) => {
   const [referralCode, setReferralCode] = useState('');
-  console.log('referralCode-', referralCode);
+  const dispatch = useDispatch();
+
+  const ReferalData = useSelector(state => state.verifyemailOtp);
+  const {isreferalDetailSuccess} = ReferalData;
 
   const [faqs, setFaqs] = useState([
     {
@@ -54,7 +60,18 @@ const ReferScreen: FC<ReferScreenProps> = ({navigation}) => {
     let referralcode = await AsyncStorage.getItem('referralcode');
     return referralcode; // Replace with your code generation logic
   };
+  const isFocused = useIsFocused();
+  const ReferralCount = async () => {
+    const userid = await AsyncStorage.getItem('userId');
+    const referral_completed = await AsyncStorage.getItem('referralcode');
 
+    if (userid) {
+      dispatch(referalDetail({userid: userid, referral_completed: referral_completed}));
+    }
+  };
+  useEffect(() => {
+    if (isFocused) ReferralCount();
+  }, [isFocused]);
   // Function to share the referral code and link
   const shareReferralCode = async () => {
     const referralCode = await generateReferralCode();
@@ -251,11 +268,17 @@ const ReferScreen: FC<ReferScreenProps> = ({navigation}) => {
     <View>
       <TouchableOpacity onPress={() => toggleFAQ(index)}>
         <View style={styles.FAQcontainer}>
-          <Text allowFontScaling={false} style={styles.textquestion}>{item.question}</Text>
+          <Text allowFontScaling={false} style={styles.textquestion}>
+            {item.question}
+          </Text>
           <Image source={item.expanded ? IMAGES.ArrowUP : IMAGES.ArrowDown} />
         </View>
       </TouchableOpacity>
-      {item.expanded && <Text allowFontScaling={false} style={styles.textanswer}>{item.answer}</Text>}
+      {item.expanded && (
+        <Text allowFontScaling={false} style={styles.textanswer}>
+          {item.answer}
+        </Text>
+      )}
     </View>
   );
   return (
@@ -269,8 +292,10 @@ const ReferScreen: FC<ReferScreenProps> = ({navigation}) => {
               style={styles.backIconstyle}>
               <Image source={IMAGES.Back_Icon} style={styles.backIcon} />
             </TouchableOpacity>
-            <Text allowFontScaling={false} style={styles.header}>Refer your friends</Text>
-            <Image source={IMAGES.Referaimage} style={styles.referalImage} />
+            <Text allowFontScaling={false} style={styles.header}>
+              Refer your friends
+            </Text>
+            <Image source={IMAGES.Referaimage} style={styles.referalImage} resizeMode="contain" />
             <View style={styles.viewContainer}>
               <Text allowFontScaling={false} style={styles.TextRewaed}>
                 Your friend gets 100 timespoint on sing up and you get 100 timespoints too
@@ -290,14 +315,18 @@ const ReferScreen: FC<ReferScreenProps> = ({navigation}) => {
                   <Text style={styles.textShare}>SHARE</Text>
                   <Text style={styles.textCode}>CODE</Text>
                 </TouchableOpacity> */}
-                <Text allowFontScaling={false} style={styles.referalCode}>SHARE</Text>
+                <Text allowFontScaling={false} style={styles.referalCode}>
+                  SHARE
+                </Text>
                 <Text allowFontScaling={false} style={styles.text_referalCode}>
                   Invite a friend and you each get benefit
                 </Text>
               </TouchableOpacity>
               {/* Shareyour refera code */}
               <TouchableOpacity onPress={shareReferralCode}>
-                <Text allowFontScaling={false} style={styles.textShareyoucode}>Share your referral code</Text>
+                <Text allowFontScaling={false} style={styles.textShareyoucode}>
+                  Share your referral code
+                </Text>
               </TouchableOpacity>
               {/* Social media */}
               <View style={styles.socialmediaContainer}>
@@ -323,9 +352,7 @@ const ReferScreen: FC<ReferScreenProps> = ({navigation}) => {
                 </TouchableOpacity> */}
                 <TouchableOpacity //telegram
                   onPress={shareToTelegram}
-                  style={[
-                    styles.telegramContainer,
-                  ]}>
+                  style={styles.telegramContainer}>
                   <Image source={IMAGES.telegram} style={styles.socialmediaIcon} />
                 </TouchableOpacity>
                 <TouchableOpacity //whatsapp
@@ -333,6 +360,41 @@ const ReferScreen: FC<ReferScreenProps> = ({navigation}) => {
                   style={[styles.telegramContainer]}>
                   <Image source={IMAGES.whatsapp} style={styles.socialmediaIcon} />
                 </TouchableOpacity>
+              </View>
+            </View>
+            <View
+              style={{
+                borderWidth: 1,
+                borderColor: '#DBDBDB',
+                marginTop: 54,
+                marginHorizontal: 10,
+                backgroundColor: '#FFF',
+                borderRadius: 12.797,
+                shadowColor: 'rgba(0, 0, 0, 0.25)',
+                shadowOpacity: 1,
+                shadowRadius: 3,
+                shadowOffset: {
+                  height: 2,
+                  width: 2,
+                },
+                elevation: 3, // Add elevation here
+                marginBottom:50
+              }}>
+              <View style={{flexDirection: 'row'}}>
+                <View style={{marginTop: 29, marginLeft: 15}}>
+                  <Text style={{color: '#8F8F8F', fontSize: 12.18, fontWeight: '600'}}>
+                    Total referal count
+                  </Text>
+                  <Text style={{color: '#5E5E5E', fontSize: 44.96, fontWeight: '900', marginTop: 15}}>
+                    {isreferalDetailSuccess?.response}
+                  </Text>
+                </View>
+                <View style={{position: 'relative', marginTop: 10}}>
+                  <Image
+                    source={IMAGES.refercountimg}
+                    style={{height: 160, width: 230, top: 0, right: 60}}
+                  />
+                </View>
               </View>
             </View>
           </View>

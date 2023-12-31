@@ -70,5 +70,7 @@ const IMAGES = {
   twitter: require('../../assets/images/twitter.png'),
   ArrowUP: require('../../assets/images/ArrowUP.png'),
   ArrowDown: require('../../assets/images/ArrowDown.png'),
+  refercountimg: require('../../assets/images/refercountimg.png'),
+  
 };
 export default IMAGES;

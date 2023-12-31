@@ -111,7 +111,7 @@ const styles = StyleSheet.create({
   dataWrapper: {
     // marginTop: -1
     marginTop: scaleHeight(6),//early 10
-    marginBottom: scaleHeight(20),
+    // marginBottom: scaleHeight(20), //table bottom
   },
   mainScroll: {
     flex: 1,
@@ -119,7 +119,7 @@ const styles = StyleSheet.create({
     // borderRightWidth: 1,
     // borderColor: 'silver',
     // marginTop: scaleHeight(9), /////toppp-------------------uncomment
-    marginBottom: scaleHeight(20),
+    // marginBottom: scaleHeight(20),
   },
   tableHeader: {
     // height: 75,
@@ -232,6 +232,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     width: '100%',
     justifyContent: 'center',
+    flex:1
   },
   sortIcon2: {
     tintColor: 'black',

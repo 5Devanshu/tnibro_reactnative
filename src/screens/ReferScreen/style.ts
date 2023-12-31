@@ -9,7 +9,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#D0FFDD',
   },
   container: {
-    marginHorizontal: 30,
+    marginHorizontal: scaleWidth(30),
   },
   hitSlop: {
     top: 20,
@@ -33,7 +33,7 @@ const styles = StyleSheet.create({
   },
   referalImage: {
     height: Platform.OS === 'ios' ? 420 : 440,
-    width: 329,
+    // width: 355,
     position: 'absolute',
     marginTop: 140,
     alignSelf: 'center',

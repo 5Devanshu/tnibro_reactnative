@@ -17,6 +17,7 @@ import {useSelector} from 'react-redux';
 import IMAGES from '../Constants/enums/ImagesEnum';
 import {COLORS} from '../Constants/enums/colorsEnum';
 import FONTS from '../Constants/enums/Fonts';
+import MainComponent from './MainComponent';
 
 var Sound = require('react-native-sound');
 interface Props {
@@ -74,6 +75,7 @@ const AppLayout: React.FC<Props> = ({
   }, [isNotificationShown, soundOkay]);
 
   return (
+    <MainComponent>
     <SafeAreaView style={{flex: 1,backgroundColor: '#DFFFE8' }}>
       {/* <ImageBackground source={IMAGES.Tni_Back} resizeMode="cover" style={{flex: 1}}> */}
       <View style={styles.header}>
@@ -161,6 +163,7 @@ const AppLayout: React.FC<Props> = ({
       )}
       {/* </ImageBackground> */}
     </SafeAreaView>
+    </MainComponent>
   );
 };
 

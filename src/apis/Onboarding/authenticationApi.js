@@ -43,7 +43,14 @@ import {
   editAlertFailure,
   editAlert,
 } from './authenticationSlice';
-import {verifyEmailOtp, verifyEmailOtpSuccess, verifyEmailOtpFailure} from './verifyEmailOtpSlice';
+import {
+  verifyEmailOtp,
+  verifyEmailOtpSuccess,
+  verifyEmailOtpFailure,
+  referalDetailSuccess,
+  referalDetailFailure,
+  referalDetail,
+} from './verifyEmailOtpSlice';
 import {postRequest, getRequest} from '../axiosClient';
 
 import {
@@ -474,9 +481,9 @@ function* getSymbolListApi(action) {
   let userid = action.payload.userid;
   let page_no = action.payload.page_no;
   try {
-    const response = yield call(() =>
-    getRequestAuth(`watchlist/userwatchlist?symbol=true&userid=${userid}`, action.payload),
-    // getRequestAuth(`watchlist/app/userwatchlist?per_page=10&page_no=${page_no}`, action.payload), //new api with paginatiom
+    const response = yield call(
+      () => getRequestAuth(`watchlist/userwatchlist?symbol=true&userid=${userid}`, action.payload),
+      // getRequestAuth(`watchlist/app/userwatchlist?per_page=10&page_no=${page_no}`, action.payload), //new api with paginatiom
     );
     yield put(getSymbolListSuccess(response.data));
   } catch (error) {
@@ -667,6 +674,21 @@ function* ActivationVerifyApi(action) {
     yield put(ActivationVerifyFailure(error.response));
   }
 }
+function* referalDetailApi(action) {
+  let id = action.payload.userid;
+  let referral_completed = action.payload.referral_completed;
+  try {
+    const response = yield call(() =>
+      getRequestAuth(
+        `referral/user/referral_count?userid=${id}&referral_code=${referral_completed}`,
+        action.payload,
+      ),
+    );
+    yield put(referalDetailSuccess(response.data));
+  } catch (error) {
+    yield put(referalDetailFailure(error.response));
+  }
+}
 
 export default function* rootSaga() {
   yield all([
@@ -699,7 +721,7 @@ export default function* rootSaga() {
     takeLatest(editWatchList, editWatchListApi),
     takeLatest(getWatchlistTable, getWatchlistTableApi),
     takeLatest(getSymbolList, getSymbolListApi),
-    takeLatest(getSearchSymbol,getSearchSymbolApi),
+    takeLatest(getSearchSymbol, getSearchSymbolApi),
     takeLatest(symboleAddedWatchList, symboleWatchListApi),
     takeLatest(deleteSymbol, deleteSymbolApi),
     takeLatest(addAlertWatchList, addAlertWatchListApi),
@@ -716,5 +738,6 @@ export default function* rootSaga() {
     takeLatest(DeactivateFeedback, DeactivateFeedbackApi),
     takeLatest(AccountActivation, AccountActivationApi),
     takeLatest(ActivationVerify, ActivationVerifyApi),
+    takeLatest(referalDetail, referalDetailApi),
   ]);
 }

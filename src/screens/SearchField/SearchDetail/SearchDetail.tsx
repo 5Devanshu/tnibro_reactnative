@@ -152,9 +152,12 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
   const HeaderCard = ({item}) => {
     return (
       <View>
+        <View style={{flexDirection:'row',flex:1,justifyContent:'space-between'}}>
         <Text allowFontScaling={false} style={styles.SymbolName}>
           {item?.symbol}
         </Text>
+        <Image style={{resizeMode:'contain',width:120}} source={IMAGES.Logotnibro}/>
+        </View>
         <View style={styles.BuysignalView}>
           <View style={{width: '60%'}}>
             <View style={styles.signalView}>
@@ -508,7 +511,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
               Value={[stockDetail?.previous_pattern]}
             />
             <ContentDetail Detail={'CURRENT CANDLESTICK\nPATTERN'} Value={[stockDetail?.pattern]} />
-            <ContentDetail Detail={'PRE-MARKET OPEN / %'} Value={[stockDetail?.open]} />
+            <ContentDetail Detail={'OPEN'} Value={[stockDetail?.open]} />
             <ContentDetail Detail={'HIGH'} Value={[stockDetail?.high]} />
             <ContentDetail Detail={'LOW'} Value={[stockDetail?.low]} />
             <ContentDetail Detail={'PREV CLOSE'} Value={[stockDetail?.previous_close]} />

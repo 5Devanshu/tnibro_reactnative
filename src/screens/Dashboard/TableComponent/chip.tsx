@@ -18,24 +18,18 @@ const HorizontalButtonGroup = ({Taabs, isAutoRefreshEnabled, handleToggle}) => {
       style={{marginTop: 10}}
       contentContainerStyle={styles.scrollContainer}
       showsHorizontalScrollIndicator={false}>
-      <View
-        style={{
-          alignSelf: 'flex-end',
-          flexDirection: 'column',
-          width: 80,
-        }}>
-        <View style={{position: 'absolute', top: -15}}>
-          <Text
-           allowFontScaling={false}
-            style={{
-              color: '#303030',
-              // fontFamily: FONTS.OpenSansRegular,
-              fontSize: 12,
-              width: 200,
-            }}>
-            1 Min {CONSTANT_TEXT.AUTO_REFRESH}
-          </Text>
-        </View>
+      <View style={{}}>
+        <Text
+          allowFontScaling={false}
+          style={{
+            color: '#303030',
+            // fontFamily: FONTS.OpenSansRegular,
+            fontSize: 12,
+            // width: 200,
+          }}>
+          1 Min {CONSTANT_TEXT.AUTO_REFRESH}
+        </Text>
+
         <SwitchToggle
           switchOn={isAutoRefreshEnabled}
           onPress={handleToggle}
@@ -57,37 +51,30 @@ const HorizontalButtonGroup = ({Taabs, isAutoRefreshEnabled, handleToggle}) => {
         />
       </View>
       {Taabs.map((Taabs, index) => (
-        <TouchableOpacity
-          key={index}
-          style={[
-            styles.button,
-            // selectedButtonColor === index && styles.selectedButton
-          ]}
-          onPress={() => handleButtonPress(index)}>
-          <Text
-           allowFontScaling={false}
-            style={[
-              styles.buttonText,
-              // selectedButtonColor === index && styles.selectedTxt
-            ]}>
-            {Taabs.text}
-          </Text>
-        </TouchableOpacity>
+        <View style={{justifyContent: 'flex-end', marginLeft: 20}}>
+          <TouchableOpacity
+            key={index}
+            style={[styles.button]}
+            onPress={() => handleButtonPress(index)}>
+            <Text allowFontScaling={false} style={[styles.buttonText]}>
+              {Taabs.text}
+            </Text>
+          </TouchableOpacity>
+        </View>
       ))}
     </ScrollView>
   );
 };
 
 const styles = StyleSheet.create({
-  scrollContainer: {
-    paddingHorizontal: 10,
-  },
+  scrollContainer: {},
   button: {
     backgroundColor: '#DFF1E5',
-    paddingHorizontal: 20,
-    paddingVertical: 10,
+    paddingHorizontal: 15,
+    paddingVertical: 7,
     borderRadius: 12,
-    marginRight: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   selectedButton: {
     backgroundColor: COLORS.PrimaryGreen, // Change background color for selected button

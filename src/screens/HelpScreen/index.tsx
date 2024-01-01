@@ -4,6 +4,7 @@ import styles from './styles';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import DeactivateModal from './DeactivateModal';
 import { CONSTANT_TEXT } from '../../Constants/enums/constantText';
+import MainComponent from '../../Components/MainComponent';
 
 interface HomeScreenProps {
   navigation: any;
@@ -93,6 +94,7 @@ e. Note that deactivating your account will result in the loss of access to Stoc
     </View>
   );
   return (
+    <MainComponent>
     <ScrollView style={styles.flex}>
       <View style={styles.safeArea}>
         <View style={styles.backbtnView}>
@@ -123,6 +125,7 @@ e. Note that deactivating your account will result in the loss of access to Stoc
         />
       ) : null}
     </ScrollView>
+    </MainComponent>
   );
 };
 

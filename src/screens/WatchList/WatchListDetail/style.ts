@@ -8,9 +8,8 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.SecondaryGreen,
   },
   keyboardAvoidingView: {
-    marginHorizontal: scaleWidth(30),
-    marginTop: scaleHeight(45),
-    // backgroundColor: COLORS.SecondaryGreen,
+    marginHorizontal: scaleWidth(20),
+    marginTop: Platform.OS === 'ios' ? 0 : scaleHeight(10),
     flex: 1,
   },
   button: {
@@ -18,13 +17,7 @@ const styles = StyleSheet.create({
     borderRadius: 22,
     paddingVertical: scaleHeight(8),
     paddingHorizontal: scaleWidth(10),
-    // marginBottom: 10,
     alignItems: 'center',
-    // shadowColor: '#000',
-    // shadowOffset: {width: 0, height: 2},
-    // shadowOpacity: 0.2,
-    // shadowRadius: 2,
-    // elevation: 3,
   },
   buttonText: {
     color: COLORS.White,
@@ -115,8 +108,8 @@ const styles = StyleSheet.create({
   },
 
   backbutton: {
-    height: scaleHeight(20),
-    width: scaleWidth(20),
+    height: scaleHeight(25),
+    width: scaleWidth(25),
   },
   txtWatchlist: {
     color: COLORS.Black,

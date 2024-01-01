@@ -9,4 +9,5 @@
             }
         }]
     </string>
+    <string name="onesignal_notification_accent_color">FF9800</string>
 </resources>

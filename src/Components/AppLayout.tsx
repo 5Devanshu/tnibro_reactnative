@@ -79,7 +79,9 @@ const AppLayout: React.FC<Props> = ({
     <SafeAreaView style={{flex: 1,backgroundColor: '#DFFFE8' }}>
       {/* <ImageBackground source={IMAGES.Tni_Back} resizeMode="cover" style={{flex: 1}}> */}
       <View style={styles.header}>
-        <TouchableWithoutFeedback onPress={onBackPress}>
+        <TouchableWithoutFeedback
+              hitSlop={styles.hitslop}
+              onPress={onBackPress}>
           <View style={styles.backContainer}>
             <Image
               alt=""
@@ -186,6 +188,12 @@ const styles = StyleSheet.create({
   backIcon: {
     width: 20,
     height: 20,
+  },
+  hitslop:{
+    top: 15,
+    bottom: 15,
+    left: 15,
+    right: 15,
   },
   backContainer: {
     // flex: 1,

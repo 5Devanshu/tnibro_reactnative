@@ -17,7 +17,7 @@ const styles = StyleSheet.create({
     right: 50,
   },
   backIconstyle: {
-    marginTop: Platform.OS === 'ios' ? 50 : 30,
+    marginTop: Platform.OS === 'ios' ? 0 : 10,
   },
   backIcon: {
     height: 30,

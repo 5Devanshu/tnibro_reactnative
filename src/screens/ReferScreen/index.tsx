@@ -21,6 +21,7 @@ import dynamicLinks, {FirebaseDynamicLinksTypes} from '@react-native-firebase/dy
 import {useDispatch, useSelector} from 'react-redux';
 import {referalDetail} from '../../apis/Onboarding/verifyEmailOtpSlice';
 import {useIsFocused} from '@react-navigation/native';
+import MainComponent from '../../Components/MainComponent';
 
 interface ReferScreenProps {
   navigation: any;
@@ -282,8 +283,9 @@ const ReferScreen: FC<ReferScreenProps> = ({navigation}) => {
     </View>
   );
   return (
-    <ImageBackground source={IMAGES.watcListBackground} style={styles.flex}>
-      <SafeAreaView style={styles.flex}>
+    <MainComponent>
+    <ImageBackground source={IMAGES.watcListBackground} >
+      {/* <SafeAreaView style={styles.flex}> */}
         <ScrollView>
           <View style={styles.container}>
             <TouchableOpacity
@@ -408,8 +410,9 @@ const ReferScreen: FC<ReferScreenProps> = ({navigation}) => {
             </View>
           </View> */}
         </ScrollView>
-      </SafeAreaView>
+      {/* </SafeAreaView> */}
     </ImageBackground>
+    </MainComponent>
   );
 };
 export default ReferScreen;

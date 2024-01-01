@@ -1349,7 +1349,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                 backgroundColor: '#F0F0F0',
                               },
                             ]}>
-                            <View style={{flexDirection: 'column'}}>
+                            <View style={{flexDirection: 'column',flex:1}}>
                               <View style={styles.tabheaderText}>
                                 <Text allowFontScaling={false} style={[styles.headertxt]}>
                                   {item.label}
@@ -1602,11 +1602,6 @@ const TableComponent: React.FC<TableComponentProps> = ({
                         const {y} = nativeEvent.contentOffset;
                         leftRef.current?.scrollTo({y, animated: false});
                       }}
-                      // onMomentumScrollEnd={event => {
-                      //   if (isCloseToBottom(event.nativeEvent)) {
-                      //     fetchData(currentPage + 1);
-                      //   }
-                      // }}
                     >
                       {isdashboardScreenerSuccess && isdashboardScreenerSuccess.length === 0 ? (
                         <View style={styles.nodataView}>

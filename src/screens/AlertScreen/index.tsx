@@ -26,6 +26,7 @@ import AlertModalPopup from './EditModal';
 import {ActivityIndicator} from 'react-native';
 import {CONSTANT_TEXT} from '../../Constants/enums/constantText';
 import styles from './style';
+import MainComponent from '../../Components/MainComponent';
 
 const AlertScreen = ({navigation}) => {
   const dispatch = useDispatch();
@@ -114,7 +115,9 @@ const AlertScreen = ({navigation}) => {
             <Image source={IMAGES.Back_Icon} style={styles.back_button} />
           </Pressable>
         </View>
-        <Text allowFontScaling={false} style={styles.header_text}>{CONSTANT_TEXT.ALERTS}</Text>
+        <Text allowFontScaling={false} style={styles.header_text}>
+          {CONSTANT_TEXT.ALERTS}
+        </Text>
       </>
     );
   };
@@ -145,18 +148,24 @@ const AlertScreen = ({navigation}) => {
                 onPress={() => {
                   handleEditAlert(item?.id, item?.price, item?.alert_type, item?.timeframe); ///working on this
                 }}>
-                <Text allowFontScaling={false} style={styles.Text_Edit}>EDIT</Text>
+                <Text allowFontScaling={false} style={styles.Text_Edit}>
+                  EDIT
+                </Text>
               </TouchableOpacity>
               <TouchableOpacity
                 onPress={() => {
                   handleDelete(item?.id);
                 }}>
-                <Text allowFontScaling={false} style={styles.Text_Delete}>DELETE</Text>
+                <Text allowFontScaling={false} style={styles.Text_Delete}>
+                  DELETE
+                </Text>
               </TouchableOpacity>
             </View>
           </View>
 
-          <Text allowFontScaling={false} style={styles.symbol_name}>{item?.symbol_id?.name}</Text>
+          <Text allowFontScaling={false} style={styles.symbol_name}>
+            {item?.symbol_id?.name}
+          </Text>
           <View style={styles.AlertPrice_container}>
             <View
               style={[
@@ -165,7 +174,9 @@ const AlertScreen = ({navigation}) => {
                   borderColor: item?.alert_active === true ? COLORS.PrimaryGreen : '#f35a4d',
                 },
               ]}>
-              <Text allowFontScaling={false} style={styles.alertPrice}>Alert Price</Text>
+              <Text allowFontScaling={false} style={styles.alertPrice}>
+                Alert Price
+              </Text>
               <Text allowFontScaling={false} style={styles.txt_Price}>
                 {/* {item?.price ? item?.price : '-'} */}
                 {formatAlertPrice(item.alert_type, item.price, item.alert_active)}
@@ -179,8 +190,12 @@ const AlertScreen = ({navigation}) => {
                   borderColor: item?.alert_active === true ? COLORS.PrimaryGreen : '#f35a4d',
                 },
               ]}>
-              <Text allowFontScaling={false} style={styles.alertPrice}>Alert Type</Text>
-              <Text allowFontScaling={false} style={styles.txt_Price}>{item?.alert_type ? item?.alert_type : '-'}</Text>
+              <Text allowFontScaling={false} style={styles.alertPrice}>
+                Alert Type
+              </Text>
+              <Text allowFontScaling={false} style={styles.txt_Price}>
+                {item?.alert_type ? item?.alert_type : '-'}
+              </Text>
             </View>
             <View
               style={[
@@ -189,16 +204,25 @@ const AlertScreen = ({navigation}) => {
                   borderColor: item?.alert_active === true ? COLORS.PrimaryGreen : '#f35a4d',
                 },
               ]}>
-              <Text allowFontScaling={false} style={styles.alertPrice}>Timeframe</Text>
-              <Text allowFontScaling={false} style={styles.txt_Price}>{item?.timeframe ? item?.timeframe : '-'}</Text>
+              <Text allowFontScaling={false} style={styles.alertPrice}>
+                Timeframe
+              </Text>
+              <Text allowFontScaling={false} style={styles.txt_Price}>
+                {item?.timeframe ? item?.timeframe : '-'}
+              </Text>
             </View>
           </View>
           <Text allowFontScaling={false} style={styles.text_AlertSet}>
-            Alert Set On: <Text allowFontScaling={false} style={styles.text_alertTime}>{item?.set_alert_time}</Text>
+            Alert Set On:{' '}
+            <Text allowFontScaling={false} style={styles.text_alertTime}>
+              {item?.set_alert_time}
+            </Text>
           </Text>
           <Text allowFontScaling={false} style={styles.text_AlertSet}>
             Alert Triggered On:
-            <Text allowFontScaling={false} style={styles.text_alertTime}> {item?.triggered_alert_time}</Text>
+            <Text allowFontScaling={false} style={styles.text_alertTime}>
+              {item?.triggered_alert_time}
+            </Text>
           </Text>
         </View>
       </>
@@ -223,7 +247,9 @@ const AlertScreen = ({navigation}) => {
     return (
       <View style={styles.flex}>
         <View style={styles.emptyView}>
-          <Text allowFontScaling={false} style={{color: COLORS.Black}}>{CONSTANT_TEXT.NO_ALERT}</Text>
+          <Text allowFontScaling={false} style={{color: COLORS.Black}}>
+            {CONSTANT_TEXT.NO_ALERT}
+          </Text>
         </View>
       </View>
     );
@@ -232,45 +258,47 @@ const AlertScreen = ({navigation}) => {
     return <View style={styles.flex}>{moreLoading && <ActivityIndicator />}</View>;
   };
   return (
-    <SafeAreaView style={styles.container}>
-      <StatusBar backgroundColor="white" barStyle="dark-content" />
-      {isLoading ? (
-        <View style={styles.loader_Container}>
-          <ActivityIndicator size={CONSTANT_TEXT.LARGE} color="blue" />
-        </View>
-      ) : (
-        <View style={styles.list_Container}>
-          <FlatList
-            showsHorizontalScrollIndicator={false}
-            data={alertData}
-            keyExtractor={item => item.id}
-            ListHeaderComponent={<Header />}
-            renderItem={({item}) => <AlertCart item={item} />}
-            ListFooterComponent={renderFooter}
-            ListEmptyComponent={renderEmpty}
-            onEndReachedThreshold={0.2}
-            onEndReached={fetchMoreData}
-            // refreshControl={
-            //   <RefreshControl
-            //     refreshing={refreshing}
-            //     onRefresh={onRefresh}
-            //     tintColor="#000"
-            //     colors={['#000']}
-            //   />
-            // }
-          />
-        </View>
-      )}
-      <AlertModalPopup
-        isVisible={modalVisible}
-        onClose={closeEditModal}
-        alertId={alertId}
-        alertPrice={alertPrice}
-        defaultalertType={alertType}
-        defaulTimeframe={defaulTimeframe}
-        setAlertData={setAlertData}
-      />
-    </SafeAreaView>
+    <MainComponent>
+      <SafeAreaView style={styles.container}>
+        <StatusBar backgroundColor="#DFFFE8" barStyle="dark-content" />
+        {isLoading ? (
+          <View style={styles.loader_Container}>
+            <ActivityIndicator size={CONSTANT_TEXT.LARGE} color="blue" />
+          </View>
+        ) : (
+          <View style={styles.list_Container}>
+            <FlatList
+              showsHorizontalScrollIndicator={false}
+              data={alertData}
+              keyExtractor={item => item.id}
+              ListHeaderComponent={<Header />}
+              renderItem={({item}) => <AlertCart item={item} />}
+              ListFooterComponent={renderFooter}
+              ListEmptyComponent={renderEmpty}
+              onEndReachedThreshold={0.2}
+              onEndReached={fetchMoreData}
+              // refreshControl={
+              //   <RefreshControl
+              //     refreshing={refreshing}
+              //     onRefresh={onRefresh}
+              //     tintColor="#000"
+              //     colors={['#000']}
+              //   />
+              // }
+            />
+          </View>
+        )}
+        <AlertModalPopup
+          isVisible={modalVisible}
+          onClose={closeEditModal}
+          alertId={alertId}
+          alertPrice={alertPrice}
+          defaultalertType={alertType}
+          defaulTimeframe={defaulTimeframe}
+          setAlertData={setAlertData}
+        />
+      </SafeAreaView>
+    </MainComponent>
   );
 };
 export default AlertScreen;

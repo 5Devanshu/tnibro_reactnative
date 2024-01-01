@@ -7,6 +7,7 @@ import {countriesData} from '../constants';
 import IMAGES from '../Constants/enums/ImagesEnum';
 import OneSignal from 'react-native-onesignal';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import MainComponent from '../Components/MainComponent';
 
 export default function SelectCountry({navigation}) {
   const [selectedCountry, setSelectedCountry] = useState(null);
@@ -60,17 +61,19 @@ export default function SelectCountry({navigation}) {
   }, []);
 
   return (
-    <View style={{flex: 1, paddingHorizontal: 20, backgroundColor: '#fff'}}>
-      <ImageBackground
-        source={IMAGES.Splash_Back}
-        resizeMode="contain"
-        style={[styles.container, {marginTop: Platform.OS === 'ios' ? 40 : 0}]}>
-        <View>
-          <Image source={IMAGES.Logotnibro_New} style={styles.image1} />
-        </View>
-        <Dropdown data={countriesData} onSelect={handleCountrySelect} />
-      </ImageBackground>
-    </View>
+    <MainComponent bgColor="#fff">
+      <View style={{flex: 1, paddingHorizontal: 20, backgroundColor: '#fff'}}>
+        <ImageBackground
+          source={IMAGES.Splash_Back}
+          resizeMode="contain"
+          style={[styles.container, {marginTop: Platform.OS === 'ios' ? 40 : 0}]}>
+          <View>
+            <Image source={IMAGES.Logotnibro_New} style={styles.image1} />
+          </View>
+          <Dropdown data={countriesData} onSelect={handleCountrySelect} />
+        </ImageBackground>
+      </View>
+    </MainComponent>
   );
 }
 

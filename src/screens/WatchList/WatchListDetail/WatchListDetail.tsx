@@ -27,6 +27,7 @@ import {useIsFocused} from '@react-navigation/native';
 import {scaleHeight} from '../../../Constants/enums/Dimensions';
 import {COLORS} from '../../../Constants/enums/colorsEnum';
 import Toast from 'react-native-toast-message';
+import MainComponent from '../../../Components/MainComponent';
 
 interface WatchListProps {
   navigation: any;
@@ -332,8 +333,9 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
     );
   };
   return (
+    <MainComponent>
     <View style={styles.scrollView}>
-      <StatusBar backgroundColor="white" barStyle="dark-content" />
+      {/* <StatusBar backgroundColor="#DFFFE8" barStyle="dark-content" /> */}
       {isloader ? (
         <View style={{flex: 1, alignItems: 'center', justifyContent: 'center'}}>
           <ActivityIndicator size={CONSTANT_TEXT.LARGE} color="blue" />
@@ -387,6 +389,7 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
         alerStatus={alerStatus}
       />
     </View>
+    </MainComponent>
   );
 };
 export default CreateWatchListScreen;

@@ -29,6 +29,7 @@ import IMAGES from '../Constants/enums/ImagesEnum';
 import DeviceInfo from 'react-native-device-info';
 import moment from 'moment';
 import Toast from 'react-native-toast-message';
+import {COLORS} from '../Constants/enums/colorsEnum';
 
 const alertTypes = [
   {label: 'Buy Alert', value: '1'},
@@ -45,6 +46,7 @@ const PurchaseAlert = (props: any) => {
     onChangeAlertType,
     symbol,
     authenticationData,
+    isSetAlertError,
   } = props;
   const {isAlertLoading} = authenticationData;
 
@@ -81,7 +83,9 @@ const PurchaseAlert = (props: any) => {
       {({handleSubmit, setFieldValue, values, errors, touched, isSubmitting}) => (
         <View>
           <View style={styles.input}>
-            <Text allowFontScaling={false} style={styles.tabLabel}>Set Price alert for {symbol}</Text>
+            <Text allowFontScaling={false} style={styles.tabLabel}>
+              Set Price alert for {symbol}
+            </Text>
             <DropdownComponent
               title="Select Alert Type"
               data={alertTypes}
@@ -103,7 +107,9 @@ const PurchaseAlert = (props: any) => {
                 setFieldValue('time_frame', value.value);
               }}
             />
-            <Text allowFontScaling={false} style={{color: 'red'}}>{errors.time_frame}</Text>
+            <Text allowFontScaling={false} style={{color: 'red'}}>
+              {errors.time_frame}
+            </Text>
           </View>
           <View style={styles.formAction}>
             {isAlertLoading ? (
@@ -113,9 +119,14 @@ const PurchaseAlert = (props: any) => {
             ) : (
               <TouchableOpacity onPress={handleSubmit}>
                 <View style={styles.btn}>
-                  <Text allowFontScaling={false} style={styles.btnText}>Set Alert</Text>
+                  <Text allowFontScaling={false} style={styles.btnText}>
+                    Set Alert
+                  </Text>
                 </View>
               </TouchableOpacity>
+            )}
+            {isSetAlertError && (
+              <Text style={{color: COLORS.red, marginTop: 5}}>{isSetAlertError?.response}</Text>
             )}
           </View>
         </View>
@@ -133,6 +144,7 @@ const ValueAlert = (props: any) => {
     onChangeAlertType,
     symbol,
     authenticationData,
+    isSetAlertError,
   } = props;
   const {isAlertLoading} = authenticationData;
 
@@ -158,7 +170,9 @@ const ValueAlert = (props: any) => {
       {({handleSubmit, setFieldValue, values, errors}) => (
         <View>
           <View style={styles.input}>
-            <Text allowFontScaling={false} style={styles.tabLabel}>Set Price alert for {symbol}</Text>
+            <Text allowFontScaling={false} style={styles.tabLabel}>
+              Set Price alert for {symbol}
+            </Text>
             <DropdownComponent
               title="Select Alert Type"
               data={alertTypes}
@@ -172,7 +186,9 @@ const ValueAlert = (props: any) => {
           </View>
           {selectedAlertType === 'Price Alert' || defaultData?.alert_type === 'Price Alert' ? (
             <View style={styles.input}>
-              <Text allowFontScaling={false} style={styles.inputLabel}>Enter the price for which you want to set alert</Text>
+              <Text allowFontScaling={false} style={styles.inputLabel}>
+                Enter the price for which you want to set alert
+              </Text>
               <FormInput
                 autoCapitalize="none"
                 autoCorrect={false}
@@ -188,7 +204,9 @@ const ValueAlert = (props: any) => {
                 value={values.price}
                 maxLength={10}
               />
-              <Text allowFontScaling={false} style={{color: 'red'}}>{errors?.price}</Text>
+              <Text allowFontScaling={false} style={{color: 'red'}}>
+                {errors?.price}
+              </Text>
             </View>
           ) : null}
           <View style={styles.formAction}>
@@ -199,9 +217,14 @@ const ValueAlert = (props: any) => {
             ) : (
               <TouchableOpacity onPress={handleSubmit}>
                 <View style={styles.btn}>
-                  <Text allowFontScaling={false} style={styles.btnText}>Set Alert</Text>
+                  <Text allowFontScaling={false} style={styles.btnText}>
+                    Set Alert
+                  </Text>
                 </View>
               </TouchableOpacity>
+            )}
+            {isSetAlertError && (
+              <Text style={{color: COLORS.red, marginTop: 5}}>{isSetAlertError?.response}</Text>
             )}
           </View>
         </View>
@@ -243,18 +266,18 @@ const PriceAlert = (props: any) => {
       getDeviceType: DeviceType,
     });
   };
-  useEffect(() => {
-    if (isSetAlertError) {
-      Toast.show({
-        position: 'top',
-        type: 'error',
-        text1: 'Alert Msg',
-        text2: isSetAlertError?.response,
-        autoHide: true,
-        visibilityTime: 4000,
-      });
-    }
-  }, [isSetAlertError]);
+  // useEffect(() => {
+  //   if (isSetAlertError) {
+  //     Toast.show({
+  //       position: 'top',
+  //       type: 'error',
+  //       text1: 'Alert Msg',
+  //       text2: isSetAlertError?.response,
+  //       autoHide: true,
+  //       visibilityTime: 4000,
+  //     });
+  //   }
+  // }, [isSetAlertError]);
   useEffect(() => {
     getDeviceInfo();
   }, []);
@@ -351,6 +374,7 @@ const PriceAlert = (props: any) => {
                   }}
                   symbol={symbol}
                   authenticationData={authenticationData}
+                  isSetAlertError={isSetAlertError}
                 />
               ) : (
                 <ValueAlert
@@ -363,6 +387,7 @@ const PriceAlert = (props: any) => {
                   }}
                   symbol={symbol}
                   authenticationData={authenticationData}
+                  isSetAlertError={isSetAlertError}
                 />
               )}
             </View>

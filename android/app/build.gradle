@@ -92,15 +92,15 @@ android {
     ndkVersion rootProject.ext.ndkVersion
 
     // compileSdkVersion rootProject.ext.compileSdkVersion
-     compileSdkVersion 33
+    compileSdkVersion 33
     namespace "com.tnibro"
     defaultConfig {
         applicationId "com.tnibro"
         minSdkVersion rootProject.ext.minSdkVersion
         // targetSdkVersion rootProject.ext.targetSdkVersion
         targetSdkVersion 33
-        versionCode 9
-        versionName "1.0.9"
+        versionCode 10
+        versionName "2.0.0"
     }
 
     splits {

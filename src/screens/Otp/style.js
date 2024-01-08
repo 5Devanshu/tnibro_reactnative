@@ -76,6 +76,7 @@ const styles = StyleSheet.create({
         backgroundColor: 'green',
         borderColor: 'green',
         marginBottom: 10,
+        marginTop:10
     },
     btnText: {
         fontSize: 18,
@@ -89,6 +90,7 @@ const styles = StyleSheet.create({
         textAlign: 'center',
         textTransform: 'capitalize',
         fontFamily: 'Montreal-Light',
+        fontSize:14
     },
     registerLbl: {
         color: '#0057ff',

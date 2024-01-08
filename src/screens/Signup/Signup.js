@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from 'react';
-import {signUp} from '../../apis/Onboarding/authenticationSlice';
+import {signUp, loginReset} from '../../apis/Onboarding/authenticationSlice';
 import {Formik} from 'formik';
 import * as Yup from 'yup';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -34,10 +34,10 @@ const indianUser = {
 
 let signupTimeout = null;
 
-export default function Login({navigation,route}) {
+export default function Login({navigation, route}) {
   const {height} = Dimensions.get('window');
-  const { referred_by, } = route?.params;
-  
+  const {referred_by} = route?.params;
+
   const authenticationData = useSelector(state => state.authentication);
   const {countrySelected, isSignupSuccess, loader, isSignupError, isAccessToken} =
     authenticationData;
@@ -45,7 +45,7 @@ export default function Login({navigation,route}) {
   const [isPasswordHidden, setPasswordHidden] = useState(true);
   const [errorMessage, setErrorMessage] = useState('');
   const [isTncChecked, setIsTncChecked] = useState(false);
-  const [isSendMsg, setIsSendMsg] = useState(false)
+  const [isSendMsg, setIsSendMsg] = useState(false);
 
   const handleOptionClick = () => {
     setPasswordHidden(!isPasswordHidden);
@@ -137,6 +137,10 @@ export default function Login({navigation,route}) {
       setErrorMessage('Please accept the terms & conditions');
     }
   };
+  const goBack = () => {
+    dispatch(loginReset());
+    navigation.navigate('Login');
+  };
 
   return (
     <KeyboardAvoidingView
@@ -153,7 +157,9 @@ export default function Login({navigation,route}) {
             <View style={styles.header}>
               <Image source={IMAGES.Logotnibro_New} style={styles.image1} />
             </View>
-            <Text allowFontScaling={false} style={styles.selectBtnTxt}>{CONSTANT_TEXT.REGISTER}</Text>
+            <Text allowFontScaling={false} style={styles.selectBtnTxt}>
+              {CONSTANT_TEXT.REGISTER}
+            </Text>
             <Formik
               initialValues={getInitialValuesSet()}
               onSubmit={handleSignup}
@@ -166,17 +172,22 @@ export default function Login({navigation,route}) {
                         autoCapitalize="none"
                         autoCorrect={false}
                         keyboardType="number-pad"
+                        maxLength={10} // Set the maximum length to 10 characters
                         onChangeText={handleChange('phoneno')}
                         placeholder="Mobile No."
                         placeholderTextColor="#6b7280"
                         style={styles.inputControl}
                         value={values.phoneno}
                       />
-                      <Text allowFontScaling={false} style={{color: 'red'}}>{touched.phoneno && errors.phoneno}</Text>
+                      <Text allowFontScaling={false} style={{color: 'red'}}>
+                        {touched.phoneno && errors.phoneno}
+                      </Text>
                     </>
                   ) : (
                     <>
-                      <Text allowFontScaling={false} style={styles.inputLabel}>{CONSTANT_TEXT.EMAIL_USERNAME}</Text>
+                      <Text allowFontScaling={false} style={styles.inputLabel}>
+                        {CONSTANT_TEXT.EMAIL_USERNAME}
+                      </Text>
                       <FormInput
                         autoCapitalize="none"
                         autoCorrect={false}
@@ -187,12 +198,16 @@ export default function Login({navigation,route}) {
                         style={styles.inputControl}
                         value={values.email}
                       />
-                      <Text allowFontScaling={false} style={{color: 'red'}}>{touched.email && errors.email}</Text>
+                      <Text allowFontScaling={false} style={{color: 'red'}}>
+                        {touched.email && errors.email}
+                      </Text>
                     </>
                   )}
                   {countrySelected !== 'India' ? (
                     <>
-                      <Text allowFontScaling={false} style={styles.inputLabel}>{CONSTANT_TEXT.PASSWORD}</Text>
+                      <Text allowFontScaling={false} style={styles.inputLabel}>
+                        {CONSTANT_TEXT.PASSWORD}
+                      </Text>
                       <FormInput
                         autoCorrect={false}
                         onChangeText={handleChange('password')}
@@ -204,7 +219,9 @@ export default function Login({navigation,route}) {
                         optionIcon={require('../../assets/eye.png')}
                         onOptionClick={handleOptionClick}
                       />
-                      <Text allowFontScaling={false} style={{color: 'red'}}>{touched.password && errors.password}</Text>
+                      <Text allowFontScaling={false} style={{color: 'red'}}>
+                        {touched.password && errors.password}
+                      </Text>
                     </>
                   ) : null}
                   <View style={styles.tncWrapper}>
@@ -240,7 +257,9 @@ export default function Login({navigation,route}) {
                     </View>
                   ) : null} */}
                   {isSignupError || errorMessage ? (
-                    <Text allowFontScaling={false} style={styles.danger}>{isSignupError || errorMessage}</Text>
+                    <Text allowFontScaling={false} style={styles.danger}>
+                      {isSignupError || errorMessage}
+                    </Text>
                   ) : null}
                   <View style={styles.formAction}>
                     {loader ? (
@@ -250,19 +269,19 @@ export default function Login({navigation,route}) {
                     ) : (
                       <TouchableOpacity onPress={handleSubmit}>
                         <View style={styles.btn}>
-                          <Text allowFontScaling={false} style={styles.btnText}>{CONSTANT_TEXT.SIGN_UP}</Text>
+                          <Text allowFontScaling={false} style={styles.btnText}>
+                            {CONSTANT_TEXT.SIGN_UP}
+                          </Text>
                         </View>
                       </TouchableOpacity>
                     )}
                   </View>
-                  <TouchableOpacity
-                    onPress={() => {
-                      navigation.navigate('Login');
-                    }}
-                    style={{marginTop: 'auto'}}>
+                  <TouchableOpacity onPress={goBack} style={{marginTop: 'auto'}}>
                     <Text allowFontScaling={false} style={styles.formFooter}>
                       {CONSTANT_TEXT.ALREADY_HAVE_ACCOUNT}
-                      <Text allowFontScaling={false} style={{textDecorationLine: 'underline', color: 'green'}}>
+                      <Text
+                        allowFontScaling={false}
+                        style={{textDecorationLine: 'underline', color: 'green'}}>
                         {CONSTANT_TEXT.SIGN_IN_HERE}
                       </Text>
                     </Text>

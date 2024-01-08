@@ -86,19 +86,19 @@ export default function Login({navigation,route}) {
     }
   }, [isaccountActivateSuccess]);
 
-  useEffect(() => {
-    if (isLoginError === 'User is deactivated') {
-      Toast.show({
-        type: 'error',
-        text1: isLoginError,
-        // text2: 'hello second',
-        autoHide: true,
-        visibilityTime: 4000,
-      });
-      //User is deactivated
-      setVisibleModal(true);
-    }
-  }, [isLoginError]);
+  // useEffect(() => {
+  //   if (isLoginError === 'User is deactivated') {
+  //     Toast.show({
+  //       type: 'error',
+  //       text1: isLoginError,
+  //       // text2: 'hello second',
+  //       autoHide: true,
+  //       visibilityTime: 4000,
+  //     });
+  //     //User is deactivated
+  //     setVisibleModal(true);
+  //   }
+  // }, [isLoginError]);
 
 
   const handleSession = async () => {
@@ -296,6 +296,7 @@ export default function Login({navigation,route}) {
                           autoCapitalize="none"
                           autoCorrect={false}
                           keyboardType="number-pad"
+                          maxLength={10} 
                           onChangeText={handleChange('phone')}
                           placeholder="Mobile"
                           placeholderTextColor="#6b7280"

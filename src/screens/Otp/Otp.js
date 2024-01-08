@@ -14,7 +14,12 @@ import {
 
 import OTPInputView from '@twotalltotems/react-native-otp-input';
 import {useDispatch, useSelector} from 'react-redux';
-import {loginReset, loginWithPhone, uploadFcmToken, verifyOtp} from '../../apis/Onboarding/authenticationSlice';
+import {
+  loginReset,
+  loginWithPhone,
+  uploadFcmToken,
+  verifyOtp,
+} from '../../apis/Onboarding/authenticationSlice';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import styles from './style';
 import {CONSTANT_TEXT} from '../../Constants/enums/constantText';
@@ -30,7 +35,7 @@ export default function Otp({navigation, route}) {
   const authenticationData = useSelector(state => state.authentication);
   const {
     isSignupSuccess,
-    signupData,
+    // signupData,
     isOtpVerifyError,
     isAccessToken,
     loader,
@@ -67,12 +72,12 @@ export default function Otp({navigation, route}) {
             referred_by: referred_by,
           }),
         );
-      } else if (isSignupSuccess?.Detail) {
+      } else if (isSignupSuccess?.Details) {
         dispatch(
           verifyOtp({
             session_id: isSignupSuccess?.Details,
             otp: otpCode,
-            phoneno: `91${signupData?.phoneno}`,
+            phoneno: `${isSignupSuccess?.phone}`,
             country: countrySelected,
             referred_by: referred_by,
           }),
@@ -106,7 +111,7 @@ export default function Otp({navigation, route}) {
     await removeLocalStorage();
     dispatch(loginActivation());
     dispatch(loginReset());
-    navigation.push('Splash',{navigation:navigation}); //Splash  SelectCountry
+    navigation.push('Splash', {navigation: navigation}); //Splash  SelectCountry
   };
 
   useEffect(() => {
@@ -135,12 +140,15 @@ export default function Otp({navigation, route}) {
   };
 
   const onGoBack = () => {
+    dispatch(loginReset());
     navigation.goBack();
   };
 
   const handleResend = values => {
     let requestBody = {
-      phone: isLoginWithPhoneSuccess?.phone || usedPhone,
+      phoneno: isLoginWithPhoneSuccess?.phone || usedPhone,
+      country: countrySelected,
+      referred_by: referred_by,
     };
     dispatch(loginWithPhone(requestBody));
   };
@@ -158,7 +166,7 @@ export default function Otp({navigation, route}) {
     getDeviceInfo();
   }, []);
   useEffect(() => {
-    if (isOtpVerifySuccess) {     
+    if (isOtpVerifySuccess) {
       AsyncStorage.getItem('oneSignal_userId').then(oneSignal_userId => {
         dispatch(
           uploadFcmToken({
@@ -190,14 +198,15 @@ export default function Otp({navigation, route}) {
           </View>
           <View style={{bottom: 30}}>
             <View style={styles.container}>
-              <Text allowFontScaling={false} style={styles.selectBtnTxt}>{CONSTANT_TEXT.VERIFY_OTP}</Text>
+              <Text allowFontScaling={false} style={styles.selectBtnTxt}>
+                {CONSTANT_TEXT.VERIFY_OTP}
+              </Text>
               <View style={styles.forgotDes}>
                 <Text allowFontScaling={false} style={[styles.forgotDesLbl, {marginTop: 20}]}>
                   {CONSTANT_TEXT.PLEASE_ENTER_CODE}
                 </Text>
                 <Text allowFontScaling={false} style={styles.forgotDesLbl}>
-                  {' '}
-                  {isLoginWithPhoneSuccess?.phone || signupData?.phoneno}
+                  {isLoginWithPhoneSuccess?.phone || isSignupSuccess?.phone}
                   {isphoneno}
                 </Text>
               </View>
@@ -210,19 +219,21 @@ export default function Otp({navigation, route}) {
                   codeInputHighlightStyle={styles.underlineStyleHighLighted}
                   onCodeFilled={handleCodeFill}
                 />
-                <View style={{height: 50}}>
-                  {errorMessage || isOtpVerifyError || isactivationVerifyError ? (
+                {errorMessage || isOtpVerifyError || isactivationVerifyError ? (
+                  <View style={{justifyContent: 'center'}}>
                     <Text allowFontScaling={false} style={styles.danger}>
                       {errorMessage || isOtpVerifyError || isactivationVerifyError?.data?.response}
                     </Text>
-                  ) : null}
-                </View>
+                  </View>
+                ) : null}
                 <TouchableOpacity onPress={handleVerifyOtp}>
                   <View style={styles.btn}>
                     {loader ? (
                       <ActivityIndicator size="small" color="#fff" />
                     ) : (
-                      <Text allowFontScaling={false} style={styles.btnText}>{CONSTANT_TEXT.VERIFY}</Text>
+                      <Text allowFontScaling={false} style={styles.btnText}>
+                        {CONSTANT_TEXT.VERIFY}
+                      </Text>
                     )}
                   </View>
                 </TouchableOpacity>
@@ -230,12 +241,17 @@ export default function Otp({navigation, route}) {
                   style={{
                     flexDirection: 'row-reverse',
                     gap: 100,
+                    marginTop: 10,
                   }}>
                   <Pressable onPress={handleResend}>
-                    <Text allowFontScaling={false} style={styles.registerLbl}>{CONSTANT_TEXT.RESEND_OTP}</Text>
+                    <Text allowFontScaling={false} style={styles.registerLbl}>
+                      {CONSTANT_TEXT.RESEND_OTP}
+                    </Text>
                   </Pressable>
                   <Pressable onPress={onGoBack}>
-                    <Text allowFontScaling={false} style={styles.registerLbl}>{CONSTANT_TEXT.GO_BACK}</Text>
+                    <Text allowFontScaling={false} style={styles.registerLbl}>
+                      {CONSTANT_TEXT.GO_BACK}
+                    </Text>
                   </Pressable>
                 </View>
               </View>

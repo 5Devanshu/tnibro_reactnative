@@ -14,6 +14,8 @@ import com.facebook.react.ReactActivity;
 import com.facebook.react.ReactActivityDelegate;
 import com.facebook.react.defaults.DefaultNewArchitectureEntryPoint;
 import com.facebook.react.defaults.DefaultReactActivityDelegate;
+import com.facebook.FacebookSdk;
+import com.facebook.appevents.AppEventsLogger;
 
 public class MainActivity extends ReactActivity {
 
@@ -62,4 +64,11 @@ public class MainActivity extends ReactActivity {
         DefaultNewArchitectureEntryPoint.getConcurrentReactEnabled() // concurrentRootEnabled
         );
   }
+  /**
+  * This function assumes logger is an instance of AppEventsLogger and has been
+  * created using AppEventsLogger.newLogger() call.
+  */
+  // public void logSentFriendRequestEvent () {
+  //   logger.logEvent("sentFriendRequest");
+  //  }
 }

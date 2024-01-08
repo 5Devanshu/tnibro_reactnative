@@ -10,4 +10,6 @@
         }]
     </string>
     <string name="onesignal_notification_accent_color">FF9800</string>
+    <string name="facebook_app_id">730672305793212</string>
+    <string name="facebook_client_token">7e0b06e7a626ee97273cbb62e52babc6</string>
 </resources>

@@ -4,8 +4,21 @@ import {COLORS} from '../../../Constants/enums/colorsEnum';
 import {View, ScrollView, TouchableOpacity, Text, StyleSheet} from 'react-native';
 import {CONSTANT_TEXT} from '../../../Constants/enums/constantText';
 import SwitchToggle from 'react-native-switch-toggle';
+interface Tab {
+  text: string;
+  onPress: () => void;
+}
+interface HorizontalButtonGroupProps {
+  Taabs: Tab[];
+  isAutoRefreshEnabled: boolean;
+  handleToggle: () => void;
+}
 
-const HorizontalButtonGroup = ({Taabs, isAutoRefreshEnabled, handleToggle}) => {
+const HorizontalButtonGroup: React.FC<HorizontalButtonGroupProps> = ({
+  Taabs,
+  isAutoRefreshEnabled,
+  handleToggle,
+}) => {
   const [selectedButtonColor, setSelectedButtonColor] = useState(null);
 
   const handleButtonPress = index => {
@@ -27,7 +40,7 @@ const HorizontalButtonGroup = ({Taabs, isAutoRefreshEnabled, handleToggle}) => {
             fontSize: 12,
             // width: 200,
           }}>
-          1 Min {CONSTANT_TEXT.AUTO_REFRESH}
+          15 Min {CONSTANT_TEXT.AUTO_REFRESH}
         </Text>
 
         <SwitchToggle

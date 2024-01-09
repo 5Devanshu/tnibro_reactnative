@@ -54,6 +54,10 @@ interface DropdownItem {
   label1: string;
   value: string;
 }
+interface Tab {
+  text: string;
+  onPress: () => void;
+}
 const Dashboard: React.FC<any> = (props: any) => {
   const authenticationData = useSelector((state: any) => state.authentication);
   const dashboardTabData = useSelector((state: any) => state.dashboardTabData);
@@ -185,10 +189,11 @@ const Dashboard: React.FC<any> = (props: any) => {
     props?.navigation.navigate('OptionScreen');
   };
 
-  const Taabs = [
+  const Taabs: Tab[] = [
+    // {}
     // {text: 'Options', onPress: handleButton3Press}, //
-    {text: 'Top Gainer', onPress: handleButton1Press},
-    {text: 'Top savers', onPress: handleButton2Press},
+    // {text: 'Top Gainer', onPress: handleButton1Press},
+    // {text: 'Top savers', onPress: handleButton2Press},
   ];
   const getDeviceInfo = async () => {
     const UniqueId = await DeviceInfo.getUniqueId();
@@ -263,7 +268,7 @@ const Dashboard: React.FC<any> = (props: any) => {
           sector: selectData.sector,
         };
         dispatch(getDashboardTabData(payload));
-      }, 60000);
+      }, 900000);
       return () => clearInterval(interval);
     }
   }, [isAutoRefreshEnabled, selectData]);

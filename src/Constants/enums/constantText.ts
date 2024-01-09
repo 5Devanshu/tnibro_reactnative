@@ -57,6 +57,8 @@ export enum CONSTANT_TEXT {
   NO = 'No',
   YES = 'Yes',
   ACTIVATE = 'Activate',
-  YOU_HAVE_NO_LONGER = 'You will no longer have access to the StockYaari app without Activation.',
+  YOU_HAVE_NO_LONGER = 'You will no longer have access to the StockYaari app.',
   BACK_TESING_DEC = 'You can do backtesting of this stock by selecting date. It will show you the previous recommendation of this app. It will help you to build trust on recommendations.',
+  DEACTIVATE_TITLE = 'Your account has been deactivated. We appreciate your time with us and hope to welcome you back soon. To access your account again, simply log in using your user ID and password. If you have any questions or need assistance, feel free to contact our support team.',
+  DELETE_TITLE = 'Your account has been deleted. We appreciate your time with us and hope to welcome you back soon. If you have any questions or need assistance, feel free to contact our support team.',
 }

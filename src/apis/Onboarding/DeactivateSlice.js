@@ -10,6 +10,9 @@ const initialState = {
   isloader: false,
   isdeactivatefeedbackSuccess: '',
   isdeactivatefeedbackError: '',
+  isloading: false,
+  isaccountDeletionSuccess: '',
+  isaccountDeletionError: '',
 };
 
 const DeactivateSlice = createSlice({
@@ -69,6 +72,22 @@ const DeactivateSlice = createSlice({
       state.isdeactivatefeedbackSuccess = '';
       state.isdeactivatefeedbackError = action.payload;
     },
+    ///Account Delete
+    AccountDelete(state, action) {
+      state.isloading = true;
+      state.isaccountDeletionSuccess = '';
+      state.isaccountDeletionError = '';
+    },
+    AccountDeleteSuccess(state, action) {
+      state.isloading = false;
+      state.isaccountDeletionSuccess = action.payload;
+      state.isaccountDeletionError = '';
+    },
+    AccountDeleteFailure(state, action) {
+      state.isloading = false;
+      state.isaccountDeletionSuccess = '';
+      state.isaccountDeletionError = action.payload;
+    },
   },
 });
 
@@ -83,6 +102,9 @@ export const {
   DeactivateFeedback,
   DeactivateFeedbackSuccess,
   DeactivateFeedbackFailure,
+  AccountDelete,
+  AccountDeleteSuccess,
+  AccountDeleteFailure,
 } = DeactivateSlice.actions;
 
 export default DeactivateSlice.reducer;

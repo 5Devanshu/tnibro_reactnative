@@ -1,10 +1,13 @@
-import React, {FC, useState} from 'react';
+import React, {FC, useEffect, useState} from 'react';
 import {View, Text, ScrollView, TouchableOpacity, Image, FlatList} from 'react-native';
 import styles from './styles';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import DeactivateModal from './DeactivateModal';
-import { CONSTANT_TEXT } from '../../Constants/enums/constantText';
+import {CONSTANT_TEXT} from '../../Constants/enums/constantText';
 import MainComponent from '../../Components/MainComponent';
+import {useDispatch, useSelector} from 'react-redux';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import {AccountDelete} from '../../apis/Onboarding/DeactivateSlice';
 
 interface HomeScreenProps {
   navigation: any;
@@ -12,6 +15,11 @@ interface HomeScreenProps {
 
 const HelpScreen: FC<HomeScreenProps> = ({navigation}) => {
   const [visibleModal, setVisibleModal] = useState<boolean>(false);
+  const [visibleModalDelete, setVisibleModalDelete] = useState(false);
+  const dispatch = useDispatch();
+  const deletionData = useSelector(state => state.deactivateId);
+  const {isaccountDeletionSuccess} = deletionData;
+
   const [faqs, setFaqs] = useState([
     {
       question: '1. What is StockYaari?',
@@ -43,18 +51,24 @@ e. Receive timely updates and insights on the performance of your chosen stocks.
     {
       question: 'If you wish to deactivate account',
       answer: `a. Log in to your StockYaari account.\n
-b. Go to the account settings.\n
+b. Go to the Help section.\n
 c. Look for the option to deactivate or close your account.\n
 d. Follow the provided instructions to complete the deactivation process.\n
 e. Note that deactivating your account will result in the loss of access to StockYaari features and data associated with your account.`,
+    },
+    {
+      question: 'If you wish to delete account',
+      answer: ``,
     },
   ]);
   const HeaderLine = () => {
     return (
       <>
-        <Text allowFontScaling={false} style={styles.txtHelp}>{CONSTANT_TEXT.HELP}</Text>
+        <Text allowFontScaling={false} style={styles.txtHelp}>
+          {CONSTANT_TEXT.HELP}
+        </Text>
         <Text allowFontScaling={false} style={styles.txtDescription}>
-         {CONSTANT_TEXT.HELP_DESC}
+          {CONSTANT_TEXT.HELP_DESC}
         </Text>
       </>
     );
@@ -66,48 +80,87 @@ e. Note that deactivating your account will result in the loss of access to Stoc
       return updatedFaqs;
     });
   };
-  const openModal = () => {
+  const openDeactiveModal = () => {
     setVisibleModal(true);
   };
   const closeMode = () => {
     setVisibleModal(false);
   };
-  const handleOnprss = () => {
+  const handleOnprssDeactivate = () => {
     navigation.navigate('DeactivateScreen');
     closeMode();
   };
+  const openDeleteModal = () => {
+    setVisibleModalDelete(true);
+  };
+  const closeDeleteMode = () => {
+    setVisibleModalDelete(false);
+  };
+  const handleOnprssDelete = async () => {
+    /// confirmation box
+    const userid = await AsyncStorage.getItem('userId');
+    dispatch(
+      AccountDelete({
+        userid: userid,
+      }),
+    );
+    closeDeleteMode();
+  };
+
+  useEffect(() => {
+    if (isaccountDeletionSuccess) {
+      navigation.navigate('DeactiveSubmit', {isshowdetail: true});
+    }
+  }, [isaccountDeletionSuccess]);
+
   const renderFAQItem = ({item, index}) => (
     <View style={styles.FaqContainer}>
       <TouchableOpacity onPress={() => toggleFAQ(index)}>
         <View style={styles.FAQcontainer}>
-          <Text allowFontScaling={false} style={styles.txtquestion}>{item.question}</Text>
+          <Text allowFontScaling={false} style={styles.txtquestion}>
+            {item.question}
+          </Text>
           <Image source={item.expanded ? IMAGES.ArrowUP : IMAGES.ArrowDown} />
         </View>
       </TouchableOpacity>
-      {item.expanded && <Text allowFontScaling={false} style={styles.textanswer}>{item.answer}</Text>}
-      <TouchableOpacity
-        onPress={() => {
-          openModal();
-        }}>
-        {item.expanded && index == 4 && <Text allowFontScaling={false} style={styles.textanswer2}>Deactive</Text>}
+      {item.expanded && (
+        <Text allowFontScaling={false} style={styles.textanswer}>
+          {item.answer}
+        </Text>
+      )}
+      <TouchableOpacity onPress={openDeactiveModal}>
+        {item.expanded && index == 4 && (
+          <Text allowFontScaling={false} style={styles.textanswer2}>
+            Deactive
+          </Text>
+        )}
+      </TouchableOpacity>
+      <TouchableOpacity onPress={openDeleteModal}>
+        {item.expanded && index == 5 && (
+          <Text allowFontScaling={false} style={styles.textanswer2}>
+            Delete
+          </Text>
+        )}
       </TouchableOpacity>
     </View>
   );
   return (
     <MainComponent>
-    <ScrollView style={styles.flex}>
-      <View style={styles.safeArea}>
-        <View style={styles.backbtnView}>
-          <TouchableOpacity
-            onPress={() => navigation.goBack()}
-            hitSlop={styles.hitSlop}
-            style={styles.backIconstyle}>
-            <Image source={IMAGES.Back_Icon} style={styles.backIcon} />
-          </TouchableOpacity>
-          <HeaderLine />
+      <ScrollView style={styles.flex}>
+        <View style={styles.safeArea}>
+          <View style={styles.backbtnView}>
+            <TouchableOpacity
+              onPress={() => navigation.goBack()}
+              hitSlop={styles.hitSlop}
+              style={styles.backIconstyle}>
+              <Image source={IMAGES.Back_Icon} style={styles.backIcon} />
+            </TouchableOpacity>
+            <HeaderLine />
+          </View>
         </View>
-      </View>
-        <Text allowFontScaling={false} style={styles.faqTxt}>FAQ</Text>
+        <Text allowFontScaling={false} style={styles.faqTxt}>
+          FAQ
+        </Text>
         <View style={styles.bottomContainer}>
           <FlatList
             data={faqs}
@@ -115,16 +168,25 @@ e. Note that deactivating your account will result in the loss of access to Stoc
             renderItem={renderFAQItem}
           />
         </View>
-      {visibleModal ? (
-        <DeactivateModal
-          visible={visibleModal}
-          data={'Are you sure you want to deactivate your StockYaari account?'}
-          closeModal={closeMode}
-          handleOnprss={handleOnprss}
-          isshow={true}
-        />
-      ) : null}
-    </ScrollView>
+        {visibleModal ? (
+          <DeactivateModal
+            visible={visibleModal}
+            data={'Are you sure you want to deactivate your StockYaari account?'}
+            closeModal={closeMode}
+            handleOnprss={handleOnprssDeactivate}
+            isshow={true}
+          />
+        ) : null}
+        {visibleModalDelete ? (
+          <DeactivateModal
+            visible={visibleModalDelete}
+            data={'Are you sure you want to delete your StockYaari account?'}
+            closeModal={closeDeleteMode}
+            handleOnprss={handleOnprssDelete}
+            isshow={true}
+          />
+        ) : null}
+      </ScrollView>
     </MainComponent>
   );
 };

@@ -25,7 +25,7 @@ interface DeactiveSubmitProps {
 const DeactiveSubmit: React.FC<DeactiveSubmitProps> = ({navigation, route}) => {
   let timeout = null;
   const {height} = Dimensions.get('window');
-  //   const Checked_Data = route.params;
+  const isshowdetail = route.params;
   const dispatch = useDispatch();
 
   const removeLocalStorage = () => {
@@ -60,22 +60,17 @@ const DeactiveSubmit: React.FC<DeactiveSubmitProps> = ({navigation, route}) => {
           {/* <View style={styles.backButton_containe}>
           </View> */}
           <View style={styles.content}>
-            <Text allowFontScaling={false} style={styles.headline}>Your account is deactivated</Text>
-            {/* <Text style={styles.title}>
-              Your account has been deactivated. We appreciate your time with us and hope to welcome
-              you back soon. To access your account again, simply login again. If you have any
-              questions or need assistance, feel free to contact our support team.
-            </Text> */}
-            <Text allowFontScaling={false} style={styles.title}>
-              Your account has been deleted. We appreciate your time with us and hope to welcome you
-              back soon. To access your account again, simply log in using your user ID and
-              password. If you have any questions or need assistance, feel free to contact our
-              support team.
+            <Text allowFontScaling={false} style={styles.headline}>
+              {isshowdetail ? 'Your account is Deleted ' : 'Your account is deactivated'}
             </Text>
-
+            <Text allowFontScaling={false} style={styles.title}>
+              {isshowdetail ? CONSTANT_TEXT.DELETE_TITLE : CONSTANT_TEXT.DEACTIVATE_TITLE}
+            </Text>
             <View style={{marginTop: 44, marginBottom: 58}}>
               <Pressable style={styles.VerifyBtn} onPress={() => handleLogout()}>
-                <Text allowFontScaling={false} style={styles.VerifyBtnLbl}>Okay</Text>
+                <Text allowFontScaling={false} style={styles.VerifyBtnLbl}>
+                  Okay
+                </Text>
               </Pressable>
             </View>
           </View>

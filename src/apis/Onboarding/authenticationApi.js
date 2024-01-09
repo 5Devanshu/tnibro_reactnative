@@ -160,6 +160,9 @@ import {
   DeactivateFeedback,
   DeactivateFeedbackSuccess,
   DeactivateFeedbackFailure,
+  AccountDelete,
+  AccountDeleteSuccess,
+  AccountDeleteFailure,
 } from './DeactivateSlice';
 import {
   AccountActivation,
@@ -494,7 +497,7 @@ function* getSearchSymbolApi(action){
   // let userid = action.payload.userid;
   try {
     const response = yield call(() =>
-      getRequestAuth(`watchlist/app/userwatchlist?stock_name=`+ action.payload),
+      getRequestAuth(`watchlist/app/userwatchlist?stock_name=` + action.payload),
     );
     yield put(getSearchSymbolSuccess(response.data));
   } catch (error) {
@@ -689,6 +692,17 @@ function* referalDetailApi(action) {
     yield put(referalDetailFailure(error.response));
   }
 }
+function* AccountDeleteApi(action) {
+  let id = action.payload.userid;
+  try {
+    const response = yield call(() =>
+      deleteRequestAuth(`user/account_deletion?userid=${id}`, action.payload),
+    );
+    yield put(AccountDeleteSuccess(response.data));
+  } catch (error) {
+    yield put(AccountDeleteFailure(error.response));
+  }
+}
 
 export default function* rootSaga() {
   yield all([
@@ -739,5 +753,6 @@ export default function* rootSaga() {
     takeLatest(AccountActivation, AccountActivationApi),
     takeLatest(ActivationVerify, ActivationVerifyApi),
     takeLatest(referalDetail, referalDetailApi),
+    takeLatest(AccountDelete, AccountDeleteApi),
   ]);
 }

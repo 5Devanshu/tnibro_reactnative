@@ -44,9 +44,9 @@ const styles = StyleSheet.create({
   },
   textanswer2: {
     color: '#000',
-    fontSize: 12,
+    fontSize: 15,
     fontWeight: '900',
-    lineHeight: 12,
+    // lineHeight: 12,
     letterSpacing: -0.16,
   },
   faqTxt: {

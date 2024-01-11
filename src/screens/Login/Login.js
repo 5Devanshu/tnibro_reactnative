@@ -39,8 +39,8 @@ const indianUser = {
 
 let loginTimeout = null;
 
-export default function Login({navigation,route}) {
-  const { customData,name } = route.params;
+export default function Login({navigation, route}) {
+  const {customData} = route.params;
   const {width, height} = Dimensions.get('window');
   const [deviceDetail, setDeviceDetail] = useState({
     getUniqueId: '',
@@ -76,7 +76,7 @@ export default function Login({navigation,route}) {
 
   useEffect(() => {
     if (isLoginWithPhoneSuccess?.Details) {
-      navigation.navigate('OtpVerify', {referred_by: customData});
+      navigation.navigate('OtpVerify', {referred_by: customData || referralCode});
     }
   }, [isLoginWithPhoneSuccess]);
 
@@ -86,20 +86,12 @@ export default function Login({navigation,route}) {
     }
   }, [isaccountActivateSuccess]);
 
-  // useEffect(() => {
-  //   if (isLoginError === 'User is deactivated') {
-  //     Toast.show({
-  //       type: 'error',
-  //       text1: isLoginError,
-  //       // text2: 'hello second',
-  //       autoHide: true,
-  //       visibilityTime: 4000,
-  //     });
-  //     //User is deactivated
-  //     setVisibleModal(true);
-  //   }
-  // }, [isLoginError]);
-
+  useEffect(() => {
+    //User is deactivated
+    if (isLoginError === 'User is deactivated') {
+      setVisibleModal(true);
+    }
+  }, [isLoginError]);
 
   const handleSession = async () => {
     try {
@@ -114,7 +106,7 @@ export default function Login({navigation,route}) {
           isSignupSuccess?.response?.email_verified === false ||
           isLoginWithEmail?.response?.email_verified === false
         ) {
-          navigation.navigate('VerificationScreen', {referred_by: customData}); //send refered by
+          navigation.navigate('VerificationScreen', {referred_by: customData || referralCode}); //send refered by
         }
       }
     } catch (error) {
@@ -169,7 +161,7 @@ export default function Login({navigation,route}) {
       let requestBody = {
         phoneno: `91${values.phone}`,
         country: countrySelected,
-        referred_by: customData,
+        referred_by: customData || referralCode,
       };
       dispatch(loginWithPhone(requestBody));
     } else {
@@ -177,7 +169,7 @@ export default function Login({navigation,route}) {
         email: values.email,
         password: values.password,
         country: countrySelected,
-        referred_by: customData,
+        referred_by: customData || referralCode,
       };
       dispatch(login(requestBody));
     }
@@ -204,9 +196,13 @@ export default function Login({navigation,route}) {
       .getInitialLink()
       .then(link => {
         console.log('Background_Link Handling', link);
+        if (link.url) {
+          let URLId = link.url.split('jdF1?ref=').pop();
+          setReferralCode(URLId);
+        }
       })
       .catch(error => {
-        console.log('errorr:', error);
+        console.log('REFER_errorr:', error);
       });
   }, []);
   const HandleDeepLinking = () => {
@@ -215,9 +211,7 @@ export default function Login({navigation,route}) {
       try {
         console.log('Received link:', link);
         if (link.url) {
-          let Id = link.url.split('mVFa?ref=').pop();
-          console.log('ID_LINK_LOGIN:', link);
-          console.log('Id:', Id);
+          let Id = link.url.split('jdF1?ref=').pop();
           setReferralCode(Id);
         }
       } catch (error) {
@@ -266,7 +260,9 @@ export default function Login({navigation,route}) {
             </View>
             {/* <Text style={{color:'#000'}}>{customData?customData : null}</Text> */}
             {/* <Text style={{color:'#000'}}>-{name}</Text> */}
-            <Text allowFontScaling={false} style={styles.selectBtnTxt}>{CONSTANT_TEXT.SIGN_IN}</Text>
+            <Text allowFontScaling={false} style={styles.selectBtnTxt}>
+              {CONSTANT_TEXT.SIGN_IN}
+            </Text>
             <Formik
               initialValues={getInitialValuesSet()}
               onSubmit={handleLogin}
@@ -276,7 +272,9 @@ export default function Login({navigation,route}) {
                   <View style={styles.input}>
                     {countrySelected !== 'India' ? (
                       <>
-                        <Text allowFontScaling={false} style={styles.inputLabel}>{CONSTANT_TEXT.EMAIL_ADDRESS}</Text>
+                        <Text allowFontScaling={false} style={styles.inputLabel}>
+                          {CONSTANT_TEXT.EMAIL_ADDRESS}
+                        </Text>
                         <FormInput
                           autoCapitalize="none"
                           autoCorrect={false}
@@ -287,29 +285,37 @@ export default function Login({navigation,route}) {
                           style={styles.inputControl}
                           value={values.email}
                         />
-                        <Text allowFontScaling={false} style={{color: 'red'}}>{touched.email && errors.email}</Text>
+                        <Text allowFontScaling={false} style={{color: 'red'}}>
+                          {touched.email && errors.email}
+                        </Text>
                       </>
                     ) : (
                       <>
-                        <Text allowFontScaling={false} style={styles.inputLabel}>{CONSTANT_TEXT.PHONE_NO}</Text>
+                        <Text allowFontScaling={false} style={styles.inputLabel}>
+                          {CONSTANT_TEXT.PHONE_NO}
+                        </Text>
                         <FormInput
                           autoCapitalize="none"
                           autoCorrect={false}
                           keyboardType="number-pad"
-                          maxLength={10} 
+                          maxLength={10}
                           onChangeText={handleChange('phone')}
                           placeholder="Mobile"
                           placeholderTextColor="#6b7280"
                           style={styles.inputControl}
                           value={values.phone}
                         />
-                        <Text allowFontScaling={false} style={{color: 'red'}}>{touched.phone && errors.phone}</Text>
+                        <Text allowFontScaling={false} style={{color: 'red'}}>
+                          {touched.phone && errors.phone}
+                        </Text>
                       </>
                     )}
                   </View>
                   {countrySelected !== 'India' && (
                     <View style={styles.input}>
-                      <Text  allowFontScaling={false} style={styles.inputLabel}>{CONSTANT_TEXT.PASSWORD}</Text>
+                      <Text allowFontScaling={false} style={styles.inputLabel}>
+                        {CONSTANT_TEXT.PASSWORD}
+                      </Text>
                       <FormInput
                         autoCorrect={false}
                         onChangeText={handleChange('password')}
@@ -321,18 +327,26 @@ export default function Login({navigation,route}) {
                         optionIcon={require('../../assets/eye.png')}
                         onOptionClick={handleOptionClick}
                       />
-                      <Text allowFontScaling={false} style={{color: 'red'}}>{touched.password && errors.password}</Text>
+                      <Text allowFontScaling={false} style={{color: 'red'}}>
+                        {touched.password && errors.password}
+                      </Text>
                       <View>
                         <Pressable
                           onPress={() => {
                             navigation.navigate('ForgotPasswordScreen');
                           }}>
-                          <Text allowFontScaling={false} style={styles.forgotLbl}>Forgot Password?</Text>
+                          <Text allowFontScaling={false} style={styles.forgotLbl}>
+                            Forgot Password?
+                          </Text>
                         </Pressable>
                       </View>
                     </View>
                   )}
-                  {isLoginError ? <Text allowFontScaling={false} style={styles.danger}>{isLoginError}</Text> : null}
+                  {isLoginError ? (
+                    <Text allowFontScaling={false} style={styles.danger}>
+                      {isLoginError}
+                    </Text>
+                  ) : null}
                   <View style={styles.formAction}>
                     {loader ? (
                       <View style={styles.btn}>
@@ -341,23 +355,28 @@ export default function Login({navigation,route}) {
                     ) : (
                       <TouchableOpacity onPress={handleSubmit}>
                         <View style={styles.btn}>
-                          <Text allowFontScaling={false} style={styles.btnText}>{CONSTANT_TEXT.SIGN_IN}</Text>
+                          <Text allowFontScaling={false} style={styles.btnText}>
+                            {CONSTANT_TEXT.SIGN_IN}
+                          </Text>
                         </View>
                       </TouchableOpacity>
                     )}
                   </View>
                   <TouchableOpacity
                     onPress={() => {
-                      navigation.navigate('Signup', {referred_by: customData});
+                      navigation.navigate('Signup', {referred_by: customData || referralCode});
                     }}
                     style={{marginTop: 'auto'}}>
                     <Text allowFontScaling={false} style={styles.formFooter}>
                       {CONSTANT_TEXT.DONT_HAVE_ACCOUNT}
-                      <Text allowFontScaling={false} style={{textDecorationLine: 'underline', color: 'green'}}>
+                      <Text
+                        allowFontScaling={false}
+                        style={{textDecorationLine: 'underline', color: 'green'}}>
                         {CONSTANT_TEXT.SIGN_UP_HERE}
                       </Text>
                     </Text>
-                    <Text allowFontScaling={false}
+                    <Text
+                      allowFontScaling={false}
                       style={[
                         styles.formFooter,
                         {marginTop: 150, color: 'grey', textDecorationLine: 'underline'},

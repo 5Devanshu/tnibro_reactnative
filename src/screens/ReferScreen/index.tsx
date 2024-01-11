@@ -78,7 +78,7 @@ const ReferScreen: FC<ReferScreenProps> = ({navigation}) => {
     const referralCode = await generateReferralCode();
     try {
       const link = await generateLink();
-      const message = `Join our app using my referral code: ${referralCode}`;
+      const message = `Download StockYaari app for maximum profits in trading. Use my referral code for free download ${referralCode}`;
       const options = {
         title: 'Share Referral Code',
         message: message,
@@ -99,13 +99,13 @@ const ReferScreen: FC<ReferScreenProps> = ({navigation}) => {
       const referralCode = await AsyncStorage.getItem('referralcode');
       const Link = await dynamicLinks().buildShortLink(
         {
-          link: `https://tnibro.page.link/mVFa?ref=${referralCode}`,
-          domainUriPrefix: 'https://tnibro.page.link',
+          link: `https://stockyaari.page.link/jdF1?ref=${referralCode}`,
+          domainUriPrefix: 'https://stockyaari.page.link',
           android: {
             packageName: 'com.tnibro',
           },
           ios: {
-            appStoreId: '12345678',
+            appStoreId: '1664406057',
             bundleId: 'org.reactjs.native.example.tnibro',
           },
         },
@@ -284,8 +284,8 @@ const ReferScreen: FC<ReferScreenProps> = ({navigation}) => {
   );
   return (
     <MainComponent>
-    <ImageBackground source={IMAGES.watcListBackground} >
-      {/* <SafeAreaView style={styles.flex}> */}
+      <ImageBackground source={IMAGES.watcListBackground}>
+        {/* <SafeAreaView style={styles.flex}> */}
         <ScrollView>
           <View style={styles.container}>
             <TouchableOpacity
@@ -380,14 +380,15 @@ const ReferScreen: FC<ReferScreenProps> = ({navigation}) => {
                   width: 2,
                 },
                 elevation: 3, // Add elevation here
-                marginBottom:50
+                marginBottom: 50,
               }}>
               <View style={{flexDirection: 'row'}}>
                 <View style={{marginTop: 29, marginLeft: 15}}>
                   <Text style={{color: '#8F8F8F', fontSize: 12.18, fontWeight: '600'}}>
                     Total referal count
                   </Text>
-                  <Text style={{color: '#5E5E5E', fontSize: 44.96, fontWeight: '900', marginTop: 15}}>
+                  <Text
+                    style={{color: '#5E5E5E', fontSize: 44.96, fontWeight: '900', marginTop: 15}}>
                     {isreferalDetailSuccess?.response}
                   </Text>
                 </View>
@@ -410,8 +411,8 @@ const ReferScreen: FC<ReferScreenProps> = ({navigation}) => {
             </View>
           </View> */}
         </ScrollView>
-      {/* </SafeAreaView> */}
-    </ImageBackground>
+        {/* </SafeAreaView> */}
+      </ImageBackground>
     </MainComponent>
   );
 };

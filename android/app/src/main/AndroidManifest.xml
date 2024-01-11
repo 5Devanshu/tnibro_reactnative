@@ -33,7 +33,7 @@
            <action android:name="android.intent.action.VIEW"/>
            <category android:name="android.intent.category.DEFAULT" />
            <category android:name="android.intent.catergory.BROWSABLE" />
-            <data android:scheme="https" android:host="tnibro.page.link" />
+            <data android:scheme="https" android:host="stockyaari.page.link" />
         </intent-filter>
       </activity>
         <provider android:authorities="com.facebook.app.FacebookContentProvider730672305793212"

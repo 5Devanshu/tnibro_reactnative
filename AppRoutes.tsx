@@ -107,9 +107,7 @@ export default function Routes() {
       .then(link => {
         console.log('Background_Link_AppRoutes', link);
         if (link.url) {
-          let URLId = link.url.split('mVFa?ref=').pop();
-          console.log('ID_LINK_LOGIN:', link);
-          console.log('Id:', URLId);
+          let URLId = link.url.split('jdF1?ref=').pop();
           setReferralCode(URLId);
         }
       })

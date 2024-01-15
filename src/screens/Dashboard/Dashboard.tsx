@@ -13,6 +13,7 @@ import {
   TouchableOpacity,
   StatusBar,
   Platform,
+  Linking,
 } from 'react-native';
 import TableComponent from './TableComponent/TableComponent';
 import {useSelector, useDispatch} from 'react-redux';
@@ -38,6 +39,7 @@ import HorizontalButtonGroup from './TableComponent/chip';
 import {getGainerData} from '../../apis/Onboarding/gainerSlice';
 import {getWatchlist} from '../../apis/Onboarding/watchlistSlice';
 import Toast from 'react-native-toast-message';
+import VersionCheck from 'react-native-version-check';
 
 interface Data {
   segment?: string;
@@ -155,6 +157,8 @@ const Dashboard: React.FC<any> = (props: any) => {
     {index: '17', label: 'Miscellaneous', value: 'miscellaneous'},
     {index: '18', label: 'Telecom', value: 'telecom'},
     {index: '19', label: 'Metals', value: 'metals'},
+    {index: '20', label: 'Ethanol', value: 'ethanol'},
+    {index: '21', label: 'Sugar', value: 'sugar'},
   ];
   useEffect(() => {
     // call the function show all the watchlist
@@ -398,11 +402,62 @@ const Dashboard: React.FC<any> = (props: any) => {
       return {...currentState, [type]: value};
     });
   };
-  // const handleSectorData = sec => {
-  //   console.log('sector', sec);
-  //   // setSelectedStockCategory(sec);
-  // };
 
+  useEffect(() => {
+    const checkAppVersion = async () => {
+      try {
+        const bundleId = 'org.reactjs.native.example.tnibro';
+        const lookupUrl = `https://itunes.apple.com/lookup?bundleId=${bundleId}`;
+
+        const latestVersion =
+          Platform.OS === 'ios'
+            ? await fetch(`https://itunes.apple.com/lookup?bundleId=${bundleId}`)
+                .then(r => r.json())
+                .then(res => {
+                  return res.results[0].version;
+                })
+            : await VersionCheck.getLatestVersion({
+                provider: 'playStore',
+                packageName: 'com.tnibro',
+                ignoreErrors: true,
+              });
+        const currentVersion = VersionCheck.getCurrentVersion();
+
+        if (latestVersion > currentVersion) {
+          Alert.alert(
+            'Update Required',
+            'A new version of the app is available. Please update to continue using the app.',
+            [
+              {
+                text: 'Update now',
+                onPress: () => {
+                  Linking.openURL(
+                    Platform.OS === 'ios'
+                      ? VersionCheck.getAppStoreUrl({appID: 'org.reactjs.native.example.tnibro'})
+                      : VersionCheck.getPlayStoreUrl({packageName: 'com.tnibro'})['_j'],
+                  );
+                },
+              },
+              {
+                text: 'Cancel',
+                onPress: () => {
+                  // Optional: Add any actions you want to perform when the user cancels the update
+                },
+                style: 'cancel',
+              },
+            ],
+            {cancelable: false, onDismiss: () => console.log('Alert dismissed')},
+          );
+        } else {
+          // App is up-to-date; proceed with the app
+        }
+      } catch (error) {
+        // Handle error while checking app version
+        console.error('Error checking app version:', error);
+      }
+    };
+    checkAppVersion();
+  }, []);
   useEffect(() => {
     AsyncStorage.getItem('userId').then(userid => {
       let payload = {

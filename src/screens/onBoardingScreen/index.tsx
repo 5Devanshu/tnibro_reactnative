@@ -28,7 +28,7 @@ const data = [
     image: IMAGES.onboarding4,
   },
 ];
-const onBoardingScreen = ({navigation}) => {
+const OnBoardingScreen = ({navigation}) => {
   const renderItem = ({item}) => {
     return (
       <View style={{flex: 1, marginHorizontal: 32, marginTop: 59}}>
@@ -204,4 +204,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default onBoardingScreen;
+export default OnBoardingScreen;

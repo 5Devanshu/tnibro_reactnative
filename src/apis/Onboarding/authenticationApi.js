@@ -172,6 +172,7 @@ import {
   ActivationVerifyFailure,
   ActivationVerifySuccess,
 } from './ActivationSlice';
+import {getTicker, getTickerFailure, getTickerSuccess} from './TickerSlice';
 
 function UserException(message) {
   this.response;
@@ -703,6 +704,18 @@ function* AccountDeleteApi(action) {
     yield put(AccountDeleteFailure(error.response));
   }
 }
+//ticker
+function* getTickerApi(action) {
+  let id = action.payload.userid;
+  try {
+    const response = yield call(() =>
+      getRequestAuth(`appdashboard/announcement?userid=${id}`, action.payload),
+    );
+    yield put(getTickerSuccess(response.data));
+  } catch (error) {
+    yield put(getTickerFailure(error.response));
+  }
+}
 
 export default function* rootSaga() {
   yield all([
@@ -754,5 +767,6 @@ export default function* rootSaga() {
     takeLatest(ActivationVerify, ActivationVerifyApi),
     takeLatest(referalDetail, referalDetailApi),
     takeLatest(AccountDelete, AccountDeleteApi),
+    takeLatest(getTicker, getTickerApi),
   ]);
 }

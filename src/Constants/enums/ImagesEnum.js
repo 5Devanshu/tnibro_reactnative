@@ -27,8 +27,8 @@ const IMAGES = {
   Forgot_Image: require('../../assets/images/forgotimage.jpeg'),
   Back_Arrow: require('../../assets/images/backarrow.jpeg'),
   ResetPassword: require('../../assets/images/otppassword.png'),
-  SearchIcon: require('../../assets/images/search.png'), 
-  ErrorSign: require('../../assets/images/errorsign.png'), 
+  SearchIcon: require('../../assets/images/search.png'),
+  ErrorSign: require('../../assets/images/errorsign.png'),
   Back_Icon: require('../../assets/images/backicon.png'),
   Save_Icon: require('../../assets/images/saveicon.png'),
   Add_icon: require('../../assets/images/add_icon.png'),
@@ -71,6 +71,10 @@ const IMAGES = {
   ArrowUP: require('../../assets/images/ArrowUP.png'),
   ArrowDown: require('../../assets/images/ArrowDown.png'),
   refercountimg: require('../../assets/images/refercountimg.png'),
+  ERROR_TOAST: require('../../assets/images/errorToast/errorToast.png'),
+  SUCESS_TOAST: require('../../assets/images/sucessToast/sucessToast.png'),
+  arrowforward: require('../../assets/images/arrowforward.png'),
+  EllipseBlack: require('../../assets/images/EllipseBlack.png'),
   
 };
 export default IMAGES;

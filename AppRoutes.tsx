@@ -1,5 +1,6 @@
 import React, {useEffect, useState} from 'react';
 import {StatusBar} from 'react-native';
+import dynamicLinks from '@react-native-firebase/dynamic-links';
 import SelectCountry from './src/screens/SelectCountry';
 import Login from './src/screens/Login/Login';
 import Signup from './src/screens/Signup/Signup';
@@ -20,7 +21,7 @@ import SearchScreen from './src/screens/SearchField/SearchField';
 import SearchDetailScreen from './src/screens/SearchField/SearchDetail/SearchDetail';
 import CreateWatchListScreen from './src/screens/WatchList/WatchListDetail/WatchListDetail';
 import WatchListTable from './src/screens/WatchList/WatchListTable/WatchListTable';
-import onBoardingScreen from './src/screens/onBoardingScreen';
+import OnBoardingScreen from './src/screens/OnBoardingScreen';
 import AlertScreen from './src/screens/AlertScreen';
 import GainerLooserScreen from './src/screens/GainerLooserScreen';
 import OptionScreen from './src/screens/OptionsScreen';
@@ -29,7 +30,7 @@ import ChartScreen from './src/screens/OptionsScreen/OptionDetail/ChartScreen';
 import DeactivateScreen from './src/screens/HelpScreen/DeactivateAccount';
 import DeactiveOtpScreen from './src/screens/HelpScreen/DeactivateAccount/DeactiveOtpScreen';
 import DeactiveSubmit from './src/screens/HelpScreen/DeactivateAccount/DeactiveSubmit';
-import dynamicLinks from '@react-native-firebase/dynamic-links';
+import SectorStocksScreen from './src/screens/Categories/SectorStocks';
 
 const Stack = createNativeStackNavigator();
 
@@ -124,8 +125,8 @@ export default function Routes() {
         }}>
         <Stack.Screen name="Splash" component={Splash} options={{headerShown: false}} />
         <Stack.Screen
-          name="onBoardingScreen"
-          component={onBoardingScreen}
+          name="OnBoardingScreen"
+          component={OnBoardingScreen}
           options={{headerShown: false}}
         />
         <Stack.Screen
@@ -186,6 +187,7 @@ export default function Routes() {
         <Stack.Screen name="DeactivateScreen" component={DeactivateScreen} options={{headerShown: false}} />
         <Stack.Screen name="DeactiveOtpScreen" component={DeactiveOtpScreen} options={{headerShown: false}} />
         <Stack.Screen name="DeactiveSubmit" component={DeactiveSubmit} options={{headerShown: false}} />
+        <Stack.Screen name="SectorStocksScreen" component={SectorStocksScreen} options={{headerShown: false}} />
       </Stack.Navigator>
     </NavigationContainer>
   );

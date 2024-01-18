@@ -27,14 +27,14 @@ const Splash = ({navigation}) => {
       try {
         if (!token) {
           // navigation.navigate('SelectCountry');
-          navigation.navigate('onBoardingScreen');
+          navigation.navigate('OnBoardingScreen');
         } else if (selectedCountry === 'India' || emailVerified === 'true') {
           dispatch(setInternalToken(token));
           navigation.navigate('Home');
         } else {
           console.log('Else part execute');
-          // navigation.navigate('SelectCountry');//onBoardingScreen
-          navigation.navigate('onBoardingScreen');//
+          // navigation.navigate('SelectCountry');//OnBoardingScreen
+          navigation.navigate('OnBoardingScreen');//
         }
       } catch (error) {
         console.log(error);

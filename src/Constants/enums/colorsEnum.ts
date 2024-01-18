@@ -13,7 +13,16 @@ export enum COLORS {
   B3 = 'rgb(216,48,37)',
   B4 = 'rgb(218,244,222)',
   PrimaryGreen = '#339502',
-  SecondaryGreen ='#DFFFE8',
+  SecondaryGreen = '#DFFFE8',
   PrimaryWhite = '#FFFFFF',
   RGB_255_255_255 = 'rgb(255,255,255)',
+  RGB_218_244_222 = 'rgb(218,244,222)', //toast background
+  RGB_252_232_230 = 'rgb(252,232,230)',
+  RGB_57_195_79 = 'rgb(57,195,79)',
+  RGB_216_48_37 = 'rgb(216,48,37)',
+  RGB_248_248_248 = 'rgb(248,248,248)',
+  RGB_46_46_46 = 'rgb(46,46,46)',
+  RGB_173_177_180 = 'rgb(173,177,180)',
+  CLEAR = 'transparent',
+  RGB_114_114_114 = 'rgb(114,114,114)',
 }

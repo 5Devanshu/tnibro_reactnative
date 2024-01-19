@@ -1,5 +1,5 @@
 import {StyleSheet} from 'react-native';
-import {normalizeFont} from '../../Constants/enums/Dimensions';
+import {normalizeFont, scaleWidth} from '../../Constants/enums/Dimensions';
 import {Platform} from 'react-native';
 
 const styles = StyleSheet.create({
@@ -61,7 +61,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: '#FFFFFF',
     borderRadius: 8,
-    paddingHorizontal: 8,
+    paddingHorizontal: scaleWidth(8),
     marginTop: Platform.OS === 'ios' ? 22 : 26,
     paddingVertical: Platform.OS === 'ios' ? 12 : 0,
     borderWidth: 1,

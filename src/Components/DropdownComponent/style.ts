@@ -9,7 +9,7 @@ const styles = StyleSheet.create({
   container: {
     // flex: FixedValue.CONSTANT_VALUE_1,
     // backgroundColor: 'red',
-    backgroundColor: '#DFFFE8', //use this
+    backgroundColor: '#DFFFE8', 
     // padding: FixedValue.CONSTANT_VALUE_16,
   },
   dropdown: {
@@ -47,8 +47,8 @@ const styles = StyleSheet.create({
     color: Platform.OS === 'ios' ? '#525151' : '#525151',
   },
   iconStyle: {
-    width: FixedValue.CONSTANT_VALUE_29,
-    height: FixedValue.CONSTANT_VALUE_33,
+    width: scaleWidth(FixedValue.CONSTANT_VALUE_29),
+    height: scaleHeight(FixedValue.CONSTANT_VALUE_33),
     backgroundColor: COLORS.PrimaryGreen,
     borderTopRightRadius: 10,
     borderBottomRightRadius: 10,

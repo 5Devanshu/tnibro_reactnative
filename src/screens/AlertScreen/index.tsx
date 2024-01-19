@@ -27,12 +27,14 @@ import {ActivityIndicator} from 'react-native';
 import {CONSTANT_TEXT} from '../../Constants/enums/constantText';
 import styles from './style';
 import MainComponent from '../../Components/MainComponent';
+import {ToastHandler} from '../../utils/utils';
 
 const AlertScreen = ({navigation}) => {
   const dispatch = useDispatch();
   const isFocused = useIsFocused();
   const totalalertData = useSelector((state: any) => state.totalalert);
-  const {isTotalAlertSuccess, totalPages, moreLoading, isLoading} = totalalertData;
+  const {isTotalAlertSuccess, totalPages, moreLoading, isLoading, isTotalAlertError} =
+    totalalertData;
   const [alertData, setAlertData] = useState();
   const [refreshing, setRefreshing] = useState(false);
   const [modalVisible, setModalVisible] = useState<boolean>(false);
@@ -56,8 +58,12 @@ const AlertScreen = ({navigation}) => {
   React.useEffect(() => {
     if (isTotalAlertSuccess) {
       setAlertData(isTotalAlertSuccess);
+    } else if (isTotalAlertError) {
+      ToastHandler(false, isTotalAlertError?.detail);
+    } else {
+      //
     }
-  }, [isTotalAlertSuccess]);
+  }, [isTotalAlertSuccess, isTotalAlertError]);
 
   // const onRefresh = useCallback(() => {
   //   ///onrefresh show the updated aler

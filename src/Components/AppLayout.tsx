@@ -126,7 +126,7 @@ const AppLayout: React.FC<Props> = ({
                     fontSize: 8,
                     // lineHeight: 10,
                   }}>
-                  Search any stock, MF (E.g: AXIS BANK)
+                  Search any stock(E.g: AXIS BANK)
                 </Text>
               </TouchableOpacity>
             </>

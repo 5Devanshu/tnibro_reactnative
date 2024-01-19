@@ -8,11 +8,11 @@ const borderColor = '#C1C0B9';
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    // elevation: 10,
   },
   cell: {
     height: '100%',
     justifyContent: 'center',
+    // alignItems:'center', 
   },
   tableContainer: {
     flexDirection: 'row',
@@ -218,6 +218,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
+    // marginTop:5,hary
   },
   txtsymbolName: {
     textAlign: 'center',
@@ -226,7 +227,10 @@ const styles = StyleSheet.create({
     marginTop: 10,
     flex: 1,
     flexWrap: 'wrap',
+    // paddingVertical:15
     // fontFamily: 'Montreal-Light',
+    // justifyContent:'center',
+    // alignContent:'center'
   },
   tabheaderText: {
     flexDirection: 'row',

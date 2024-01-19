@@ -81,7 +81,7 @@ const SearchScreen: React.FC<SearchScreenProps> = ({navigation}) => {
             // onChangeText={text => dispatch(setSearchText(text.toUpperCase()))}
             onChangeText={text => setSearchQuery(text)}
             value={searchText}
-            placeholder="Search any stock,MF(E.g:AXIS BANK)"
+            placeholder="Search any stock(E.g:AXIS BANK)"
             placeholderTextColor="gray"
             keyboardType="default"
             autoCorrect={false}

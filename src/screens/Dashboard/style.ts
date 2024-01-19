@@ -95,8 +95,9 @@ const styles = StyleSheet.create({
     borderColor: '#f5f5f5',
     backgroundColor: '#f5f5f5',
     elevation: 5,
-    marginTop: 10,
-    borderRadius: 10,
+    // marginTop: 10,
+    // borderRadius: 10,
+    flex:1
   },
   rightIcon2: {
     width: 32,

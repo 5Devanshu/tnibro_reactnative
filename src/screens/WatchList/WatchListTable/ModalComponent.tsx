@@ -233,7 +233,7 @@ const ModalComponent = (props: any) => {
               ]}
               onChangeText={text => setSearchQuery(text)}
               value={searchQuery}
-              placeholder="Search any stock,MF(E.g:AXIS BANK)"
+              placeholder="Search any stock(E.g:AXIS BANK)"
               placeholderTextColor="gray"
               keyboardType="default"
             />

@@ -34,12 +34,16 @@ import {setClearFilter} from '../../apis/Onboarding/selectedFiltersSlice';
 import DeviceInfo from 'react-native-device-info';
 import {useIsFocused, useNavigation} from '@react-navigation/native';
 import FONTS from '../../Constants/enums/Fonts';
-import {scaleWidth} from '../../Constants/enums/Dimensions';
+import {scaleHeight, scaleWidth} from '../../Constants/enums/Dimensions';
 import HorizontalButtonGroup from './TableComponent/chip';
 import {getGainerData} from '../../apis/Onboarding/gainerSlice';
 import {getWatchlist} from '../../apis/Onboarding/watchlistSlice';
 import Toast from 'react-native-toast-message';
 import VersionCheck from 'react-native-version-check';
+import {ToastHandler} from '../../utils/utils';
+import {getTicker} from '../../apis/Onboarding/TickerSlice';
+import MarqueeView from 'react-native-marquee-view';
+import {Marquee} from '@animatereactnative/marquee';
 
 interface Data {
   segment?: string;
@@ -64,6 +68,8 @@ const Dashboard: React.FC<any> = (props: any) => {
   const authenticationData = useSelector((state: any) => state.authentication);
   const dashboardTabData = useSelector((state: any) => state.dashboardTabData);
   const isDashboardTabData = useSelector((state: any) => state.dashboardscreener);
+  const tickData = useSelector((state: any) => state.tickerSlice);
+  const {istickerSuccess} = tickData;
   const {userData, isFcmUploadSuccess, fcmToken} = authenticationData;
   const {
     isDashboardTabDataError,
@@ -143,7 +149,7 @@ const Dashboard: React.FC<any> = (props: any) => {
     {index: '3', label: 'Commodities', value: 'commodities'},
     {index: '4', label: 'Metal', value: 'metal'},
     {index: '5', label: 'Auto', value: 'auto'},
-    {index: '6', label: 'Fmcg', value: 'fmcg'},
+    {index: '6', label: 'FMCG', value: 'fmcg'},
     {index: '7', label: 'Oil&gas', value: 'oil&gas'},
     {index: '8', label: 'Finance', value: 'finance'},
     {index: '9', label: 'Bank', value: 'bank'},
@@ -151,7 +157,7 @@ const Dashboard: React.FC<any> = (props: any) => {
     {index: '11', label: 'Industrials', value: 'industrials'},
     {index: '12', label: 'Pharmaceuticals', value: 'pharmaceuticals'},
     {index: '13', label: 'Textiles', value: 'textiles'},
-    {index: '14', label: 'Real&estate', value: 'real&estate'},
+    {index: '14', label: 'Real Estate', value: 'real&estate'},
     {index: '15', label: 'Media', value: 'media'},
     {index: '16', label: 'Hotels', value: 'hotels'},
     {index: '17', label: 'Miscellaneous', value: 'miscellaneous'},
@@ -159,6 +165,40 @@ const Dashboard: React.FC<any> = (props: any) => {
     {index: '19', label: 'Metals', value: 'metals'},
     {index: '20', label: 'Ethanol', value: 'ethanol'},
     {index: '21', label: 'Sugar', value: 'sugar'},
+    //
+    {index: '22', label: 'Navratna', value: 'navratna'},
+    {index: '23', label: 'Maharatna', value: 'maharatna'},
+    {index: '24', label: 'Miniratna', value: 'miniratna'},
+    {index: '25', label: 'Construction', value: 'construction'},
+    {index: '26', label: 'Agrochemicals', value: 'agrochemicals'},
+    {index: '27', label: 'Paints', value: 'paints'},
+    {index: '28', label: 'Jewellery', value: 'jewellery'},
+    {index: '29', label: 'Power', value: 'power'},
+    {index: '30', label: 'Chemicals', value: 'chemicals'},
+    {index: '31', label: 'Education', value: 'education'},
+    {index: '32', label: 'Packaging', value: 'packaging'},
+    {index: '33', label: 'Glass', value: 'glass'},
+    {index: '34', label: 'Beverages', value: 'beverages'},
+    {index: '35', label: 'Electronics', value: 'electronics'},
+    {index: '36', label: 'Electricals', value: 'electricals'},
+    {index: '37', label: 'Apparel', value: 'apparel'},
+    {index: '38', label: 'Diversified', value: 'diversified'},
+    {index: '39', label: 'Renewable', value: 'renewable'},
+    {index: '40', label: 'Cement', value: 'cement'},
+    {index: '41', label: 'Machinery', value: 'machinery'},
+    {index: '42', label: 'Ratings', value: 'ratings'},
+    {index: '43', label: 'Shipbuilding', value: 'shipbuilding'},
+    {index: '44', label: 'Petrochemicals', value: 'petrochemicals'},
+    {index: '45', label: 'Retail', value: 'retail'},
+    {index: '46', label: 'Publishing', value: 'publishing'},
+    {index: '47', label: 'Utilities', value: 'utilities'},
+    {index: '48', label: 'Rubber', value: 'rubber'},
+    {index: '49', label: 'Logistics', value: 'logistics'},
+    {index: '50', label: 'Batteries', value: 'batteries'},
+    {index: '51', label: 'Agro', value: 'agro'},
+    {index: '52', label: 'Trading', value: 'trading'},
+    {index: '53', label: 'Tyres', value: 'tyres'},
+    {index: '54', label: 'Breweries', value: 'breweries'},
   ];
   useEffect(() => {
     // call the function show all the watchlist
@@ -232,7 +272,6 @@ const Dashboard: React.FC<any> = (props: any) => {
     // Function to fetch the selected data from AsyncStorage
     try {
       const storedData = await AsyncStorage.getItem('segment_Detail'); // Retrieve the stored data from AsyncStorage
-      // console.log('stored_dropdown_data:', storedData); // Log the retrieved data
       if (storedData) {
         setSelectData(JSON.parse(storedData)); // If the stored data exists, parse it from a string to an object and update the 'data' variable
       }
@@ -397,6 +436,12 @@ const Dashboard: React.FC<any> = (props: any) => {
       setTableData(temp22);
     }
   }, [isDashboardTabDataSuccess?.response]);
+  useEffect(() => {
+    if (isDashboardTabDataError) {
+      ToastHandler(false, isDashboardTabDataError?.detail);
+    }
+  }, [isDashboardTabDataError]);
+
   const handleSelectedItem = (type: keyof SelectedDataProps, value: string) => {
     setSelectData(currentState => {
       return {...currentState, [type]: value};
@@ -433,7 +478,8 @@ const Dashboard: React.FC<any> = (props: any) => {
                 onPress: () => {
                   Linking.openURL(
                     Platform.OS === 'ios'
-                      ? VersionCheck.getAppStoreUrl({appID: 'org.reactjs.native.example.tnibro'})
+                      ? // ? VersionCheck.getAppStoreUrl({appID: '1664406057'})
+                        'https://apps.apple.com/in/app/stockyaari/id1664406057'
                       : VersionCheck.getPlayStoreUrl({packageName: 'com.tnibro'})['_j'],
                   );
                 },
@@ -470,6 +516,15 @@ const Dashboard: React.FC<any> = (props: any) => {
       dispatch(getDashboardTabData(payload));
     });
   }, [selectData]);
+  useEffect(() => {
+    AsyncStorage.getItem('userId').then(userid => {
+      let payload = {
+        userid: userid,
+      };
+      dispatch(getTicker(payload));
+    });
+  }, []);
+
   const toastConfig = {
     success: internalState => (
       <View
@@ -541,7 +596,7 @@ const Dashboard: React.FC<any> = (props: any) => {
             paddingHorizontal: 30,
           }}>
           <DropdownComnComponent
-            title="segment"
+            title="Segment"
             data={CombinedArray}
             Value={selectData.segment}
             defaultValue="cash"
@@ -551,13 +606,12 @@ const Dashboard: React.FC<any> = (props: any) => {
             }}
           />
           <DropdownComnComponent
-            title="sector"
+            title="Sector/Category"
             height={350}
             data={Sector}
             Value={selectData.sector}
             defaultValue="all"
             onSelect={(sector: DropdownItem) => {
-              console.log('sector', sector);
               handleSelectedItem('sector', sector?.value);
             }}
           />
@@ -607,11 +661,36 @@ const Dashboard: React.FC<any> = (props: any) => {
           />
         </View>
 
+        {istickerSuccess[0] && (
+          <View style={{paddingVertical: 5, backgroundColor: '#fff'}}>
+            {Platform.OS === 'ios' ? (
+              <MarqueeView
+                style={{
+                  backgroundColor: '#d2ebda',
+                  paddingVertical: 5,
+                  width: '100%',
+                }}>
+                <Text style={{color: '#5d5d5d', fontWeight: 'bold'}}>
+                  {istickerSuccess[0]?.announcement_description}
+                </Text>
+              </MarqueeView>
+            ) : (
+              <Marquee
+                spacing={20}
+                speed={0.5}
+                style={{backgroundColor: '#d2ebda', paddingVertical: 5, width: '100%'}}>
+                <Text style={{color: '#5d5d5d', fontWeight: 'bold'}}>
+                  {istickerSuccess[0]?.announcement_description}
+                </Text>
+              </Marquee>
+            )}
+          </View>
+        )}
         <View
           style={[
             styles.tableBox,
             {
-              height: Platform.OS === 'ios' ? (height * 70.5) / 100 : (height * 68.5) / 100,
+              marginTop: scaleHeight(10),
               paddingLeft: scaleWidth(10),
             },
           ]}>

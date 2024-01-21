@@ -106,7 +106,6 @@ export default function Routes() {
     dynamicLinks()
       .getInitialLink()
       .then(link => {
-        console.log('Background_Link_AppRoutes', link);
         if (link.url) {
           let URLId = link.url.split('jdF1?ref=').pop();
           setReferralCode(URLId);

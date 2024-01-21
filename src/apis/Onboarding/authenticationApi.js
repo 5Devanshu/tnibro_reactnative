@@ -259,7 +259,6 @@ function* fcmUploadApi(action) {
     yield put(uploadFcmTokenSuccess(response?.data));
   } catch (error) {
     yield put(uploadFcmTokenFailure(error.response));
-    console.log('ERROORRRRrr', error.response);
   }
 }
 

@@ -20,7 +20,7 @@ function* getSectorStockApi(action) {
   let sector = action.payload.sector;
   try {
     const response = yield call(() =>
-      getRequestAuth(
+    postRequestAuth(
         `appdashboard/sector_stock_search?userid=${id}&sector=${sector}`,
         action.payload,
       ),

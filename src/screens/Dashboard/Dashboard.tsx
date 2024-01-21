@@ -70,7 +70,7 @@ const Dashboard: React.FC<any> = (props: any) => {
   const isDashboardTabData = useSelector((state: any) => state.dashboardscreener);
   const tickData = useSelector((state: any) => state.tickerSlice);
   const {istickerSuccess} = tickData;
-  const {userData, isFcmUploadSuccess, fcmToken} = authenticationData;
+  const {userData, isFcmUploadSuccess, fcmToken, isFcmUploadError} = authenticationData;
   const {
     isDashboardTabDataError,
     TabDataErrorMsg,
@@ -150,7 +150,7 @@ const Dashboard: React.FC<any> = (props: any) => {
     {index: '4', label: 'Metal', value: 'metal'},
     {index: '5', label: 'Auto', value: 'auto'},
     {index: '6', label: 'FMCG', value: 'fmcg'},
-    {index: '7', label: 'Oil&gas', value: 'oil&gas'},
+    {index: '7', label: 'Oil & Gas', value: 'oil&gas'},
     {index: '8', label: 'Finance', value: 'finance'},
     {index: '9', label: 'Bank', value: 'bank'},
     {index: '10', label: 'IT', value: 'IT'},
@@ -162,7 +162,7 @@ const Dashboard: React.FC<any> = (props: any) => {
     {index: '16', label: 'Hotels', value: 'hotels'},
     {index: '17', label: 'Miscellaneous', value: 'miscellaneous'},
     {index: '18', label: 'Telecom', value: 'telecom'},
-    {index: '19', label: 'Metals', value: 'metals'},
+    // {index: '19', label: 'Metals', value: 'metals'},
     {index: '20', label: 'Ethanol', value: 'ethanol'},
     {index: '21', label: 'Sugar', value: 'sugar'},
     //
@@ -442,6 +442,11 @@ const Dashboard: React.FC<any> = (props: any) => {
     }
   }, [isDashboardTabDataError]);
 
+  useEffect(() => {
+    if (isFcmUploadError) {
+      ToastHandler(false, isFcmUploadError?.response);
+    }
+  }, [isFcmUploadError]);
   const handleSelectedItem = (type: keyof SelectedDataProps, value: string) => {
     setSelectData(currentState => {
       return {...currentState, [type]: value};
@@ -452,14 +457,14 @@ const Dashboard: React.FC<any> = (props: any) => {
     const checkAppVersion = async () => {
       try {
         const bundleId = 'org.reactjs.native.example.tnibro';
-        const lookupUrl = `https://itunes.apple.com/lookup?bundleId=${bundleId}`;
+        const lookupUrl = `https://itunes.apple.com/in/lookup?bundleId=${bundleId}`;
 
         const latestVersion =
           Platform.OS === 'ios'
-            ? await fetch(`https://itunes.apple.com/lookup?bundleId=${bundleId}`)
+            ? await fetch(`https://itunes.apple.com/in/lookup?bundleId=${bundleId}`)
                 .then(r => r.json())
                 .then(res => {
-                  return res.results[0].version;
+                  return res?.results[0]?.version;
                 })
             : await VersionCheck.getLatestVersion({
                 provider: 'playStore',

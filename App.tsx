@@ -5,6 +5,9 @@ import Routes from './AppRoutes';
 import OneSignal from 'react-native-onesignal';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Toast from 'react-native-toast-message';
+import FlashMessage from 'react-native-flash-message';
+import IMAGES from './src/Constants/enums/ImagesEnum';
+import {Image} from 'react-native';
 
 export default function App() {
   useEffect(() => {
@@ -46,10 +49,17 @@ export default function App() {
       clearTimeout(timeout);
     };
   }, []);
+  const renderFlashMessageIcon = icon => (
+    <Image
+      source={icon === 'success' ? IMAGES.SUCESS_TOAST : IMAGES.ERROR_TOAST}
+      style={{marginRight: 8}}
+    />
+  );
   return (
     <ReduxProvider store={store}>
-      <Routes />
-      <Toast />
+        <Routes />
+      <FlashMessage position="top" renderFlashMessageIcon={renderFlashMessageIcon} />
+      {/* <Toast /> */}
     </ReduxProvider>
   );
 }

@@ -1,15 +1,16 @@
 import axios from 'axios';
 import {API_CONSTANTS as constants} from '../constants';
 import store from '../store/store';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const axiosClient = axios.create();
 
 axiosClient.defaults.baseURL = constants.HOST_URL;
 
-axiosClient.interceptors.request.use(function (config) {
+axiosClient.interceptors.request.use(async function (config) {
   const token = store.getState().authentication.isAccessToken;
-  const accessToken = '';
-  if (accessToken || token) {
+  let accessToken = await AsyncStorage.getItem('accessToken');
+    if (accessToken || token) {
     config.headers.Authorization = `Bearer ${token || accessToken}`;
   }
   return config;

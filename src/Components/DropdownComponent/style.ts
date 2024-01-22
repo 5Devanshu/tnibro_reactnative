@@ -36,7 +36,7 @@ const styles = StyleSheet.create({
     left: FixedValue.CONSTANT_VALUE_13,
     top: -10,
     zIndex: FixedValue.CONSTANT_VALUE_999,
-    paddingHorizontal: FixedValue.CONSTANT_VALUE_5,
+    paddingHorizontal: scaleWidth(FixedValue.CONSTANT_VALUE_5),
   },
   placeholderStyle: {
     fontSize: FixedValue.CONSTANT_VALUE_12,
@@ -50,7 +50,7 @@ const styles = StyleSheet.create({
     width: scaleWidth(FixedValue.CONSTANT_VALUE_29),
     height: scaleHeight(FixedValue.CONSTANT_VALUE_33),
     backgroundColor: COLORS.PrimaryGreen,
-    borderTopRightRadius: 10,
+    borderTopRightRadius: scaleWidth(10),
     borderBottomRightRadius: 10,
   },
   inputSearchStyle: {

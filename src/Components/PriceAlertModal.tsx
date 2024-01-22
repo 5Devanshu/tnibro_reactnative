@@ -30,6 +30,7 @@ import DeviceInfo from 'react-native-device-info';
 import moment from 'moment';
 import Toast from 'react-native-toast-message';
 import {COLORS} from '../Constants/enums/colorsEnum';
+import { scaleWidth } from '../Constants/enums/Dimensions';
 
 const alertTypes = [
   {label: 'Buy Alert', value: '1'},
@@ -454,7 +455,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     borderRadius: 25,
     paddingVertical: 10,
-    paddingHorizontal: 20,
+    paddingHorizontal: scaleWidth(20),
     borderWidth: 1,
     backgroundColor: 'green',
     borderColor: 'green',
@@ -481,7 +482,7 @@ const styles = StyleSheet.create({
     color: 'red',
     height: 44,
     backgroundColor: '#fff',
-    paddingHorizontal: 16,
+    paddingHorizontal: scaleWidth(16),
     borderRadius: 12,
     fontSize: 15,
     fontWeight: '500',

@@ -1,11 +1,12 @@
 import React from 'react';
 import {StyleSheet, Text, TouchableOpacity} from 'react-native';
+import { scaleWidth } from '../../Constants/enums/Dimensions';
 
 const CommonButton = ({
   text,
   onPress,
   backgroundColor = '#34C85A',
-  paddingHorizontal = 14,
+  paddingHorizontal = scaleWidth(14),
   paddingVertical = 7,
   borderRadius = 7,
   fontSize = 10,

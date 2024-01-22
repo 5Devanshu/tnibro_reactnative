@@ -16,7 +16,7 @@ import FormInput from '../../../Components/FormInput';
 import {useDispatch, useSelector} from 'react-redux';
 import {patchCnfPassword, postVerifyOtp} from '../../../apis/Onboarding/forgotPasswordSlice';
 import {Platform} from 'react-native';
-import {normalizeFont, scaleHeight} from '../../../Constants/enums/Dimensions';
+import {normalizeFont, scaleHeight, scaleWidth} from '../../../Constants/enums/Dimensions';
 
 let loginTimeout: number | null = null;
 
@@ -193,7 +193,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF',
     color: '#5D6166',
     paddingVertical: 14,
-    paddingHorizontal: 16,
+    paddingHorizontal: scaleWidth(16),
     fontSize: 16,
     borderRadius: 12,
     width: '85%',
@@ -209,7 +209,7 @@ const styles = StyleSheet.create({
     fontSize: normalizeFont(16),
     color: '#fff',
     paddingVertical: 20,
-    paddingHorizontal: 78,
+    paddingHorizontal: scaleWidth(78),
   },
   /////
   textShow: {

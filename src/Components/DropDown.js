@@ -2,6 +2,7 @@ import React, {useRef, useState} from 'react';
 import {FlatList, StyleSheet, Text, TouchableOpacity, Modal, View, Dimensions} from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import Flag from 'react-native-flags';
+import { scaleWidth } from '../Constants/enums/Dimensions';
 
 const Dropdown = ({data, onSelect}) => {
   const DropdownButton = useRef();
@@ -115,7 +116,7 @@ const styles = StyleSheet.create({
     height: '100%',
   },
   item: {
-    paddingHorizontal: 10,
+    paddingHorizontal: scaleWidth(10),
     paddingVertical: 10,
     borderBottomColor: '#f5f5f5',
   },

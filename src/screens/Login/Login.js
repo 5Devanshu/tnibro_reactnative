@@ -27,6 +27,7 @@ import dynamicLinks from '@react-native-firebase/dynamic-links';
 import DeactivateModal from '../HelpScreen/DeactivateModal';
 import {AccountActivation} from '../../apis/Onboarding/ActivationSlice';
 import Toast from 'react-native-toast-message';
+import { scaleWidth } from '../../Constants/enums/Dimensions';
 
 const abroadUser = {
   email: '',
@@ -254,7 +255,7 @@ export default function Login({navigation, route}) {
           <ImageBackground
             source={IMAGES.Tnibro_Back_Light}
             resizeMode="stretch"
-            style={{flex: 1, paddingHorizontal: 30, backgroundColor: '#fff'}}>
+            style={{flex: 1, paddingHorizontal: scaleWidth(30), backgroundColor: '#fff'}}>
             <View style={styles.header}>
               <Image source={IMAGES.Logotnibro_New} style={styles.image1} />
             </View>

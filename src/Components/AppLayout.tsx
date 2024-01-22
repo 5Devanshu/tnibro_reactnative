@@ -18,6 +18,7 @@ import IMAGES from '../Constants/enums/ImagesEnum';
 import {COLORS} from '../Constants/enums/colorsEnum';
 import FONTS from '../Constants/enums/Fonts';
 import MainComponent from './MainComponent';
+import { scaleWidth } from '../Constants/enums/Dimensions';
 
 var Sound = require('react-native-sound');
 interface Props {
@@ -180,7 +181,7 @@ const styles = StyleSheet.create({
     // height: 60,
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 30,
+    paddingHorizontal: scaleWidth(30),
     backgroundColor: COLORS.SecondaryGreen,
     justifyContent: 'space-between',
     marginTop: Platform.OS === 'ios' ? 0 : 28,

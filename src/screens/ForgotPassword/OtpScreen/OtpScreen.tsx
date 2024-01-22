@@ -169,7 +169,7 @@ const styles = StyleSheet.create({
     fontSize: normalizeFont(16),
     color: '#fff',
     paddingVertical: 20,
-    paddingHorizontal: 78,
+    paddingHorizontal: scaleWidth(78),
   },
   danger: {
     color: 'red',

@@ -1,5 +1,6 @@
 import {COLORS} from '../../Constants/enums/colorsEnum';
 import {StyleSheet} from 'react-native';
+import { scaleWidth } from '../../Constants/enums/Dimensions';
 
 const styles = StyleSheet.create({
   container: {
@@ -45,7 +46,7 @@ const styles = StyleSheet.create({
     height: 30,
     justifyContent: 'center',
     alignItems: 'center',
-    paddingHorizontal: 20,
+    paddingHorizontal: scaleWidth(20),
   },
   shadowClass: {
     marginTop: 0,

@@ -72,7 +72,7 @@ const styles = StyleSheet.create({
   ListBox: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 10,
+    paddingHorizontal: scaleWidth(10),
     paddingVertical: 10,
     marginBottom: scaleHeight(24),
     borderRadius: 8,

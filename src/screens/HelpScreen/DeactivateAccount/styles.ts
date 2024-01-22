@@ -1,4 +1,5 @@
 import {View, Text, StyleSheet, Button, Platform} from 'react-native';
+import { scaleWidth } from '../../../Constants/enums/Dimensions';
 
 const styles = StyleSheet.create({
   keyboardAvoidingView: {
@@ -89,7 +90,7 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     marginTop: 38,
     paddingVertical: 20,
-    paddingHorizontal: 78,
+    paddingHorizontal: scaleWidth(78),
   },
   loginBtnLbl: {
     textAlign: 'center',
@@ -115,13 +116,13 @@ const styles = StyleSheet.create({
   },
   flagContainer: {
     backgroundColor: '#FFFFFF',
-    paddingHorizontal: 20,
+    paddingHorizontal: scaleWidth(20),
     paddingVertical: 10,
     borderRadius: 12,
   },
   phonetexbox: {
     backgroundColor: '#FFFFFF',
-    paddingHorizontal: 20,
+    paddingHorizontal: scaleWidth(20),
     paddingVertical: Platform.OS === 'ios' ? 15 : 0,
     marginHorizontal: 5,
     flex: 1,

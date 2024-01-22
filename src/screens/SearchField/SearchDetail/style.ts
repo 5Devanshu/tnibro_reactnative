@@ -1,6 +1,7 @@
 import {COLORS} from '../../../Constants/enums/colorsEnum';
 import {Platform} from 'react-native';
 import {StyleSheet} from 'react-native';
+import { scaleWidth } from '../../../Constants/enums/Dimensions';
 
 const styles = StyleSheet.create({
   scrollContainer: {
@@ -49,8 +50,8 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#F4F9F5', //
-    borderTopLeftRadius: 30,
-    borderTopRightRadius: 30,
+    borderTopLeftRadius: scaleWidth(30),
+    borderTopRightRadius: scaleWidth(30),
     marginTop: 30,
   },
   headerView: {

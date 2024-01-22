@@ -239,7 +239,7 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     alignSelf: 'center',
     paddingVertical: 20,
-    paddingHorizontal: 78,
+    paddingHorizontal: scaleWidth(78),
   },
   VerifyBtnLbl: {
     textAlign: 'center',

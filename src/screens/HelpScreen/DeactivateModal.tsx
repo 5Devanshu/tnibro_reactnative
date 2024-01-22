@@ -2,6 +2,7 @@ import React from 'react';
 import {View, Modal, Text, StyleSheet, TouchableOpacity, Image} from 'react-native';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import {CONSTANT_TEXT} from '../../Constants/enums/constantText';
+import { scaleWidth } from '../../Constants/enums/Dimensions';
 
 const DeactivateModal = (props: any) => {
   const {
@@ -93,11 +94,11 @@ const styles = StyleSheet.create({
     color: '#696969',
     fontSize: 22,
     fontWeight: '500',
-    paddingHorizontal: 5,
+    paddingHorizontal: scaleWidth(5),
   },
   txtDesc: {
     marginTop: 20,
-    paddingHorizontal: 25.16,
+    paddingHorizontal: scaleWidth(25.16),
     textAlign: 'center',
     color: '#5D6166',
     fontSize: 15,
@@ -116,7 +117,7 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontWeight: '600',
     lineHeight: 17,
-    paddingHorizontal: 30,
+    paddingHorizontal: scaleWidth(30),
     paddingVertical: 9,
   },
   yesContainer: {borderRadius: 10, backgroundColor: '#EDEDED', marginLeft: 5},
@@ -125,7 +126,7 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontWeight: '600',
     lineHeight: 17,
-    paddingHorizontal: 30,
+    paddingHorizontal: scaleWidth(30),
     paddingVertical: 9,
   },
   ActiveateContainer: {

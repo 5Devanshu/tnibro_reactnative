@@ -2,6 +2,7 @@ import React, {useState} from 'react';
 import {StyleSheet, Text, View, Dimensions} from 'react-native';
 import {Dropdown} from 'react-native-element-dropdown';
 import {COLORS} from '../Constants/enums/colorsEnum';
+import { scaleWidth } from '../Constants/enums/Dimensions';
 
 const DropdownComponent = props => {
   const {
@@ -67,7 +68,7 @@ const styles = StyleSheet.create({
     borderColor: 'gray',
     borderWidth: 0.5,
     borderRadius: 8,
-    paddingHorizontal: 8,
+    paddingHorizontal: scaleWidth(8),
   },
   icon: {
     marginRight: 5,
@@ -78,7 +79,7 @@ const styles = StyleSheet.create({
     left: 22,
     top: 8,
     zIndex: 999,
-    paddingHorizontal: 8,
+    paddingHorizontal: scaleWidth(8),
     fontSize: 14,
     color: '#303030',
   },

@@ -44,7 +44,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     flexDirection: 'row',
-    borderTopLeftRadius: 10,
+    borderTopLeftRadius: scaleWidth(10),
     // elevation: 5,
     // shadowColor: '#2B3F28',
     // shadowOffset: {

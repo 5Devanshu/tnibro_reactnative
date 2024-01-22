@@ -53,7 +53,7 @@ emailheader:{
     backgroundColor: '#FFFFFF',
     color: '#8B9199',
     paddingVertical: 14,
-    paddingHorizontal: 16,
+    paddingHorizontal: scaleWidth(16),
     fontSize: 16,
     marginTop: 8,
     borderRadius: 12,
@@ -72,7 +72,7 @@ emailheader:{
     fontSize: 16,
     color: '#fff',
     paddingVertical: 20,
-    paddingHorizontal: 78,
+    paddingHorizontal: scaleWidth(78),
   },
 });
 export default styles;

@@ -255,8 +255,8 @@ const styles = StyleSheet.create({
   KeyboardAvoidingViewStyle: {
     backgroundColor: '#F2F2F2',
     height: '90%',
-    borderTopLeftRadius: 24,
-    borderTopRightRadius: 24,
+    borderTopLeftRadius: scaleWidth(24),
+    borderTopRightRadius: scaleWidth(24),
     position: 'absolute',
     bottom: 0,
     width: '100%',

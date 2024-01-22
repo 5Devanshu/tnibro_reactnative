@@ -4,6 +4,7 @@ import {Dropdown} from 'react-native-element-dropdown';
 import {COLORS} from '../../Constants/enums/colorsEnum';
 import {FixedValue} from '../../Constants/enums/numberEnum';
 import {GlobalStyleValues} from '../../Constants/enums/globalStyleEnum';
+import { scaleWidth } from '../../Constants/enums/Dimensions';
 
 const WatchListDropdown = (props: any) => {
   const {title, data = [], onSelect, defaultValue = '', height, value} = props;
@@ -65,7 +66,7 @@ const styles = StyleSheet.create({
     left: FixedValue.CONSTANT_VALUE_22,
     top: FixedValue.CONSTANT_VALUE_8,
     zIndex: FixedValue.CONSTANT_VALUE_999,
-    paddingHorizontal: FixedValue.CONSTANT_VALUE_8,
+    paddingHorizontal: scaleWidth(FixedValue.CONSTANT_VALUE_8),
     fontSize: FixedValue.CONSTANT_VALUE_10,
     color: COLORS.Black,
   },

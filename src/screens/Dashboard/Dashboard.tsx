@@ -144,61 +144,59 @@ const Dashboard: React.FC<any> = (props: any) => {
     {index: '8', label: 'Nifty500', value: 'nifty500'},
   ];
   const Sector = [
-    {index: '1', label: 'All', value: 'all'},
-    {index: '2', label: 'Healthcare', value: 'healthcare'},
-    {index: '3', label: 'Commodities', value: 'commodities'},
-    {index: '4', label: 'Metal', value: 'metal'},
-    {index: '5', label: 'Auto', value: 'auto'},
-    {index: '6', label: 'FMCG', value: 'fmcg'},
-    {index: '7', label: 'Oil & Gas', value: 'oil&gas'},
-    {index: '8', label: 'Finance', value: 'finance'},
-    {index: '9', label: 'Bank', value: 'bank'},
-    {index: '10', label: 'IT', value: 'IT'},
-    {index: '11', label: 'Industrials', value: 'industrials'},
-    {index: '12', label: 'Pharmaceuticals', value: 'pharmaceuticals'},
-    {index: '13', label: 'Textiles', value: 'textiles'},
-    {index: '14', label: 'Real Estate', value: 'real&estate'},
-    {index: '15', label: 'Media', value: 'media'},
-    {index: '16', label: 'Hotels', value: 'hotels'},
-    {index: '17', label: 'Miscellaneous', value: 'miscellaneous'},
-    {index: '18', label: 'Telecom', value: 'telecom'},
-    // {index: '19', label: 'Metals', value: 'metals'},
-    {index: '20', label: 'Ethanol', value: 'ethanol'},
-    {index: '21', label: 'Sugar', value: 'sugar'},
-    //
-    {index: '22', label: 'Navratna', value: 'navratna'},
-    {index: '23', label: 'Maharatna', value: 'maharatna'},
-    {index: '24', label: 'Miniratna', value: 'miniratna'},
-    {index: '25', label: 'Construction', value: 'construction'},
-    {index: '26', label: 'Agrochemicals', value: 'agrochemicals'},
-    {index: '27', label: 'Paints', value: 'paints'},
-    {index: '28', label: 'Jewellery', value: 'jewellery'},
-    {index: '29', label: 'Power', value: 'power'},
-    {index: '30', label: 'Chemicals', value: 'chemicals'},
-    {index: '31', label: 'Education', value: 'education'},
-    {index: '32', label: 'Packaging', value: 'packaging'},
-    {index: '33', label: 'Glass', value: 'glass'},
-    {index: '34', label: 'Beverages', value: 'beverages'},
-    {index: '35', label: 'Electronics', value: 'electronics'},
-    {index: '36', label: 'Electricals', value: 'electricals'},
-    {index: '37', label: 'Apparel', value: 'apparel'},
-    {index: '38', label: 'Diversified', value: 'diversified'},
-    {index: '39', label: 'Renewable', value: 'renewable'},
-    {index: '40', label: 'Cement', value: 'cement'},
-    {index: '41', label: 'Machinery', value: 'machinery'},
-    {index: '42', label: 'Ratings', value: 'ratings'},
-    {index: '43', label: 'Shipbuilding', value: 'shipbuilding'},
-    {index: '44', label: 'Petrochemicals', value: 'petrochemicals'},
-    {index: '45', label: 'Retail', value: 'retail'},
-    {index: '46', label: 'Publishing', value: 'publishing'},
-    {index: '47', label: 'Utilities', value: 'utilities'},
-    {index: '48', label: 'Rubber', value: 'rubber'},
-    {index: '49', label: 'Logistics', value: 'logistics'},
-    {index: '50', label: 'Batteries', value: 'batteries'},
-    {index: '51', label: 'Agro', value: 'agro'},
-    {index: '52', label: 'Trading', value: 'trading'},
-    {index: '53', label: 'Tyres', value: 'tyres'},
-    {index: '54', label: 'Breweries', value: 'breweries'},
+    {index: '0', label: 'All', value: 'all'},
+    {index: '1', label: 'Agro', value: 'agro'},
+    {index: '2', label: 'Agrochemicals', value: 'agrochemicals'},
+    {index: '3', label: 'Apparel', value: 'apparel'},
+    {index: '4', label: 'Auto', value: 'auto'},
+    {index: '5', label: 'Bank', value: 'bank'},
+    {index: '6', label: 'Batteries', value: 'batteries'},
+    {index: '7', label: 'Beverages', value: 'beverages'},
+    {index: '8', label: 'Breweries', value: 'breweries'},
+    {index: '9', label: 'Cement', value: 'cement'},
+    {index: '10', label: 'Chemicals', value: 'chemicals'},
+    {index: '11', label: 'Commodities', value: 'commodities'},
+    {index: '12', label: 'Construction', value: 'construction'},
+    {index: '13', label: 'Diversified', value: 'diversified'},
+    {index: '14', label: 'Education', value: 'education'},
+    {index: '15', label: 'Electricals', value: 'electricals'},
+    {index: '16', label: 'Electronics', value: 'electronics'},
+    {index: '17', label: 'Ethanol', value: 'ethanol'},
+    {index: '18', label: 'Finance', value: 'finance'},
+    {index: '19', label: 'FMCG', value: 'fmcg'},
+    {index: '20', label: 'Glass', value: 'glass'},
+    {index: '21', label: 'Healthcare', value: 'healthcare'},
+    {index: '22', label: 'Hotels', value: 'hotels'},
+    {index: '23', label: 'Industrials', value: 'industrials'},
+    {index: '24', label: 'IT', value: 'IT'},
+    {index: '25', label: 'Jewellery', value: 'jewellery'},
+    {index: '26', label: 'Logistics', value: 'logistics'},
+    {index: '27', label: 'Machinery', value: 'machinery'},
+    {index: '28', label: 'Maharatna', value: 'maharatna'},
+    {index: '29', label: 'Media', value: 'media'},
+    {index: '30', label: 'Metal', value: 'metal'},
+    {index: '31', label: 'Miniratna', value: 'miniratna'},
+    {index: '32', label: 'Miscellaneous', value: 'miscellaneous'},
+    {index: '33', label: 'Navratna', value: 'navratna'},
+    {index: '34', label: 'Oil & Gas', value: 'oil&gas'},
+    {index: '35', label: 'Packaging', value: 'packaging'},
+    {index: '36', label: 'Paints', value: 'paints'},
+    {index: '37', label: 'Petrochemicals', value: 'petrochemicals'},
+    {index: '38', label: 'Pharmaceuticals', value: 'pharmaceuticals'},
+    {index: '39', label: 'Power', value: 'power'},
+    {index: '40', label: 'Publishing', value: 'publishing'},
+    {index: '41', label: 'Ratings', value: 'ratings'},
+    {index: '42', label: 'Real Estate', value: 'real&estate'},
+    {index: '43', label: 'Renewable', value: 'renewable'},
+    {index: '44', label: 'Retail', value: 'retail'},
+    {index: '45', label: 'Rubber', value: 'rubber'},
+    {index: '46', label: 'Shipbuilding', value: 'shipbuilding'},
+    {index: '47', label: 'Sugar', value: 'sugar'},
+    {index: '48', label: 'Telecom', value: 'telecom'},
+    {index: '49', label: 'Textiles', value: 'textiles'},
+    {index: '50', label: 'Trading', value: 'trading'},
+    {index: '51', label: 'Tyres', value: 'tyres'},
+    {index: '52', label: 'Utilities', value: 'utilities'},
   ];
   useEffect(() => {
     // call the function show all the watchlist
@@ -456,22 +454,28 @@ const Dashboard: React.FC<any> = (props: any) => {
   useEffect(() => {
     const checkAppVersion = async () => {
       try {
+        let versionConfig = {};
+        const currentVersion = VersionCheck.getCurrentVersion();
         const bundleId = 'org.reactjs.native.example.tnibro';
-        const lookupUrl = `https://itunes.apple.com/in/lookup?bundleId=${bundleId}`;
+        if (Platform.OS === 'ios') {
+          const packageName = await VersionCheck.getPackageName();
+          const countryName = await VersionCheck.getCountry();
+          versionConfig['provider'] = () =>
+            fetch(
+              `https://itunes.apple.com/${countryName.toLowerCase()}/lookup?bundleId=${packageName}`,
+            )
+              .then(r => r.json())
+              .then(res => res?.results[0]?.version || currentVersion);
+        }
 
         const latestVersion =
           Platform.OS === 'ios'
-            ? await fetch(`https://itunes.apple.com/in/lookup?bundleId=${bundleId}`)
-                .then(r => r.json())
-                .then(res => {
-                  return res?.results[0]?.version;
-                })
+            ? await VersionCheck.getLatestVersion(versionConfig)
             : await VersionCheck.getLatestVersion({
                 provider: 'playStore',
                 packageName: 'com.tnibro',
                 ignoreErrors: true,
               });
-        const currentVersion = VersionCheck.getCurrentVersion();
 
         if (latestVersion > currentVersion) {
           Alert.alert(
@@ -480,6 +484,7 @@ const Dashboard: React.FC<any> = (props: any) => {
             [
               {
                 text: 'Update now',
+                style: 'default',
                 onPress: () => {
                   Linking.openURL(
                     Platform.OS === 'ios'
@@ -536,7 +541,7 @@ const Dashboard: React.FC<any> = (props: any) => {
         style={{
           width: '90%',
           backgroundColor: '#FFFFFF',
-          paddingHorizontal: 10,
+          paddingHorizontal: scaleWidth(10),
           paddingVertical: 20,
           borderLeftColor: 'green',
           borderLeftWidth: 2,
@@ -554,7 +559,7 @@ const Dashboard: React.FC<any> = (props: any) => {
         style={{
           width: '90%',
           backgroundColor: '#FF3B3F',
-          paddingHorizontal: 10,
+          paddingHorizontal: scaleWidth(10),
           paddingVertical: 20,
         }}>
         <Text allowFontScaling={false} style={{color: '#FFFFFF', fontWeight: '600'}}>
@@ -598,7 +603,7 @@ const Dashboard: React.FC<any> = (props: any) => {
             flexDirection: 'row',
             justifyContent: 'space-between',
             backgroundColor: '#DFFFE8',
-            paddingHorizontal: 30,
+            paddingHorizontal: scaleWidth(30),
           }}>
           <DropdownComnComponent
             title="Segment"
@@ -626,7 +631,7 @@ const Dashboard: React.FC<any> = (props: any) => {
             flexDirection: 'row',
             justifyContent: 'space-between',
             backgroundColor: '#DFFFE8',
-            paddingHorizontal: 30,
+            paddingHorizontal: scaleWidth(30),
             marginTop: 22,
           }}>
           <DropdownComnComponent
@@ -654,8 +659,8 @@ const Dashboard: React.FC<any> = (props: any) => {
           style={{
             flexDirection: 'row',
             justifyContent: 'space-between',
-            backgroundColor: '#pink',
-            paddingHorizontal: 30,
+            backgroundColor: '#DFFFE8',
+            paddingHorizontal: scaleWidth(30),
             marginTop: 10,
             // flex:1,
           }}>

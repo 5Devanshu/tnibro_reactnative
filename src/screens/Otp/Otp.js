@@ -27,6 +27,7 @@ import IMAGES from '../../Constants/enums/ImagesEnum';
 import DeviceInfo from 'react-native-device-info';
 import {ActivationVerify, loginActivation} from '../../apis/Onboarding/ActivationSlice';
 import Toast from 'react-native-toast-message';
+import { scaleWidth } from '../../Constants/enums/Dimensions';
 
 let timeout = null;
 export default function Otp({navigation, route}) {
@@ -189,7 +190,7 @@ export default function Otp({navigation, route}) {
           resizeMode="stretch"
           style={{
             flex: 1,
-            paddingHorizontal: 30,
+            paddingHorizontal: scaleWidth(30),
             backgroundColor: '#fff',
             marginTop: Platform.OS === 'ios' ? 40 : 0,
           }}>
@@ -212,7 +213,7 @@ export default function Otp({navigation, route}) {
               </View>
               <View style={styles.formCon}>
                 <OTPInputView
-                  style={{width: '100%', height: 200, paddingHorizontal: 30}}
+                  style={{width: '100%', height: 200, paddingHorizontal: scaleWidth(30)}}
                   pinCount={6}
                   autoFocusOnLoad={false}
                   codeInputFieldStyle={styles.underlineStyleBase}

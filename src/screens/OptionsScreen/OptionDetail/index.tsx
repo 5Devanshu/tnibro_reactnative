@@ -12,7 +12,7 @@ import {
 import IMAGES from '../../../Constants/enums/ImagesEnum';
 import {COLORS} from '../../../Constants/enums/colorsEnum';
 import styles from './style';
-import {normalizeFont} from '../../../Constants/enums/Dimensions';
+import {normalizeFont, scaleWidth} from '../../../Constants/enums/Dimensions';
 import {useDispatch, useSelector} from 'react-redux';
 import {useIsFocused} from '@react-navigation/native';
 import {
@@ -268,7 +268,7 @@ const OptionDetailScreen: React.FC<OptionListProps> = ({navigation, route}) => {
               flexDirection: 'row',
               justifyContent: 'space-between',
               backgroundColor: '#DFFFE8',
-              paddingHorizontal: 30,
+              paddingHorizontal: scaleWidth(30),
               marginVertical: 10,
             }}>
             <DropdownComnComponent

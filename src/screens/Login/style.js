@@ -1,5 +1,6 @@
 
 import { StyleSheet } from "react-native";
+import { scaleHeight, scaleWidth } from "../../Constants/enums/Dimensions";
 
 const styles = StyleSheet.create({
     container: {
@@ -59,7 +60,7 @@ const styles = StyleSheet.create({
       inputControl: {
         height: 44,
         backgroundColor: '#fff',
-        paddingHorizontal: 16,
+        paddingHorizontal: scaleWidth(16),
         borderRadius: 12,
         fontSize: 15,
         fontWeight: '500',
@@ -70,8 +71,8 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
         borderRadius: 25,
-        paddingVertical: 10,
-        paddingHorizontal: 20,
+        paddingVertical: scaleHeight(10),
+        paddingHorizontal: scaleWidth(20),
         borderWidth: 1,
         backgroundColor: 'green',
         borderColor: 'green',

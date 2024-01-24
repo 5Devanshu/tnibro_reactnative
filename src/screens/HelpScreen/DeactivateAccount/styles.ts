@@ -1,5 +1,5 @@
 import {View, Text, StyleSheet, Button, Platform} from 'react-native';
-import { scaleWidth } from '../../../Constants/enums/Dimensions';
+import { scaleHeight, scaleWidth } from '../../../Constants/enums';
 
 const styles = StyleSheet.create({
   keyboardAvoidingView: {
@@ -31,7 +31,7 @@ const styles = StyleSheet.create({
     tintColor: '#339502',
   },
   backbtnView: {
-    paddingBottom: 39,
+    paddingBottom: scaleHeight(39),
     marginHorizontal: 32,
   },
   txtHelp: {
@@ -89,7 +89,7 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     alignSelf: 'center',
     marginTop: 38,
-    paddingVertical: 20,
+    paddingVertical: scaleHeight(20),
     paddingHorizontal: scaleWidth(78),
   },
   loginBtnLbl: {
@@ -100,7 +100,7 @@ const styles = StyleSheet.create({
   Checkboxcontainer: {
     backgroundColor: '#fff',
     marginTop: 20,
-    paddingTop: 15,
+    paddingTop: scaleHeight(15),
   },
   phoneno: {
     color: '#5D6166',
@@ -117,13 +117,13 @@ const styles = StyleSheet.create({
   flagContainer: {
     backgroundColor: '#FFFFFF',
     paddingHorizontal: scaleWidth(20),
-    paddingVertical: 10,
+    paddingVertical: scaleHeight(10),
     borderRadius: 12,
   },
   phonetexbox: {
     backgroundColor: '#FFFFFF',
     paddingHorizontal: scaleWidth(20),
-    paddingVertical: Platform.OS === 'ios' ? 15 : 0,
+    paddingVertical: Platform.OS === 'ios' ? scaleHeight(15) : scaleHeight(0),
     marginHorizontal: 5,
     flex: 1,
     flexDirection: 'row',

@@ -21,7 +21,7 @@ import {deleteAlert, getAlert} from '../../../apis/Onboarding/authenticationSlic
 import {postSearchDetail} from '../../../apis/Onboarding/SearchSlice';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import DatePicker from 'react-native-date-picker';
-import {getFormatedDate} from 'react-native-modern-datepicker';
+// import {getFormatedDate} from 'react-native-modern-datepicker';
 import moment from 'moment';
 import {scaleHeight, scaleWidth} from '../../../Constants/enums/Dimensions';
 import styles from './style';
@@ -376,7 +376,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
               {check && (
                 <Text
                   allowFontScaling={false}
-                  style={{paddingVertical: 6, color: colors, fontSize: 14}}>
+                  style={{paddingVertical: scaleHeight(6), color: colors, fontSize: 14}}>
                   {'  '}
                   {percent}%
                 </Text>

@@ -298,9 +298,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: '#FFFFFF',
     borderRadius: 8,
-    paddingHorizontal: 8,
+    paddingHorizontal: scaleWidth(8),
     marginTop: 26,
-    paddingVertical: Platform.OS === 'ios' ? 12 : 0,
+    paddingVertical: Platform.OS === 'ios' ? scaleHeight(12) : scaleHeight(0),
     borderWidth: 0.1,
     borderColor: '#E5E6ED',
   },
@@ -312,7 +312,7 @@ const styles = StyleSheet.create({
   itemContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    paddingVertical: 11,
+    paddingVertical: scaleHeight(11),
   },
   itemName: {
     fontSize: normalizeFont(15),

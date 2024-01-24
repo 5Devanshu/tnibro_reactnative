@@ -12,7 +12,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF',
   },
   container: {
-    paddingHorizontal: 30,
+    paddingHorizontal: scaleWidth(30),
     backgroundColor: '#E5FFED',
     borderBottomLeftRadius: 40,
     borderBottomRightRadius: 40,
@@ -47,8 +47,8 @@ const styles = StyleSheet.create({
     borderRadius: 22,
     alignItems: 'center',
     flexDirection: 'row',
-    paddingHorizontal: 22,
-    paddingVertical: 14,
+    paddingHorizontal: scaleWidth(22),
+    paddingVertical: scaleHeight(14),
   },
   symbolText: {
     color: '#FFFFFF',
@@ -67,7 +67,7 @@ const styles = StyleSheet.create({
     elevation: 5,
     borderRadius: 10,
     height: (height * 65.5) / 100,
-    paddingHorizontal: 10,
+    paddingHorizontal: scaleWidth(10),
   },
   loaderContainer: {
     height: '100%',

@@ -24,7 +24,7 @@ import AlertModalPopup from './AlertModal';
 import {ActivityIndicator} from 'react-native';
 import {CONSTANT_TEXT} from '../../../Constants/enums/constantText';
 import {useIsFocused} from '@react-navigation/native';
-import {scaleHeight} from '../../../Constants/enums/Dimensions';
+import {scaleHeight, scaleWidth} from '../../../Constants/enums/Dimensions';
 import {COLORS} from '../../../Constants/enums/colorsEnum';
 import Toast from 'react-native-toast-message';
 import MainComponent from '../../../Components/MainComponent';
@@ -199,8 +199,8 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
         style={{
           width: '90%',
           backgroundColor: '#FFFFFF',
-          paddingHorizontal: 10,
-          paddingVertical: 20,
+          paddingHorizontal: scaleWidth(10),
+          paddingVertical: scaleHeight(20),
           borderLeftColor: 'green',
           borderLeftWidth: 2,
         }}>
@@ -217,8 +217,8 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
         style={{
           width: '90%',
           backgroundColor: '#FF3B3F',
-          paddingHorizontal: 10,
-          paddingVertical: 20,
+          paddingHorizontal: scaleWidth(10),
+          paddingVertical: scaleHeight(20),
         }}>
         <Text allowFontScaling={false} style={{color: '#FFFFFF', fontWeight: '600'}}>
           {internalState.text1}

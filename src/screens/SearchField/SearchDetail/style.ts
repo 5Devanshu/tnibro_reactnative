@@ -1,7 +1,7 @@
 import {COLORS} from '../../../Constants/enums/colorsEnum';
 import {Platform} from 'react-native';
 import {StyleSheet} from 'react-native';
-import { scaleWidth } from '../../../Constants/enums/Dimensions';
+import { scaleHeight, scaleWidth } from '../../../Constants/enums/Dimensions';
 
 const styles = StyleSheet.create({
   scrollContainer: {
@@ -35,7 +35,7 @@ const styles = StyleSheet.create({
   Maincontainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    paddingHorizontal: 32,
+    paddingHorizontal: scaleWidth(32),
     backgroundColor: '#FFF',
     marginBottom: 12,
     borderColor: '#ADADAD',
@@ -60,13 +60,13 @@ const styles = StyleSheet.create({
   },
   txtStockDetail: {
     color: '#000',
-    paddingVertical: 21,
+    paddingVertical: scaleHeight(21),
     marginLeft: 32,
     fontSize: 17,
   },
   stockDetailContainer: {
     backgroundColor: '#FAFFFB',
-    paddingBottom: 50,
+    paddingBottom: scaleHeight(50),
   },
   noResultContainer: {
     alignItems: 'center',
@@ -174,14 +174,14 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   textValue: {
-    paddingVertical: 6,
+    paddingVertical: scaleHeight(6),
     color: '#000',
     fontSize: 14,
     textAlign: 'right',
     // alignSelf:'center',
   },
   DetailText: {
-    paddingVertical: 6,
+    paddingVertical: scaleHeight(6),
     color: '#666',
     fontSize: 14,
   },

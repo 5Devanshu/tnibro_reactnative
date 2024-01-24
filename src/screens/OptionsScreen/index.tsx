@@ -3,7 +3,7 @@ import {View, Text, FlatList, TouchableOpacity, Image, SafeAreaView} from 'react
 import styles from './styles';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import {COLORS} from '../../Constants/enums/colorsEnum';
-import {normalizeFont} from '../../Constants/enums/Dimensions';
+import {normalizeFont, scaleHeight, scaleWidth} from '../../Constants/enums/Dimensions';
 import {useDispatch, useSelector} from 'react-redux';
 import {useIsFocused} from '@react-navigation/native';
 import {getOptions} from '../../apis/Onboarding/OptionsSlice';
@@ -82,8 +82,8 @@ const OptionScreen = ({navigation}) => {
             style={{
               borderRadius: 10,
               backgroundColor: selectButton === 'calls' ? '#3EB602' : '#DFF1E5',
-              paddingVertical: 9,
-              paddingHorizontal: 15,
+              paddingVertical: scaleHeight(9),
+              paddingHorizontal: scaleWidth(15),
             }}
             onPress={() => handleFilter('calls')}>
             <Text allowFontScaling={false}
@@ -98,8 +98,8 @@ const OptionScreen = ({navigation}) => {
             style={{
               borderRadius: 10,
               backgroundColor: selectButton === 'puts' ? '#3EB602' : '#DFF1E5',
-              paddingVertical: 9,
-              paddingHorizontal: 15,
+              paddingVertical: scaleHeight(9),
+              paddingHorizontal: scaleWidth(15),
               marginLeft: 8,
             }}
             onPress={() => {
@@ -117,10 +117,10 @@ const OptionScreen = ({navigation}) => {
             style={{
               borderRadius: 10,
               backgroundColor: selectButton === 'all' ? '#3EB602' : '#DFF1E5',
-              paddingVertical: 9,
-              paddingHorizontal: 15,
+              paddingVertical: scaleHeight(9),
+              paddingHorizontal: scaleWidth(15),
               marginLeft: 10,
-            }}
+            }}  
             onPress={() => handleFilter('all')}>
             <Text allowFontScaling={false}
               style={{
@@ -191,8 +191,8 @@ const OptionScreen = ({navigation}) => {
               justifyContent: 'center',
               alignItems: 'center',
               marginHorizontal: 10,
-              paddingHorizontal: 8,
-              paddingVertical: 14,
+              paddingHorizontal: scaleWidth(8),
+              paddingVertical: scaleHeight(14),
             }}>
             <Text allowFontScaling={false}
               style={{
@@ -206,8 +206,8 @@ const OptionScreen = ({navigation}) => {
             style={{
               borderWidth: 1,
               //   padding: 5,
-              paddingHorizontal: 8,
-              paddingVertical: 14,
+              paddingHorizontal: scaleWidth(8),
+              paddingVertical: scaleHeight(14),
               borderRadius: 5,
               borderColor: item?.options === 'Buy Calls' ? COLORS.PrimaryGreen : '#F5594E',
               marginRight: 15,

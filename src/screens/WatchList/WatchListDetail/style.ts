@@ -70,7 +70,7 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
     textAlign: 'center',
     fontWeight: '500',
-    paddingHorizontal: 4,
+    paddingHorizontal: scaleWidth(4),
     paddingVetical: 2,
   },
   description: {
@@ -88,21 +88,21 @@ const styles = StyleSheet.create({
   },
   editButton: {
     backgroundColor: '#36B0F4',
-    paddingHorizontal: 10,
-    paddingVertical: 8,
+    paddingHorizontal: scaleWidth(10),
+    paddingVertical: scaleHeight(8),
     borderRadius: 5,
     justifyContent: 'center',
   },
   deleteButton: {
     backgroundColor: '#F44336',
-    paddingHorizontal: 10,
+    paddingHorizontal: scaleWidth(10),
     borderRadius: 5,
     justifyContent: 'center',
   },
   alertButton: {
     backgroundColor: '#34C85A',
-    paddingHorizontal: 10,
-    paddingVertical: 8,
+    paddingHorizontal: scaleWidth(10),
+    paddingVertical: scaleHeight(8),
     borderRadius: 5,
     justifyContent: 'center',
   },
@@ -115,7 +115,7 @@ const styles = StyleSheet.create({
     color: COLORS.Black,
     fontWeight: 'bold',
     fontSize: normalizeFont(24),
-    paddingVertical: 10,
+    paddingVertical: scaleHeight(10),
   },
 });
 export default styles;

@@ -14,6 +14,7 @@ import {useSelector} from 'react-redux';
 import {Formik} from 'formik';
 import * as Yup from 'yup';
 import IMAGES from '../../Constants/enums/ImagesEnum';
+import { scaleHeight, scaleWidth } from '../../Constants/enums/Dimensions';
 
 export default function Otp() {
   const authenticationData = useSelector(state => state.authentication);
@@ -131,7 +132,7 @@ const styles = StyleSheet.create({
   headerImg: {
     justifyContent: 'center',
     alignItems: 'center',
-    paddingBottom: 20,
+    paddingBottom: scaleHeight(20),
   },
   loginIcon: {
     alignSelf: 'center',
@@ -140,7 +141,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   container: {
-    paddingHorizontal: 20,
+    paddingHorizontal: scaleWidth(20),
     marginTop: 100,
   },
   loginLblCon: {
@@ -157,7 +158,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     position: 'relative',
     bottom: 35,
-    paddingBottom: 20,
+    paddingBottom: scaleHeight(20),
   },
   forgotDesLbl: {
     color: '#000',
@@ -192,8 +193,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 50,
-    paddingVertical: 10,
-    paddingHorizontal: 110,
+    paddingVertical: scaleHeight(10),
+    paddingHorizontal: scaleWidth(110),
     borderWidth: 1,
     backgroundColor: 'green',
     borderColor: 'green',
@@ -209,7 +210,7 @@ const styles = StyleSheet.create({
   inputControl: {
     height: 44,
     backgroundColor: '#fff',
-    paddingHorizontal: 70,
+    paddingHorizontal: scaleWidth(70),
     borderRadius: 12,
     fontSize: 15,
     fontWeight: '500',

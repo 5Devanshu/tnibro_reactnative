@@ -1,4 +1,4 @@
-import React, {useState, useEffect,memo} from 'react';
+import React, {useState, useEffect, memo} from 'react';
 import {
   View,
   Text,
@@ -14,6 +14,7 @@ import {
 import IMAGES from '../../../Constants/enums/ImagesEnum';
 import CommonButton from '../../../Components/Button/CommonButton';
 import {useIsFocused} from '@react-navigation/native';
+import { scaleHeight, scaleWidth } from '../../../Constants/enums/Dimensions';
 interface WatchListModalProps {
   isVisible: boolean;
   onClose: () => void;
@@ -87,7 +88,9 @@ const CreateNewWatchlist = React.memo(
                     />
                   </TouchableOpacity>
                 </View>
-                <Text allowFontScaling={false} style={styles.textHeader}>{textHeader}</Text>
+                <Text allowFontScaling={false} style={styles.textHeader}>
+                  {textHeader}
+                </Text>
                 <View
                   style={{
                     marginTop: 22,
@@ -102,18 +105,22 @@ const CreateNewWatchlist = React.memo(
                     shadowOpacity: 0.41,
                     shadowRadius: 9.11,
                     elevation: 14,
-                    paddingHorizontal: 37,
+                    paddingHorizontal: scaleWidth(37),
                   }}>
-                  <Text allowFontScaling={false} style={styles.nameLabel}>Name</Text>
+                  <Text allowFontScaling={false} style={styles.nameLabel}>
+                    Name
+                  </Text>
                   <TextInput
-                   allowFontScaling={false}
+                    allowFontScaling={false}
                     placeholderTextColor={'#959595'}
                     style={styles.input}
                     value={inputValue}
                     onChangeText={handleInputChange}
                     placeholder="Enter watchlist name"
                   />
-                  <Text allowFontScaling={false} style={styles.nameLabel}>Description</Text>
+                  <Text allowFontScaling={false} style={styles.nameLabel}>
+                    Description
+                  </Text>
                   <TextInput
                     allowFontScaling={false}
                     placeholderTextColor={'#959595'}
@@ -123,7 +130,9 @@ const CreateNewWatchlist = React.memo(
                     value={descriptionValue}
                     onChangeText={handleDescriptionChange}
                   />
-                  <Text allowFontScaling={false} style={{alignSelf: 'flex-end', color: 'black', fontSize: 10}}>
+                  <Text
+                    allowFontScaling={false}
+                    style={{alignSelf: 'flex-end', color: 'black', fontSize: 10}}>
                     {characterCount} / 200
                   </Text>
                   <View style={styles.mainView}>
@@ -134,15 +143,16 @@ const CreateNewWatchlist = React.memo(
                           marginHorizontal: 5,
                           marginVertical: 5,
                           backgroundColor: inputValue && descriptionValue ? '#46B6F5' : '#CCCCCC', // Change the color when disabled
-                          paddingHorizontal: 14,
-                          paddingVertical: 7,
+                          paddingHorizontal: scaleWidth(14),
+                          paddingVertical: scaleHeight(7),
                           borderRadius: 7,
                         },
                       ]}
                       onPress={handleSave}
                       disabled={!inputValue || !descriptionValue} // Disable the button if either input field is empty
                     >
-                      <Text allowFontScaling={false}
+                      <Text
+                        allowFontScaling={false}
                         style={[
                           {color: '#FFF', fontWeight: '500', textAlign: 'center', fontSize: 10},
                         ]}>
@@ -205,7 +215,7 @@ const styles = StyleSheet.create({
     height: 34,
     fontSize: 9,
     color: '#000',
-    paddingLeft: 10,
+    paddingLeft: scaleWidth(10),
     borderWidth: 1,
     backgroundColor: '#F2F2F2',
     borderColor: '#C9C9C9',
@@ -214,7 +224,7 @@ const styles = StyleSheet.create({
     height: 67,
     fontSize: 10,
     color: '#000',
-    paddingLeft: 10,
+    paddingLeft: scaleWidth(10),
     borderWidth: 1,
     borderColor: '#C9C9C9',
     backgroundColor: '#F2F2F2',

@@ -21,7 +21,8 @@ import FormInput from '../../Components/FormInput';
 import {PASSWORD_REGEX} from '../../constants';
 import styles from './style';
 import {CONSTANT_TEXT} from '../../Constants/enums/constantText';
-import IMAGES from '../..//Constants/enums/ImagesEnum';
+import IMAGES from '../../Constants/enums/ImagesEnum';
+import { scaleWidth } from '../../Constants/enums/Dimensions';
 
 const abroadUser = {
   email: '',
@@ -153,7 +154,7 @@ export default function Login({navigation, route}) {
           <ImageBackground
             source={IMAGES.Tnibro_Back_Light}
             resizeMode="stretch"
-            style={{flex: 1, paddingHorizontal: 30, backgroundColor: '#fff'}}>
+            style={{flex: 1, paddingHorizontal: scaleWidth(30), backgroundColor: '#fff'}}>
             <View style={styles.header}>
               <Image source={IMAGES.Logotnibro_New} style={styles.image1} />
             </View>

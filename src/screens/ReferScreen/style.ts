@@ -1,5 +1,5 @@
 import {Dimensions, Platform, StyleSheet} from 'react-native';
-import {scaleHeight, scaleWidth, normalizeFont} from '../../Constants/enums/Dimensions';
+import {normalizeFont, scaleHeight, scaleWidth} from '../../Constants/enums';
 import {COLORS} from '../../Constants/enums/colorsEnum';
 
 const styles = StyleSheet.create({
@@ -56,8 +56,8 @@ const styles = StyleSheet.create({
     borderColor: '#339502',
     borderStyle: 'dashed',
     marginTop: 19,
-    paddingVertical: 5,
-    paddingHorizontal: 11,
+    paddingVertical: scaleHeight(5),
+    paddingHorizontal: scaleWidth(11),
     justifyContent: 'space-between',
     alignItems: 'center',
   },
@@ -86,7 +86,7 @@ const styles = StyleSheet.create({
   },
   textShare: {
     textAlign: 'center',
-    paddingLeft: 14,
+    paddingLeft: scaleWidth(14),
     color: '#5E5E5E',
     fontSize: 6,
     fontWeight: '400',
@@ -94,7 +94,7 @@ const styles = StyleSheet.create({
   },
   textCode: {
     textAlign: 'center',
-    paddingLeft: 14,
+    paddingLeft: scaleWidth(14),
     color: '#5E5E5E',
     fontSize: 6,
     fontWeight: '400',
@@ -119,8 +119,8 @@ const styles = StyleSheet.create({
     // alignItems: 'center',
     // backgroundColor: '#13A6DD',
     // borderRadius: 48,
-    // paddingVertical: 6,
-    // paddingHorizontal: 6,
+    // paddingVertical: scaleHeight(6),
+    // paddingHorizontal: scaleWidth(6),
     // height:34,
     // width:23
   },
@@ -141,9 +141,9 @@ const styles = StyleSheet.create({
     marginBottom: Platform.OS === 'ios' ? 0 : 50,
   },
   bottomcontent: {
-    paddingTop: 18,
-    paddingBottom: 22,
-    paddingHorizontal: 20,
+    paddingTop: scaleHeight(18),
+    paddingBottom: scaleHeight(22),
+    paddingHorizontal: scaleWidth(20),
     borderWidth: 1,
     borderColor: '#EEEEEE',
     borderRadius: 13,

@@ -1,6 +1,7 @@
 import {StyleSheet} from 'react-native';
 import {COLORS} from '../../../Constants/enums/colorsEnum';
 import { Dimensions } from 'react-native';
+
 const windowWidth = Dimensions.get('window').width;
 
 const styles = StyleSheet.create({

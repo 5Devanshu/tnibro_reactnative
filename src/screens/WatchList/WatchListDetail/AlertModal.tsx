@@ -7,6 +7,7 @@ import {addAlertWatchList, getWatchlist} from '../../../apis/Onboarding/watchlis
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import DeviceInfo from 'react-native-device-info';
 import {uploadFcmToken} from '../../../apis/Onboarding/authenticationSlice';
+import { scaleWidth } from '../../../Constants/enums/Dimensions';
 
 const AlertModal = (props: any) => {
   const {isVisible, onClose, alertWatchlistId, alertName, alerStatus} = props;
@@ -192,7 +193,7 @@ const AlertModal = (props: any) => {
                 shadowOpacity: 0.41,
                 shadowRadius: 9.11,
                 elevation: 14,
-                paddingHorizontal: 37,
+                paddingHorizontal: scaleWidth(37),
               }}>
               <Text allowFontScaling={false}
                 style={{

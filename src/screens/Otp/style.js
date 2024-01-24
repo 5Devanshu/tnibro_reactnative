@@ -1,4 +1,5 @@
 import { StyleSheet } from "react-native";
+import { scaleHeight, scaleWidth } from "../../Constants/enums/Dimensions";
 
 const styles = StyleSheet.create({
     mainCon: {
@@ -70,8 +71,8 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
         borderRadius: 30,
-        paddingVertical: 10,
-        paddingHorizontal: 110,
+        paddingVertical: scaleHeight(10),
+        paddingHorizontal: scaleWidth(110),
         borderWidth: 1,
         backgroundColor: 'green',
         borderColor: 'green',

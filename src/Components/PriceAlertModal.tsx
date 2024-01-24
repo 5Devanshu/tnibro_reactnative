@@ -55,7 +55,7 @@ const PurchaseAlert = (props: any) => {
     const alertTypeIndex = alertTypes.findIndex(
       item => item.label === (selectedAlertType || defaultData?.alert_type),
     );
-
+    
     if (alertTypeIndex > -1) {
       return alertTypes[alertTypeIndex];
     }
@@ -74,12 +74,12 @@ const PurchaseAlert = (props: any) => {
       initialValues={{
         price: defaultData?.price || defaultPrice,
         alert_type: defaultData || selectedAlertType ? getAlertType() : '',
-        time_frame: defaultData ? getIntervalType()?.value : '',
+        // time_frame: defaultData ? getIntervalType()?.value : '',
       }}
       onSubmit={handleSubmit}
       validationSchema={Yup.object().shape({
         alert_type: Yup.object().required('Alert type is Required').nullable(),
-        time_frame: Yup.string().required('This field is Required').nullable(),
+        // time_frame: Yup.string().required('This field is Required').nullable(),
       })}>
       {({handleSubmit, setFieldValue, values, errors, touched, isSubmitting}) => (
         <View>
@@ -98,7 +98,7 @@ const PurchaseAlert = (props: any) => {
               }}
             />
           </View>
-          <View style={styles.input}>
+          {/* <View style={styles.input}>
             <DropdownComponent
               title="Select Interval"
               data={intervalTypes}
@@ -111,7 +111,7 @@ const PurchaseAlert = (props: any) => {
             <Text allowFontScaling={false} style={{color: 'red'}}>
               {errors.time_frame}
             </Text>
-          </View>
+          </View> */}
           <View style={styles.formAction}>
             {isAlertLoading ? (
               <View style={styles.btn}>
@@ -235,8 +235,8 @@ const ValueAlert = (props: any) => {
 };
 
 const intervalTypes = [
-  // {id: 1, value: '1-min', label: '1-min'},
   {id: 1, value: '1-d', label: '1-day'},
+  // {id: 1, value: '1-min', label: '1-min'},
   // {id: 2, value: '5-min', label: '5-min'},
   // {id: 3, value: '15-min', label: '15-min'},
   // {id: 4, value: '30-min', label: '30-min'},

@@ -14,6 +14,7 @@ import deactivateId from '../apis/Onboarding/DeactivateSlice';
 import activationId from '../apis/Onboarding/ActivationSlice';
 import tickerSlice from '../apis/Onboarding/TickerSlice';
 import SectorStockSlice from '../apis/Onboarding/SectorStock/SectorStockSlice';
+import NewListingSlice from '../apis/Onboarding/NewListingApi/NewListingSlice';
 
 export const rootReducer = {
   authentication,
@@ -32,6 +33,7 @@ export const rootReducer = {
   activationId,
   tickerSlice,
   SectorStockSlice,
+  NewListingSlice,
 };
 
 export type RootState = ReturnType<typeof rootReducer>;

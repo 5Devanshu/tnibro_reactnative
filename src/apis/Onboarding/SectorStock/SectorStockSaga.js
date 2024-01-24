@@ -25,9 +25,9 @@ function* getSectorStockApi(action) {
         action.payload,
       ),
     );
-    yield put(getSectorStockSuccess(response.data));
+    yield put(getSectorStockSuccess(response?.data));
   } catch (error) {
-    yield put(getSectorStockFailure(error.response));
+    yield put(getSectorStockFailure(error?.response));
   }
 }
 

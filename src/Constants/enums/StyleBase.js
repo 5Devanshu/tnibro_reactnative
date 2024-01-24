@@ -1,5 +1,5 @@
 import { StyleSheet, Dimensions, Platform } from 'react-native';
-import { COLORS } from './Colors';
+import { COLORS } from './colorsEnum';
 const { width, height } = Dimensions.get('window');
 export const DeviceWidth = width;
 export const DeviceHeight = height;
@@ -15,10 +15,10 @@ export const isIPhoneX = () =>
       (width === XSMAX_WIDTH && height === XSMAX_HEIGHT)
     : false;
 
-export const styleBase = StyleSheet.create({
+export const StyleBase = StyleSheet.create({
   mainContainer: {
     flex: 1,
-    backgroundColor: COLORS.white,
+    backgroundColor: COLORS.White,
   },
   flex1: {
     flex: 1,

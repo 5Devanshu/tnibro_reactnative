@@ -1,4 +1,5 @@
 import {View, Text, StyleSheet, Button, Platform} from 'react-native';
+import {scaleHeight, scaleWidth} from '../../Constants/enums/Dimensions';
 
 const styles = StyleSheet.create({
   flex: {
@@ -39,8 +40,8 @@ const styles = StyleSheet.create({
     fontWeight: '300',
     lineHeight: 20,
     letterSpacing: -0.16,
-    marginTop:10,
-    textAlign:'left'
+    marginTop: 10,
+    textAlign: 'left',
   },
   textanswer2: {
     color: '#000',
@@ -57,25 +58,25 @@ const styles = StyleSheet.create({
     marginHorizontal: 28,
   },
   backbtnView: {
-    paddingBottom: 39,
+    paddingBottom: scaleHeight(39),
     marginHorizontal: 28,
   },
   FaqContainer: {
     marginBottom: 12,
-    paddingVertical: 12,
+    paddingVertical: scaleHeight(12),
     borderTopColor: '#ADADAD',
     borderBottomColor: '#ADADAD',
     borderTopWidth: 1,
     borderBottomWidth: 1,
-    paddingLeft: 33,
-    paddingRight: 45,
+    paddingLeft: scaleWidth(33),
+    paddingRight: scaleWidth(45),
   },
   txtquestion: {
     color: '#323232',
     fontSize: 14,
     fontWeight: '400',
     letterSpacing: -0.297,
-    paddingRight: 5,
+    paddingRight: scaleWidth(5),
   },
   txtHelp: {
     color: '#575757',

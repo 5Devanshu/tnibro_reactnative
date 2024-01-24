@@ -1,6 +1,6 @@
 import React, {useState} from 'react';
 import {View, StyleSheet} from 'react-native';
-import {scaleHeight} from '../../Constants/enums/Dimensions';
+import { scaleHeight } from '../../Constants/enums';
 import MainContainer from '../../Components/MainComponent';
 import SearchInputWithBackBtn from './SearchInputWithBackBtn';
 import SearchSectorList from '../../Components/FlatList/SearchSectorList';

@@ -1,6 +1,6 @@
 import {Platform, StyleSheet} from 'react-native';
 import {COLORS} from '../../../Constants/enums/colorsEnum';
-import {normalizeFont, scaleHeight, scaleWidth} from '../../../Constants/enums/Dimensions';
+import {normalizeFont, scaleHeight, scaleWidth} from '../../../Constants/enums';
 import {FixedValue} from '../../../Constants/enums/numberEnum';
 
 const borderColor = '#C1C0B9';
@@ -12,7 +12,7 @@ const styles = StyleSheet.create({
   cell: {
     height: '100%',
     justifyContent: 'center',
-    // alignItems:'center', 
+    // alignItems:'center',
   },
   tableContainer: {
     flexDirection: 'row',
@@ -21,12 +21,12 @@ const styles = StyleSheet.create({
   },
   sortIcon: {
     width: 25,
-    height: 25,
+    height: scaleHeight(25),
     marginHorizontal: 5,
   },
   paginationNavIcon: {
     width: 20,
-    height: 20,
+    height: scaleHeight(20),
     tintColor: 'blue',
   },
   leftCol: {
@@ -110,7 +110,7 @@ const styles = StyleSheet.create({
   },
   dataWrapper: {
     // marginTop: -1
-    marginTop: scaleHeight(6),//early 10
+    marginTop: scaleHeight(6), //early 10
     marginBottom: scaleHeight(20), //table bottom
   },
   mainScroll: {
@@ -139,7 +139,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
   },
   paginationItemBox: {
-    height: 30,
+    height: scaleHeight(30),
     width: 30,
     borderColor: 'gray',
     borderWidth: 1,
@@ -157,12 +157,12 @@ const styles = StyleSheet.create({
   },
   ArrowIcon: {
     width: 10,
-    height: 10,
+    height: scaleHeight(10),
     marginHorizontal: 5,
   },
   rightIcon: {
     width: 50,
-    height: 50,
+    height: scaleHeight(50),
     tintColor: '#CCCCCC',
   },
   noDataLabel: {
@@ -171,18 +171,18 @@ const styles = StyleSheet.create({
     fontSize: 16,
   },
   ItemContainer: {
-    height: 50,
+    height: scaleHeight(50),
     padding: 15,
   },
   searchInputs: {
     width: '90%',
-    height: 40,
+    height: scaleHeight(40),
     borderRadius: 5,
     borderWidth: 1,
     borderColor: 'gray',
     alignSelf: 'center',
     marginTop: 20,
-    paddingLeft: 15,
+    paddingLeft: scaleWidth(15),
     color: 'black',
     fontSize: 15,
   },
@@ -205,7 +205,7 @@ const styles = StyleSheet.create({
     width: '100%',
     borderColor: COLORS.gray,
     borderWidth: FixedValue.CONSTANT_VALUE_1,
-    paddingLeft: FixedValue.CONSTANT_VALUE_8,
+    paddingLeft: scaleWidth(FixedValue.CONSTANT_VALUE_8),
     backgroundColor: COLORS.White,
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -227,7 +227,7 @@ const styles = StyleSheet.create({
     marginTop: 10,
     flex: 1,
     flexWrap: 'wrap',
-    // paddingVertical:15
+    // paddingVertical:scaleHeight(15)
     // fontFamily: 'Montreal-Light',
     // justifyContent:'center',
     // alignContent:'center'
@@ -236,12 +236,12 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     width: '100%',
     justifyContent: 'center',
-    flex:1
+    flex: 1,
   },
   sortIcon2: {
     tintColor: 'black',
     width: 10,
-    height: 20,
+    height: scaleHeight(20),
     marginHorizontal: 5,
   },
 });

@@ -18,6 +18,7 @@ import moment from 'moment';
 import {Image} from 'react-native';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import {CONSTANT_TEXT} from '../../Constants/enums/constantText';
+import { scaleHeight } from '../../Constants/enums';
 
 const GainerLooserScreen = ({route, navigation}) => {
   const {segment, category} = route.params;
@@ -153,7 +154,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     padding: 10,
-    paddingTop: 30,
+    paddingTop: scaleHeight(30),
     backgroundColor: COLORS.SecondaryGreen,
   },
   header: {

@@ -44,6 +44,7 @@ import {ToastHandler} from '../../utils/utils';
 import {getTicker} from '../../apis/Onboarding/TickerSlice';
 import MarqueeView from 'react-native-marquee-view';
 import {Marquee} from '@animatereactnative/marquee';
+import UserGuideModal from '../../Components/Modal/UserGuideModal';
 
 interface Data {
   segment?: string;
@@ -112,7 +113,9 @@ const Dashboard: React.FC<any> = (props: any) => {
   // const [selectedStockCategory, setSelectedStockCategory] = useState('all');
   const [isAutoRefreshEnabled, setAutoRefreshEnabled] = useState(true); ///use for autorefreshing
   const watchListData = useSelector((state: any) => state.totalWatchlist);
-  const {isWatchlistSuccess} = watchListData;
+  const {isWatchlistSuccess, isWatchlistError} = watchListData;
+  const [modalVisible, setModalVisible] = React.useState(false);
+
   const [deviceDetail, setDeviceDetail] = useState({
     getUniqueId: '',
     getDeviceName: '',
@@ -372,6 +375,9 @@ const Dashboard: React.FC<any> = (props: any) => {
     const backHandler = BackHandler.addEventListener('hardwareBackPress', backAction);
     return () => backHandler.remove();
   }, [navigation]);
+  useEffect(() => {
+    setModalVisible(true); // open userguide modal
+  }, []);
   // useEffect(() => {
   //   const backAction = () => {
   //     Alert.alert('', CONSTANT_TEXT.ARE_YOUSURE_GO_BACK, [
@@ -434,12 +440,17 @@ const Dashboard: React.FC<any> = (props: any) => {
       setTableData(temp22);
     }
   }, [isDashboardTabDataSuccess?.response]);
+
   useEffect(() => {
-    if (isDashboardTabDataError) {
-      ToastHandler(false, isDashboardTabDataError?.detail);
+    if (isDashboardTabDataError && isDashboardTabDataError?.detail) {
+      ToastHandler(false, 'User not found' || 'Somthing went wrong');
     }
   }, [isDashboardTabDataError]);
-
+  useEffect(() => {
+    if (isWatchlistError && isWatchlistError?.detail) {
+      ToastHandler(false, isWatchlistError?.detail || 'Somthing went wrong');
+    }
+  }, [isWatchlistError]);
   useEffect(() => {
     if (isFcmUploadError) {
       ToastHandler(false, isFcmUploadError?.response);
@@ -542,7 +553,7 @@ const Dashboard: React.FC<any> = (props: any) => {
           width: '90%',
           backgroundColor: '#FFFFFF',
           paddingHorizontal: scaleWidth(10),
-          paddingVertical: 20,
+          paddingVertical: scaleHeight(20),
           borderLeftColor: 'green',
           borderLeftWidth: 2,
         }}>
@@ -560,7 +571,7 @@ const Dashboard: React.FC<any> = (props: any) => {
           width: '90%',
           backgroundColor: '#FF3B3F',
           paddingHorizontal: scaleWidth(10),
-          paddingVertical: 20,
+          paddingVertical: scaleHeight(20),
         }}>
         <Text allowFontScaling={false} style={{color: '#FFFFFF', fontWeight: '600'}}>
           {internalState.text1}
@@ -672,12 +683,12 @@ const Dashboard: React.FC<any> = (props: any) => {
         </View>
 
         {istickerSuccess[0] && (
-          <View style={{paddingVertical: 5, backgroundColor: '#fff'}}>
+          <View style={{paddingVertical: scaleHeight(5), backgroundColor: '#fff'}}>
             {Platform.OS === 'ios' ? (
               <MarqueeView
                 style={{
                   backgroundColor: '#d2ebda',
-                  paddingVertical: 5,
+                  paddingVertical: scaleHeight(5),
                   width: '100%',
                 }}>
                 <Text style={{color: '#5d5d5d', fontWeight: 'bold'}}>
@@ -688,7 +699,11 @@ const Dashboard: React.FC<any> = (props: any) => {
               <Marquee
                 spacing={20}
                 speed={0.5}
-                style={{backgroundColor: '#d2ebda', paddingVertical: 5, width: '100%'}}>
+                style={{
+                  backgroundColor: '#d2ebda',
+                  paddingVertical: scaleHeight(5),
+                  width: '100%',
+                }}>
                 <Text style={{color: '#5d5d5d', fontWeight: 'bold'}}>
                   {istickerSuccess[0]?.announcement_description}
                 </Text>
@@ -741,6 +756,11 @@ const Dashboard: React.FC<any> = (props: any) => {
           }}
         />
       </View>
+      <UserGuideModal
+        visible={modalVisible}
+        onClose={() => setModalVisible(false)}
+        imageUri="https://stockyaari.com/img/mobile/user-guide.jpg" // Pass your image URI as a prop
+      />
     </AppLayout>
   );
 };

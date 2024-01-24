@@ -2,7 +2,7 @@ import React, {useRef, useState} from 'react';
 import {FlatList, StyleSheet, Text, TouchableOpacity, Modal, View, Dimensions} from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import Flag from 'react-native-flags';
-import { scaleWidth } from '../Constants/enums/Dimensions';
+import { scaleHeight, scaleWidth } from '../Constants/enums';
 
 const Dropdown = ({data, onSelect}) => {
   const DropdownButton = useRef();
@@ -32,8 +32,8 @@ const Dropdown = ({data, onSelect}) => {
         styles.item,
         {
           borderBottomWidth: index === 1 ? 1 : 0,
-          paddingBottom: index === 1 ? 20 : 10,
-          paddingTop: index === 2 ? 20 : 10,
+          paddingBottom: index === 1 ? scaleHeight(20) : scaleHeight(10),
+          paddingTop: index === 2 ? scaleHeight(20) : 10,
         },
       ]}
       onPress={() => onItemPress(item)}>
@@ -99,7 +99,7 @@ const styles = StyleSheet.create({
     width: Dimensions.get('window').width - 40,
     // height: '55%',
     height: '10%',
-    marginHorizontal: 20,
+    marginHorizontal: scaleWidth(20),
     shadowColor: '#000000',
     shadowRadius: 4,
     shadowOffset: {height: 4, width: 0},
@@ -117,7 +117,7 @@ const styles = StyleSheet.create({
   },
   item: {
     paddingHorizontal: scaleWidth(10),
-    paddingVertical: 10,
+    paddingVertical: scaleHeight(10),
     borderBottomColor: '#f5f5f5',
   },
   countrySelectWrapper: {

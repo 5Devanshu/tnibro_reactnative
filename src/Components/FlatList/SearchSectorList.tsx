@@ -1,6 +1,6 @@
 import React from 'react';
 import {FlatList, StyleSheet, View} from 'react-native';
-import {scaleHeight, scaleWidth} from '../../Constants/enums/Dimensions';
+import { scaleHeight, scaleWidth } from '../../Constants/enums';
 import SearchSectorEmpty from '../../Components/EmptyListView/SearchSectorEmpty';
 import SearchSectorTile from '../Tiles/SearchSectorTile';
 

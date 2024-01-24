@@ -4,7 +4,7 @@ import {COLORS} from '../../../Constants/enums/colorsEnum';
 import {View, ScrollView, TouchableOpacity, Text, StyleSheet} from 'react-native';
 import {CONSTANT_TEXT} from '../../../Constants/enums/constantText';
 import SwitchToggle from 'react-native-switch-toggle';
-import { scaleWidth } from '../../../Constants/enums/Dimensions';
+import { scaleHeight, scaleWidth } from '../../../Constants/enums';
 
 interface Tab {
   text: string;
@@ -86,7 +86,7 @@ const styles = StyleSheet.create({
   button: {
     backgroundColor: '#DFF1E5',
     paddingHorizontal: scaleWidth(15),
-    paddingVertical: 7,
+    paddingVertical: scaleHeight(7),
     borderRadius: 12,
     alignItems: 'center',
     justifyContent: 'center',

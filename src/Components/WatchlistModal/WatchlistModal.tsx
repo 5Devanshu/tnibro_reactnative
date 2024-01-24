@@ -23,6 +23,7 @@ import IMAGES from '../../Constants/enums/ImagesEnum';
 import WatchListDropdown from './WatchListDropdown';
 import {CONSTANT_TEXT} from '../../Constants/enums/constantText';
 import CommonButton from '../Button/CommonButton';
+import { scaleWidth } from '../../Constants/enums';
 
 const WatchListPopUp = (props: any) => {
   const {isVisible, onCancel, symbol_name, updateWatchlistTable, updateWatchlistRemove} = props;
@@ -153,7 +154,7 @@ const WatchListPopUp = (props: any) => {
                       text={CONSTANT_TEXT.CREATE_NEW}
                       onPress={handleOpenModal}
                       backgroundColor="#46B6F5"
-                      marginHorizontal={7}
+                      marginHorizontal={scaleWidth(7)}
                     />
                     <CreateNewWatchlist //modal
                       isVisible={modalVisible}

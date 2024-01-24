@@ -57,7 +57,7 @@ const styles = StyleSheet.create({
     height: FixedValue.CONSTANT_VALUE_24,
     borderColor: '#C9C9C9',
     borderWidth: 0.5,
-    paddingLeft: FixedValue.CONSTANT_VALUE_8,
+    paddingLeft: scaleWidth(FixedValue.CONSTANT_VALUE_8),
     color: COLORS.Black,
   },
   label: {

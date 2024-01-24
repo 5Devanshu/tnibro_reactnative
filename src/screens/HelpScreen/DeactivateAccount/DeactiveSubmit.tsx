@@ -157,7 +157,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     fontSize: normalizeFont(16),
     color: '#fff',
-    paddingVertical: 20,
+    paddingVertical: scaleHeight(20),
     paddingHorizontal: scaleWidth(78),
   },
   danger: {

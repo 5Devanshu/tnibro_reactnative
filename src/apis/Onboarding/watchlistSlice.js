@@ -57,7 +57,7 @@ const totalWatchlistSlice = createSlice({
     getWatchlistFailure(state, action) {
       state.isloader = false;
       state.isWatchlistSuccess = '';
-      state.isWatchlistError = action?.payload;
+      state.isWatchlistError = action?.payload?.data;
     },
     //use to delet the folder of watchlist
     deleteWatchlist(state, action) {

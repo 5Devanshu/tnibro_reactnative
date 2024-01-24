@@ -3,14 +3,11 @@ import {FixedValue} from '../../Constants/enums/numberEnum';
 import {GlobalStyleValues} from '../../Constants/enums/globalStyleEnum';
 import {COLORS} from '../../Constants/enums/colorsEnum';
 import FONTS from '../../Constants/enums/Fonts';
-import {scaleHeight, scaleWidth} from '../../Constants/enums/Dimensions';
+import { scaleHeight, scaleWidth } from '../../Constants/enums';
 
 const styles = StyleSheet.create({
   container: {
-    // flex: FixedValue.CONSTANT_VALUE_1,
-    // backgroundColor: 'red',
     backgroundColor: '#DFFFE8', 
-    // padding: FixedValue.CONSTANT_VALUE_16,
   },
   dropdown: {
     height: scaleHeight(FixedValue.CONSTANT_VALUE_33),
@@ -21,7 +18,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     // padding: FixedValue.CONSTANT_VALUE_16,
 
-    paddingLeft: FixedValue.CONSTANT_VALUE_8,
+    paddingLeft: scaleWidth(FixedValue.CONSTANT_VALUE_8),
     color: COLORS.Black,
   },
   // icon: {

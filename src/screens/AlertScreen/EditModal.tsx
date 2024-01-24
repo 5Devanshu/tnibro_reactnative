@@ -20,7 +20,7 @@ import FormInput from '../../Components/FormInput';
 import DropdownComponent from '../../Components/DropDownPicker';
 import {editAlertList} from '../../apis/Onboarding/totalAlertSlice';
 import moment from 'moment';
-import { scaleWidth } from '../../Constants/enums/Dimensions';
+import { scaleHeight, scaleWidth } from '../../Constants/enums/Dimensions';
 
 const AlertInterval = [
   // {index: '1', label: '1-Min', value: '1-min'},
@@ -366,7 +366,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 25,
-    paddingVertical: 10,
+    paddingVertical: scaleHeight(10),
     paddingHorizontal: scaleWidth(20),
     borderWidth: 1,
     backgroundColor: 'green',

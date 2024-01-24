@@ -192,7 +192,7 @@ const styles = StyleSheet.create({
   TextInputstyle: {
     backgroundColor: '#FFFFFF',
     color: '#5D6166',
-    paddingVertical: 14,
+    paddingVertical: scaleHeight(14),
     paddingHorizontal: scaleWidth(16),
     fontSize: 16,
     borderRadius: 12,
@@ -208,7 +208,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     fontSize: normalizeFont(16),
     color: '#fff',
-    paddingVertical: 20,
+    paddingVertical: scaleHeight(20),
     paddingHorizontal: scaleWidth(78),
   },
   /////

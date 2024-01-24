@@ -238,7 +238,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#339502',
     borderRadius: 16,
     alignSelf: 'center',
-    paddingVertical: 20,
+    paddingVertical: scaleHeight(20),
     paddingHorizontal: scaleWidth(78),
   },
   VerifyBtnLbl: {

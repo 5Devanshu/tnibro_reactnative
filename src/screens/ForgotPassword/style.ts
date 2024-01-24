@@ -52,7 +52,7 @@ emailheader:{
   imputfield:{
     backgroundColor: '#FFFFFF',
     color: '#8B9199',
-    paddingVertical: 14,
+    paddingVertical: scaleHeight(14),
     paddingHorizontal: scaleWidth(16),
     fontSize: 16,
     marginTop: 8,
@@ -71,7 +71,7 @@ emailheader:{
     textAlign: 'center',
     fontSize: 16,
     color: '#fff',
-    paddingVertical: 20,
+    paddingVertical: scaleHeight(20),
     paddingHorizontal: scaleWidth(78),
   },
 });

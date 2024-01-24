@@ -2,7 +2,7 @@ import React from 'react';
 import {Dimensions} from 'react-native';
 import {Modal, StyleSheet, Text, Image, View, TouchableOpacity} from 'react-native';
 import IMAGES from '../Constants/enums/ImagesEnum';
-import { scaleWidth } from '../Constants/enums/Dimensions';
+import { scaleHeight, scaleWidth } from '../Constants/enums';
 
 const { width } = Dimensions.get('window');
 const NotificationBox = (props: any) => {
@@ -89,7 +89,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 25,
-    paddingVertical: 10,
+    paddingVertical: scaleHeight(10),
     paddingHorizontal: scaleWidth(20),
     borderWidth: 1,
     backgroundColor: 'green',

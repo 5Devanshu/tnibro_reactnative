@@ -1,5 +1,5 @@
 import {StyleSheet} from 'react-native';
-import {scaleHeight, scaleWidth, normalizeFont} from '../../Constants/enums/Dimensions';
+import {scaleWidth, scaleHeight, normalizeFont} from '../../Constants/enums';
 import FONTS from '../../Constants/enums/Fonts';
 
 const styles = StyleSheet.create({
@@ -86,7 +86,7 @@ const styles = StyleSheet.create({
     marginVertical: 19,
   },
   containerMargin: {
-    marginHorizontal: 37,
+    marginHorizontal: scaleWidth(37),
   },
   txtRemovewatchlist: {
     color: '#181818',

@@ -4,7 +4,7 @@ import {Dropdown} from 'react-native-element-dropdown';
 import {COLORS} from '../../Constants/enums/colorsEnum';
 import {FixedValue} from '../../Constants/enums/numberEnum';
 import {GlobalStyleValues} from '../../Constants/enums/globalStyleEnum';
-import { scaleWidth } from '../../Constants/enums/Dimensions';
+import { scaleWidth } from '../../Constants/enums';
 
 const DropDownElement = (props: any) => {
   const {
@@ -70,7 +70,7 @@ const styles = StyleSheet.create({
     // height: FixedValue.CONSTANT_VALUE_20,
     borderColor: '#C9C9C9',
     borderWidth: 0.5,
-    paddingLeft: FixedValue.CONSTANT_VALUE_8,
+    paddingLeft: scaleWidth(FixedValue.CONSTANT_VALUE_8),
     color: COLORS.Black,
     backgroundColor: '#F2F2F2',
   },

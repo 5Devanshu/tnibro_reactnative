@@ -1,20 +1,20 @@
 import {COLORS} from '../../Constants/enums/colorsEnum';
 import {StyleSheet} from 'react-native';
-import { scaleWidth } from '../../Constants/enums/Dimensions';
+import { scaleHeight, scaleWidth } from '../../Constants/enums';
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
     padding: 16,
-    paddingTop: 30,
+    paddingTop: scaleHeight(30),
     backgroundColor: '#fff',
   },
   head: {
-    height: 40,
+    height: scaleHeight(40),
     backgroundColor: '#f1f8ff',
   },
   header: {
-    height: 50,
+    height: scaleHeight(50),
     backgroundColor: '#537791',
   },
   text: {
@@ -25,7 +25,7 @@ const styles = StyleSheet.create({
     marginTop: -1,
   },
   row: {
-    height: 40,
+    height: scaleHeight(40),
     backgroundColor: '#E7E6E1',
   },
   tabContainer: {
@@ -82,8 +82,8 @@ const styles = StyleSheet.create({
     textTransform: 'capitalize',
   },
   rightIcon: {
-    width: 50,
-    height: 50,
+    width: scaleWidth(50),
+    height: scaleHeight(50),
     tintColor: '#CCCCCC',
   },
   noDataLabel: {
@@ -101,8 +101,8 @@ const styles = StyleSheet.create({
     flex:1
   },
   rightIcon2: {
-    width: 32,
-    height: 32,
+    width: scaleWidth(32),
+    height: scaleHeight(32),
   },
 });
 export default styles;

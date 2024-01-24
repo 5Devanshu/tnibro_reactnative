@@ -13,6 +13,8 @@ import {useDispatch} from 'react-redux';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {loginReset} from '../apis/Onboarding/authenticationSlice';
 import { CONSTANT_TEXT } from '../Constants/enums/constantText';
+import { scaleWidth } from '../Constants/enums';
+
 const {height} = Dimensions.get('window');
 const CustomDrawerContent = (props: any) => {
   const {state} = props;
@@ -82,13 +84,13 @@ const styles = StyleSheet.create({
     fontSize: 20,
     fontFamily: 'Montreal-Light',
     marginTop: 20,
-    paddingLeft: 20,
+    paddingLeft: scaleWidth(20),
   },
   optionContainer: {
     height: 50,
     width: '100%',
     alignItems: 'flex-start',
-    paddingLeft: 20,
+    paddingLeft: scaleWidth(20),
   },
   routeContainer: {
     height: height - 200,

@@ -1,11 +1,6 @@
 import React from 'react';
 import {FlatList, Image, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
-import {
-  dynamicSize,
-  normalizeFont,
-  scaleHeight,
-  scaleWidth,
-} from '../../Constants/enums/Dimensions';
+import { dynamicSize, normalizeFont, scaleHeight, scaleWidth } from '../../Constants/enums';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import SectorStockEmpty from '../EmptyListView/SectorStockEmpty';
 
@@ -41,7 +36,7 @@ const SectorStockList: React.FC<SectorStockListProps> = ({stockList, onSelectSto
     <View style={{flex: 1}}>
       <FlatList
         data={stockList}
-        style={{marginHorizontal: 20}}
+        style={{marginHorizontal: scaleWidth(20)}}
         // keyExtractor={item => item.index.toString()}
         showsVerticalScrollIndicator={false}
         ListEmptyComponent={() => <SectorStockEmpty />}
@@ -73,7 +68,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: scaleWidth(10),
-    paddingVertical: 10,
+    paddingVertical: scaleHeight(10),
     marginBottom: scaleHeight(24),
     borderRadius: 8,
   },

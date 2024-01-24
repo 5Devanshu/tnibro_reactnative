@@ -18,7 +18,7 @@ import IMAGES from '../Constants/enums/ImagesEnum';
 import {COLORS} from '../Constants/enums/colorsEnum';
 import FONTS from '../Constants/enums/Fonts';
 import MainComponent from './MainComponent';
-import { scaleWidth } from '../Constants/enums/Dimensions';
+import { scaleHeight, scaleWidth } from '../Constants/enums';
 
 var Sound = require('react-native-sound');
 interface Props {
@@ -111,10 +111,10 @@ const AppLayout: React.FC<Props> = ({
                   borderColor: '#E5E6ED',
                   backgroundColor: COLORS.PrimaryWhite,
                   display: 'flex',
-                  paddingVertical: 10.2,
+                  paddingVertical: scaleHeight(10.2),
                   flexDirection: 'row',
-                  paddingLeft: 11,
-                  paddingRight: 55.41,
+                  paddingLeft: scaleWidth(11),
+                  paddingRight: scaleWidth(55.41),
                   gap: 15,
                   alignItems: 'center',
                 }}>

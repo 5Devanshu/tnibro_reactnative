@@ -1,0 +1,55 @@
+import { StyleSheet, Dimensions, Platform } from 'react-native';
+import { COLORS } from './Colors';
+const { width, height } = Dimensions.get('window');
+export const DeviceWidth = width;
+export const DeviceHeight = height;
+
+const X_WIDTH = 375;
+const X_HEIGHT = 812;
+const XSMAX_WIDTH = 414;
+const XSMAX_HEIGHT = 896;
+
+export const isIPhoneX = () =>
+  Platform.OS === 'ios' && !Platform.isPad && !Platform.isTVOS
+    ? (width === X_WIDTH && height === X_HEIGHT) ||
+      (width === XSMAX_WIDTH && height === XSMAX_HEIGHT)
+    : false;
+
+export const styleBase = StyleSheet.create({
+  mainContainer: {
+    flex: 1,
+    backgroundColor: COLORS.white,
+  },
+  flex1: {
+    flex: 1,
+  },
+  justRow: {
+    flexDirection: 'row',
+  },
+  inRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  inCenter: {
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  spaceBetween: {
+    justifyContent: 'space-between',
+  },
+  verticalCenter: {
+    justifyContent: 'center',
+  },
+  alignCenter: {
+    alignItems: 'center',
+  },
+  absolutePosition: {
+    position: 'absolute',
+  },
+  alignSelf: {
+    alignSelf: 'center',
+  },
+  centerText: {
+    textAlign: 'center',
+  },
+});

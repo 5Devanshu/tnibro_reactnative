@@ -819,7 +819,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
                 fontWeight: '500',
                 color: 'black',
                 alignSelf: 'center',
-                paddingLeft: 5,
+                paddingLeft: scaleWidth(5),
               }}
               placeholderTextColor="black"
               value={input_value}
@@ -1623,7 +1623,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
                                           width: '100%',
                                           borderColor: COLORS.gray,
                                           borderWidth: FixedValue.CONSTANT_VALUE_1,
-                                          paddingLeft: FixedValue.CONSTANT_VALUE_8,
+                                          paddingLeft: scaleWidth(FixedValue.CONSTANT_VALUE_8),
                                           backgroundColor: COLORS.White,
                                           flexDirection: 'row',
                                           justifyContent: 'space-between',
@@ -1714,7 +1714,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
                                         width: '100%',
                                         borderColor: COLORS.gray,
                                         borderWidth: FixedValue.CONSTANT_VALUE_1,
-                                        paddingLeft: FixedValue.CONSTANT_VALUE_8,
+                                        paddingLeft: scaleWidth(FixedValue.CONSTANT_VALUE_8),
                                         backgroundColor: COLORS.White,
                                         flexDirection: 'row',
                                         justifyContent: 'space-between',
@@ -1848,7 +1848,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
                                       styles.cell,
                                       {
                                         width: stockTable.widthArr[rowIndex],
-                                        paddingRight: 15,
+                                        paddingRight: scaleWidth(15),
                                         backgroundColor: [1].includes(rowIndex)
                                           ? '#DFFFE8'
                                           : 'transparent',

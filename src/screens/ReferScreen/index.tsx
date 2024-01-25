@@ -21,7 +21,7 @@ import dynamicLinks, {FirebaseDynamicLinksTypes} from '@react-native-firebase/dy
 import {useDispatch, useSelector} from 'react-redux';
 import {referalDetail} from '../../apis/Onboarding/verifyEmailOtpSlice';
 import {useIsFocused} from '@react-navigation/native';
-import MainComponent from '../../Components/MainComponent';
+import MainComponent from '../../Components/MainContainer';
 
 interface ReferScreenProps {
   navigation: any;

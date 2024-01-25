@@ -32,7 +32,9 @@ const styles = StyleSheet.create({
     left: 50,
     right: 50,
   },
-  backIconstyle: {},
+  backIconstyle: {
+    alignSelf:'flex-start'
+  },
   backIcon: {
     height: scaleHeight(30),
     width: scaleWidth(30),

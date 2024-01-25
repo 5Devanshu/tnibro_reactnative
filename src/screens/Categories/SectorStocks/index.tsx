@@ -4,7 +4,7 @@ import moment from 'moment';
 import { scaleHeight, scaleWidth} from '../../../Constants/enums';
 import {useIsFocused} from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import MainContainer from '../../../Components/MainComponent';
+import MainContainer from '../../../Components/MainContainer';
 import {useDispatch, useSelector} from 'react-redux';
 import SectorStockHeader from '../../../Components/Headers/SectorStockHeaders';
 import SectorStockList from '../../../Components/FlatList/SectorStockList';

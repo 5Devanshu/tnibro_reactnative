@@ -85,7 +85,7 @@ const PurchaseAlert = (props: any) => {
         <View>
           <View style={styles.input}>
             <Text allowFontScaling={false} style={styles.tabLabel}>
-              Set Price alert for {symbol}
+              Set alert for {symbol}
             </Text>
             <DropdownComponent
               title="Select Alert Type"
@@ -172,7 +172,7 @@ const ValueAlert = (props: any) => {
         <View>
           <View style={styles.input}>
             <Text allowFontScaling={false} style={styles.tabLabel}>
-              Set Price alert for {symbol}
+              Set alert for {symbol}
             </Text>
             <DropdownComponent
               title="Select Alert Type"

@@ -26,7 +26,7 @@ import AlertModalPopup from './EditModal';
 import {ActivityIndicator} from 'react-native';
 import {CONSTANT_TEXT} from '../../Constants/enums/constantText';
 import styles from './style';
-import MainComponent from '../../Components/MainComponent';
+import MainComponent from '../../Components/MainContainer';
 import {ToastHandler} from '../../utils/utils';
 
 const AlertScreen = ({navigation}) => {

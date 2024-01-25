@@ -4,7 +4,7 @@ import styles from './styles';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import DeactivateModal from './DeactivateModal';
 import {CONSTANT_TEXT} from '../../Constants/enums/constantText';
-import MainComponent from '../../Components/MainComponent';
+import MainComponent from '../../Components/MainContainer';
 import {useDispatch, useSelector} from 'react-redux';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {AccountDelete} from '../../apis/Onboarding/DeactivateSlice';

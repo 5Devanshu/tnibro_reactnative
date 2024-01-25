@@ -1,5 +1,4 @@
 import React, {useState} from 'react';
-import DropdownComnComponent from '../../../Components/DropdownComponent/DropdownComponent';
 import {COLORS} from '../../../Constants/enums/colorsEnum';
 import {View, ScrollView, TouchableOpacity, Text, StyleSheet} from 'react-native';
 import {CONSTANT_TEXT} from '../../../Constants/enums/constantText';
@@ -66,7 +65,7 @@ const HorizontalButtonGroup: React.FC<HorizontalButtonGroupProps> = ({
         />
       </View>
       {Taabs.map((Taabs, index) => (
-        <View style={{justifyContent: 'flex-end', marginLeft: 20}}>
+        <View style={{justifyContent: 'flex-end', marginLeft: scaleWidth(20)}}>
           <TouchableOpacity
             key={index}
             style={[styles.button]}

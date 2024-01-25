@@ -6,7 +6,6 @@ import {
   View,
   FlatList,
   RefreshControl,
-  ImageBackground,
 } from 'react-native';
 import CreateNewWatchlist from './CreateNewWatchlist';
 import styles from './style';
@@ -27,7 +26,7 @@ import {useIsFocused} from '@react-navigation/native';
 import {scaleHeight, scaleWidth} from '../../../Constants/enums/Dimensions';
 import {COLORS} from '../../../Constants/enums/colorsEnum';
 import Toast from 'react-native-toast-message';
-import MainComponent from '../../../Components/MainComponent';
+import MainComponent from '../../../Components/MainContainer';
 import {ToastHandler} from '../../../utils/utils';
 
 interface WatchListProps {

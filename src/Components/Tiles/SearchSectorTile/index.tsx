@@ -19,7 +19,7 @@ export default function SearchSectorTile(props: any) {
       </View>
       <View style={styles.nameBox}>
         <Text style={styles.label} numberOfLines={1}>
-          {item.label}
+          {item?.label}
         </Text>
       </View>
       <Image

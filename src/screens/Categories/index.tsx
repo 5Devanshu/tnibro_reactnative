@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
 import {View, StyleSheet} from 'react-native';
 import { scaleHeight } from '../../Constants/enums';
-import MainContainer from '../../Components/MainComponent';
+import MainContainer from '../../Components/MainContainer';
 import SearchInputWithBackBtn from './SearchInputWithBackBtn';
 import SearchSectorList from '../../Components/FlatList/SearchSectorList';
 
@@ -102,7 +102,7 @@ const CategoriesScreen: React.FC = ({navigation, route}) => {
           onPressBackArrow={onPressBack}
           onSortPress={handleSort}
           ascendingOrder={ascendingOrder} // Pass the sorting order to the component
-        />
+        /> 
         {/* {loading ? (
           <View style={styles.ActivityIndicator}>
             <ActivityIndicator size="large" />

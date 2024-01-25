@@ -31,6 +31,7 @@ import DeactivateScreen from './src/screens/HelpScreen/DeactivateAccount';
 import DeactiveOtpScreen from './src/screens/HelpScreen/DeactivateAccount/DeactiveOtpScreen';
 import DeactiveSubmit from './src/screens/HelpScreen/DeactivateAccount/DeactiveSubmit';
 import SectorStocksScreen from './src/screens/Categories/SectorStocks';
+import NewListingScreen from './src/screens/NewListingScreen';
 
 const Stack = createNativeStackNavigator();
 
@@ -133,8 +134,11 @@ export default function Routes() {
           component={SelectCountry}
           options={{headerShown: false}}
         />
-        <Stack.Screen name="Login" component={Login}
-         initialParams={{ customData: referralCode ,name:'bala'}} />
+        <Stack.Screen
+          name="Login"
+          component={Login}
+          initialParams={{customData: referralCode, name: 'bala'}}
+        />
         <Stack.Screen name="Signup" component={Signup} options={{headerShown: false}} />
         <Stack.Screen name="Home" component={Home} />
         <Stack.Screen name="OtpVerify" component={Otp} options={{headerShown: false}} />
@@ -183,10 +187,31 @@ export default function Routes() {
           options={{headerShown: false}}
         />
         <Stack.Screen name="ChartScreen" component={ChartScreen} options={{headerShown: false}} />
-        <Stack.Screen name="DeactivateScreen" component={DeactivateScreen} options={{headerShown: false}} />
-        <Stack.Screen name="DeactiveOtpScreen" component={DeactiveOtpScreen} options={{headerShown: false}} />
-        <Stack.Screen name="DeactiveSubmit" component={DeactiveSubmit} options={{headerShown: false}} />
-        <Stack.Screen name="SectorStocksScreen" component={SectorStocksScreen} options={{headerShown: false}} />
+        <Stack.Screen
+          name="DeactivateScreen"
+          component={DeactivateScreen}
+          options={{headerShown: false}}
+        />
+        <Stack.Screen
+          name="DeactiveOtpScreen"
+          component={DeactiveOtpScreen}
+          options={{headerShown: false}}
+        />
+        <Stack.Screen
+          name="DeactiveSubmit"
+          component={DeactiveSubmit}
+          options={{headerShown: false}}
+        />
+        <Stack.Screen
+          name="SectorStocksScreen"
+          component={SectorStocksScreen}
+          options={{headerShown: false}}
+        />
+        <Stack.Screen
+          name="NewListingScreen"
+          component={NewListingScreen}
+          options={{headerShown: false}}
+        />
       </Stack.Navigator>
     </NavigationContainer>
   );

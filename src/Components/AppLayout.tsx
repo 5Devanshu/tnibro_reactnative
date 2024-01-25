@@ -17,7 +17,7 @@ import {useSelector} from 'react-redux';
 import IMAGES from '../Constants/enums/ImagesEnum';
 import {COLORS} from '../Constants/enums/colorsEnum';
 import FONTS from '../Constants/enums/Fonts';
-import MainComponent from './MainComponent';
+import MainComponent from './MainContainer';
 import { scaleHeight, scaleWidth } from '../Constants/enums';
 
 var Sound = require('react-native-sound');

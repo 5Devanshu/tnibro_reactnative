@@ -31,6 +31,7 @@ const styles = StyleSheet.create({
   },
   backIconstyle: {
     paddingHorizontal: scaleWidth(20),
+    alignSelf:'flex-start'
   },
   backIcon: {
     height: scaleHeight(30),

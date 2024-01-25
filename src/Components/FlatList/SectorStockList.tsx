@@ -23,7 +23,7 @@ const SectorStockList: React.FC<SectorStockListProps> = ({stockList, onSelectSto
           />
         </View>
         <View style={{marginLeft: dynamicSize(11), alignSelf: 'center', width: '80%'}}>
-          <Text style={styles.label}>{item.name}</Text>
+          <Text style={styles.label}>{item?.name}</Text>
         </View>
         <Image
           source={IMAGES.arrowforward}
@@ -46,24 +46,6 @@ const SectorStockList: React.FC<SectorStockListProps> = ({stockList, onSelectSto
   );
 };
 const styles = StyleSheet.create({
-  // container: {
-  //   height: '100%',
-  //   backgroundColor: '#fff',
-  // },
-  // ListBox: {
-  //   marginHorizontal: scaleWidth(20),
-  //   borderColor: '#E8E8E8',
-  //   borderWidth: 1,
-  //   height: '70%',
-  //   borderRadius: scaleWidth(20),
-  //   backgroundColor: '#fff',
-  //   marginTop: scaleHeight(16),
-  // },
-  // nameBox: {
-  //   backgroundColor: '#fff',
-  //   marginTop: scaleHeight(15),
-  //   marginBottom: scaleHeight(15),
-  // },
   ListBox: {
     flexDirection: 'row',
     alignItems: 'center',

@@ -7,7 +7,7 @@ import {countriesData} from '../constants';
 import IMAGES from '../Constants/enums/ImagesEnum';
 import OneSignal from 'react-native-onesignal';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import MainComponent from '../Components/MainComponent';
+import MainComponent from '../Components/MainContainer';
 import { scaleWidth } from '../Constants/enums/Dimensions';
 
 export default function SelectCountry({navigation}) {

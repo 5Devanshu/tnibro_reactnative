@@ -1,5 +1,5 @@
 import AppLayout from '../../Components/AppLayout';
-import React, {useState, useEffect} from 'react';
+import React, {useState, useEffect, useCallback} from 'react';
 import {
   View,
   ScrollView,
@@ -44,7 +44,7 @@ import {ToastHandler} from '../../utils/utils';
 import {getTicker} from '../../apis/Onboarding/TickerSlice';
 import MarqueeView from 'react-native-marquee-view';
 import {Marquee} from '@animatereactnative/marquee';
-import UserGuideModal from '../../Components/Modal/UserGuideModal';
+// import UserGuideModal from '../../Components/Modal/UserGuideModal';
 
 interface Data {
   segment?: string;
@@ -115,6 +115,20 @@ const Dashboard: React.FC<any> = (props: any) => {
   const watchListData = useSelector((state: any) => state.totalWatchlist);
   const {isWatchlistSuccess, isWatchlistError} = watchListData;
   const [modalVisible, setModalVisible] = React.useState(false);
+  
+  const [playing, setPlaying] = useState(true);
+
+  const onStateChange = useCallback(state => {
+    if (state === 'ended') {
+      setPlaying(false);
+      setModalVisible(false);
+    }
+  }, []);
+  
+  const userGuidCloseModal = () => {
+    setPlaying(false);
+    setModalVisible(false);
+  };
 
   const [deviceDetail, setDeviceDetail] = useState({
     getUniqueId: '',
@@ -233,12 +247,16 @@ const Dashboard: React.FC<any> = (props: any) => {
   const handleButton3Press = () => {
     props?.navigation.navigate('OptionScreen');
   };
+  const handleNewListing = () => {
+    props?.navigation.navigate('NewListingScreen');
+  };
 
   const Taabs: Tab[] = [
     // {}
     // {text: 'Options', onPress: handleButton3Press}, //
     // {text: 'Top Gainer', onPress: handleButton1Press},
     // {text: 'Top savers', onPress: handleButton2Press},
+    {text: 'New Listing', onPress: handleNewListing},
   ];
   const getDeviceInfo = async () => {
     const UniqueId = await DeviceInfo.getUniqueId();
@@ -756,11 +774,13 @@ const Dashboard: React.FC<any> = (props: any) => {
           }}
         />
       </View>
-      <UserGuideModal
+      {/* <UserGuideModal
         visible={modalVisible}
-        onClose={() => setModalVisible(false)}
+        onClose={userGuidCloseModal}
         imageUri="https://stockyaari.com/img/mobile/user-guide.jpg" // Pass your image URI as a prop
-      />
+        onStateChange={onStateChange}
+        playing={playing}
+      /> */}
     </AppLayout>
   );
 };

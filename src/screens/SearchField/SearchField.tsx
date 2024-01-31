@@ -18,6 +18,7 @@ import {useDispatch, useSelector} from 'react-redux';
 import {setSearchText, getSearch, postSearchDetail} from '../../apis/Onboarding/SearchSlice';
 import moment from 'moment';
 import styles from './style';
+import StockSearchListTile from '../../Components/Tiles/StockSearchListTile';
 
 interface SearchScreenProps {
   navigation: any;
@@ -106,19 +107,11 @@ const SearchScreen: React.FC<SearchScreenProps> = ({navigation}) => {
               data={searchResults?.response}
               keyExtractor={item => item?.id}
               renderItem={({item}) => (
-                <View>
-                  <TouchableHighlight
-                    style={styles.touchableView}
-                    onPress={() => {
-                      handleOnPress(item);
-                    }}
-                    underlayColor="#BFF1B2" // Highlight color
-                  >
-                    <Text allowFontScaling={false} style={styles.symbolName}>
-                      {item?.name}
-                    </Text>
-                  </TouchableHighlight>
-                </View>
+                <StockSearchListTile
+                  item={item}
+                  onSelectStock={handleOnPress}
+                  searchText={searchText}
+                />
               )}
             />
           ) : (

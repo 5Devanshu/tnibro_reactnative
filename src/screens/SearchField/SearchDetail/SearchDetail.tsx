@@ -26,7 +26,7 @@ import moment from 'moment';
 import {scaleHeight, scaleWidth} from '../../../Constants/enums/Dimensions';
 import styles from './style';
 import {date} from 'yup';
-import { handleWebViewLink } from '../../../utils/linkings';
+import {handleWebViewLink} from '../../../utils/linkings';
 
 interface SearchDetailProps {
   navigation: any;
@@ -150,13 +150,35 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
     return moment(date, 'YYYY/MM/DD').format('dddd, MMM D, YYYY');
   }
   const HeaderCard = ({item}) => {
+    const Tag = ({text}) => (
+      <View style={styles.tag}>
+        <Text style={styles.tagText}>{text}</Text>
+      </View>
+    );
+    const New_Array = item => {
+      return (
+        <View
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            flexWrap: 'wrap',
+          }}>
+          {item?.item?.category_indices
+            ?.filter(cat => cat != 'all')
+            ?.map((category, index) => (
+              <Tag key={index} text={category} />
+            ))}
+        </View>
+      );
+    };
+
     return (
       <View>
         <View style={{flexDirection:'row',flex:1,justifyContent:'space-between'}}>
-        <Text allowFontScaling={false} style={styles.SymbolName}>
-          {item?.symbol}
-        </Text>
-        <Image style={{resizeMode:'contain',width:120}} source={IMAGES.Logotnibro}/>
+          <Text allowFontScaling={false} style={styles.SymbolName}>
+            {item?.symbol}
+          </Text>
+          <Image style={{resizeMode:'contain',width:120}} source={IMAGES.Logotnibro}/>
         </View>
         <View style={styles.BuysignalView}>
           <View style={{width: '60%'}}>
@@ -272,6 +294,9 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
             )}
           </View>
         </View>
+        <View style={{marginTop: scaleHeight(16)}}>
+          <New_Array item={item} />
+        </View>
         {/* backend testing */}
         <Text allowFontScaling={false} style={styles.backtesting}>
           Back Testing
@@ -292,7 +317,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
         {/* Our Recommendation On or Before */}
         <View
           style={{
-            marginTop: 20,
+            marginTop: scaleHeight(20),
           }}>
           <Text allowFontScaling={false} style={styles.txt_SignalSince}>
             Our Recommendation On or Before

@@ -1,7 +1,7 @@
 import {COLORS} from '../../../Constants/enums/colorsEnum';
 import {Platform} from 'react-native';
 import {StyleSheet} from 'react-native';
-import { scaleHeight, scaleWidth } from '../../../Constants/enums/Dimensions';
+import {normalizeFont, scaleHeight, scaleWidth} from '../../../Constants/enums/Dimensions';
 
 const styles = StyleSheet.create({
   scrollContainer: {
@@ -88,7 +88,7 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: '700',
     letterSpacing: -0.254,
-    marginTop: 16,
+    marginTop: scaleHeight(13),
   },
   backtestingcontainer: {
     flexDirection: 'row',
@@ -190,7 +190,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#080516',
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: 20,
+    borderRadius: scaleWidth(20),
     padding: 35,
     width: '90%',
     shadowColor: '#000',
@@ -201,6 +201,22 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.25,
     shadowRadius: 4,
     elevation: 5,
+  },
+  ////
+  tag: {
+    backgroundColor: '#BBDCD0',
+    borderRadius: scaleWidth(5),
+    paddingVertical: scaleHeight(6),
+    paddingHorizontal: scaleWidth(8),
+    marginRight: scaleWidth(8),
+    marginBottom: scaleHeight(8),
+  },
+  tagText: {
+    fontSize: normalizeFont(10),
+    color: '#555',
+    fontWeight: '500',
+    letterSpacing: -0.187,
+    textTransform: 'uppercase',
   },
 });
 export default styles;

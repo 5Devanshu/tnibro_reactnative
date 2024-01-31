@@ -6,20 +6,46 @@ export const CONTACT_EMAIL = 'hello@mecarreira.co.il';
 export const BLOCKS_PER_SECOND = 0.2;
 export const PASSWORD_REGEX =
   /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[#$@!%&*?])[A-Za-z\d#$@!%&*?]{8,30}$/;
-export const API_CONSTANTS = {
-  HOST_URL: 'https://india.tnibro.com',
-  // HOST_URL: 'https://api.tnibro.com',
-  // HOST_URL: 'http://192.168.1.42:8000',
 
+export const API_ENV = {
+  DEV: 'DEV',
+  QA: 'QA',
+  STAGING: 'STAGING',
+  PRODUCTION: 'PRODUCTION',
+  LOAD_TEST: 'LOAD_TEST',
 };
+export const apiEnviornment = API_ENV.STAGING;
 
+export function getBaseUrl() {
+  switch (apiEnviornment) {
+    case API_ENV.PRODUCTION:
+      return 'https://india.tnibro.com';
+
+    case API_ENV.STAGING:
+      return 'https://api.tnibro.com';
+
+    case API_ENV.DEV:
+      return 'http://192.168.68.102:8000';
+
+    case API_ENV.LOAD_TEST:
+      return '';
+
+    default:
+    // return 'http://192.168.68.102:8000';
+  }
+}
+// export const API_CONSTANTS = {
+//   // HOST_URL: 'https://india.tnibro.com',
+//   HOST_URL: 'https://api.tnibro.com',
+//   // HOST_URL: 'http://192.168.68.102:8000',
+// };
 
 export const serverErrorCodes = [500, 501, 502, 503, 504, 505];
 
 export const unAuthorizedErrorCode = 401;
 
 export const countriesData = [
-  { country: 'India', code: '91', iso: 'IN' },
+  {country: 'India', code: '91', iso: 'IN'},
   // { country: 'United States', code: '1', iso: 'US' },
 
   // { country: 'Afghanistan', code: '93', iso: 'AF' },
@@ -260,4 +286,4 @@ export const countriesData = [
   // { country: 'Yemen', code: '967', iso: 'YE' },
   // { country: 'Zambia', code: '260', iso: 'ZM' },
   // { country: 'Zimbabwe', code: '263', iso: 'ZW' },
-]
+];

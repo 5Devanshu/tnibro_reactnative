@@ -23,7 +23,7 @@ import IMAGES from '../../../Constants/enums/ImagesEnum';
 import {CONSTANT_TEXT} from '../../../Constants/enums/constantText';
 import DropDownElement from '../DropDownElement';
 import {FixedValue} from '../../../Constants/enums/numberEnum';
-import styles from './style';
+// import styles from './style';
 import {
   candlestick_patterns_arr,
   operatorsArray,
@@ -39,6 +39,7 @@ import FONTS from '../../../Constants/enums/Fonts';
 import {normalizeFont, scaleHeight, scaleWidth} from '../../../Constants/enums/Dimensions';
 import {useIsFocused} from '@react-navigation/native';
 import { handleWebViewLink } from '../../../utils/linkings';
+import styles from './watchlistStyles';
 
 interface TableComponentProps {
   isdashboardScreenerSuccess: any;

@@ -6,7 +6,7 @@ import Login from './src/screens/Login/Login';
 import Signup from './src/screens/Signup/Signup';
 import Splash from './src/screens/Splash/Splash';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
-import Home from './src/Routes/DrawerNavigator';
+import Home from './src/Navigation/DrawerNavigator';
 import Otp from './src/screens/Otp/Otp';
 import TermsConditions from './src/screens/Terms/Terms';
 import messaging from '@react-native-firebase/messaging';
@@ -32,7 +32,7 @@ import DeactiveOtpScreen from './src/screens/HelpScreen/DeactivateAccount/Deacti
 import DeactiveSubmit from './src/screens/HelpScreen/DeactivateAccount/DeactiveSubmit';
 import SectorStocksScreen from './src/screens/Categories/SectorStocks';
 import NewListingScreen from './src/screens/NewListingScreen';
-import { navigationRef } from './src/Routes/NavigationService';
+import { navigationRef } from './src/Navigation/NavigationService';
 
 const Stack = createNativeStackNavigator();
 

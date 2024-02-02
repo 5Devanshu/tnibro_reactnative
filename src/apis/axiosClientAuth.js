@@ -2,9 +2,9 @@ import axios from 'axios';
 import {getBaseUrl} from '../constants';
 import store from '../store/store';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import {clearLocalStorage} from '../Constants/Helper/ClearLocalStorage';
+import {clearLocalStorage} from '../Helper/ClearLocalStorage';
 import {loginReset} from './Onboarding/authenticationSlice';
-import {navigation} from '../../src/Routes/NavigationService';
+import {navigation} from '../Navigation/NavigationService';
 
 const axiosClient = axios.create();
 

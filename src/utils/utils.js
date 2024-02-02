@@ -1,16 +1,16 @@
 import {Platform, Linking} from 'react-native';
-import { normalizeFont } from '../Constants/enums/Dimensions';
+import {normalizeFont} from '../Constants/enums/Dimensions';
 import {showMessage} from 'react-native-flash-message';
-import { COLORS } from '../Constants/enums/colorsEnum';
+import {COLORS} from '../Constants/enums/colorsEnum';
 
 let isConnected = true;
 
 export const setConnectionStatus = status => (isConnected = status);
 
 export const ToastHandler = (isSuccess, message) => {
-//   if (!isConnected) {
-//     return;
-//   }
+  //   if (!isConnected) {
+  //     return;
+  //   }
   return showMessage({
     message,
     style: {

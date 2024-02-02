@@ -32,6 +32,7 @@ import DeactiveOtpScreen from './src/screens/HelpScreen/DeactivateAccount/Deacti
 import DeactiveSubmit from './src/screens/HelpScreen/DeactivateAccount/DeactiveSubmit';
 import SectorStocksScreen from './src/screens/Categories/SectorStocks';
 import NewListingScreen from './src/screens/NewListingScreen';
+import { navigationRef } from './src/Routes/NavigationService';
 
 const Stack = createNativeStackNavigator();
 
@@ -117,7 +118,7 @@ export default function Routes() {
       });
   }, []);
   return (
-    <NavigationContainer>
+    <NavigationContainer ref = {navigationRef}>
       <Stack.Navigator
         screenOptions={{
           headerShown: false,

@@ -1349,35 +1349,11 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                 backgroundColor: '#F0F0F0',
                               },
                             ]}>
-                            <View style={{flexDirection: 'column',flex:1}}>
+                            <View style={{flexDirection: 'column', flex: 1}}>
                               <View style={styles.tabheaderText}>
                                 <Text allowFontScaling={false} style={[styles.headertxt]}>
                                   {item.label}
                                 </Text>
-                                {index == 14 && (
-                                  <TouchableOpacity //question mark tooltip Icon
-                                    onPress={() => {
-                                      handleSuggestion(index);
-                                    }}
-                                    style={{marginTop: 5}}>
-                                    <Image
-                                      source={item.icon}
-                                      style={{height: 18, width: 15, marginHorizontal: 3}}
-                                    />
-                                  </TouchableOpacity>
-                                )}
-                                {index == 15 && (
-                                  <TouchableOpacity //question mark tooltip Icon
-                                    onPress={() => {
-                                      handleSuggestion(index);
-                                    }}
-                                    style={{marginTop: 5}}>
-                                    <Image
-                                      source={item.icon}
-                                      style={{height: 18, width: 15, marginHorizontal: 3}}
-                                    />
-                                  </TouchableOpacity>
-                                )}
                               </View>
                               {/* <View
                                 style={{
@@ -1423,22 +1399,21 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                       }
                                     />
                                   )}
-                                {index !== 14 && index !== 15 && (
-                                  <TouchableOpacity //question mark tooltip Icon
-                                    onPress={() => {
-                                      handleSuggestion(index);
-                                    }}>
-                                    <Image
-                                      source={item.icon}
-                                      style={{
-                                        height: 18,
-                                        width: 15,
-                                        marginHorizontal: 3,
-                                        marginTop: 3,
-                                      }}
-                                    />
-                                  </TouchableOpacity>
-                                )}
+                                <TouchableOpacity //question mark tooltip Icon
+                                  onPress={() => {
+                                    handleSuggestion(index);
+                                  }}>
+                                  <Image
+                                    source={item.icon}
+                                    style={{
+                                      height: 18,
+                                      width: 15,
+                                      marginHorizontal: 3,
+                                      marginTop: 3,
+                                    }}
+                                  />
+                                </TouchableOpacity>
+
                                 {index == 8 && ( // previoues candlestick pattern
                                   <View style={{width: '70%', height: '100%'}}>
                                     <View
@@ -1602,7 +1577,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                         const {y} = nativeEvent.contentOffset;
                         leftRef.current?.scrollTo({y, animated: false});
                       }}
-                    >
+                      >
                       {isdashboardScreenerSuccess && isdashboardScreenerSuccess.length === 0 ? (
                         <View style={styles.nodataView}>
                           <Image

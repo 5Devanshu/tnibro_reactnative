@@ -148,6 +148,9 @@ const authenticationSlice = createSlice({
       state.isLoginWithEmail = '';
       state.isSignupSuccess = '';
       state.isOtpVerifyError = '';
+      state.usedPhone = '';
+      state.isOtpVerifySuccess = '';
+      state.userData = '';
     },
     verifyOtp(state, action) {
       state.loader = true;
@@ -158,9 +161,9 @@ const authenticationSlice = createSlice({
       const {payload} = action;
       state.loader = false;
       state.isOtpVerifyError = '';
-      state.isOtpVerifySuccess = payload.data;
-      state.isAccessToken = payload.data.access_token;
-      state.userData = payload.data.response;
+      state.isOtpVerifySuccess = payload?.data;
+      state.isAccessToken = payload?.data.access_token;
+      state.userData = payload?.data.response;
       AsyncStorage.setItem('userId', payload?.data?.response?.id.toString());
       AsyncStorage.setItem('selectedCountry', payload?.data?.response?.country);
       AsyncStorage.setItem('referralcode', payload?.data?.response?.referralcode);

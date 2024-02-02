@@ -107,6 +107,7 @@ const styles = StyleSheet.create({
     // width:'50%',
     // justifyContent:'center',
     // alignItems:'center',
+    alignSelf: 'center',
   },
   dataWrapper: {
     // marginTop: -1

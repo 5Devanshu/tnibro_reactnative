@@ -15,6 +15,7 @@ import activationId from '../apis/Onboarding/ActivationSlice';
 import tickerSlice from '../apis/Onboarding/TickerSlice';
 import SectorStockSlice from '../apis/Onboarding/SectorStock/SectorStockSlice';
 import NewListingSlice from '../apis/Onboarding/NewListingApi/NewListingSlice';
+import TokenVerifySlice from '../apis/Onboarding/TokenVerifyApi/TokenVerifySlice';
 
 export const rootReducer = {
   authentication,
@@ -34,6 +35,7 @@ export const rootReducer = {
   tickerSlice,
   SectorStockSlice,
   NewListingSlice,
+  TokenVerifySlice,
 };
 
 export type RootState = ReturnType<typeof rootReducer>;

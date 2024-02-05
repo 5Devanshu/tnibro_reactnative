@@ -75,6 +75,9 @@ const IMAGES = {
   SUCESS_TOAST: require('../../assets/images/sucessToast/sucessToast.png'),
   arrowforward: require('../../assets/images/arrowforward.png'),
   EllipseBlack: require('../../assets/images/EllipseBlack.png'),
-  
+  TabProperty: require('../../assets/images/Tabs/Property.png'),
+  TabHome: require('../../assets/images/Tabs/home.png'),
+  TabTrade: require('../../assets/images/Tabs/trade.png'),
+  TabEmptyWalet: require('../../assets/images/Tabs/empty-wallet.png'),
 };
 export default IMAGES;

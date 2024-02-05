@@ -10,7 +10,7 @@ import Home from './src/Navigation/DrawerNavigator';
 import Otp from './src/screens/Otp/Otp';
 import TermsConditions from './src/screens/Terms/Terms';
 import messaging from '@react-native-firebase/messaging';
-import {useDispatch} from 'react-redux';
+import {useDispatch, useSelector} from 'react-redux';
 import {setNotification, storeFcmToken} from './src/apis/Onboarding/authenticationSlice';
 import {NavigationContainer} from '@react-navigation/native';
 import VerificationScreen from './src/screens/VerificationLink/VerificationLinkScreen';
@@ -32,12 +32,22 @@ import DeactiveOtpScreen from './src/screens/HelpScreen/DeactivateAccount/Deacti
 import DeactiveSubmit from './src/screens/HelpScreen/DeactivateAccount/DeactiveSubmit';
 import SectorStocksScreen from './src/screens/Categories/SectorStocks';
 import NewListingScreen from './src/screens/NewListingScreen';
-import { navigationRef } from './src/Navigation/NavigationService';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const Stack = createNativeStackNavigator();
+// const AuthStack = createNativeStackNavigator();
 
 export default function Routes() {
   const [referralCode, setReferralCode] = useState(null);
+  
+  // const authenticationData = useSelector((store: any) => store?.authentication);
+  // const {userData} = authenticationData;
+  // let USerId;
+  // const getid = async () => {
+  //   USerId = await AsyncStorage.getItem('userId');
+  // };
+  // getid();
+  //add userID
 
   // StatusBar.setBackgroundColor('#DFFFE8F'); // White background color
   StatusBar.setBarStyle('dark-content'); // Dark text color
@@ -118,102 +128,100 @@ export default function Routes() {
       });
   }, []);
   return (
-    <NavigationContainer ref = {navigationRef}>
-      <Stack.Navigator
-        screenOptions={{
-          headerShown: false,
-          gestureEnabled: false,
-        }}>
-        <Stack.Screen name="Splash" component={Splash} options={{headerShown: false}} />
-        <Stack.Screen
-          name="OnBoardingScreen"
-          component={OnBoardingScreen}
-          options={{headerShown: false}}
-        />
-        <Stack.Screen
-          name="SelectCountry"
-          component={SelectCountry}
-          options={{headerShown: false}}
-        />
-        <Stack.Screen
-          name="Login"
-          component={Login}
-          initialParams={{customData: referralCode, name: 'bala'}}
-        />
-        <Stack.Screen name="Signup" component={Signup} options={{headerShown: false}} />
-        <Stack.Screen name="Home" component={Home} />
-        <Stack.Screen name="OtpVerify" component={Otp} options={{headerShown: false}} />
-        <Stack.Screen name="Tnc" component={TermsConditions} options={{headerShown: false}} />
-        <Stack.Screen
-          name="VerificationScreen"
-          component={VerificationScreen}
-          options={{headerShown: false}}
-        />
-        <Stack.Screen
-          name="ForgotPasswordScreen"
-          component={ForgotPasswordScreen}
-          options={{headerShown: false}}
-        />
-        <Stack.Screen
-          name="ForgotOtpScreen"
-          component={ForgotOtpScreen}
-          options={{headerShown: false}}
-        />
-        <Stack.Screen
-          name="ResetPasswordScreen"
-          component={ResetPasswordScreen}
-          options={{headerShown: false}}
-        />
-        <Stack.Screen name="SearchScreen" component={SearchScreen} options={{headerShown: false}} />
-        <Stack.Screen
-          name="SearchDetailScreen"
-          component={SearchDetailScreen}
-          options={{headerShown: false}}
-        />
-        <Stack.Screen
-          name="WatchListTable"
-          component={WatchListTable}
-          options={{headerShown: false}}
-        />
-        <Stack.Screen name="AlertScreen" component={AlertScreen} options={{headerShown: false}} />
-        <Stack.Screen
-          name="GainerLooserScreen"
-          component={GainerLooserScreen}
-          options={{headerShown: false}}
-        />
-        <Stack.Screen name="OptionScreen" component={OptionScreen} options={{headerShown: false}} />
-        <Stack.Screen
-          name="OptionDetailScreen"
-          component={OptionDetailScreen}
-          options={{headerShown: false}}
-        />
-        <Stack.Screen name="ChartScreen" component={ChartScreen} options={{headerShown: false}} />
-        <Stack.Screen
-          name="DeactivateScreen"
-          component={DeactivateScreen}
-          options={{headerShown: false}}
-        />
-        <Stack.Screen
-          name="DeactiveOtpScreen"
-          component={DeactiveOtpScreen}
-          options={{headerShown: false}}
-        />
-        <Stack.Screen
-          name="DeactiveSubmit"
-          component={DeactiveSubmit}
-          options={{headerShown: false}}
-        />
-        <Stack.Screen
-          name="SectorStocksScreen"
-          component={SectorStocksScreen}
-          options={{headerShown: false}}
-        />
-        <Stack.Screen
-          name="NewListingScreen"
-          component={NewListingScreen}
-          options={{headerShown: false}}
-        />
-      </Stack.Navigator>
-    </NavigationContainer>
+    <Stack.Navigator
+      screenOptions={{
+        headerShown: false,
+        gestureEnabled: false,
+      }}>
+      <Stack.Screen name="Splash" component={Splash} options={{headerShown: false}} />
+      <Stack.Screen
+        name="OnBoardingScreen"
+        component={OnBoardingScreen}
+        options={{headerShown: false}}
+      />
+      <Stack.Screen 
+      name="SelectCountry" 
+      component={SelectCountry} 
+      options={{headerShown: false}} 
+      />
+      <Stack.Screen
+        name="Login"
+        component={Login}
+        initialParams={{customData: referralCode, name: 'bala'}}
+      />
+      <Stack.Screen name="Signup" component={Signup} options={{headerShown: false}} />
+      <Stack.Screen name="Home" component={Home} />
+      <Stack.Screen name="OtpVerify" component={Otp} options={{headerShown: false}} />
+      <Stack.Screen name="Tnc" component={TermsConditions} options={{headerShown: false}} />
+      <Stack.Screen
+        name="VerificationScreen"
+        component={VerificationScreen}
+        options={{headerShown: false}}
+      />
+      <Stack.Screen
+        name="ForgotPasswordScreen"
+        component={ForgotPasswordScreen}
+        options={{headerShown: false}}
+      />
+      <Stack.Screen
+        name="ForgotOtpScreen"
+        component={ForgotOtpScreen}
+        options={{headerShown: false}}
+      />
+      <Stack.Screen
+        name="ResetPasswordScreen"
+        component={ResetPasswordScreen}
+        options={{headerShown: false}}
+      />
+      <Stack.Screen name="SearchScreen" component={SearchScreen} options={{headerShown: false}} />
+      <Stack.Screen
+        name="SearchDetailScreen"
+        component={SearchDetailScreen}
+        options={{headerShown: false}}
+      />
+      <Stack.Screen
+        name="WatchListTable"
+        component={WatchListTable}
+        options={{headerShown: false}}
+      />
+      <Stack.Screen name="AlertScreen" component={AlertScreen} options={{headerShown: false}} />
+      <Stack.Screen
+        name="GainerLooserScreen"
+        component={GainerLooserScreen}
+        options={{headerShown: false}}
+      />
+      <Stack.Screen name="OptionScreen" component={OptionScreen} options={{headerShown: false}} />
+      <Stack.Screen
+        name="OptionDetailScreen"
+        component={OptionDetailScreen}
+        options={{headerShown: false}}
+      />
+      <Stack.Screen name="ChartScreen" component={ChartScreen} options={{headerShown: false}} />
+      <Stack.Screen
+        name="DeactivateScreen"
+        component={DeactivateScreen}
+        options={{headerShown: false}}
+      />
+      <Stack.Screen
+        name="DeactiveOtpScreen"
+        component={DeactiveOtpScreen}
+        options={{headerShown: false}}
+      />
+      <Stack.Screen
+        name="DeactiveSubmit"
+        component={DeactiveSubmit}
+        options={{headerShown: false}}
+      />
+      <Stack.Screen
+        name="SectorStocksScreen"
+        component={SectorStocksScreen}
+        options={{headerShown: false}}
+      />
+      <Stack.Screen
+        name="NewListingScreen"
+        component={NewListingScreen}
+        options={{headerShown: false}}
+      />
+    </Stack.Navigator>
   );
 }

@@ -1,15 +1,20 @@
+import 'react-native-gesture-handler';
 import React, {useEffect} from 'react';
 import {Provider as ReduxProvider} from 'react-redux';
 import store from './src/store/store';
 import Routes from './AppRoutes';
 import OneSignal from 'react-native-onesignal';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import Toast from 'react-native-toast-message';
 import FlashMessage from 'react-native-flash-message';
 import IMAGES from './src/Constants/enums/ImagesEnum';
 import {Image} from 'react-native';
+import AppNavigator from './src/Navigation/AppNavigator';
+import {scaleWidth} from './src/Constants/enums';
 
 export default function App() {
+  
+  const [initialRouteName, setInitialRouteName] = React.useState<string | null>(null);
+  
   useEffect(() => {
     // OneSignal Initialization
     // OneSignal.setAppId('3a7e2c4a-c9e1-4eb1-9257-cbd1130f4c49'); //production
@@ -52,12 +57,12 @@ export default function App() {
   const renderFlashMessageIcon = icon => (
     <Image
       source={icon === 'success' ? IMAGES.SUCESS_TOAST : IMAGES.ERROR_TOAST}
-      style={{marginRight: 8}}
+      style={{marginRight: scaleWidth(8)}}
     />
   );
   return (
     <ReduxProvider store={store}>
-        <Routes />
+      <AppNavigator />
       <FlashMessage position="top" renderFlashMessageIcon={renderFlashMessageIcon} />
       {/* <Toast /> */}
     </ReduxProvider>

@@ -22,7 +22,7 @@ const styles = StyleSheet.create({
   sortIcon: {
     width: 25,
     height: scaleHeight(25),
-    marginHorizontal: 5,
+    marginHorizontal: scaleWidth(5),
   },
   paginationNavIcon: {
     width: 20,
@@ -53,7 +53,7 @@ const styles = StyleSheet.create({
     // },
     // shadowOpacity: 0.18,
     // shadowRadius: 10.60937,
-    borderRadius: 4,
+    borderRadius: scaleWidth(4),
     borderWidth: 1,
     borderColor: '#F0F0F0',
   },
@@ -157,12 +157,12 @@ const styles = StyleSheet.create({
     // marginLeft:5
   },
   ArrowIcon: {
-    width: 10,
+    width: scaleWidth(10),
     height: scaleHeight(10),
-    marginHorizontal: 5,
+    marginHorizontal: scaleWidth(5),
   },
   rightIcon: {
-    width: 50,
+    width: scaleWidth(50),
     height: scaleHeight(50),
     tintColor: '#CCCCCC',
   },
@@ -241,9 +241,9 @@ const styles = StyleSheet.create({
   },
   sortIcon2: {
     tintColor: 'black',
-    width: 10,
+    width: scaleWidth(10),
     height: scaleHeight(20),
-    marginHorizontal: 5,
+    marginHorizontal: scaleWidth(5), 
   },
 });
 export default styles;

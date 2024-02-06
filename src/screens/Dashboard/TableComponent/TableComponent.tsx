@@ -44,6 +44,13 @@ interface TableComponentProps {
   tableStocksData: any;
   setTableStockeData: any;
   noDataFound: boolean;
+  selectData: SelectData;
+}
+interface SelectData {
+  recommend_type: string;
+  sector: string;
+  segment: string;
+  timeframe: string;
 }
 interface SuggestionData {
   address: string;
@@ -55,8 +62,9 @@ const TableComponent: React.FC<TableComponentProps> = ({
   tableStocksData,
   setTableStockeData,
   noDataFound,
+  selectData,
 }) => {
-  // export default function TableComponent() {
+   // export default function TableComponent() {
   const leftRef = useRef<ScrollView>(null);
   const rightRef = useRef<ScrollView>(null);
   const [stocksDict, setStocksDict] = useState<any>([]);
@@ -195,6 +203,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
       setActivePage(1);
       const headers = [
         'previous_recommendation',
+        'recommended',
         'previous_recommendation',
         'close',
         'pChange',
@@ -235,17 +244,17 @@ const TableComponent: React.FC<TableComponentProps> = ({
             } else {
               testArr.push('--');
             }
-          } else if (j === 2) {
+          } else if (j === 3) {
             testArr.push(isdashboardScreenerSuccess[i][headers[j]].pct);
-          } else if (j === 6) {
-            // console.log('');
           } else if (j === 7) {
             // console.log('');
-          } else if (j === 9 || j === 10) {
+          } else if (j === 8) {
             // console.log('');
-          } else if (j === 14) {
+          } else if (j === 10 || j === 11) {
             // console.log('');
           } else if (j === 15) {
+            // console.log('');
+          } else if (j === 16) {
             let temp = JSON.parse(isdashboardScreenerSuccess[i][headers[j]]);
             testArr.push(temp?.year_low || '--');
           } else {
@@ -852,15 +861,23 @@ const TableComponent: React.FC<TableComponentProps> = ({
             <>
               <Text
                 allowFontScaling={false}
-                style={[styles.text, {textAlign: 'right', color: COLORS.Binance_green}]}>
+                style={[
+                  styles.text,
+                  {textAlign: 'right', color: COLORS.Binance_green, paddingRight: scaleWidth(10)},
+                ]}>
                 {rowData[item]?.recommendation}
               </Text>
               <Text
                 allowFontScaling={false}
-                style={[styles.text, {textAlign: 'right', color: COLORS.Binance_green}]}>
+                style={[
+                  styles.text,
+                  {textAlign: 'right', color: COLORS.Binance_green, paddingRight: scaleWidth(10)},
+                ]}>
                 {rowData[item]?.buyprice || '---'}
               </Text>
-              <Text allowFontScaling={false} style={[styles.text, {textAlign: 'right'}]}>
+              <Text
+                allowFontScaling={false}
+                style={[styles.text, {textAlign: 'right', paddingRight: scaleWidth(10)}]}>
                 {formatDate(rowData[item]?.date)}
               </Text>
             </>
@@ -870,15 +887,23 @@ const TableComponent: React.FC<TableComponentProps> = ({
                 <>
                   <Text
                     allowFontScaling={false}
-                    style={[styles.text, {textAlign: 'right', color: COLORS.Binance_red}]}>
+                    style={[
+                      styles.text,
+                      {textAlign: 'right', color: COLORS.Binance_red, paddingRight: scaleWidth(10)},
+                    ]}>
                     {rowData[item]?.recommendation}
                   </Text>
                   <Text
                     allowFontScaling={false}
-                    style={[styles.text, {textAlign: 'right', color: COLORS.Binance_red}]}>
+                    style={[
+                      styles.text,
+                      {textAlign: 'right', color: COLORS.Binance_red, paddingRight: scaleWidth(10)},
+                    ]}>
                     {rowData[item]?.sellprice || '---'}
                   </Text>
-                  <Text allowFontScaling={false} style={[styles.text, {textAlign: 'right'}]}>
+                  <Text
+                    allowFontScaling={false}
+                    style={[styles.text, {textAlign: 'right', paddingRight: scaleWidth(10)}]}>
                     {formatDate(rowData[item]?.date)}
                   </Text>
                 </>
@@ -890,10 +915,31 @@ const TableComponent: React.FC<TableComponentProps> = ({
     } else if (rowIndex === 1) {
       return (
         <>
-          <Text allowFontScaling={false} style={[styles.text, {textAlign: 'right'}]}>
+          <Text allowFontScaling={false} style={[styles.text, {}]}>
+            {rowData[item]?.hold === 'true' ? 'Hold' : '---'}
+          </Text>
+          {rowData[item]?.buyprice && (
+            <Text
+              allowFontScaling={false}
+              style={[
+                styles.text,
+                {
+                  color: COLORS.Black,
+                },
+              ]}>
+              {formatDate(rowData?.timeframe)}
+            </Text>
+          )}
+        </>
+      );
+    } else if (rowIndex === 2) {
+      //1
+      return (
+        <>
+          <Text allowFontScaling={false} style={[styles.text, {}]}>
             {rowData[item]?.high || rowData[item]?.low}
           </Text>
-          <View style={{flexDirection: 'row', justifyContent: 'flex-end'}}>
+          <View style={{flexDirection: 'row', alignItems: 'center', justifyContent: 'center'}}>
             <Image
               source={rowData[item]?.color === 'red' ? IMAGES.Down_Arrow : IMAGES.Up_Arrow}
               style={[styles.ArrowIcon, {tintColor: rowData[item]?.color}]}
@@ -903,7 +949,6 @@ const TableComponent: React.FC<TableComponentProps> = ({
               style={[
                 styles.text,
                 {
-                  textAlign: 'right',
                   color: COLORS.Binance_green,
                   fontWeight: 'bold',
                 },
@@ -913,7 +958,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
           </View>
         </>
       );
-    } else if (rowIndex === 3) {
+    } else if (rowIndex === 4) {
       return (
         <>
           <Text
@@ -930,7 +975,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
           </Text>
         </>
       );
-    } else if (rowIndex === 4) {
+    } else if (rowIndex === 5) {
       return (
         <>
           <Text allowFontScaling={false} style={[styles.text]}>
@@ -950,7 +995,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
           </Text>
         </>
       );
-    } else if (rowIndex === 5) {
+    } else if (rowIndex === 6) {
       let volObject = JSON.parse(rowData[item]);
       return (
         <>
@@ -971,7 +1016,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
           </Text>
         </>
       );
-    } else if (rowIndex === 6) {
+    } else if (rowIndex === 7) {
       let volObject = JSON.parse(rowData[item]);
       return (
         <>
@@ -993,7 +1038,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
           </Text>
         </>
       );
-    } else if (rowIndex === 7) {
+    } else if (rowIndex === 8) {
       return (
         <>
           <Text
@@ -1004,7 +1049,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
           </Text>
         </>
       );
-    } else if (rowIndex === 10) {
+    } else if (rowIndex === 11) {
       return (
         <>
           <Text allowFontScaling={false} style={[styles.text]}>
@@ -1012,7 +1057,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
           </Text>
         </>
       );
-    } else if (rowIndex === 14) {
+    } else if (rowIndex === 15) {
       let temp = JSON.parse(rowData[item]);
       return (
         <>
@@ -1031,7 +1076,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
           </Text>
         </>
       );
-    } else if (rowIndex === 15) {
+    } else if (rowIndex === 16) {
       let temp = JSON.parse(rowData[item]);
       return (
         <>
@@ -1345,14 +1390,18 @@ const TableComponent: React.FC<TableComponentProps> = ({
                               styles.head,
                               styles.tableHeader,
                               {
-                                width: stockTable.widthArr[index],
+                                width:
+                                  selectData?.recommend_type === 'Sell' ||
+                                  selectData?.timeframe === 'latest'
+                                    ? stockTable.widthArrsell[index]
+                                    : stockTable.widthArr[index],
                                 backgroundColor: '#F0F0F0',
                               },
                             ]}>
                             <View style={{flexDirection: 'column', flex: 1}}>
                               <View style={styles.tabheaderText}>
                                 <Text allowFontScaling={false} style={[styles.headertxt]}>
-                                  {item.label}
+                                  {item?.label}
                                 </Text>
                               </View>
                               {/* <View
@@ -1386,8 +1435,8 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                   justifyContent: 'center',
                                   marginTop: [0].includes(index) ? 4 : 0,
                                 }}>
-                                {index !== 8 &&
-                                  index !== 9 && ( //sorting icon
+                                {index !== 9 &&
+                                  index !== 10 && ( //sorting icon
                                     <Image
                                       alt=""
                                       resizeMode="contain"
@@ -1414,7 +1463,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                   />
                                 </TouchableOpacity>
 
-                                {index == 8 && ( // previoues candlestick pattern
+                                {index == 9 && ( // previoues candlestick pattern
                                   <View style={{width: '70%', height: '100%'}}>
                                     <View
                                       style={{
@@ -1489,7 +1538,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                     </View>
                                   </View>
                                 )}
-                                {index == 9 && ( // use for current candlestick pattern dropdown modal
+                                {index == 10 && ( // use for current candlestick pattern dropdown modal
                                   <View
                                     style={{
                                       width: '70%',
@@ -1576,8 +1625,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                       onScroll={({nativeEvent}) => {
                         const {y} = nativeEvent.contentOffset;
                         leftRef.current?.scrollTo({y, animated: false});
-                      }}
-                      >
+                      }}>
                       {isdashboardScreenerSuccess && isdashboardScreenerSuccess.length === 0 ? (
                         <View style={styles.nodataView}>
                           <Image
@@ -1605,9 +1653,12 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                     style={[
                                       styles.cell,
                                       {
-                                        width: stockTable.widthArr[rowIndex],
-                                        paddingRight: scaleWidth(15),
-                                        backgroundColor: [1].includes(rowIndex)
+                                        width:
+                                          selectData?.recommend_type === 'Sell' ||
+                                          selectData?.timeframe === 'latest'
+                                            ? stockTable.widthArrsell[rowIndex]
+                                            : stockTable.widthArr[rowIndex],
+                                        backgroundColor: [2].includes(rowIndex)
                                           ? '#DFFFE8'
                                           : 'transparent',
                                       },

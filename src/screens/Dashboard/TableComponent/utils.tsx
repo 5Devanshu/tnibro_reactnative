@@ -46,6 +46,7 @@ export const operatorsArray = [
 
 export const tableHeaders = [
   'previous_recommendation',
+  'recommended',
   'previous_recommendation',
   'close',
   'pChange',
@@ -82,7 +83,7 @@ export const tableHeaderWatchlist = [
   'year_low',
 ];
 
-export const stockTable = {
+export const stockTableWatchlist = {
   tableHead: [
     {
       label: 'All',
@@ -169,11 +170,104 @@ export const stockTable = {
   widthArr: [100, 87, 87, 88, 85, 100, 107, 138, 166, 160, 73, 73, 73, 73, 180, 180],
 };
 
+export const stockTable = {
+  tableHead: [
+    {
+      label: 'Our Signal',
+      col: 'All',
+      icon: require('../../../assets/images/question.png'),
+    },
+    {
+      label: `Todays's Call`,
+      col: 'today_call',
+      icon: require('../../../assets/images/question.png'),
+    },
+    {
+      label: 'High/low % gain',
+      col: 'hi_low_gain_pct',
+      icon: require('../../../assets/images/question.png'),
+    },
+    {
+      label: 'Current Price',
+      col: 'curr_price',
+      icon: require('../../../assets/images/question.png'),
+    },
+    {
+      label: 'Price % Change',
+      col: 'price_pct_change',
+      icon: require('../../../assets/images/question.png'),
+    },
+    {
+      label: 'Volume %',
+      col: 'vol_pct',
+      icon: require('../../../assets/images/question.png'),
+    },
+    {
+      label: '7 days Avg Vol %',
+      col: 'seven_days_vol_total',
+      icon: require('../../../assets/images/question.png'),
+    },
+    {
+      label: '10 days Avg Vol %',
+      col: 'seven_days_avg_vol',
+      icon: require('../../../assets/images/question.png'),
+    },
+    {
+      label: 'Vol Greatest Open days',
+      col: 'vol_greatest_open',
+      icon: require('../../../assets/images/question.png'),
+    },
+    {
+      label: 'Previous Candlestick pattern',
+      col: 'prev_candlestick',
+      icon: require('../../../assets/images/question.png'),
+    },
+    {
+      label: 'Current Candlestick pattern',
+      col: 'curr_candlestick',
+      icon: require('../../../assets/images/question.png'),
+    },
+    {
+      label: 'Open',
+      col: 'open',
+      icon: require('../../../assets/images/question.png'),
+    },
+    {
+      label: 'High',
+      col: 'high',
+      icon: require('../../../assets/images/question.png'),
+    },
+    {
+      label: 'Low',
+      col: 'low',
+      icon: require('../../../assets/images/question.png'),
+    },
+    {
+      label: 'Close',
+      col: 'close',
+      icon: require('../../../assets/images/question.png'),
+    },
+    {
+      label: '52 weeks high',
+      col: 'fiftytwo_week_high',
+      icon: require('../../../assets/images/question.png'),
+    },
+    {
+      label: '52 weeks low',
+      col: 'fiftytwo_week_low',
+      icon: require('../../../assets/images/question.png'),
+    },
+  ],
+  // widthArr: [140, 100, 120, 140, 120, 140, 140, 120, 200, 200, 150, 80, 80, 80, 190, 190],
+  widthArr: [100, 87, 87, 87, 88, 85, 100, 107, 138, 166, 160, 73, 73, 73, 73, 120, 130],
+  widthArrsell: [100, 0, 87, 87, 88, 85, 100, 107, 138, 166, 160, 73, 73, 73, 73, 120, 130],
+};
+
 export function formatDate(date: string): string {
   return moment(date).format('MMM D,YYYY');
 }
 
-export const Suggestiondata = [
+export const SuggestiondataWatchlist = [
   {
     id: 1,
     address: `Recommended price by our algorithm. It's a price on which you should either buy / sell the stock or wait for the candle to close. Never jump on any trade and wait for it to come down again`,
@@ -229,6 +323,78 @@ export const Suggestiondata = [
   },
   {
     id: 15,
+    address: `It shows a 52 week high price with remaining %age from the current price and showing the number of days ago when the 52 week high was made.
+    You can see a dropdown with a search field in the column. By using this drop down you can increase or reduce the no of days to reduce the search.`,
+    link: 'Click here for video tutoria',
+  },
+];
+export const Suggestiondata = [
+  {
+    id: 0,
+    address: `Recommended price by our algorithm. It's a price on which you should either buy / sell the stock or wait for the candle to close. Never jump on any trade and wait for it to come down again`,
+    link: 'Click here for video tutoria',
+    //all
+  },
+  {
+    id: 1,
+    address: `todays call`,
+    link: 'Click here for video tutoria',
+  },
+
+  {
+    id: 2,
+    address: `High / Low made after our recommendation by our algorithm.`,
+    link: 'Click here for video tutoria',
+  },
+  {
+    id: 3,
+    address: `Current market price. Market price shown in this list is appearing late by a couple of mins.`,
+    link: 'Click here for video tutoria',
+  },
+  {
+    id: 4,
+    address: `This is the difference between yesterday's closing price and current market price. Its shows gain / loss since the previous day of trading closing.    `,
+    link: 'Click here for video tutoria',
+  },
+  {
+    id: 5,
+    address: `It shows total volume and gain or loss of volume since the previous day of trading.`,
+    link: 'Click here for video tutoria',
+  },
+  {
+    id: 6,
+    address: `It shows the average volume of the last 7 days and also shows if the current volume is greater or lesser than the last 7 days.`,
+    link: 'Click here for video tutoria',
+  },
+  {
+    id: 7,
+    address: `It shows the average volume of the last 10 days and also shows if the current volume is greater or lesser than the last 10 days.`,
+    link: 'Click here for video tutoria',
+  },
+  {
+    id: 8,
+    address: `This is very important. It shows that the current volume has crossed the last highest volume of specific days.`,
+    link: 'Click here for video tutoria',
+  },
+  {id: 9, address: 'Previous day.', link: 'Click here for video tutoria'},
+
+  {id: 10, address: 'Current Candle', link: 'Click here for video tutoria'},
+  {
+    id: 11,
+    address: '(current open - previous close)/previous close',
+    link: 'Click here for video tutoria',
+  },
+  {id: 12, address: 'High rate', link: 'Click here for video tutoria'},
+  {id: 13, address: 'Low rate', link: 'Click here for video tutoria'},
+  {id: 14, address: 'Prev closed data', link: 'Click here for video tutoria'},
+  {
+    id: 15,
+    address: `It shows a 52 week high price with remaining %age from the current price and showing the number of days ago when the 52 week high was made.
+    You can see a dropdown with a search field in the column. By using this drop down you can increase or reduce the no of days to reduce the search.`,
+    link: 'Click here for video tutoria',
+  },
+  {
+    id: 16,
     address: `It shows a 52 week high price with remaining %age from the current price and showing the number of days ago when the 52 week high was made.
     You can see a dropdown with a search field in the column. By using this drop down you can increase or reduce the no of days to reduce the search.`,
     link: 'Click here for video tutoria',

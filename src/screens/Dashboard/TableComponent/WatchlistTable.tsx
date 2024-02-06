@@ -28,9 +28,9 @@ import {
   candlestick_patterns_arr,
   operatorsArray,
   tableHeaderWatchlist,
-  stockTable,
+  stockTableWatchlist,
   formatDate,
-  Suggestiondata,
+  SuggestiondataWatchlist,
 } from './utils';
 import {setSelectedFilters} from '../../../apis/Onboarding/selectedFiltersSlice';
 import WatchlistPopup from '../../../Components/WatchlistModal/WatchlistModal';
@@ -1311,7 +1311,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
     setShowWatchlist(false);
   };
   const handleSuggestion = (index: number) => {
-    setHeaderIcon(Suggestiondata[index]);
+    setHeaderIcon(SuggestiondataWatchlist[index]);
     setHeaderModalVisible(true);
   };
   const closeModal = () => {
@@ -1503,7 +1503,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
                   <View>
                     {/* Right Column Tabs -> sell/buy */}
                     <ScrollView horizontal>
-                      {stockTable.tableHead.map((item, index) => (
+                      {stockTableWatchlist.tableHead.map((item, index) => (
                         <TouchableWithoutFeedback
                           key={`stock${index}`}
                           onPress={() => handleSortColumn(item.col)}>
@@ -1512,7 +1512,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
                               styles.head,
                               styles.tableHeader,
                               {
-                                width: stockTable.widthArr[index],
+                                width: stockTableWatchlist.widthArr[index],
                                 backgroundColor: '#F0F0F0',
                               },
                             ]}>
@@ -1848,7 +1848,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
                                     style={[
                                       styles.cell,
                                       {
-                                        width: stockTable.widthArr[rowIndex],
+                                        width: stockTableWatchlist.widthArr[rowIndex],
                                         paddingRight: scaleWidth(15),
                                         backgroundColor: [1].includes(rowIndex)
                                           ? '#DFFFE8'

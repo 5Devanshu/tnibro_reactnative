@@ -203,7 +203,7 @@ const AlertScreen = ({navigation}) => {
                 {item?.alert_type ? item?.alert_type : '-'}
               </Text>
             </View>
-            <View
+            {/* <View
               style={[
                 styles.AlertPrice_Content,
                 {
@@ -216,7 +216,7 @@ const AlertScreen = ({navigation}) => {
               <Text allowFontScaling={false} style={styles.txt_Price}>
                 {item?.timeframe ? item?.timeframe : '-'}
               </Text>
-            </View>
+            </View> */}
           </View>
           <Text allowFontScaling={false} style={styles.text_AlertSet}>
             Alert Set On:{' '}

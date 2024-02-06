@@ -621,6 +621,7 @@ const Dashboard: React.FC<any> = (props: any) => {
               tableStocksData={TableData}
               setTableStockeData={setTableData}
               noDataFound={noDataFound}
+              selectData={selectData}
               // selectedStockCategory={selectedStockCategory}
               // setSelectedStockCategory={setSelectedStockCategory}
               // selectData={selectData}

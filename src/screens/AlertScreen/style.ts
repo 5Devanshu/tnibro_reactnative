@@ -1,5 +1,11 @@
 import {StyleSheet} from 'react-native';
-import {normalizeFont, scaleHeight, scaleWidth} from '../../Constants/enums/Dimensions';
+import {
+  FixedValue,
+  GlobalStyleValues,
+  normalizeFont,
+  scaleHeight,
+  scaleWidth,
+} from '../../Constants/enums';
 import {COLORS} from '../../Constants/enums/colorsEnum';
 
 const styles = StyleSheet.create({
@@ -11,8 +17,8 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.SecondaryGreen,
   },
   back_button: {
-    height: 30,
-    width: 30,
+    height: scaleHeight(30),
+    width: scaleWidth(30),
   },
   header_text: {
     color: COLORS.Black,
@@ -25,22 +31,22 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   list_Container: {
-    marginHorizontal: 30,
+    marginHorizontal: scaleWidth(30),
     backgroundColor: COLORS.SecondaryGreen,
     flex: 1,
   },
   item_Container: {
     padding: 5,
-    marginBottom: 15,
-    borderLeftWidth: 4,
+    marginBottom: scaleHeight(15),
+    borderLeftWidth: scaleWidth(4),
   },
   item_Content: {
-    flexDirection: 'row',
+    flexDirection: GlobalStyleValues.ROW,
     justifyContent: 'space-between',
     alignItems: 'center',
   },
   Alertactive_container: {
-    flexDirection: 'row',
+    flexDirection: GlobalStyleValues.ROW,
     alignItems: 'center',
   },
   text_alert_Active: {
@@ -48,38 +54,39 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
   image_EllipseGreen: {
-    height: 8,
-    width: 8,
-    marginHorizontal: 5,
+    height: scaleHeight(8),
+    width: scaleWidth(8),
+    marginHorizontal: scaleWidth(5),
   },
   Text_Edit: {
     backgroundColor: '#36B0F4',
     padding: 5,
     color: COLORS.PrimaryWhite,
-    fontSize: 12,
+    fontSize: normalizeFont(12),
   },
   Text_Delete: {
     backgroundColor: '#F44336',
     padding: 5,
     color: COLORS.PrimaryWhite,
-    fontSize: 12,
-    marginLeft: 5,
+    fontSize: normalizeFont(12),
+    marginLeft: scaleWidth(5),
   },
   symbol_name: {
     fontSize: normalizeFont(14),
     color: COLORS.Black,
     lineHeight: 20,
-    marginHorizontal: 19,
+    marginHorizontal: scaleWidth(19),
   },
   AlertPrice_container: {
     flexDirection: 'row',
-    justifyContent: 'space-around',
-    marginTop: 5,
+    marginHorizontal: scaleWidth(19),
+    marginTop: scaleHeight(5),
   },
   AlertPrice_Content: {
-    borderWidth: 1,
+    borderWidth: FixedValue.CONSTANT_VALUE_1,
     padding: 5,
-    borderRadius: 5,
+    borderRadius: scaleWidth(5),
+    marginRight: scaleWidth(10),
   },
   alertPrice: {
     color: COLORS.Black,
@@ -88,20 +95,22 @@ const styles = StyleSheet.create({
   },
   txt_Price: {
     color: COLORS.Black,
-    fontSize: normalizeFont(10),
+    fontSize: normalizeFont(12),
     textAlign: 'center',
-    marginTop: 3,
+    marginTop: scaleHeight(3),
   },
   text_AlertSet: {
     color: '#4E4E4E',
-    fontSize: normalizeFont(10),
+    fontSize: normalizeFont(12),
     fontWeight: '300',
     lineHeight: 20,
-    marginHorizontal: 19,
+    marginHorizontal: scaleWidth(19),
+    marginTop: scaleHeight(5),
   },
   text_alertTime: {
     color: '#424242',
     fontWeight: '500',
+    fontSize: normalizeFont(12),
   },
   emptyView: {
     alignItems: 'center',

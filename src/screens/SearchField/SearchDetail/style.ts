@@ -1,7 +1,7 @@
 import {COLORS} from '../../../Constants/enums/colorsEnum';
 import {Platform} from 'react-native';
 import {StyleSheet} from 'react-native';
-import {normalizeFont, scaleHeight, scaleWidth} from '../../../Constants/enums/Dimensions';
+import {FixedValue, normalizeFont, scaleHeight, scaleWidth} from '../../../Constants/enums';
 
 const styles = StyleSheet.create({
   scrollContainer: {
@@ -15,21 +15,21 @@ const styles = StyleSheet.create({
     right: 50,
   },
   backIconContainer: {
-    marginTop: 64,
-    marginHorizontal: 32,
+    marginTop: scaleHeight(64),
+    marginHorizontal: scaleWidth(32),
     flexDirection: 'row',
     alignItems: 'center',
   },
   backIcon: {
-    height: 30,
-    width: 30,
+    height: scaleHeight(30),
+    width: scaleWidth(30),
     // tintColor: '#339502',
   },
   heardertext: {
     flex: 1,
     textAlign: 'center',
     color: '#051933',
-    fontSize: 21,
+    fontSize: normalizeFont(21),
     fontWeight: '600',
   },
   Maincontainer: {
@@ -37,7 +37,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: scaleWidth(32),
     backgroundColor: '#FFF',
-    marginBottom: 12,
+    marginBottom: scaleHeight(FixedValue.CONSTANT_VALUE_12),
     borderColor: '#ADADAD',
     borderWidth: 0.2,
   },
@@ -52,17 +52,17 @@ const styles = StyleSheet.create({
     backgroundColor: '#F4F9F5', //
     borderTopLeftRadius: scaleWidth(30),
     borderTopRightRadius: scaleWidth(30),
-    marginTop: 30,
+    marginTop: scaleHeight(30),
   },
   headerView: {
-    marginHorizontal: 32,
-    marginTop: 28,
+    marginHorizontal: scaleWidth(32),
+    marginTop: scaleHeight(28),
   },
   txtStockDetail: {
     color: '#000',
     paddingVertical: scaleHeight(21),
-    marginLeft: 32,
-    fontSize: 17,
+    marginLeft: scaleWidth(32),
+    fontSize: normalizeFont(17),
   },
   stockDetailContainer: {
     backgroundColor: '#FAFFFB',
@@ -74,18 +74,23 @@ const styles = StyleSheet.create({
   },
   TxtNoResult: {
     color: '#000',
-    fontSize: 25,
+    fontSize: normalizeFont(25),
     fontWeight: '500',
   },
   TxtNoResult2: {
     color: COLORS.red,
-    fontSize: 20,
+    fontSize: normalizeFont(20),
     fontWeight: '500',
   },
-  SymbolName: {color: '#438883', fontSize: 26, fontWeight: '700', letterSpacing: -0.508},
+  SymbolName: {
+    color: '#438883',
+    fontSize: normalizeFont(26),
+    fontWeight: '700',
+    letterSpacing: -0.508,
+  },
   backtesting: {
     color: '#438883',
-    fontSize: 18,
+    fontSize: normalizeFont(18),
     fontWeight: '700',
     letterSpacing: -0.254,
     marginTop: scaleHeight(13),
@@ -94,48 +99,57 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     width: '90%',
     alignItems: 'center',
-    marginTop: 6,
+    marginTop: scaleHeight(6),
   },
   backtesingDes: {
     color: '#454545',
-    fontSize: 15,
+    fontSize: normalizeFont(15),
     fontWeight: '400',
     letterSpacing: -0.2,
     alignSelf: 'center',
-    marginLeft: 14,
+    marginLeft: scaleWidth(14),
     width: '85%',
   },
-  BuysignalView: {flexDirection: 'row', justifyContent: 'space-between', marginTop: 12},
+  BuysignalView: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginTop: scaleHeight(12),
+  },
 
   signalView: {flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center'},
-  signalText: {fontSize: 15, fontWeight: '600', letterSpacing: -0.191},
+  signalText: {fontSize: normalizeFont(15), fontWeight: '600', letterSpacing: -0.191},
   signalDate: {
     color: '#414141',
-    fontSize: 15,
+    fontSize: normalizeFont(15),
     fontWeight: '600',
     letterSpacing: -0.191,
   },
 
   txtBlackColor: {color: '#414141'},
-  txtPrice: {fontSize: 16, fontWeight: '700', letterSpacing: -0.269},
+  txtPrice: {fontSize: normalizeFont(16), fontWeight: '700', letterSpacing: -0.269},
   HighLowView: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginTop: 4,
+    marginTop: scaleHeight(4),
   },
-  HighLowText: {color: '#414141', fontSize: 13, fontWeight: '300'},
+  HighLowText: {color: '#414141', fontSize: normalizeFont(13), fontWeight: '300'},
   HighLowPrice: {
     color: '#3BAF88',
-    fontSize: 16,
+    fontSize: normalizeFont(16),
     fontWeight: '700',
     letterSpacing: -0.269,
     textAlign: 'right',
   },
-  GainSaveText: {color: '#414141', fontSize: 15, fontWeight: '600', letterSpacing: -0.191},
+  GainSaveText: {
+    color: '#414141',
+    fontSize: normalizeFont(15),
+    fontWeight: '600',
+    letterSpacing: -0.191,
+  },
   Percentage: {
     color: '#339502',
-    fontSize: 16,
+    fontSize: normalizeFont(16),
     fontWeight: '700',
     letterSpacing: -0.269,
   },
@@ -148,18 +162,18 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   Txtrecommendation_Signal: {
-    fontSize: 20,
+    fontSize: normalizeFont(20),
     fontWeight: '800',
     fontStyle: 'italic',
   },
   txt_SignalSince: {
     color: '#666',
-    fontSize: 15,
+    fontSize: normalizeFont(15),
     fontStyle: 'italic',
   },
   recommendationDate: {
     color: '#000',
-    fontSize: 15,
+    fontSize: normalizeFont(15),
     fontStyle: 'normal',
     fontWeight: '500',
     letterSpacing: -0.16,
@@ -176,14 +190,14 @@ const styles = StyleSheet.create({
   textValue: {
     paddingVertical: scaleHeight(6),
     color: '#000',
-    fontSize: 14,
+    fontSize: normalizeFont(14),
     textAlign: 'right',
     // alignSelf:'center',
   },
   DetailText: {
     paddingVertical: scaleHeight(6),
     color: '#666',
-    fontSize: 14,
+    fontSize: normalizeFont(14),
   },
   modalView: {
     margin: 20,
@@ -196,7 +210,7 @@ const styles = StyleSheet.create({
     shadowColor: '#000',
     shadowOffset: {
       width: 0,
-      height: 2,
+      height: scaleHeight(2),
     },
     shadowOpacity: 0.25,
     shadowRadius: 4,
@@ -217,6 +231,22 @@ const styles = StyleSheet.create({
     fontWeight: '500',
     letterSpacing: -0.187,
     textTransform: 'uppercase',
+  },
+  HoldView: {
+    marginTop: scaleHeight(16),
+    width: '100%',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  HoldImage: {
+    resizeMode: 'contain',
+    height: scaleWidth(54),
+    width: scaleWidth(54),
+  },
+  ChartIcon: {
+    width: scaleWidth(34),
+    height: scaleWidth(34),
   },
 });
 export default styles;

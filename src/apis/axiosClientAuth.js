@@ -25,7 +25,7 @@ axiosClient.interceptors.request.use(async function (config) {
         Authorization: `Bearer ${token || accessToken}`,
       },
     });
-    console.log('RESPONSEEEEE_----', response);
+    // console.log('RESPONSEEEEE_----', response);
   } catch (error) {
     console.log('error.message', error);
     clearLocalStorage();

@@ -123,14 +123,14 @@ const Dashboard: React.FC<any> = (props: any) => {
     //use to show all the listing
     const userid = await AsyncStorage.getItem('userId');
     if (userid) {
-      dispatch(getWatchlist({userid: userid}));
+      // dispatch(getWatchlist({userid: userid}));
     }
   };
 
-  useEffect(() => {
-    // call the function show all the watchlist
-    if (isFocused) getWatchListData();
-  }, [isFocused]);
+  // useEffect(() => {
+  //   // call the function show all the watchlist
+  //   if (isFocused) getWatchListData();
+  // }, [isFocused]);
 
   const renderWatchlist =
     isWatchlistSuccess &&
@@ -181,12 +181,12 @@ const Dashboard: React.FC<any> = (props: any) => {
     });
   };
   useEffect(() => {
-      getDeviceInfo();
+    getDeviceInfo();
   }, []);
   useEffect(() => {
     // Run the storeClickData function whenever the 'data' variable changes
     storeClickData();
-  }, [selectData]);//data
+  }, [selectData]); //data
 
   useEffect(() => {
     // Run the fetchSelectedData function only once when the component mounts
@@ -235,77 +235,77 @@ const Dashboard: React.FC<any> = (props: any) => {
   }, []);
   useEffect(() => {
     if (isAutoRefreshEnabled) {
-      const interval = setInterval(() => {
-        let payload = {
-          segment: selectData?.segment,
-          recommend_type: selectData?.recommend_type,
-          timeframe: selectData?.timeframe,
-          sector: selectData.sector,
-        };
-        dispatch(getDashboardTabData(payload));
-      }, 900000);
-      return () => clearInterval(interval);
+    const interval = setInterval(() => {
+             let payload = {
+              segment: selectData?.segment,
+              recommend_type: selectData?.recommend_type,
+              timeframe: selectData?.timeframe,
+              sector: selectData.sector,
+            };
+            dispatch(getDashboardTabData(payload));
+          }, 900000);
+          return () => clearInterval(interval);
     }
   }, [isAutoRefreshEnabled, selectData]);
-  
+
   useEffect(() => {
     // AsyncStorage.getItem('userId').then(userid => {
-      //   let payload = {
-        //     userid: userid,
-        //     segment: selectData?.segment,
-        //     recommend_type: selectData?.recommend_type,
-        //     timeframe: selectData?.timeframe,
-        //     sector: selectData.sector,
-        //   };
-        //   dispatch(getDashboardTabData(payload));
-        // });
-        updateFcmToken();
-      }, []);
-      
-      const updateFcmToken = async () => {
-        const userid = await AsyncStorage.getItem('userId');
-        const oneSignal_userId = await AsyncStorage.getItem('oneSignal_userId');
-        if (
-          userid &&
-          oneSignal_userId &&
-          deviceDetail.getDeviceName &&
-          deviceDetail.getDeviceType &&
-          deviceDetail.getUniqueId
-          ) {
-            dispatch(
-              uploadFcmToken({
-                userid: userid,
-                notify_token: oneSignal_userId,
-                device_name: deviceDetail.getDeviceName,
-                device_type: deviceDetail.getDeviceType,
-                device_id: deviceDetail.getUniqueId,
-              }),
-              );
-              dispatch(getAlert({userid: userid}));
-            }
-          };
-          
-          useEffect(() => {
-            const backAction = () => {
-              if (navigation.isFocused()) {
-                Alert.alert('', CONSTANT_TEXT.ARE_YOUSURE_GO_BACK, [
-                  {
-                    text: CONSTANT_TEXT.CANCEL,
-                    onPress: () => null,
-                    style: 'cancel',
-                  },
-                  {
-                    text: 'YES',
-                    onPress: () => BackHandler.exitApp(),
-                  },
-                ]);
-                return true;
-              }
-              return false;
-            };
-            const backHandler = BackHandler.addEventListener('hardwareBackPress', backAction);
-            return () => backHandler.remove();
-          }, [navigation]);
+    //   let payload = {
+    //     userid: userid,
+    //     segment: selectData?.segment,
+    //     recommend_type: selectData?.recommend_type,
+    //     timeframe: selectData?.timeframe,
+    //     sector: selectData.sector,
+    //   };
+    //   dispatch(getDashboardTabData(payload));
+    // });
+    updateFcmToken();
+  }, []);
+
+  const updateFcmToken = async () => {
+    const userid = await AsyncStorage.getItem('userId');
+    const oneSignal_userId = await AsyncStorage.getItem('oneSignal_userId');
+    if (
+      userid &&
+      oneSignal_userId &&
+      deviceDetail.getDeviceName &&
+      deviceDetail.getDeviceType &&
+      deviceDetail.getUniqueId
+    ) {
+      dispatch(
+        uploadFcmToken({
+          userid: userid,
+          notify_token: oneSignal_userId,
+          device_name: deviceDetail.getDeviceName,
+          device_type: deviceDetail.getDeviceType,
+          device_id: deviceDetail.getUniqueId,
+        }),
+      );
+      // dispatch(getAlert({userid: userid}));
+    }
+  };
+
+  useEffect(() => {
+    const backAction = () => {
+      if (navigation.isFocused()) {
+        Alert.alert('', CONSTANT_TEXT.ARE_YOUSURE_GO_BACK, [
+          {
+            text: CONSTANT_TEXT.CANCEL,
+            onPress: () => null,
+            style: 'cancel',
+          },
+          {
+            text: 'YES',
+            onPress: () => BackHandler.exitApp(),
+          },
+        ]);
+        return true;
+      }
+      return false;
+    };
+    const backHandler = BackHandler.addEventListener('hardwareBackPress', backAction);
+    return () => backHandler.remove();
+  }, [navigation]);
   useEffect(() => {
     setModalVisible(true); // open userguide modal
   }, []);
@@ -576,7 +576,7 @@ const Dashboard: React.FC<any> = (props: any) => {
             ) : (
               <Marquee
                 spacing={20}
-                speed={0.5}
+                speed={0.2}
                 style={{
                   backgroundColor: '#d2ebda',
                   paddingVertical: scaleHeight(5),

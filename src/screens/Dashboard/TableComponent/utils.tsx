@@ -178,7 +178,7 @@ export const stockTable = {
       icon: require('../../../assets/images/question.png'),
     },
     {
-      label: `Todays's Call`,
+      label: `Current status`,
       col: 'today_call',
       icon: require('../../../assets/images/question.png'),
     },
@@ -259,7 +259,7 @@ export const stockTable = {
     },
   ],
   // widthArr: [140, 100, 120, 140, 120, 140, 140, 120, 200, 200, 150, 80, 80, 80, 190, 190],
-  widthArr: [100, 87, 87, 87, 88, 85, 100, 107, 138, 166, 160, 73, 73, 73, 73, 120, 130],
+  widthArr: [100, 90, 88, 87, 88, 85, 100, 107, 138, 166, 160, 73, 73, 73, 73, 120, 130],
   widthArrsell: [100, 0, 87, 87, 88, 85, 100, 107, 138, 166, 160, 73, 73, 73, 73, 120, 130],
 };
 
@@ -337,7 +337,7 @@ export const Suggestiondata = [
   },
   {
     id: 1,
-    address: `todays call`,
+    address: `Current status`,
     link: 'Click here for video tutoria',
   },
 

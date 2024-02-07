@@ -79,5 +79,6 @@ const IMAGES = {
   TabHome: require('../../assets/images/Tabs/home.png'),
   TabTrade: require('../../assets/images/Tabs/trade.png'),
   TabEmptyWalet: require('../../assets/images/Tabs/empty-wallet.png'),
+  Hold_Icon: require('../../assets/images/HoldImage/HoldIcon.png'),
 };
 export default IMAGES;

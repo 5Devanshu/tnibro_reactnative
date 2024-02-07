@@ -64,7 +64,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
   noDataFound,
   selectData,
 }) => {
-   // export default function TableComponent() {
+  // export default function TableComponent() {
   const leftRef = useRef<ScrollView>(null);
   const rightRef = useRef<ScrollView>(null);
   const [stocksDict, setStocksDict] = useState<any>([]);
@@ -832,10 +832,10 @@ const TableComponent: React.FC<TableComponentProps> = ({
       };
     }); /// use for left side show list of symbol
 
-  const updateWatchlist = symbol => {
+  const updateWatchlist = () => {
     getWatchList();
   };
-  const updateWatchlistRemove = symbol => {
+  const updateWatchlistRemove = () => {
     getWatchList();
   };
   const isSymbolAddedToWatchlist = (symbol_name: string) => {
@@ -1387,7 +1387,6 @@ const TableComponent: React.FC<TableComponentProps> = ({
                           onPress={() => handleSortColumn(item.col)}>
                           <View
                             style={[
-                              styles.head,
                               styles.tableHeader,
                               {
                                 width:
@@ -1395,7 +1394,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                   selectData?.timeframe === 'latest'
                                     ? stockTable.widthArrsell[index]
                                     : stockTable.widthArr[index],
-                                backgroundColor: '#F0F0F0',
+                                backgroundColor: '#F0F0F0', 
                               },
                             ]}>
                             <View style={{flexDirection: 'column', flex: 1}}>
@@ -1433,9 +1432,11 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                 style={{
                                   flexDirection: 'row',
                                   justifyContent: 'center',
-                                  marginTop: [0].includes(index) ? 4 : 0,
+                                  marginTop: scaleHeight(4),
+                                  height: '100%',
                                 }}>
-                                {index !== 9 &&
+                                {index !== 1 &&
+                                  index !== 9 &&
                                   index !== 10 && ( //sorting icon
                                     <Image
                                       alt=""
@@ -1453,12 +1454,12 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                     handleSuggestion(index);
                                   }}>
                                   <Image
-                                    source={item.icon}
+                                    source={item?.icon}
                                     style={{
-                                      height: 18,
-                                      width: 15,
-                                      marginHorizontal: 3,
-                                      marginTop: 3,
+                                      height: scaleHeight(18),
+                                      width: scaleWidth(15),
+                                      marginRight: scaleWidth(3),
+                                      marginTop: scaleHeight(3),
                                     }}
                                   />
                                 </TouchableOpacity>
@@ -1500,19 +1501,8 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                           onPress={() => {
                                             setIsPrevPatternModal(false);
                                           }}
-                                          style={{
-                                            flex: 1,
-                                            backgroundColor: 'rgba(0,0,0,0.5)',
-                                            justifyContent: 'center',
-                                            alignItems: 'center',
-                                          }}>
-                                          <View
-                                            style={{
-                                              width: '70%',
-                                              height: '50%',
-                                              backgroundColor: '#fff',
-                                              borderRadius: 10,
-                                            }}>
+                                          style={styles.modalContainer}>
+                                          <View style={styles.patternView}>
                                             <TextInput //use for search in modal previous pattern
                                               placeholder="search Patterns"
                                               style={styles.searchInputs}
@@ -1521,7 +1511,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                               placeholderTextColor={COLORS.gray}
                                             />
                                             <FlatList
-                                              style={{backgroundColor: '#fff', width: '100%'}}
+                                              style={styles.flatListStyle}
                                               data={patternFilteredData}
                                               renderItem={({item, index}) => (
                                                 <RenderComponent
@@ -1542,20 +1532,10 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                   <View
                                     style={{
                                       width: '70%',
-                                      backgroundColor: COLORS.White,
-                                      padding: FixedValue.CONSTANT_VALUE_1,
+                                      height: '100%',
                                     }}>
                                     <TouchableOpacity
-                                      style={{
-                                        width: '100%',
-                                        borderColor: COLORS.gray,
-                                        borderWidth: FixedValue.CONSTANT_VALUE_1,
-                                        paddingLeft: scaleWidth(FixedValue.CONSTANT_VALUE_8),
-                                        backgroundColor: COLORS.White,
-                                        flexDirection: 'row',
-                                        justifyContent: 'space-between',
-                                        alignItems: 'center',
-                                      }}
+                                      style={styles.candlestick}
                                       activeOpacity={0.8}
                                       onPress={openModal}>
                                       <Text
@@ -1568,14 +1548,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                         <Image
                                           alt=""
                                           resizeMode="contain"
-                                          style={[
-                                            styles.sortIcon,
-                                            {
-                                              tintColor: 'black',
-                                              width: 10,
-                                              height: 20,
-                                            },
-                                          ]}
+                                          style={[styles.sortIcon2]}
                                           source={isClicked ? IMAGES.Down_Arrow : IMAGES.Up_Arrow}
                                         />
                                       </View>
@@ -1588,7 +1561,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                         style={styles.modalContainer}>
                                         <View style={styles.patternView}>
                                           <TextInput
-                                            placeholder="search"
+                                            placeholder="search Patterns"
                                             style={styles.searchInputs}
                                             onChangeText={handleSearch}
                                             value={searchTerm}

@@ -20,7 +20,7 @@ const styles = StyleSheet.create({
     // borderRadius: 10,
   },
   sortIcon: {
-    width: 25,
+    width: scaleWidth(25),
     height: scaleHeight(25),
     marginHorizontal: scaleWidth(5),
   },
@@ -99,9 +99,9 @@ const styles = StyleSheet.create({
   headertxt: {
     color: '#0F1419',
     // textAlign: 'center',
-    fontSize: 11,
-    lineHeight: 17,
-    marginTop: 5,
+    fontSize: normalizeFont(11),
+    // lineHeight: 17,
+    marginTop: scaleHeight(5),
     // alignSelf:'center',
     // backgroundColor:'red',
     // width:'50%',
@@ -141,7 +141,7 @@ const styles = StyleSheet.create({
   },
   paginationItemBox: {
     height: scaleHeight(30),
-    width: 30,
+    width: scaleWidth(30),
     borderColor: 'gray',
     borderWidth: 1,
     backgroundColor: '#fff',
@@ -169,7 +169,7 @@ const styles = StyleSheet.create({
   noDataLabel: {
     color: 'black',
     fontFamily: 'Montreal-Light',
-    fontSize: 16,
+    fontSize: normalizeFont(16),
   },
   ItemContainer: {
     height: scaleHeight(50),
@@ -179,13 +179,13 @@ const styles = StyleSheet.create({
     width: '90%',
     height: scaleHeight(40),
     borderRadius: 5,
-    borderWidth: 1,
+    borderWidth: scaleWidth(1),
     borderColor: 'gray',
     alignSelf: 'center',
-    marginTop: 20,
+    marginTop: scaleHeight(20),
     paddingLeft: scaleWidth(15),
     color: 'black',
-    fontSize: 15,
+    fontSize: normalizeFont(15),
   },
   ///new table
   nodataView: {width: '100%', alignItems: 'center', height: '100%'},
@@ -195,7 +195,10 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     borderRadius: 10,
   },
-  flatListStyle: {backgroundColor: '#fff', width: '100%'},
+  flatListStyle: {
+    backgroundColor: '#fff', 
+    width: '100%'
+  },
   modalContainer: {
     flex: 1,
     backgroundColor: 'rgba(0,0,0,0.5)',
@@ -225,7 +228,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     color: '#1A1A1A',
     fontSize: normalizeFont(12),
-    marginTop: 10,
+    marginTop: scaleHeight(10),
     flex: 1,
     flexWrap: 'wrap',
     // paddingVertical:scaleHeight(15)
@@ -234,10 +237,10 @@ const styles = StyleSheet.create({
     // alignContent:'center'
   },
   tabheaderText: {
-    flexDirection: 'row',
+    // flexDirection: 'row',
     width: '100%',
     justifyContent: 'center',
-    flex: 1,
+    // flex: 1,
   },
   sortIcon2: {
     tintColor: 'black',

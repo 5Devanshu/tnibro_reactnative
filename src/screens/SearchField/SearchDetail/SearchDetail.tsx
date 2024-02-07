@@ -174,11 +174,14 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
 
     return (
       <View>
-        <View style={{flexDirection:'row',flex:1,justifyContent:'space-between'}}>
+        <View style={{flexDirection: 'row', flex: 1, justifyContent: 'space-between'}}>
           <Text allowFontScaling={false} style={styles.SymbolName}>
             {item?.symbol}
           </Text>
-          <Image style={{resizeMode:'contain',width:120}} source={IMAGES.Logotnibro}/>
+          <Image
+            style={{resizeMode: 'contain', width: scaleWidth(120)}}
+            source={IMAGES.Logotnibro}
+          />
         </View>
         <View style={styles.BuysignalView}>
           <View style={{width: '60%'}}>
@@ -251,12 +254,11 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
             <View style={{flexDirection: 'row'}}>
               <TouchableWithoutFeedback
                 style={{}}
-                onPress={() => handleWebViewLink(stockDetail?.symbol)}
-                >
+                onPress={() => handleWebViewLink(stockDetail?.symbol)}>
                 <Image ///chart Icon
                   alt=""
                   resizeMode="contain"
-                  style={[{width: 34, height: 34}]}
+                  style={styles.ChartIcon}
                   source={IMAGES.Chart_icon}
                 />
               </TouchableWithoutFeedback>
@@ -294,8 +296,15 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
             )}
           </View>
         </View>
-        <View style={{marginTop: scaleHeight(16)}}>
-          <New_Array item={item} />
+        <View style={styles.HoldView}>
+          <View style={{width: '80%'}}>
+            <New_Array item={item} />
+          </View>
+          {item?.recommended?.hold === 'true' && (
+            <View>
+              <Image resizeMode="contain" style={styles.HoldImage} source={IMAGES.Hold_Icon} />
+            </View>
+          )}
         </View>
         {/* backend testing */}
         <Text allowFontScaling={false} style={styles.backtesting}>

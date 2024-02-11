@@ -221,7 +221,7 @@ function* signUpAPI(action) {
 function* verifyOtpApi(action) {
   try {
     const response = yield call(() => postRequest('enroll/verifyotp', action.payload));
-    console.log('response_verifie', response);
+    // console.log('response_verifie', response);
     yield put(verifyOtpSuccess(response));
   } catch (error) {
     yield put(verifyOtpFailure(error.response));

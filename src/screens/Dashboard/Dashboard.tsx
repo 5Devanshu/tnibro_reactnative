@@ -235,30 +235,30 @@ const Dashboard: React.FC<any> = (props: any) => {
   }, []);
   useEffect(() => {
     if (isAutoRefreshEnabled) {
-    const interval = setInterval(() => {
-             let payload = {
-              segment: selectData?.segment,
-              recommend_type: selectData?.recommend_type,
-              timeframe: selectData?.timeframe,
-              sector: selectData.sector,
-            };
-            dispatch(getDashboardTabData(payload));
-          }, 900000);
-          return () => clearInterval(interval);
+      const interval = setInterval(() => {
+        let payload = {
+          segment: selectData?.segment,
+          recommend_type: selectData?.recommend_type,
+          timeframe: selectData?.timeframe,
+          sector: selectData.sector,
+        };
+        dispatch(getDashboardTabData(payload));
+      }, 900000);
+      return () => clearInterval(interval);
     }
   }, [isAutoRefreshEnabled, selectData]);
 
   useEffect(() => {
-    // AsyncStorage.getItem('userId').then(userid => {
-    //   let payload = {
-    //     userid: userid,
-    //     segment: selectData?.segment,
-    //     recommend_type: selectData?.recommend_type,
-    //     timeframe: selectData?.timeframe,
-    //     sector: selectData.sector,
-    //   };
-    //   dispatch(getDashboardTabData(payload));
-    // });
+    AsyncStorage.getItem('userId').then(userid => {
+      let payload = {
+        userid: userid,
+        segment: selectData?.segment,
+        recommend_type: selectData?.recommend_type,
+        timeframe: selectData?.timeframe,
+        sector: selectData.sector,
+      };
+      dispatch(getDashboardTabData(payload));  //comment this
+    });
     updateFcmToken();
   }, []);
 
@@ -281,7 +281,7 @@ const Dashboard: React.FC<any> = (props: any) => {
           device_id: deviceDetail.getUniqueId,
         }),
       );
-      // dispatch(getAlert({userid: userid}));
+      dispatch(getAlert({userid: userid})); //comment this
     }
   };
 

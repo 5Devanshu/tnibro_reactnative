@@ -915,10 +915,18 @@ const TableComponent: React.FC<TableComponentProps> = ({
     } else if (rowIndex === 1) {
       return (
         <>
-          <Text allowFontScaling={false} style={[styles.text, {}]}>
-            {rowData[item]?.hold === 'true' ? 'Hold' : '---'}
+          <Text
+            allowFontScaling={false}
+            style={[
+              styles.text,
+              {
+                fontWeight: rowData[item]?.hold === 'true' ? 'bold' : 'normal',
+                color: rowData[item]?.hold === 'true' ? '#1A1A1A' : COLORS.Binance_red,
+              },
+            ]}>
+            {rowData[item]?.hold === 'true' ? 'Hold' : `Don't Buy`}
           </Text>
-          {rowData[item]?.buyprice && (
+          {rowData[item]?.hold === 'true' && (
             <Text
               allowFontScaling={false}
               style={[
@@ -1394,7 +1402,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                   selectData?.timeframe === 'latest'
                                     ? stockTable.widthArrsell[index]
                                     : stockTable.widthArr[index],
-                                backgroundColor: '#F0F0F0', 
+                                backgroundColor: '#F0F0F0',
                               },
                             ]}>
                             <View style={{flexDirection: 'column', flex: 1}}>

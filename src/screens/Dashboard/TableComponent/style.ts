@@ -70,7 +70,7 @@ const styles = StyleSheet.create({
   wrapper: {flexDirection: 'row'},
   title: {flex: 1, backgroundColor: '#f6f8fa'},
   rowbox: {
-    height: scaleHeight(54),
+    height: scaleHeight(80), //54
     flexDirection: 'row',
     marginTop: scaleHeight(9),
     backgroundColor: COLORS.PrimaryWhite,
@@ -89,6 +89,12 @@ const styles = StyleSheet.create({
     //   },
     // }),
     borderRadius: 4,
+  },
+  recView: {
+    justifyContent: 'space-between',
+    flexDirection: 'row',
+    marginHorizontal: scaleWidth(15),
+    marginTop: scaleHeight(4),
   },
   text: {
     textAlign: 'center',
@@ -152,8 +158,8 @@ const styles = StyleSheet.create({
     color: 'white',
   },
   alertIcon: {
-    width: scaleWidth(22),
-    height: scaleHeight(22),
+    width: scaleWidth(30),
+    height: scaleHeight(30),
     // marginLeft:5
   },
   ArrowIcon: {
@@ -196,8 +202,8 @@ const styles = StyleSheet.create({
     borderRadius: 10,
   },
   flatListStyle: {
-    backgroundColor: '#fff', 
-    width: '100%'
+    backgroundColor: '#fff',
+    width: '100%',
   },
   modalContainer: {
     flex: 1,
@@ -216,21 +222,21 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   IconContainer: {
-    position: 'absolute',
-    bottom: 5,
+    // position: 'absolute',
+    // bottom: 5,
     width: '100%',
     flexDirection: 'row',
-    justifyContent: 'center',
+    justifyContent: 'space-evenly',
     alignItems: 'center',
-    // marginTop:5,hary
+    marginTop: scaleHeight(8),
   },
   txtsymbolName: {
     textAlign: 'center',
     color: '#1A1A1A',
     fontSize: normalizeFont(12),
     marginTop: scaleHeight(10),
-    flex: 1,
-    flexWrap: 'wrap',
+    // flex: 1,
+    // flexWrap: 'wrap',
     // paddingVertical:scaleHeight(15)
     // fontFamily: 'Montreal-Light',
     // justifyContent:'center',
@@ -246,7 +252,7 @@ const styles = StyleSheet.create({
     tintColor: 'black',
     width: scaleWidth(10),
     height: scaleHeight(20),
-    marginHorizontal: scaleWidth(5), 
+    marginHorizontal: scaleWidth(5),
   },
 });
 export default styles;

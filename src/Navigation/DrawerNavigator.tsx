@@ -12,6 +12,7 @@ import CreateWatchListScreen from '../screens/WatchList/WatchListDetail/WatchLis
 import ReferScreen from '../screens/ReferScreen';
 import HelpScreen from '../screens/HelpScreen';
 import CategoriesScreen from '../screens/Categories';
+// import SubscriptionScreen from '../screens/SubscriptionScreen';
 
 const Drawer = createDrawerNavigator();
 const BottomStack = createBottomTabNavigator();
@@ -123,6 +124,7 @@ export default function Home() {
       <Drawer.Screen name="Sectors / Categories" component={CategoriesScreen} />
       <Drawer.Screen name="Refer Your Friend" component={ReferScreen} />
       <Drawer.Screen name="Help" component={HelpScreen} />
+      {/* <Drawer.Screen name="Subscription" component={SubscriptionScreen} /> */}
     </Drawer.Navigator>
   );
 }

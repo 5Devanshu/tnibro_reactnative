@@ -6,7 +6,7 @@ export enum COLORS {
   blue = '#4285f4',
   gray = '#92959a',
   red = '#FF0000',
-  Binance_green = '#03A66D',
+  Binance_green = '#3FA468',  //03A66D
   Binance_red = '#CF304A',
   B1 = 'rgb(252,232,230)',
   B2 = 'rgb(57,195,79)',

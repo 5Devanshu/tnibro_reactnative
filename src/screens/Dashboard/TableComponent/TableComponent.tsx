@@ -29,6 +29,7 @@ import {
   stockTable,
   formatDate,
   Suggestiondata,
+  formatDate_InNumber,
 } from './utils';
 import {setSelectedFilters} from '../../../apis/Onboarding/selectedFiltersSlice';
 import WatchlistPopup from '../../../Components/WatchlistModal/WatchlistModal';
@@ -859,53 +860,146 @@ const TableComponent: React.FC<TableComponentProps> = ({
         <>
           {rowData[item]?.buyprice ? (
             <>
-              <Text
-                allowFontScaling={false}
-                style={[
-                  styles.text,
-                  {textAlign: 'right', color: COLORS.Binance_green, paddingRight: scaleWidth(10)},
-                ]}>
-                {rowData[item]?.recommendation}
-              </Text>
-              <Text
-                allowFontScaling={false}
-                style={[
-                  styles.text,
-                  {textAlign: 'right', color: COLORS.Binance_green, paddingRight: scaleWidth(10)},
-                ]}>
-                {rowData[item]?.buyprice || '---'}
-              </Text>
-              <Text
-                allowFontScaling={false}
-                style={[styles.text, {textAlign: 'right', paddingRight: scaleWidth(10)}]}>
-                {formatDate(rowData[item]?.date)}
-              </Text>
+              <View
+                style={{
+                  justifyContent: 'space-between',
+                  flexDirection: 'row',
+                  marginHorizontal: scaleWidth(15),
+                }}>
+                <Text allowFontScaling={false} style={[styles.text, {fontWeight: 'bold'}]}>
+                  Recommended{' '}
+                  <Text style={{color: COLORS.Binance_green}}>{rowData[item]?.recommendation}</Text>
+                </Text>
+                <Text
+                  allowFontScaling={false}
+                  style={[
+                    styles.text,
+                    {
+                      color: COLORS.Binance_green,
+                      fontWeight: 'bold',
+                    },
+                  ]}>
+                  {rowData[item]?.buyprice || '---'}
+                </Text>
+              </View>
+              <View style={styles.recView}>
+                <Text allowFontScaling={false} style={[styles.text]}>
+                  Recommended {rowData[item]?.recommendation} Date
+                </Text>
+                <Text style={[styles.text]}>{formatDate_InNumber(rowData[item]?.date)}</Text>
+              </View>
+              <View style={styles.recView}>
+                <Text allowFontScaling={false} style={[styles.text]}>
+                  High After Recommendation
+                </Text>
+                <Text style={[styles.text]} allowFontScaling={false}>
+                  {' '}
+                  {rowData[item]?.high || rowData[item]?.low}
+                </Text>
+              </View>
+              <View style={styles.recView}>
+                <Text
+                  allowFontScaling={false}
+                  style={[
+                    styles.text,
+                    {
+                      fontWeight: 'bold',
+                    },
+                  ]}>
+                  Maximum Profit
+                </Text>
+                <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                  <Image
+                    source={rowData[item]?.color === 'red' ? IMAGES.Down_Arrow : IMAGES.Up_Arrow}
+                    style={[styles.ArrowIcon, {tintColor: rowData[item]?.color}]}
+                  />
+                  <Text
+                    allowFontScaling={false}
+                    style={[
+                      styles.text,
+                      {
+                        color: COLORS.Binance_green,
+                        fontWeight: 'bold',
+                      },
+                    ]}>
+                    {rowData[item]?.pct}
+                  </Text>
+                </View>
+              </View>
             </>
           ) : (
             <>
               {rowData[item]?.sellprice ? (
                 <>
-                  <Text
-                    allowFontScaling={false}
-                    style={[
-                      styles.text,
-                      {textAlign: 'right', color: COLORS.Binance_red, paddingRight: scaleWidth(10)},
-                    ]}>
-                    {rowData[item]?.recommendation}
-                  </Text>
-                  <Text
-                    allowFontScaling={false}
-                    style={[
-                      styles.text,
-                      {textAlign: 'right', color: COLORS.Binance_red, paddingRight: scaleWidth(10)},
-                    ]}>
-                    {rowData[item]?.sellprice || '---'}
-                  </Text>
-                  <Text
-                    allowFontScaling={false}
-                    style={[styles.text, {textAlign: 'right', paddingRight: scaleWidth(10)}]}>
-                    {formatDate(rowData[item]?.date)}
-                  </Text>
+                  <View
+                    style={{
+                      justifyContent: 'space-between',
+                      flexDirection: 'row',
+                      marginHorizontal: scaleWidth(15),
+                    }}>
+                    <Text allowFontScaling={false} style={[styles.text, {fontWeight: 'bold'}]}>
+                      Recommended{' '}
+                      <Text style={{color: COLORS.Binance_red}}>
+                        {rowData[item]?.recommendation}
+                      </Text>
+                    </Text>
+                    <Text
+                      allowFontScaling={false}
+                      style={[
+                        styles.text,
+                        {
+                          color: COLORS.Binance_red,
+                          fontWeight: 'bold',
+                        },
+                      ]}>
+                      {rowData[item]?.sellprice || '---'}
+                    </Text>
+                  </View>
+                  <View style={styles.recView}>
+                    <Text allowFontScaling={false} style={[styles.text]}>
+                      Recommended {rowData[item]?.recommendation} Date
+                    </Text>
+                    <Text style={[styles.text]}>{formatDate_InNumber(rowData[item]?.date)}</Text>
+                  </View>
+                  <View style={styles.recView}>
+                    <Text allowFontScaling={false} style={[styles.text]}>
+                      Low After Recommendation
+                    </Text>
+                    <Text allowFontScaling={false} style={[styles.text]}>
+                      {rowData[item]?.high || rowData[item]?.low}
+                    </Text>
+                  </View>
+                  <View style={styles.recView}>
+                    <Text
+                      allowFontScaling={false}
+                      style={[
+                        styles.text,
+                        {
+                          fontWeight: 'bold',
+                        },
+                      ]}>
+                      Maximum save
+                    </Text>
+                    <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                      <Image
+                        source={
+                          rowData[item]?.color === 'red' ? IMAGES.Down_Arrow : IMAGES.Up_Arrow
+                        }
+                        style={[styles.ArrowIcon, {tintColor: rowData[item]?.color}]}
+                      />
+                      <Text
+                        allowFontScaling={false}
+                        style={[
+                          styles.text,
+                          {
+                            color: COLORS.Binance_green,
+                            fontWeight: 'bold',
+                          },
+                        ]}>
+                        {rowData[item]?.pct}
+                      </Text>
+                    </View>
+                  </View>
                 </>
               ) : null}
             </>
@@ -944,7 +1038,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
       //1
       return (
         <>
-          <Text allowFontScaling={false} style={[styles.text, {}]}>
+          {/* <Text allowFontScaling={false} style={[styles.text, {}]}>
             {rowData[item]?.high || rowData[item]?.low}
           </Text>
           <View style={{flexDirection: 'row', alignItems: 'center', justifyContent: 'center'}}>
@@ -963,7 +1057,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
               ]}>
               {rowData[item]?.pct}
             </Text>
-          </View>
+          </View> */}
         </>
       );
     } else if (rowIndex === 4) {
@@ -1296,27 +1390,21 @@ const TableComponent: React.FC<TableComponentProps> = ({
                           {symbol, symbol_id}: {symbol: string; symbol_id: number},
                           index: number,
                         ) => (
-                          <View
-                            key={index}
-                            style={[
-                              styles.rowbox,
-                              // {backgroundColor:COLORS.PrimaryWhite},
-                            ]}>
+                          <View key={index} style={[styles.rowbox]}>
                             <View
                               style={[
                                 styles.cell,
                                 {
                                   width: '100%',
-                                  position: 'relative',
-                                  flexDirection: 'row',
+                                  alignItems: 'center',
                                 },
                               ]}>
                               <Text allowFontScaling={false} style={styles.txtsymbolName}>
-                                {symbol}
+                                {symbol.replace('%26', '&')}
                               </Text>
                               <View style={styles.IconContainer}>
                                 <View>
-                                  <TouchableWithoutFeedback
+                                  <TouchableWithoutFeedback //chart
                                     onPress={() => handleWebViewLink(symbol)}>
                                     <Image // handle webview
                                       alt=""
@@ -1352,7 +1440,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                     />
                                   </TouchableWithoutFeedback>
                                 )}
-                                {isAlerted(symbol_id) ? (
+                                {isAlerted(symbol_id) ? ( //Alert symbol
                                   <TouchableWithoutFeedback
                                     onPress={() => handleAlertSubscribe(symbol, symbol_id)}>
                                     <Image
@@ -1444,6 +1532,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                   height: '100%',
                                 }}>
                                 {index !== 1 &&
+                                  index !== 2 &&
                                   index !== 9 &&
                                   index !== 10 && ( //sorting icon
                                     <Image
@@ -1457,20 +1546,22 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                       }
                                     />
                                   )}
-                                <TouchableOpacity //question mark tooltip Icon
-                                  onPress={() => {
-                                    handleSuggestion(index);
-                                  }}>
-                                  <Image
-                                    source={item?.icon}
-                                    style={{
-                                      height: scaleHeight(18),
-                                      width: scaleWidth(15),
-                                      marginRight: scaleWidth(3),
-                                      marginTop: scaleHeight(3),
-                                    }}
-                                  />
-                                </TouchableOpacity>
+                                {index !== 2 && (
+                                  <TouchableOpacity //question mark tooltip Icon
+                                    onPress={() => {
+                                      handleSuggestion(index);
+                                    }}>
+                                    <Image
+                                      source={item?.icon}
+                                      style={{
+                                        height: scaleHeight(18),
+                                        width: scaleWidth(15),
+                                        marginRight: scaleWidth(3),
+                                        marginTop: scaleHeight(3),
+                                      }}
+                                    />
+                                  </TouchableOpacity>
+                                )}
 
                                 {index == 9 && ( // previoues candlestick pattern
                                   <View style={{width: '70%', height: '100%'}}>
@@ -1639,7 +1730,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                           selectData?.timeframe === 'latest'
                                             ? stockTable.widthArrsell[rowIndex]
                                             : stockTable.widthArr[rowIndex],
-                                        backgroundColor: [2].includes(rowIndex)
+                                        backgroundColor: [0].includes(rowIndex)
                                           ? '#DFFFE8'
                                           : 'transparent',
                                       },

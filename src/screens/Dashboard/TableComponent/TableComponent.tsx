@@ -867,8 +867,8 @@ const TableComponent: React.FC<TableComponentProps> = ({
                   marginHorizontal: scaleWidth(15),
                 }}>
                 <Text allowFontScaling={false} style={[styles.text, {fontWeight: 'bold'}]}>
-                  Recommended{' '}
-                  <Text style={{color: COLORS.Binance_green}}>{rowData[item]?.recommendation}</Text>
+                Screener Green Signal
+                  {/* <Text style={{color: COLORS.Binance_green}}>{rowData[item]?.recommendation}</Text> */}
                 </Text>
                 <Text
                   allowFontScaling={false}
@@ -884,13 +884,14 @@ const TableComponent: React.FC<TableComponentProps> = ({
               </View>
               <View style={styles.recView}>
                 <Text allowFontScaling={false} style={[styles.text]}>
-                  Recommended {rowData[item]?.recommendation} Date
+                  {/* Recommended {rowData[item]?.recommendation} Date */}
+                  Green Signal Date
                 </Text>
                 <Text style={[styles.text]}>{formatDate_InNumber(rowData[item]?.date)}</Text>
               </View>
               <View style={styles.recView}>
                 <Text allowFontScaling={false} style={[styles.text]}>
-                  High After Recommendation
+                High after Green Signal
                 </Text>
                 <Text style={[styles.text]} allowFontScaling={false}>
                   {' '}
@@ -938,10 +939,10 @@ const TableComponent: React.FC<TableComponentProps> = ({
                       marginHorizontal: scaleWidth(15),
                     }}>
                     <Text allowFontScaling={false} style={[styles.text, {fontWeight: 'bold'}]}>
-                      Recommended{' '}
-                      <Text style={{color: COLORS.Binance_red}}>
+                    Screener Red Signal
+                      {/* <Text style={{color: COLORS.Binance_red}}>
                         {rowData[item]?.recommendation}
-                      </Text>
+                      </Text> */}
                     </Text>
                     <Text
                       allowFontScaling={false}
@@ -957,13 +958,14 @@ const TableComponent: React.FC<TableComponentProps> = ({
                   </View>
                   <View style={styles.recView}>
                     <Text allowFontScaling={false} style={[styles.text]}>
-                      Recommended {rowData[item]?.recommendation} Date
+                      {/* Recommended {rowData[item]?.recommendation} Date */}
+                      Red Signal Date
                     </Text>
                     <Text style={[styles.text]}>{formatDate_InNumber(rowData[item]?.date)}</Text>
                   </View>
                   <View style={styles.recView}>
                     <Text allowFontScaling={false} style={[styles.text]}>
-                      Low After Recommendation
+                      Low After Red Signal
                     </Text>
                     <Text allowFontScaling={false} style={[styles.text]}>
                       {rowData[item]?.high || rowData[item]?.low}

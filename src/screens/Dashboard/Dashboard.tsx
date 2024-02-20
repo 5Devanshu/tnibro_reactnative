@@ -524,7 +524,7 @@ const Dashboard: React.FC<any> = (props: any) => {
             marginTop: 22,
           }}>
           <DropdownComnComponent
-            title="Recommended"
+            title="Screener"
             height={550}
             Value={selectData.recommend_type}
             data={Recommended}

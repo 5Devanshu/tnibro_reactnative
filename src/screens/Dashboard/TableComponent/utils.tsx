@@ -173,7 +173,7 @@ export const stockTableWatchlist = {
 export const stockTable = {
   tableHead: [
     {
-      label: 'Our Recommendation',
+      label: 'Our Screener Results',
       col: 'hi_low_gain_pct', //All
       icon: require('../../../assets/images/question.png'),
     },

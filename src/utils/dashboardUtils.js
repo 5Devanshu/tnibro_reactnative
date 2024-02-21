@@ -1,6 +1,6 @@
 export const Recommended = [
-  {index: '1', label: 'Buy', value: 'Buy'},
-  {index: '2', label: 'Sell', value: 'Sell'},
+  {index: '1', label: 'Green Signal ', value: 'Buy'},
+  {index: '2', label: 'Red Signal', value: 'Sell'},
 ];
 export const prevDay = [
   {index: '1', label: 'Today', value: 'latest'},

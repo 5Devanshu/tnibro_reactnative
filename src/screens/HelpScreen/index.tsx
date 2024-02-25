@@ -168,6 +168,15 @@ e. Note that deactivating your account will result in the loss of access to Stoc
             renderItem={renderFAQItem}
           />
         </View>
+        <View style={styles.DisclaimerView}>
+          <Text style={styles.disclaimerText}>Disclaimer</Text>
+          <Text style={styles.DisclaimerDes}>
+            The information provided by this Green signal and Red alert tool is for Research and
+            education only and does not constitute financial advice. The tool relies on historical
+            data, algorithms, and other relevant factors to generate Green signal and Red alert, but
+            it cannot predict future market movements with certainty.
+          </Text>
+        </View>
         {visibleModal ? (
           <DeactivateModal
             visible={visibleModal}

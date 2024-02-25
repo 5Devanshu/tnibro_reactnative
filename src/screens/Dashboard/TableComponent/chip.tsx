@@ -1,9 +1,9 @@
 import React, {useState} from 'react';
 import {COLORS} from '../../../Constants/enums/colorsEnum';
-import {View, ScrollView, TouchableOpacity, Text, StyleSheet} from 'react-native';
+import {View, ScrollView, TouchableOpacity, Text, StyleSheet, Platform} from 'react-native';
 import {CONSTANT_TEXT} from '../../../Constants/enums/constantText';
 import SwitchToggle from 'react-native-switch-toggle';
-import { scaleHeight, scaleWidth } from '../../../Constants/enums';
+import {scaleHeight, scaleWidth} from '../../../Constants/enums';
 
 interface Tab {
   text: string;
@@ -99,6 +99,9 @@ const styles = StyleSheet.create({
   buttonText: {
     color: '#525151',
     fontWeight: 'bold',
+  },
+  switch: {
+    transform: Platform.OS === 'ios' ? [{scaleX: 0.7}, {scaleY: 0.7}] : [{scaleX: 1}, {scaleY: 1}],
   },
 });
 

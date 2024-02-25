@@ -29,4 +29,6 @@ export enum COLORS {
   primaryGreen = '#00f83e', // rgb 0, 248, 62//
   borderGray = '#363636', // rgb 54 54 54
   primaryBG = '#141414', // rgb 20 20 20
+  infoGray = '#747474', // rgb 116 116 116
+  white = '#ffffff',
 }

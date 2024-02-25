@@ -2,6 +2,9 @@
 
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- <uses-permission android:name="com.google.android.gms.permission.AD_ID" tools:node="remove"/> -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:minSdkVersion="34" android:name="android.permission.USE_EXACT_ALARM" />
 
     <application
       android:name=".MainApplication"
@@ -37,6 +40,12 @@
            <category android:name="android.intent.catergory.BROWSABLE" />
             <data android:scheme="https" android:host="stockyaari.page.link" />
         </intent-filter>
+         <intent-filter android:label="filter_react_native">
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.DEFAULT" />
+            <category android:name="android.intent.category.BROWSABLE" />
+            <data android:scheme="yourSchemeHere" />
+          </intent-filter>
       </activity>
         <provider android:authorities="com.facebook.app.FacebookContentProvider730672305793212"
         android:name="com.facebook.FacebookContentProvider"

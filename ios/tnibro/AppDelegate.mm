@@ -2,11 +2,14 @@
 #import <RNFBDynamicLinksAppDelegateInterceptor.h>
 #import <React/RCTBundleURLProvider.h>
 #import <Firebase.h>
+#import <TSBackgroundFetch/TSBackgroundFetch.h>
 
 @implementation AppDelegate
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
+  // [REQUIRED] Register BackgroundFetch
+  [[TSBackgroundFetch sharedInstance] didFinishLaunching];
   [FIRApp configure];
   [RNFBDynamicLinksAppDelegateInterceptor sharedInstance];
   self.moduleName = @"tnibro";

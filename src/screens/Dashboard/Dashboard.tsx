@@ -39,7 +39,8 @@ import TableComponent from './TableComponent/TableComponent';
 import {Recommended, prevDay, Segment, Sector} from '../../utils/dashboardUtils';
 import styles from './style';
 import {getTokenVerify} from '../../apis/Onboarding/TokenVerifyApi/TokenVerifySlice';
-
+import BackgroundTimer from 'react-native-background-timer';
+import BackgroundFetch from 'react-native-background-fetch';
 // interface Data {
 //   segment?: string;
 //   sector?: string;
@@ -211,9 +212,57 @@ const Dashboard: React.FC<any> = (props: any) => {
       console.log('Error retrieving selected dropdown data:', error); // Log an error message if there's an error retrieving the data
     }
   };
+  const backgroundTask = async () => {
+    let payload = {
+      segment: selectData?.segment,
+      recommend_type: selectData?.recommend_type,
+      timeframe: selectData?.timeframe,
+      sector: selectData.sector,
+    };
+    dispatch(getDashboardTabData(payload));
+  };
+  const startBackgroundTask = async () => {
+    BackgroundFetch.configure(
+      {
+        minimumFetchInterval: 15, // fetch interval in minutes
+        stopOnTerminate: false,
+        startOnBoot: true,
+        enableHeadless: true,
+      },
+      async taskId => {
+        console.log('[BackgroundFetch] taskId: ', taskId);
+        await backgroundTask();
+        BackgroundFetch.finish(taskId);
+      },
+      error => {
+        console.log('[BackgroundFetch] Failed to configure: ', error);
+      },
+    );
+    BackgroundFetch.start()
+      .then(status => {
+        console.log('[BackgroundFetch] Started with status: ', status);
+      })
+      .catch(error => {
+        console.log('[BackgroundFetch] Failed to start: ', error);
+      });
+  };
+  const stopBackgroundTask = async () => {
+    BackgroundFetch.stop()
+      .then(() => {
+        console.log('[BackgroundFetch] Stopped');
+      })
+      .catch(error => {
+        console.log('[BackgroundFetch] Failed to stop: ', error);
+      });
+  };
   const handleToggle = async () => {
     // Function to save the switch state in AsyncStorage
     setAutoRefreshEnabled(!isAutoRefreshEnabled);
+    if (isAutoRefreshEnabled) {
+      startBackgroundTask();
+    } else {
+      stopBackgroundTask();
+    }
     try {
       await AsyncStorage.setItem('autoRefreshEnabled', JSON.stringify(!isAutoRefreshEnabled));
     } catch (error) {
@@ -235,7 +284,7 @@ const Dashboard: React.FC<any> = (props: any) => {
   }, []);
   useEffect(() => {
     if (isAutoRefreshEnabled) {
-      const interval = setInterval(() => {
+      const interval = BackgroundTimer.setInterval(() => {
         let payload = {
           segment: selectData?.segment,
           recommend_type: selectData?.recommend_type,
@@ -243,8 +292,10 @@ const Dashboard: React.FC<any> = (props: any) => {
           sector: selectData.sector,
         };
         dispatch(getDashboardTabData(payload));
-      }, 900000);
-      return () => clearInterval(interval);
+      }, 900000); //900000 15 mint
+      return () => {
+        BackgroundTimer.clearInterval(interval);
+      };
     }
   }, [isAutoRefreshEnabled, selectData]);
 
@@ -257,7 +308,7 @@ const Dashboard: React.FC<any> = (props: any) => {
         timeframe: selectData?.timeframe,
         sector: selectData.sector,
       };
-      dispatch(getDashboardTabData(payload));  //comment this
+      dispatch(getDashboardTabData(payload)); //comment this
     });
     updateFcmToken();
   }, []);
@@ -611,7 +662,7 @@ const Dashboard: React.FC<any> = (props: any) => {
             <View style={styles.loaderContainer}>
               <Image source={IMAGES.Alert} style={styles.rightIcon} resizeMode="contain" />
               <Text allowFontScaling={false} style={styles.noDataLabel}>
-                {CONSTANT_TEXT.NO_DATA_FOUNG}
+                {CONSTANT_TEXT.NO_DATA_FOUNG} in {selectData.segment.toLocaleUpperCase()}
               </Text>
             </View>
           ) : (

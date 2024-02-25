@@ -124,7 +124,7 @@ const styles = StyleSheet.create({
   },
   tableHeader: {
     // height: 75,
-    height: Platform.OS === 'ios' ? scaleHeight(53) : scaleHeight(55),
+    height: Platform.OS === 'ios' ? scaleHeight(60) : scaleHeight(55),
     // justifyContent: 'center',
     //flexDirection: 'row',
     // alignItems: 'center',

@@ -950,7 +950,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
           {rowData[item]?.buyprice ? (
             <>
               <Text allowFontScaling={false} style={[styles.text, {textAlign: 'right', color: COLORS.Binance_green}]}>
-                {rowData[item]?.recommendation}
+                {/* {rowData[item]?.recommendation} */}Green Signal
               </Text>
               <Text allowFontScaling={false} style={[styles.text, {textAlign: 'right', color: COLORS.Binance_green}]}>
                 {rowData[item]?.buyprice || '---'}
@@ -966,7 +966,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
                   <Text
                     allowFontScaling={false}
                     style={[styles.text, {textAlign: 'right', color: COLORS.Binance_red}]}>
-                    {rowData[item]?.recommendation}
+                    {/* {rowData[item]?.recommendation} */}Red Alert
                   </Text>
                   <Text
                     allowFontScaling={false}

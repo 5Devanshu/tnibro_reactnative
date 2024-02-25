@@ -116,17 +116,29 @@ const styles = StyleSheet.create({
     marginTop: scaleHeight(12),
   },
 
-  signalView: {flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center'},
-  signalText: {fontSize: normalizeFont(15), fontWeight: '600', letterSpacing: -0.191},
+  signalView: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  signalText: {
+    fontSize: normalizeFont(13),
+    fontWeight: '600',
+    letterSpacing: -0.191,
+  },
   signalDate: {
     color: '#414141',
-    fontSize: normalizeFont(15),
+    fontSize: normalizeFont(13),
     fontWeight: '600',
     letterSpacing: -0.191,
   },
 
   txtBlackColor: {color: '#414141'},
-  txtPrice: {fontSize: normalizeFont(16), fontWeight: '700', letterSpacing: -0.269},
+  txtPrice: {
+    fontSize: normalizeFont(16),
+    fontWeight: '700',
+    letterSpacing: -0.269,
+  },
   HighLowView: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -162,7 +174,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   Txtrecommendation_Signal: {
-    fontSize: normalizeFont(20),
+    fontSize: normalizeFont(18),
     fontWeight: '800',
     fontStyle: 'italic',
   },

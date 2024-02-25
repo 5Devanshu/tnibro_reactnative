@@ -70,6 +70,15 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
     ///open the calender
     setOpen(true);
   };
+  const searchDate = new Date();
+  const formattedDate = moment(searchDate).format('YYYY-MM-DDTHH:mm:ss');
+
+  useEffect(() => {
+    handleSearchData();
+  }, []);
+  const handleSearchData = () => {
+    dispatch(postSearchDetail({symbol: symbol, segment: segment, timeframe: formattedDate}));
+  };
 
   const handleCloseModal = date => {
     const newFORMATTED_DATE = moment(date, 'YYYY/MM/DD').format('YYYY-MM-DDTHH:mm:ss');
@@ -184,7 +193,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
           />
         </View>
         <View style={styles.BuysignalView}>
-          <View style={{width: '60%'}}>
+          <View style={{width: '65%'}}>
             <View style={styles.signalView}>
               <View>
                 <Text
@@ -198,14 +207,15 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
                           : COLORS.Binance_red,
                     },
                   ]}>
-                  {item?.recommended?.recommendation_signal}
-                  {' '}
+                  {item?.recommended?.recommendation_signal === 'Buy'
+                    ? 'Green Signal'
+                    : 'Red Alert'}
                   <Text allowFontScaling={false} style={styles.txtBlackColor}>
-                    signal given on
+                    {' '} given
                   </Text>
                 </Text>
                 <Text allowFontScaling={false} style={styles.signalDate}>
-                  {formatdDate(item?.recommended?.date)} at
+                  on {formatdDate(item?.recommended?.date)} at
                 </Text>
               </View>
               <Text
@@ -224,7 +234,9 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
             </View>
             <View style={styles.HighLowView}>
               <Text allowFontScaling={false} style={styles.HighLowText}>
-                High/Low made after{'\n'}our recommendation
+                {item?.recommended?.recommendation_signal === 'Buy' ? 'High' : 'Low'}
+                {' '}made after{'\n'}our{' '}
+                {item?.recommended?.recommendation_signal === 'Buy' ? 'Green Signal' : 'Red Alert'}
               </Text>
               <Text allowFontScaling={false} style={styles.HighLowPrice}>
                 {item?.recommended?.low || item?.recommended?.high}
@@ -329,13 +341,11 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
             marginTop: scaleHeight(20),
           }}>
           <Text allowFontScaling={false} style={styles.txt_SignalSince}>
-            Our Recommendation On or Before
+            Our Signal On or Before
           </Text>
           <View style={styles.Reccom_View}>
             <Text allowFontScaling={false} style={styles.recommendationDate}>
-              {'  '}
               {formatDate(selectedStartDate)}
-              {'  '}
             </Text>
             <Text
               allowFontScaling={false}
@@ -348,16 +358,17 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
                       : COLORS.Binance_red,
                 },
               ]}>
-              {'  '} {isSearchDetailSuccess?.response?.recommendation?.recommendation_signal}
+              {'  '}
+              {isSearchDetailSuccess?.response?.recommendation?.recommendation_signal === 'Buy'
+                ? 'Green Signal'
+                : 'Red Alert'}
             </Text>
           </View>
         </View>
         {/* We're recommending */}
         <View style={{marginTop: 8, marginBottom: 10}}>
           <Text allowFontScaling={false} style={styles.txt_SignalSince}>
-            We're recommending{' '}
-          </Text>
-          <View style={styles.Reccom_View}>
+            We're giving{' '}
             <Text
               allowFontScaling={false}
               style={[
@@ -369,8 +380,12 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
                       : COLORS.Binance_red,
                 },
               ]}>
-              {isSearchDetailSuccess?.response?.recommendation?.recommendation_signal}{' '}
+              {isSearchDetailSuccess?.response?.recommendation?.recommendation_signal === 'Buy'
+                ? 'Green Signal'
+                : 'Red Alert'}
             </Text>
+          </Text>
+          <View style={styles.Reccom_View}>
             <Text allowFontScaling={false} style={styles.txt_SignalSince}>
               Signal since:
             </Text>
@@ -378,9 +393,9 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
               <Text style={[styles.TxtNoResult2]}>Date is out of range</Text>
             ) : (
               <Text allowFontScaling={false} style={styles.recommendationDate}>
-                {'  '}
+                {' '}
                 {formatDate(isSearchDetailSuccess?.response?.recommendation?.date)}
-                {'  '}
+                {' '}
               </Text>
             )}
           </View>

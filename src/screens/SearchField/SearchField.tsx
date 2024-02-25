@@ -19,12 +19,13 @@ import {setSearchText, getSearch, postSearchDetail} from '../../apis/Onboarding/
 import moment from 'moment';
 import styles from './style';
 import StockSearchListTile from '../../Components/Tiles/StockSearchListTile';
+import {navigation,goBack} from '../../Navigation/NavigationService';
 
-interface SearchScreenProps {
-  navigation: any;
+interface SearchScreenProps { 
+  // navigation: any;
 }
 
-const SearchScreen: React.FC<SearchScreenProps> = ({navigation}) => {
+const SearchScreen: React.FC<SearchScreenProps> = () => {
   const textInputRef = useRef<TextInput | null>(null); // Specify the type of ref
   const dispatch = useDispatch();
   const searchResultsData = useSelector(state => state.searchfield);
@@ -43,10 +44,10 @@ const SearchScreen: React.FC<SearchScreenProps> = ({navigation}) => {
     }
   }, []);
   const handleOnPress = item => {
-    dispatch(
-      postSearchDetail({symbol: item?.name, segment: item?.segment, timeframe: formattedDate}),
-    );
-    navigation.navigate('SearchDetailScreen', {
+    // dispatch(
+    //   postSearchDetail({symbol: item?.name, segment: item?.segment, timeframe: formattedDate}),
+    // );
+    navigation('SearchDetailScreen', {
       symbol: item?.name,
       segment: item?.segment,
     });
@@ -68,7 +69,7 @@ const SearchScreen: React.FC<SearchScreenProps> = ({navigation}) => {
       <View style={styles.mainView}>
         <StatusBar backgroundColor="white" barStyle="dark-content" />
         <TouchableOpacity //backbutton
-          onPress={() => navigation.goBack()}
+          onPress={() => goBack()}
           hitSlop={styles.hitSlop}
           style={styles.backButtonContainer}>
           <Image source={IMAGES.Back_Icon} style={styles.backButton} />

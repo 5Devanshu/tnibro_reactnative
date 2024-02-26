@@ -387,7 +387,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
           </Text>
           <View style={styles.Reccom_View}>
             <Text allowFontScaling={false} style={styles.txt_SignalSince}>
-              Signal since:
+              since:
             </Text>
             {isSearchDetailError ? (
               <Text style={[styles.TxtNoResult2]}>Date is out of range</Text>

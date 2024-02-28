@@ -663,7 +663,7 @@ function* DeactivateFeedbackApi(action) {
 }
 function* AccountActivationApi(action) {
   try {
-    const response = yield call(() => postRequestAuth(`user/account_activation`, action.payload));
+    const response = yield call(() => postRequest(`user/account_activation`, action.payload));
     yield put(AccountActivationSuccess(response.data));
   } catch (error) {
     yield put(AccountActivationFailure(error.response));

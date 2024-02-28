@@ -80,5 +80,9 @@ const IMAGES = {
   TabTrade: require('../../assets/images/Tabs/trade.png'),
   TabEmptyWalet: require('../../assets/images/Tabs/empty-wallet.png'),
   Hold_Icon: require('../../assets/images/HoldImage/HoldIcon.png'),
+  jetImage: require('../../assets/images/SubscriptionImage/jetImage.png'),
+  Aeroplane_Image: require('../../assets/images/SubscriptionImage/AeroplaneImage.png'),
+  tickicon_Image: require('../../assets/images/SubscriptionImage/tickiconSubs.png'),
+  couponIcon: require('../../assets/images/SubscriptionImage/copuonIocn.png'),
 };
 export default IMAGES;

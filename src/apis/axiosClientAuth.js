@@ -19,21 +19,21 @@ axiosClient.interceptors.request.use(async function (config) {
   if (accessToken || token) {
     config.headers.Authorization = `Bearer ${token || accessToken}`;
   }
-  try {
-    const response = await axios.get('https://api.tnibro.com/tnibroapp/token_verify', {
-      headers: {
-        Authorization: `Bearer ${token || accessToken}`,
-      },
-    });
-    // console.log('RESPONSEEEEE_----', response);
-  } catch (error) {
-    console.log('error.message', error);
-    clearLocalStorage();
-    store.dispatch(loginReset());
-    setTimeout(() => {
-      navigation('Splash');
-    }, 1000);
-  }
+  // try {
+  //   const response = await axios.get('https://api.tnibro.com/tnibroapp/token_verify', {
+  //     headers: {
+  //       Authorization: `Bearer ${token || accessToken}`,
+  //     },
+  //   });
+  //   // console.log('RESPONSEEEEE_----', response); status 408 ya 10 tokenexpired ,getnetate new token 
+  // } catch (error) {
+  //   console.log('error.message', error);
+  //   clearLocalStorage();
+  //   store.dispatch(loginReset());
+  //   setTimeout(() => {
+  //     navigation('Splash');
+  //   }, 1000);
+  // }
   return config;
 });
 

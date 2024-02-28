@@ -12,6 +12,7 @@ const CommonButton = ({
   fontSize = normalizeFont(10),
   marginHorizontal = scaleWidth(0),
   marginVertical = 0,
+  color='#fff'
 }) => {
   return (
     <TouchableOpacity
@@ -27,7 +28,7 @@ const CommonButton = ({
         },
       ]}
       onPress={onPress}>
-      <Text allowFontScaling={false} style={[styles.buttonText, {fontSize}]}>{text}</Text>
+      <Text allowFontScaling={false} style={[styles.buttonText, {fontSize,color}]}>{text}</Text>
     </TouchableOpacity>
   );
 };

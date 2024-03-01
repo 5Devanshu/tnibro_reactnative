@@ -43,14 +43,14 @@ const styles = StyleSheet.create({
   },
   planeImage: {
     alignSelf: 'center',
-    height: scaleHeight(131),
+    height: Platform.OS === 'ios' ? scaleHeight(131) : scaleHeight(142),
     width: scaleWidth(117),
     marginTop: scaleHeight(24),
     marginBottom: scaleHeight(24),
   },
   jetImage: {
     alignSelf: 'center',
-    height: scaleHeight(131),
+    height: Platform.OS === 'ios' ? scaleHeight(131) : scaleHeight(142),
     width: scaleWidth(77.41),
     marginTop: scaleHeight(24),
     marginBottom: scaleHeight(24),

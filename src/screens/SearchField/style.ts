@@ -39,6 +39,7 @@ const styles = StyleSheet.create({
   },
   backButtonContainer: {
     marginTop: Platform.OS === 'ios' ? 0 : 30,
+    alignSelf: 'flex-start',
   },
   searchIcon: {
     height: 15,

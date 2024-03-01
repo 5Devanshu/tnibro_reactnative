@@ -269,10 +269,10 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
                 styles.alertType,
                 {
                   color: item?.buy_alert === true ? 'black' : '#4E4E4E',
-                  fontWeight: item?.buy_alert === true ? '700' : undefined,
+                  fontWeight: item?.buy_alert === true ? '800' : undefined,
                 },
               ]}>
-              Buy{item?.buy_alert === true ? '🟢' : ''}
+              Green signal{item?.buy_alert === true ? '🟢' : ''}
               {'  '}
             </Text>
             <Text
@@ -281,10 +281,10 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
                 styles.alertType,
                 {
                   color: item?.sell_alert === true ? 'black' : '#4E4E4E',
-                  fontWeight: item?.sell_alert === true ? '700' : undefined,
+                  fontWeight: item?.sell_alert === true ? '800' : undefined,
                 },
               ]}>
-              Sell{item?.sell_alert === true ? '🟢' : '  '}
+             {'    '} Red alert{item?.sell_alert === true ? '🟢' : '  '}
             </Text>
           </View>
           <Text allowFontScaling={false} style={styles.description}>

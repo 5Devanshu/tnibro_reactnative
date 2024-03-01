@@ -33,13 +33,14 @@ import DeactiveSubmit from './src/screens/HelpScreen/DeactivateAccount/DeactiveS
 import SectorStocksScreen from './src/screens/Categories/SectorStocks';
 import NewListingScreen from './src/screens/NewListingScreen';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import PlanDetainScreen from './src/screens/SubscriptionScreen/PlanDetail/PlanDetainScreen';
 
 const Stack = createNativeStackNavigator();
 // const AuthStack = createNativeStackNavigator();
 
 export default function Routes() {
   const [referralCode, setReferralCode] = useState(null);
-  
+
   // const authenticationData = useSelector((store: any) => store?.authentication);
   // const {userData} = authenticationData;
   // let USerId;
@@ -140,10 +141,10 @@ export default function Routes() {
         options={{headerShown: false}}
       />
       <Stack.Screen 
-      name="SelectCountry" 
-      component={SelectCountry} 
-      options={{headerShown: false}} 
-      />
+      name="SelectCountry"
+       component={SelectCountry} 
+       options={{headerShown: false}} 
+       />
       <Stack.Screen
         name="Login"
         component={Login}
@@ -220,6 +221,11 @@ export default function Routes() {
       <Stack.Screen
         name="NewListingScreen"
         component={NewListingScreen}
+        options={{headerShown: false}}
+      />
+      <Stack.Screen
+        name="PlanDetainScreen"
+        component={PlanDetainScreen}
         options={{headerShown: false}}
       />
     </Stack.Navigator>

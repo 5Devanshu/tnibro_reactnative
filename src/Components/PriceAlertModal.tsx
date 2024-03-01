@@ -30,12 +30,12 @@ import DeviceInfo from 'react-native-device-info';
 import moment from 'moment';
 import Toast from 'react-native-toast-message';
 import {COLORS} from '../Constants/enums/colorsEnum';
-import { scaleHeight, scaleWidth } from '../Constants/enums';
+import {scaleHeight, scaleWidth} from '../Constants/enums';
 
 const alertTypes = [
-  {label: 'Buy Alert', value: '1'},
-  {label: 'Sell Alert', value: '2'},
-  {label: 'Price Alert', value: '3'},
+  {label: 'Green signal', value: '1', value2: 'Buy Alert'},
+  {label: 'Red alert', value: '2', value2: 'Sell Alert'},
+  {label: 'Price Alert', value: '3', value2: 'Price Alert'},
 ];
 
 const PurchaseAlert = (props: any) => {
@@ -53,9 +53,9 @@ const PurchaseAlert = (props: any) => {
 
   const getAlertType = () => {
     const alertTypeIndex = alertTypes.findIndex(
-      item => item.label === (selectedAlertType || defaultData?.alert_type),
+      item => item.value2 === (selectedAlertType || defaultData?.alert_type),
     );
-    
+
     if (alertTypeIndex > -1) {
       return alertTypes[alertTypeIndex];
     }
@@ -151,7 +151,7 @@ const ValueAlert = (props: any) => {
 
   const getAlertType = () => {
     const alertTypeIndex = alertTypes.findIndex(
-      item => item.label === (selectedAlertType || defaultData?.alert_type),
+      item => item.value2 === (selectedAlertType || defaultData?.alert_type),
     );
     if (alertTypeIndex > -1) {
       return alertTypes[alertTypeIndex];
@@ -291,7 +291,7 @@ const PriceAlert = (props: any) => {
         userid: userId,
         price: values.price,
         symbol_id: symbolId,
-        alert_type: values?.alert_type?.label,
+        alert_type: values?.alert_type?.value2,
         timeframe: values?.time_frame || '1-d',
         set_alert_time: currentDateTime,
       };
@@ -362,7 +362,7 @@ const PriceAlert = (props: any) => {
                   />
                 </TouchableOpacity>
               </View>
-              {['Buy Alert', 'Sell Alert'].includes(
+              {['Green signal', 'Red alert'].includes(
                 selectedAlertType || defaultData?.alert_type,
               ) ? (
                 <PurchaseAlert
@@ -371,7 +371,7 @@ const PriceAlert = (props: any) => {
                   defaultPrice={defaultPrice}
                   selectedAlertType={selectedAlertType}
                   onChangeAlertType={(value: any) => {
-                    setSelectedAlertType(value.label);
+                    setSelectedAlertType(value.value2);
                   }}
                   symbol={symbol}
                   authenticationData={authenticationData}
@@ -384,7 +384,7 @@ const PriceAlert = (props: any) => {
                   defaultPrice={defaultPrice}
                   selectedAlertType={selectedAlertType}
                   onChangeAlertType={(value: any) => {
-                    setSelectedAlertType(value.label);
+                    setSelectedAlertType(value.value2);
                   }}
                   symbol={symbol}
                   authenticationData={authenticationData}

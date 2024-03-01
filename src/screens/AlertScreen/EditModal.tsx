@@ -20,7 +20,7 @@ import FormInput from '../../Components/FormInput';
 import DropdownComponent from '../../Components/DropDownPicker';
 import {editAlertList} from '../../apis/Onboarding/totalAlertSlice';
 import moment from 'moment';
-import { scaleHeight, scaleWidth } from '../../Constants/enums/Dimensions';
+import {scaleHeight, scaleWidth} from '../../Constants/enums/Dimensions';
 
 const AlertInterval = [
   // {index: '1', label: '1-Min', value: '1-min'},
@@ -32,8 +32,8 @@ const AlertInterval = [
   //   {index: '6', label: '1-hour', value: '60-min'},
 ];
 const AlertIal = [
-  {index: '1', label: 'Buy Alert', value: 'Buy Alert'},
-  {index: '2', label: 'Sell Alert', value: 'Sell Alert'},
+  {index: '1', label: 'Green signal', value: 'Buy Alert'},
+  {index: '2', label: 'Red Alert', value: 'Sell Alert'},
   {index: '3', label: 'Price Alert', value: 'Price Alert'},
 ];
 
@@ -49,7 +49,7 @@ const SelectBuy_Sell = (props: any) => {
   } = props;
   const getAlertType = () => {
     const alertTypeIndex = AlertIal.findIndex(
-      item => item.label === (selectedAlertType || defaultalertType),
+      item => item.value === (selectedAlertType || defaultalertType),
     );
     if (alertTypeIndex > -1) {
       return AlertIal[alertTypeIndex];
@@ -77,7 +77,9 @@ const SelectBuy_Sell = (props: any) => {
       {({handleSubmit, setFieldValue, values, errors}) => (
         <View>
           <View style={styles.input}>
-            <Text allowFontScaling={false} style={styles.tabLabel}>Set Alert for</Text>
+            <Text allowFontScaling={false} style={styles.tabLabel}>
+              Set Alert
+            </Text>
             <DropdownComponent
               title="Select Alert Type"
               data={AlertIal}
@@ -88,7 +90,7 @@ const SelectBuy_Sell = (props: any) => {
               }}
             />
           </View>
-          <View style={styles.input}>
+          {/* <View style={styles.input}>
             <DropdownComponent
               title="Select Interval"
               data={AlertInterval}
@@ -98,11 +100,13 @@ const SelectBuy_Sell = (props: any) => {
               }}
             />
             <Text allowFontScaling={false} style={{color: 'red'}}>{errors.time_frame}</Text>
-          </View>
+          </View> */}
           <View style={styles.formAction}>
             <TouchableOpacity onPress={handleSubmit}>
               <View style={styles.btn}>
-                <Text allowFontScaling={false} style={styles.btnText}>Set Alert</Text>
+                <Text allowFontScaling={false} style={styles.btnText}>
+                  Set Alert
+                </Text>
               </View>
             </TouchableOpacity>
           </View>
@@ -122,7 +126,7 @@ const SelectPrice = (props: any) => {
   } = props;
   console.log('defaultalertType', defaultalertType);
   const getAlertType = () => {
-    const alertTypeIndex = AlertIal.findIndex(item => item.label === selectedAlertType);
+    const alertTypeIndex = AlertIal.findIndex(item => item.value === selectedAlertType);
     if (alertTypeIndex > -1) {
       return AlertIal[alertTypeIndex];
     }
@@ -137,7 +141,9 @@ const SelectPrice = (props: any) => {
       {({handleSubmit, setFieldValue, values, errors}) => (
         <View>
           <View style={styles.input}>
-            <Text allowFontScaling={false} style={styles.tabLabel}>Set Alert for</Text>
+            <Text allowFontScaling={false} style={styles.tabLabel}>
+              Set Alert for
+            </Text>
             <DropdownComponent
               title="Select Alert Type"
               data={AlertIal}
@@ -150,7 +156,9 @@ const SelectPrice = (props: any) => {
           </View>
           {selectedAlertType === 'Price Alert' || defaultalertType === 'Price Alert' ? (
             <View style={styles.input}>
-              <Text allowFontScaling={false} style={styles.inputLabel}>Enter the price for which you want to set alert</Text>
+              <Text allowFontScaling={false} style={styles.inputLabel}>
+                Enter the price for which you want to set alert
+              </Text>
               <FormInput
                 autoCapitalize="none"
                 autoCorrect={false}
@@ -171,7 +179,9 @@ const SelectPrice = (props: any) => {
           <View style={styles.formAction}>
             <TouchableOpacity onPress={handleSubmit}>
               <View style={styles.btn}>
-                <Text allowFontScaling={false} style={styles.btnText}>Set Alert</Text>
+                <Text allowFontScaling={false} style={styles.btnText}>
+                  Set Alert
+                </Text>
               </View>
             </TouchableOpacity>
           </View>
@@ -182,15 +192,8 @@ const SelectPrice = (props: any) => {
   //value alert
 };
 const EditAlertModal = (props: any) => {
-  const {
-    isVisible, 
-    onClose, 
-    alertId, 
-    alertPrice, 
-    defaultalertType, 
-    defaulTimeframe, 
-    setAlertData
-  } = props;
+  const {isVisible, onClose, alertId, alertPrice, defaultalertType, defaulTimeframe, setAlertData} =
+    props;
   const dispatch = useDispatch();
 
   const [selectedAlertType, setSelectedAlertType] = useState('');
@@ -199,7 +202,7 @@ const EditAlertModal = (props: any) => {
     const reqParams = {
       alert_id: alertId,
       alert_active: true,
-      alert_type: values?.alert_type?.label,
+      alert_type: values?.alert_type?.value,
       price: values.price,
       set_alert_time: currentDateTime,
       triggered_alert_time: null,
@@ -213,7 +216,7 @@ const EditAlertModal = (props: any) => {
           return {
             ...alertItem,
             alert_active: true,
-            alert_type: values?.alert_type?.label,
+            alert_type: values?.alert_type?.value,
             price: values.price,
             set_alert_time: currentDateTime,
             triggered_alert_time: null,
@@ -273,7 +276,7 @@ const EditAlertModal = (props: any) => {
                     />
                   </TouchableOpacity>
                 </View>
-                {['Buy Alert', 'Sell Alert'].includes(selectedAlertType) ? (
+                {['Green signal', 'Red alert'].includes(selectedAlertType) ? (
                   <SelectBuy_Sell
                     handleSubmit={handleSubmit}
                     alertPrice={alertPrice}
@@ -281,7 +284,7 @@ const EditAlertModal = (props: any) => {
                     alertId={alertId}
                     onChangeAlertType={(value: any) => {
                       console.log(value);
-                      setSelectedAlertType(value.label);
+                      setSelectedAlertType(value.value);
                     }}
                     defaultalertType={defaultalertType}
                     defaulTimeframe={defaulTimeframe}
@@ -294,7 +297,7 @@ const EditAlertModal = (props: any) => {
                     selectedAlertType={selectedAlertType}
                     onChangeAlertType={(value: any) => {
                       console.log(value);
-                      setSelectedAlertType(value.label);
+                      setSelectedAlertType(value.value);
                     }}
                     defaultalertType={defaultalertType}
                   />

@@ -70,7 +70,7 @@ const styles = StyleSheet.create({
   wrapper: {flexDirection: 'row'},
   title: {flex: 1, backgroundColor: '#f6f8fa'},
   rowbox: {
-    height: scaleHeight(80), //54
+    height: scaleHeight(100), //54
     flexDirection: 'row',
     marginTop: scaleHeight(9),
     backgroundColor: COLORS.PrimaryWhite,

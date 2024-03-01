@@ -36,8 +36,8 @@ const AlertModal = (props: any) => {
     // {index: '6', label: '1-hour', value: '60-min'},
   ];
   const AlertType = [
-    {id: 0, value: 'Buy Alert', label: 'Buy Alert'},
-    {id: 1, value: 'Sell Alert', label: 'Sell Alert'},
+    {id: 0, value: 'Buy Alert', label: 'Green signal'},
+    {id: 1, value: 'Sell Alert', label: 'Red Alert'},
   ];
   const getDeviceInfo = async () => {
     const UniqueId = await DeviceInfo.getUniqueId();

@@ -33,7 +33,7 @@ import MarqueeView from 'react-native-marquee-view';
 import AppLayout from '../../Components/AppLayout';
 import DropdownComnComponent from '../../Components/DropdownComponent/DropdownComponent';
 // import UserGuideModal from '../../Components/Modal/UserGuideModal';
-
+import AnnouncementBanner from './AnnouncementBanner';
 import HorizontalButtonGroup from './TableComponent/chip';
 import TableComponent from './TableComponent/TableComponent';
 import {Recommended, prevDay, Segment, Sector} from '../../utils/dashboardUtils';
@@ -610,8 +610,9 @@ const Dashboard: React.FC<any> = (props: any) => {
             handleToggle={handleToggle}
           />
         </View>
+        <AnnouncementBanner istickerSuccess={istickerSuccess} />
 
-        {istickerSuccess[0] && (
+        {/* {istickerSuccess[0] && (
           <View style={{paddingVertical: scaleHeight(5), backgroundColor: '#fff'}}>
             {Platform.OS === 'ios' ? (
               <MarqueeView
@@ -639,7 +640,7 @@ const Dashboard: React.FC<any> = (props: any) => {
               </Marquee>
             )}
           </View>
-        )}
+        )} */}
         <View
           style={[
             styles.tableBox,

@@ -867,7 +867,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                   marginHorizontal: scaleWidth(15),
                 }}>
                 <Text allowFontScaling={false} style={[styles.text, {fontWeight: 'bold'}]}>
-                Screener Green Signal
+                  Screener Green Signal
                   {/* <Text style={{color: COLORS.Binance_green}}>{rowData[item]?.recommendation}</Text> */}
                 </Text>
                 <Text
@@ -882,16 +882,28 @@ const TableComponent: React.FC<TableComponentProps> = ({
                   {rowData[item]?.buyprice || '---'}
                 </Text>
               </View>
+              {selectData?.timeframe === 'latest' && (
+                <View style={styles.recView}>
+                  <Text allowFontScaling={false} style={[styles.text]}>
+                    Stop Loss
+                  </Text>
+                  <Text allowFontScaling={false} style={[styles.text]}>
+                    {rowData[item]?.stoploss}
+                  </Text>
+                </View>
+              )}
               <View style={styles.recView}>
                 <Text allowFontScaling={false} style={[styles.text]}>
                   {/* Recommended {rowData[item]?.recommendation} Date */}
                   Green Signal Date
                 </Text>
-                <Text style={[styles.text]}>{formatDate_InNumber(rowData[item]?.date)}</Text>
+                <Text style={[styles.text]} allowFontScaling={false}>
+                  {formatDate_InNumber(rowData[item]?.date)}
+                </Text>
               </View>
               <View style={styles.recView}>
                 <Text allowFontScaling={false} style={[styles.text]}>
-                High after Green Signal
+                  High after Green Signal
                 </Text>
                 <Text style={[styles.text]} allowFontScaling={false}>
                   {' '}
@@ -939,7 +951,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                       marginHorizontal: scaleWidth(15),
                     }}>
                     <Text allowFontScaling={false} style={[styles.text, {fontWeight: 'bold'}]}>
-                    Screener Red Alert
+                      Screener Red Alert
                       {/* <Text style={{color: COLORS.Binance_red}}>
                         {rowData[item]?.recommendation}
                       </Text> */}
@@ -961,7 +973,9 @@ const TableComponent: React.FC<TableComponentProps> = ({
                       {/* Recommended {rowData[item]?.recommendation} Date */}
                       Red Alert Date
                     </Text>
-                    <Text style={[styles.text]}>{formatDate_InNumber(rowData[item]?.date)}</Text>
+                    <Text style={[styles.text]} allowFontScaling={false}>
+                      {formatDate_InNumber(rowData[item]?.date)}
+                    </Text>
                   </View>
                   <View style={styles.recView}>
                     <Text allowFontScaling={false} style={[styles.text]}>

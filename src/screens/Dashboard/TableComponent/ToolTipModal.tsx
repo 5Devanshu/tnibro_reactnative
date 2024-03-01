@@ -1,6 +1,16 @@
 import React from 'react';
-import {View, Text, TouchableOpacity, StyleSheet, Modal, Linking, Image} from 'react-native';
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  StyleSheet,
+  Modal,
+  Linking,
+  Image,
+  ScrollView,
+} from 'react-native';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
+import {scaleHeight} from '../../../Constants/enums';
 
 const ToolTipModal = (props: any) => {
   const {visible, data, closeModal} = props;
@@ -24,15 +34,16 @@ const ToolTipModal = (props: any) => {
                 />
               </TouchableOpacity>
             </View>
-            <View
-              style={styles.adderssView}>
-              <Text allowFontScaling={false} style={styles.textline}>
-                {data?.address}
-              </Text>
-              {/* <TouchableOpacity onPress={() => Linking.openURL(data.link)}>
+            <ScrollView scrollEnabled={true} showsVerticalScrollIndicator={false}>
+              <View style={styles.adderssView}>
+                <Text allowFontScaling={false} style={styles.textline}>
+                  {data?.address}
+                </Text>
+                {/* <TouchableOpacity onPress={() => Linking.openURL(data.link)}>
                 <Text style={styles.textModalLink}>{data.link}</Text>
               </TouchableOpacity> */}
-            </View>
+              </View>
+            </ScrollView>
           </View>
         )}
       </View>
@@ -59,6 +70,7 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.41,
     shadowRadius: 9.11,
     elevation: 14,
+    maxHeight: scaleHeight(450),
   },
   textline: {
     fontSize: 16,
@@ -84,7 +96,7 @@ const styles = StyleSheet.create({
     height: 30,
     width: 30,
   },
-  adderssView:{
+  adderssView: {
     marginVertical: 41,
     marginHorizontal: 28,
   },

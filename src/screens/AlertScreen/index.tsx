@@ -200,7 +200,9 @@ const AlertScreen = ({navigation}) => {
                 Alert Type
               </Text>
               <Text allowFontScaling={false} style={styles.txt_Price}>
-                {item?.alert_type ? item?.alert_type : '-'}
+                {item?.alert_type && item?.alert_type === 'Sell Alert' ? 'Red alert' : ''}
+                {item?.alert_type && item?.alert_type === 'Buy Alert' ? 'Green Signal' : ''}
+                {item?.alert_type && item?.alert_type === 'Price Alert' ? 'Price Alert' : ''}
               </Text>
             </View>
             {/* <View

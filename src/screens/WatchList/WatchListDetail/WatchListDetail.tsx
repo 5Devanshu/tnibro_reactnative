@@ -1,12 +1,5 @@
 import React, {useCallback, useEffect, useState, useRef} from 'react';
-import {
-  Image,
-  TouchableOpacity,
-  Text,
-  View,
-  FlatList,
-  RefreshControl,
-} from 'react-native';
+import {Image, TouchableOpacity, Text, View, FlatList, RefreshControl} from 'react-native';
 import CreateNewWatchlist from './CreateNewWatchlist';
 import styles from './style';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
@@ -248,21 +241,19 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
             <Text allowFontScaling={false} style={styles.watchListName} numberOfLines={2}>
               {item?.name}
             </Text>
-            <View style={{alignItems: 'center'}}>
-              <View style={{backgroundColor: '#34C85A', borderRadius: 5}}>
-                <Text allowFontScaling={false} style={styles.count2}>
-                  Add/Edit{'\n'}Symbol
-                </Text>
-              </View>
+            <View style={{alignItems: 'center', justifyContent: 'center', flexDirection: 'row'}}>
               <Text allowFontScaling={false} style={styles.count}>
                 {item?.symbol.length}
               </Text>
+              <View>
+                <Image
+                  source={IMAGES.detailArrow}
+                  style={{height: scaleHeight(15), width: scaleWidth(10)}}
+                />
+              </View>
             </View>
-            {/* <TouchableOpacity onPress={() => navigation.goBack()}>
-                <Image source={IMAGES.GoNext} style={{height: 52, width: 52}} />
-              </TouchableOpacity> */}
           </View>
-          <View style={{flexDirection: 'row'}}>
+          {/* <View style={{flexDirection: 'row'}}>
             <Text
               allowFontScaling={false}
               style={[
@@ -286,7 +277,7 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
               ]}>
              {'    '} Red alert{item?.sell_alert === true ? '🟢' : '  '}
             </Text>
-          </View>
+          </View> */}
           <Text allowFontScaling={false} style={styles.description}>
             {item?.description}
           </Text>
@@ -301,7 +292,7 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
                 EDIT
               </Text>
             </TouchableOpacity>
-            <TouchableOpacity
+            {/* <TouchableOpacity
               style={styles.alertButton}
               onPress={() => {
                 handleAlert(item?.id, item?.name, item?.sell_alert, item?.buy_alert);
@@ -311,7 +302,7 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
               <Text allowFontScaling={false} style={styles.buttonText}>
                 Manage Alert
               </Text>
-            </TouchableOpacity>
+            </TouchableOpacity> */}
             <TouchableOpacity
               style={styles.deleteButton}
               onPress={() => {

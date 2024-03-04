@@ -107,7 +107,9 @@ const Dashboard: React.FC<any> = (props: any) => {
   // });
   const [TableData, setTableData] = React.useState<any[]>([]);
   const [playing, setPlaying] = useState(true);
-
+  useEffect(() => {
+    setModalVisible(true); // open userguide modal
+  }, []);
   const onStateChange = useCallback(state => {
     if (state === 'ended') {
       setPlaying(false);
@@ -119,7 +121,30 @@ const Dashboard: React.FC<any> = (props: any) => {
     setPlaying(false);
     setModalVisible(false);
   };
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      displayPopup();
+    }, 4000);
+    return () => clearTimeout(timer);
+  }, []);
 
+  const displayPopup = () => {
+    Alert.alert(
+      'Welcome',
+      `TRADING IS NOT GAMBLING BUT AN EDUCATION. It's our decisions that are responsible for profits and losses. We are committed to providing the best available data to all members of the trading community so that they can make more accurate decisions and achieve higher profits.
+
+      Red Alert:
+      Profit booking and exiting are crucial, and this is where traders often make mistakes. Therefore, we have introduced the Red Alert, which you can set to indicate when the data suggests a downtrend may begin. This will always help you make decisions with lower risk.
+      
+      Green Signal:
+      Bottom buying is also essential because entering early always carries the lowest risk. To assist with this, we have introduced the Green Signal Alert, which you can set.
+      
+      Create a watchlist and set Green Signal and Red Alert. Trade only in stocks of good companies.
+      For any suggestions for improvement, please reach out to us on our Instagram channel.`,
+      [{text: 'OK', onPress: () => console.log('Popup Closed')}],
+      {cancelable: false},
+    );
+  };
   const getWatchListData = async () => {
     //use to show all the listing
     const userid = await AsyncStorage.getItem('userId');
@@ -357,9 +382,6 @@ const Dashboard: React.FC<any> = (props: any) => {
     const backHandler = BackHandler.addEventListener('hardwareBackPress', backAction);
     return () => backHandler.remove();
   }, [navigation]);
-  useEffect(() => {
-    setModalVisible(true); // open userguide modal
-  }, []);
 
   const handleGoBack = () => {
     props?.navigation.openDrawer();

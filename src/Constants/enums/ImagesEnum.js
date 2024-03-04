@@ -84,5 +84,6 @@ const IMAGES = {
   Aeroplane_Image: require('../../assets/images/SubscriptionImage/AeroplaneImage.png'),
   tickicon_Image: require('../../assets/images/SubscriptionImage/tickiconSubs.png'),
   couponIcon: require('../../assets/images/SubscriptionImage/copuonIocn.png'),
+  detailArrow: require('../../assets/images/detailArrow/detailArrow.png'),
 };
 export default IMAGES;

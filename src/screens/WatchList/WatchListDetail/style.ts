@@ -14,7 +14,7 @@ const styles = StyleSheet.create({
   },
   button: {
     backgroundColor: '#0079FE',
-    borderRadius: 22,
+    borderRadius: scaleWidth(22),
     paddingVertical: scaleHeight(8),
     paddingHorizontal: scaleWidth(10),
     alignItems: 'center',
@@ -28,18 +28,18 @@ const styles = StyleSheet.create({
   buttonText_2: {
     //no use
     color: '#fff',
-    fontSize: 20,
+    fontSize: normalizeFont(20),
     fontWeight: '500',
   },
   container: {
     backgroundColor: COLORS.White,
     // padding: 10,
     padding: scaleWidth(23),
-    borderRadius: 6,
+    borderRadius: scaleWidth(6),
     shadowColor: '#000',
     shadowOffset: {
       width: 0,
-      height: 1,
+      height: scaleHeight(1),
     },
     shadowOpacity: 0.22,
     shadowRadius: 2.22,
@@ -51,10 +51,8 @@ const styles = StyleSheet.create({
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    // marginTop: scaleHeight(13),
   },
   watchListName: {
-    // marginRight: 5,
     width: '80%',
     fontWeight: '600',
     fontSize: normalizeFont(18),
@@ -62,23 +60,24 @@ const styles = StyleSheet.create({
     lineHeight: 27,
   },
   count: {
-    fontSize: 20,
+    fontSize: normalizeFont(20),
     color: '#000',
+    marginRight: scaleWidth(15),
   },
   count2: {
-    fontSize: 12,
+    fontSize: normalizeFont(12),
     color: '#FFFFFF',
     textAlign: 'center',
     fontWeight: '500',
     paddingHorizontal: scaleWidth(4),
-    paddingVetical: 2,
+    paddingVertical: scaleHeight(2),
   },
   description: {
-    fontSize: 10,
-    color: '#A5A5A5',
+    fontSize: normalizeFont(10),
+    color: '#666666',
   },
   alertType: {
-    fontSize: 13,
+    fontSize: normalizeFont(13),
     color: '#000',
   },
   buttonsContainer: {
@@ -90,20 +89,20 @@ const styles = StyleSheet.create({
     backgroundColor: '#36B0F4',
     paddingHorizontal: scaleWidth(10),
     paddingVertical: scaleHeight(8),
-    borderRadius: 5,
+    borderRadius: scaleWidth(5),
     justifyContent: 'center',
   },
   deleteButton: {
     backgroundColor: '#F44336',
     paddingHorizontal: scaleWidth(10),
-    borderRadius: 5,
+    borderRadius: scaleWidth(5),
     justifyContent: 'center',
   },
   alertButton: {
     backgroundColor: '#34C85A',
     paddingHorizontal: scaleWidth(10),
     paddingVertical: scaleHeight(8),
-    borderRadius: 5,
+    borderRadius: scaleWidth(5),
     justifyContent: 'center',
   },
 

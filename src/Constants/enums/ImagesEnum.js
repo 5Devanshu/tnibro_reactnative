@@ -85,5 +85,11 @@ const IMAGES = {
   tickicon_Image: require('../../assets/images/SubscriptionImage/tickiconSubs.png'),
   couponIcon: require('../../assets/images/SubscriptionImage/copuonIocn.png'),
   detailArrow: require('../../assets/images/detailArrow/detailArrow.png'),
+  FacebookShare: require('../../assets/images/SocialSharing/facebook.png'),
+  InstagramShare: require('../../assets/images/SocialSharing/instagram.png'),
+  LinkedinShare: require('../../assets/images/SocialSharing/linkedin.png'),
+  WhatsappShare: require('../../assets/images/SocialSharing/whatsapp.png'),
+  TelegramShare: require('../../assets/images/SocialSharing/telegram.png'),
+  YoutubeShare: require('../../assets/images/SocialSharing/youtube.png'),
 };
 export default IMAGES;

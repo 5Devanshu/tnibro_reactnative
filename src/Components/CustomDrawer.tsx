@@ -13,7 +13,8 @@ import {useDispatch} from 'react-redux';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {loginReset} from '../apis/Onboarding/authenticationSlice';
 import { CONSTANT_TEXT } from '../Constants/enums/constantText';
-import { scaleWidth } from '../Constants/enums';
+import {normalizeFont, scaleHeight, scaleWidth} from '../Constants/enums';
+import SocialSharingComponent from './SocialSharing';
 
 const {height} = Dimensions.get('window');
 const CustomDrawerContent = (props: any) => {
@@ -63,8 +64,18 @@ const CustomDrawerContent = (props: any) => {
             );
           })}
           <TouchableOpacity onPress={() => handleLogout()}>
-            <Text allowFontScaling={false} style={[styles.selectBtnTxt2, {color: '#000'}]}>{CONSTANT_TEXT.LOGOUT}</Text>
+            <Text allowFontScaling={false} style={[styles.selectBtnTxt2, {color: '#000'}]}>
+              {CONSTANT_TEXT.LOGOUT}
+            </Text>
           </TouchableOpacity>
+        </View>
+        <View
+          style={{
+            position: 'absolute',
+            bottom: scaleHeight(10),
+            width: '100%',
+          }}>
+          <SocialSharingComponent />
         </View>
       </ImageBackground>
     </View>
@@ -74,35 +85,35 @@ const CustomDrawerContent = (props: any) => {
 const styles = StyleSheet.create({
   selectBtnTxt: {
     color: '#000',
-    fontSize: 20,
+    fontSize: normalizeFont(20),
     fontFamily: 'Montreal-Light',
     textAlign: 'center',
-    marginTop: 20,
+    marginTop: scaleHeight(20),
   },
   selectBtnTxt2: {
     color: '#000',
-    fontSize: 20,
+    fontSize: normalizeFont(20),
     fontFamily: 'Montreal-Light',
-    marginTop: 20,
+    marginTop: scaleHeight(20),
     paddingLeft: scaleWidth(20),
   },
   optionContainer: {
-    height: 50,
+    height: scaleHeight(50),
     width: '100%',
     alignItems: 'flex-start',
     paddingLeft: scaleWidth(20),
   },
   routeContainer: {
-    height: height - 200,
+    height: height - scaleHeight(200),
     width: '100%',
   },
   header: {
-    height: 200,
+    height: scaleHeight(200),
     justifyContent: 'center',
   },
   image1: {
     width: '100%',
-    height: 70,
+    height: scaleHeight(70),
     resizeMode: 'contain',
   },
 });

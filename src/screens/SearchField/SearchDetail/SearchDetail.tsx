@@ -185,7 +185,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
       <View>
         <View style={{flexDirection: 'row', flex: 1, justifyContent: 'space-between'}}>
           <Text allowFontScaling={false} style={styles.SymbolName}>
-            {item?.symbol.replace('_', '&')}
+            {item?.symbol.replace('%26', '&')}
           </Text>
           <Image
             style={{resizeMode: 'contain', width: scaleWidth(120)}}

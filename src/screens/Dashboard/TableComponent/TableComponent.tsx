@@ -21,6 +21,7 @@ import IMAGES from '../../../Constants/enums/ImagesEnum';
 import {CONSTANT_TEXT} from '../../../Constants/enums/constantText';
 import DropDownElement from '../DropDownElement';
 import {FixedValue} from '../../../Constants/enums/numberEnum';
+import {navigation, goBack} from '../../../Navigation/NavigationService';
 import styles from './style';
 import {
   candlestick_patterns_arr,
@@ -830,6 +831,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
       return {
         symbol: colData?.symbol,
         symbol_id: colData?.symbol_id,
+        segment: colData?.segment,
       };
     }); /// use for left side show list of symbol
 
@@ -1403,7 +1405,11 @@ const TableComponent: React.FC<TableComponentProps> = ({
                     {symblolColumn &&
                       symblolColumn.map(
                         (
-                          {symbol, symbol_id}: {symbol: string; symbol_id: number},
+                          {
+                            symbol,
+                            symbol_id,
+                            segment,
+                          }: {symbol: string; symbol_id: number; segment: string},
                           index: number,
                         ) => (
                           <View key={index} style={[styles.rowbox]}>
@@ -1415,7 +1421,15 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                   alignItems: 'center',
                                 },
                               ]}>
-                              <Text allowFontScaling={false} style={styles.txtsymbolName}>
+                              <Text
+                                allowFontScaling={false}
+                                style={styles.txtsymbolName}
+                                onPress={() => {
+                                  navigation('SearchDetailScreen', {
+                                    symbol: symbol,
+                                    segment: segment,
+                                  });
+                                }}>
                                 {symbol.replace('%26', '&')}
                               </Text>
                               <View style={styles.IconContainer}>

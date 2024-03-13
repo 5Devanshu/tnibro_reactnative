@@ -1,8 +1,10 @@
-import { all } from 'redux-saga/effects'
-import AuthenticationSaga from '../apis/Onboarding/authenticationApi'
-import sectorStockSaga from '../apis/Onboarding/SectorStock/SectorStockSaga'
-import newListingSaga from '../apis/Onboarding/NewListingApi/NewListingSaga'
-import TokenVerifySaga from '../apis/Onboarding/TokenVerifyApi/TokenVerifySaga'
+import {all} from 'redux-saga/effects';
+import AuthenticationSaga from '../apis/Onboarding/authenticationApi';
+import sectorStockSaga from '../apis/Onboarding/SectorStock/SectorStockSaga';
+import newListingSaga from '../apis/Onboarding/NewListingApi/NewListingSaga';
+import TokenVerifySaga from '../apis/Onboarding/TokenVerifyApi/TokenVerifySaga';
+import TinymceSaga from '../apis/Onboarding/TinymceApi/TinymceSaga';
+import PriceActionSaga from '../apis/Onboarding/PriceActionApi/PriceActionSaga';
 
 export default function* rootSaga() {
   yield all([
@@ -10,5 +12,7 @@ export default function* rootSaga() {
     sectorStockSaga(),
     newListingSaga(),
     TokenVerifySaga(),
-  ])
+    TinymceSaga(),
+    PriceActionSaga(),
+  ]);
 }

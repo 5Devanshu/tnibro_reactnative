@@ -16,7 +16,9 @@ import tickerSlice from '../apis/Onboarding/TickerSlice';
 import SectorStockSlice from '../apis/Onboarding/SectorStock/SectorStockSlice';
 import NewListingSlice from '../apis/Onboarding/NewListingApi/NewListingSlice';
 import TokenVerifySlice from '../apis/Onboarding/TokenVerifyApi/TokenVerifySlice';
-
+import TinymceSlice from '../apis/Onboarding/TinymceApi/TinymceSlice';
+import PriceActionSlice from '../apis/Onboarding/PriceActionApi/PriceActionSlice';
+///Slice
 export const rootReducer = {
   authentication,
   verifyemailOtp,
@@ -36,6 +38,8 @@ export const rootReducer = {
   SectorStockSlice,
   NewListingSlice,
   TokenVerifySlice,
+  TinymceSlice,
+  PriceActionSlice,
 };
 
 export type RootState = ReturnType<typeof rootReducer>;

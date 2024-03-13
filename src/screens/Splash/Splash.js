@@ -49,6 +49,10 @@ const Splash = ({navigation}) => {
         <View style={styles.splashContainer}>
           <Image source={IMAGES.logo_splash} style={styles.logosplash} />
         </View>
+        <View style={styles.version}>
+          <Text style={styles.infoText}>App Version</Text>
+          <Text style={styles.infoText}>{'V' + DeviceInfo.getVersion()}</Text>
+        </View>
       </ImageBackground>
       {/* <ImageBackground source={IMAGES.Tni_Back} resizeMode="cover" style={styles.container}>
       <StatusBar barStyle="light-content" />

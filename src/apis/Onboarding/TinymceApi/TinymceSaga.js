@@ -3,11 +3,13 @@ import {getRequestAuth} from '../../axiosClientAuth';
 import {getTinymce, getTinymceFailure, getTinymceSuccess} from './TinymceSlice';
 
 function* getTinymceApi(action) {
+  let screen_name = action.payload.screen_name;
   try {
-    const response = yield call(() => getRequestAuth(`test_api`, action.payload));
+    const response = yield call(() =>
+      getRequestAuth(`appdashboard/popup_message?screen_name=${screen_name}`, action.payload),
+    );
     yield put(getTinymceSuccess(response?.data));
   } catch (error) {
-    console.log('error', error);
     yield put(getTinymceFailure(error?.response));
   }
 }

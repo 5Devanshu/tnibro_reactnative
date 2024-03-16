@@ -10,7 +10,7 @@ import {
   ScrollView,
 } from 'react-native';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
-import {scaleHeight} from '../../../Constants/enums';
+import {normalizeFont, scaleHeight, scaleWidth} from '../../../Constants/enums';
 
 const ToolTipModal = (props: any) => {
   const {visible, data, closeModal} = props;
@@ -61,7 +61,7 @@ const styles = StyleSheet.create({
   mainView: {
     borderRadius: 15,
     backgroundColor: '#FFF',
-    marginHorizontal: 54,
+    marginHorizontal: scaleWidth(54),
     shadowColor: '#000',
     shadowOffset: {
       width: 0,
@@ -73,8 +73,8 @@ const styles = StyleSheet.create({
     maxHeight: scaleHeight(450),
   },
   textline: {
-    fontSize: 16,
-    marginBottom: 10,
+    fontSize: normalizeFont(16),
+    marginBottom: scaleHeight(10),
     color: '#5B5B5B',
     fontWeight: '400',
     textAlign: 'center',
@@ -82,7 +82,7 @@ const styles = StyleSheet.create({
   },
   textModalLink: {
     color: '#339502',
-    fontSize: 16,
+    fontSize: normalizeFont(16),
     textDecorationLine: 'underline',
     alignSelf: 'center',
     fontWeight: '400',
@@ -93,12 +93,12 @@ const styles = StyleSheet.create({
     top: -10,
   },
   sortIcon: {
-    height: 30,
-    width: 30,
+    height: scaleHeight(30),
+    width: scaleWidth(30),
   },
   adderssView: {
-    marginVertical: 41,
-    marginHorizontal: 28,
+    marginVertical: scaleHeight(41),
+    marginHorizontal: scaleWidth(28),
   },
 });
 

@@ -1,6 +1,8 @@
 import {FixedValue} from '../../Constants/enums/numberEnum';
-import {scaleHeight, scaleWidth} from '../../Constants/enums/Dimensions';
+import {normalizeFont, scaleHeight, scaleWidth} from '../../Constants/enums/Dimensions';
 import {StyleSheet, Dimensions} from 'react-native';
+import { COLORS } from '../../Constants/enums';
+
 const {width} = Dimensions.get('window');
 
 const styles = StyleSheet.create({
@@ -28,6 +30,20 @@ const styles = StyleSheet.create({
   logosplash: {
     height: scaleHeight(FixedValue.CONSTANT_VALUE_300),
     width: scaleWidth(FixedValue.CONSTANT_VALUE_300),
+  },
+  ////
+  version: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: scaleHeight(50),
+    height: scaleHeight(50),
+  },
+  infoText: {
+    color: COLORS.Black,
+    fontSize: normalizeFont(12),
+    lineHeight: 17,
+    textAlign: 'center',
+    marginBottom: scaleHeight(1),
   },
 });
 export default styles;

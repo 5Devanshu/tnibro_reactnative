@@ -18,7 +18,9 @@ import moment from 'moment';
 import {Image} from 'react-native';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import {CONSTANT_TEXT} from '../../Constants/enums/constantText';
-import { scaleHeight } from '../../Constants/enums';
+import {scaleHeight} from '../../Constants/enums';
+import UserGuideModal from '../../Components/Modal/UserGuideModal';
+import {getTinymce} from '../../apis/Onboarding/TinymceApi/TinymceSlice';
 
 const GainerLooserScreen = ({route, navigation}) => {
   const {segment, category} = route.params;
@@ -26,11 +28,15 @@ const GainerLooserScreen = ({route, navigation}) => {
   const isFocused = useIsFocused();
   const gainerdata = useSelector((state: any) => state.gainerdata);
   const {isGainerDataSuccess, isloader} = gainerdata;
+  const TinymceData = useSelector((state: any) => state.TinymceSlice);
+  const {isTinymceSuccess, isTinymceFail, isLoading} = TinymceData;
 
   const [istableData, setTableData] = useState<any>([]);
 
   const [tableHead] = useState(['SYMBOL', 'DATE SUGGESTED', 'PRICE SUGGESTED', '% GAIN / LOSS']);
   const [widthArr] = useState([100, 100, 100, 100]);
+  const [modalVisible, setModalVisible] = React.useState(false);
+  const [tinymcedata, setTinymceData] = React.useState([]);
 
   // console.log('isGainerDataSuccess', isGainerDataSuccess);
 
@@ -52,6 +58,28 @@ const GainerLooserScreen = ({route, navigation}) => {
   //     setTableData(isGainerDataSuccess?.response);
   //   }
   // }, [isGainerDataSuccess]);
+  const getTinymceData = async () => {
+    dispatch(getTinymce({screen_name: category}));
+  };
+  React.useEffect(() => {
+    if (isFocused) getTinymceData();
+  }, [isFocused]);
+  useEffect(() => {
+    if (isTinymceSuccess) {
+      setTinymceData(isTinymceSuccess?.response);
+    }
+  }, [isTinymceSuccess]);
+  useEffect(() => {
+    if (isTinymceSuccess) {
+      const timer = setTimeout(() => {
+        setModalVisible(true);
+      }, 5000); // 5000 milliseconds = 5 seconds
+      return () => clearTimeout(timer); // Cleanup function to clear the timer
+    }
+  }, [isTinymceSuccess]);
+  const userGuidCloseModal = () => {
+    setModalVisible(false);
+  };
 
   function formatDate(date: string): string {
     return moment(date).format('MMM D,YYYY');
@@ -101,11 +129,15 @@ const GainerLooserScreen = ({route, navigation}) => {
           <ScrollView horizontal={true} style={{marginTop: 5}}>
             <View>
               {category == 'gainer' ? (
-                <Text allowFontScaling={false} style={{textAlign: 'center', color: COLORS.Black, fontSize: 20, padding: 5}}>
+                <Text
+                  allowFontScaling={false}
+                  style={{textAlign: 'center', color: COLORS.Black, fontSize: 20, padding: 5}}>
                   TOP GAINERS
                 </Text>
               ) : (
-                <Text allowFontScaling={false} style={{textAlign: 'center', color: COLORS.Black, fontSize: 20, padding: 5}}>
+                <Text
+                  allowFontScaling={false}
+                  style={{textAlign: 'center', color: COLORS.Black, fontSize: 20, padding: 5}}>
                   SHORT / SELL RECOMMENDATIONS
                 </Text>
               )}
@@ -147,6 +179,11 @@ const GainerLooserScreen = ({route, navigation}) => {
           </ScrollView>
         </>
       )}
+      <UserGuideModal
+        visible={modalVisible}
+        onClose={userGuidCloseModal}
+        text_content={tinymcedata[0]?.screen_content}
+      />
     </SafeAreaView>
   );
 };

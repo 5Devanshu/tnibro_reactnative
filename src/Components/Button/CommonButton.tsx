@@ -1,8 +1,19 @@
 import React from 'react';
-import {StyleSheet, Text, TouchableOpacity} from 'react-native';
-import { normalizeFont, scaleHeight, scaleWidth } from '../../Constants/enums';
+import {StyleSheet, Text, TouchableOpacity, TouchableOpacityProps} from 'react-native';
+import {normalizeFont, scaleHeight, scaleWidth} from '../../Constants/enums';
 
-const CommonButton = ({
+interface CommonButtonProps extends TouchableOpacityProps {
+  text: string;
+  backgroundColor?: string;
+  paddingHorizontal?: number;
+  paddingVertical?: number;
+  borderRadius?: number;
+  fontSize?: number;
+  marginHorizontal?: number;
+  marginVertical?: number;
+  color?: string;
+}
+const CommonButton: React.FC<CommonButtonProps> = ({
   text,
   onPress,
   backgroundColor = '#34C85A',
@@ -12,7 +23,8 @@ const CommonButton = ({
   fontSize = normalizeFont(10),
   marginHorizontal = scaleWidth(0),
   marginVertical = 0,
-  color='#fff'
+  color = '#fff',
+  ...props
 }) => {
   return (
     <TouchableOpacity
@@ -27,8 +39,11 @@ const CommonButton = ({
           marginVertical,
         },
       ]}
-      onPress={onPress}>
-      <Text allowFontScaling={false} style={[styles.buttonText, {fontSize,color}]}>{text}</Text>
+      onPress={onPress}
+      {...props}>
+      <Text allowFontScaling={false} style={[styles.buttonText, {fontSize, color}]}>
+        {text}
+      </Text>
     </TouchableOpacity>
   );
 };

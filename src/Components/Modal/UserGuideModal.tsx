@@ -1,24 +1,22 @@
 import React, {useCallback, useEffect, useRef, useState} from 'react';
-import {Modal, View, Image, StyleSheet, TouchableOpacity} from 'react-native';
+import {Modal, View, Image, StyleSheet, TouchableOpacity, Text, ScrollView} from 'react-native';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import {scaleHeight, scaleWidth} from '../../Constants/enums';
 import YoutubePlayer from 'react-native-youtube-iframe';
 import getVideoId from 'get-video-id';
+import HTML from 'react-native-render-html';
+import CommonButton from '../Button/CommonButton';
 
 interface UserGuideModalProps {
-  imageUri: string;
   visible: boolean;
   onClose: () => void;
-  onStateChange: () => void;
-  playing: boolean;
+  text_content: string;
 }
 
 const UserGuideModal: React.FC<UserGuideModalProps> = ({
-  imageUri,
   visible,
   onClose,
-  onStateChange,
-  playing,
+  text_content,
 }) => {
   return (
     <Modal
@@ -26,18 +24,9 @@ const UserGuideModal: React.FC<UserGuideModalProps> = ({
       transparent={true}
       visible={visible}
       onRequestClose={() => onClose()}>
-      <View style={styles.modalContainer}>
+      <View style={styles.modalContent}>
         <View style={styles.centeredView}>
           <View style={styles.modalView}>
-            {/* <Image
-              style={{
-                width: '100%',
-                height: 400,
-              }}
-              resizeMode="contain"
-              // source={IMAGES.Referaimage}
-              source={{uri: imageUri}}
-            /> */}
             <View style={styles.closeContainer}>
               <TouchableOpacity onPress={() => onClose()}>
                 <Image
@@ -48,7 +37,16 @@ const UserGuideModal: React.FC<UserGuideModalProps> = ({
                 />
               </TouchableOpacity>
             </View>
-            <View style={{alignItems: 'center', justifyContent: 'center', marginTop: 10}}>
+            <ScrollView
+              scrollEnabled={true}
+              horizontal={false}
+              showsVerticalScrollIndicator={false}
+              showsHorizontalScrollIndicator={false}
+              style={{alignSelf: 'center'}}>
+              <HTML source={{html: text_content}} />
+            </ScrollView>
+            <CommonButton text="OK" marginVertical={10} onPress={() => onClose()} />
+            {/* <View style={{alignItems: 'center', justifyContent: 'center', marginTop: 10}}>
               <YoutubePlayer
                 height={250}
                 width={400}
@@ -58,7 +56,7 @@ const UserGuideModal: React.FC<UserGuideModalProps> = ({
                 }
                 onChangeState={onStateChange}
               />
-            </View>
+            </View> */}
             {/* <Button title={playing ? 'pause' : 'play'} onPress={togglePlaying} /> */}
           </View>
         </View>
@@ -68,23 +66,26 @@ const UserGuideModal: React.FC<UserGuideModalProps> = ({
 };
 
 const styles = StyleSheet.create({
-  modalContainer: {
+  modalContent: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
     backgroundColor: 'rgba(0, 0, 0, 0.5)',
   },
   centeredView: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    // marginTop: scaleHeight(50),
-    width: '100%',
+    // flex: 1,
+    // justifyContent: 'center',
+    // alignItems: 'center',
+    // backgroundColor: 'pink',
+    // height: '100%',
+    maxHeight: 500,
+    marginHorizontal: scaleWidth(25),
   },
   modalView: {
     position: 'relative',
     backgroundColor: '#fff',
     borderRadius: scaleWidth(10),
+    marginHorizontal: scaleWidth(25),
     padding: 20,
     alignItems: 'center',
     shadowColor: '#000',
@@ -94,10 +95,10 @@ const styles = StyleSheet.create({
     },
     shadowOpacity: 0.25,
     shadowRadius: 4,
-    elevation: 5,
+    elevation: 14,
     width: '100%',
-    alignContent: 'center',
-    justifyContent: 'center',
+    // alignContent: 'center',
+    // justifyContent: 'center',
   },
   closeContainer: {
     position: 'absolute',

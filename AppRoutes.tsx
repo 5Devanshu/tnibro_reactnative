@@ -34,7 +34,9 @@ import SectorStocksScreen from './src/screens/Categories/SectorStocks';
 import NewListingScreen from './src/screens/NewListingScreen';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import PlanDetainScreen from './src/screens/SubscriptionScreen/PlanDetail/PlanDetainScreen';
-
+import Toast from 'react-native-toast-message';
+import NetInfo from '@react-native-community/netinfo';
+import PriceActionScreen from './src/screens/PriceAction';
 const Stack = createNativeStackNavigator();
 // const AuthStack = createNativeStackNavigator();
 
@@ -52,6 +54,24 @@ export default function Routes() {
 
   // StatusBar.setBackgroundColor('#DFFFE8F'); // White background color
   StatusBar.setBarStyle('dark-content'); // Dark text color
+  // useEffect(() => {
+  //   const unsubscribe = NetInfo.addEventListener(state => {
+  //     console.log('Connection type', state.type);
+  //     console.log('Is connected?', state.isConnected);
+  //     if (!state.isConnected) {
+  //       Toast.show({
+  //         position: 'top',
+  //         type: 'error',
+  //         text1: 'Network Not available',
+  //         autoHide: true,
+  //         visibilityTime: 4000,
+  //       });
+  //     }
+  //   });
+  //   return () => {
+  //     unsubscribe();
+  //   };
+  // });
 
   const dispatch = useDispatch();
 
@@ -141,10 +161,10 @@ export default function Routes() {
         options={{headerShown: false}}
       />
       <Stack.Screen 
-      name="SelectCountry"
-       component={SelectCountry} 
-       options={{headerShown: false}} 
-       />
+      name="SelectCountry" 
+      component={SelectCountry} 
+      options={{headerShown: false}} 
+      />
       <Stack.Screen
         name="Login"
         component={Login}
@@ -226,6 +246,11 @@ export default function Routes() {
       <Stack.Screen
         name="PlanDetainScreen"
         component={PlanDetainScreen}
+        options={{headerShown: false}}
+      />
+      <Stack.Screen
+        name="PriceActionScreen"
+        component={PriceActionScreen}
         options={{headerShown: false}}
       />
     </Stack.Navigator>

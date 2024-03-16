@@ -1,11 +1,12 @@
 import React, {useEffect} from 'react';
-import {View, Image, StyleSheet, StatusBar, ImageBackground, Dimensions} from 'react-native';
+import {View, Image, StyleSheet, StatusBar, ImageBackground, Dimensions, Text} from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {useDispatch, useSelector} from 'react-redux';
 import {setInternalToken} from '../../apis/Onboarding/authenticationSlice';
 import {requestUserPermission} from '../../utils/notificationServices';
 import styles from './style';
 import IMAGES from '../../Constants/enums/ImagesEnum';
+import DeviceInfo from 'react-native-device-info';
 
 const {width} = Dimensions.get('window');
 const Splash = ({navigation}) => {

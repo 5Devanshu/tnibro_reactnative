@@ -32,7 +32,7 @@ import {Marquee} from '@animatereactnative/marquee';
 import MarqueeView from 'react-native-marquee-view';
 import AppLayout from '../../Components/AppLayout';
 import DropdownComnComponent from '../../Components/DropdownComponent/DropdownComponent';
-// import UserGuideModal from '../../Components/Modal/UserGuideModal';
+import UserGuideModal from '../../Components/Modal/UserGuideModal';
 import AnnouncementBanner from './AnnouncementBanner';
 import HorizontalButtonGroup from './TableComponent/chip';
 import TableComponent from './TableComponent/TableComponent';
@@ -41,6 +41,7 @@ import styles from './style';
 import {getTokenVerify} from '../../apis/Onboarding/TokenVerifyApi/TokenVerifySlice';
 import BackgroundTimer from 'react-native-background-timer';
 import BackgroundFetch from 'react-native-background-fetch';
+import {getTinymce} from '../../apis/Onboarding/TinymceApi/TinymceSlice';
 // interface Data {
 //   segment?: string;
 //   sector?: string;
@@ -99,6 +100,9 @@ const Dashboard: React.FC<any> = (props: any) => {
   } = dashboardTabData;
   const {isWatchlistSuccess, isWatchlistError} = watchListData;
   const {isTokenVerifySuccess, isTokenVerifyError} = TokenVerifyData;
+  const TinymceData = useSelector((state: any) => state.TinymceSlice);
+  const {isTinymceSuccess, isTinymceFail, isLoading} = TinymceData;
+
   const {height} = Dimensions.get('window');
   // const [data, setData] = useState<Data>({
   //   segment: 'cash',
@@ -107,18 +111,37 @@ const Dashboard: React.FC<any> = (props: any) => {
   // });
   const [TableData, setTableData] = React.useState<any[]>([]);
   const [playing, setPlaying] = useState(true);
+  const [tinymcedata, setTinymceData] = React.useState([]);
+
+  const getTinymceData = async () => {
+    dispatch(getTinymce({screen_name: 'dashboard'}));
+  };
+  React.useEffect(() => {
+    if (isFocused) getTinymceData();
+  }, [isFocused]);
+
   useEffect(() => {
-    setModalVisible(true); // open userguide modal
-  }, []);
-  const onStateChange = useCallback(state => {
-    if (state === 'ended') {
-      setPlaying(false);
-      setModalVisible(false);
+    if (isTinymceSuccess) {
+      setTinymceData(isTinymceSuccess?.response);
     }
-  }, []);
+  }, [isTinymceSuccess]);
+  useEffect(() => {
+    if (isTinymceSuccess) {
+      const timer = setTimeout(() => {
+        setModalVisible(true);
+      }, 7000); // 5000 milliseconds = 5 seconds
+      return () => clearTimeout(timer); // Cleanup function to clear the timer
+    }
+  }, [isTinymceSuccess]);
+  // const onStateChange = useCallback(state => {
+  //   if (state === 'ended') {
+  //     setPlaying(false);
+  //     setModalVisible(false);
+  //   }
+  // }, []);
 
   const userGuidCloseModal = () => {
-    setPlaying(false);
+    // setPlaying(false);
     setModalVisible(false);
   };
   useEffect(() => {
@@ -133,13 +156,13 @@ const Dashboard: React.FC<any> = (props: any) => {
       'Welcome',
       `TRADING IS NOT GAMBLING BUT AN EDUCATION. It's our decisions that are responsible for profits and losses. We are committed to providing the best available data to all members of the trading community so that they can make more accurate decisions and achieve higher profits.
 
-      Red Alert:
-      Profit booking and exiting are crucial, and this is where traders often make mistakes. Therefore, we have introduced the Red Alert, which you can set to indicate when the data suggests a downtrend may begin. This will always help you make decisions with lower risk.
+Red Alert:
+Profit booking and exiting are crucial, and this is where traders often make mistakes. Therefore, we have introduced the Red Alert, which you can set to indicate when the data suggests a downtrend may begin. This will always help you make decisions with lower risk.
       
-      Green Signal:
-      Bottom buying is also essential because entering early always carries the lowest risk. To assist with this, we have introduced the Green Signal Alert, which you can set.
+Green Signal:
+Bottom buying is also essential because entering early always carries the lowest risk. To assist with this, we have introduced the Green Signal Alert, which you can set.
       
-      Create a watchlist and set Green Signal and Red Alert. Trade only in stocks of good companies.
+Create a watchlist and set Green Signal and Red Alert. Trade only in stocks of good companies.
       For any suggestions for improvement, please reach out to us on our Instagram channel.`,
       [{text: 'OK', onPress: () => console.log('Popup Closed')}],
       {cancelable: false},
@@ -188,13 +211,17 @@ const Dashboard: React.FC<any> = (props: any) => {
   const handleNewListing = () => {
     props?.navigation.navigate('NewListingScreen');
   };
+  const handlePriceAction = () => {
+    props?.navigation.navigate('PriceActionScreen');
+  };
 
   const Taabs: Tab[] = [
     // {}
     // {text: 'Options', onPress: handleButton3Press}, //
-    // {text: 'Top Gainer', onPress: handleButton1Press},
-    // {text: 'Top savers', onPress: handleButton2Press},
+    {text: 'Top Gainer', onPress: handleButton1Press},
+    {text: 'Top savers', onPress: handleButton2Press},
     {text: 'New Listing', onPress: handleNewListing},
+    // {text: 'Price Action', onPress: handlePriceAction},
   ];
   const getDeviceInfo = async () => {
     const UniqueId = await DeviceInfo.getUniqueId();
@@ -703,13 +730,17 @@ const Dashboard: React.FC<any> = (props: any) => {
           )}
         </View>
       </View>
-      {/* <UserGuideModal
+
+      {/* {!isLoading && ( */}
+      <UserGuideModal
         visible={modalVisible}
         onClose={userGuidCloseModal}
-        imageUri="https://stockyaari.com/img/mobile/user-guide.jpg" // Pass your image URI as a prop
-        onStateChange={onStateChange}
-        playing={playing}
-      /> */}
+        // imageUri="https://stockyaari.com/img/mobile/user-guide.jpg" // Pass your image URI as a prop
+        // onStateChange={onStateChange}
+        // playing={playing}
+        text_content={tinymcedata[0]?.screen_content}
+      />
+      {/* )} */}
     </AppLayout>
   );
 };

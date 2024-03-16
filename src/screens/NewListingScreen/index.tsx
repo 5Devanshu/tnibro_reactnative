@@ -11,6 +11,8 @@ import NewListingHeader from '../../Components/Headers/NewListingHeader';
 import NewListingList from '../../Components/FlatList/NewListingList';
 import {getNewListing} from '../../apis/Onboarding/NewListingApi/NewListingSlice';
 import {postSearchDetail} from '../../apis/Onboarding/SearchSlice';
+import UserGuideModal from '../../Components/Modal/UserGuideModal';
+import {getTinymce} from '../../apis/Onboarding/TinymceApi/TinymceSlice';
 
 const NewListingScreen: React.FC = ({navigation}) => {
   const dispatch = useDispatch();
@@ -21,6 +23,13 @@ const NewListingScreen: React.FC = ({navigation}) => {
   const {isnewListedSuccess, isnewListedError, isLoading} = useSelector(
     (state: any) => state.NewListingSlice,
   );
+
+  const TinymceData = useSelector((state: any) => state.TinymceSlice);
+  const {isTinymceSuccess} = TinymceData;
+  const [userGuideModalVisible, setuserGuideModalVisible] = React.useState(false);
+
+  const [tinymcedata, setTinymceData] = React.useState([]);
+  const [isclick, setIsClick] = React.useState(true);
 
   const searchDate = new Date();
   const formattedDate = moment(searchDate).format('YYYY-MM-DDTHH:mm:ss');
@@ -44,6 +53,30 @@ const NewListingScreen: React.FC = ({navigation}) => {
 
   const onPressBack = () => {
     navigation.goBack();
+  };
+
+  const getTinymceData = async () => {
+    dispatch(getTinymce({screen_name: 'new_listing'}));
+  };
+  React.useEffect(() => {
+    if (isFocused) getTinymceData();
+  }, [isFocused]);
+  useEffect(() => {
+    if (isTinymceSuccess) {
+      setTinymceData(isTinymceSuccess?.response);
+    }
+  }, [isTinymceSuccess]);
+  useEffect(() => {
+    if (isTinymceSuccess && isclick) {
+      const timer = setTimeout(() => {
+        setuserGuideModalVisible(true);
+      }, 5000); // 5000 milliseconds = 5 seconds
+      return () => clearTimeout(timer); // Cleanup function to clear the timer
+    }
+  }, [isTinymceSuccess]);
+  const userGuidCloseModal = () => {
+    setuserGuideModalVisible(false);
+    setIsClick(false);
   };
 
   const onSelectStock = item => {
@@ -73,6 +106,11 @@ const NewListingScreen: React.FC = ({navigation}) => {
           )}
         </View>
       </View>
+      <UserGuideModal
+        visible={userGuideModalVisible}
+        onClose={userGuidCloseModal}
+        text_content={tinymcedata[0]?.screen_content}
+      />
     </MainContainer>
   );
 };

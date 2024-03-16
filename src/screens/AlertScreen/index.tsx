@@ -28,6 +28,8 @@ import {CONSTANT_TEXT} from '../../Constants/enums/constantText';
 import styles from './style';
 import MainComponent from '../../Components/MainContainer';
 import {ToastHandler} from '../../utils/utils';
+import UserGuideModal from '../../Components/Modal/UserGuideModal';
+import {getTinymce} from '../../apis/Onboarding/TinymceApi/TinymceSlice';
 
 const AlertScreen = ({navigation}) => {
   const dispatch = useDispatch();
@@ -43,6 +45,12 @@ const AlertScreen = ({navigation}) => {
   const [alertType, setAlertType] = useState<string>();
   const [defaulTimeframe, setDefaulTimeframe] = useState<string>();
   const [offset, setOffset] = useState(1); //use for page
+  const TinymceData = useSelector((state: any) => state.TinymceSlice);
+  const {isTinymceSuccess} = TinymceData;
+  const [userGuideModalVisible, setuserGuideModalVisible] = React.useState(false);
+
+  const [tinymcedata, setTinymceData] = React.useState([]);
+  const [isclick, setIsClick] = React.useState(true);
 
   const getAlertList = async () => {
     //use to show all the Alert listing
@@ -65,6 +73,30 @@ const AlertScreen = ({navigation}) => {
     }
   }, [isTotalAlertSuccess, isTotalAlertError]);
 
+  const getTinymceData = async () => {
+    dispatch(getTinymce({screen_name: 'alert'}));
+  };
+  React.useEffect(() => {
+    if (isFocused) getTinymceData();
+  }, [isFocused]);
+  useEffect(() => {
+    if (isTinymceSuccess) {
+      setTinymceData(isTinymceSuccess?.response);
+    }
+  }, [isTinymceSuccess]);
+  useEffect(() => {
+    if (isTinymceSuccess && isclick) {
+      const timer = setTimeout(() => {
+        setuserGuideModalVisible(true);
+      }, 5000); // 5000 milliseconds = 5 seconds
+      return () => clearTimeout(timer); // Cleanup function to clear the timer
+    }
+  }, [isTinymceSuccess]);
+  const userGuidCloseModal = () => {
+    setuserGuideModalVisible(false);
+    setIsClick(false);
+  };
+  
   // const onRefresh = useCallback(() => {
   //   ///onrefresh show the updated aler
   //   setRefreshing(true);
@@ -306,6 +338,11 @@ const AlertScreen = ({navigation}) => {
           setAlertData={setAlertData}
         />
       </SafeAreaView>
+      <UserGuideModal
+        visible={userGuideModalVisible}
+        onClose={userGuidCloseModal}
+        text_content={tinymcedata[0]?.screen_content}
+      />
     </MainComponent>
   );
 };

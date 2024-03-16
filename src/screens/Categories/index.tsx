@@ -1,9 +1,13 @@
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {View, StyleSheet} from 'react-native';
-import { scaleHeight } from '../../Constants/enums';
+import {scaleHeight} from '../../Constants/enums';
 import MainContainer from '../../Components/MainContainer';
 import SearchInputWithBackBtn from './SearchInputWithBackBtn';
 import SearchSectorList from '../../Components/FlatList/SearchSectorList';
+import UserGuideModal from '../../Components/Modal/UserGuideModal';
+import {getTinymce} from '../../apis/Onboarding/TinymceApi/TinymceSlice';
+import {useDispatch, useSelector} from 'react-redux';
+import {useIsFocused} from '@react-navigation/native';
 
 type DataType = {index: string; label: string; value: string};
 
@@ -65,6 +69,14 @@ const CategoriesScreen: React.FC = ({navigation, route}) => {
   const [data, setData] = React.useState<DataType[]>(initialData);
   const [searchText, setSearchText] = React.useState<string>('');
   const [ascendingOrder, setAscendingOrder] = React.useState<boolean>(true);
+  const TinymceData = useSelector((state: any) => state.TinymceSlice);
+  const {isTinymceSuccess} = TinymceData;
+  const [userGuideModalVisible, setuserGuideModalVisible] = React.useState(false);
+
+  const [tinymcedata, setTinymceData] = React.useState([]);
+  const [isclick, setIsClick] = React.useState(true);
+  const dispatch = useDispatch();
+  const isFocused = useIsFocused();
 
   const handleSort = () => {
     const sorted = [...data].sort((a, b) =>
@@ -91,6 +103,30 @@ const CategoriesScreen: React.FC = ({navigation, route}) => {
   const onSectorSelected = item => {
     navigation.navigate('SectorStocksScreen', {Sector: item});
   };
+  
+  const getTinymceData = async () => {
+    dispatch(getTinymce({screen_name: 'categories'}));
+  };
+  React.useEffect(() => {
+    if (isFocused) getTinymceData();
+  }, [isFocused]);
+  useEffect(() => {
+    if (isTinymceSuccess) {
+      setTinymceData(isTinymceSuccess?.response);
+    }
+  }, [isTinymceSuccess]);
+  useEffect(() => {
+    if (isTinymceSuccess && isclick) {
+      const timer = setTimeout(() => {
+        setuserGuideModalVisible(true);
+      }, 5000); // 5000 milliseconds = 5 seconds
+      return () => clearTimeout(timer); // Cleanup function to clear the timer
+    }
+  }, [isTinymceSuccess]);
+  const userGuidCloseModal = () => {
+    setuserGuideModalVisible(false);
+    setIsClick(false);
+  };
 
   return (
     <MainContainer bgColor="#DFFFE8">
@@ -102,7 +138,7 @@ const CategoriesScreen: React.FC = ({navigation, route}) => {
           onPressBackArrow={onPressBack}
           onSortPress={handleSort}
           ascendingOrder={ascendingOrder} // Pass the sorting order to the component
-        /> 
+        />
         {/* {loading ? (
           <View style={styles.ActivityIndicator}>
             <ActivityIndicator size="large" />
@@ -110,6 +146,11 @@ const CategoriesScreen: React.FC = ({navigation, route}) => {
         ) : ( */}
         <SearchSectorList data={data} onSectorSelected={onSectorSelected} />
       </View>
+      <UserGuideModal
+        visible={userGuideModalVisible}
+        onClose={userGuidCloseModal}
+        text_content={tinymcedata[0]?.screen_content}
+      />
     </MainContainer>
   );
 };

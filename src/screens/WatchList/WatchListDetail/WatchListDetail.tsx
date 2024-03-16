@@ -21,6 +21,8 @@ import {COLORS} from '../../../Constants/enums/colorsEnum';
 import Toast from 'react-native-toast-message';
 import MainComponent from '../../../Components/MainContainer';
 import {ToastHandler} from '../../../utils/utils';
+import UserGuideModal from '../../../Components/Modal/UserGuideModal';
+import {getTinymce} from '../../../apis/Onboarding/TinymceApi/TinymceSlice';
 
 interface WatchListProps {
   navigation: any;
@@ -54,6 +56,12 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
   const [alertName, setAlertName] = useState<string>('');
   const [alerStatus, setAlertStatus] = useState({Buy_Alert: null, Sell_Alert: null});
   const [watchlistdetail, setWatchListDetail] = useState({Name: '', Desc: ''});
+  const TinymceData = useSelector((state: any) => state.TinymceSlice);
+  const {isTinymceSuccess} = TinymceData;
+  const [userGuideModalVisible, setuserGuideModalVisible] = React.useState(false);
+
+  const [tinymcedata, setTinymceData] = React.useState([]);
+  const [isclick, setIsClick] = React.useState(true);
 
   const isFocused = useIsFocused();
   React.useEffect(() => {
@@ -117,6 +125,31 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
       dispatch(getWatchlist({userid: userid}));
     }
   };
+
+  const getTinymceData = async () => {
+    dispatch(getTinymce({screen_name: 'watchlist'}));
+  };
+  React.useEffect(() => {
+    if (isFocused) getTinymceData();
+  }, [isFocused]);
+  useEffect(() => {
+    if (isTinymceSuccess) {
+      setTinymceData(isTinymceSuccess?.response);
+    }
+  }, [isTinymceSuccess]);
+  useEffect(() => {
+    if (isTinymceSuccess && isclick) {
+      const timer = setTimeout(() => {
+        setuserGuideModalVisible(true);
+      }, 5000); // 5000 milliseconds = 5 seconds
+      return () => clearTimeout(timer); // Cleanup function to clear the timer
+    }
+  }, [isTinymceSuccess]);
+  const userGuidCloseModal = () => {
+    setuserGuideModalVisible(false);
+    setIsClick(false);
+  };
+
   useEffect(() => {
     //when we add a new watch list then this code will exexute to show the updated list
     if (isaddWatchlistSuccess) {
@@ -412,6 +445,11 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
           alerStatus={alerStatus}
         />
       </View>
+      <UserGuideModal
+        visible={userGuideModalVisible}
+        onClose={userGuidCloseModal}
+        text_content={tinymcedata[0]?.screen_content}
+      />
     </MainComponent>
   );
 };

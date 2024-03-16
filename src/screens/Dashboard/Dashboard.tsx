@@ -112,7 +112,7 @@ const Dashboard: React.FC<any> = (props: any) => {
   const [TableData, setTableData] = React.useState<any[]>([]);
   const [playing, setPlaying] = useState(true);
   const [tinymcedata, setTinymceData] = React.useState([]);
-
+  const [isclick, setIsClick] = React.useState(true);
   const getTinymceData = async () => {
     dispatch(getTinymce({screen_name: 'dashboard'}));
   };
@@ -126,7 +126,7 @@ const Dashboard: React.FC<any> = (props: any) => {
     }
   }, [isTinymceSuccess]);
   useEffect(() => {
-    if (isTinymceSuccess) {
+    if (isTinymceSuccess && isclick) {
       const timer = setTimeout(() => {
         setModalVisible(true);
       }, 7000); // 5000 milliseconds = 5 seconds
@@ -143,6 +143,7 @@ const Dashboard: React.FC<any> = (props: any) => {
   const userGuidCloseModal = () => {
     // setPlaying(false);
     setModalVisible(false);
+    setIsClick(false);
   };
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -218,8 +219,8 @@ Create a watchlist and set Green Signal and Red Alert. Trade only in stocks of g
   const Taabs: Tab[] = [
     // {}
     // {text: 'Options', onPress: handleButton3Press}, //
-    {text: 'Top Gainer', onPress: handleButton1Press},
-    {text: 'Top savers', onPress: handleButton2Press},
+    // {text: 'Top Gainer', onPress: handleButton1Press},
+    // {text: 'Top savers', onPress: handleButton2Press},
     {text: 'New Listing', onPress: handleNewListing},
     // {text: 'Price Action', onPress: handlePriceAction},
   ];

@@ -18,7 +18,7 @@ import moment from 'moment';
 import {Image} from 'react-native';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import {CONSTANT_TEXT} from '../../Constants/enums/constantText';
-import {scaleHeight} from '../../Constants/enums';
+import {scaleHeight, scaleWidth} from '../../Constants/enums';
 import UserGuideModal from '../../Components/Modal/UserGuideModal';
 import {getTinymce} from '../../apis/Onboarding/TinymceApi/TinymceSlice';
 
@@ -29,7 +29,7 @@ const GainerLooserScreen = ({route, navigation}) => {
   const gainerdata = useSelector((state: any) => state.gainerdata);
   const {isGainerDataSuccess, isloader} = gainerdata;
   const TinymceData = useSelector((state: any) => state.TinymceSlice);
-  const {isTinymceSuccess, isTinymceFail, isLoading} = TinymceData;
+  const {isTinymceSuccess} = TinymceData;
 
   const [istableData, setTableData] = useState<any>([]);
 
@@ -37,6 +37,7 @@ const GainerLooserScreen = ({route, navigation}) => {
   const [widthArr] = useState([100, 100, 100, 100]);
   const [modalVisible, setModalVisible] = React.useState(false);
   const [tinymcedata, setTinymceData] = React.useState([]);
+  const [isclick, setIsClick] = React.useState(true);
 
   // console.log('isGainerDataSuccess', isGainerDataSuccess);
 
@@ -48,16 +49,15 @@ const GainerLooserScreen = ({route, navigation}) => {
     };
     dispatch(getGainerData(parampayload));
   };
-  useEffect(() => {
-    /// api hit functon call
-    if (isFocused) getTableData();
-  }, [isFocused]);
   // React.useEffect(() => {
   //   ///store the api hit data
   //   if (isGainerDataSuccess) {
   //     setTableData(isGainerDataSuccess?.response);
   //   }
   // }, [isGainerDataSuccess]);
+  useEffect(() => {
+    if (isFocused) getTableData();
+  }, [isFocused]);
   const getTinymceData = async () => {
     dispatch(getTinymce({screen_name: category}));
   };
@@ -70,7 +70,7 @@ const GainerLooserScreen = ({route, navigation}) => {
     }
   }, [isTinymceSuccess]);
   useEffect(() => {
-    if (isTinymceSuccess) {
+    if (isTinymceSuccess && isclick) {
       const timer = setTimeout(() => {
         setModalVisible(true);
       }, 5000); // 5000 milliseconds = 5 seconds
@@ -79,6 +79,7 @@ const GainerLooserScreen = ({route, navigation}) => {
   }, [isTinymceSuccess]);
   const userGuidCloseModal = () => {
     setModalVisible(false);
+    setIsClick(false);
   };
 
   function formatDate(date: string): string {
@@ -117,8 +118,10 @@ const GainerLooserScreen = ({route, navigation}) => {
 
   return (
     <SafeAreaView style={styles.container}>
-      <TouchableOpacity onPress={() => navigation.goBack()}  style={{marginHorizontal: 30}}>
-        <Image source={IMAGES.Back_Icon} style={{height: 30, width: 30}} />
+      <TouchableOpacity
+        onPress={() => navigation.goBack()}
+        style={{marginHorizontal: scaleWidth(30)}}>
+        <Image source={IMAGES.Back_Icon} style={{height: scaleHeight(30), width: scaleWidth(30)}} />
       </TouchableOpacity>
       {isloader ? (
         <View style={styles.loaderContainer}>

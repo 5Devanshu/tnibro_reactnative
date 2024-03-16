@@ -7,8 +7,10 @@ import {normalizeFont, scaleHeight, scaleWidth} from '../../Constants/enums/Dime
 import {useDispatch, useSelector} from 'react-redux';
 import {useIsFocused} from '@react-navigation/native';
 import {getOptions} from '../../apis/Onboarding/OptionsSlice';
-import { ActivityIndicator } from 'react-native';
-import { CONSTANT_TEXT } from '../../Constants/enums/constantText';
+import {ActivityIndicator} from 'react-native';
+import {CONSTANT_TEXT} from '../../Constants/enums/constantText';
+import UserGuideModal from '../../Components/Modal/UserGuideModal';
+import {getTinymce} from '../../apis/Onboarding/TinymceApi/TinymceSlice';
 
 const OptionScreen = ({navigation}) => {
   const dispatch = useDispatch();
@@ -19,6 +21,13 @@ const OptionScreen = ({navigation}) => {
 
   const [optionData, setOptionData] = useState([]);
   const [selectButton, setSelectButtton] = useState('all');
+
+  const TinymceData = useSelector((state: any) => state.TinymceSlice);
+  const {isTinymceSuccess} = TinymceData;
+  const [userGuideModalVisible, setuserGuideModalVisible] = React.useState(false);
+
+  const [tinymcedata, setTinymceData] = React.useState([]);
+  const [isclick, setIsClick] = React.useState(true);
 
   // console.log('isOptionSuccess', isOptionSuccess);
 
@@ -60,6 +69,29 @@ const OptionScreen = ({navigation}) => {
     setOptionData(newoptionData);
     setSelectButtton(call_value);
   };
+  const getTinymceData = async () => {
+    dispatch(getTinymce({screen_name: 'options'}));
+  };
+  React.useEffect(() => {
+    if (isFocused) getTinymceData();
+  }, [isFocused]);
+  useEffect(() => {
+    if (isTinymceSuccess) {
+      setTinymceData(isTinymceSuccess?.response);
+    }
+  }, [isTinymceSuccess]);
+  useEffect(() => {
+    if (isTinymceSuccess && isclick) {
+      const timer = setTimeout(() => {
+        setuserGuideModalVisible(true);
+      }, 5000); // 5000 milliseconds = 5 seconds
+      return () => clearTimeout(timer); // Cleanup function to clear the timer
+    }
+  }, [isTinymceSuccess]);
+  const userGuidCloseModal = () => {
+    setuserGuideModalVisible(false);
+    setIsClick(false);
+  };
 
   const Header = () => {
     return (
@@ -69,7 +101,8 @@ const OptionScreen = ({navigation}) => {
             <Image source={IMAGES.Back_Icon} style={{height: 30, width: 30}} />
           </TouchableOpacity>
         </View>
-        <Text allowFontScaling={false}
+        <Text
+          allowFontScaling={false}
           style={{
             color: COLORS.Black,
             fontWeight: '600',
@@ -86,10 +119,11 @@ const OptionScreen = ({navigation}) => {
               paddingHorizontal: scaleWidth(15),
             }}
             onPress={() => handleFilter('calls')}>
-            <Text allowFontScaling={false}
+            <Text
+              allowFontScaling={false}
               style={{
                 color: selectButton === 'calls' ? COLORS.PrimaryWhite : COLORS.Black,
-                fontSize: 15,
+                fontSize: normalizeFont(15),
               }}>
               Call
             </Text>
@@ -105,7 +139,8 @@ const OptionScreen = ({navigation}) => {
             onPress={() => {
               handleFilter('puts');
             }}>
-            <Text allowFontScaling={false}
+            <Text
+              allowFontScaling={false}
               style={{
                 color: selectButton === 'puts' ? COLORS.PrimaryWhite : COLORS.Black,
                 fontSize: 15,
@@ -120,12 +155,13 @@ const OptionScreen = ({navigation}) => {
               paddingVertical: scaleHeight(9),
               paddingHorizontal: scaleWidth(15),
               marginLeft: 10,
-            }}  
+            }}
             onPress={() => handleFilter('all')}>
-            <Text allowFontScaling={false}
+            <Text
+              allowFontScaling={false}
               style={{
                 color: selectButton === 'all' ? COLORS.PrimaryWhite : COLORS.Black,
-                fontSize: 15,
+                fontSize: normalizeFont(15),
               }}>
               All
             </Text>
@@ -162,7 +198,8 @@ const OptionScreen = ({navigation}) => {
               source={item?.options === 'Buy Calls' ? IMAGES.EllipseGreen : IMAGES.EllipseRed}
               style={{height: 8, width: 8, marginHorizontal: 5}}
             />
-            <Text allowFontScaling={false}
+            <Text
+              allowFontScaling={false}
               style={{
                 fontSize: normalizeFont(18),
                 color: COLORS.Black,
@@ -171,12 +208,13 @@ const OptionScreen = ({navigation}) => {
               Symbol
             </Text>
           </View>
-          <Text allowFontScaling={false}
+          <Text
+            allowFontScaling={false}
             style={{
               fontSize: normalizeFont(14),
               color: COLORS.Black,
               lineHeight: 20,
-              marginHorizontal: 19,
+              marginHorizontal: scaleWidth(19),
             }}>
             {item?.symbol}
           </Text>
@@ -194,7 +232,8 @@ const OptionScreen = ({navigation}) => {
               paddingHorizontal: scaleWidth(8),
               paddingVertical: scaleHeight(14),
             }}>
-            <Text allowFontScaling={false}
+            <Text
+              allowFontScaling={false}
               style={{
                 color: COLORS.Black,
                 fontSize: normalizeFont(11),
@@ -212,8 +251,13 @@ const OptionScreen = ({navigation}) => {
               borderColor: item?.options === 'Buy Calls' ? COLORS.PrimaryGreen : '#F5594E',
               marginRight: 15,
             }}>
-            <Text allowFontScaling={false} style={{color: COLORS.Black, fontSize: 7, lineHeight: 10}}>Recommendation</Text>
-            <Text allowFontScaling={false}
+            <Text
+              allowFontScaling={false}
+              style={{color: COLORS.Black, fontSize: 7, lineHeight: 10}}>
+              Recommendation
+            </Text>
+            <Text
+              allowFontScaling={false}
               style={{
                 color: COLORS.Black,
                 fontSize: normalizeFont(11),
@@ -243,6 +287,11 @@ const OptionScreen = ({navigation}) => {
           keyExtractor={item => item.id}
         />
       )}
+      <UserGuideModal
+        visible={userGuideModalVisible}
+        onClose={userGuidCloseModal}
+        text_content={tinymcedata[0]?.screen_content}
+      />
     </SafeAreaView>
   );
 };

@@ -123,6 +123,7 @@ export default function Home() {
       <Drawer.Screen name="WatchList" component={CreateWatchListScreen} />
       <Drawer.Screen name="Sectors / Categories" component={CategoriesScreen} />
       <Drawer.Screen name="Refer Your Friend" component={ReferScreen} />
+      {/* <Drawer.Screen name="SubscriptionScreen" component={SubscriptionScreen} /> */}
       <Drawer.Screen name="Help" component={HelpScreen} />
     </Drawer.Navigator>
   );

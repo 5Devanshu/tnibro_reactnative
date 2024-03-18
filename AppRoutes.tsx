@@ -37,6 +37,9 @@ import PlanDetainScreen from './src/screens/SubscriptionScreen/PlanDetail/PlanDe
 import Toast from 'react-native-toast-message';
 import NetInfo from '@react-native-community/netinfo';
 import PriceActionScreen from './src/screens/PriceAction';
+import WebViewPage from './src/screens/WebViewPage';
+import {ROUTE_NAME} from './src/Constants/enums';
+
 const Stack = createNativeStackNavigator();
 // const AuthStack = createNativeStackNavigator();
 
@@ -253,6 +256,7 @@ export default function Routes() {
         component={PriceActionScreen}
         options={{headerShown: false}}
       />
+      <Stack.Screen name={ROUTE_NAME.WEB_VIEW_PAGE} component={WebViewPage} />
     </Stack.Navigator>
   );
 }

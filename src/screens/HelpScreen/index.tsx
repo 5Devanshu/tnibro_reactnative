@@ -8,6 +8,8 @@ import MainComponent from '../../Components/MainContainer';
 import {useDispatch, useSelector} from 'react-redux';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {AccountDelete} from '../../apis/Onboarding/DeactivateSlice';
+import {ROUTE_NAME, normalizeFont} from '../../Constants/enums';
+import {WebPagesUrl} from '../../Constants/WebPageUrl';
 
 interface HomeScreenProps {
   navigation: any;
@@ -176,6 +178,24 @@ e. Note that deactivating your account will result in the loss of access to Stoc
             data, algorithms, and other relevant factors to generate Green signal and Red alert, but
             it cannot predict future market movements with certainty.
           </Text>
+          <View style={styles.Termandcondition}>
+            <TouchableOpacity
+              onPress={() => {
+                navigation.navigate(ROUTE_NAME.WEB_VIEW_PAGE, {
+                  uri: `${WebPagesUrl.TERMS_OF_USE}`,
+                });
+              }}>
+              <Text style={{fontSize: normalizeFont(14)}}>Terms & Conditions</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              onPress={() => {
+                navigation.navigate(ROUTE_NAME.WEB_VIEW_PAGE, {
+                  uri: `${WebPagesUrl.PRIVACY_POLICY}`,
+                });
+              }}>
+              <Text style={{fontSize: normalizeFont(14)}}>Privacy policy</Text>
+            </TouchableOpacity>
+          </View>
         </View>
         {visibleModal ? (
           <DeactivateModal

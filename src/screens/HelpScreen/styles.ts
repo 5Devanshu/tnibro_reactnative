@@ -93,7 +93,7 @@ const styles = StyleSheet.create({
   },
   DisclaimerView: {
     marginHorizontal: scaleWidth(30),
-    marginBottom: Platform.OS === 'ios' ? scaleHeight(10) : scaleHeight(50),
+    marginBottom: Platform.OS === 'ios' ? scaleHeight(20) : scaleHeight(50),
   },
   disclaimerText: {
     fontWeight: 'bold',
@@ -107,5 +107,11 @@ const styles = StyleSheet.create({
     fontSize: normalizeFont(14),
     textAlign: 'auto',
   },
+  Termandcondition:{
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginTop: scaleHeight(10),
+    marginHorizontal: scaleWidth(10),
+  }
 });
 export default styles;

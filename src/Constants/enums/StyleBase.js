@@ -15,10 +15,10 @@ export const isIPhoneX = () =>
       (width === XSMAX_WIDTH && height === XSMAX_HEIGHT)
     : false;
 
-export const StyleBase = StyleSheet.create({
+export const styleBase = StyleSheet.create({
   mainContainer: {
     flex: 1,
-    backgroundColor: COLORS.White,
+    backgroundColor: COLORS.white,
   },
   flex1: {
     flex: 1,

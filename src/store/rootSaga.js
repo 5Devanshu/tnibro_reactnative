@@ -5,6 +5,7 @@ import newListingSaga from '../apis/Onboarding/NewListingApi/NewListingSaga';
 import TokenVerifySaga from '../apis/Onboarding/TokenVerifyApi/TokenVerifySaga';
 import TinymceSaga from '../apis/Onboarding/TinymceApi/TinymceSaga';
 import PriceActionSaga from '../apis/Onboarding/PriceActionApi/PriceActionSaga';
+import CreateSubscriptionSaga from '../apis/Onboarding/PaymentApi/CreateSubscSaga';
 
 export default function* rootSaga() {
   yield all([
@@ -14,5 +15,6 @@ export default function* rootSaga() {
     TokenVerifySaga(),
     TinymceSaga(),
     PriceActionSaga(),
+    CreateSubscriptionSaga(),
   ]);
 }

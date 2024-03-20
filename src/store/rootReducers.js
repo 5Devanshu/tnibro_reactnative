@@ -18,6 +18,8 @@ import NewListingSlice from '../apis/Onboarding/NewListingApi/NewListingSlice';
 import TokenVerifySlice from '../apis/Onboarding/TokenVerifyApi/TokenVerifySlice';
 import TinymceSlice from '../apis/Onboarding/TinymceApi/TinymceSlice';
 import PriceActionSlice from '../apis/Onboarding/PriceActionApi/PriceActionSlice';
+import CreateSubscSlice from '../apis/Onboarding/PaymentApi/CreateSubscSlice';
+
 ///Slice
 export const rootReducer = {
   authentication,
@@ -40,6 +42,7 @@ export const rootReducer = {
   TokenVerifySlice,
   TinymceSlice,
   PriceActionSlice,
+  CreateSubscSlice,
 };
 
 export type RootState = ReturnType<typeof rootReducer>;

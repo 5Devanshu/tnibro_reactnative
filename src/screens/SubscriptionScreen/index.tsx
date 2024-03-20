@@ -1,4 +1,4 @@
-import React, {FC, useState} from 'react';
+import React, {FC, useEffect, useState} from 'react';
 import {
   View,
   Text,
@@ -21,6 +21,9 @@ import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import CommonButton from '../../Components/Button/CommonButton';
 import LinearGradient from 'react-native-linear-gradient';
 import {navigation} from '../../Navigation/NavigationService';
+import {useDispatch, useSelector} from 'react-redux';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import {getSubscriptionPlan} from '../../apis/Onboarding/PaymentApi/CreateSubscSlice';
 
 interface SubscriptionScreenProps {
   //   navigation: any;
@@ -33,6 +36,8 @@ const data = [
 ];
 const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
   const insets = useSafeAreaInsets();
+  const dispatch = useDispatch();
+  
   const [selectPlan, setSelectPlan] = useState('plan_1');
 
   const renderItem = ({item}) => (
@@ -47,9 +52,18 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
     setSelectPlan(item);
   };
   const onPressNext = () => {
-    console.log('Presed');
     navigation('PlanDetainScreen');
   };
+  useEffect(() => {
+    const GetSubsPlan = async () => {
+      let userid = await AsyncStorage.getItem('userId');
+      if (userid) {
+        dispatch(getSubscriptionPlan({userid: userid}));
+      }
+    };
+    GetSubsPlan();
+  }, []);
+
   return (
     <MainContainer>
       <BackWithoutSafeArea />

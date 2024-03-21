@@ -25,9 +25,7 @@ import styles from './style';
 import {
   stockTable,
   candlestick_patterns_arr,
-  operatorsArray,
   formatDate,
-  Suggestiondata,
   formatDate_InNumber,
 } from '../../../screens/Dashboard/TableComponent/utils';
 import {setSelectedFilters} from '../../../apis/Onboarding/selectedFiltersSlice';
@@ -44,7 +42,6 @@ interface PriceActionTableProps {
   tableStocksData: any;
   setTableStockeData: any;
   noDataFound: boolean;
-  selectData: SelectData;
 }
 interface SelectData {
   recommend_type: string;
@@ -57,9 +54,9 @@ interface SuggestionData {
   link: string;
 }
 export const tableHeaders = [
-  'recommended',
-  'recommended',
-  'recommended',
+  'price_action',
+  'price_action',
+  'price_action',
   'close',
   'pChange',
   'pvolumeChange',
@@ -81,7 +78,6 @@ const PriceActionTable: React.FC<PriceActionTableProps> = ({
   tableStocksData,
   setTableStockeData,
   noDataFound,
-  selectData,
 }) => {
   // export default function PriceActionTable() {
   const leftRef = useRef<ScrollView>(null);
@@ -125,7 +121,7 @@ const PriceActionTable: React.FC<PriceActionTableProps> = ({
   const isFocused = useIsFocused(); // Get the focused state
   const watchListData = useSelector((state: any) => state.totalWatchlist);
   const {isWatchlistSuccess} = watchListData;
-
+  
   ///// for filter all dropdown data state
   useEffect(() => {
     const fetchSelectedFilters = async () => {
@@ -221,9 +217,9 @@ const PriceActionTable: React.FC<PriceActionTableProps> = ({
     try {
       setActivePage(1);
       const headers = [
-        'recommended',
-        'recommended',
-        'recommended',
+        'price_action',
+        'price_action',
+        'price_action',
         'close',
         'pChange',
         'pvolumeChange',
@@ -252,13 +248,13 @@ const PriceActionTable: React.FC<PriceActionTableProps> = ({
         let testArr = [];
         for (let j = 0; j < headers.length; j++) {
           if (j === 0) {
-            if (isdashboardScreenerSuccess[i].recommended.buyprice) {
+            if (isdashboardScreenerSuccess[i].price_action?.buyprice) {
               testArr.push(isdashboardScreenerSuccess[i][headers[j]].date);
             } else {
               testArr.push('--');
             }
           } else if (j === 1) {
-            if (isdashboardScreenerSuccess[i].recommended.sellprice) {
+            if (isdashboardScreenerSuccess[i].price_action?.sellprice) {
               testArr.push(isdashboardScreenerSuccess[i][headers[j]].date);
             } else {
               testArr.push('--');
@@ -328,8 +324,8 @@ const PriceActionTable: React.FC<PriceActionTableProps> = ({
       let temp = [...screenerData];
       if (direction === 'asc') {
         temp.sort((a, b) => {
-          let date1 = new Date(a.recommended?.date);
-          let date2 = new Date(b.recommended?.date);
+          let date1 = new Date(a.price_action?.date);
+          let date2 = new Date(b.price_action?.date);
           if (date1 < date2) {
             return -1;
           } else if (date1 > date2) {
@@ -340,8 +336,8 @@ const PriceActionTable: React.FC<PriceActionTableProps> = ({
         });
       } else {
         temp.sort((a, b) => {
-          let date1 = new Date(a.recommended?.date);
-          let date2 = new Date(b.recommended?.date);
+          let date1 = new Date(a.price_action?.date);
+          let date2 = new Date(b.price_action?.date);
           if (date1 < date2) {
             return 1;
           } else if (date1 > date2) {
@@ -354,11 +350,11 @@ const PriceActionTable: React.FC<PriceActionTableProps> = ({
       setTableStockeData(temp);
     } else if (column === 'buy_date') {
       let temp = [...screenerData];
-      const buypricesArray = temp.filter(item => item.recommended?.buyprice);
+      const buypricesArray = temp.filter(item => item.price_action?.buyprice);
       if (direction === 'asc') {
         buypricesArray.sort((a, b) => {
-          let date1 = new Date(a.recommended?.date);
-          let date2 = new Date(b.recommended?.date);
+          let date1 = new Date(a.price_action?.date);
+          let date2 = new Date(b.price_action?.date);
           if (date1 < date2) {
             return -1;
           } else if (date1 > date2) {
@@ -369,8 +365,8 @@ const PriceActionTable: React.FC<PriceActionTableProps> = ({
         });
       } else {
         buypricesArray.sort((a, b) => {
-          let date1 = new Date(a.recommended?.date);
-          let date2 = new Date(b.recommended?.date);
+          let date1 = new Date(a.price_action?.date);
+          let date2 = new Date(b.price_action?.date);
           if (date1 < date2) {
             return 1;
           } else if (date1 > date2) {
@@ -383,11 +379,11 @@ const PriceActionTable: React.FC<PriceActionTableProps> = ({
       setTableStockeData(buypricesArray);
     } else if (column === 'sell_date') {
       let temp = [...screenerData];
-      const sellpricesArray = temp.filter(item => item.recommended?.sellprice);
+      const sellpricesArray = temp.filter(item => item.price_action?.sellprice);
       if (direction === 'asc') {
         sellpricesArray.sort((a, b) => {
-          let date1 = new Date(a.recommended?.date);
-          let date2 = new Date(b.recommended?.date);
+          let date1 = new Date(a.price_action?.date);
+          let date2 = new Date(b.price_action?.date);
           if (date1 < date2) {
             return -1;
           } else if (date1 > date2) {
@@ -398,8 +394,8 @@ const PriceActionTable: React.FC<PriceActionTableProps> = ({
         });
       } else {
         sellpricesArray.sort((a, b) => {
-          let date1 = new Date(a.recommended?.date);
-          let date2 = new Date(b.recommended?.date);
+          let date1 = new Date(a.price_action?.date);
+          let date2 = new Date(b.price_action?.date);
           if (date1 < date2) {
             return 1;
           } else if (date1 > date2) {
@@ -414,8 +410,8 @@ const PriceActionTable: React.FC<PriceActionTableProps> = ({
       let temp = [...response];
       if (direction === 'asc') {
         temp.sort(function (a, b) {
-          const num1 = parseFloat(a.recommended?.pct);
-          const num2 = parseFloat(b.recommended?.pct);
+          const num1 = parseFloat(a.price_action?.pct);
+          const num2 = parseFloat(b.price_action?.pct);
           if (num1 < num2) {
             return -1;
           }
@@ -426,8 +422,8 @@ const PriceActionTable: React.FC<PriceActionTableProps> = ({
         });
       } else {
         temp.sort(function (a, b) {
-          const num1 = parseFloat(a.recommended?.pct);
-          const num2 = parseFloat(b.recommended?.pct);
+          const num1 = parseFloat(a.price_action?.pct);
+          const num2 = parseFloat(b.price_action?.pct);
           if (num1 < num2) {
             return 1;
           }
@@ -828,7 +824,7 @@ const PriceActionTable: React.FC<PriceActionTableProps> = ({
       const date_toggle =
         recommendation_filter === 'All'
           ? true
-          : item.recommended?.recommendation === recommendation_filter;
+          : item.price_action?.recommendation === recommendation_filter;
       return (
         (item?.previous_pattern === previous_pattern ||
           !previous_pattern ||
@@ -876,7 +872,7 @@ const PriceActionTable: React.FC<PriceActionTableProps> = ({
     if (rowIndex === 0) {
       return (
         <>
-          {rowData[item]?.buyprice ? (
+          {rowData[item]?.buyprice && (
             <>
               <View
                 style={{
@@ -885,8 +881,7 @@ const PriceActionTable: React.FC<PriceActionTableProps> = ({
                   marginHorizontal: scaleWidth(15),
                 }}>
                 <Text allowFontScaling={false} style={[styles.text, {fontWeight: 'bold'}]}>
-                  Screener Green Signal
-                  {/* <Text style={{color: COLORS.Binance_green}}>{rowData[item]?.recommendation}</Text> */}
+                  Green Signal Price
                 </Text>
                 <Text
                   allowFontScaling={false}
@@ -900,19 +895,8 @@ const PriceActionTable: React.FC<PriceActionTableProps> = ({
                   {rowData[item]?.buyprice || '---'}
                 </Text>
               </View>
-              {selectData?.timeframe === 'latest' && (
-                <View style={styles.recView}>
-                  <Text allowFontScaling={false} style={[styles.text]}>
-                    Stop Loss
-                  </Text>
-                  <Text allowFontScaling={false} style={[styles.text]}>
-                    {rowData[item]?.stoploss}
-                  </Text>
-                </View>
-              )}
               <View style={styles.recView}>
                 <Text allowFontScaling={false} style={[styles.text]}>
-                  {/* Recommended {rowData[item]?.recommendation} Date */}
                   Green Signal Date
                 </Text>
                 <Text style={[styles.text]} allowFontScaling={false}>
@@ -921,13 +905,13 @@ const PriceActionTable: React.FC<PriceActionTableProps> = ({
               </View>
               <View style={styles.recView}>
                 <Text allowFontScaling={false} style={[styles.text]}>
-                  High after Green Signal
+                  Stop Loss
                 </Text>
-                <Text style={[styles.text]} allowFontScaling={false}>
-                  {' '}
-                  {rowData[item]?.high || rowData[item]?.low}
+                <Text allowFontScaling={false} style={[styles.text]}>
+                  {rowData[item]?.stoploss}
                 </Text>
               </View>
+
               <View style={styles.recView}>
                 <Text
                   allowFontScaling={false}
@@ -958,114 +942,15 @@ const PriceActionTable: React.FC<PriceActionTableProps> = ({
                 </View>
               </View>
             </>
-          ) : (
-            <>
-              {rowData[item]?.sellprice ? (
-                <>
-                  <View
-                    style={{
-                      justifyContent: 'space-between',
-                      flexDirection: 'row',
-                      marginHorizontal: scaleWidth(15),
-                    }}>
-                    <Text allowFontScaling={false} style={[styles.text, {fontWeight: 'bold'}]}>
-                      Screener Red Alert
-                      {/* <Text style={{color: COLORS.Binance_red}}>
-                        {rowData[item]?.recommendation}
-                      </Text> */}
-                    </Text>
-                    <Text
-                      allowFontScaling={false}
-                      style={[
-                        styles.text,
-                        {
-                          color: COLORS.Binance_red,
-                          fontWeight: 'bold',
-                        },
-                      ]}>
-                      {rowData[item]?.sellprice || '---'}
-                    </Text>
-                  </View>
-                  <View style={styles.recView}>
-                    <Text allowFontScaling={false} style={[styles.text]}>
-                      {/* Recommended {rowData[item]?.recommendation} Date */}
-                      Red Alert Date
-                    </Text>
-                    <Text style={[styles.text]} allowFontScaling={false}>
-                      {formatDate_InNumber(rowData[item]?.date)}
-                    </Text>
-                  </View>
-                  <View style={styles.recView}>
-                    <Text allowFontScaling={false} style={[styles.text]}>
-                      Low After Red Alert
-                    </Text>
-                    <Text allowFontScaling={false} style={[styles.text]}>
-                      {rowData[item]?.high || rowData[item]?.low}
-                    </Text>
-                  </View>
-                  <View style={styles.recView}>
-                    <Text
-                      allowFontScaling={false}
-                      style={[
-                        styles.text,
-                        {
-                          fontWeight: 'bold',
-                        },
-                      ]}>
-                      Maximum save
-                    </Text>
-                    <View style={{flexDirection: 'row', alignItems: 'center'}}>
-                      <Image
-                        source={
-                          rowData[item]?.color === 'red' ? IMAGES.Down_Arrow : IMAGES.Up_Arrow
-                        }
-                        style={[styles.ArrowIcon, {tintColor: rowData[item]?.color}]}
-                      />
-                      <Text
-                        allowFontScaling={false}
-                        style={[
-                          styles.text,
-                          {
-                            color: COLORS.Binance_green,
-                            fontWeight: 'bold',
-                          },
-                        ]}>
-                        {rowData[item]?.pct}
-                      </Text>
-                    </View>
-                  </View>
-                </>
-              ) : null}
-            </>
           )}
         </>
       );
     } else if (rowIndex === 1) {
       return (
         <>
-          <Text
-            allowFontScaling={false}
-            style={[
-              styles.text,
-              {
-                fontWeight: rowData[item]?.hold === 'true' ? 'bold' : 'normal',
-                color: rowData[item]?.hold === 'true' ? '#1A1A1A' : COLORS.Binance_red,
-              },
-            ]}>
+          {/* <Text>
             {rowData[item]?.hold === 'true' ? 'Hold' : `Don't Buy`}
-          </Text>
-          {rowData[item]?.hold === 'true' && (
-            <Text
-              allowFontScaling={false}
-              style={[
-                styles.text,
-                {
-                  color: COLORS.Black,
-                },
-              ]}>
-              {formatDate(rowData?.timeframe)}
-            </Text>
-          )}
+          </Text> */}
         </>
       );
     } else if (rowIndex === 2) {
@@ -1075,22 +960,6 @@ const PriceActionTable: React.FC<PriceActionTableProps> = ({
           {/* <Text allowFontScaling={false} style={[styles.text, {}]}>
             {rowData[item]?.high || rowData[item]?.low}
           </Text>
-          <View style={{flexDirection: 'row', alignItems: 'center', justifyContent: 'center'}}>
-            <Image
-              source={rowData[item]?.color === 'red' ? IMAGES.Down_Arrow : IMAGES.Up_Arrow}
-              style={[styles.ArrowIcon, {tintColor: rowData[item]?.color}]}
-            />
-            <Text
-              allowFontScaling={false}
-              style={[
-                styles.text,
-                {
-                  color: COLORS.Binance_green,
-                  fontWeight: 'bold',
-                },
-              ]}>
-              {rowData[item]?.pct}
-            </Text>
           </View> */}
         </>
       );
@@ -1453,11 +1322,7 @@ const PriceActionTable: React.FC<PriceActionTableProps> = ({
                             style={[
                               styles.tableHeader,
                               {
-                                width:
-                                  selectData?.recommend_type === 'Sell' ||
-                                  selectData?.timeframe === 'latest'
-                                    ? stockTable.widthArrsell[index]
-                                    : stockTable.widthArr[index],
+                                width: stockTable.widthArrsell[index],
                                 backgroundColor: '#F0F0F0',
                               },
                             ]}>
@@ -1508,11 +1373,7 @@ const PriceActionTable: React.FC<PriceActionTableProps> = ({
                                     style={[
                                       styles.cell,
                                       {
-                                        width:
-                                          selectData?.recommend_type === 'Sell' ||
-                                          selectData?.timeframe === 'latest'
-                                            ? stockTable.widthArrsell[rowIndex]
-                                            : stockTable.widthArr[rowIndex],
+                                        width: stockTable.widthArrsell[rowIndex],
                                         backgroundColor: [0].includes(rowIndex)
                                           ? '#DFFFE8'
                                           : 'transparent',

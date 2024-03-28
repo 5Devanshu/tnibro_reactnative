@@ -1,7 +1,7 @@
 import 'react-native-gesture-handler';
 import React, {useEffect} from 'react';
 import {Provider as ReduxProvider} from 'react-redux';
-import store from './src/store/store';
+import {store} from './src/store/store';
 import Routes from './AppRoutes';
 import OneSignal from 'react-native-onesignal';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -9,12 +9,14 @@ import FlashMessage from 'react-native-flash-message';
 import IMAGES from './src/Constants/enums/ImagesEnum';
 import {Image} from 'react-native';
 import AppNavigator from './src/Navigation/AppNavigator';
-import {scaleWidth} from './src/Constants/enums';
+import {scaleWidth, styleBase} from './src/Constants/enums';
+import {GestureHandlerRootView} from 'react-native-gesture-handler';
+import NoInternetModal from './src/Components/Modal/NoInternetModal';
 
 export default function App() {
   
-  const [initialRouteName, setInitialRouteName] = React.useState<string | null>(null);
-  
+  const [initialRouteName, setInitialRouteName] = React.useState<string | undefined>();
+
   useEffect(() => {
     // OneSignal Initialization
     OneSignal.setAppId('3a7e2c4a-c9e1-4eb1-9257-cbd1130f4c49'); //production
@@ -61,10 +63,13 @@ export default function App() {
     />
   );
   return (
-    <ReduxProvider store={store}>
-      <AppNavigator />
-      <FlashMessage position="top" renderFlashMessageIcon={renderFlashMessageIcon} />
-      {/* <Toast /> */}
-    </ReduxProvider>
+    <GestureHandlerRootView style={styleBase.flex1}>
+      <ReduxProvider store={store}>
+        <AppNavigator />
+        <FlashMessage position="top" renderFlashMessageIcon={renderFlashMessageIcon} />
+        <NoInternetModal />
+        {/* <Toast /> */}
+      </ReduxProvider>
+    </GestureHandlerRootView>
   );
 }

@@ -91,5 +91,6 @@ const IMAGES = {
   WhatsappShare: require('../../assets/images/SocialSharing/whatsapp.png'),
   TelegramShare: require('../../assets/images/SocialSharing/telegram.png'),
   YoutubeShare: require('../../assets/images/SocialSharing/youtube.png'),
+  NoNetwork: require('../../assets/images/nonetwork.png'),
 };
 export default IMAGES;

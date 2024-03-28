@@ -52,4 +52,7 @@ export const styleBase = StyleSheet.create({
   centerText: {
     textAlign: 'center',
   },
+  selfCenter: {
+    alignSelf: 'center',
+  },
 });

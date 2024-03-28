@@ -1,6 +1,6 @@
 import axios from 'axios';
 import {getBaseUrl} from '../constants';
-import store from '../store/store';
+import {store} from '../store/store';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const axiosClient = axios.create();

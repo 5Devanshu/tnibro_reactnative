@@ -4,8 +4,10 @@ import {navigationRef} from './NavigationService';
 import Routes from '../../AppRoutes';
 // import SplashScreen from 'react-native-splash-screen';
 
-
-const AppNavigator = () => {
+type IMainNavigation = {
+  // initialRouteName: string;
+};
+const AppNavigator:React.FC<IMainNavigation> = (props: IMainNavigation) => {
   //   useEffect(() => {
   //     SplashScreen.hide();
   //   }, []);

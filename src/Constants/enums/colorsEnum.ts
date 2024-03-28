@@ -31,4 +31,5 @@ export enum COLORS {
   primaryBG = '#141414', // rgb 20 20 20
   infoGray = '#747474', // rgb 116 116 116
   white = '#ffffff',
+  LIGHT_BLACK = 'rgba(0, 0, 0, 0.58)',
 }

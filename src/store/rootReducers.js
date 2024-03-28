@@ -1,3 +1,4 @@
+import {combineReducers} from '@reduxjs/toolkit';
 import authentication from '../apis/Onboarding/authenticationSlice';
 import verifyemailOtp from '../apis/Onboarding/verifyEmailOtpSlice';
 import resendEmail from '../apis/Onboarding/resendEmailSlice';
@@ -5,7 +6,7 @@ import dashboardTabData from '../apis/Onboarding/dashboardTabDataSlice';
 import dashboardscreener from '../apis/Onboarding/dashboardScreenerSlice';
 import selectedFilters from '../apis/Onboarding/selectedFiltersSlice';
 import forgotPassword from '../apis/Onboarding/forgotPasswordSlice';
-import searchfield from '../apis/Onboarding/SearchSlice'
+import searchfield from '../apis/Onboarding/SearchSlice';
 import totalWatchlist from '../apis/Onboarding/watchlistSlice';
 import gainerdata from '../apis/Onboarding/gainerSlice';
 import totalalert from '../apis/Onboarding/totalAlertSlice';
@@ -19,9 +20,10 @@ import TokenVerifySlice from '../apis/Onboarding/TokenVerifyApi/TokenVerifySlice
 import TinymceSlice from '../apis/Onboarding/TinymceApi/TinymceSlice';
 import PriceActionSlice from '../apis/Onboarding/PriceActionApi/PriceActionSlice';
 import CreateSubscSlice from '../apis/Onboarding/PaymentApi/CreateSubscSlice';
+// import NewListingSlicee from '../apis/Onboarding/NewListingApi/NewListingSlicee';
 
 ///Slice
-export const rootReducer = {
+export const rootReducer = combineReducers({
   authentication,
   verifyemailOtp,
   resendEmail,
@@ -43,6 +45,7 @@ export const rootReducer = {
   TinymceSlice,
   PriceActionSlice,
   CreateSubscSlice,
-};
+  // newListing: NewListingSlicee,
+});
 
 export type RootState = ReturnType<typeof rootReducer>;

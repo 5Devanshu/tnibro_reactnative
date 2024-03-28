@@ -62,4 +62,12 @@ export enum CONSTANT_TEXT {
   BACK_TESING_DEC = 'You can do backtesting of this stock by selecting date. It will show you the previous recommendation of this app. It will help you to build trust on recommendations.',
   DEACTIVATE_TITLE = 'Your account has been deactivated. We appreciate your time with us and hope to welcome you back soon. To access your account again, simply log in using your user ID and password. If you have any questions or need assistance, feel free to contact our support team.',
   DELETE_TITLE = 'Your account has been deleted. We appreciate your time with us and hope to welcome you back soon. If you have any questions or need assistance, feel free to contact our support team.',
+  NO_INTERNET_TITLE = "It looks like you're offline",
+  NO_INTERNET_DESC = 'Check if your device is connected to a\nmobile network or wifi',
 }
+export const ERROR_MESSAGES = {
+  NO_INTERNET: 'No internet',
+  DELETE_SELECTED_ITEM: 'Select the item first',
+  TOKEN_EXPIRE: 'Token expired, try login again',
+  ACCOUNT_DELETED: 'Account deleted successfully.',
+};

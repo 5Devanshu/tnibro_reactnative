@@ -44,12 +44,12 @@ const DeactivateScreen: React.FC<DeactivateScreenProps> = ({navigation, route}) 
   const deactivateIdData = useSelector(state => state.deactivateId);
   const {isdeactivateIdSuccess, isdeactivateIdError, loader} = deactivateIdData;
 
-  console.log(isdeactivateIdError, 'isdeactivateIdError');
-  console.log(isdeactivateIdSuccess, 'isdeactivateIdSuccess');
+  // console.log(isdeactivateIdError, 'isdeactivateIdError');
+  // console.log(isdeactivateIdSuccess, 'isdeactivateIdSuccess');
 
   useEffect(() => {
     if (loader) {
-      console.log('loading');
+      // console.log('loading');
     } else if (isdeactivateIdSuccess) {
       navigation.navigate('DeactiveOtpScreen', {Checked_Data: Checked_data, phone: phoneNumber});
     } else if (isdeactivateIdError) {
@@ -71,7 +71,7 @@ const DeactivateScreen: React.FC<DeactivateScreenProps> = ({navigation, route}) 
       userid: userid,
     };
     dispatch(DeactivateWithPhone(requestBody));
-    console.log('Phone Number:', phoneNumber);
+    // console.log('Phone Number:', phoneNumber);
   };
 
   const toggleOption = index => {

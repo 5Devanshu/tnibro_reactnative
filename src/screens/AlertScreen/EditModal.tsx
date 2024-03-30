@@ -124,7 +124,7 @@ const SelectPrice = (props: any) => {
     onChangeAlertType,
     handleSubmit,
   } = props;
-  console.log('defaultalertType', defaultalertType);
+  // console.log('defaultalertType', defaultalertType);
   const getAlertType = () => {
     const alertTypeIndex = AlertIal.findIndex(item => item.value === selectedAlertType);
     if (alertTypeIndex > -1) {
@@ -283,7 +283,7 @@ const EditAlertModal = (props: any) => {
                     selectedAlertType={selectedAlertType}
                     alertId={alertId}
                     onChangeAlertType={(value: any) => {
-                      console.log(value);
+                      // console.log(value);
                       setSelectedAlertType(value.value);
                     }}
                     defaultalertType={defaultalertType}
@@ -296,7 +296,7 @@ const EditAlertModal = (props: any) => {
                     alertPrice={alertPrice}
                     selectedAlertType={selectedAlertType}
                     onChangeAlertType={(value: any) => {
-                      console.log(value);
+                      // console.log(value);
                       setSelectedAlertType(value.value);
                     }}
                     defaultalertType={defaultalertType}

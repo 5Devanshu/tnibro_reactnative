@@ -24,7 +24,7 @@ const HelpScreen: FC<HomeScreenProps> = ({navigation}) => {
 
   const [faqs, setFaqs] = useState([
     {
-      question: '1. What is StockYaari?',
+      question: 'What is StockYaari?',
       answer: `StockYaari is a trading prediction app designed to assist users in making informed decisions in the stock market. It provides a platform where users can create a watchlist for their preferred shares,receive alerts for buying and selling, and stay updated on the performance of top gainers and losers in the stock market. The app aims to offer valuable insights and information to help users navigate the complexities of trading, allowing them to make more informed decisions about their investment strategies. `,
     },
     {

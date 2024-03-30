@@ -121,9 +121,9 @@ const ReferScreen: FC<ReferScreenProps> = ({navigation}) => {
     const message = `Join our app using my referral code: ${referralCode}`;
     try {
       Linking.openURL(`whatsapp://send?text=${message + ' ' + getLink}`);
-      console.log(`Stock Yaari Referral code shared successfully',${result}`);
+      // console.log(`Stock Yaari Referral code shared successfully',${result}`);
     } catch (error) {
-      console.error('Error sharing referral code:', error);
+      // console.error('Error sharing referral code:', error);
     }
   };
   const shareToTelegram = async () => {
@@ -134,7 +134,7 @@ const ReferScreen: FC<ReferScreenProps> = ({navigation}) => {
       Linking.openURL(`tg://msg?text=${message + ' ' + getLink}`);
       // const url = `tg://msg?text=${encodeURIComponent(message + ' ' + getLink)}`;
     } catch (error) {
-      console.error('Error sharing referral code:', error);
+      // console.error('Error sharing referral code:', error);
     }
   };
   const shareToFacebook = async () => {
@@ -179,7 +179,7 @@ const ReferScreen: FC<ReferScreenProps> = ({navigation}) => {
       await Linking.openURL(twitterDirectMessageUrl);
       console.log('Opened Twitter for sending a direct message');
     } catch (error) {
-      console.error('Error opening Twitter for sending a direct message:', error);
+      // console.error('Error opening Twitter for sending a direct message:', error);
       // If the Twitter app is not installed, attempt to open in the browser
       const twitterBrowserUrl = `https://twitter.com/messages/compose?text=${encodeURIComponent(
         message + ' ' + getLink,

@@ -316,7 +316,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
       setTableStockeData(temp);
     } else if (column === 'buy_date') {
       let temp = [...screenerData];
-      console.log('Buy_response', screenerData);
+      // console.log('Buy_response', screenerData);
       const buypricesArray = temp.filter(item => item.recommended?.buyprice);
       if (direction === 'asc') {
         buypricesArray.sort((a, b) => {

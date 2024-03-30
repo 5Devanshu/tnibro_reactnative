@@ -10,7 +10,7 @@ export const PASSWORD_REGEX =
 export const API_ENV = {
   DEV: 'DEV',
   QA: 'QA',
-  STAGING: 'STAGING',
+  STAGING: 'STAGING',  
   PRODUCTION: 'PRODUCTION',
   LOAD_TEST: 'LOAD_TEST',
 };
@@ -23,9 +23,9 @@ export function getBaseUrl() {
 
     case API_ENV.STAGING:
       return 'https://api.tnibro.com';
-
+ 
     case API_ENV.DEV:
-      return 'http://192.168.68.102:8000';
+      return 'http://192.168.2.123:8000';
 
     case API_ENV.LOAD_TEST:
       return '';

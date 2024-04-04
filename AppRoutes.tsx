@@ -39,6 +39,8 @@ import NetInfo from '@react-native-community/netinfo';
 import PriceActionScreen from './src/screens/PriceAction';
 import WebViewPage from './src/screens/WebViewPage';
 import {ROUTE_NAME} from './src/Constants/enums';
+import RecentTradeScreen from './src/screens/RecentTradeScreen';
+import NiftyBankniftyScreen from './src/screens/RecentTradeScreen/NiftyBankniftyScreen';
 
 const Stack = createNativeStackNavigator();
 // const AuthStack = createNativeStackNavigator();
@@ -163,11 +165,7 @@ export default function Routes() {
         component={OnBoardingScreen}
         options={{headerShown: false}}
       />
-      <Stack.Screen 
-      name="SelectCountry" 
-      component={SelectCountry} 
-      options={{headerShown: false}} 
-      />
+      <Stack.Screen name="SelectCountry" component={SelectCountry} options={{headerShown: false}} />
       <Stack.Screen
         name="Login"
         component={Login}
@@ -257,6 +255,12 @@ export default function Routes() {
         options={{headerShown: false}}
       />
       <Stack.Screen name={ROUTE_NAME.WEB_VIEW_PAGE} component={WebViewPage} />
+      <Stack.Screen name={ROUTE_NAME.RECENT_TRADE} component={RecentTradeScreen} />
+      <Stack.Screen
+        name={ROUTE_NAME.NIFTYBANKNIFTYSCREEN}
+        component={NiftyBankniftyScreen}
+        options={{headerShown: false}}
+      />
     </Stack.Navigator>
   );
 }

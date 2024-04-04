@@ -8,7 +8,7 @@ import MainComponent from '../../Components/MainContainer';
 import {useDispatch, useSelector} from 'react-redux';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {AccountDelete} from '../../apis/Onboarding/DeactivateSlice';
-import {ROUTE_NAME, normalizeFont} from '../../Constants/enums';
+import {COLORS, ROUTE_NAME, normalizeFont} from '../../Constants/enums';
 import {WebPagesUrl} from '../../Constants/WebPageUrl';
 
 interface HomeScreenProps {
@@ -171,8 +171,10 @@ e. Note that deactivating your account will result in the loss of access to Stoc
           />
         </View>
         <View style={styles.DisclaimerView}>
-          <Text style={styles.disclaimerText}>Disclaimer</Text>
-          <Text style={styles.DisclaimerDes}>
+          <Text style={styles.disclaimerText} allowFontScaling={false}>
+            Disclaimer
+          </Text>
+          <Text style={styles.DisclaimerDes} allowFontScaling={false}>
             The information provided by this Green signal and Red alert tool is for Research and
             education only and does not constitute financial advice. The tool relies on historical
             data, algorithms, and other relevant factors to generate Green signal and Red alert, but
@@ -185,7 +187,11 @@ e. Note that deactivating your account will result in the loss of access to Stoc
                   uri: `${WebPagesUrl.TERMS_OF_USE}`,
                 });
               }}>
-              <Text style={{fontSize: normalizeFont(14)}}>Terms & Conditions</Text>
+              <Text
+                style={{color: COLORS.Black, fontSize: normalizeFont(14)}}
+                allowFontScaling={false}>
+                Terms & Conditions
+              </Text>
             </TouchableOpacity>
             <TouchableOpacity
               onPress={() => {
@@ -193,7 +199,11 @@ e. Note that deactivating your account will result in the loss of access to Stoc
                   uri: `${WebPagesUrl.PRIVACY_POLICY}`,
                 });
               }}>
-              <Text style={{fontSize: normalizeFont(14)}}>Privacy policy</Text>
+              <Text
+                style={{color: COLORS.Black, fontSize: normalizeFont(14)}}
+                allowFontScaling={false}>
+                Privacy policy
+              </Text>
             </TouchableOpacity>
           </View>
         </View>

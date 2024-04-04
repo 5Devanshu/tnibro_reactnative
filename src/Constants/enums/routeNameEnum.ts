@@ -2,6 +2,8 @@ export enum ROUTE_NAME {
   // HOME = 'Home',
   // DETAILS = 'HomeScreen',
   WEB_VIEW_PAGE = 'WEB_VIEW_PAGE',
+  RECENT_TRADE = 'RecentTradeScreen',
+  NIFTYBANKNIFTYSCREEN = 'NiftyBankniftyScreen',
 }
 
 export enum navigationEmitType {}

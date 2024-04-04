@@ -46,7 +46,7 @@
     "react-native-date-picker": "^4.3.4",
     "react-native-device-info": "^10.8.0",
     "react-native-dotenv": "^3.4.10",
-    "react-native-dropdownalert": "^5.1.0",
+    "react-native-dropdownalert": "^5.1.0", 
     "react-native-element-dropdown": "^2.9.0",
     "react-native-flags": "^1.0.0",
     "react-native-flash-message": "^0.4.2",

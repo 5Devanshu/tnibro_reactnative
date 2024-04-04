@@ -9,7 +9,7 @@ const styles = (props: {top: number; opacity?: number}) =>
   StyleSheet.create({
     containerView: {
       marginTop: Platform.OS === 'ios' ? scaleHeight(props?.top + 16) : scaleHeight(20),
-      marginLeft: scaleWidth(30),
+      marginLeft: scaleWidth(26),
       position: 'absolute',
       zIndex: 999,
       opacity: props?.opacity ?? 1,

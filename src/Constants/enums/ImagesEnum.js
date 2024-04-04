@@ -92,5 +92,9 @@ const IMAGES = {
   TelegramShare: require('../../assets/images/SocialSharing/telegram.png'),
   YoutubeShare: require('../../assets/images/SocialSharing/youtube.png'),
   NoNetwork: require('../../assets/images/nonetwork.png'),
+  Dateicon: require('../../assets/images/TradesIcons/dateicon.png'),
+  Timeicon: require('../../assets/images/TradesIcons/timeicon.png'),
+  Tradeicon: require('../../assets/images/TradesIcons/tradeicon.png'),
+  Comingsoon: require('../../assets/images/TradesIcons/comingsoon.png'),
 };
 export default IMAGES;

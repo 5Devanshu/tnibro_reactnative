@@ -21,6 +21,7 @@ import TinymceSlice from '../apis/Onboarding/TinymceApi/TinymceSlice';
 import PriceActionSlice from '../apis/Onboarding/PriceActionApi/PriceActionSlice';
 import CreateSubscSlice from '../apis/Onboarding/PaymentApi/CreateSubscSlice';
 // import NewListingSlicee from '../apis/Onboarding/NewListingApi/NewListingSlicee';
+import TradeSlice from '../apis/Onboarding/TradeApi/TradeSlice';
 
 ///Slice
 export const rootReducer = combineReducers({
@@ -45,6 +46,7 @@ export const rootReducer = combineReducers({
   TinymceSlice,
   PriceActionSlice,
   CreateSubscSlice,
+  TradeSlice,
   // newListing: NewListingSlicee,
 });
 

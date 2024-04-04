@@ -18,10 +18,10 @@ export const Loader = (props) => {
           size={scaleHeight(props?.height ?? 22)}
           endAngle={0.8}
           borderWidth={2}
-          borderColor={COLORS.SecondaryGreen}
+          borderColor={COLORS.blue}
           indeterminateAnimationDuration={1000}
           indeterminate={true}
-          color={COLORS.SecondaryGreen}
+          color={COLORS.blue}
         />
         {props?.message && <Text style={styles.textStyle}>{props?.message}</Text>}
       </View>

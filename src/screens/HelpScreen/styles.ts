@@ -107,11 +107,11 @@ const styles = StyleSheet.create({
     fontSize: normalizeFont(14),
     textAlign: 'auto',
   },
-  Termandcondition:{
+  Termandcondition: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     marginTop: scaleHeight(10),
     marginHorizontal: scaleWidth(10),
-  }
+  },
 });
 export default styles;

@@ -28,6 +28,7 @@ import {setClearFilter} from '../../apis/Onboarding/selectedFiltersSlice';
 import {scaleHeight, scaleWidth} from '../../Constants/enums/Dimensions';
 import {CONSTANT_TEXT} from '../../Constants/enums/constantText';
 import IMAGES from '../../Constants/enums/ImagesEnum';
+import {ROUTE_NAME} from '../../Constants/enums';
 import {Marquee} from '@animatereactnative/marquee';
 import MarqueeView from 'react-native-marquee-view';
 import AppLayout from '../../Components/AppLayout';
@@ -152,23 +153,23 @@ const Dashboard: React.FC<any> = (props: any) => {
   //   return () => clearTimeout(timer);
   // }, []);
 
-//   const displayPopup = () => {
-//     Alert.alert(
-//       'Welcome',
-//       `TRADING IS NOT GAMBLING BUT AN EDUCATION. It's our decisions that are responsible for profits and losses. We are committed to providing the best available data to all members of the trading community so that they can make more accurate decisions and achieve higher profits.
+  //   const displayPopup = () => {
+  //     Alert.alert(
+  //       'Welcome',
+  //       `TRADING IS NOT GAMBLING BUT AN EDUCATION. It's our decisions that are responsible for profits and losses. We are committed to providing the best available data to all members of the trading community so that they can make more accurate decisions and achieve higher profits.
 
-// Red Alert:
-// Profit booking and exiting are crucial, and this is where traders often make mistakes. Therefore, we have introduced the Red Alert, which you can set to indicate when the data suggests a downtrend may begin. This will always help you make decisions with lower risk.
-      
-// Green Signal:
-// Bottom buying is also essential because entering early always carries the lowest risk. To assist with this, we have introduced the Green Signal Alert, which you can set.
-      
-// Create a watchlist and set Green Signal and Red Alert. Trade only in stocks of good companies.
-//       For any suggestions for improvement, please reach out to us on our Instagram channel.`,
-//       [{text: 'OK', onPress: () => console.log('Popup Closed')}],
-//       {cancelable: false},
-//     );
-//   };
+  // Red Alert:
+  // Profit booking and exiting are crucial, and this is where traders often make mistakes. Therefore, we have introduced the Red Alert, which you can set to indicate when the data suggests a downtrend may begin. This will always help you make decisions with lower risk.
+
+  // Green Signal:
+  // Bottom buying is also essential because entering early always carries the lowest risk. To assist with this, we have introduced the Green Signal Alert, which you can set.
+
+  // Create a watchlist and set Green Signal and Red Alert. Trade only in stocks of good companies.
+  //       For any suggestions for improvement, please reach out to us on our Instagram channel.`,
+  //       [{text: 'OK', onPress: () => console.log('Popup Closed')}],
+  //       {cancelable: false},
+  //     );
+  //   };
   const getWatchListData = async () => {
     //use to show all the listing
     const userid = await AsyncStorage.getItem('userId');
@@ -215,6 +216,9 @@ const Dashboard: React.FC<any> = (props: any) => {
   const handlePriceAction = () => {
     props?.navigation.navigate('PriceActionScreen');
   };
+  const handleRecentTrade = () => {
+    props?.navigation.navigate(ROUTE_NAME.NIFTYBANKNIFTYSCREEN);
+  };
 
   const Taabs: Tab[] = [
     // {}
@@ -223,6 +227,7 @@ const Dashboard: React.FC<any> = (props: any) => {
     // {text: 'Top savers', onPress: handleButton2Press},
     {text: 'New Listing', onPress: handleNewListing},
     // {text: 'Price Action', onPress: handlePriceAction},
+    {text: 'Nifty/Banknifty', onPress: handleRecentTrade},
   ];
   const getDeviceInfo = async () => {
     const UniqueId = await DeviceInfo.getUniqueId();

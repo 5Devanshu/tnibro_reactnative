@@ -58,7 +58,7 @@ const styles = StyleSheet.create({
   },
   Datetext: {
     color: '#07090B',
-    fontSize: normalizeFont(16),
+    fontSize: normalizeFont(14),
     fontWeight: '300',
   },
   buycontainer: {

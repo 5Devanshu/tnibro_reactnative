@@ -45,3 +45,8 @@ export enum appStateName {
   AUTHENTICATION = 'authentication',
   INSIDE_APP = 'insideApp',
 }
+export const StoreConstants = {
+  // NEW_LISTINGS: 'newListing',
+  // AUTH_STORE: 'authStore',
+  REFRESH_TIME: 'refreshTime',
+};

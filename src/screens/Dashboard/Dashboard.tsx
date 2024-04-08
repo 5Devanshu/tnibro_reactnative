@@ -28,7 +28,7 @@ import {setClearFilter} from '../../apis/Onboarding/selectedFiltersSlice';
 import {scaleHeight, scaleWidth} from '../../Constants/enums/Dimensions';
 import {CONSTANT_TEXT} from '../../Constants/enums/constantText';
 import IMAGES from '../../Constants/enums/ImagesEnum';
-import {ROUTE_NAME} from '../../Constants/enums';
+import {ROUTE_NAME, StoreConstants} from '../../Constants/enums';
 import {Marquee} from '@animatereactnative/marquee';
 import MarqueeView from 'react-native-marquee-view';
 import AppLayout from '../../Components/AppLayout';
@@ -43,11 +43,7 @@ import {getTokenVerify} from '../../apis/Onboarding/TokenVerifyApi/TokenVerifySl
 import BackgroundTimer from 'react-native-background-timer';
 import BackgroundFetch from 'react-native-background-fetch';
 import {getTinymce} from '../../apis/Onboarding/TinymceApi/TinymceSlice';
-// interface Data {
-//   segment?: string;
-//   sector?: string;
-//   timeframe?: string;
-// }
+import {StoreDataLocally, getDataFomLocalStore} from '../../Helper/DataStorage';
 interface SelectedDataProps {
   segment?: string;
   recommend_type?: string;
@@ -84,6 +80,9 @@ const Dashboard: React.FC<any> = (props: any) => {
     getUniqueId: '',
     getDeviceName: '',
     getDeviceType: '',
+  });
+  const [isrefreshTime, setrefreshTime] = useState({
+    refreshtime: '15',
   });
   const [isAutoRefreshEnabled, setAutoRefreshEnabled] = useState(true); ///use for autorefreshing
   const [modalVisible, setModalVisible] = React.useState(false);
@@ -134,42 +133,13 @@ const Dashboard: React.FC<any> = (props: any) => {
       return () => clearTimeout(timer); // Cleanup function to clear the timer
     }
   }, [isTinymceSuccess]);
-  // const onStateChange = useCallback(state => {
-  //   if (state === 'ended') {
-  //     setPlaying(false);
-  //     setModalVisible(false);
-  //   }
-  // }, []);
 
   const userGuidCloseModal = () => {
     // setPlaying(false);
     setModalVisible(false);
     setIsClick(false);
   };
-  // useEffect(() => {
-  //   const timer = setTimeout(() => {
-  //     displayPopup();
-  //   }, 4000);
-  //   return () => clearTimeout(timer);
-  // }, []);
 
-  //   const displayPopup = () => {
-  //     Alert.alert(
-  //       'Welcome',
-  //       `TRADING IS NOT GAMBLING BUT AN EDUCATION. It's our decisions that are responsible for profits and losses. We are committed to providing the best available data to all members of the trading community so that they can make more accurate decisions and achieve higher profits.
-
-  // Red Alert:
-  // Profit booking and exiting are crucial, and this is where traders often make mistakes. Therefore, we have introduced the Red Alert, which you can set to indicate when the data suggests a downtrend may begin. This will always help you make decisions with lower risk.
-
-  // Green Signal:
-  // Bottom buying is also essential because entering early always carries the lowest risk. To assist with this, we have introduced the Green Signal Alert, which you can set.
-
-  // Create a watchlist and set Green Signal and Red Alert. Trade only in stocks of good companies.
-  //       For any suggestions for improvement, please reach out to us on our Instagram channel.`,
-  //       [{text: 'OK', onPress: () => console.log('Popup Closed')}],
-  //       {cancelable: false},
-  //     );
-  //   };
   const getWatchListData = async () => {
     //use to show all the listing
     const userid = await AsyncStorage.getItem('userId');
@@ -177,11 +147,6 @@ const Dashboard: React.FC<any> = (props: any) => {
       // dispatch(getWatchlist({userid: userid}));
     }
   };
-
-  // useEffect(() => {
-  //   // call the function show all the watchlist
-  //   if (isFocused) getWatchListData();
-  // }, [isFocused]);
 
   const renderWatchlist =
     isWatchlistSuccess &&
@@ -213,12 +178,12 @@ const Dashboard: React.FC<any> = (props: any) => {
   const handleNewListing = () => {
     props?.navigation.navigate('NewListingScreen');
   };
-  const handlePriceAction = () => {
-    props?.navigation.navigate('PriceActionScreen');
-  };
-  const handleRecentTrade = () => {
-    props?.navigation.navigate(ROUTE_NAME.NIFTYBANKNIFTYSCREEN);
-  };
+  // const handlePriceAction = () => {
+  //   props?.navigation.navigate('PriceActionScreen');
+  // };
+  // const handleRecentTrade = () => {
+  //   props?.navigation.navigate(ROUTE_NAME.NIFTYBANKNIFTYSCREEN);
+  // };
 
   const Taabs: Tab[] = [
     // {}
@@ -227,7 +192,7 @@ const Dashboard: React.FC<any> = (props: any) => {
     // {text: 'Top savers', onPress: handleButton2Press},
     {text: 'New Listing', onPress: handleNewListing},
     // {text: 'Price Action', onPress: handlePriceAction},
-    {text: 'Nifty/Banknifty', onPress: handleRecentTrade},
+    // {text: 'Nifty/Banknifty', onPress: handleRecentTrade},
   ];
   const getDeviceInfo = async () => {
     const UniqueId = await DeviceInfo.getUniqueId();
@@ -270,6 +235,19 @@ const Dashboard: React.FC<any> = (props: any) => {
       console.log('Error retrieving selected dropdown data:', error); // Log an error message if there's an error retrieving the data
     }
   };
+  useEffect(() => {
+    getRefreshtime();
+  }, []);
+  const getRefreshtime = async () => {
+    try {
+      const storeRefresh = await getDataFomLocalStore(StoreConstants.REFRESH_TIME);
+      if (storeRefresh) {
+        setrefreshTime(JSON.parse(storeRefresh)); // If the stored data exists, parse it from a string to an object and update the 'data' variable
+      }
+    } catch (error) {
+      console.log('Error retrieving Refresh time data:', error); // Log an error message if there's an error retrieving the data
+    }
+  };
   const backgroundTask = async () => {
     let payload = {
       segment: selectData?.segment,
@@ -279,10 +257,22 @@ const Dashboard: React.FC<any> = (props: any) => {
     };
     dispatch(getDashboardTabData(payload));
   };
+  const getTimemin = (timeInterval: string) => {
+    switch (timeInterval) {
+      case '3':
+        return 3;
+      case '5':
+        return 5; // 5 minutes in milliseconds
+      case '15':
+        return 15; // 15 minutes in milliseconds
+      default:
+        return 0;
+    }
+  };
   const startBackgroundTask = async () => {
     BackgroundFetch.configure(
       {
-        minimumFetchInterval: 15, // fetch interval in minutes
+        minimumFetchInterval: getTimemin(isrefreshTime?.refreshtime), // fetch interval in minutes
         stopOnTerminate: false,
         startOnBoot: true,
         enableHeadless: true,
@@ -313,6 +303,21 @@ const Dashboard: React.FC<any> = (props: any) => {
         console.log('[BackgroundFetch] Failed to stop: ', error);
       });
   };
+  useEffect(() => {
+    if (isAutoRefreshEnabled) {
+      startBackgroundTask();
+    } else {
+      stopBackgroundTask();
+    }
+    const gettoggle = async () => {
+      try {
+        await StoreDataLocally(StoreConstants.REFRESH_TIME, isrefreshTime);
+      } catch (error) {
+        console.log('error in storing refresh time');
+      }
+    };
+    gettoggle();
+  }, [isAutoRefreshEnabled, isrefreshTime]);
   const handleToggle = async () => {
     // Function to save the switch state in AsyncStorage
     setAutoRefreshEnabled(!isAutoRefreshEnabled);
@@ -321,12 +326,26 @@ const Dashboard: React.FC<any> = (props: any) => {
     } else {
       stopBackgroundTask();
     }
-    try {
-      await AsyncStorage.setItem('autoRefreshEnabled', JSON.stringify(!isAutoRefreshEnabled));
-    } catch (error) {
-      console.log('Error saving switch state:', error);
-    }
+    // try {
+    //   await AsyncStorage.setItem('autoRefreshEnabled', JSON.stringify(!isAutoRefreshEnabled));
+    // } catch (error) {
+    //   console.log('Error saving switch state:', error);
+    // }
   };
+
+  const handleRefresh = async (type: keyof SelectedDataProps, item: string) => {
+    setrefreshTime({refreshtime: item?.value});
+  };
+  useEffect(() => {
+    const getdaataa = async () => {
+      try {
+        await StoreDataLocally(StoreConstants.REFRESH_TIME, isrefreshTime);
+      } catch (error) {
+        console.log('error in storing refresh time');
+      }
+    };
+    getdaataa();
+  }, [isrefreshTime]);
   useEffect(() => {
     const loadToggleState = async () => {
       try {
@@ -340,6 +359,18 @@ const Dashboard: React.FC<any> = (props: any) => {
     };
     loadToggleState();
   }, []);
+  const getTimeinmillis = (timeInterval:string) => {
+    switch (timeInterval) {
+      case '3':
+        return 180000;
+      case '5':
+        return 300000; // 5 minutes in milliseconds
+      case '15':
+        return 900000; // 15 minutes in milliseconds
+      default:
+        return 0;
+    }
+  };
   useEffect(() => {
     if (isAutoRefreshEnabled) {
       const interval = BackgroundTimer.setInterval(() => {
@@ -350,12 +381,12 @@ const Dashboard: React.FC<any> = (props: any) => {
           sector: selectData.sector,
         };
         dispatch(getDashboardTabData(payload));
-      }, 900000); //900000 15 mint
+      }, getTimeinmillis(isrefreshTime?.refreshtime)); //9,00,000 15 mint
       return () => {
         BackgroundTimer.clearInterval(interval);
       };
     }
-  }, [isAutoRefreshEnabled, selectData]);
+  }, [isAutoRefreshEnabled, selectData, isrefreshTime]);
 
   useEffect(() => {
     AsyncStorage.getItem('userId').then(userid => {
@@ -656,46 +687,17 @@ const Dashboard: React.FC<any> = (props: any) => {
             justifyContent: 'space-between',
             backgroundColor: '#DFFFE8',
             paddingHorizontal: scaleWidth(30),
-            marginTop: 10,
-            // flex:1,
+            marginTop: scaleHeight(10),
           }}>
           <HorizontalButtonGroup
             Taabs={Taabs}
             isAutoRefreshEnabled={isAutoRefreshEnabled}
             handleToggle={handleToggle}
+            handleRefresh={handleRefresh}
+            isrefreshTime={isrefreshTime?.refreshtime}
           />
         </View>
         {istickerSuccess[0] && <AnnouncementBanner istickerSuccess={istickerSuccess} />}
-
-        {/* {istickerSuccess[0] && (
-          <View style={{paddingVertical: scaleHeight(5), backgroundColor: '#fff'}}>
-            {Platform.OS === 'ios' ? (
-              <MarqueeView
-                style={{
-                  backgroundColor: '#d2ebda',
-                  paddingVertical: scaleHeight(5),
-                  width: '100%',
-                }}>
-                <Text style={{color: '#5d5d5d', fontWeight: 'bold'}}>
-                  {istickerSuccess[0]?.announcement_description}
-                </Text>
-              </MarqueeView>
-            ) : (
-              <Marquee
-                spacing={20}
-                speed={0.2}
-                style={{
-                  backgroundColor: '#d2ebda',
-                  paddingVertical: scaleHeight(5),
-                  width: '100%',
-                }}>
-                <Text style={{color: '#5d5d5d', fontWeight: 'bold'}}>
-                  {istickerSuccess[0]?.announcement_description}
-                </Text>
-              </Marquee>
-            )}
-          </View>
-        )} */}
         <View
           style={[
             styles.tableBox,

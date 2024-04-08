@@ -9,8 +9,11 @@ export const StoreDataLocally = async (key: string, data: object | string): Prom
 export const getDataFomLocalStore = async (key: string) => {
   try {
     const result = await AsyncStorage.getItem(key);
-    return result != null ? JSON.parse(result) : null;
-  } catch (error) {}
+    // return result != null ? JSON.parse(result) : null;
+    return result;
+  } catch (error) {
+    console.log('error getDataFomLocalStore', error);
+  }
 };
 
 export const RemoveLocallyData = async key => {

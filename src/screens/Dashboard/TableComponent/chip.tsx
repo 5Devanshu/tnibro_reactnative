@@ -4,6 +4,7 @@ import {View, ScrollView, TouchableOpacity, Text, StyleSheet, Platform} from 're
 import {CONSTANT_TEXT} from '../../../Constants/enums/constantText';
 import SwitchToggle from 'react-native-switch-toggle';
 import {scaleHeight, scaleWidth} from '../../../Constants/enums';
+import RefreshDropdown from '../../../Components/DropdownComponent/RefreshDropdown';
 
 interface Tab {
   text: string;
@@ -13,37 +14,38 @@ interface HorizontalButtonGroupProps {
   Taabs: Tab[];
   isAutoRefreshEnabled: boolean;
   handleToggle: () => void;
+  handleRefresh: () => void;
+  isrefreshTime: string;
+}
+interface DropdownItem {
+  label1: string;
+  value: string;
 }
 
 const HorizontalButtonGroup: React.FC<HorizontalButtonGroupProps> = ({
   Taabs,
   isAutoRefreshEnabled,
   handleToggle,
+  handleRefresh,
+  isrefreshTime,
 }) => {
   const [selectedButtonColor, setSelectedButtonColor] = useState(null);
-
   const handleButtonPress = index => {
     setSelectedButtonColor(index);
     Taabs[index].onPress();
   };
+  const timerefresh = [
+    {index: '1', value: '3', label: '3-min'},
+    {index: '2', value: '5', label: '5-min'},
+    {index: '3', value: '15', label: '15-min'},
+  ];
   return (
     <ScrollView
       horizontal
-      style={{marginTop: 10}}
+      style={{marginTop: scaleHeight(10)}}
       contentContainerStyle={styles.scrollContainer}
       showsHorizontalScrollIndicator={false}>
-      <View style={{}}>
-        <Text
-          allowFontScaling={false}
-          style={{
-            color: '#303030',
-            // fontFamily: FONTS.OpenSansRegular,
-            fontSize: 12,
-            // width: 200,
-          }}>
-          15 Min {CONSTANT_TEXT.AUTO_REFRESH}
-        </Text>
-
+      <View style={{alignItems: 'center', justifyContent: 'center'}}>
         <SwitchToggle
           switchOn={isAutoRefreshEnabled}
           onPress={handleToggle}
@@ -52,15 +54,27 @@ const HorizontalButtonGroup: React.FC<HorizontalButtonGroupProps> = ({
           backgroundColorOn={COLORS.PrimaryGreen}
           backgroundColorOff="lightgray"
           containerStyle={{
-            width: 47,
-            height: 23,
-            borderRadius: 25,
+            width: scaleWidth(47),
+            height: scaleHeight(23),
+            borderRadius: scaleWidth(25),
             padding: 5,
           }}
           circleStyle={{
-            width: 16,
-            height: 16,
-            borderRadius: 10,
+            width: scaleWidth(16),
+            height: scaleHeight(16),
+            borderRadius: scaleWidth(10),
+          }}
+        />
+      </View>
+      <View style={{alignItems: 'center', justifyContent: 'center', marginLeft: scaleWidth(20)}}>
+        <RefreshDropdown
+          title="Tefresh"
+          height={550}
+          Value={isrefreshTime}
+          data={timerefresh}
+          defaultValue="all"
+          onSelect={(Recommended: DropdownItem) => {
+            handleRefresh('refreshtime', Recommended);
           }}
         />
       </View>

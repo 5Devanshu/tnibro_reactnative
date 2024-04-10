@@ -270,6 +270,13 @@ export function formatDate(date: string): string {
 export function formatDate_InNumber(date: string): string {
   return moment(date).format('DD-MM-YYYY');
 }
+export function formatDate_InNum24(date: string): string {
+  return moment(date).format('DD-MM-YY');
+}
+
+export function formatTimeIn12Hour(time: string): string {
+  return moment(time).format('h:mm A');
+}
 export const SuggestiondataWatchlist = [
   {
     id: 1,

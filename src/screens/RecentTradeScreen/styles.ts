@@ -5,23 +5,28 @@ const styles = StyleSheet.create({
   flexarea: {
     ...styleBase.flex1,
   },
-  scrollviewDe: {
-    paddingTop: Platform.OS === 'ios' ? scaleHeight(70) : scaleHeight(85),
-    flex: 1,
-    marginBottom: scaleHeight(13),
-  },
   container: {
     flex: 1,
     backgroundColor: COLORS.SecondaryGreen,
     marginBottom: scaleHeight(60),
     paddingTop: Platform.OS === 'ios' ? scaleHeight(70) : scaleHeight(85),
   },
-  headerContainer: {marginHorizontal: scaleWidth(30)},
+  headerContainer: {
+    marginHorizontal: scaleWidth(30),
+  },
   title: {
     fontSize: normalizeFont(24),
     fontWeight: 'bold',
     marginBottom: scaleWidth(16),
     color: COLORS.Black,
+    textTransform: 'capitalize',
+  },
+  Currentrade: {
+    color: COLORS.Black,
+    fontSize: normalizeFont(16),
+    fontWeight: '500',
+    marginBottom: scaleWidth(16),
+    textTransform: 'capitalize',
   },
   tradeView: {
     alignSelf: 'flex-start',
@@ -39,34 +44,63 @@ const styles = StyleSheet.create({
   tradeDetailcontainer: {
     backgroundColor: COLORS.white,
     borderRadius: 6,
-    // flexDirection: 'row',
-    // justifyContent: 'space-between',
     paddingVertical: scaleHeight(10),
     paddingHorizontal: scaleWidth(10),
+    shadowColor: '#000',
+    shadowOffset: {width: 0, height: 1},
+    shadowOpacity: 0.3,
+    shadowRadius: 2,
+    elevation: 15,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
   },
-  containerdivide: {
-    width: '50%',
-  },
+
   Datecontainer: {
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: scaleHeight(10),
+  },
+  flexDire: {
+    flexDirection: 'row',
+  },
+  flexDirJustCon: {
+    flexDirection: 'row',
+    justifyContent: 'center',
   },
   icondetail: {
     height: scaleHeight(15),
     width: scaleWidth(15),
     marginRight: scaleWidth(10),
   },
+  Profit_LossIcon: {
+    height: scaleHeight(17.58),
+    width: scaleWidth(17),
+    marginRight: scaleWidth(10),
+  },
   Datetext: {
     color: '#07090B',
-    fontSize: normalizeFont(14),
+    fontSize: Platform.OS === 'ios' ? normalizeFont(14) : normalizeFont(16),
     fontWeight: '300',
+    marginLeft: scaleWidth(5),
   },
-  buycontainer: {
-    flexDirection: 'row',
+  Pricetext: {
+    color: '#07090B',
+    fontSize: Platform.OS === 'ios' ? normalizeFont(14) : normalizeFont(16),
+    fontWeight: '700',
+  },
+  AlertContainer: {
+    borderLeftWidth: 1,
     alignItems: 'center',
-    marginTop: scaleHeight(15),
+    justifyContent: 'center',
+    borderColor: '#C8C8C8',
   },
-  traceContainer: {
+  AlertIcon: {
+    marginLeft: scaleWidth(10),
+    height: scaleHeight(51),
+    width: scaleWidth(51),
+  },
+  tradeContainer: {
     color: COLORS.Black,
     fontSize: normalizeFont(16),
     fontWeight: '500',
@@ -100,7 +134,6 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
     paddingVertical: scaleHeight(12),
     paddingHorizontal: scaleWidth(13),
-    borderColor: '#339502',
     borderWidth: 0.5,
     borderBottomColor: COLORS.white,
   },
@@ -110,29 +143,31 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   RedContainer: {
-    backgroundColor: '#FAF0F0',
     paddingVertical: scaleHeight(12),
     paddingHorizontal: scaleWidth(13),
-    flexDirection: 'row',
+    justifyContent: 'center',
+    shadowColor: '#000',
+    shadowOffset: {width: 0, height: 1},
+    shadowOpacity: 0.2,
+    shadowRadius: 2,
+    elevation: 5,
   },
   redtextdetail: {
     color: COLORS.Black,
-    fontSize: normalizeFont(17),
+    fontSize: normalizeFont(16),
     fontWeight: '400',
-    marginLeft: scaleWidth(16),
-    flex: 1,
+    marginTop: scaleHeight(5),
   },
   GreenContainer: {
     backgroundColor: '#F2FFF1',
     paddingVertical: scaleHeight(12),
     paddingHorizontal: scaleWidth(13),
-    flexDirection: 'row',
-  },
-  ActivityIndicator: {
-    marginTop: scaleHeight(26),
-    alignSelf: 'center',
     justifyContent: 'center',
-    flex: 1,
+    shadowColor: '#000',
+    shadowOffset: {width: 0, height: 1},
+    shadowOpacity: 0.5,
+    shadowRadius: 2,
+    elevation: 5,
   },
 });
 export default styles;

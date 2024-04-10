@@ -96,5 +96,8 @@ const IMAGES = {
   Timeicon: require('../../assets/images/TradesIcons/timeicon.png'),
   Tradeicon: require('../../assets/images/TradesIcons/tradeicon.png'),
   Comingsoon: require('../../assets/images/TradesIcons/comingsoon.png'),
+  TradeAlertIcon: require('../../assets/images/TradesIcons/TradeAlertIcon.png'),
+  ProfitIcon: require('../../assets/images/TradesIcons/ProfitIcon.png'),
+  LossIcon: require('../../assets/images/TradesIcons/LossIcon.png'),
 };
 export default IMAGES;

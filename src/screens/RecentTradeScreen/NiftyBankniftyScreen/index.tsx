@@ -1,5 +1,5 @@
 import React, {useState, useEffect} from 'react';
-import {View, Text, Image, ActivityIndicator, TouchableOpacity} from 'react-native';
+import {View, Text, TouchableOpacity} from 'react-native';
 import {FlatList, ScrollView} from 'react-native-gesture-handler';
 import MainContainer from '../../../Components/MainContainer';
 import BackWithoutSafeArea from '../../../Components/BackButton/BackWithoutSafeArea';
@@ -8,9 +8,10 @@ import {useDispatch, useSelector} from 'react-redux';
 import {getIndicesTrade, getTradedata} from '../../../apis/Onboarding/TradeApi/TradeSlice';
 import {useIsFocused} from '@react-navigation/native';
 import {Loader} from '../../../Components/Loader';
-import {formatDate} from '../../Dashboard/TableComponent/utils';
-import {COLORS, ROUTE_NAME, normalizeFont, scaleHeight, scaleWidth} from '../../../Constants/enums';
+import {ROUTE_NAME} from '../../../Constants/enums';
 import {navigation} from '../../../Navigation/NavigationService';
+import UserGuideModal from '../../../Components/Modal/UserGuideModal';
+import {getTinymce} from '../../../apis/Onboarding/TinymceApi/TinymceSlice';
 
 interface Trace {
   id: number;
@@ -29,6 +30,13 @@ const NiftyBankniftyScreen: React.FC = () => {
   const TradeSliceData = useSelector((state: any) => state.TradeSlice);
   const {isloading, isindicesTradeSuccess, isindicesTradeFail} = TradeSliceData;
 
+  const TinymceData = useSelector((state: any) => state.TinymceSlice);
+  const {isTinymceSuccess} = TinymceData;
+  const [userGuideModalVisible, setuserGuideModalVisible] = React.useState(false);
+
+  const [tinymcedata, setTinymceData] = React.useState([]);
+  const [isclick, setIsClick] = React.useState(true);
+
   const [indicesTradeData, setIndicesTradeData] = React.useState([]);
 
   const gettotaltradeData = () => {
@@ -45,6 +53,34 @@ const NiftyBankniftyScreen: React.FC = () => {
       setIndicesTradeData(isindicesTradeSuccess);
     }
   }, [isindicesTradeSuccess]);
+
+  const getTinymceData = async () => {
+    dispatch(getTinymce({screen_name: 'NiftyBanknifty'}));
+  };
+
+  React.useEffect(() => {
+    if (isFocused) getTinymceData();
+  }, [isFocused]);
+
+  useEffect(() => {
+    if (isTinymceSuccess) {
+      setTinymceData(isTinymceSuccess?.response);
+    }
+  }, [isTinymceSuccess]);
+
+  useEffect(() => {
+    if (isTinymceSuccess && isclick) {
+      const timer = setTimeout(() => {
+        setuserGuideModalVisible(true);
+      }, 5000); // 5000 milliseconds = 5 seconds
+      return () => clearTimeout(timer); // Cleanup function to clear the timer
+    }
+  }, [isTinymceSuccess]);
+  const userGuidCloseModal = () => {
+    setuserGuideModalVisible(false);
+    setIsClick(false);
+  };
+
   const Header = () => {
     return (
       <View style={styles.headerContainer}>
@@ -119,6 +155,11 @@ const NiftyBankniftyScreen: React.FC = () => {
           </View>
         </View>
       )}
+      <UserGuideModal
+        visible={userGuideModalVisible}
+        onClose={userGuidCloseModal}
+        text_content={tinymcedata[0]?.screen_content}
+      />
     </MainContainer>
   );
 };

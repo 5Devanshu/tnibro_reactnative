@@ -18,6 +18,22 @@ const styles = StyleSheet.create({
     marginBottom: scaleHeight(60),
     marginHorizontal: scaleWidth(30),
   },
+  disclamerView: {
+    backgroundColor: COLORS.white,
+    position: 'absolute',
+    bottom: 0,
+    width: '100%',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  disclamer: {
+    color: COLORS.Black,
+    marginBottom: Platform.OS === 'ios' ? scaleHeight(50) : scaleHeight(30),
+    margin: scaleHeight(10),
+    fontSize: normalizeFont(14),
+    fontWeight: '500',
+    textTransform: 'uppercase',
+  },
   headerContainer: {
     // marginHorizontal: scaleWidth(30),
   },
@@ -39,7 +55,7 @@ const styles = StyleSheet.create({
   },
   mainContainer: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
+    // justifyContent: 'space-between',
     marginHorizontal: 25,
     paddingVertical: scaleHeight(20),
   },
@@ -49,11 +65,11 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     textTransform: 'uppercase',
   },
-  cmp: {
-    color: '#393F44',
-    fontSize: normalizeFont(20),
-    fontWeight: '500',
-  },
+  // cmp: {
+  //   color: '#393F44',
+  //   fontSize: normalizeFont(20),
+  //   fontWeight: '500',
+  // },
   intraView: {
     flexDirection: 'row',
     justifyContent: 'space-between',

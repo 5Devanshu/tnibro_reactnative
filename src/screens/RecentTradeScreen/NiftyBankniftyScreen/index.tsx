@@ -5,7 +5,7 @@ import MainContainer from '../../../Components/MainContainer';
 import BackWithoutSafeArea from '../../../Components/BackButton/BackWithoutSafeArea';
 import styles from './styles';
 import {useDispatch, useSelector} from 'react-redux';
-import {getIndicesTrade, getTradedata} from '../../../apis/Onboarding/TradeApi/TradeSlice';
+import {getIndicesTrade} from '../../../apis/Onboarding/TradeApi/TradeSlice';
 import {useIsFocused} from '@react-navigation/native';
 import {Loader} from '../../../Components/Loader';
 import {ROUTE_NAME} from '../../../Constants/enums';
@@ -104,9 +104,9 @@ const NiftyBankniftyScreen: React.FC = () => {
           <Text style={styles.SymbolName} allowFontScaling={false}>
             {item?.item?.symbol}
           </Text>
-          <Text style={styles.cmp} allowFontScaling={false}>
+          {/* <Text style={styles.cmp} allowFontScaling={false}>
             {item?.item?.CMP}
-          </Text>
+          </Text> */}
         </View>
         <View style={styles.intraView}>
           <TouchableOpacity
@@ -155,6 +155,11 @@ const NiftyBankniftyScreen: React.FC = () => {
           </View>
         </View>
       )}
+      <View style={styles.disclamerView}>
+        <Text style={styles.disclamer}>
+          we are currently testing nifty and bank nifty trades. We will update once testing is done.
+        </Text>
+      </View>
       <UserGuideModal
         visible={userGuideModalVisible}
         onClose={userGuidCloseModal}

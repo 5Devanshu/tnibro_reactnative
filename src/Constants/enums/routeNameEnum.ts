@@ -4,6 +4,7 @@ export enum ROUTE_NAME {
   WEB_VIEW_PAGE = 'WEB_VIEW_PAGE',
   RECENT_TRADE = 'RecentTradeScreen',
   NIFTYBANKNIFTYSCREEN = 'NiftyBankniftyScreen',
+  STOCK_PREDICTIONS = 'StocksPredictions',
 }
 
 export enum navigationEmitType {}

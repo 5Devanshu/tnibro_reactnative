@@ -23,18 +23,23 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import DatePicker from 'react-native-date-picker';
 // import {getFormatedDate} from 'react-native-modern-datepicker';
 import moment from 'moment';
-import {scaleHeight, scaleWidth} from '../../../Constants/enums/Dimensions';
+import {normalizeFont, scaleHeight, scaleWidth} from '../../../Constants/enums/Dimensions';
 import styles from './style';
 import {date} from 'yup';
 import {handleWebViewLink} from '../../../utils/linkings';
+import StocksPredictions from '../StocksPredictions';
+import {useIsFocused} from '@react-navigation/native';
+import {navigation, goBack} from '../../../Navigation/NavigationService';
+import {ROUTE_NAME} from '../../../Constants/enums';
 
 interface SearchDetailProps {
-  navigation: any;
+  // navigation: any;
   route: any;
 }
-const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) => {
+const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
   const {segment, symbol} = route.params;
   const dispatch = useDispatch();
+  const isFocused = useIsFocused();
   const searchDetailData = useSelector(state => state.searchfield);
   const {isSearchDetailSuccess, isloader, isSearchDetailError} = searchDetailData;
 
@@ -61,11 +66,17 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
   const [selectedStartDate, setSelectedStartDate] = useState(today); /// use for selected date
 
   const [startedDate, setStartedDate] = useState(today); //startDate// use to show current date and
-  React.useEffect(() => {
-    if (isSearchDetailSuccess) {
-      setStockDetail(isSearchDetailSuccess?.response?.data);
+
+  useEffect(() => {
+    if (isFocused) {
+      handleSearchData();
     }
-  }, [isSearchDetailSuccess]);
+  }, [isFocused]);
+
+  const handleSearchData = () => {
+    dispatch(postSearchDetail({symbol: symbol, segment: segment, timeframe: formattedDate}));
+  };
+
   const handleOnPressStartDate = () => {
     ///open the calender
     setOpen(true);
@@ -73,12 +84,11 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
   const searchDate = new Date();
   const formattedDate = moment(searchDate).format('YYYY-MM-DDTHH:mm:ss');
 
-  useEffect(() => {
-    handleSearchData();
-  }, []);
-  const handleSearchData = () => {
-    dispatch(postSearchDetail({symbol: symbol, segment: segment, timeframe: formattedDate}));
-  };
+  React.useEffect(() => {
+    if (isSearchDetailSuccess) {
+      setStockDetail(isSearchDetailSuccess?.response?.data);
+    }
+  }, [isSearchDetailSuccess]);
 
   const handleCloseModal = date => {
     const newFORMATTED_DATE = moment(date, 'YYYY/MM/DD').format('YYYY-MM-DDTHH:mm:ss');
@@ -336,6 +346,30 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
           </Text>
         </View>
         {/* Our Recommendation On or Before */}
+        <TouchableOpacity
+          style={{
+            backgroundColor: '#56AEA8',
+            alignItems: 'center',
+            justifyContent: 'flex-start',
+            alignSelf: 'flex-start',
+            borderRadius: scaleWidth(6),
+          }}
+          onPress={() =>
+            navigation(ROUTE_NAME.STOCK_PREDICTIONS, {
+              symbol_id: isSearchDetailSuccess?.response?.data?.symbol_id,
+            })
+          }>
+          <Text
+            style={{
+              paddingVertical: scaleHeight(8),
+              paddingHorizontal: scaleWidth(8),
+              color: COLORS.white,
+              fontSize: normalizeFont(11),
+              fontWeight: '700',
+            }}>
+            Recent performance
+          </Text>
+        </TouchableOpacity>
         <View
           style={{
             marginTop: scaleHeight(20),
@@ -486,6 +520,9 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
       </>
     );
   };
+  const GoBack = () => {
+    goBack();
+  };
   return (
     <ScrollView
       style={styles.scrollContainer}
@@ -498,7 +535,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({navigation, route}) =>
         />
       }>
       <View style={styles.backIconContainer}>
-        <Pressable onPress={() => navigation.goBack()} hitSlop={styles.hitSlop}>
+        <Pressable onPress={GoBack} hitSlop={styles.hitSlop}>
           <Image source={IMAGES.Back_Icon} style={styles.backIcon} />
         </Pressable>
         <Text allowFontScaling={false} style={styles.heardertext}>

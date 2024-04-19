@@ -41,6 +41,7 @@ import WebViewPage from './src/screens/WebViewPage';
 import {ROUTE_NAME} from './src/Constants/enums';
 import RecentTradeScreen from './src/screens/RecentTradeScreen';
 import NiftyBankniftyScreen from './src/screens/RecentTradeScreen/NiftyBankniftyScreen';
+import StocksPredictions from './src/screens/SearchField/StocksPredictions';
 
 const Stack = createNativeStackNavigator();
 // const AuthStack = createNativeStackNavigator();
@@ -259,6 +260,11 @@ export default function Routes() {
       <Stack.Screen
         name={ROUTE_NAME.NIFTYBANKNIFTYSCREEN}
         component={NiftyBankniftyScreen}
+        options={{headerShown: false}}
+      />
+       <Stack.Screen
+        name={ROUTE_NAME.STOCK_PREDICTIONS}
+        component={StocksPredictions}
         options={{headerShown: false}}
       />
     </Stack.Navigator>

@@ -44,9 +44,6 @@ const SearchScreen: React.FC<SearchScreenProps> = () => {
     }
   }, []);
   const handleOnPress = item => {
-    // dispatch(
-    //   postSearchDetail({symbol: item?.name, segment: item?.segment, timeframe: formattedDate}),
-    // );
     navigation('SearchDetailScreen', {
       symbol: item?.name,
       segment: item?.segment,

@@ -82,7 +82,7 @@ const Dashboard: React.FC<any> = (props: any) => {
     getDeviceType: '',
   });
   const [isrefreshTime, setrefreshTime] = useState({
-    refreshtime: '15',
+    refreshtime: '3',
   });
   const [isAutoRefreshEnabled, setAutoRefreshEnabled] = useState(true); ///use for autorefreshing
   const [modalVisible, setModalVisible] = React.useState(false);
@@ -97,6 +97,7 @@ const Dashboard: React.FC<any> = (props: any) => {
     isTabScreenerSaveData,
     isloader,
     noDataFound,
+    emptymsg
   } = dashboardTabData;
   const {isWatchlistSuccess, isWatchlistError} = watchListData;
   const {isTokenVerifySuccess, isTokenVerifyError} = TokenVerifyData;
@@ -178,12 +179,12 @@ const Dashboard: React.FC<any> = (props: any) => {
   const handleNewListing = () => {
     props?.navigation.navigate('NewListingScreen');
   };
-  // const handlePriceAction = () => {
-  //   props?.navigation.navigate('PriceActionScreen');
-  // };
-  // const handleRecentTrade = () => {
-  //   props?.navigation.navigate(ROUTE_NAME.NIFTYBANKNIFTYSCREEN);
-  // };
+  const handlePriceAction = () => {
+    props?.navigation.navigate('PriceActionScreen');
+  };
+  const handleRecentTrade = () => {
+    props?.navigation.navigate(ROUTE_NAME.NIFTYBANKNIFTYSCREEN);
+  };
 
   const Taabs: Tab[] = [
     // {}
@@ -191,8 +192,8 @@ const Dashboard: React.FC<any> = (props: any) => {
     // {text: 'Top Gainer', onPress: handleButton1Press},
     // {text: 'Top savers', onPress: handleButton2Press},
     {text: 'New Listing', onPress: handleNewListing},
-    // {text: 'Price Action', onPress: handlePriceAction},
-    // {text: 'Nifty/Banknifty', onPress: handleRecentTrade},
+    {text: 'Price Action', onPress: handlePriceAction},
+    {text: 'Nifty/Banknifty', onPress: handleRecentTrade},
   ];
   const getDeviceInfo = async () => {
     const UniqueId = await DeviceInfo.getUniqueId();
@@ -720,7 +721,7 @@ const Dashboard: React.FC<any> = (props: any) => {
             <View style={styles.loaderContainer}>
               <Image source={IMAGES.Alert} style={styles.rightIcon} resizeMode="contain" />
               <Text allowFontScaling={false} style={styles.noDataLabel}>
-                {CONSTANT_TEXT.NO_DATA_FOUNG} in {selectData.segment.toLocaleUpperCase()}
+                {emptymsg}
               </Text>
             </View>
           ) : (

@@ -1,26 +1,34 @@
 import React, {useEffect, useRef, useState} from 'react';
-import {Platform, StyleSheet, Text, View} from 'react-native';
+import {Image, Text, View} from 'react-native';
 import {ScrollView, TouchableWithoutFeedback} from 'react-native-gesture-handler';
 import {useDispatch, useSelector} from 'react-redux';
-import {COLORS, normalizeFont, scaleHeight} from '../../../Constants/enums';
+import styles from './styles';
+import {CONSTANT_TEXT} from '../../../Constants/enums';
 import {getPredictionStock} from '../../../apis/Onboarding/SectorStock/SectorStockSlice';
 import MainContainer from '../../../Components/MainContainer';
 import BackWithoutSafeArea from '../../../Components/BackButton/BackWithoutSafeArea';
 import {formatDate} from '../../../screens/Dashboard/TableComponent/utils';
+import {Loader} from '../../../Components/Loader';
+import IMAGES from '../../../Constants/enums/ImagesEnum';
 import {Table} from 'react-native-table-component';
+import {useIsFocused} from '@react-navigation/native';
 
 const StocksPredictions: React.FC = ({route}) => {
-  const {symbol_id} = route.params;
+  const {symbol_id, symbol} = route.params;
+  const dispatch = useDispatch();
+  const isFocused = useIsFocused(); // Get the focused state
 
   const SectorStockData = useSelector((state: any) => state.SectorStockSlice);
-  const {getPredictStockFail, getPredictStockSuccess, isloading} = SectorStockData;
-  const [tableData, setTableData] = useState([]);
+  const {getPredictStockFail, getPredictStockSuccess, isloading, noDataFound} = SectorStockData;
 
-  const dispatch = useDispatch();
+  const [tableData, setTableData] = useState([]);
   const rightRef = useRef<ScrollView>(null);
+
   useEffect(() => {
-    handlePrecictionData();
-  }, []);
+    if (isFocused) {
+      handlePrecictionData();
+    }
+  }, [isFocused]);
 
   const handlePrecictionData = () => {
     dispatch(getPredictionStock({stock_id: symbol_id}));
@@ -39,7 +47,7 @@ const StocksPredictions: React.FC = ({route}) => {
       {label: 'Low', col: 'max_high'},
       {label: `%Gain or${'\n'}loss`, col: 'profit/loss'},
     ],
-    widthArr: [50, 120, 100, 120, 120],
+    widthArr: [40, 95, 80, 80, 80],
   };
   const [data, setData] = React.useState(tableDataSample);
 
@@ -48,8 +56,7 @@ const StocksPredictions: React.FC = ({route}) => {
   useEffect(() => {}, [getPredictStockSuccess]);
   const tableHeaders = ['Sno', 'recommendation_date', 'max_high', 'min_low', 'profit/loss'];
 
-  const getCellContent = (rowIndex: number, rowData: any, item: string, index) => {
-    console.log('', rowIndex, item, rowData, index);
+  const getCellContent = (rowIndex: number, rowData: any, item: string, index: number) => {
     {
       if (rowIndex === 0) {
         return (
@@ -116,119 +123,85 @@ const StocksPredictions: React.FC = ({route}) => {
   return (
     <MainContainer>
       <BackWithoutSafeArea />
-      <View
-        style={{
-          justifyContent: 'center',
-          alignItems: 'center',
-          marginTop: Platform.OS === 'ios' ? scaleHeight(22) : scaleHeight(22),
-        }}>
-        <Text style={{color: COLORS.Black, fontSize: normalizeFont(20), fontWeight: '600'}}>
+      <View style={styles.backcontainer}>
+        <Text style={styles.textRecent} allowFontScaling={false}>
           Recent Performance
+        </Text>
+        <Text style={styles.description} allowFontScaling={false}>
+          Green Signal on {symbol}
         </Text>
       </View>
       {/* Right Column */}
-      <View style={styles.container3}>
-        <ScrollView horizontal={true} bounces={false}>
-          <View>
-            {/* Right Column Tabs -> sell/buy */}
-            <ScrollView horizontal style={{}}>
-              {data.tableHead.map((item, index) => (
-                <TouchableWithoutFeedback key={index}>
-                  <View style={[styles.head, {width: data.widthArr[index]}]}>
-                    <Text allowFontScaling={false} style={styles.headText}>
-                      {item?.label}
-                    </Text>
-                  </View>
-                </TouchableWithoutFeedback>
-              ))}
-            </ScrollView>
-            <ScrollView ref={rightRef} scrollEventThrottle={16} bounces={false}>
-              <Table>
-                {filteredTableFeed &&
-                  filteredTableFeed.map(
-                    (rowData: any, index: number) => (
-                      console.log(index, rowData),
-                      (
-                        <View
-                          key={`stockTab${index}`}
-                          style={[
-                            styles.rowbox,
-                            {backgroundColor: index % 2 === 0 ? '#FFF' : '#FFF'},
-                          ]}>
-                          {tableHeaders.map(
-                            (item: any, rowIndex: number) => (
-                              console.log(rowIndex, item),
-                              (
-                                <View
-                                  key={`tableHead${index}`}
-                                  style={[
-                                    styles.cell,
-                                    {
-                                      width: data.widthArr[rowIndex],
-                                      backgroundColor: [1, 2].includes(rowIndex)
-                                        ? '#DFFFE8'
-                                        : 'transparent',
-                                    },
-                                  ]}>
-                                  {getCellContent(rowIndex, rowData, item, index)}
-                                </View>
-                              )
-                            ),
-                          )}
-                        </View>
-                      )
-                    ),
-                  )}
-              </Table>
-            </ScrollView>
-          </View>
-        </ScrollView>
-      </View>
+      {isloading ? (
+        <Loader />
+      ) : noDataFound ? (
+        <View style={styles.loaderContainer}>
+          <Image source={IMAGES.Alert} style={styles.rightIcon} resizeMode="contain" />
+          <Text allowFontScaling={false} style={styles.noDataLabel}>
+            {CONSTANT_TEXT.NO_DATA_FOUNG}
+          </Text>
+        </View>
+      ) : (
+        <View style={styles.container3}>
+          <ScrollView horizontal={true} bounces={false}>
+            <View>
+              {/* Right Column Tabs -> sell/buy */}
+              <ScrollView horizontal style={{}}>
+                {data.tableHead.map((item, index) => (
+                  <TouchableWithoutFeedback key={index}>
+                    <View style={[styles.head, {width: data.widthArr[index]}]}>
+                      <Text allowFontScaling={false} style={styles.headText}>
+                        {item?.label}
+                      </Text>
+                    </View>
+                  </TouchableWithoutFeedback>
+                ))}
+              </ScrollView>
+              <ScrollView ref={rightRef} scrollEventThrottle={16} bounces={false}>
+                <Table>
+                  {filteredTableFeed &&
+                    filteredTableFeed.map(
+                      (rowData: any, index: number) => (
+                        console.log(index, rowData),
+                        (
+                          <View
+                            key={`stockTab${index}`}
+                            style={[
+                              styles.rowbox,
+                              {backgroundColor: index % 2 === 0 ? '#fff' : '#f5f5f5'},
+                            ]}>
+                            {tableHeaders.map(
+                              (item: any, rowIndex: number) => (
+                                console.log(rowIndex, item),
+                                (
+                                  <View
+                                    key={`tableHead${index}`}
+                                    style={[
+                                      styles.cell,
+                                      {
+                                        width: data.widthArr[rowIndex],
+                                        backgroundColor: [1].includes(rowIndex)
+                                          ? '#EAFFEC'
+                                          : 'transparent',
+                                      },
+                                    ]}>
+                                    {getCellContent(rowIndex, rowData, item, index)}
+                                  </View>
+                                )
+                              ),
+                            )}
+                          </View>
+                        )
+                      ),
+                    )}
+                </Table>
+              </ScrollView>
+            </View>
+          </ScrollView>
+        </View>
+      )}
     </MainContainer>
   );
 };
-const styles = StyleSheet.create({
-  container3: {
-    backgroundColor: '#fff',
-    marginLeft: 10,
-    marginTop: 15,
-  },
-  head: {
-    height: 50,
-    justifyContent: 'center',
-    alignItems: 'center',
-    borderWidth: 1,
-    borderColor: '#D9D9D9',
-  },
-  headText: {
-    color: '#051933',
-    fontSize: 15,
-    fontWeight: '600',
-    textAlign: 'center',
-  },
-  rowbox: {
-    flexDirection: 'row',
-  },
-  cell: {
-    justifyContent: 'center',
-    borderWidth: 1,
-    borderColor: '#D9D9D9',
-    paddingVertical: 21,
-  },
-  text: {
-    fontSize: normalizeFont(15),
-    fontWeight: '700',
-    textAlign: 'center',
-    letterSpacing: 0.5,
-    color: '#07090B',
-  },
-  textDate: {
-    textAlign: 'center',
-    color: '#37383A',
-    fontSize: normalizeFont(11),
-    fontWeight: '400',
-    letterSpacing: -0.239,
-  },
-});
 
 export default StocksPredictions;

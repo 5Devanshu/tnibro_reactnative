@@ -7,6 +7,8 @@ const initialState = {
   isloading: false,
   getPredictStockFail: '',
   getPredictStockSuccess: [],
+  noDataFound: false,
+  emptymsg: '',
 };
 
 const SectorStockSlice = createSlice({
@@ -32,15 +34,22 @@ const SectorStockSlice = createSlice({
       state.isloading = true;
       state.getPredictStockFail = '';
       state.getPredictStockSuccess = [];
+      state.noDataFound = false;
+      state.emptymsg = '';
     },
     getPredictionStockSuccess(state, action) {
       state.isloading = false;
       state.getPredictStockSuccess = action.payload;
       state.getPredictStockFail = '';
+      if (action?.payload?.response.length == 0) {
+        state.noDataFound = true;
+        state.emptymsg = action?.payload?.message;
+      }
     },
     getPredictionStockFailure(state, action) {
       state.isloading = false;
       state.getPredictStockFail = action.payload;
+      state.emptymsg = '';
     },
   },
 });

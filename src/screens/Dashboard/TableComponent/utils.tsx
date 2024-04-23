@@ -193,7 +193,7 @@ export const stockTable = {
       icon: require('../../../assets/images/question.png'),
     },
     {
-      label: 'Price % Change',
+      label: '% Change',
       col: 'price_pct_change',
       icon: require('../../../assets/images/question.png'),
     },
@@ -203,12 +203,12 @@ export const stockTable = {
       icon: require('../../../assets/images/question.png'),
     },
     {
-      label: '7 days Avg Vol %',
+      label: '7d Avg Vol %',
       col: 'seven_days_vol_total',
       icon: require('../../../assets/images/question.png'),
     },
     {
-      label: '10 days Avg Vol %',
+      label: '10d Avg Vol %',
       col: 'seven_days_avg_vol',
       icon: require('../../../assets/images/question.png'),
     },

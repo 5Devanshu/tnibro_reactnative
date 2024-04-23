@@ -70,6 +70,7 @@ const HorizontalButtonGroup: React.FC<HorizontalButtonGroupProps> = ({
         <RefreshDropdown
           title="Tefresh"
           height={550}
+          disable={isAutoRefreshEnabled === true ? false : true}
           Value={isrefreshTime}
           data={timerefresh}
           defaultValue="all"

@@ -88,6 +88,24 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     letterSpacing: -0.508,
   },
+  lineaGradient: {
+    alignSelf: 'flex-start',
+    borderRadius: scaleWidth(6),
+    marginRight: scaleWidth(40),
+    marginTop: scaleHeight(10),
+  },
+  PerformanceContainer:{
+    alignItems: 'center',
+    flexDirection: 'row',
+  },
+  performanceIcon: {height: scaleHeight(19), width: scaleWidth(14.68), marginLeft: scaleWidth(5)},
+  TextRecent: {
+    paddingVertical: scaleHeight(8),
+    paddingHorizontal: scaleWidth(8),
+    color: COLORS.white,
+    fontSize: normalizeFont(12),
+    fontWeight: '700',
+  },
   backtesting: {
     color: '#438883',
     fontSize: normalizeFont(18),
@@ -95,6 +113,7 @@ const styles = StyleSheet.create({
     letterSpacing: -0.254,
     marginTop: scaleHeight(13),
   },
+  calendarIcon: {width: scaleWidth(60), height: scaleHeight(60)},
   backtestingcontainer: {
     flexDirection: 'row',
     width: '90%',

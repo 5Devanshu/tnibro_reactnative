@@ -31,6 +31,7 @@ import StocksPredictions from '../StocksPredictions';
 import {useIsFocused} from '@react-navigation/native';
 import {navigation, goBack} from '../../../Navigation/NavigationService';
 import {ROUTE_NAME} from '../../../Constants/enums';
+import LinearGradient from 'react-native-linear-gradient';
 
 interface SearchDetailProps {
   // navigation: any;
@@ -60,7 +61,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
   const [showPriceDialog, setShowPriceDialog] = useState<boolean>(false);
   const [defaultData, setDefaultData] = useState<any>(null);
   const [open, setOpen] = useState(false);
-
+  const [showbackTesting, setShowBackTesting] = useState(false);
   const today = new Date();
   // const startDate = getFormatedDate(today.setDate(today.getDate()), 'YYYY/MM/DD');
   const [selectedStartDate, setSelectedStartDate] = useState(today); /// use for selected date
@@ -290,7 +291,9 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
                 <Image
                   alt=""
                   resizeMode="contain"
-                  style={[{width: 34, height: 34, marginLeft: 10}]}
+                  style={[
+                    {width: scaleWidth(34), height: scaleHeight(34), marginLeft: scaleWidth(10)},
+                  ]}
                   source={IMAGES.Addalert}
                 />
               </TouchableOpacity>
@@ -329,6 +332,22 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
           )}
         </View>
         {/* backend testing */}
+        <LinearGradient colors={['#4BD874', '#2E8447']} style={styles.lineaGradient}>
+          <TouchableOpacity
+            style={styles.PerformanceContainer}
+            onPress={() =>
+              navigation(ROUTE_NAME.STOCK_PREDICTIONS, {
+                symbol_id: isSearchDetailSuccess?.response?.data?.symbol_id,
+                symbol: symbol,
+              })
+            }>
+            <Image source={IMAGES.RecentperIcon} style={styles.performanceIcon} />
+            <Text style={styles.TextRecent} allowFontScaling={false}>
+              Recent performance of green signal
+            </Text>
+          </TouchableOpacity>
+        </LinearGradient>
+
         <Text allowFontScaling={false} style={styles.backtesting}>
           Back Testing
         </Text>
@@ -337,7 +356,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
             <Image //calendar
               alt=""
               resizeMode="contain"
-              style={{width: 60, height: 60}}
+              style={styles.calendarIcon}
               source={IMAGES.calendar}
             />
           </TouchableWithoutFeedback>
@@ -346,94 +365,88 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
           </Text>
         </View>
         {/* Our Recommendation On or Before */}
-        <TouchableOpacity
-          style={{
-            backgroundColor: '#56AEA8',
-            alignItems: 'center',
-            justifyContent: 'flex-start',
-            alignSelf: 'flex-start',
-            borderRadius: scaleWidth(6),
-          }}
-          onPress={() =>
-            navigation(ROUTE_NAME.STOCK_PREDICTIONS, {
-              symbol_id: isSearchDetailSuccess?.response?.data?.symbol_id,
-            })
-          }>
-          <Text
+        {showbackTesting && (
+          <View
             style={{
-              paddingVertical: scaleHeight(8),
-              paddingHorizontal: scaleWidth(8),
-              color: COLORS.white,
-              fontSize: normalizeFont(11),
-              fontWeight: '700',
+              marginTop: scaleHeight(20),
             }}>
-            Recent performance
-          </Text>
-        </TouchableOpacity>
-        <View
-          style={{
-            marginTop: scaleHeight(20),
-          }}>
-          <Text allowFontScaling={false} style={styles.txt_SignalSince}>
-            Our Signal On or Before
-          </Text>
-          <View style={styles.Reccom_View}>
-            <Text allowFontScaling={false} style={styles.recommendationDate}>
-              {formatDate(selectedStartDate)}
-            </Text>
-            <Text
-              allowFontScaling={false}
-              style={[
-                styles.Txtrecommendation_Signal,
-                {
-                  color:
-                    isSearchDetailSuccess?.response?.recommendation?.recommendation_signal === 'Buy'
-                      ? '#339502'
-                      : COLORS.Binance_red,
-                },
-              ]}>
-              {'  '}
-              {isSearchDetailSuccess?.response?.recommendation?.recommendation_signal === 'Buy'
-                ? 'Green Signal'
-                : 'Red Alert'}
-            </Text>
-          </View>
-        </View>
-        {/* We're recommending */}
-        <View style={{marginTop: 8, marginBottom: 10}}>
-          <Text allowFontScaling={false} style={styles.txt_SignalSince}>
-            We're giving{' '}
-            <Text
-              allowFontScaling={false}
-              style={[
-                styles.Txtrecommendation_Signal,
-                {
-                  color:
-                    isSearchDetailSuccess?.response?.recommendation?.recommendation_signal === 'Buy'
-                      ? '#339502'
-                      : COLORS.Binance_red,
-                },
-              ]}>
-              {isSearchDetailSuccess?.response?.recommendation?.recommendation_signal === 'Buy'
-                ? 'Green Signal'
-                : 'Red Alert'}
-            </Text>
-          </Text>
-          <View style={styles.Reccom_View}>
-            <Text allowFontScaling={false} style={styles.txt_SignalSince}>
-              since:
-            </Text>
-            {isSearchDetailError ? (
-              <Text style={[styles.TxtNoResult2]}>Date is out of range</Text>
-            ) : (
-              <Text allowFontScaling={false} style={styles.recommendationDate}>
-                {' '}
-                {formatDate(isSearchDetailSuccess?.response?.recommendation?.date)}
-                {' '}
+            <View style={styles.Reccom_View}>
+              <Text allowFontScaling={false} style={styles.txt_SignalSince}>
+                Our Signal On{' '}
               </Text>
-            )}
+              <Text allowFontScaling={false} style={styles.recommendationDate}>
+                {formatDate(selectedStartDate)}
+              </Text>
+            </View>
+            <View style={styles.Reccom_View}>
+              {/* <Text allowFontScaling={false} style={styles.recommendationDate}>
+              {formatDate(selectedStartDate)} 
+            </Text> */}
+              <Text
+                allowFontScaling={false}
+                style={[
+                  styles.Txtrecommendation_Signal,
+                  {
+                    color:
+                      isSearchDetailSuccess?.response?.recommendation?.recommendation_signal ===
+                      'Buy'
+                        ? '#339502'
+                        : COLORS.Binance_red,
+                  },
+                ]}>
+                {'  '}
+                {isSearchDetailSuccess?.response?.recommendation?.recommendation_signal === 'Buy'
+                  ? 'Green Signal'
+                  : 'Red Alert'}
+              </Text>
+              <Text> {'  '}</Text>
+            </View>
           </View>
-        </View>
+        )}
+        {/* We're recommending */}
+        {showbackTesting && (
+          <View style={{marginTop: scaleHeight(8), marginBottom: scaleHeight(10)}}>
+            <Text allowFontScaling={false} style={styles.txt_SignalSince}>
+              We're giving{' '}
+              <Text
+                allowFontScaling={false}
+                style={[
+                  styles.Txtrecommendation_Signal,
+                  {
+                    color:
+                      isSearchDetailSuccess?.response?.recommendation?.recommendation_signal ===
+                      'Buy'
+                        ? '#339502'
+                        : COLORS.Binance_red,
+                  },
+                ]}>
+                {isSearchDetailSuccess?.response?.recommendation?.recommendation_signal === 'Buy'
+                  ? 'Green Signal'
+                  : 'Red Alert'}
+              </Text>
+            </Text>
+            <View style={styles.Reccom_View}>
+              <Text allowFontScaling={false} style={styles.txt_SignalSince}>
+                since:
+              </Text>
+              {isSearchDetailError ? (
+                <Text style={[styles.TxtNoResult2]}>Date is out of range</Text>
+              ) : (
+                <View style={styles.Reccom_View}>
+                  <Text allowFontScaling={false} style={styles.recommendationDate}>
+                    {' '}
+                    {formatDate(isSearchDetailSuccess?.response?.recommendation?.date)}
+                  </Text>
+                  <Text style={styles.txt_SignalSince}>
+                    {'  '}at{' '}
+                    {isSearchDetailSuccess?.response?.recommendation?.buyprice ||
+                      isSearchDetailSuccess?.response?.recommendation?.sellprice}
+                  </Text>
+                </View>
+              )}
+            </View>
+          </View>
+        )}
       </View>
     );
   };
@@ -469,7 +482,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
               <>
                 <Text
                   allowFontScaling={false}
-                  style={{fontSize: 11, fontStyle: 'italic', color: '#000'}}>
+                  style={{fontSize: normalizeFont(11), fontStyle: 'italic', color: '#000'}}>
                   {parsedObject3?.year_high_gap_pcnt}
                   {parsedObject3?.year_high_gap_pcnt > 0 && '%'} Away from 52 Weeks High
                 </Text>
@@ -477,7 +490,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
                   allowFontScaling={false}
                   style={{
                     textAlign: 'right',
-                    fontSize: 14,
+                    fontSize: normalizeFont(14),
                     color: '#000',
                     letterSpacing: -0.28,
                     fontWeight: '500',
@@ -553,7 +566,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
           </View>
           <View style={styles.stockDetailContainer}>
             <Text allowFontScaling={false} style={styles.txtStockDetail}>
-              stocks details
+              Stock Data
             </Text>
             <ContentDetail Detail={'CURRENT PRICE'} Value={stockDetail?.CMP} />
             <ContentDetail
@@ -633,6 +646,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
               setOpen(false);
               setSelectedStartDate(date);
               handleCloseModal(date);
+              setShowBackTesting(true);
             }}
             onCancel={() => {
               setOpen(false);

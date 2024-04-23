@@ -9,13 +9,70 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
   },
-  cell: {
-    height: '100%',
-    justifyContent: 'center',
-  },
   tableContainer: {
     flexDirection: 'row',
     backgroundColor: '#eee',
+  },
+  leftCol: {
+    //symbol box
+    width: scaleWidth(110),
+  },
+  blankCell: {
+    height: scaleHeight(54), ///// symbol height
+    backgroundColor: '#F0F0F0',
+    justifyContent: 'center',
+    alignItems: 'center',
+    // borderWidth: 1,
+  },
+  mainScroll: {
+    flex: 1,
+    // marginBottom: scaleHeight(20), ///bottom width of left symbol
+  },
+  rowbox: {
+    height: scaleHeight(100), //54 symbol name height
+    flexDirection: 'row',
+    marginBottom: scaleHeight(2),
+    backgroundColor: COLORS.PrimaryWhite,
+    justifyContent: 'center',
+    alignItems: 'center',
+    // borderWidth: 1,
+  },
+  txtsymbolName: {
+    textAlign: 'center',
+    color: '#1A1A1A',
+    fontSize: normalizeFont(12),
+    fontWeight:'500'
+  },
+  rightCol: {
+    flex: 1,
+    backgroundColor: '#F0F0F0',
+  },
+  tableHeader: {
+    // height: Platform.OS === 'ios' ? scaleHeight(53) : scaleHeight(55),
+    // borderWidth: 1,
+    height: scaleHeight(59),
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: '#F0F0F0',
+  },
+  // tabheaderText: {
+  //   width: '100%',
+  //   justifyContent: 'center',
+  // },
+  headertxt: {
+    color: '#4A5568',
+    fontSize: normalizeFont(14),
+    fontWeight: '400',
+  },
+  dataWrapper: {
+    // marginTop: scaleHeight(6), //early 10
+    // marginBottom: scaleHeight(20), //table bottom right side
+    // backgroundColor: 'blue',
+  },
+
+  cell: {
+    height: '100%',
+    justifyContent: 'center',
   },
   sortIcon: {
     width: scaleWidth(25),
@@ -27,24 +84,7 @@ const styles = StyleSheet.create({
     height: scaleHeight(20),
     tintColor: 'blue',
   },
-  leftCol: {
-    width: scaleWidth(110),
-  },
-  rightCol: {
-    flex: 1,
-    backgroundColor: '#F0F0F0',
-  },
-  blankCell: {
-    height: scaleHeight(54), ///// symbol height
-    backgroundColor: '#F0F0F0',
-    justifyContent: 'center',
-    alignItems: 'center',
-    flexDirection: 'row',
-    borderTopLeftRadius: scaleWidth(10),
-    borderRadius: scaleWidth(4),
-    borderWidth: 1,
-    borderColor: '#F0F0F0',
-  },
+
   tableStyle: {
     borderWidth: 1,
     borderColor,
@@ -55,13 +95,7 @@ const styles = StyleSheet.create({
   },
   wrapper: {flexDirection: 'row'},
   title: {flex: 1, backgroundColor: '#f6f8fa'},
-  rowbox: {
-    height: scaleHeight(100), //54
-    flexDirection: 'row',
-    marginTop: scaleHeight(9),
-    backgroundColor: COLORS.PrimaryWhite,
-    borderRadius: 4,
-  },
+
   recView: {
     justifyContent: 'space-between',
     flexDirection: 'row',
@@ -73,23 +107,7 @@ const styles = StyleSheet.create({
     color: '#1A1A1A',
     fontSize: normalizeFont(12),
   },
-  headertxt: {
-    color: '#0F1419',
-    fontSize: normalizeFont(11),
-    marginTop: scaleHeight(5),
-    alignSelf: 'center',
-  },
-  dataWrapper: {
-    marginTop: scaleHeight(6), //early 10
-    marginBottom: scaleHeight(20), //table bottom
-  },
-  mainScroll: {
-    flex: 1,
-    marginBottom: scaleHeight(20),
-  },
-  tableHeader: {
-    height: Platform.OS === 'ios' ? scaleHeight(53) : scaleHeight(55),
-  },
+
   paginationContainer: {
     flexDirection: 'row',
     justifyContent: 'flex-end',
@@ -180,16 +198,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginTop: scaleHeight(8),
   },
-  txtsymbolName: {
-    textAlign: 'center',
-    color: '#1A1A1A',
-    fontSize: normalizeFont(12),
-    marginTop: scaleHeight(10),
-  },
-  tabheaderText: {
-    width: '100%',
-    justifyContent: 'center',
-  },
+
   sortIcon2: {
     tintColor: 'black',
     width: scaleWidth(10),

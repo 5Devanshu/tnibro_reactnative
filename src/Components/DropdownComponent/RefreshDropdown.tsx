@@ -8,7 +8,7 @@ import {GlobalStyleValues} from '../../Constants/enums/globalStyleEnum';
 import {scaleHeight, scaleWidth} from '../../Constants/enums';
 
 const RefreshDropdown = (props: any) => {
-  const {title, data = [], onSelect, defaultValue = '', height, Value} = props;
+  const {title, data = [], onSelect, defaultValue = '', height, Value, disable} = props;
 
   const [value, setValue] = useState(defaultValue || '');
   const [isFocus, setIsFocus] = useState(false);
@@ -25,19 +25,24 @@ const RefreshDropdown = (props: any) => {
   }, [value, isFocus, title]);
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container]}>
       {/* {memoizedLabel} */}
       <Dropdown
         allowFontScaling={false}
-        style={[styles.dropdown, isFocus && {borderColor: 'blue'}]}
+        style={[
+          styles.dropdown,
+          isFocus && {borderColor: 'blue'},
+          disable && {borderColor: '#ccc'},
+        ]}
         placeholderStyle={styles.placeholderStyle}
         selectedTextStyle={styles.selectedTextStyle} //
         itemTextStyle={{color: COLORS.Black}}
         autoScroll={false}
         inputSearchStyle={styles.inputSearchStyle}
-        iconStyle={styles.iconStyle}
+        iconStyle={[styles.iconStyle, disable && {backgroundColor: '#ccc'}]}
         iconColor={COLORS.PrimaryWhite}
         data={data}
+        disable={disable}
         // search
         maxHeight={height}
         labelField="label"

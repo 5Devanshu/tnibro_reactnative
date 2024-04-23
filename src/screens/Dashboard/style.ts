@@ -1,6 +1,6 @@
 import {COLORS} from '../../Constants/enums/colorsEnum';
 import {StyleSheet} from 'react-native';
-import { scaleHeight, scaleWidth } from '../../Constants/enums';
+import {normalizeFont, scaleHeight, scaleWidth} from '../../Constants/enums';
 
 const styles = StyleSheet.create({
   container: {
@@ -84,12 +84,14 @@ const styles = StyleSheet.create({
   rightIcon: {
     width: scaleWidth(50),
     height: scaleHeight(50),
-    tintColor: '#CCCCCC',
+    tintColor: '#000000',
   },
   noDataLabel: {
     color: 'black',
     fontFamily: 'Montreal-Light',
-    fontSize: 26,
+    fontSize: normalizeFont(26),
+    textAlign: 'center',
+    marginHorizontal: scaleWidth(20),
   },
   tableBox: {
     borderWidth: 1,
@@ -98,7 +100,7 @@ const styles = StyleSheet.create({
     elevation: 5,
     // marginTop: 10,
     // borderRadius: 10,
-    flex:1
+    flex: 1,
   },
   rightIcon2: {
     width: scaleWidth(32),

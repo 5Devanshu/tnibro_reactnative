@@ -8,8 +8,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: COLORS.SecondaryGreen,
-    marginBottom: scaleHeight(60),
-    paddingTop: Platform.OS === 'ios' ? scaleHeight(70) : scaleHeight(85),
+    marginBottom: Platform.OS === 'ios' ? scaleHeight(50) : scaleHeight(10),
   },
   headerContainer: {
     marginHorizontal: scaleWidth(30),

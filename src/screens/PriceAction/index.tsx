@@ -1,9 +1,9 @@
 import React, {FC, useEffect, useState} from 'react';
 import {View, Text, ScrollView, ActivityIndicator, Platform} from 'react-native';
 import MainContainer from '../../Components/MainContainer';
-import BackWithoutSafeArea from '../../Components/BackButton/BackWithoutSafeArea';
+import TitleWithBackBtnHeader from '../../Components/BackButton/TitleWithBackBtnHeader';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
-import {navigation} from '../../Navigation/NavigationService';
+import {goBack, navigation} from '../../Navigation/NavigationService';
 import styles from './style';
 import {useIsFocused} from '@react-navigation/native';
 import {useDispatch, useSelector} from 'react-redux';
@@ -57,28 +57,23 @@ const PriceActionScreen: FC<PriceActionScreenProps> = () => {
 
   return (
     <MainContainer>
-      <BackWithoutSafeArea />
-      <View
-        style={{
-          justifyContent: 'center',
-          alignItems: 'center',
-          marginTop: Platform.OS === 'ios' ? scaleHeight(22) : scaleHeight(22),
-        }}>
-        <Text style={styles.Header_Text}>Price Action</Text>
-      </View>
-      <View
-        style={{flex: 1, marginTop: 15, marginLeft: 10, marginBottom: 10}}>
+      <TitleWithBackBtnHeader centerTitle="Price Action" onPressBackArrow={() => goBack()} />
+      <View style={styles.container}>
         {isLoading ? (
           <View style={styles.loaderContainer}>
             <ActivityIndicator size={CONSTANT_TEXT.LARGE} color="blue" />
           </View>
         ) : ispriceActionError ? (
           <View style={styles.loaderContainer}>
-            <Text>{ispriceActionError?.response}</Text>
+            <Text allowFontScaling={false} style={styles.errorMsg}>
+              {ispriceActionError?.response}
+            </Text>
           </View>
         ) : isDataLength ? (
           <View style={styles.loaderContainer}>
-            <Text style={{fontSize: 25, color: '#000'}}>No Data in the Price Action</Text>
+            <Text style={styles.errorMsg} allowFontScaling={false}>
+              No Data in the Price Action
+            </Text>
           </View>
         ) : (
           <PriceActionTable
@@ -87,7 +82,6 @@ const PriceActionScreen: FC<PriceActionScreenProps> = () => {
             tableStocksData={TableData}
             setTableStockeData={setTableData}
             noDataFound={isDataLength}
-            // selectData={selectData}
           />
         )}
       </View>

@@ -5,15 +5,9 @@ const styles = StyleSheet.create({
   flexarea: {
     ...styleBase.flex1,
   },
-  scrollviewDe: {
-    paddingTop: Platform.OS === 'ios' ? scaleHeight(70) : scaleHeight(85),
-    flex: 1,
-    marginBottom: scaleHeight(13),
-  },
+
   container: {
     flex: 1,
-    paddingTop: Platform.OS === 'ios' ? scaleHeight(70) : scaleHeight(85),
-
     backgroundColor: COLORS.SecondaryGreen,
     marginBottom: scaleHeight(60),
     marginHorizontal: scaleWidth(30),
@@ -44,8 +38,8 @@ const styles = StyleSheet.create({
     color: COLORS.Black,
   },
   shadowContainer: {
-    backgroundColor: 'white',
-    borderRadius: 11,
+    backgroundColor:COLORS.white,
+    borderRadius: scaleWidth(11),
     marginBottom: scaleHeight(42),
     shadowColor: '#000',
     shadowOffset: {width: 0, height: 1},
@@ -55,8 +49,7 @@ const styles = StyleSheet.create({
   },
   mainContainer: {
     flexDirection: 'row',
-    // justifyContent: 'space-between',
-    marginHorizontal: 25,
+    marginHorizontal: scaleWidth(25),
     paddingVertical: scaleHeight(20),
   },
   SymbolName: {
@@ -65,11 +58,6 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     textTransform: 'uppercase',
   },
-  // cmp: {
-  //   color: '#393F44',
-  //   fontSize: normalizeFont(20),
-  //   fontWeight: '500',
-  // },
   intraView: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -79,7 +67,7 @@ const styles = StyleSheet.create({
     width: '50%',
     alignItems: 'center',
     paddingVertical: scaleHeight(12),
-    borderBottomLeftRadius: 11,
+    borderBottomLeftRadius: scaleWidth(11),
   },
   TextIntraday: {
     color: COLORS.white,
@@ -93,14 +81,14 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.white,
     paddingVertical: scaleHeight(9),
     paddingHorizontal: scaleWidth(15),
-    marginTop: 3,
+    marginTop: scaleHeight(3),
   },
   swingContainer: {
     backgroundColor: '#4B9375',
     width: '50%',
     alignItems: 'center',
     paddingVertical: scaleHeight(12),
-    borderBottomRightRadius: 11,
+    borderBottomRightRadius: scaleWidth(11),
   },
 });
 export default styles;

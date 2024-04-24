@@ -2,7 +2,7 @@ import React, {useState, useEffect} from 'react';
 import {View, Text, TouchableOpacity} from 'react-native';
 import {FlatList, ScrollView} from 'react-native-gesture-handler';
 import MainContainer from '../../../Components/MainContainer';
-import BackWithoutSafeArea from '../../../Components/BackButton/BackWithoutSafeArea';
+import BackWithCenterIcons from '../../../Components/BackButton/BackWithCenterIcons';
 import styles from './styles';
 import {useDispatch, useSelector} from 'react-redux';
 import {getIndicesTrade} from '../../../apis/Onboarding/TradeApi/TradeSlice';
@@ -139,7 +139,7 @@ const NiftyBankniftyScreen: React.FC = () => {
   };
   return (
     <MainContainer>
-      <BackWithoutSafeArea />
+      <BackWithCenterIcons />
       {isloading ? (
         <Loader />
       ) : (

@@ -1,7 +1,7 @@
 import React, {useState, useEffect} from 'react';
 import {FlatList, View, Text, Image, ActivityIndicator, TouchableOpacity} from 'react-native';
 import MainContainer from '../../Components/MainContainer';
-import BackWithoutSafeArea from '../../Components/BackButton/BackWithoutSafeArea';
+import BackWithCenterIcons from '../../Components/BackButton/BackWithCenterIcons';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import styles from './styles';
 import {useDispatch, useSelector} from 'react-redux';
@@ -346,7 +346,7 @@ const RecentTradeScreen: React.FC = ({route}) => {
   };
   return (
     <MainContainer>
-      <BackWithoutSafeArea additionalAction={clearAllData} />
+      <BackWithCenterIcons additionalAction={clearAllData} />
       {isloader ? (
         <Loader />
       ) : (

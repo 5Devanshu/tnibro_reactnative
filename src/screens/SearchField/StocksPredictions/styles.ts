@@ -4,7 +4,7 @@ import {COLORS, normalizeFont, scaleHeight, scaleWidth} from '../../../Constants
 const styles = StyleSheet.create({
   backcontainer: {
     justifyContent: 'center',
-    marginTop: Platform.OS === 'ios' ? scaleHeight(70) : scaleHeight(85),
+    marginTop: Platform.OS === 'ios' ? scaleHeight(10) : scaleHeight(10),
     marginHorizontal: scaleWidth(30),
   },
   textRecent: {
@@ -19,10 +19,13 @@ const styles = StyleSheet.create({
     letterSpacing: 1,
     marginTop: scaleHeight(5),
   },
-  container3: {
+  tableContainer: {
+    flexDirection: 'row',
     backgroundColor: '#E5FFED',
-    marginLeft: scaleWidth(10),
     marginTop: scaleHeight(15),
+  },
+  container3: {
+    marginLeft: scaleWidth(10),
     marginBottom: Platform.OS === 'ios' ? scaleHeight(20) : scaleHeight(20),
     flex: 1,
   },
@@ -30,8 +33,9 @@ const styles = StyleSheet.create({
     height: scaleHeight(50),
     justifyContent: 'center',
     alignItems: 'center',
-    borderColor: '#D9D9D9',
-    backgroundColor: '#F0F0F0',
+    borderColor: '#f0f0f0',
+    backgroundColor: COLORS.white,
+    borderWidth: scaleWidth(1),
   },
   headText: {
     color: '#051933',
@@ -41,11 +45,15 @@ const styles = StyleSheet.create({
   },
   rowbox: {
     flexDirection: 'row',
+    borderRadius: scaleWidth(4),
+    borderWidth: scaleWidth(1),
+    borderColor: '#f0f0f0',
   },
   cell: {
     justifyContent: 'center',
-    borderColor: '#D9D9D9',
+    borderColor: '#f0f0f0',
     paddingVertical: scaleHeight(21),
+    borderWidth: scaleWidth(1),
   },
   text: {
     fontSize: normalizeFont(14),
@@ -72,7 +80,7 @@ const styles = StyleSheet.create({
     tintColor: '#000000',
   },
   noDataLabel: {
-    color: 'black',
+    color: COLORS.Black,
     fontFamily: 'Montreal-Light',
     fontSize: normalizeFont(26),
     textAlign: 'center',

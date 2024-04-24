@@ -3,21 +3,17 @@ import {COLORS} from '../../Constants/enums';
 import {normalizeFont, scaleHeight, scaleWidth} from '../../Constants/enums/Dimensions';
 
 const styles = StyleSheet.create({
-  scrollviewDe: {
-    paddingTop: Platform.OS === 'ios' ? scaleHeight(70) : scaleHeight(85),
-    marginHorizontal: scaleWidth(10),
+  container: {
     flex: 1,
-    marginBottom: scaleHeight(13),
-  },
-  Header_Text: {
-    color: COLORS.Black,
-    fontSize: normalizeFont(24),
-    fontWeight: 'bold',
+    marginTop: scaleHeight(15),
+    marginLeft: scaleWidth(10),
+    marginBottom: scaleHeight(10),
   },
   loaderContainer: {
     height: scaleHeight(650),
     justifyContent: 'center',
     alignItems: 'center',
   },
+  errorMsg: {fontSize: normalizeFont(25), color: '#000'},
 });
 export default styles;

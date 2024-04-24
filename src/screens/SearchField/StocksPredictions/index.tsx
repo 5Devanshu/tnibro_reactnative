@@ -6,7 +6,7 @@ import styles from './styles';
 import {CONSTANT_TEXT} from '../../../Constants/enums';
 import {getPredictionStock} from '../../../apis/Onboarding/SectorStock/SectorStockSlice';
 import MainContainer from '../../../Components/MainContainer';
-import BackWithoutSafeArea from '../../../Components/BackButton/BackWithoutSafeArea';
+import BackWithCenterIcons from '../../../Components/BackButton/BackWithCenterIcons';
 import {formatDate} from '../../../screens/Dashboard/TableComponent/utils';
 import {Loader} from '../../../Components/Loader';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
@@ -122,7 +122,7 @@ const StocksPredictions: React.FC = ({route}) => {
 
   return (
     <MainContainer>
-      <BackWithoutSafeArea />
+      <BackWithCenterIcons />
       <View style={styles.backcontainer}>
         <Text style={styles.textRecent} allowFontScaling={false}>
           Recent Performance
@@ -142,62 +142,52 @@ const StocksPredictions: React.FC = ({route}) => {
           </Text>
         </View>
       ) : (
-        <View style={styles.container3}>
-          <ScrollView horizontal={true} bounces={false}>
-            <View>
-              {/* Right Column Tabs -> sell/buy */}
-              <ScrollView horizontal style={{}}>
-                {data.tableHead.map((item, index) => (
-                  <TouchableWithoutFeedback key={index}>
-                    <View style={[styles.head, {width: data.widthArr[index]}]}>
-                      <Text allowFontScaling={false} style={styles.headText}>
-                        {item?.label}
-                      </Text>
-                    </View>
-                  </TouchableWithoutFeedback>
-                ))}
-              </ScrollView>
-              <ScrollView ref={rightRef} scrollEventThrottle={16} bounces={false}>
-                <Table>
-                  {filteredTableFeed &&
-                    filteredTableFeed.map(
-                      (rowData: any, index: number) => (
-                        console.log(index, rowData),
-                        (
-                          <View
-                            key={`stockTab${index}`}
-                            style={[
-                              styles.rowbox,
-                              {backgroundColor: index % 2 === 0 ? '#fff' : '#f5f5f5'},
-                            ]}>
-                            {tableHeaders.map(
-                              (item: any, rowIndex: number) => (
-                                console.log(rowIndex, item),
-                                (
-                                  <View
-                                    key={`tableHead${index}`}
-                                    style={[
-                                      styles.cell,
-                                      {
-                                        width: data.widthArr[rowIndex],
-                                        backgroundColor: [1].includes(rowIndex)
-                                          ? '#EAFFEC'
-                                          : 'transparent',
-                                      },
-                                    ]}>
-                                    {getCellContent(rowIndex, rowData, item, index)}
-                                  </View>
-                                )
-                              ),
-                            )}
-                          </View>
-                        )
-                      ),
-                    )}
-                </Table>
-              </ScrollView>
-            </View>
-          </ScrollView>
+        <View style={styles.tableContainer}>
+          <View style={styles.container3}>
+            <ScrollView horizontal={true} bounces={false}>
+              <View>
+                {/* Right Column Tabs -> sell/buy */}
+                <ScrollView horizontal style={{}}>
+                  {data.tableHead.map((item, index) => (
+                    <TouchableWithoutFeedback key={index}>
+                      <View style={[styles.head, {width: data.widthArr[index]}]}>
+                        <Text allowFontScaling={false} style={styles.headText}>
+                          {item?.label}
+                        </Text>
+                      </View>
+                    </TouchableWithoutFeedback>
+                  ))}
+                </ScrollView>
+                <ScrollView ref={rightRef} scrollEventThrottle={16} bounces={false}>
+                  <Table>
+                    {filteredTableFeed &&
+                      filteredTableFeed.map((rowData: any, index: number) => (
+                        <View
+                          key={`stockTab${index}`}
+                          style={[
+                            styles.rowbox,
+                            {backgroundColor: index % 2 === 0 ? '#fff' : '#f5f5f5'},
+                          ]}>
+                          {tableHeaders.map((item: any, rowIndex: number) => (
+                            <View
+                              key={`tableHead${index}`}
+                              style={[
+                                styles.cell,
+                                {
+                                  width: data.widthArr[rowIndex],
+                                  backgroundColor: [1].includes(rowIndex) ? '#EAFFEC' : 'fff',
+                                },
+                              ]}>
+                              {getCellContent(rowIndex, rowData, item, index)}
+                            </View>
+                          ))}
+                        </View>
+                      ))}
+                  </Table>
+                </ScrollView>
+              </View>
+            </ScrollView>
+          </View>
         </View>
       )}
     </MainContainer>

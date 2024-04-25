@@ -47,7 +47,6 @@ const styles = StyleSheet.create({
 
 const NoInternetModal = (): JSX.Element => {
   const {isConnected} = useNetInfo();
-  console.log('isConnected', isConnected);
   const onPressOutside = () => {};
   return (
     <ModalContainer

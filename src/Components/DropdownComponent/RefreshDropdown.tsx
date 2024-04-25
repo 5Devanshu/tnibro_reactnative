@@ -68,7 +68,7 @@ const styles = StyleSheet.create({
   },
   dropdown: {
     height: scaleHeight(FixedValue.CONSTANT_VALUE_28),
-    width: scaleWidth(FixedValue.CONSTANT_VALUE_100),
+    width: scaleWidth(FixedValue.CONSTANT_VALUE_90),
     borderColor: COLORS.PrimaryGreen,
     borderWidth: FixedValue.CONSTANT_VALUE_1,
     borderRadius: 10,

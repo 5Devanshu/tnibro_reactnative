@@ -38,7 +38,6 @@ function* getSectorStockApi(action) {
   }
 }
 function* getPredictionStockApi(action) {
-  console.log('getPredictionStockApi_action', action);
   let id = action.payload.stock_id;
 
   try {

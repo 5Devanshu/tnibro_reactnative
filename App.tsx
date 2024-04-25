@@ -28,18 +28,14 @@ export default function App() {
 
     //Method for handling notifications received while app in foreground
     OneSignal.setNotificationWillShowInForegroundHandler(notificationReceivedEvent => {
-      console.log('OneSignal: notification will show in foreground:', notificationReceivedEvent);
       let notification = notificationReceivedEvent.getNotification();
-      console.log('notification: ', notification);
       const data = notification.additionalData;
-      console.log('additionalData: ', data);
       // Complete with null means don't show a notification.
       notificationReceivedEvent.complete(notification);
     });
 
     //Method for handling notifications opened
     OneSignal.setNotificationOpenedHandler(notification => {
-      console.log('OneSignal: notification opened:', notification);
     });
     const timeout = setTimeout(() => {
       OneSignal.getDeviceState().then(data => {
@@ -47,8 +43,8 @@ export default function App() {
         //console.log("DEVICE_ID",oneSignal_userId)
         if (oneSignal_userId) {
           AsyncStorage.setItem('oneSignal_userId', oneSignal_userId)
-            .then(() => console.log('Data stored successfully in AsyncStorage'))
-            .catch(error => console.log('Error storing data in AsyncStorage:', error));
+            .then(() => console.log(''))
+            .catch(error => console.log('', error));
         }
       });
     }, 15000);

@@ -88,7 +88,6 @@ export default function Login({navigation, route}) {
   //       }, 1000)
   //     }
   //   } catch (error) {
-  //     console.log('HSERR::', error);
   //   }
   // };
 

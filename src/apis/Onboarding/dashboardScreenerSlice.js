@@ -102,7 +102,6 @@ const dashboardScreenerSlice = createSlice({
         state.isdashboardScreenerSuccess = temp;
       } else if (column === 'buy_date') {
         let temp = [...screenerData];
-        console.log('Buy_response', screenerData);
         const buypricesArray = temp.filter(item => item.recommended?.buyprice);
         if (direction === 'asc') {
           buypricesArray.sort((a, b) => {
@@ -132,10 +131,7 @@ const dashboardScreenerSlice = createSlice({
         state.isdashboardScreenerSuccess = buypricesArray;
       } else if (column === 'sell_date') {
         let temp = [...screenerData];
-        console.log('Sell_response', screenerData);
-
         const sellpricesArray = temp.filter(item => item.recommended?.sellprice);
-        console.log('filter_Data', sellpricesArray);
         if (direction === 'asc') {
           sellpricesArray.sort((a, b) => {
             let date1 = new Date(a.recommended?.date);
@@ -541,7 +537,6 @@ const dashboardScreenerSlice = createSlice({
       //   newFilterData = response;
       // } else if (type === 'prev_candlestick') {
       //   newFilterData = response.filter(item => item.previous_pattern === pattern);
-      //   console.log('newfilterData', newFilterData);
       // } else if (type === 'curr_candlestick') {
       //   newFilterData = response.filter(item => item.pattern === pattern);
       // }

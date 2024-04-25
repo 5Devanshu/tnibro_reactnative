@@ -56,7 +56,6 @@ const AlertModal = (props: any) => {
     const userid = await AsyncStorage.getItem('userId');
     let oneSignal_userId = await AsyncStorage.getItem('oneSignal_userId');
     if (userid && oneSignal_userId) {
-      console.log('userid', userid, 'oneSignal_userId', oneSignal_userId);
       dispatch(
         uploadFcmToken({
           userid: userid,

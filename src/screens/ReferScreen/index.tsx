@@ -87,7 +87,6 @@ const ReferScreen: FC<ReferScreenProps> = ({navigation}) => {
       };
 
       const result = await Share.open(options);
-      console.log('Referral code shared successfully:', result);
     } catch (error) {
       console.error('Error sharing referral code:', error);
     }
@@ -112,9 +111,7 @@ const ReferScreen: FC<ReferScreenProps> = ({navigation}) => {
         dynamicLinks.ShortLinkType.DEFAULT,
       );
       return Link;
-    } catch (error) {
-      console.log('generateLink_Error', error);
-    }
+    } catch (error) {}
   };
   const shareToWhatsApp = async () => {
     const getLink = await generateLink();
@@ -146,7 +143,6 @@ const ReferScreen: FC<ReferScreenProps> = ({navigation}) => {
     )}&quote=${encodeURIComponent(message)}`;
     try {
       await Linking.openURL(facebookShareUrl);
-      console.log('Opened Facebook for sharing');
     } catch (error) {
       console.error('Error opening Facebook for sharing:', error);
 
@@ -156,7 +152,6 @@ const ReferScreen: FC<ReferScreenProps> = ({navigation}) => {
       )}&quote=${encodeURIComponent(message)}`;
       try {
         await Linking.openURL(facebookBrowserUrl);
-        console.log('Opened Facebook in the browser for sharing');
       } catch (browserError) {
         console.error('Error opening Facebook in the browser for sharing:', browserError);
       }
@@ -177,7 +172,6 @@ const ReferScreen: FC<ReferScreenProps> = ({navigation}) => {
         message + ' ' + getLink,
       )}`;
       await Linking.openURL(twitterDirectMessageUrl);
-      console.log('Opened Twitter for sending a direct message');
     } catch (error) {
       // console.error('Error opening Twitter for sending a direct message:', error);
       // If the Twitter app is not installed, attempt to open in the browser
@@ -186,7 +180,6 @@ const ReferScreen: FC<ReferScreenProps> = ({navigation}) => {
       )}`;
       try {
         await Linking.openURL(twitterBrowserUrl);
-        console.log('Opened Twitter in the browser for sending a direct message');
       } catch (browserError) {
         console.error(
           'Error opening Twitter in the browser for sending a direct message:',
@@ -198,7 +191,6 @@ const ReferScreen: FC<ReferScreenProps> = ({navigation}) => {
       //   // Open Twitter for posting a tweet
       //   const twitterPostUrl = `twitter://post?message=${encodeURIComponent(message + ' ' + getLink)}`;
       //   await Linking.openURL(twitterPostUrl);
-      //   console.log('Opened Twitter for posting a tweet');
       // } catch (error) {
       //   console.error('Error opening Twitter for posting a tweet:', error);
 
@@ -206,7 +198,6 @@ const ReferScreen: FC<ReferScreenProps> = ({navigation}) => {
       //   const twitterBrowserUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(message + ' ' + getLink)}`;
       //   try {
       //     await Linking.openURL(twitterBrowserUrl);
-      //     console.log('Opened Twitter in the browser for posting a tweet');
       //   } catch (browserError) {
       //     console.error('Error opening Twitter in the browser for posting a tweet:', browserError);
       //   }
@@ -222,7 +213,6 @@ const ReferScreen: FC<ReferScreenProps> = ({navigation}) => {
     try {
       // Open LinkedIn for sharing content
       await Linking.openURL(linkedinUrl);
-      console.log('Opened LinkedIn for sharing content');
     } catch (error) {
       console.error('Error opening LinkedIn for sharing content:', error);
     }
@@ -236,7 +226,6 @@ const ReferScreen: FC<ReferScreenProps> = ({navigation}) => {
       // const instagramUrl = `instagram://msg?text=${message + ' ' + getLink}`;
       const instagramUrl = `instagram://msg?text=${message} ${getLink}`;
       await Linking.openURL(instagramUrl);
-      console.log('Opened Instagram for sharing a message');
     } catch (error) {
       console.error('Error opening Instagram for sharing a message:', error);
       // If the Instagram app is not installed, attempt to open in the browser
@@ -245,7 +234,6 @@ const ReferScreen: FC<ReferScreenProps> = ({navigation}) => {
       )}`;
       try {
         await Linking.openURL(instagramBrowserUrl);
-        console.log('Opened Instagram in the browser for sharing a message');
       } catch (browserError) {
         console.error(
           'Error opening Instagram in the browser for sharing a message:',

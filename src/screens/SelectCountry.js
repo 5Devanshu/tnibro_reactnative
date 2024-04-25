@@ -23,9 +23,7 @@ export default function SelectCountry({navigation}) {
       setSelectedCountry(country.country);
       await dispatch(saveGlobalData(country?.country));
       navigation.navigate('Login');
-    } catch (error) {
-      console.log('HCSERR::', error);
-    }
+    } catch (error) {}
   };
   useEffect(() => {
     OneSignal.setAppId('3a7e2c4a-c9e1-4eb1-9257-cbd1130f4c49'); //production
@@ -34,21 +32,16 @@ export default function SelectCountry({navigation}) {
     OneSignal.promptForPushNotificationsWithUserResponse();
 
     OneSignal.setNotificationWillShowInForegroundHandler(notificationReceivedEvent => {
-      console.log('OneSignal: notification will show in foreground:', notificationReceivedEvent);
       let notification = notificationReceivedEvent.getNotification();
-      console.log('notification: ', notification);
       const data = notification.additionalData;
-      console.log('additionalData: ', data);
       notificationReceivedEvent.complete(notification);
     });
 
     OneSignal.setNotificationOpenedHandler(notification => {
-      console.log('OneSignal: notification opened:', notification);
     });
     const timeout = setTimeout(() => {
       OneSignal.getDeviceState().then(data => {
         const oneSignal_userId = data?.userId;
-        console.log('DEVICE_ID', oneSignal_userId);
         if (oneSignal_userId) {
           AsyncStorage.setItem('oneSignal_userId', oneSignal_userId)
             .then(() => console.log('Data stored successfully in AsyncStorage'))

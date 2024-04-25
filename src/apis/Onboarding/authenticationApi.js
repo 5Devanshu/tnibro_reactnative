@@ -184,7 +184,6 @@ function UserException(message) {
 function* loginAPI(action) {
   try {
     const response = yield call(() => postRequest('tnibroapp/enroll', action.payload));
-    // console.log('URLloginAPI', response);
     yield put(loginSuccess(response.data));
     if (response?.data?.is_email_verified) {
       yield put(getUserDetails());
@@ -211,7 +210,6 @@ function* signUpAPI(action) {
   try {
     // const response = yield call(() => postRequest('signup', action.payload)); //oldurl
     const response = yield call(() => postRequest('tnibroapp/enroll', action.payload));
-    console.log('URLsignUpAPI', response);
     yield put(signUpSuccess(response));
   } catch (error) {
     yield put(signUpFailure(error.response));
@@ -221,7 +219,6 @@ function* signUpAPI(action) {
 function* verifyOtpApi(action) {
   try {
     const response = yield call(() => postRequest('enroll/verifyotp', action.payload));
-    // console.log('response_verifie', response);
     yield put(verifyOtpSuccess(response));
   } catch (error) {
     yield put(verifyOtpFailure(error.response));
@@ -255,7 +252,6 @@ function* fcmUploadApi(action) {
         device_id: device_id,
       }),
     );
-    // console.log('responseFCM', response);
     yield put(uploadFcmTokenSuccess(response?.data));
   } catch (error) {
     yield put(uploadFcmTokenFailure(error.response));
@@ -303,7 +299,6 @@ function* editProfileDataAPI(action) {
     yield put(editProfileDataSuccess(response.data));
   } catch (error) {
     yield put(editProfileDataError(error.response));
-    console.log('error', error.response);
   }
 }
 
@@ -474,8 +469,6 @@ function* getWatchlistTableApi(action) {
     );
     yield put(getWatchlistTableSuccess(response.data));
   } catch (error) {
-    console.log('ERRORR_getWatchlistTableAp', error);
-
     yield put(getWatchlistTableFailure(error.response));
   }
 }

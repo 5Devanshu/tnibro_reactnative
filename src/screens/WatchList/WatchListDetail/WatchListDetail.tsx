@@ -71,7 +71,6 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
     } else if (isWatchlistError) {
       ToastHandler(false, isWatchlistError?.data?.detail);
     } else {
-      console.log('ELSE part execute');
     }
   }, [isWatchlistSuccess, isWatchlistError]);
 

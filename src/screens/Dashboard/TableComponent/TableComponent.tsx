@@ -117,9 +117,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
         if (storedFilters) {
           setSelectedFilters(JSON.parse(storedFilters));
         }
-      } catch (error) {
-        console.log('Error retrieving selected filters:', error);
-      }
+      } catch (error) { }
     };
 
     fetchSelectedFilters();
@@ -156,9 +154,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
   const storeSelectedFilters = async () => {
     try {
       await AsyncStorage.setItem('selected_Filters', JSON.stringify(selectedFilters));
-    } catch (error) {
-      console.log('Error storing selected filters:::', error);
-    }
+    } catch (error) {}
   };
 
   function calcOperatorValues(value1, optr, value2) {
@@ -249,13 +245,13 @@ const TableComponent: React.FC<TableComponentProps> = ({
           } else if (j === 3) {
             testArr.push(isdashboardScreenerSuccess[i][headers[j]].pct);
           } else if (j === 7) {
-            // console.log('');
+            //
           } else if (j === 8) {
-            // console.log('');
+            // 
           } else if (j === 10 || j === 11) {
-            // console.log('');
+            //
           } else if (j === 15) {
-            // console.log('');
+            //
           } else if (j === 16) {
             let temp = JSON.parse(isdashboardScreenerSuccess[i][headers[j]]);
             testArr.push(temp?.year_low || '--');
@@ -337,7 +333,6 @@ const TableComponent: React.FC<TableComponentProps> = ({
       setTableStockeData(temp);
     } else if (column === 'buy_date') {
       let temp = [...screenerData];
-      console.log('Buy_response', screenerData);
       const buypricesArray = temp.filter(item => item.previous_recommendation?.buyprice);
       if (direction === 'asc') {
         buypricesArray.sort((a, b) => {

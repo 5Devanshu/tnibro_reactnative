@@ -135,9 +135,7 @@ export default function Otp({navigation, route}) {
     try {
       await AsyncStorage.setItem('accessToken', isAccessToken);
       navigation.push('Home');
-    } catch (error) {
-      console.log('HSERR::', error);
-    }
+    } catch (error) {}
   };
 
   const onGoBack = () => {

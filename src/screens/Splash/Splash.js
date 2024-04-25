@@ -27,14 +27,11 @@ const Splash = ({navigation}) => {
     setTimeout(() => {
       try {
         if (!token) {
-          // navigation.navigate('SelectCountry');
           navigation.navigate('OnBoardingScreen');
         } else if (selectedCountry === 'India' || emailVerified === 'true') {
           dispatch(setInternalToken(token));
           navigation.navigate('Home');
         } else {
-          console.log('Else part execute');
-          // navigation.navigate('SelectCountry');//OnBoardingScreen
           navigation.navigate('OnBoardingScreen');//
         }
       } catch (error) {

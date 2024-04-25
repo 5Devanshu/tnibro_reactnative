@@ -106,7 +106,6 @@ const OptionDetailScreen: React.FC<OptionListProps> = ({navigation, route}) => {
     if (!selectData.expireDate) return;
 
     if (isOptionchainSuccess) {
-      console.log('challllaaaa');
       dispatch(
         optionchainTable({
           expirytime: selectData.expireDate,
@@ -278,7 +277,6 @@ const OptionDetailScreen: React.FC<OptionListProps> = ({navigation, route}) => {
               defaultValue="geeeeeeeee"
               height={300}
               onSelect={val => {
-                // console.log('-----', val);
                 handleSelectedSymbol('symbol', val?.value);
               }}
             />

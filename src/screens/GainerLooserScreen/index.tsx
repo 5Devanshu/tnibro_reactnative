@@ -13,7 +13,6 @@ import {getGainerData} from '../../apis/Onboarding/gainerSlice';
 import {useDispatch, useSelector} from 'react-redux';
 import {COLORS} from '../../Constants/enums/colorsEnum';
 import {useIsFocused} from '@react-navigation/native';
-import {isTablet} from 'react-native-device-info';
 import moment from 'moment';
 import {Image} from 'react-native';
 import IMAGES from '../../Constants/enums/ImagesEnum';
@@ -39,22 +38,14 @@ const GainerLooserScreen = ({route, navigation}) => {
   const [tinymcedata, setTinymceData] = React.useState([]);
   const [isclick, setIsClick] = React.useState(true);
 
-  // console.log('isGainerDataSuccess', isGainerDataSuccess);
 
   const getTableData = () => {
-    //api hit
     let parampayload = {
       segment: segment,
       category: category,
     };
     dispatch(getGainerData(parampayload));
   };
-  // React.useEffect(() => {
-  //   ///store the api hit data
-  //   if (isGainerDataSuccess) {
-  //     setTableData(isGainerDataSuccess?.response);
-  //   }
-  // }, [isGainerDataSuccess]);
   useEffect(() => {
     if (isFocused) getTableData();
   }, [isFocused]);
@@ -86,7 +77,7 @@ const GainerLooserScreen = ({route, navigation}) => {
     return moment(date).format('MMM D,YYYY');
   }
 
-  const mappedArray = isGainerDataSuccess.map(item => {
+  const mappedArray = isGainerDataSuccess && isGainerDataSuccess.map(item => {
     return {
       symbol: item.symbol,
       date: item.recommendation.date,

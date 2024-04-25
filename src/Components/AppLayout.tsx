@@ -18,7 +18,7 @@ import IMAGES from '../Constants/enums/ImagesEnum';
 import {COLORS} from '../Constants/enums/colorsEnum';
 import FONTS from '../Constants/enums/Fonts';
 import MainComponent from './MainContainer';
-import { scaleHeight, scaleWidth } from '../Constants/enums';
+import {scaleHeight, scaleWidth} from '../Constants/enums';
 
 var Sound = require('react-native-sound');
 interface Props {
@@ -62,7 +62,6 @@ const AppLayout: React.FC<Props> = ({
   const playSound = () => {
     let sound = new Sound('tni_notif.wav', Sound.MAIN_BUNDLE, error => {
       if (error) {
-        console.log('failed to load the sound', error);
       } else {
         sound.play(); // have to put the call to play() in the onload callback
       }
@@ -77,95 +76,93 @@ const AppLayout: React.FC<Props> = ({
 
   return (
     <MainComponent>
-    <SafeAreaView style={{flex: 1,backgroundColor: '#DFFFE8' }}>
-      {/* <ImageBackground source={IMAGES.Tni_Back} resizeMode="cover" style={{flex: 1}}> */}
-      <View style={styles.header}>
-        <TouchableWithoutFeedback
-              hitSlop={styles.hitslop}
-              onPress={onBackPress}>
-          <View style={styles.backContainer}>
-            <Image
-              alt=""
-              resizeMode="contain"
-              style={styles.backIcon}
-              source={threeLine ? IMAGES.Menu : require('../assets/arrow.png')}
-            />
-          </View>
-        </TouchableWithoutFeedback>
-        <View style={styles.titleContainer}>
-          {isDashboard ? (
-            <Image
-              alt=""
-              resizeMode="contain"
-              style={styles.headerImg}
-              source={IMAGES.Logotnibro}
-            />
-          ) : (
-            <>
-              <TouchableOpacity
-                onPress={handleSearch}
-                activeOpacity={1}
-                style={{
-                  borderRadius: 8.162,
-                  borderWidth: 0.816,
-                  borderColor: '#E5E6ED',
-                  backgroundColor: COLORS.PrimaryWhite,
-                  display: 'flex',
-                  paddingVertical: scaleHeight(10.2),
-                  flexDirection: 'row',
-                  paddingLeft: scaleWidth(11),
-                  paddingRight: scaleWidth(55.41),
-                  gap: 15,
-                  alignItems: 'center',
-                }}>
-                <Image source={IMAGES.Search_icon} style={{height: 14, width: 14}} />
-                <Text
-                  // allowFontScaling={false}
+      <SafeAreaView style={{flex: 1, backgroundColor: '#DFFFE8'}}>
+        {/* <ImageBackground source={IMAGES.Tni_Back} resizeMode="cover" style={{flex: 1}}> */}
+        <View style={styles.header}>
+          <TouchableWithoutFeedback hitSlop={styles.hitslop} onPress={onBackPress}>
+            <View style={styles.backContainer}>
+              <Image
+                alt=""
+                resizeMode="contain"
+                style={styles.backIcon}
+                source={threeLine ? IMAGES.Menu : require('../assets/arrow.png')}
+              />
+            </View>
+          </TouchableWithoutFeedback>
+          <View style={styles.titleContainer}>
+            {isDashboard ? (
+              <Image
+                alt=""
+                resizeMode="contain"
+                style={styles.headerImg}
+                source={IMAGES.Logotnibro}
+              />
+            ) : (
+              <>
+                <TouchableOpacity
+                  onPress={handleSearch}
+                  activeOpacity={1}
                   style={{
-                    color: '#6D7985',
-                    // fontFamily: FONTS.RobotoRegular,
-                    fontSize: 8,
-                    // lineHeight: 10,
+                    borderRadius: 8.162,
+                    borderWidth: 0.816,
+                    borderColor: '#E5E6ED',
+                    backgroundColor: COLORS.PrimaryWhite,
+                    display: 'flex',
+                    paddingVertical: scaleHeight(10.2),
+                    flexDirection: 'row',
+                    paddingLeft: scaleWidth(11),
+                    paddingRight: scaleWidth(55.41),
+                    gap: 15,
+                    alignItems: 'center',
                   }}>
-                  Search any stock(E.g: AXIS BANK)
-                </Text>
-              </TouchableOpacity>
-            </>
-          )}
-        </View>
+                  <Image source={IMAGES.Search_icon} style={{height: 14, width: 14}} />
+                  <Text
+                    // allowFontScaling={false}
+                    style={{
+                      color: '#6D7985',
+                      // fontFamily: FONTS.RobotoRegular,
+                      fontSize: 8,
+                      // lineHeight: 10,
+                    }}>
+                    Search any stock(E.g: AXIS BANK)
+                  </Text>
+                </TouchableOpacity>
+              </>
+            )}
+          </View>
 
-        {/* <View style={styles.backContainer}></View> */}
-        {rightControl && rightControl()}
-      </View>
-      <ForegroundNotification
-        isVisible={isNotificationShown}
-        onCancel={handleCloseNotification}
-        data={notificationText}
-      />
-      {isDashboard ? (
-        <View
-          style={[
-            styles.container,
-            {
-              // paddingHorizontal: 10,
-              backgroundColor: '#fff',
-            },
-          ]}>
-          {children}
+          {/* <View style={styles.backContainer}></View> */}
+          {rightControl && rightControl()}
         </View>
-      ) : (
-        <View
-          style={[
-            styles.container,
-            {
-              // paddingHorizontal: isDashboard ? 0 : 10
-            },
-          ]}>
-          {children}
-        </View>
-      )}
-      {/* </ImageBackground> */}
-    </SafeAreaView>
+        <ForegroundNotification
+          isVisible={isNotificationShown}
+          onCancel={handleCloseNotification}
+          data={notificationText}
+        />
+        {isDashboard ? (
+          <View
+            style={[
+              styles.container,
+              {
+                // paddingHorizontal: 10,
+                backgroundColor: '#fff',
+              },
+            ]}>
+            {children}
+          </View>
+        ) : (
+          <View
+            style={[
+              styles.container,
+              {
+                // paddingHorizontal: isDashboard ? 0 : 10
+              },
+            ]}>
+            {children}
+          </View>
+        )}
+        {/* </ImageBackground> */}
+      </SafeAreaView>
     </MainComponent>
   );
 };
@@ -190,7 +187,7 @@ const styles = StyleSheet.create({
     width: 20,
     height: 20,
   },
-  hitslop:{
+  hitslop: {
     top: 15,
     bottom: 15,
     left: 15,

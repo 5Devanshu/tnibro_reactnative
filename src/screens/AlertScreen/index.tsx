@@ -113,7 +113,6 @@ const AlertScreen = ({navigation}) => {
   };
   const handleEditAlert = (id: number, price: string, alert_type: string, timeframe: string) => {
     ////working on this function
-    // console.log('id', id);
     setModalVisible(true);
     setAlertId(id);
     setAlertPrice(price);

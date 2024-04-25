@@ -65,7 +65,6 @@ export default function Login({navigation, route}) {
   const dispatch = useDispatch();
   const [isPasswordHidden, setPasswordHidden] = useState(true);
   const [isphoneno, setPhoneno] = useState('');
-  // console.log('countrySelected--',countrySelected);
   useEffect(() => {
     if (isAccessToken) {
       handleSession();
@@ -110,9 +109,7 @@ export default function Login({navigation, route}) {
           navigation.navigate('VerificationScreen', {referred_by: customData || referralCode}); //send refered by
         }
       }
-    } catch (error) {
-      console.log('HSERR::', error);
-    }
+    } catch (error) {}
   };
   const getDeviceInfo = async () => {
     const UniqueId = await DeviceInfo.getUniqueId();
@@ -196,34 +193,28 @@ export default function Login({navigation, route}) {
     dynamicLinks()
       .getInitialLink()
       .then(link => {
-        console.log('Background_Link Handling', link);
         if (link.url) {
           let URLId = link.url.split('jdF1?ref=').pop();
           setReferralCode(URLId);
         }
       })
       .catch(error => {
-        console.log('REFER_errorr:', error);
       });
   }, []);
   const HandleDeepLinking = () => {
-    console.log('HandleDeepLinking_LOGIN');
     const handleLink = async link => {
       try {
-        console.log('Received link:', link);
         if (link.url) {
           let Id = link.url.split('jdF1?ref=').pop();
           setReferralCode(Id);
         }
       } catch (error) {
-        console.log('Error handling deep link:', error);
       }
     };
 
     useEffect(() => {
       const unsubscribe = dynamicLinks().onLink(handleLink);
       return () => {
-        console.log('Unsubscribed from dynamic links');
         unsubscribe;
       };
     }, []);

@@ -124,7 +124,6 @@ const SelectPrice = (props: any) => {
     onChangeAlertType,
     handleSubmit,
   } = props;
-  // console.log('defaultalertType', defaultalertType);
   const getAlertType = () => {
     const alertTypeIndex = AlertIal.findIndex(item => item.value === selectedAlertType);
     if (alertTypeIndex > -1) {

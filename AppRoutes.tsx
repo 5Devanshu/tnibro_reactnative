@@ -62,8 +62,6 @@ export default function Routes() {
   StatusBar.setBarStyle('dark-content'); // Dark text color
   // useEffect(() => {
   //   const unsubscribe = NetInfo.addEventListener(state => {
-  //     console.log('Connection type', state.type);
-  //     console.log('Is connected?', state.isConnected);
   //     if (!state.isConnected) {
   //       Toast.show({
   //         position: 'top',
@@ -132,9 +130,7 @@ export default function Routes() {
       if (fcmTokken) {
         dispatch(storeFcmToken({token: fcmTokken}));
       }
-    } catch (error) {
-      console.log('Error in getting fcmToken--', error);
-    }
+    } catch (error) {}
   };
 
   useEffect(() => {
@@ -150,9 +146,7 @@ export default function Routes() {
           setReferralCode(URLId);
         }
       })
-      .catch(error => {
-        console.log('errorr:', error);
-      });
+      .catch(error => {});
   }, []);
   return (
     <Stack.Navigator
@@ -262,7 +256,7 @@ export default function Routes() {
         component={NiftyBankniftyScreen}
         options={{headerShown: false}}
       />
-       <Stack.Screen
+      <Stack.Screen
         name={ROUTE_NAME.STOCK_PREDICTIONS}
         component={StocksPredictions}
         options={{headerShown: false}}

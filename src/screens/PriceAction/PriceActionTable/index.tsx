@@ -124,13 +124,13 @@ const PriceActionTable: React.FC<PriceActionTableProps> = ({
           } else if (j === 3) {
             testArr.push(isdashboardScreenerSuccess[i][headers[j]].pct);
           } else if (j === 7) {
-            // console.log('');
+            //
           } else if (j === 8) {
-            // console.log('');
+            //
           } else if (j === 10 || j === 11) {
-            // console.log('');
+            // 
           } else if (j === 15) {
-            // console.log('');
+            // 
           } else if (j === 16) {
             let temp = JSON.parse(isdashboardScreenerSuccess[i][headers[j]]);
             testArr.push(temp?.year_low || '--');

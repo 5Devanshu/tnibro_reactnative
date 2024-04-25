@@ -42,7 +42,7 @@ const HorizontalButtonGroup: React.FC<HorizontalButtonGroupProps> = ({
   return (
     <ScrollView
       horizontal
-      style={{marginTop: scaleHeight(10)}}
+      style={{}}
       contentContainerStyle={styles.scrollContainer}
       showsHorizontalScrollIndicator={false}>
       <View style={{alignItems: 'center', justifyContent: 'center'}}>
@@ -66,7 +66,7 @@ const HorizontalButtonGroup: React.FC<HorizontalButtonGroupProps> = ({
           }}
         />
       </View>
-      <View style={{alignItems: 'center', justifyContent: 'center', marginLeft: scaleWidth(20)}}>
+      <View style={{alignItems: 'center', justifyContent: 'center', marginLeft: scaleWidth(10)}}>
         <RefreshDropdown
           title="Tefresh"
           height={550}
@@ -80,7 +80,7 @@ const HorizontalButtonGroup: React.FC<HorizontalButtonGroupProps> = ({
         />
       </View>
       {Taabs.map((Taabs, index) => (
-        <View style={{justifyContent: 'flex-end', marginLeft: scaleWidth(20)}}>
+        <View style={{justifyContent: 'flex-end', marginLeft: scaleWidth(10)}}>
           <TouchableOpacity
             key={index}
             style={[styles.button]}
@@ -114,6 +114,7 @@ const styles = StyleSheet.create({
   buttonText: {
     color: '#525151',
     fontWeight: 'bold',
+    letterSpacing:1
   },
   switch: {
     transform: Platform.OS === 'ios' ? [{scaleX: 0.7}, {scaleY: 0.7}] : [{scaleX: 1}, {scaleY: 1}],

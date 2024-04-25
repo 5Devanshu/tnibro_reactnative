@@ -91,13 +91,10 @@ const PlanDetainScreen: FC<SubscriptionScreenProps> = React.memo(() => {
             dispatch(PaymentVerify({...dataobj, ...paymentObj}));
           })
           .catch(error => {
-            console.log('error------------PAYMENT', error);
             Alert.alert(`Error: ${error?.code} | ${error?.description}`);
             ToastHandler(false, error?.description);
           });
-      } catch (e) {
-        console.log('error-PAYMENT', e);
-      }
+      } catch (e) {}
     };
     if (ispaymentOrderSuccess?.response) {
       console.log('3333333333333333333333333333');
@@ -120,14 +117,12 @@ const PlanDetainScreen: FC<SubscriptionScreenProps> = React.memo(() => {
       );
     };
     if (isCreateSubscSuccess?.response) {
-      console.log('222222222222222222222222222222');
 
       handlePaymentOrder();
     }
   }, [isCreateSubscSuccess?.response]);
 
   const handlePayment = async () => {
-    console.log('111111111111111111111');
     let userid = await AsyncStorage.getItem('userId');
     if (userid) {
       dispatch(

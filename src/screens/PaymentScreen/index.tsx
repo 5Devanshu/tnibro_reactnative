@@ -34,13 +34,11 @@
 //     };
 //     RazorpayCheckout.open(options)
 //       .then(data => {
-//         console.log('data', data);
 //         // handle success
 //         Alert.alert(`Success: ${data?.razorpay_payment_id}`);
 //       })
 //       .catch(error => {
 //         // handle failure
-//         console.log('error------------PAYMENT', error);
 //         Alert.alert(`Error: ${error?.code} | ${error?.description}`);
 //       });
 //   };

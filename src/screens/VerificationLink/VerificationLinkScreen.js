@@ -83,9 +83,7 @@ const VerificationScreen = ({navigation,route}) => {
     try {
       await AsyncStorage.setItem('isverified', isverified);
       navigation.push('Home');
-    } catch (error) {
-      console.log('HSERR::', error);
-    }
+    } catch (error) {}
   };
 
   const onGoBack = () => {

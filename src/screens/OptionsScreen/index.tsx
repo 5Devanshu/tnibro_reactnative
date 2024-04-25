@@ -29,8 +29,6 @@ const OptionScreen = ({navigation}) => {
   const [tinymcedata, setTinymceData] = React.useState([]);
   const [isclick, setIsClick] = React.useState(true);
 
-  // console.log('isOptionSuccess', isOptionSuccess);
-
   const getOptionList = async () => {
     dispatch(
       getOptions({
@@ -52,7 +50,6 @@ const OptionScreen = ({navigation}) => {
   const handleFilter = call_value => {
     // Call functi
     let newoptionData;
-    // console.log('hancle call working');
     if (call_value == 'calls') {
       newoptionData = isOptionSuccess.filter(val => {
         return val?.options === 'Buy Calls';

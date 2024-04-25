@@ -97,7 +97,7 @@ const Dashboard: React.FC<any> = (props: any) => {
     isTabScreenerSaveData,
     isloader,
     noDataFound,
-    emptymsg
+    emptymsg,
   } = dashboardTabData;
   const {isWatchlistSuccess, isWatchlistError} = watchListData;
   const {isTokenVerifySuccess, isTokenVerifyError} = TokenVerifyData;
@@ -221,9 +221,7 @@ const Dashboard: React.FC<any> = (props: any) => {
     // Function to store the clicked data in AsyncStorage
     try {
       await AsyncStorage.setItem('segment_Detail', JSON.stringify(selectData)); // Store the 'data' variable in AsyncStorage as a string
-    } catch (error) {
-      console.log('error storing clicked data:::', error);
-    }
+    } catch (error) {}
   };
   const fetchSelectedData = async () => {
     // Function to fetch the selected data from AsyncStorage
@@ -232,9 +230,7 @@ const Dashboard: React.FC<any> = (props: any) => {
       if (storedData) {
         setSelectData(JSON.parse(storedData)); // If the stored data exists, parse it from a string to an object and update the 'data' variable
       }
-    } catch (error) {
-      console.log('Error retrieving selected dropdown data:', error); // Log an error message if there's an error retrieving the data
-    }
+    } catch (error) {}
   };
   useEffect(() => {
     getRefreshtime();
@@ -245,9 +241,7 @@ const Dashboard: React.FC<any> = (props: any) => {
       if (storeRefresh) {
         setrefreshTime(JSON.parse(storeRefresh)); // If the stored data exists, parse it from a string to an object and update the 'data' variable
       }
-    } catch (error) {
-      console.log('Error retrieving Refresh time data:', error); // Log an error message if there's an error retrieving the data
-    }
+    } catch (error) {}
   };
   const backgroundTask = async () => {
     let payload = {
@@ -279,30 +273,19 @@ const Dashboard: React.FC<any> = (props: any) => {
         enableHeadless: true,
       },
       async taskId => {
-        console.log('[BackgroundFetch] taskId: ', taskId);
         await backgroundTask();
         BackgroundFetch.finish(taskId);
       },
-      error => {
-        console.log('[BackgroundFetch] Failed to configure: ', error);
-      },
+      error => {},
     );
     BackgroundFetch.start()
-      .then(status => {
-        console.log('[BackgroundFetch] Started with status: ', status);
-      })
-      .catch(error => {
-        console.log('[BackgroundFetch] Failed to start: ', error);
-      });
+      .then(status => {})
+      .catch(error => {});
   };
   const stopBackgroundTask = async () => {
     BackgroundFetch.stop()
-      .then(() => {
-        console.log('[BackgroundFetch] Stopped');
-      })
-      .catch(error => {
-        console.log('[BackgroundFetch] Failed to stop: ', error);
-      });
+      .then(() => {})
+      .catch(error => {});
   };
   useEffect(() => {
     if (isAutoRefreshEnabled) {
@@ -313,9 +296,7 @@ const Dashboard: React.FC<any> = (props: any) => {
     const gettoggle = async () => {
       try {
         await StoreDataLocally(StoreConstants.REFRESH_TIME, isrefreshTime);
-      } catch (error) {
-        console.log('error in storing refresh time');
-      }
+      } catch (error) {}
     };
     gettoggle();
   }, [isAutoRefreshEnabled, isrefreshTime]);
@@ -327,11 +308,6 @@ const Dashboard: React.FC<any> = (props: any) => {
     } else {
       stopBackgroundTask();
     }
-    // try {
-    //   await AsyncStorage.setItem('autoRefreshEnabled', JSON.stringify(!isAutoRefreshEnabled));
-    // } catch (error) {
-    //   console.log('Error saving switch state:', error);
-    // }
   };
 
   const handleRefresh = async (type: keyof SelectedDataProps, item: string) => {
@@ -342,7 +318,6 @@ const Dashboard: React.FC<any> = (props: any) => {
       try {
         await StoreDataLocally(StoreConstants.REFRESH_TIME, isrefreshTime);
       } catch (error) {
-        console.log('error in storing refresh time');
       }
     };
     getdaataa();
@@ -360,7 +335,7 @@ const Dashboard: React.FC<any> = (props: any) => {
     };
     loadToggleState();
   }, []);
-  const getTimeinmillis = (timeInterval:string) => {
+  const getTimeinmillis = (timeInterval: string) => {
     switch (timeInterval) {
       case '3':
         return 180000;
@@ -567,7 +542,7 @@ const Dashboard: React.FC<any> = (props: any) => {
                 style: 'cancel',
               },
             ],
-            {cancelable: false, onDismiss: () => console.log('Alert dismissed')},
+            {cancelable: false, onDismiss: () => {}},
           );
         } else {
           // App is up-to-date; proceed with the app
@@ -685,9 +660,9 @@ const Dashboard: React.FC<any> = (props: any) => {
         <View
           style={{
             flexDirection: 'row',
-            justifyContent: 'space-between',
+            justifyContent: 'center',
             backgroundColor: '#DFFFE8',
-            paddingHorizontal: scaleWidth(30),
+            paddingHorizontal: scaleWidth(5),
             marginTop: scaleHeight(10),
           }}>
           <HorizontalButtonGroup

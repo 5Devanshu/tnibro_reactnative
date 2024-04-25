@@ -11,9 +11,7 @@ export const getDataFomLocalStore = async (key: string) => {
     const result = await AsyncStorage.getItem(key);
     // return result != null ? JSON.parse(result) : null;
     return result;
-  } catch (error) {
-    console.log('error getDataFomLocalStore', error);
-  }
+  } catch (error) {}
 };
 
 export const RemoveLocallyData = async key => {

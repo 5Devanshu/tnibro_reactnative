@@ -5,6 +5,8 @@ export enum ROUTE_NAME {
   RECENT_TRADE = 'RecentTradeScreen',
   NIFTYBANKNIFTYSCREEN = 'NiftyBankniftyScreen',
   STOCK_PREDICTIONS = 'StocksPredictions',
+  PLAN_DETAIL_SCREEN = 'PlanDetailScreen',
+  UPGRADE_PLAN_SCREEN = 'UpGradePlanScreen',
 }
 
 export enum navigationEmitType {}
@@ -16,3 +18,7 @@ export enum TabBarName {}
 // SEARCH = 'Search',
 // NOTIFICATION = 'Notification',
 // PROFILE = 'Profile',
+export enum DRAWER_ROUTE_NAME {
+  SUBSCRIPTION_SCREEN = 'Subscription',
+  USER_PLAN_DETAIL = 'SubscriptionP',
+}

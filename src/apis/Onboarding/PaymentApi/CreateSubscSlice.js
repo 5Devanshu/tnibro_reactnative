@@ -13,12 +13,25 @@ const initialState = {
   isLoadingPaymentVerify: false,
   isPaymentVerifySuccess: [],
   isPaymentVerifyFail: '',
+  //
+  isLoadingsubscription_plan: false,
+  issubscription_planSuccess: [],
+  issubscription_planFail: '',
+  //
+  isLoadinguser_subs: false,
+  isuser_subscriptionSuccess: '',
+  isuser_subscriptionFail: '',
+  //
+  isLoadingtopup_plan: false,
+  isuser_topup_planSuccess: [],
+  isuser_topup_planFail: '',
 };
 
 const CreateSubscSlice = createSlice({
   name: 'CreateSubscSlice',
   initialState,
   reducers: {
+    //// create subscription
     CreateSubscription(state, action) {
       state.isLoading = true;
       state.isCreateSubscSuccess = [];
@@ -83,6 +96,56 @@ const CreateSubscSlice = createSlice({
       state.isPaymentVerifySuccess = '';
       state.isPaymentVerifyFail = action?.payload?.data;
     },
+    /////subscription/subscription_plan
+    subscription_plan(state) {
+      state.isLoadingsubscription_plan = true;
+      state.issubscription_planSuccess = [];
+      state.issubscription_planFail = '';
+    },
+    subscription_planSuccess(state, action) {
+      state.isLoadingsubscription_plan = false;
+      state.issubscription_planSuccess = action?.payload;
+      state.issubscription_planFail = '';
+    },
+    subscription_planFailure(state, action) {
+      state.isLoadingsubscription_plan = false;
+      state.issubscription_planSuccess = '';
+      state.issubscription_planFail = action?.payload?.data;
+    },
+    //// get user subscription plan detail
+    user_subscription(state) {
+      state.isLoadinguser_subs = true;
+      state.isuser_subscriptionSuccess = '';
+      state.isuser_subscriptionFail = '';
+    },
+    user_subscriptionSuccess(state, action) {
+      state.isLoadinguser_subs = false;
+      state.isuser_subscriptionSuccess = action?.payload;
+      state.isuser_subscriptionFail = '';
+    },
+    user_subscriptionFailure(state, action) {
+      state.isLoadinguser_subs = false;
+      state.isuser_subscriptionSuccess = '';
+      state.isuser_subscriptionFail = action?.payload?.data;
+    },
+
+    /// get topup plan for alert Adons
+    user_topup_plan(state) {
+      state.isLoadingtopup_plan = true;
+      state.isuser_topup_planSuccess = [];
+      state.isuser_topup_planFail = '';
+    },
+    user_topup_planSuccess(state, action) {
+      state.isLoadingtopup_plan = false;
+      state.isuser_topup_planSuccess = action?.payload;
+      state.isuser_topup_planFail = '';
+    },
+    user_topup_planFailure(state, action) {
+      state.isLoadingtopup_plan = false;
+      state.isuser_topup_planSuccess = '';
+      state.isuser_topup_planFail = action?.payload?.data;
+    },
+    ////
   },
 });
 
@@ -99,6 +162,15 @@ export const {
   PaymentVerify,
   PaymentVerifySuccess,
   PaymentVerifyFailure,
+  subscription_plan,
+  subscription_planSuccess,
+  subscription_planFailure,
+  user_subscription,
+  user_subscriptionSuccess,
+  user_subscriptionFailure,
+  user_topup_plan,
+  user_topup_planSuccess,
+  user_topup_planFailure,
 } = CreateSubscSlice.actions;
 
 export default CreateSubscSlice.reducer;

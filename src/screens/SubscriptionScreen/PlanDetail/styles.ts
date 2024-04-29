@@ -1,11 +1,11 @@
-import {Dimensions, Platform, StyleSheet} from 'react-native';
-const {height} = Dimensions.get('window');
+import {Platform, StyleSheet} from 'react-native';
 import {scaleHeight, scaleWidth, normalizeFont} from '../../../Constants/enums';
 import {COLORS} from '../../../Constants/enums/colorsEnum';
+// const {height} = Dimensions.get('window');
 
 const styles = StyleSheet.create({
   scrollviewDe: {
-    paddingTop: Platform.OS === 'ios' ? scaleHeight(70) : scaleHeight(85),
+    paddingTop: Platform.OS === 'ios' ? scaleHeight(5) : scaleHeight(5),
     marginHorizontal: scaleWidth(30),
   },
   Header: {
@@ -18,6 +18,21 @@ const styles = StyleSheet.create({
     paddingVertical: scaleHeight(12),
     borderRadius: scaleWidth(12),
     marginTop: scaleHeight(28),
+    ...Platform.select({
+      ios: {
+        shadowColor: '#000',
+        shadowOpacity: 0.3,
+        shadowRadius: 2,
+        shadowOffset: {
+          height: 4,
+          width: -2,
+        },
+      },
+      android: {
+        elevation: 20,
+        shadowColor: '#000',
+      },
+    }),
   },
 
   monthView: {
@@ -31,21 +46,21 @@ const styles = StyleSheet.create({
     fontWeight: '500',
     marginLeft: scaleWidth(26),
   },
-  lineaGradient: {
-    alignSelf: 'center',
-    borderRadius: scaleWidth(9),
-    marginRight: 40,
-  },
-  lineaGradientView: {
-    paddingHorizontal: scaleWidth(10),
-    paddingVertical: scaleHeight(5),
-  },
-  txt_bestvalue: {
-    color: COLORS.white,
-    fontSize: normalizeFont(8),
-    fontWeight: '700',
-    textAlign: 'center',
-  },
+  // lineaGradient: {
+  //   alignSelf: 'center',
+  //   borderRadius: scaleWidth(9),
+  //   marginRight: 40,
+  // },
+  // lineaGradientView: {
+  //   paddingHorizontal: scaleWidth(10),
+  //   paddingVertical: scaleHeight(5),
+  // },
+  // txt_bestvalue: {
+  //   color: COLORS.white,
+  //   fontSize: normalizeFont(8),
+  //   fontWeight: '700',
+  //   textAlign: 'center',
+  // },
 
   txt_Firstday: {
     color: '#2B2B2B',
@@ -67,14 +82,15 @@ const styles = StyleSheet.create({
     marginBottom: scaleHeight(12),
   },
   tickIcon: {
-    height: 12,
-    width: 12,
+    height: scaleHeight(17),
+    width: scaleWidth(15),
   },
   PremiumPlan: {
     marginLeft: scaleWidth(13),
     fontSize: normalizeFont(14),
     fontWeight: '500',
-    lineHeight: scaleHeight(24),
+    lineHeight: scaleHeight(24.734),
+    color: '#2B2B2B',
   },
   billDetailContainer: {
     backgroundColor: '#D4F5D6',
@@ -84,8 +100,8 @@ const styles = StyleSheet.create({
   itemContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    paddingLeft: 25,
-    paddingRight: 46,
+    paddingLeft: scaleWidth(25),
+    paddingRight: scaleWidth(46),
     alignItems: 'center',
   },
   txtItemTotal: {

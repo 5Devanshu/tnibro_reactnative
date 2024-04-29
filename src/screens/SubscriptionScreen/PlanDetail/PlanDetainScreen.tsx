@@ -1,13 +1,12 @@
 import React, {FC, useEffect, useState} from 'react';
 import {View, Text, TouchableOpacity, FlatList, Image, ScrollView, Alert} from 'react-native';
 import MainContainer from '../../../Components/MainContainer';
-import BackWithoutSafeArea from '../../../Components/BackButton/BackWithoutSafeArea';
-import {COLORS, normalizeFont, scaleHeight, scaleWidth} from '../../../Constants/enums';
+import BackWithCenterIcons from '../../../Components/BackButton/BackWithCenterIcons';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import LinearGradient from 'react-native-linear-gradient';
 import styles from './styles';
-import {RAZORPAY_KEY_ID} from '@env';
+import {RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET} from '@env';
 import RazorpayCheckout from 'react-native-razorpay';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
@@ -17,76 +16,80 @@ import {
 } from '../../../apis/Onboarding/PaymentApi/CreateSubscSlice';
 import {useDispatch, useSelector} from 'react-redux';
 import {ToastHandler} from '../../../utils/utils';
+import SubscriptionPlanList from '../../../Components/FlatList/SubscriptionPlanList';
+
 interface SubscriptionScreenProps {
-  //   navigation: any;
+  //
 }
+
 const data = [
   {id: '1', title: 'Item 1'},
   {id: '2', title: 'Item 2'},
   {id: '3', title: 'Item 3'},
   // Add more items as needed
 ];
-const PlanDetainScreen: FC<SubscriptionScreenProps> = React.memo(() => {
+const PlanDetailScreen: React.FC<SubscriptionScreenProps> = React.memo(({route}) => {
+  const {selectPlanDetail} = route.params;
   const insets = useSafeAreaInsets();
   const dispatch = useDispatch();
 
   const paymentData = useSelector(state => state.CreateSubscSlice);
-  const {isCreateSubscSuccess, isCreateSubscFail, isLoadingPaymentOrder, ispaymentOrderSuccess} =
-    paymentData;
+  const {
+    isCreateSubscSuccess,
+    ispaymentOrderSuccess,
+    isCreateSubscFail,
+    isLoadingPaymentOrder,
+    isPaymentVerifySuccess,
+  } = paymentData;
 
   const renderItem = ({item}) => (
     <View style={styles.container_plan}>
       <Image source={IMAGES.tickicon_Image} style={styles.tickIcon} />
-      <Text style={styles.PremiumPlan}>{item.title}</Text>
+      <Text style={styles.PremiumPlan}>{item}</Text>
     </View>
   );
   let razorpayKeyId = RAZORPAY_KEY_ID;
-  const amount = 100;
   const currency = 'INR';
-  
+
   useEffect(() => {
     const handleVerifyPlayment = async () => {
+      const {customer_id, child_invoice_id, subscription_id, plan, next_billing_at} =
+        isCreateSubscSuccess && isCreateSubscSuccess?.response.subscription;
       let userid = await AsyncStorage.getItem('userId');
       try {
         var options = {
-          description: 'Credits towards consultation',
+          description: 'Thanks for paying',
           image: 'https://i.imgur.com/3g7nmJC.jpg',
-          currency: ispaymentOrderSuccess?.response?.currency,
+          currency: currency,
           key: razorpayKeyId,
-          amount: ispaymentOrderSuccess?.response?.amount,
+          amount: ispaymentOrderSuccess?.response?.amount.toString(),
           name: 'StockYaari',
-          order_id: ispaymentOrderSuccess?.response.id, //Replace this with an order_id created using Orders API.
+          order_id: ispaymentOrderSuccess?.response?.id,
           prefill: {
-            name: 'bhumikabala',
-            email: 'tnibroreactnative@gmail.com',
-            contact: '8092902109',
+            email: 'gaurav.kumar@example.com',
+            contact: '9191919191',
+            name: 'Gaurav Kumar',
           },
           theme: {color: '#53a20e'},
         };
         RazorpayCheckout.open(options)
           .then(data => {
-            // handle success
             Alert.alert(`Success: ${data?.razorpay_payment_id}`);
             const dataobj = {
               userid: userid,
               transaction_id: ispaymentOrderSuccess?.user_payment_details?.id,
-              razorpay_payment_id: 'pay_29QQoUBi66xm2f',
-              razorpay_order_id: 'order_9A33XWu170gUtm',
-              razorpay_signature:
-                '9ef4dffbfd84f1318f6739a3ce19f9d85851857ae648f114332d8401e0949a3d',
+              razorpay_payment_id: data?.razorpay_payment_id,
+              razorpay_order_id: data?.razorpay_order_id,
+              razorpay_signature: data?.razorpay_signature,
             };
             const paymentObj = {
-              customer_id:
-                isCreateSubscSuccess?.subscription_details?.subscription?.customer_id ||
-                isCreateSubscSuccess?.response?.customer_id,
+              customer_id: customer_id,
               payment_mode: 'online',
               amount: ispaymentOrderSuccess?.user_payment_details?.amount,
-              invoice_id:
-                isCreateSubscSuccess?.subscription_details?.subscription?.child_invoice_id ||
-                isCreateSubscSuccess?.response?.child_invoice_id,
-              subscription_id:
-                isCreateSubscSuccess?.subscription_details?.subscription?.subscription_id ||
-                isCreateSubscSuccess?.response?.subscription_id,
+              invoice_id: child_invoice_id,
+              subscription_id: subscription_id,
+              plan_code: plan?.plan_code,
+              expiry_date: next_billing_at,
             };
             dispatch(PaymentVerify({...dataobj, ...paymentObj}));
           })
@@ -94,11 +97,11 @@ const PlanDetainScreen: FC<SubscriptionScreenProps> = React.memo(() => {
             Alert.alert(`Error: ${error?.code} | ${error?.description}`);
             ToastHandler(false, error?.description);
           });
-      } catch (e) {}
+      } catch (e) {
+        console.log('errorrrrrr', e);
+      }
     };
     if (ispaymentOrderSuccess?.response) {
-      console.log('3333333333333333333333333333');
-
       handleVerifyPlayment();
     }
   }, [ispaymentOrderSuccess?.response]);
@@ -109,15 +112,14 @@ const PlanDetainScreen: FC<SubscriptionScreenProps> = React.memo(() => {
       dispatch(
         PaymentOrder({
           userid: userid,
-          amount: 500,
-          plan_type: 'prem001',
+          amount: selectPlanDetail?.price,
+          plan_type: selectPlanDetail?.plan_code,
           paymentmode: 'online',
           currency: 'INR',
         }),
       );
     };
     if (isCreateSubscSuccess?.response) {
-
       handlePaymentOrder();
     }
   }, [isCreateSubscSuccess?.response]);
@@ -128,35 +130,35 @@ const PlanDetainScreen: FC<SubscriptionScreenProps> = React.memo(() => {
       dispatch(
         CreateSubscription({
           userid: userid,
-          plan_id: 1,
-          plan_code: 'prem001',
+          plan_id: selectPlanDetail?.id,
+          plan_code: selectPlanDetail?.plan_code,
+          // user_coupon: null,
         }),
       );
     }
   };
+  const RenderData = selectPlanDetail?.plan_description.split(', ');
   return (
     <MainContainer>
-      <BackWithoutSafeArea />
+      <BackWithCenterIcons />
       <ScrollView showsVerticalScrollIndicator={false} style={styles.scrollviewDe}>
         <Text style={styles.Header}>Buy stockyaari plan </Text>
-        <TouchableOpacity style={[styles.Plan_1View]}>
+        <View style={[styles.Plan_1View]}>
           <View style={styles.monthView}>
-            <Text style={styles.Text_month}>₹500/12month</Text>
-            <LinearGradient colors={['#4BD874', '#2E8447']} style={styles.lineaGradient}>
-              <View style={styles.lineaGradientView}>
-                <Text style={styles.txt_bestvalue}>Best value</Text>
-              </View>
-            </LinearGradient>
+            <Text style={styles.Text_month}>
+              ₹{selectPlanDetail?.price}/{selectPlanDetail?.interval}
+              {selectPlanDetail?.interval_unit}
+            </Text>
           </View>
-          <Text style={styles.txt_Firstday}>First 14 days free</Text>
-        </TouchableOpacity>
+          <Text style={styles.txt_Firstday}>{selectPlanDetail?.description}</Text>
+        </View>
         <Text style={styles.yourPlan}>Your Plan</Text>
-        <FlatList data={data} renderItem={renderItem} keyExtractor={item => item.id} />
+        <SubscriptionPlanList data={RenderData} />
         <Text style={styles.yourPlan}>Bill Details</Text>
         <View style={styles.billDetailContainer}>
           <View style={styles.itemContainer}>
             <Text style={styles.txtItemTotal}>item total:</Text>
-            <Text style={styles.textAmount}>$500</Text>
+            <Text style={styles.textAmount}>₹{selectPlanDetail?.price}</Text>
           </View>
           <Text ellipsizeMode="clip" numberOfLines={1} style={styles.dash}>
             - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -164,18 +166,22 @@ const PlanDetainScreen: FC<SubscriptionScreenProps> = React.memo(() => {
           </Text>
           <View style={styles.itemContainer}>
             <Text style={styles.TextPay}>To pay</Text>
-            <Text style={styles.textAmount}>$500</Text>
+            <Text style={styles.textAmount}>₹{selectPlanDetail?.price}</Text>
           </View>
         </View>
-        <View style={styles.applyCouponContaine}>
+        <TouchableOpacity
+          style={styles.applyCouponContaine}
+          onPress={() => {
+            Alert.alert('under process');
+          }}>
           <Image source={IMAGES.couponIcon} style={styles.couponIcon} />
           <Text style={styles.textApplyCoupon}>Apply coupon code</Text>
-        </View>
+        </TouchableOpacity>
         <View style={styles.payContainer}>
           <LinearGradient colors={['#4BD874', '#2E8447']} style={styles.graidentView}>
             <TouchableOpacity style={styles.gradientStyle} onPress={handlePayment}>
               <Text allowFontScaling={false} style={[styles.buttonText]}>
-                Pay $500
+                Pay ₹{selectPlanDetail?.price}
               </Text>
             </TouchableOpacity>
           </LinearGradient>
@@ -184,4 +190,4 @@ const PlanDetainScreen: FC<SubscriptionScreenProps> = React.memo(() => {
     </MainContainer>
   );
 });
-export default PlanDetainScreen;
+export default PlanDetailScreen;

@@ -33,7 +33,7 @@ import DeactiveSubmit from './src/screens/HelpScreen/DeactivateAccount/DeactiveS
 import SectorStocksScreen from './src/screens/Categories/SectorStocks';
 import NewListingScreen from './src/screens/NewListingScreen';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import PlanDetainScreen from './src/screens/SubscriptionScreen/PlanDetail/PlanDetainScreen';
+import PlanDetailScreen from './src/screens/SubscriptionScreen/PlanDetail/PlanDetainScreen';
 import Toast from 'react-native-toast-message';
 import NetInfo from '@react-native-community/netinfo';
 import PriceActionScreen from './src/screens/PriceAction';
@@ -42,6 +42,7 @@ import {ROUTE_NAME} from './src/Constants/enums';
 import RecentTradeScreen from './src/screens/RecentTradeScreen';
 import NiftyBankniftyScreen from './src/screens/RecentTradeScreen/NiftyBankniftyScreen';
 import StocksPredictions from './src/screens/SearchField/StocksPredictions';
+import UpGradePlanScreen from './src/screens/SubscriptionScreen/UpgradePlan';
 
 const Stack = createNativeStackNavigator();
 // const AuthStack = createNativeStackNavigator();
@@ -240,8 +241,8 @@ export default function Routes() {
         options={{headerShown: false}}
       />
       <Stack.Screen
-        name="PlanDetainScreen"
-        component={PlanDetainScreen}
+        name={ROUTE_NAME.PLAN_DETAIL_SCREEN}
+        component={PlanDetailScreen}
         options={{headerShown: false}}
       />
       <Stack.Screen
@@ -259,6 +260,11 @@ export default function Routes() {
       <Stack.Screen
         name={ROUTE_NAME.STOCK_PREDICTIONS}
         component={StocksPredictions}
+        options={{headerShown: false}}
+      />
+      <Stack.Screen
+        name={ROUTE_NAME.UPGRADE_PLAN_SCREEN}
+        component={UpGradePlanScreen}
         options={{headerShown: false}}
       />
     </Stack.Navigator>

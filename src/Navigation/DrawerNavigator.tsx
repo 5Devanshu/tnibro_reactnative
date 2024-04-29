@@ -3,7 +3,7 @@ import {Image, Platform} from 'react-native';
 import {createDrawerNavigator} from '@react-navigation/drawer';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import IMAGES from '../Constants/enums/ImagesEnum';
-import {COLORS, normalizeFont, scaleHeight} from '../Constants/enums';
+import {COLORS, DRAWER_ROUTE_NAME, normalizeFont, scaleHeight} from '../Constants/enums';
 import StockView from '../screens/Dashboard/Dashboard';
 import Settings from '../screens/Settings/Settings';
 import Profile from '../screens/Profile/Profile';
@@ -12,7 +12,8 @@ import CreateWatchListScreen from '../screens/WatchList/WatchListDetail/WatchLis
 import ReferScreen from '../screens/ReferScreen';
 import HelpScreen from '../screens/HelpScreen';
 import CategoriesScreen from '../screens/Categories';
-// import SubscriptionScreen from '../screens/SubscriptionScreen';
+import SubscriptionScreen from '../screens/SubscriptionScreen';
+import UserPlanDetailScreen from '../screens/SubscriptionScreen/UserPlanDetail';
 
 const Drawer = createDrawerNavigator();
 const BottomStack = createBottomTabNavigator();
@@ -123,7 +124,8 @@ export default function Home() {
       <Drawer.Screen name="WatchList" component={CreateWatchListScreen} />
       <Drawer.Screen name="Sectors / Categories" component={CategoriesScreen} />
       <Drawer.Screen name="Refer Your Friend" component={ReferScreen} />
-      {/* <Drawer.Screen name="SubscriptionScreen" component={SubscriptionScreen} /> */}
+      <Drawer.Screen name={DRAWER_ROUTE_NAME.SUBSCRIPTION_SCREEN} component={SubscriptionScreen} />
+      <Drawer.Screen name={DRAWER_ROUTE_NAME.USER_PLAN_DETAIL} component={UserPlanDetailScreen} />
       <Drawer.Screen name="Help" component={HelpScreen} />
     </Drawer.Navigator>
   );

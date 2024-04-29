@@ -1,7 +1,7 @@
 import React, {useEffect, useState} from 'react';
 import {View, StyleSheet, ActivityIndicator} from 'react-native';
 import moment from 'moment';
-import { scaleHeight, scaleWidth} from '../../../Constants/enums';
+import {scaleHeight, scaleWidth} from '../../../Constants/enums';
 import {useIsFocused} from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import MainContainer from '../../../Components/MainContainer';

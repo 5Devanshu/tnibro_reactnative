@@ -4,15 +4,14 @@ import {scaleHeight, scaleWidth, normalizeFont} from '../../Constants/enums';
 import {COLORS} from '../../Constants/enums/colorsEnum';
 
 const styles = StyleSheet.create({
-  safeArea: {
-    flex: 1,
-    backgroundColor: '#E5FFED',
-  },
-  backgroundcolor: {
-    backgroundColor: '#FFFFFF',
-  },
+  // safeArea: {
+  //   flex: 1,
+  //   backgroundColor: '#E5FFED',
+  // },
+  // backgroundcolor: {
+  //   backgroundColor: '#FFFFFF',
+  // },
   scrollviewDe: {
-    paddingTop: Platform.OS === 'ios' ? scaleHeight(70) : scaleHeight(85),
     marginHorizontal: scaleWidth(30),
   },
   Header_Text: {
@@ -40,6 +39,7 @@ const styles = StyleSheet.create({
     fontSize: normalizeFont(14),
     fontWeight: '500',
     lineHeight: scaleHeight(24),
+    color: '#2B2B2B',
   },
   planeImage: {
     alignSelf: 'center',
@@ -59,90 +59,88 @@ const styles = StyleSheet.create({
   Plan_1View: {
     paddingVertical: scaleHeight(12),
     borderRadius: scaleWidth(12),
-    marginTop: scaleHeight(25),
+    marginTop: scaleHeight(19),
   },
   monthView: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+    marginHorizontal: 40,
   },
   Text_month: {
     color: '#171717',
     fontSize: normalizeFont(22),
     fontWeight: '500',
-    marginLeft: scaleWidth(41),
   },
-  lineaGradient: {
-    alignSelf: 'center',
-    borderRadius: scaleWidth(9),
-    marginRight: scaleWidth(40),
-  },
-  lineaGradientView: {
-    paddingHorizontal: scaleWidth(10),
-    paddingVertical: scaleHeight(5),
-  },
-  txt_bestvalue: {
-    color: COLORS.white,
-    fontSize: normalizeFont(8),
-    fontWeight: '700',
-    textAlign: 'center',
-  },
+  // lineaGradient: {
+  //   alignSelf: 'center',
+  //   borderRadius: scaleWidth(9),
+  // },
+  // lineaGradientView: {
+  //   paddingHorizontal: scaleWidth(10),
+  //   paddingVertical: scaleHeight(5),
+  // },
+  // txt_bestvalue: {
+  //   color: COLORS.white,
+  //   fontSize: normalizeFont(8),
+  //   fontWeight: '700',
+  //   textAlign: 'center',
+  // },
   plan2_container: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginTop: scaleHeight(12),
+    marginTop: scaleHeight(10),
+    marginHorizontal: 40,
   },
   txt_Firstday: {
     color: '#2B2B2B',
-    fontSize: normalizeFont(12),
+    fontSize: normalizeFont(12.15),
     fontWeight: '300',
-    lineHeight: scaleHeight(17),
-    marginLeft: scaleWidth(41),
+    lineHeight: scaleHeight(20),
   },
   text_12month: {
     color: COLORS.Black,
-    fontSize: normalizeFont(12),
+    fontSize: normalizeFont(12.15),
     fontWeight: '500',
     lineHeight: scaleHeight(17),
-    marginRight: scaleWidth(40),
   },
-  container_2plan: {
-    // backgroundColor: '#D0FFDD',
-    paddingVertical: scaleHeight(12),
-    marginTop: scaleHeight(19),
-    borderRadius: scaleWidth(12),
-    marginBottom: scaleHeight(39),
-  },
-  Text12: {
-    color: '#171717',
-    fontSize: normalizeFont(22),
-    fontWeight: '500',
-    marginLeft: scaleWidth(41),
-  },
-  container2: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginTop: scaleHeight(12),
-  },
-  plan2_Text: {
-    color: '#2B2B2B',
-    fontSize: normalizeFont(12),
-    fontWeight: '300',
-    lineHeight: scaleHeight(17),
-    marginLeft: scaleWidth(41),
-  },
-  plan2_Text2: {
-    color: COLORS.Black,
-    fontSize: normalizeFont(12),
-    fontWeight: '500',
-    lineHeight: scaleHeight(17),
-    marginRight: scaleWidth(40),
-  },
+  // container_2plan: {
+  //   paddingVertical: scaleHeight(12),
+  //   marginTop: scaleHeight(19),
+  //   borderRadius: scaleWidth(12),
+  //   marginBottom: scaleHeight(39),
+  // },
+  // Text12: {
+  //   color: '#171717',
+  //   fontSize: normalizeFont(22),
+  //   fontWeight: '500',
+  //   marginLeft: scaleWidth(41),
+  // },
+  // container2: {
+  //   flexDirection: 'row',
+  //   justifyContent: 'space-between',
+  //   alignItems: 'center',
+  //   marginTop: scaleHeight(12),
+  // },
+  // plan2_Text: {
+  //   color: '#2B2B2B',
+  //   fontSize: normalizeFont(12),
+  //   fontWeight: '300',
+  //   lineHeight: scaleHeight(17),
+  //   marginLeft: scaleWidth(41),
+  // },
+  // plan2_Text2: {
+  //   color: COLORS.Black,
+  //   fontSize: normalizeFont(12),
+  //   fontWeight: '500',
+  //   lineHeight: scaleHeight(17),
+  //   marginRight: scaleWidth(40),
+  // },
   graidentView: {
     alignSelf: 'center',
     borderRadius: scaleWidth(16),
+    marginTop: scaleHeight(39),
   },
   gradientStyle: {
     paddingVertical: scaleHeight(20),

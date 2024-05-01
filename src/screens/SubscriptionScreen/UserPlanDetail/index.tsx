@@ -1,44 +1,29 @@
 import React, {FC, useEffect, useState} from 'react';
-import {
-  View,
-  Text,
-  TouchableOpacity,
-  Alert,
-  Platform,
-  FlatList,
-  Image,
-  ScrollView,
-  TouchableWithoutFeedback,
-} from 'react-native';
-import MainContainer from '../../../Components/MainContainer';
-import {COLORS, ROUTE_NAME, normalizeFont, scaleHeight, scaleWidth} from '../../../Constants/enums';
+import {View, Text, TouchableOpacity, ScrollView} from 'react-native';
 import styles from './styles';
-import IMAGES from '../../../Constants/enums/ImagesEnum';
-import {useSafeAreaInsets} from 'react-native-safe-area-context';
-import LinearGradient from 'react-native-linear-gradient';
+import MainContainer from '../../../Components/MainContainer';
+import {ROUTE_NAME} from '../../../Constants/enums';
 import {navigation} from '../../../Navigation/NavigationService';
-import {useDispatch, useSelector} from 'react-redux';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-
-import BackWithCenterIcons from '../../../Components/BackButton/BackWithCenterIcons';
 import {Loader} from '../../../Components/Loader';
-import {useIsFocused} from '@react-navigation/native';
 import {user_subscription} from '../../../apis/Onboarding/PaymentApi/CreateSubscSlice';
 import SubscriptionPlanList from '../../../Components/FlatList/SubscriptionPlanList';
+import BackWithCenterIcons from '../../../Components/BackButton/BackWithCenterIcons';
+import {useDispatch, useSelector} from 'react-redux';
+import {useIsFocused} from '@react-navigation/native';
+import LinearGradient from 'react-native-linear-gradient';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 interface UserPlanDetailScreenProps {
   //   navigation: any;
 }
 const UserPlanDetailScreen: FC<UserPlanDetailScreenProps> = () => {
-  const insets = useSafeAreaInsets();
   const dispatch = useDispatch();
   const isFocused = useIsFocused();
   const paymentData = useSelector(state => state.CreateSubscSlice);
   const {isuser_subscriptionSuccess, isLoadinguser_subs} = paymentData;
-  // const [selectPlan, setSelectPlan] = useState(null); // on click select plan
-  const [userPlanDetail, setUserPlanDetail] = useState(); /// api plaan data response
-  // console.log('userPlanDetail', userPlanDetail);
-  const [planListItem, setPlanListItem] = useState(null); /// listing item
+
+  const [userPlanDetail, setUserPlanDetail] = React.useState(); /// api plaan data response
+  const [planListItem, setPlanListItem] = React.useState(null); /// plan listing item
 
   useEffect(() => {
     const GetSubsPlan = async () => {
@@ -46,8 +31,6 @@ const UserPlanDetailScreen: FC<UserPlanDetailScreenProps> = () => {
       if (userid) {
         dispatch(user_subscription({userid: userid}));
       }
-      // if (isFocused) {
-      // }
     };
     GetSubsPlan();
   }, [isFocused]);
@@ -62,7 +45,6 @@ const UserPlanDetailScreen: FC<UserPlanDetailScreenProps> = () => {
   };
 
   useEffect(() => {
-    // show initally
     setPlanListItem(isuser_subscriptionSuccess?.response?.plan_id?.plan_description.split(', '));
   }, [isuser_subscriptionSuccess, isFocused]);
   return (

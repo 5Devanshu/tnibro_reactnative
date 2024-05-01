@@ -18,7 +18,7 @@ const styles = StyleSheet.create({
   graidentView: {
     alignSelf: 'center',
     borderRadius: scaleWidth(16),
-    marginTop: scaleHeight(39),
+    marginBottom: scaleHeight(120),
   },
 
   gradientStyle: {

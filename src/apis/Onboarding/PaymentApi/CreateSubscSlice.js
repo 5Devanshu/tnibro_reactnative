@@ -23,8 +23,21 @@ const initialState = {
   isuser_subscriptionFail: '',
   //
   isLoadingtopup_plan: false,
-  isuser_topup_planSuccess: [],
+  istopup_planSuccess: [],
+  istopup_planFail: '',
+  // get user topup plan
+  isLoad: false,
+  isuser_topup_planSuccess: '',
   isuser_topup_planFail: '',
+  // buy user top
+  isadd_user_topupSuccess: '',
+  isadd_user_topupFail: '',
+  /// buy ordeer
+  istopup_payment_orderSuccess: '',
+  istopup_payment_orderFail: '',
+  //verify payment
+  istopup_payment_verifySuccess: '',
+  istopup_payment_verifyFail: '',
 };
 
 const CreateSubscSlice = createSlice({
@@ -129,23 +142,87 @@ const CreateSubscSlice = createSlice({
       state.isuser_subscriptionFail = action?.payload?.data;
     },
 
-    /// get topup plan for alert Adons
-    user_topup_plan(state) {
+    /// get all topup plan for
+    topup_plan(state) {
       state.isLoadingtopup_plan = true;
-      state.isuser_topup_planSuccess = [];
+      state.istopup_planSuccess = [];
+      state.istopup_planFail = '';
+    },
+    topup_planSuccess(state, action) {
+      state.isLoadingtopup_plan = false;
+      state.istopup_planSuccess = action?.payload;
+      state.istopup_planFail = '';
+    },
+    topup_planFailure(state, action) {
+      state.isLoadingtopup_plan = false;
+      state.istopup_planSuccess = '';
+      state.istopup_planFail = action?.payload?.data;
+    },
+
+    ////  paticular topup plan of user
+    user_topup_plan(state) {
+      state.isLoad = true;
+      state.isuser_topup_planSuccess = '';
       state.isuser_topup_planFail = '';
     },
     user_topup_planSuccess(state, action) {
-      state.isLoadingtopup_plan = false;
+      state.isLoad = false;
       state.isuser_topup_planSuccess = action?.payload;
       state.isuser_topup_planFail = '';
     },
     user_topup_planFailure(state, action) {
-      state.isLoadingtopup_plan = false;
+      state.isLoad = false;
       state.isuser_topup_planSuccess = '';
       state.isuser_topup_planFail = action?.payload?.data;
     },
-    ////
+    //  buy topup plan
+    add_user_topup(state) {
+      state.isLoad = true;
+      state.isadd_user_topupSuccess = '';
+      state.isadd_user_topupFail = '';
+    },
+    add_user_topupSuccess(state, action) {
+      state.isLoad = false;
+      state.isadd_user_topupSuccess = action?.payload;
+      state.isadd_user_topupFail = '';
+    },
+    add_user_topupFailure(state, action) {
+      state.isLoad = false;
+      state.isadd_user_topupSuccess = '';
+      state.isadd_user_topupFail = action?.payload?.data;
+    },
+    /// topup place order
+    topup_payment_order(state) {
+      state.isLoad = true;
+      state.istopup_payment_orderSuccess = '';
+      state.istopup_payment_orderFail = '';
+    },
+    topup_payment_orderSuccess(state, action) {
+      state.isLoad = false;
+      state.istopup_payment_orderSuccess = action?.payload;
+      state.istopup_payment_orderFail = '';
+    },
+    topup_payment_orderFailure(state, action) {
+      state.isLoad = false;
+      state.istopup_payment_orderSuccess = '';
+      state.istopup_payment_orderFail = action?.payload?.data;
+    },
+    // verify topup plan
+    topup_payment_verify(state) {
+      state.isLoad = true;
+      state.istopup_payment_verifySuccess = '';
+      state.istopup_payment_verifyFail = '';
+    },
+    topup_payment_verifySuccess(state, action) {
+      state.isLoad = false;
+      state.istopup_payment_verifySuccess = action?.payload;
+      state.istopup_payment_verifyFail = '';
+    },
+    topup_payment_verifyFailure(state, action) {
+      state.isLoad = false;
+      state.istopup_payment_verifySuccess = '';
+      state.istopup_payment_verifyFail = action?.payload?.data;
+    },
   },
 });
 
@@ -168,9 +245,21 @@ export const {
   user_subscription,
   user_subscriptionSuccess,
   user_subscriptionFailure,
+  topup_plan,
+  topup_planSuccess,
+  topup_planFailure,
   user_topup_plan,
   user_topup_planSuccess,
   user_topup_planFailure,
+  add_user_topup,
+  add_user_topupSuccess,
+  add_user_topupFailure,
+  topup_payment_order,
+  topup_payment_orderSuccess,
+  topup_payment_orderFailure,
+  topup_payment_verify,
+  topup_payment_verifySuccess,
+  topup_payment_verifyFailure,
 } = CreateSubscSlice.actions;
 
 export default CreateSubscSlice.reducer;

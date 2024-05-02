@@ -27,7 +27,8 @@ const initialState = {
   istopup_planFail: '',
   // get user topup plan
   isLoad: false,
-  isuser_topup_planSuccess: '',
+  noDataFound: false,
+  isuser_topup_planSuccess: [],
   isuser_topup_planFail: '',
   // buy user top
   isadd_user_topupSuccess: '',
@@ -126,7 +127,7 @@ const CreateSubscSlice = createSlice({
       state.issubscription_planFail = action?.payload?.data;
     },
     //// get user subscription plan detail
-    user_subscription(state) {
+    user_subscription(state, _) {
       state.isLoadinguser_subs = true;
       state.isuser_subscriptionSuccess = '';
       state.isuser_subscriptionFail = '';
@@ -143,7 +144,7 @@ const CreateSubscSlice = createSlice({
     },
 
     /// get all topup plan for
-    topup_plan(state) {
+    Topup_plan(state, _) {
       state.isLoadingtopup_plan = true;
       state.istopup_planSuccess = [];
       state.istopup_planFail = '';
@@ -160,14 +161,18 @@ const CreateSubscSlice = createSlice({
     },
 
     ////  paticular topup plan of user
-    user_topup_plan(state) {
+    user_topup_plan(state, _) {
       state.isLoad = true;
-      state.isuser_topup_planSuccess = '';
+      state.isuser_topup_planSuccess = [];
       state.isuser_topup_planFail = '';
+      state.noDataFound = false;
     },
     user_topup_planSuccess(state, action) {
       state.isLoad = false;
       state.isuser_topup_planSuccess = action?.payload;
+      if (action?.payload?.resposne.length == 0) {
+        state.noDataFound = true;
+      }
       state.isuser_topup_planFail = '';
     },
     user_topup_planFailure(state, action) {
@@ -176,7 +181,7 @@ const CreateSubscSlice = createSlice({
       state.isuser_topup_planFail = action?.payload?.data;
     },
     //  buy topup plan
-    add_user_topup(state) {
+    Add_user_topup(state, _) {
       state.isLoad = true;
       state.isadd_user_topupSuccess = '';
       state.isadd_user_topupFail = '';
@@ -192,7 +197,7 @@ const CreateSubscSlice = createSlice({
       state.isadd_user_topupFail = action?.payload?.data;
     },
     /// topup place order
-    topup_payment_order(state) {
+    topup_payment_order(state, _) {
       state.isLoad = true;
       state.istopup_payment_orderSuccess = '';
       state.istopup_payment_orderFail = '';
@@ -208,7 +213,7 @@ const CreateSubscSlice = createSlice({
       state.istopup_payment_orderFail = action?.payload?.data;
     },
     // verify topup plan
-    topup_payment_verify(state) {
+    topup_payment_verify(state, _) {
       state.isLoad = true;
       state.istopup_payment_verifySuccess = '';
       state.istopup_payment_verifyFail = '';
@@ -245,13 +250,13 @@ export const {
   user_subscription,
   user_subscriptionSuccess,
   user_subscriptionFailure,
-  topup_plan,
+  Topup_plan,
   topup_planSuccess,
   topup_planFailure,
   user_topup_plan,
   user_topup_planSuccess,
   user_topup_planFailure,
-  add_user_topup,
+  Add_user_topup,
   add_user_topupSuccess,
   add_user_topupFailure,
   topup_payment_order,

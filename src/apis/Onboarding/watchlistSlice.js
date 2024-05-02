@@ -34,9 +34,9 @@ const initialState = {
   isAlertWatchListSuccess: '',
   isAlertWatchListError: '',
   //
-  isSearchSymbolSuccess:'',
-  isSearchSymbolError:'',
-  isSymbolloaderrr:false
+  isSearchSymbolSuccess: '',
+  isSearchSymbolError: '',
+  isSymbolloaderrr: false,
 };
 
 const totalWatchlistSlice = createSlice({
@@ -153,7 +153,7 @@ const totalWatchlistSlice = createSlice({
       state.isSymbolListError = action?.payload;
       // state.moreLoading = false;
     },
-    //// use to search the stock in watchlist 
+    //// use to search the stock in watchlist
     getSearchSymbol(state, action) {
       state.isSymbolloaderrr = true;
       state.isSearchSymbolSuccess = '';

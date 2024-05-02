@@ -57,8 +57,12 @@ const NoInternetModal = (): JSX.Element => {
           source={IMAGES.NoNetwork}
           style={{height: scaleHeight(40.61), width: scaleWidth(45)}}
         />
-        <Text style={styles.titleText}>{CONSTANT_TEXT.NO_INTERNET_TITLE}</Text>
-        <Text style={styles.descText}>{CONSTANT_TEXT.NO_INTERNET_DESC}</Text>
+        <Text style={styles.titleText} allowFontScaling={false}>
+          {CONSTANT_TEXT.NO_INTERNET_TITLE}
+        </Text>
+        <Text style={styles.descText} allowFontScaling={false}>
+          {CONSTANT_TEXT.NO_INTERNET_DESC}
+        </Text>
       </View>
     </ModalContainer>
   );

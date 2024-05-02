@@ -1,6 +1,6 @@
 import React from 'react';
 import {FlatList, Image, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
-import { dynamicSize, normalizeFont, scaleHeight, scaleWidth } from '../../Constants/enums';
+import {dynamicSize, normalizeFont, scaleHeight, scaleWidth} from '../../Constants/enums';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import SectorStockEmpty from '../EmptyListView/SectorStockEmpty';
 
@@ -23,7 +23,9 @@ const SectorStockList: React.FC<SectorStockListProps> = ({stockList, onSelectSto
           />
         </View>
         <View style={{marginLeft: dynamicSize(11), alignSelf: 'center', width: '80%'}}>
-          <Text style={styles.label}>{item?.name}</Text>
+          <Text style={styles.label} allowFontScaling={false}>
+            {item?.name}
+          </Text>
         </View>
         <Image
           source={IMAGES.arrowforward}

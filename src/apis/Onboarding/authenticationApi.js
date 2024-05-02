@@ -173,6 +173,7 @@ import {
   ActivationVerifySuccess,
 } from './ActivationSlice';
 import {getTicker, getTickerFailure, getTickerSuccess} from './TickerSlice';
+import {ToastHandler} from '../../utils/utils';
 
 function UserException(message) {
   this.response;
@@ -407,6 +408,7 @@ function* postSearchDetailApi(action) {
     const response = yield call(() => postRequestAuth(`home/app/searching_stocks`, action.payload));
     yield put(postSearchDetailSuccess(response.data));
   } catch (error) {
+    ToastHandler(false, error?.response?.data?.response ?? '');
     yield put(postSearchDetailFailure(error.response));
   }
 }
@@ -444,6 +446,7 @@ function* addWatchListApi(action) {
     const response = yield call(() => postRequestAuth(`watchlist/userwatchlist`, action.payload));
     yield put(addWatchListSuccess(response.data));
   } catch (error) {
+    ToastHandler(false, error?.response?.data?.response ?? '');
     yield put(addWatchListFailure(error.response));
   }
 }
@@ -469,6 +472,7 @@ function* getWatchlistTableApi(action) {
     );
     yield put(getWatchlistTableSuccess(response.data));
   } catch (error) {
+    ToastHandler(false, error?.response?.data?.response ?? '');
     yield put(getWatchlistTableFailure(error.response));
   }
 }

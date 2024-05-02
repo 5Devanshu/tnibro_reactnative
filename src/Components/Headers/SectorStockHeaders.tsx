@@ -33,7 +33,7 @@ const styles = StyleSheet.create({
     right: 50,
   },
   backIconstyle: {
-    alignSelf:'flex-start'
+    alignSelf: 'flex-start',
   },
   backIcon: {
     height: scaleHeight(30),
@@ -64,7 +64,6 @@ const SectorStockHeader: React.FC<SectorStockHeaderProps> = ({
   onSortPress,
   ascendingOrder,
 }) => {
-  
   return (
     <View style={styles.mainContainer}>
       <TouchableOpacity
@@ -74,7 +73,9 @@ const SectorStockHeader: React.FC<SectorStockHeaderProps> = ({
         style={styles.backIconstyle}>
         <Image source={IMAGES.Back_Icon} style={styles.backIcon} />
       </TouchableOpacity>
-      <Text style={styles.DataTitle}>{Sector.label}</Text>
+      <Text style={styles.DataTitle} allowFontScaling={false}>
+        {Sector.label}
+      </Text>
       <View style={{alignItems: 'flex-start'}}>
         <TouchableOpacity activeOpacity={1} onPress={onSortPress} style={styles.sorting_container}>
           <Image
@@ -82,7 +83,9 @@ const SectorStockHeader: React.FC<SectorStockHeaderProps> = ({
             style={styles.sortIcon}
             resizeMode="contain"
           />
-          <Text style={{color: '#000', fontSize: normalizeFont(10)}}>Sorting</Text>
+          <Text style={{color: '#000', fontSize: normalizeFont(10)}} allowFontScaling={false}>
+            Sorting
+          </Text>
         </TouchableOpacity>
       </View>
     </View>

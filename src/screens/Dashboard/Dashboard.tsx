@@ -317,8 +317,7 @@ const Dashboard: React.FC<any> = (props: any) => {
     const getdaataa = async () => {
       try {
         await StoreDataLocally(StoreConstants.REFRESH_TIME, isrefreshTime);
-      } catch (error) {
-      }
+      } catch (error) {}
     };
     getdaataa();
   }, [isrefreshTime]);

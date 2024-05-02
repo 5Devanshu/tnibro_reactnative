@@ -28,10 +28,15 @@ const WatchListTable: React.FC<WatchListProps> = ({navigation, route}) => {
   const dispatch = useDispatch();
   const {height} = Dimensions.get('window');
   const watchListData = useSelector((state: any) => state.totalWatchlist);
-  const {isWatchlistTableSuccess, isWatchlistTable, tableloading, isDataFailure, noTabClickData} =
-    watchListData;
+  const {
+    isWatchlistTableSuccess,
+    isWatchlistTable,
+    tableloading,
+    isDataFailure,
+    noTabClickData,
+    isWatchlistTableError,
+  } = watchListData;
   const [modalVisible, setModalVisible] = useState(false);
-
   useEffect(() => {
     getWatchListTable();
   }, []);
@@ -67,7 +72,6 @@ const WatchListTable: React.FC<WatchListProps> = ({navigation, route}) => {
   return (
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.backgroundcolor}>
-        {/* <StatusBar backgroundColor="#E5FFED" barStyle="dark-content" /> */}
         <View style={styles.container}>
           <TouchableOpacity
             onPress={() => navigation.goBack()}
@@ -75,11 +79,17 @@ const WatchListTable: React.FC<WatchListProps> = ({navigation, route}) => {
             style={{marginTop: Platform.OS === 'ios' ? 0 : 30}}>
             <Image source={IMAGES.Back_Icon} style={styles.backIcon} />
           </TouchableOpacity>
-          <Text allowFontScaling={false} style={styles.header}>{name}</Text>
-          <Text allowFontScaling={false} style={styles.description}>{description}</Text>
+          <Text allowFontScaling={false} style={styles.header}>
+            {name}
+          </Text>
+          <Text allowFontScaling={false} style={styles.description}>
+            {description}
+          </Text>
           <View style={styles.symContainer}>
             <TouchableOpacity onPress={onAddWatchlistPress} style={styles.symButton}>
-              <Text allowFontScaling={false} style={styles.symbolText}>Add Symbol</Text>
+              <Text allowFontScaling={false} style={styles.symbolText}>
+                Add Symbol
+              </Text>
               <Image source={IMAGES.PlusSymbol} style={styles.plusIcon} />
             </TouchableOpacity>
           </View>
@@ -92,17 +102,27 @@ const WatchListTable: React.FC<WatchListProps> = ({navigation, route}) => {
         </View>
         <View style={styles.tableContainer}>
           {tableloading ? (
-            <View style={styles.loaderContainer}>
-              {isDataFailure ? (
-                <Text allowFontScaling={false} style={styles.textError}>{isDataFailure}</Text>
-              ) : (
+            isWatchlistTableError ? (
+              <View style={styles.loaderContainer}>
+                <Text>Somthing went wrong </Text>
+              </View>
+            ) : (
+              <View style={styles.loaderContainer}>
                 <ActivityIndicator size={CONSTANT_TEXT.LARGE} color="blue" />
-              )}
-            </View>
+              </View>
+            )
           ) : noTabClickData ? (
             <View style={styles.nodataContainer}>
               <Image source={IMAGES.Alert} style={styles.imageNodata} resizeMode="contain" />
-              <Text allowFontScaling={false} style={styles.textNoData}>{CONSTANT_TEXT.NO_DATA_FOUNG}</Text>
+              <Text allowFontScaling={false} style={styles.textNoData}>
+                {CONSTANT_TEXT.NO_DATA_FOUNG}
+              </Text>
+            </View>
+          ) : isDataFailure ? (
+            <View style={styles.loaderContainer}>
+              <Text allowFontScaling={false} style={styles.textError}>
+                {isDataFailure}
+              </Text>
             </View>
           ) : (
             <WatchTableComponent

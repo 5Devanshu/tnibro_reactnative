@@ -19,13 +19,13 @@ import {
   user_subscription,
   user_subscriptionSuccess,
   user_subscriptionFailure,
-  topup_plan,
+  Topup_plan,
   topup_planSuccess,
   topup_planFailure,
   user_topup_plan,
   user_topup_planSuccess,
   user_topup_planFailure,
-  add_user_topup,
+  Add_user_topup,
   add_user_topupSuccess,
   add_user_topupFailure,
   topup_payment_order,
@@ -103,7 +103,7 @@ function* user_subscriptionApi(action) {
     yield put(user_subscriptionFailure(error?.response));
   }
 }
-function* topup_planApi(action) {
+function* Topup_planApi(action) {
   console.log('action', action);
   let id = action?.payload?.userid;
   try {
@@ -172,10 +172,9 @@ export default function* CreateSubscriptionSaga() {
   yield all([takeLatest(PaymentVerify, PaymentVerifyApi)]);
   yield all([takeLatest(subscription_plan, subscription_planApi)]);
   yield all([takeLatest(user_subscription, user_subscriptionApi)]);
-  yield all([takeLatest(topup_plan, topup_planApi)]);
-  //
+  yield all([takeLatest(Topup_plan, Topup_planApi)]);
   yield all([takeLatest(user_topup_plan, user_topup_planApi)]);
-  yield all([takeLatest(add_user_topup, add_user_topupApi)]);
+  yield all([takeLatest(Add_user_topup, add_user_topupApi)]);
   yield all([takeLatest(topup_payment_order, topup_payment_orderApi)]);
   yield all([takeLatest(topup_payment_verify, topup_payment_verifyApi)]);
 }

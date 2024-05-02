@@ -16,7 +16,7 @@ const NewListingHeader: React.FC<NewListingHeaderProps> = ({onPressBackArrow}) =
         style={styles.backIconstyle}>
         <Image source={IMAGES.Back_Icon} style={styles.backIcon} />
       </TouchableOpacity>
-      <Text style={styles.DataTitle}>New Listing</Text>
+      <Text style={styles.DataTitle} allowFontScaling={false}>New Listing</Text>
     </View>
   );
 };

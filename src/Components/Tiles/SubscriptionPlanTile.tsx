@@ -13,7 +13,9 @@ const SubscriptionTile: React.FC = ({item}) => {
   return (
     <View style={styles.planContainer}>
       <Image source={IMAGES.tickicon_Image} style={styles.tickIcon} />
-      <Text style={styles.PremiumPlan}>{item}</Text>
+      <Text style={styles.PremiumPlan} allowFontScaling={false}>
+        {item}
+      </Text>
     </View>
   );
 };

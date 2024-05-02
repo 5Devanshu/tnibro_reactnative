@@ -94,7 +94,7 @@ const styles = StyleSheet.create({
     marginRight: scaleWidth(40),
     marginTop: scaleHeight(10),
   },
-  PerformanceContainer:{
+  PerformanceContainer: {
     alignItems: 'center',
     flexDirection: 'row',
   },
@@ -278,6 +278,17 @@ const styles = StyleSheet.create({
   ChartIcon: {
     width: scaleWidth(34),
     height: scaleWidth(34),
+  },
+  loaderContainer: {
+    height: '100%',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  danger: {
+    color: 'black',
+    textAlign: 'center',
+    textTransform: 'capitalize',
+    fontSize: normalizeFont(15),
   },
 });
 export default styles;

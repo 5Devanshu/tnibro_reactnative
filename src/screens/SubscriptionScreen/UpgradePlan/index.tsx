@@ -1,19 +1,39 @@
 import React, {FC, useEffect, useState} from 'react';
-import {Text, TouchableOpacity, ScrollView, View} from 'react-native';
+import {Text, TouchableOpacity, ScrollView, View, Alert} from 'react-native';
 import MainContainer from '../../../Components/MainContainer';
-import {COLORS, ROUTE_NAME, normalizeFont, scaleHeight, scaleWidth} from '../../../Constants/enums';
+import {
+  COLORS,
+  DRAWER_ROUTE_NAME,
+  ROUTE_NAME,
+  normalizeFont,
+  scaleHeight,
+  scaleWidth,
+} from '../../../Constants/enums';
 import styles from './styles';
 import LinearGradient from 'react-native-linear-gradient';
 import BackWithCenterIcons from '../../../Components/BackButton/BackWithCenterIcons';
 import {Loader} from '../../../Components/Loader';
-import {topup_plan} from '../../../apis/Onboarding/PaymentApi/CreateSubscSlice';
+import {
+  Add_user_topup,
+  Topup_plan,
+  topup_payment_order,
+  topup_payment_verify,
+} from '../../../apis/Onboarding/PaymentApi/CreateSubscSlice';
 import UpgradePlanList from '../../../Components/FlatList/UpgradePlanList';
 import {useDispatch, useSelector} from 'react-redux';
 import {useIsFocused} from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import {RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET} from '@env';
+import RazorpayCheckout from 'react-native-razorpay';
+import {ToastHandler} from '../../../utils/utils';
+import {navigation} from '../../../Navigation/NavigationService';
 
 interface UpGradePlanScreenProps {
   //   navigation: any;
+}
+interface ItemType {
+  id: number;
+  price: string;
 }
 const UpGradePlanScreen: FC<UpGradePlanScreenProps> = () => {
   const dispatch = useDispatch();
@@ -21,16 +41,22 @@ const UpGradePlanScreen: FC<UpGradePlanScreenProps> = () => {
 
   const paymentData = useSelector(state => state.CreateSubscSlice);
 
-  const {istopup_planSuccess, isLoadingtopup_plan} = paymentData;
+  const {
+    istopup_planSuccess,
+    isLoadingtopup_plan,
+    isuser_subscriptionSuccess,
+    isadd_user_topupSuccess,
+    istopup_payment_orderSuccess,
+    istopup_payment_verifySuccess,
+  } = paymentData;
+
   const [upgradePlandata, setUpgradePlanData] = useState([]);
-  // console.log('upgradePlandata', upgradePlandata);
-  const [selectItem, setSelectItem] = useState();
- console.log("selectItem",selectItem)
+  const [selectItem, setSelectItem] = useState<ItemType | null>(null);
   useEffect(() => {
     const getDATA = async () => {
       let userid = await AsyncStorage.getItem('userId');
       if (userid) {
-        dispatch(topup_plan({userid: userid}));
+        dispatch(Topup_plan({userid: userid}));
       }
     };
     getDATA();
@@ -41,10 +67,101 @@ const UpGradePlanScreen: FC<UpGradePlanScreenProps> = () => {
       setUpgradePlanData(istopup_planSuccess?.response);
     }
   }, [istopup_planSuccess]);
+  useEffect(() => {
+    if (istopup_payment_verifySuccess?.response === 'true') {
+      navigation(DRAWER_ROUTE_NAME.USER_PLAN_DETAIL);
+    }
+  }, [istopup_payment_verifySuccess]);
 
-  const onPressNext = () => {
-    // navigation(ROUTE_NAME.PLAN_DETAIL_SCREEN, {selectPlanDetail: selectedItem});
+  const onPressNext = async () => {
+    let userid = await AsyncStorage.getItem('userId');
+    if (userid) {
+      dispatch(
+        Add_user_topup({
+          userid: userid,
+          user_subscription_id: isuser_subscriptionSuccess?.response?.id,
+          topup_plan_id: selectItem?.id,
+        }),
+      );
+    }
   };
+
+  useEffect(() => {
+    const handlePaymentOrder = async () => {
+      let userid = await AsyncStorage.getItem('userId');
+      dispatch(
+        topup_payment_order({
+          userid: userid,
+          amount: selectItem?.price,
+          plan_id: selectItem?.id,
+          currency: 'INR',
+          paymentmode: 'online',
+        }),
+      );
+    };
+    if (isadd_user_topupSuccess?.response) {
+      handlePaymentOrder();
+    }
+  }, [isadd_user_topupSuccess?.response]);
+  const currency = 'INR';
+  let razorpayKeyId = RAZORPAY_KEY_ID;
+
+  useEffect(() => {
+    const handleVerifyPlayment = async () => {
+      const {customer_id, invoice_id} =
+        isadd_user_topupSuccess && isadd_user_topupSuccess?.response?.invoice;
+
+      const {id} = isadd_user_topupSuccess && isadd_user_topupSuccess?.data;
+
+      let userid = await AsyncStorage.getItem('userId');
+      try {
+        var options = {
+          description: 'Thanks for paying',
+          image: 'https://i.imgur.com/3g7nmJC.jpg',
+          currency: istopup_payment_orderSuccess?.response?.currency,
+          key: razorpayKeyId,
+          amount: istopup_payment_orderSuccess?.response?.amount.toString(),
+          name: 'StockYaari',
+          order_id: istopup_payment_orderSuccess?.response?.id,
+          prefill: {
+            email: 'gaurav.kumar@example.com',
+            contact: '9191919191',
+            name: 'Gaurav Kumar',
+          },
+          theme: {color: '#53a20e'},
+        };
+        RazorpayCheckout.open(options)
+          .then(data => {
+            Alert.alert(`Success: ${data?.razorpay_payment_id}`);
+            const dataobj = {
+              userid: userid,
+              user_topup_id: id,
+              razorpay_payment_id: data?.razorpay_payment_id,
+              razorpay_order_id: data?.razorpay_order_id,
+              razorpay_signature: data?.razorpay_signature,
+              amount: selectItem?.price,
+            };
+            const paymentObj = {
+              customer_id: customer_id,
+              payment_mode: 'online',
+              invoice_id: invoice_id,
+              transaction_id: istopup_payment_orderSuccess?.user_payment_details?.id,
+            };
+            dispatch(topup_payment_verify({...dataobj, ...paymentObj}));
+            navigation(DRAWER_ROUTE_NAME.USER_PLAN_DETAIL);
+          })
+          .catch(error => {
+            Alert.alert(`Error: ${error?.code} | ${error?.description}`);
+            ToastHandler(false, error?.description);
+          });
+      } catch (e) {
+        console.log('errorrrrrr', e);
+      }
+    };
+    if (istopup_payment_orderSuccess?.response) {
+      handleVerifyPlayment();
+    }
+  }, [istopup_payment_orderSuccess?.response]);
 
   const onSelectPlan = (item: any) => {
     console.log('item', item);

@@ -127,7 +127,9 @@ const PurchaseAlert = (props: any) => {
               </TouchableOpacity>
             )}
             {isSetAlertError && (
-              <Text style={{color: COLORS.red, marginTop: 5}}>{isSetAlertError?.response}</Text>
+              <Text style={{color: COLORS.red, marginTop: scaleHeight(5)}} allowFontScaling={false}>
+                {isSetAlertError?.response}
+              </Text>
             )}
           </View>
         </View>

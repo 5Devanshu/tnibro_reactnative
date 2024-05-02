@@ -11,7 +11,7 @@ const UpgradePlanList: React.FC<UpgradePlanListProps> = ({data, onSelectPlan}) =
 
   const RenderData: React.FC = (props: any) => {
     const {item, onSelectPlan, index} = props;
-    
+
     const isSelected = index === selectedItem;
 
     return (
@@ -22,10 +22,12 @@ const UpgradePlanList: React.FC<UpgradePlanListProps> = ({data, onSelectPlan}) =
           setSelectedItem(index);
         }}>
         <View style={{marginHorizontal: scaleWidth(42)}}>
-          <Text style={styles.PriceText}>
+          <Text style={styles.PriceText} allowFontScaling={false}>
             ₹{item?.price}/{item?.quantity} alerts
           </Text>
-          <Text style={styles.descriptionText}>{item?.description}</Text>
+          <Text style={styles.descriptionText} allowFontScaling={false}>
+            {item?.description}
+          </Text>
         </View>
       </TouchableOpacity>
     );

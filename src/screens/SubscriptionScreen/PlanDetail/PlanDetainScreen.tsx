@@ -54,7 +54,7 @@ const PlanDetailScreen: React.FC<SubscriptionScreenProps> = React.memo(({route})
   useEffect(() => {
     const handleVerifyPlayment = async () => {
       const {customer_id, child_invoice_id, subscription_id, plan, next_billing_at} =
-        isCreateSubscSuccess && isCreateSubscSuccess?.response.subscription;
+        isCreateSubscSuccess && isCreateSubscSuccess?.response?.subscription;
       let userid = await AsyncStorage.getItem('userId');
       try {
         var options = {

@@ -178,7 +178,7 @@ const RecentTradeScreen: React.FC = ({route}) => {
                   <Text
                     style={{
                       color:
-                        tradeData[0]?.current_trade?.recommendation === 'Buy'
+                        tradeData[0]?.current_trade?.points > 0
                           ? COLORS.Binance_green
                           : COLORS.Binance_red,
                       fontWeight: '700',
@@ -192,7 +192,7 @@ const RecentTradeScreen: React.FC = ({route}) => {
                   styles.Pricetext,
                   {
                     color:
-                      tradeData[0]?.current_trade?.recommendation === 'Buy'
+                      tradeData[0]?.current_trade?.points > 0
                         ? COLORS.Binance_green
                         : COLORS.Binance_red,
                   },

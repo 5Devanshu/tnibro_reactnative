@@ -68,12 +68,7 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
   const onPressNext = () => {
     navigation(ROUTE_NAME.PLAN_DETAIL_SCREEN, {selectPlanDetail: selectedItem});
   };
-  // const renderItem = ({item}) => (
-  //   <View style={styles.planContainer}>
-  //     <Image source={IMAGES.tickicon_Image} style={styles.tickIcon} />
-  //     <Text style={styles.PremiumPlan}>{item}</Text>
-  //   </View>
-  // );
+
   const renderDetail = ({item}) => (
     <>
       <TouchableOpacity
@@ -90,13 +85,15 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
           onPress(item);
         }}>
         <View style={styles.monthView}>
-          <Text style={styles.Text_month}>
+          <Text allowFontScaling={false} style={styles.Text_month}>
             {item?.interval} {item?.interval_unit}
           </Text>
         </View>
         <View style={styles.plan2_container}>
-          <Text style={styles.txt_Firstday}>{item?.description}</Text>
-          <Text style={styles.text_12month}>
+          <Text allowFontScaling={false} style={styles.txt_Firstday}>
+            {item?.description}
+          </Text>
+          <Text allowFontScaling={false} style={styles.text_12month}>
             ₹{item?.price}/{item?.interval}
             {item?.interval_unit}
           </Text>
@@ -112,12 +109,14 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
         <Loader />
       ) : (
         <ScrollView showsVerticalScrollIndicator={false} style={styles.scrollviewDe}>
-          <Text style={styles.Header_Text}>Choose your plan</Text>
+          <Text allowFontScaling={false} style={styles.Header_Text}>
+            Choose your plan
+          </Text>
           <Image
             source={selectPlan === 'plan_1' ? IMAGES.jetImage : IMAGES.Aeroplane_Image}
             style={selectPlan === 'plan_1' ? styles.jetImage : styles.planeImage}
           />
-          <Text style={styles.Text_TryPrem}>
+          <Text allowFontScaling={false} style={styles.Text_TryPrem}>
             Try <Text style={{color: COLORS.PrimaryGreen}}>Stockyaari</Text> Premium plan
           </Text>
           {/* <FlatList data={planListItem} renderItem={renderItem} keyExtractor={item => item.id} /> */}
@@ -130,11 +129,13 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
               </Text>
             </TouchableOpacity>
           </LinearGradient>
-          <Text style={styles.textDesc}>
+          <Text allowFontScaling={false} style={styles.textDesc}>
             Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum
             has been the industry's standard dummy text ever since the 1500s, when anspecimen book.
           </Text>
-          <Text style={styles.textTermsCon}>Terms And Conditions / Privacy Policy</Text>
+          <Text allowFontScaling={false} style={styles.textTermsCon}>
+            Terms And Conditions / Privacy Policy
+          </Text>
         </ScrollView>
       )}
     </MainContainer>

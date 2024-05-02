@@ -5,9 +5,9 @@ import IMAGES from '../../Constants/enums/ImagesEnum';
 import moment from 'moment';
 
 const NewListingTile: React.FC = (props: any) => {
-
-  const {item, onSelectStock} = props;
   
+  const {item, onSelectStock} = props;
+
   function formatDate(date: string): string {
     return moment(date).format('MMM D,YYYY');
   }
@@ -24,8 +24,14 @@ const NewListingTile: React.FC = (props: any) => {
           alignSelf: 'center',
           width: '80%',
         }}>
-        <Text style={styles.label}>{item.symbol}</Text>
-        {item?.timeframe && <Text style={styles.timeframe}>{formatDate(item?.timeframe)}</Text>}
+        <Text style={styles.label} allowFontScaling={false}>
+          {item.symbol}
+        </Text>
+        {item?.timeframe && (
+          <Text style={styles.timeframe} allowFontScaling={false}>
+            {formatDate(item?.timeframe)}
+          </Text>
+        )}
       </View>
       <Image source={IMAGES.arrowforward} style={styles.arrorImage} />
     </TouchableOpacity>

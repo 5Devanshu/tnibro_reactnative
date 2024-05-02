@@ -217,44 +217,6 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
       });
     }
   }, [isaddWatchlistError]);
-  const toastConfig = {
-    success: internalState => (
-      <View
-        style={{
-          width: '90%',
-          backgroundColor: '#FFFFFF',
-          paddingHorizontal: scaleWidth(10),
-          paddingVertical: scaleHeight(20),
-          borderLeftColor: 'green',
-          borderLeftWidth: 2,
-        }}>
-        <Text allowFontScaling={false} style={{color: '#000', fontWeight: '600'}}>
-          {internalState.text1}
-        </Text>
-        <Text allowFontScaling={false} style={{color: '#000', fontWeight: '400'}}>
-          {internalState.text2}
-        </Text>
-      </View>
-    ),
-    error: internalState => (
-      <View
-        style={{
-          width: '90%',
-          backgroundColor: '#FF3B3F',
-          paddingHorizontal: scaleWidth(10),
-          paddingVertical: scaleHeight(20),
-        }}>
-        <Text allowFontScaling={false} style={{color: '#FFFFFF', fontWeight: '600'}}>
-          {internalState.text1}
-        </Text>
-        <Text allowFontScaling={false} style={{color: '#FFFFFF', fontWeight: '400'}}>
-          {internalState.text2}
-        </Text>
-      </View>
-    ),
-    info: () => {},
-    any_cuntom_type: () => {},
-  };
 
   const WatchListUI = (props: any) => {
     const {item} = props;
@@ -398,12 +360,6 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
         ) : (
           <View style={styles.keyboardAvoidingView}>
             <Header />
-            {/* <Toast
-            config={toastConfig}
-            ref={ref => {
-              Toast.setRef(ref);
-            }}
-          /> */}
             <FlatList
               showsHorizontalScrollIndicator={false}
               data={watchlistData}

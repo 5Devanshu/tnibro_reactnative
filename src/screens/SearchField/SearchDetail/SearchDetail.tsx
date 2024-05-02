@@ -559,6 +559,12 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
         <View style={styles.ActivityIndicator}>
           <ActivityIndicator size={CONSTANT_TEXT.LARGE} color="blue" />
         </View>
+      ) : isSearchDetailError ? (
+        <View style={styles.loaderContainer}>
+          <Text allowFontScaling={false} style={styles.danger}>
+            Data not Available, try after sometime.
+          </Text>
+        </View>
       ) : (
         <View style={styles.container}>
           <View style={styles.headerView}>

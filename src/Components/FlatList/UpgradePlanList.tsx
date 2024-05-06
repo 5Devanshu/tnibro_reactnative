@@ -84,4 +84,4 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
 });
-export default UpgradePlanList;
+export default React.memo(UpgradePlanList);

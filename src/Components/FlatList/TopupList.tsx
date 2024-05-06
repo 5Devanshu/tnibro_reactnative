@@ -91,4 +91,4 @@ const styles = StyleSheet.create({
     marginTop: scaleHeight(6),
   },
 });
-export default UserTopUpList;
+export default React.memo(UserTopUpList);

@@ -7,6 +7,7 @@ export enum ROUTE_NAME {
   STOCK_PREDICTIONS = 'StocksPredictions',
   PLAN_DETAIL_SCREEN = 'PlanDetailScreen',
   UPGRADE_PLAN_SCREEN = 'UpGradePlanScreen',
+  COUPON_SCREEN = 'CouponScreen',
 }
 
 export enum navigationEmitType {}

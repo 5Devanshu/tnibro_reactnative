@@ -22,4 +22,4 @@ const styles = StyleSheet.create({
     flex: 1,
   },
 });
-export default SubscriptionPlanList;
+export default React.memo(SubscriptionPlanList);

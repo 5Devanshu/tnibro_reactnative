@@ -66,4 +66,4 @@ const styles = StyleSheet.create({
     fontWeight: '400',
   },
 });
-export default NewListingTile;
+export default React.memo(NewListingTile);

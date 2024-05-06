@@ -62,4 +62,4 @@ const styles = StyleSheet.create({
     fontWeight: '400',
   },
 });
-export default SectorStockList;
+export default React.memo(SectorStockList);

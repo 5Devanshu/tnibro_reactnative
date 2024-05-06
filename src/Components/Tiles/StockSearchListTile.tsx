@@ -42,4 +42,4 @@ const styles = StyleSheet.create({
     fontSize: normalizeFont(11),
   },
 });
-export default StockSearchListTile;
+export default React.memo(StockSearchListTile);

@@ -2,7 +2,6 @@ import React from 'react';
 import {FlatList, Image, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import {dynamicSize, normalizeFont, scaleHeight, scaleWidth} from '../../Constants/enums';
 import SectorStockEmpty from '../EmptyListView/SectorStockEmpty';
-import IMAGES from '../../Constants/enums/ImagesEnum';
 import NewListingTile from '../Tiles/NewListingTile';
 
 interface NewListingListProps {
@@ -38,4 +37,4 @@ const styles = StyleSheet.create({
     fontWeight: '400',
   },
 });
-export default NewListingList;
+export default React.memo(NewListingList);

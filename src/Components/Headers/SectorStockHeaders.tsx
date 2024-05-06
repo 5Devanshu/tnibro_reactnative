@@ -91,4 +91,4 @@ const SectorStockHeader: React.FC<SectorStockHeaderProps> = ({
     </View>
   );
 };
-export default SectorStockHeader;
+export default  React.memo(SectorStockHeader);

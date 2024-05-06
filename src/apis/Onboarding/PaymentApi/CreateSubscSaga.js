@@ -34,11 +34,16 @@ import {
   topup_payment_verify,
   topup_payment_verifySuccess,
   topup_payment_verifyFailure,
+  available_coupons,
+  available_couponsSuccess,
+  available_couponsFailure,
+  coupon_validation,
+  coupon_validationSuccess,
+  coupon_validationFailure,
 } from './CreateSubscSlice';
 import {ToastHandler} from '../../../utils/utils';
 
 function* CreateSubscriptionApi(action) {
-  let id = action?.payload?.userid;
   try {
     const response = yield call(() =>
       postRequestAuth(`subscription/user_subscription`, action.payload),
@@ -62,7 +67,6 @@ function* getSubscriptionPlanApi(action) {
   }
 }
 function* PaymentOrderApi(action) {
-  let id = action?.payload?.userid;
   try {
     const response = yield call(() => postRequestAuth(`payment/payment_order`, action.payload));
     yield put(PaymentOrderSuccess(response?.data));
@@ -71,7 +75,6 @@ function* PaymentOrderApi(action) {
   }
 }
 function* PaymentVerifyApi(action) {
-  let id = action?.payload?.userid;
   try {
     const response = yield call(() => postRequestAuth(`payment/payment_verify`, action.payload));
     yield put(PaymentVerifySuccess(response?.data));
@@ -80,7 +83,6 @@ function* PaymentVerifyApi(action) {
   }
 }
 function* subscription_planApi(action) {
-  // let id = action?.payload?.userid;
   try {
     const response = yield call(() =>
       getRequestAuth(`subscription/subscription_plan`, action.payload),
@@ -104,7 +106,6 @@ function* user_subscriptionApi(action) {
   }
 }
 function* Topup_planApi(action) {
-  console.log('action', action);
   let id = action?.payload?.userid;
   try {
     const response = yield call(() =>
@@ -118,7 +119,6 @@ function* Topup_planApi(action) {
 }
 ///
 function* user_topup_planApi(action) {
-  console.log('action', action);
   let id = action?.payload?.userid;
   try {
     const response = yield call(() =>
@@ -131,8 +131,6 @@ function* user_topup_planApi(action) {
   }
 }
 function* add_user_topupApi(action) {
-  console.log('action', action);
-  let id = action?.payload?.userid;
   try {
     const response = yield call(() => postRequestAuth(`subscription/user_topup`, action.payload));
     yield put(add_user_topupSuccess(response?.data));
@@ -142,7 +140,6 @@ function* add_user_topupApi(action) {
   }
 }
 function* topup_payment_orderApi(action) {
-  console.log('action-topup_payment_orderApi', action);
   try {
     const response = yield call(() =>
       postRequestAuth(`payment/user_topup_payment_order`, action.payload),
@@ -164,6 +161,32 @@ function* topup_payment_verifyApi(action) {
     yield put(topup_payment_verifyFailure(error?.response));
   }
 }
+//
+function* available_couponsApi(action) {
+  try {
+    const response = yield call(() => getRequestAuth(`referral/available_coupons`, action.payload));
+    yield put(available_couponsSuccess(response?.data));
+  } catch (error) {
+    ToastHandler(false, error?.response?.data?.response ?? '');
+    yield put(available_couponsFailure(error?.response));
+  }
+}
+function* coupon_validationApi(action) {
+  let coupon_code = action?.payload?.coupon_code;
+  let plan_id = action?.payload?.plan_id;
+  try {
+    const response = yield call(() =>
+      getRequestAuth(
+        `referral/coupon_validation?coupon_code=${coupon_code}&plan_id=${plan_id}`,
+        action.payload,
+      ),
+    );
+    yield put(coupon_validationSuccess(response?.data));
+  } catch (error) {
+    ToastHandler(false, error?.response?.data?.response ?? '');
+    yield put(coupon_validationFailure(error?.response));
+  }
+}
 
 export default function* CreateSubscriptionSaga() {
   yield all([takeLatest(CreateSubscription, CreateSubscriptionApi)]);
@@ -177,4 +200,6 @@ export default function* CreateSubscriptionSaga() {
   yield all([takeLatest(Add_user_topup, add_user_topupApi)]);
   yield all([takeLatest(topup_payment_order, topup_payment_orderApi)]);
   yield all([takeLatest(topup_payment_verify, topup_payment_verifyApi)]);
+  yield all([takeLatest(available_coupons, available_couponsApi)]);
+  yield all([takeLatest(coupon_validation, coupon_validationApi)]);
 }

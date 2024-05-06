@@ -1,0 +1,109 @@
+import React from 'react';
+import {
+  FlatList,
+  View,
+  Text,
+  TouchableOpacity,
+  Platform,
+  StyleSheet,
+  Image,
+  TouchableWithoutFeedback,
+} from 'react-native';
+import {COLORS, normalizeFont, scaleHeight, scaleWidth} from '../../Constants/enums';
+import IMAGES from '../../Constants/enums/ImagesEnum';
+import {formatDate_InNumber} from '../../screens/Dashboard/TableComponent/utils';
+
+interface CouponListProps {
+  data: [];
+  onPressCoupon: (index: number) => void;
+}
+const CouponList: React.FC<CouponListProps> = ({data, onPressCoupon}) => {
+  
+  const RenderData: React.FC = (props: any) => {
+    const {item, onPressCoupon} = props;
+    return (
+      <View style={[styles.container]}>
+        <View style={styles.contentcontainer}>
+          <Text allowFontScaling={false} style={styles.couponcode}>
+            {item?.coupon_code}
+          </Text>
+          <TouchableWithoutFeedback onPress={() => onPressCoupon(item)}>
+            <Text style={styles.applycopoun}>Apply Coupon</Text>
+          </TouchableWithoutFeedback>
+        </View>
+        <Text ellipsizeMode="clip" numberOfLines={1} style={styles.dash}>
+          - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+        </Text>
+        <Text style={styles.descriptiontxt}>{item?.discount}</Text>
+      </View>
+    );
+  };
+
+  return (
+    <View style={{flex: 1}}>
+      <FlatList
+        data={data}
+        renderItem={({item}) => <RenderData item={item} onPressCoupon={onPressCoupon} />}
+        keyExtractor={(item, index) => index.toString()}
+      />
+    </View>
+  );
+};
+const styles = StyleSheet.create({
+  container: {
+    marginBottom: scaleHeight(10),
+    backgroundColor: COLORS.white,
+    paddingVertical: scaleHeight(12),
+    paddingHorizontal: scaleWidth(22),
+    borderRadius: scaleWidth(11),
+    ...Platform.select({
+      ios: {
+        shadowColor: '#000',
+        shadowOpacity: 0.3,
+        shadowRadius: 1,
+        shadowOffset: {
+          height: 4,
+          width: -2,
+        },
+      },
+      android: {
+        elevation: 20,
+        shadowColor: 'red',
+      },
+    }),
+  },
+
+  contentcontainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  dash: {
+    marginVertical: scaleHeight(5),
+    color: '#8B8B8B',
+  },
+  couponcode: {
+    color: '#2B2B2B',
+    fontSize: normalizeFont(12),
+    fontWeight: '600',
+    paddingVertical: scaleHeight(10),
+    paddingHorizontal: scaleWidth(11),
+    backgroundColor: '#DFFFE8',
+    borderWidth: 2,
+    borderColor: '#CDF1BD',
+  },
+  applycopoun: {
+    color: COLORS.Black,
+    fontSize: normalizeFont(16),
+    fontWeight: '700',
+    // backgroundColor: 'pink',
+  },
+  descriptiontxt: {
+    // backgroundColor: 'red',
+    color: '#4E4E4E',
+    fontSize: normalizeFont(10),
+    fontWeight: '400',
+    lineHeight: 18,
+  },
+});
+export default React.memo(CouponList);

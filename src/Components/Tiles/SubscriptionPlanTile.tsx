@@ -38,4 +38,4 @@ const styles = StyleSheet.create({
     color: '#2B2B2B',
   },
 });
-export default SubscriptionTile;
+export default React.memo(SubscriptionTile);

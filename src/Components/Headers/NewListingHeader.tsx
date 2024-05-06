@@ -45,4 +45,4 @@ const styles = StyleSheet.create({
     width: scaleWidth(30),
   },
 });
-export default NewListingHeader;
+export default  React.memo(NewListingHeader);

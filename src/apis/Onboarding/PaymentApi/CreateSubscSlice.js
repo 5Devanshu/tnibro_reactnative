@@ -39,6 +39,13 @@ const initialState = {
   //verify payment
   istopup_payment_verifySuccess: '',
   istopup_payment_verifyFail: '',
+  //copuns
+  isLoads: false,
+  isavailable_couponsSuccess: '',
+  isavailable_couponsFail: '',
+  isloading: false,
+  iscoupon_validationSuccess: '',
+  iscoupon_validationFail: '',
 };
 
 const CreateSubscSlice = createSlice({
@@ -80,17 +87,17 @@ const CreateSubscSlice = createSlice({
     },
     //payment_order
     PaymentOrder(state, action) {
-      state.isLoadingPaymentOrder = true;
+      state.isLoading = true;
       state.ispaymentOrderSuccess = [];
       state.ispaymentOrderFail = '';
     },
     PaymentOrderSuccess(state, action) {
-      state.isLoadingPaymentOrder = false;
+      state.isLoading = false;
       state.ispaymentOrderSuccess = action?.payload;
       state.ispaymentOrderFail = '';
     },
     PaymentOrderFailure(state, action) {
-      state.isLoadingPaymentOrder = false;
+      state.isLoading = false;
       state.ispaymentOrderSuccess = '';
       state.ispaymentOrderFail = action?.payload?.data;
     },
@@ -228,6 +235,46 @@ const CreateSubscSlice = createSlice({
       state.istopup_payment_verifySuccess = '';
       state.istopup_payment_verifyFail = action?.payload?.data;
     },
+    ///// all coupon
+    available_coupons(state, _) {
+      state.isLoads = true;
+      state.isavailable_couponsSuccess = '';
+      state.isavailable_couponsFail = '';
+    },
+    available_couponsSuccess(state, action) {
+      state.isLoads = false;
+      state.isavailable_couponsSuccess = action?.payload;
+      state.isavailable_couponsFail = '';
+    },
+    available_couponsFailure(state, action) {
+      state.isLoads = false;
+      state.isavailable_couponsSuccess = '';
+      state.isavailable_couponsFail = action?.payload?.data;
+    },
+    //coupon_validation
+    coupon_validation(state, _) {
+      state.isloading = true;
+      state.iscoupon_validationSuccess = '';
+      state.iscoupon_validationFail = '';
+    },
+    coupon_validationSuccess(state, action) {
+      state.isloading = false;
+      state.iscoupon_validationSuccess = action?.payload;
+      state.iscoupon_validationFail = '';
+    },
+    coupon_validationFailure(state, action) {
+      state.isloading = false;
+      state.iscoupon_validationSuccess = '';
+      state.iscoupon_validationFail = action?.payload?.data;
+    },
+    resetCoupon(state, _) {
+      state.isLoads = false;
+      state.isavailable_couponsSuccess = '';
+      state.isavailable_couponsFail = '';
+      state.isloading = false;
+      state.iscoupon_validationSuccess = '';
+      state.iscoupon_validationFail = '';
+    },
   },
 });
 
@@ -265,6 +312,13 @@ export const {
   topup_payment_verify,
   topup_payment_verifySuccess,
   topup_payment_verifyFailure,
+  available_coupons,
+  available_couponsSuccess,
+  available_couponsFailure,
+  coupon_validation,
+  coupon_validationSuccess,
+  coupon_validationFailure,
+  resetCoupon,
 } = CreateSubscSlice.actions;
 
 export default CreateSubscSlice.reducer;

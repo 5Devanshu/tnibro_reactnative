@@ -1,5 +1,14 @@
 import React, {FC, useEffect, useState} from 'react';
-import {View, Text, TouchableOpacity, FlatList, Image, ScrollView, Alert} from 'react-native';
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  FlatList,
+  Image,
+  ScrollView,
+  Alert,
+  ActivityIndicator,
+} from 'react-native';
 import MainContainer from '../../../Components/MainContainer';
 import BackWithCenterIcons from '../../../Components/BackButton/BackWithCenterIcons';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
@@ -13,23 +22,26 @@ import {
   CreateSubscription,
   PaymentOrder,
   PaymentVerify,
+  resetCoupon,
 } from '../../../apis/Onboarding/PaymentApi/CreateSubscSlice';
 import {useDispatch, useSelector} from 'react-redux';
 import {ToastHandler} from '../../../utils/utils';
 import SubscriptionPlanList from '../../../Components/FlatList/SubscriptionPlanList';
+import {navigation} from '../../../Navigation/NavigationService';
+import {DRAWER_ROUTE_NAME, ROUTE_NAME} from '../../../Constants/enums';
 
 interface SubscriptionScreenProps {
   //
+  route: any;
 }
-
-const data = [
-  {id: '1', title: 'Item 1'},
-  {id: '2', title: 'Item 2'},
-  {id: '3', title: 'Item 3'},
-  // Add more items as needed
-];
+interface ItemType {
+  coupon_code: string;
+  final_report: object;
+  final_amount: number;
+}
 const PlanDetailScreen: React.FC<SubscriptionScreenProps> = React.memo(({route}) => {
   const {selectPlanDetail} = route.params;
+
   const insets = useSafeAreaInsets();
   const dispatch = useDispatch();
 
@@ -38,18 +50,19 @@ const PlanDetailScreen: React.FC<SubscriptionScreenProps> = React.memo(({route})
     isCreateSubscSuccess,
     ispaymentOrderSuccess,
     isCreateSubscFail,
-    isLoadingPaymentOrder,
     isPaymentVerifySuccess,
+    isLoading,
   } = paymentData;
 
-  const renderItem = ({item}) => (
-    <View style={styles.container_plan}>
-      <Image source={IMAGES.tickicon_Image} style={styles.tickIcon} />
-      <Text style={styles.PremiumPlan}>{item}</Text>
-    </View>
-  );
+  const [couponcode, setCouponCode] = useState<ItemType | null>(null);
+
+  // console.log('selectPlanDetail', selectPlanDetail);
+
   let razorpayKeyId = RAZORPAY_KEY_ID;
   const currency = 'INR';
+  const NET_PAYABLE_AMOUNT = couponcode?.final_report?.final_amount
+    ? couponcode?.final_report?.final_amount
+    : selectPlanDetail?.price;
 
   useEffect(() => {
     const handleVerifyPlayment = async () => {
@@ -90,8 +103,10 @@ const PlanDetailScreen: React.FC<SubscriptionScreenProps> = React.memo(({route})
               subscription_id: subscription_id,
               plan_code: plan?.plan_code,
               expiry_date: next_billing_at,
+              plan_id: selectPlanDetail?.id,
             };
             dispatch(PaymentVerify({...dataobj, ...paymentObj}));
+            navigation(DRAWER_ROUTE_NAME.USER_PLAN_DETAIL);
           })
           .catch(error => {
             Alert.alert(`Error: ${error?.code} | ${error?.description}`);
@@ -112,7 +127,8 @@ const PlanDetailScreen: React.FC<SubscriptionScreenProps> = React.memo(({route})
       dispatch(
         PaymentOrder({
           userid: userid,
-          amount: selectPlanDetail?.price,
+          // amount: selectPlanDetail?.price,
+          amount: NET_PAYABLE_AMOUNT,
           plan_type: selectPlanDetail?.plan_code,
           paymentmode: 'online',
           currency: 'INR',
@@ -132,7 +148,7 @@ const PlanDetailScreen: React.FC<SubscriptionScreenProps> = React.memo(({route})
           userid: userid,
           plan_id: selectPlanDetail?.id,
           plan_code: selectPlanDetail?.plan_code,
-          // user_coupon: null,
+          user_coupon: couponcode?.response?.id || null,
         }),
       );
     }
@@ -157,33 +173,61 @@ const PlanDetailScreen: React.FC<SubscriptionScreenProps> = React.memo(({route})
         <Text style={styles.yourPlan}>Bill Details</Text>
         <View style={styles.billDetailContainer}>
           <View style={styles.itemContainer}>
-            <Text style={styles.txtItemTotal}>item total:</Text>
+            <Text style={styles.txtItemTotal}>Base Plan:</Text>
             <Text style={styles.textAmount}>₹{selectPlanDetail?.price}</Text>
           </View>
+          <View style={styles.itemContainer}>
+            <Text style={styles.txtItemTotal}>Discount</Text>
+            <Text style={styles.textAmount}>
+              {couponcode?.final_report?.discount ? '-₹' : ''}
+              {couponcode?.final_report?.discount ? couponcode?.final_report?.discount : '..'}
+            </Text>
+          </View>
+
           <Text ellipsizeMode="clip" numberOfLines={1} style={styles.dash}>
             - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
             - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
           </Text>
           <View style={styles.itemContainer}>
             <Text style={styles.TextPay}>To pay</Text>
-            <Text style={styles.textAmount}>₹{selectPlanDetail?.price}</Text>
+            <Text style={styles.textAmount}>
+              ₹{NET_PAYABLE_AMOUNT}
+              {/* {couponcode?.final_report?.final_amount
+                ? couponcode?.final_report?.final_amount
+                : selectPlanDetail?.price} */}
+            </Text>
           </View>
         </View>
         <TouchableOpacity
           style={styles.applyCouponContaine}
           onPress={() => {
-            Alert.alert('under process');
+            dispatch(resetCoupon());
+            setCouponCode(null);
+            navigation(ROUTE_NAME.COUPON_SCREEN, {
+              setCouponCode: setCouponCode,
+              selectPlanDetail: selectPlanDetail,
+            });
           }}>
           <Image source={IMAGES.couponIcon} style={styles.couponIcon} />
-          <Text style={styles.textApplyCoupon}>Apply coupon code</Text>
+          <Text style={styles.textApplyCoupon}>
+            {couponcode?.response?.coupon_code
+              ? couponcode?.response?.coupon_code
+              : 'Apply coupon code'}
+          </Text>
         </TouchableOpacity>
         <View style={styles.payContainer}>
           <LinearGradient colors={['#4BD874', '#2E8447']} style={styles.graidentView}>
-            <TouchableOpacity style={styles.gradientStyle} onPress={handlePayment}>
-              <Text allowFontScaling={false} style={[styles.buttonText]}>
-                Pay ₹{selectPlanDetail?.price}
-              </Text>
-            </TouchableOpacity>
+            <View style={styles.gradientStyle}>
+              {isLoading ? (
+                <ActivityIndicator size="small" color="#fff" />
+              ) : (
+                <TouchableOpacity onPress={handlePayment}>
+                  <Text allowFontScaling={false} style={[styles.buttonText]}>
+                    Pay ₹{NET_PAYABLE_AMOUNT}
+                  </Text>
+                </TouchableOpacity>
+              )}
+            </View>
           </LinearGradient>
         </View>
       </ScrollView>

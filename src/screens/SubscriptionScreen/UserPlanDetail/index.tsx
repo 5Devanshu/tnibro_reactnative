@@ -24,7 +24,7 @@ const UserPlanDetailScreen: FC<UserPlanDetailScreenProps> = () => {
   const dispatch = useDispatch();
   const isFocused = useIsFocused();
   const paymentData = useSelector(state => state.CreateSubscSlice);
-  const {isuser_subscriptionSuccess, isLoadinguser_subs, isuser_topup_planSuccess, noDataFound} =
+  const {isuser_subscriptionSuccess, isLoadinguser_subs, isuser_topup_planSuccess, noDataFound,topup_payment_verifySuccess} =
     paymentData;
 
   const [userPlanDetail, setUserPlanDetail] = React.useState(); /// api plaan data response
@@ -39,7 +39,9 @@ const UserPlanDetailScreen: FC<UserPlanDetailScreenProps> = () => {
         dispatch(user_topup_plan({userid: userid}));
       }
     };
-    GetSubsPlan();
+    if (isFocused) {
+      GetSubsPlan();
+    }
   }, [isFocused]);
 
   useEffect(() => {
@@ -53,6 +55,11 @@ const UserPlanDetailScreen: FC<UserPlanDetailScreenProps> = () => {
       setTopUpList(isuser_topup_planSuccess?.resposne);
     }
   }, [isuser_topup_planSuccess]);
+  // useEffect(() => {
+  //   if (topup_payment_verifySuccess) {
+  //     setTopUpList(isuser_topup_planSuccess?.resposne);
+  //   }
+  // }, [topup_payment_verifySuccess]);
 
   const onPressNext = () => {
     navigation(ROUTE_NAME.UPGRADE_PLAN_SCREEN);
@@ -74,8 +81,8 @@ const UserPlanDetailScreen: FC<UserPlanDetailScreenProps> = () => {
           <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
             <View style={[styles.Plan_1View]}>
               <View style={styles.monthView}>
-                <Text allowFontScaling={false} tyle={styles.Text_month}>
-                  ₹{userPlanDetail?.plan_id?.price}/{userPlanDetail?.plan_id?.interval}{' '}
+                <Text allowFontScaling={false} style={styles.Text_month}>
+                  ₹{userPlanDetail?.payment_id?.amount}/{userPlanDetail?.plan_id?.interval}
                   {userPlanDetail?.plan_id?.interval_unit}
                 </Text>
               </View>

@@ -1,6 +1,6 @@
 import React from 'react';
 import {FlatList, StyleSheet, View} from 'react-native';
-import { scaleHeight, scaleWidth } from '../../Constants/enums';
+import {scaleHeight, scaleWidth} from '../../Constants/enums';
 import SearchSectorEmpty from '../../Components/EmptyListView/SearchSectorEmpty';
 import SearchSectorTile from '../Tiles/SearchSectorTile';
 
@@ -10,7 +10,6 @@ interface SearchSectorListProps {
 }
 
 const SearchSectorList: React.FC<SearchSectorListProps> = ({data, onSectorSelected}) => {
- 
   return (
     <View style={styles.container}>
       <View style={styles.ListBox}>
@@ -50,4 +49,4 @@ export const styles = StyleSheet.create({
   },
 });
 
-export default SearchSectorList;
+export default React.memo(SearchSectorList);

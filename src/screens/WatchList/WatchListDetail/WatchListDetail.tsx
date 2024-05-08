@@ -103,7 +103,6 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
         userid: userid,
       }),
     );
-    console.log(title, Description);
   };
   const getWatchList = async () => {
     //use to show all the listing

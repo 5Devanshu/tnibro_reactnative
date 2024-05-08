@@ -113,13 +113,12 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
             Choose your plan
           </Text>
           <Image
-            source={selectPlan === 'plan_1' ? IMAGES.jetImage : IMAGES.Aeroplane_Image}
-            style={selectPlan === 'plan_1' ? styles.jetImage : styles.planeImage}
+            source={selectedItem?.interval === '6' ? IMAGES.Aeroplane_Image : IMAGES.jetImage}
+            style={selectedItem?.interval === '6' ? styles.planeImage : styles.jetImage}
           />
           <Text allowFontScaling={false} style={styles.Text_TryPrem}>
             Try <Text style={{color: COLORS.PrimaryGreen}}>Stockyaari</Text> Premium plan
           </Text>
-          {/* <FlatList data={planListItem} renderItem={renderItem} keyExtractor={item => item.id} /> */}
           <SubscriptionPlanList data={planListItem} />
           <FlatList data={planDetail} renderItem={renderDetail} keyExtractor={item => item.id} />
           <LinearGradient colors={['#4BD874', '#2E8447']} style={styles.graidentView}>

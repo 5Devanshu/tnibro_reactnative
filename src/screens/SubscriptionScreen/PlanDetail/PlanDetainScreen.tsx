@@ -106,11 +106,12 @@ const PlanDetailScreen: React.FC<SubscriptionScreenProps> = React.memo(({route})
               plan_id: selectPlanDetail?.id,
             };
             dispatch(PaymentVerify({...dataobj, ...paymentObj}));
-            navigation(DRAWER_ROUTE_NAME.USER_PLAN_DETAIL);
+            navigation(ROUTE_NAME.PAYMENT_SUCCESS_SCREEN, {status: true});
           })
           .catch(error => {
             Alert.alert(`Error: ${error?.code} | ${error?.description}`);
             ToastHandler(false, error?.description);
+            navigation(ROUTE_NAME.PAYMENT_SUCCESS_SCREEN, {status: false});
           });
       } catch (e) {
         console.log('errorrrrrr', e);

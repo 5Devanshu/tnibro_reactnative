@@ -45,10 +45,7 @@ const CouponScreen: FC<CouponScreenProps> = ({route}) => {
     iscoupon_validationSuccess,
     iscoupon_validationFail,
   } = paymentData;
-  console.log('isLoads', isLoads);
   const [couponCode, setCouponCodee] = React.useState('');
-  // console.log('iscoupon_validationSuccess', iscoupon_validationSuccess);
-  // const [selectItem, setSelectItem] = useState<ItemType | null>(null);
   useEffect(() => {
     const getDATA = async () => {
       let userid = await AsyncStorage.getItem('userId');
@@ -59,11 +56,6 @@ const CouponScreen: FC<CouponScreenProps> = ({route}) => {
     getDATA();
   }, [isFocused]);
 
-  // useEffect(() => {
-  //   if (istopup_planSuccess?.response) {
-  //     setUpgradePlanData(istopup_planSuccess?.response);
-  //   }
-  // }, [istopup_planSuccess]);
   const onPressCoupon = (item: any) => {
     dispatch(
       coupon_validation({

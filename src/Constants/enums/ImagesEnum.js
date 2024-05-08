@@ -100,5 +100,7 @@ const IMAGES = {
   ProfitIcon: require('../../assets/images/TradesIcons/ProfitIcon.png'),
   LossIcon: require('../../assets/images/TradesIcons/LossIcon.png'),
   RecentperIcon: require('../../assets/images/recentper.png'),
+  paymentSuccess: require('../../assets/images/SubscriptionImage/paymentSuccess.png'),
+  paymentfail: require('../../assets/images/SubscriptionImage/paymentfail.png'),
 };
 export default IMAGES;

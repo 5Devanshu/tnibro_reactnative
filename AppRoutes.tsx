@@ -44,6 +44,7 @@ import NiftyBankniftyScreen from './src/screens/RecentTradeScreen/NiftyBanknifty
 import StocksPredictions from './src/screens/SearchField/StocksPredictions';
 import UpGradePlanScreen from './src/screens/SubscriptionScreen/UpgradePlan';
 import CouponScreen from './src/screens/SubscriptionScreen/CouponScreen';
+import PaymentSuccessScreen from './src/screens/SubscriptionScreen/PaymentSuccess';
 
 const Stack = createNativeStackNavigator();
 // const AuthStack = createNativeStackNavigator();
@@ -271,6 +272,11 @@ export default function Routes() {
       <Stack.Screen
         name={ROUTE_NAME.COUPON_SCREEN}
         component={CouponScreen}
+        options={{headerShown: false}}
+      />
+      <Stack.Screen
+        name={ROUTE_NAME.PAYMENT_SUCCESS_SCREEN}
+        component={PaymentSuccessScreen}
         options={{headerShown: false}}
       />
     </Stack.Navigator>

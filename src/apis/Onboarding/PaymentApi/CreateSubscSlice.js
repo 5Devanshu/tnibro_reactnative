@@ -2,16 +2,16 @@ import {createSlice} from '@reduxjs/toolkit';
 
 const initialState = {
   isLoading: false,
-  isCreateSubscSuccess: [],
+  isCreateSubscSuccess: '',
   isCreateSubscFail: '',
   isLoadingPlan: false,
   isSubscPlanSuccess: [],
   isSubscPlanFail: '',
   isLoadingPaymentOrder: false,
-  ispaymentOrderSuccess: [],
+  ispaymentOrderSuccess: '',
   ispaymentOrderFail: '',
   isLoadingPaymentVerify: false,
-  isPaymentVerifySuccess: [],
+  isPaymentVerifySuccess: '',
   isPaymentVerifyFail: '',
   //
   isLoadingsubscription_plan: false,
@@ -55,7 +55,7 @@ const CreateSubscSlice = createSlice({
     //// create subscription
     CreateSubscription(state, action) {
       state.isLoading = true;
-      state.isCreateSubscSuccess = [];
+      state.isCreateSubscSuccess = '';
       state.isCreateSubscFail = '';
     },
     CreateSubscriptionSuccess(state, action) {
@@ -88,7 +88,7 @@ const CreateSubscSlice = createSlice({
     //payment_order
     PaymentOrder(state, action) {
       state.isLoading = true;
-      state.ispaymentOrderSuccess = [];
+      state.ispaymentOrderSuccess = '';
       state.ispaymentOrderFail = '';
     },
     PaymentOrderSuccess(state, action) {
@@ -104,7 +104,7 @@ const CreateSubscSlice = createSlice({
     /////PaymentVerify
     PaymentVerify(state, action) {
       state.isLoadingPaymentVerify = true;
-      state.isPaymentVerifySuccess = [];
+      state.isPaymentVerifySuccess = '';
       state.isPaymentVerifyFail = '';
     },
     PaymentVerifySuccess(state, action) {
@@ -275,6 +275,20 @@ const CreateSubscSlice = createSlice({
       state.iscoupon_validationSuccess = '';
       state.iscoupon_validationFail = '';
     },
+    resetSubscriptionState(state, _) {
+      state.isLoadingPlan = false;
+      state.isSubscPlanSuccess = [];
+      state.isSubscPlanFail = '';
+      state.isLoading = false;
+      state.ispaymentOrderSuccess = '';
+      state.ispaymentOrderFail = '';
+      state.isLoading = false;
+      state.isCreateSubscSuccess = '';
+      state.isCreateSubscFail = '';
+      state.isLoadingPaymentVerify = false;
+      state.isPaymentVerifySuccess = '';
+      state.isPaymentVerifyFail = '';
+    },
   },
 });
 
@@ -319,6 +333,7 @@ export const {
   coupon_validationSuccess,
   coupon_validationFailure,
   resetCoupon,
+  resetSubscriptionState,
 } = CreateSubscSlice.actions;
 
 export default CreateSubscSlice.reducer;

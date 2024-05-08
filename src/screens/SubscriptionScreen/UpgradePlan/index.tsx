@@ -155,7 +155,7 @@ const UpGradePlanScreen: FC<UpGradePlanScreenProps> = () => {
             ToastHandler(false, error?.description);
           });
       } catch (e) {
-        console.log('errorrrrrr', e);
+        // console.log('errorrrrrr', e);
       }
     };
     if (istopup_payment_orderSuccess?.response) {
@@ -164,7 +164,6 @@ const UpGradePlanScreen: FC<UpGradePlanScreenProps> = () => {
   }, [istopup_payment_orderSuccess?.response]);
 
   const onSelectPlan = (item: any) => {
-    console.log('item', item);
     setSelectItem(item);
   };
   return (

@@ -8,6 +8,7 @@ export enum ROUTE_NAME {
   PLAN_DETAIL_SCREEN = 'PlanDetailScreen',
   UPGRADE_PLAN_SCREEN = 'UpGradePlanScreen',
   COUPON_SCREEN = 'CouponScreen',
+  PAYMENT_SUCCESS_SCREEN = 'PaymentSuccessScreen',
 }
 
 export enum navigationEmitType {}

@@ -22,6 +22,7 @@ import PriceActionSlice from '../apis/Onboarding/PriceActionApi/PriceActionSlice
 import CreateSubscSlice from '../apis/Onboarding/PaymentApi/CreateSubscSlice';
 // import NewListingSlicee from '../apis/Onboarding/NewListingApi/NewListingSlicee';
 import TradeSlice from '../apis/Onboarding/TradeApi/TradeSlice';
+import news_ipoSlice from '../apis/Onboarding/News_ipo/News_ipoSlice';
 
 ///Slice
 export const rootReducer = combineReducers({
@@ -47,6 +48,7 @@ export const rootReducer = combineReducers({
   PriceActionSlice,
   CreateSubscSlice,
   TradeSlice,
+  news_ipoSlice,
   // newListing: NewListingSlicee,
 });
 

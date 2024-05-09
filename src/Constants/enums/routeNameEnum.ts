@@ -23,4 +23,5 @@ export enum TabBarName {}
 export enum DRAWER_ROUTE_NAME {
   SUBSCRIPTION_SCREEN = 'Subscription',
   USER_PLAN_DETAIL = 'SubscriptionP',
+  NEWS_SCREEN = 'NewsScreen',
 }

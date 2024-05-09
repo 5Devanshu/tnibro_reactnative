@@ -8,6 +8,7 @@ import PriceActionSaga from '../apis/Onboarding/PriceActionApi/PriceActionSaga';
 import CreateSubscriptionSaga from '../apis/Onboarding/PaymentApi/CreateSubscSaga';
 // import newListSagaSaga from '../apis/Onboarding/NewListingApi/newListingSagaa';
 import TradeSaga from '../apis/Onboarding/TradeApi/TradeSaga';
+import News_ipoSaga from '../apis/Onboarding/News_ipo/News_ipoSaga';
 
 
 export default function* rootSaga() {
@@ -21,5 +22,6 @@ export default function* rootSaga() {
     CreateSubscriptionSaga(),
     // newListSagaSaga(),
     TradeSaga(),
+    News_ipoSaga(),
   ]);
 }

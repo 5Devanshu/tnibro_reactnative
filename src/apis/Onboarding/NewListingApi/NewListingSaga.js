@@ -7,13 +7,7 @@ import {
   deleteRequestAuth,
 } from '../../axiosClientAuth';
 import {getNewListing, getNewListingFailure, getNewListingSuccess} from './NewListingSlice';
-
-function UserException(message) {
-  this.response;
-  this.message = message;
-  this.name = 'UserException';
-  this.status = 403;
-}
+import {ToastHandler} from '../../../utils/utils';
 
 function* getNewListingApi(action) {
   let id = action.payload.userid;
@@ -23,6 +17,7 @@ function* getNewListingApi(action) {
     );
     yield put(getNewListingSuccess(response?.data));
   } catch (error) {
+    ToastHandler(false, error?.response?.data?.response);
     yield put(getNewListingFailure(error?.response));
   }
 }

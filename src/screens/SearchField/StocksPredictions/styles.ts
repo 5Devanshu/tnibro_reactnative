@@ -23,6 +23,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     backgroundColor: '#E5FFED',
     marginTop: scaleHeight(15),
+    marginBottom: 5,
+    flex: 1,
   },
   container3: {
     marginLeft: scaleWidth(10),

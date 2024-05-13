@@ -33,6 +33,8 @@ local.properties
 .cxx/
 *.keystore
 !debug.keystore
+*.keystore1
+tnibro_key.keystore
 
 # node.js
 #
@@ -45,6 +47,7 @@ package-lock.json
 ios/Podfile.lock
 # ios/Podfile.lock/
 # ios/Podfile.lock/
+.env
 
 
 

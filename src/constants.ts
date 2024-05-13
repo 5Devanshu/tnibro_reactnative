@@ -10,11 +10,11 @@ export const PASSWORD_REGEX =
 export const API_ENV = {
   DEV: 'DEV',
   QA: 'QA',
-  STAGING: 'STAGING',  
+  STAGING: 'STAGING',
   PRODUCTION: 'PRODUCTION',
   LOAD_TEST: 'LOAD_TEST',
 };
-export const apiEnviornment = API_ENV.PRODUCTION;
+export const apiEnviornment = API_ENV.STAGING;
 
 export function getBaseUrl() {
   switch (apiEnviornment) {

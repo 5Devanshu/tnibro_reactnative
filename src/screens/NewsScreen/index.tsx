@@ -3,7 +3,7 @@ import {useIsFocused} from '@react-navigation/native';
 import {getNews} from '../../apis/Onboarding/News_ipo/News_ipoSlice';
 import React, {useEffect, useState} from 'react';
 import {Dimensions, Image, StyleSheet, Text, View} from 'react-native';
-import Carousel from 'react-native-reanimated-carousel';
+// import Carousel from 'react-native-reanimated-carousel';
 import {useDispatch, useSelector} from 'react-redux';
 import {TouchableOpacity} from 'react-native-gesture-handler';
 import MainContainer from '../../Components/MainContainer';
@@ -63,7 +63,7 @@ const NewsScreen = () => {
       <BackWithCenterIcons />
 
       <View style={{flex: 1}}>
-        <Carousel
+        {/* <Carousel
           // loop
           // advanced-parallax
           width={width}
@@ -74,7 +74,7 @@ const NewsScreen = () => {
           onSnapToItem={index => console.log('current index:', index)}
           renderItem={({item}) => <NewsItem item={item} />}
           style={{flex: 1,}}
-        />
+        /> */}
       </View>
     </MainContainer>
   );

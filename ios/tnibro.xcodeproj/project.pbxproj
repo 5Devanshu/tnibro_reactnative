@@ -13,6 +13,7 @@
 		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
 		1F9F895A2AEBA04F005DB0FC /* mixkitbell.wav in Resources */ = {isa = PBXBuildFile; fileRef = 1F9F89592AEBA04F005DB0FC /* mixkitbell.wav */; };
 		1FD167372B4EAF6100020833 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 1FD167362B4EAF6100020833 /* GoogleService-Info.plist */; };
+		1FDF56C52BEE479A0098DE62 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 1FDF56C42BEE479A0098DE62 /* PrivacyInfo.xcprivacy */; };
 		1FFA92192A6140660048EC9E /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FFA92182A6140660048EC9E /* NotificationService.swift */; };
 		1FFA921D2A6140660048EC9E /* OneSignalNotificationServiceExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 1FFA92162A6140660048EC9E /* OneSignalNotificationServiceExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		3925042069203300BAA76DE3 /* libPods-tnibro.a in Frameworks */ = {isa = PBXBuildFile; fileRef = D2BB95A95EC1C47CF7658950 /* libPods-tnibro.a */; };
@@ -69,6 +70,7 @@
 		1CE52F0DF1E8EE75A694A48C /* Pods-tnibro.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tnibro.release.xcconfig"; path = "Target Support Files/Pods-tnibro/Pods-tnibro.release.xcconfig"; sourceTree = "<group>"; };
 		1F9F89592AEBA04F005DB0FC /* mixkitbell.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = mixkitbell.wav; path = ../../../Downloads/mixkitbell.wav; sourceTree = "<group>"; };
 		1FD167362B4EAF6100020833 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = "GoogleService-Info.plist"; path = "../../../Downloads/GoogleService-Info.plist"; sourceTree = "<group>"; };
+		1FDF56C42BEE479A0098DE62 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		1FFA92162A6140660048EC9E /* OneSignalNotificationServiceExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = OneSignalNotificationServiceExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		1FFA92182A6140660048EC9E /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
 		1FFA921A2A6140660048EC9E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -179,6 +181,7 @@
 		83CBB9F61A601CBA00E9B192 = {
 			isa = PBXGroup;
 			children = (
+				1FDF56C42BEE479A0098DE62 /* PrivacyInfo.xcprivacy */,
 				1F9F89592AEBA04F005DB0FC /* mixkitbell.wav */,
 				BAE925DD29D5A82000BD03B1 /* tni_notif.wav */,
 				13B07FAE1A68108700A75B9A /* tnibro */,
@@ -354,6 +357,7 @@
 				7A7A839F554F4C3E9CEFB0A9 /* Montreal-Medium.ttf in Resources */,
 				6D6F60B2F7D642A1AEF1BF38 /* Montreal-Light.ttf in Resources */,
 				BAE925E829D5B10900BD03B1 /* tni_notif.wav in Resources */,
+				1FDF56C52BEE479A0098DE62 /* PrivacyInfo.xcprivacy in Resources */,
 				1FD167372B4EAF6100020833 /* GoogleService-Info.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -672,6 +676,7 @@
 				CURRENT_PROJECT_VERSION = 7;
 				DEVELOPMENT_TEAM = 9D5LWUC4AC;
 				ENABLE_BITCODE = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				INFOPLIST_FILE = tnibro/Info.plist;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.business";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -707,6 +712,7 @@
 				CURRENT_PROJECT_VERSION = 7;
 				DEVELOPMENT_TEAM = 9D5LWUC4AC;
 				ENABLE_BITCODE = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				INFOPLIST_FILE = tnibro/Info.plist;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.business";
 				LD_RUNPATH_SEARCH_PATHS = (

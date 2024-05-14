@@ -21,6 +21,9 @@ DerivedData
 *.ipa
 *.xcuserstate
 ios/.xcode.env.local
+ios/.xcode.env
+ios/.xcode.env.save
+ios/tnibro.xcodeproj/project.pbxproj
 
 # Android/IntelliJ
 #

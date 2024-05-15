@@ -7,6 +7,7 @@ import {Loader} from '../../Components/Loader';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {COLORS, scaleHeight} from '../../Constants/enums';
 import MainContainer from '../../Components/MainContainer';
+import BackWithCenterIcons from '../../Components/BackButton/BackWithCenterIcons';
 
 function WebViewPage(props) {
   const [uri, setUri] = useState('');
@@ -21,9 +22,10 @@ function WebViewPage(props) {
 
   return (
     <MainContainer>
+      <BackWithCenterIcons />
       <View style={styles.mainContainerView}>
-        <BackWithoutSafeArea />
-        <View style={{flex: 1, backgroundColor: COLORS.Black,}}>
+        {/* <BackWithoutSafeArea /> */}
+        <View style={{flex: 1, backgroundColor: COLORS.SecondaryGreen}}>
           <WebView
             automaticallyAdjustContentInsets={true}
             source={{uri: uri}}

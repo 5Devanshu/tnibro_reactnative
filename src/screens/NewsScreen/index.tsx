@@ -1,125 +1,176 @@
-// NewsScreen.js
 import {useIsFocused} from '@react-navigation/native';
-import {getNews} from '../../apis/Onboarding/News_ipo/News_ipoSlice';
 import React, {useEffect, useState} from 'react';
-import {Dimensions, Image, StyleSheet, Text, View} from 'react-native';
-// import Carousel from 'react-native-reanimated-carousel';
+import {
+  ActivityIndicator,
+  Dimensions,
+  Image,
+  StyleSheet,
+  Text,
+  View,
+  VirtualizedList,
+  TouchableOpacity,
+} from 'react-native';
 import {useDispatch, useSelector} from 'react-redux';
-import {TouchableOpacity} from 'react-native-gesture-handler';
+import {getNews} from '../../apis/Onboarding/News_ipo/News_ipoSlice';
 import MainContainer from '../../Components/MainContainer';
-// import Carousel from 'react-native-snap-carousel';
 import BackWithCenterIcons from '../../Components/BackButton/BackWithCenterIcons';
+import {
+  CONSTANT_TEXT,
+  ROUTE_NAME,
+  normalizeFont,
+  scaleHeight,
+  scaleWidth,
+} from '../../Constants/enums';
+import {navigation} from '../../Navigation/NavigationService';
 
-const NewsScreen = () => {
-  // const width = Dimensions.get('window').width;
-  // const windowHeight = Dimensions.get('window').height;
+interface NewsItem {
+  title: string;
+  description: string;
+  source: string;
+  published_hour_ago: string;
+  image_url: string;
+  url: string;
+}
+const NewsScreen: React.FC = () => {
   const {width, height} = Dimensions.get('window');
 
   const dispatch = useDispatch();
   const isFocused = useIsFocused();
 
-  const paymentData = useSelector(state => state.news_ipoSlice);
-  const {isLoading, isnewsSuccess, isnewsError} = paymentData;
-  const [newsData, setNewsData] = useState([]);
-  const [activeIndex, setActiveIndex] = useState();
-  console.log('newsData', newsData);
+  const news_ipoData = useSelector(state => state.news_ipoSlice);
+  const {isLoading, isnewsSuccess} = news_ipoData;
+  const [newsData, setNewsData] = useState<NewsItem[]>([]);
+  const [currentIndex, setCurrentIndex] = useState<number>(0);
 
-  const getNewseData = async () => {
+  const getNewsData = async () => {
     dispatch(getNews());
   };
-  React.useEffect(() => {
-    if (isFocused) getNewseData();
+
+  useEffect(() => {
+    if (isFocused) getNewsData();
   }, [isFocused]);
+
   useEffect(() => {
     if (isnewsSuccess) {
       setNewsData(isnewsSuccess);
     }
   }, [isnewsSuccess]);
 
-  const NewsItem = ({item}) => {
-    // console.log('item', item);
+  const renderNewsItem = ({item}: {item: NewsItem}) => {
     return (
-      <View
-        style={{
-          backgroundColor: 'white',
-          height: '100%',
-          borderRadius: 8,
-          borderWidth: 1,
-          borderColor: '#ddd',
-          // marginHorizontal: 20,
-        }}>
-        {/* <TouchableOpacity style={styles.newsItem}> */}
-        <Image source={{uri: item?.image_url}} style={styles.newsImage} />
-        <View style={styles.newsContent}>
-          <Text style={styles.newsTitle}>{item?.title}</Text>
-          <Text style={styles.newsDescription}>{item?.description}</Text>
-        </View>
-        {/* </TouchableOpacity> */}
+      <View style={styles.newsItemContainer}>
+        <TouchableOpacity
+          activeOpacity={1}
+          onPress={() => {
+            navigation(ROUTE_NAME.WEB_VIEW_PAGE, {
+              uri: item?.url,
+            });
+          }}>
+          <Image source={{uri: item?.image_url}} style={styles.newsImage} resizeMode="stretch" />
+          <View style={styles.newsContent}>
+            <Text style={styles.newsTitle}>{item?.title}</Text>
+            <Text style={styles.newsDescription}>{item?.description}</Text>
+            <Text style={styles.sourceStyle}>{item?.source}</Text>
+            <Text style={styles.hourAgo}>{item?.published_hour_ago}</Text>
+          </View>
+        </TouchableOpacity>
       </View>
     );
   };
+  const getItemCount = () => newsData.length;
+  const getItem = (data: NewsItem[], index: number) => data[index];
+
   return (
     <MainContainer>
       <BackWithCenterIcons />
-
-      <View style={{flex: 1}}>
-        {/* <Carousel
-          // loop
-          // advanced-parallax
-          width={width}
-          height={height}
-          vertical={true}
-          data={newsData}
-          scrollAnimationDuration={1000}
-          onSnapToItem={index => console.log('current index:', index)}
-          renderItem={({item}) => <NewsItem item={item} />}
-          style={{flex: 1,}}
-        /> */}
+      {/* <View style={{flex: 1}}> */}
+      <VirtualizedList
+        data={newsData}
+        renderItem={renderNewsItem}
+        keyExtractor={(item, index) => index.toString()}
+        getItemCount={getItemCount}
+        getItem={getItem}
+        initialNumToRender={5} // Adjust this value as needed
+        windowSize={5} // Adjust this value as needed
+        onViewableItemsChanged={({viewableItems}) => {
+          if (viewableItems && viewableItems.length > 0) {
+            setCurrentIndex(viewableItems[0].index || 0);
+          }
+        }}
+        viewabilityConfig={{itemVisiblePercentThreshold: 50}}
+        ListEmptyComponent={
+          <View style={styles.loadingContainer}>
+            <ActivityIndicator size={CONSTANT_TEXT.LARGE} color="blue" />
+          </View>
+        }
+      />
+      {/* </View> */}
+      <View style={styles.pageIndicatorContainer}>
+        <Text style={styles.pageIndicatorText}>{`${currentIndex + 1}/${newsData.length}`}</Text>
       </View>
     </MainContainer>
   );
 };
+
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-  carouselContent: {
-    alignItems: 'center',
-    justifyContent: 'center',
+  newsItemContainer: {
+    // flex: 1,
+    backgroundColor: 'white',
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#ddd',
+    margin: 10,
+    // overflow: 'hidden',
   },
   newsContent: {
-    marginHorizontal: 20
-    // flex: 1, // This allows the view to grow and fill the available space
-  },
-  newsItem: {
-    // width: 200 - 40,
-    // height: 200 - 100,
-    // borderRadius: 8,
-    // borderWidth: 1,
-    // borderColor: '#ddd',
-    // backgroundColor: '#fff',
-    // marginHorizontal: 20,
-    // marginTop: 40,
+    marginHorizontal: scaleWidth(20),
+    marginTop: scaleHeight(10),
   },
   newsImage: {
     width: '100%',
-    height: 400,
-    // marginBottom: 12,
-    resizeMode: 'stretch',
+    height: scaleHeight(250),
     backgroundColor: 'gray',
-    justifyContent: 'flex-start',
-    // alignSelf:'stretch',
-    alignItems: 'center',
   },
   newsTitle: {
-    fontSize: 20,
+    fontSize: normalizeFont(20),
     fontWeight: 'bold',
-    // marginBottom: 8,
-    color: '#000',
+    color: 'red',
+    // color: '#000',
+    marginBottom: scaleHeight(5),
   },
   newsDescription: {
-    fontSize: 16,
+    fontSize: normalizeFont(16),
     color: '#000',
+    marginBottom: scaleHeight(5),
+  },
+  sourceStyle: {
+    fontSize: normalizeFont(12),
+    color: '#AAA',
+    marginBottom: scaleHeight(5),
+  },
+  hourAgo: {
+    color: '#AAA',
+    fontSize: normalizeFont(12),
+    marginBottom: scaleHeight(50),
+  },
+  loadingContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  pageIndicatorContainer: {
+    position: 'absolute',
+    bottom: 20,
+    right: 20,
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    borderRadius: 20,
+    paddingVertical: scaleHeight(5),
+    paddingHorizontal: 10,
+  },
+  pageIndicatorText: {
+    color: '#fff',
+    fontSize: normalizeFont(16),
   },
 });
+
 export default NewsScreen;

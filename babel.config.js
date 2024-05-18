@@ -2,17 +2,17 @@
 //   presets: ['module:metro-react-native-babel-preset'],
 // };
 module.exports = function (api) {
-  api.cache(true)
+  api.cache(true);
   return {
-    presets: ["module:metro-react-native-babel-preset"],
+    presets: ['module:metro-react-native-babel-preset'],
     plugins: [
       [
-        "module-resolver",
+        'module-resolver',
         {
           alias: {
             // This needs to be mirrored in tsconfig.json
-            components: "./src/components",
-            buttons: "./src/components/buttons",
+            components: './src/components',
+            buttons: './src/components/buttons',
           },
         },
       ],
@@ -33,5 +33,5 @@ module.exports = function (api) {
       ],
       'react-native-reanimated/plugin',
     ],
-  }
-}
+  };
+};

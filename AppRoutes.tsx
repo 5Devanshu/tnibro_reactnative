@@ -6,7 +6,7 @@ import Login from './src/screens/Login/Login';
 import Signup from './src/screens/Signup/Signup';
 import Splash from './src/screens/Splash/Splash';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
-import Home from './src/Navigation/DrawerNavigator';
+// import Home from './src/Navigation/DrawerNavigator';
 import Otp from './src/screens/Otp/Otp';
 import TermsConditions from './src/screens/Terms/Terms';
 import messaging from '@react-native-firebase/messaging';
@@ -45,6 +45,8 @@ import StocksPredictions from './src/screens/SearchField/StocksPredictions';
 import UpGradePlanScreen from './src/screens/SubscriptionScreen/UpgradePlan';
 import CouponScreen from './src/screens/SubscriptionScreen/CouponScreen';
 import PaymentSuccessScreen from './src/screens/SubscriptionScreen/PaymentSuccess';
+import BottomTabNavigator from './src/Navigation/BottomTabNavigator';
+import DrawerNavigation from './src/Navigation/DrawerNavigator';
 
 const Stack = createNativeStackNavigator();
 // const AuthStack = createNativeStackNavigator();
@@ -170,7 +172,8 @@ export default function Routes() {
         initialParams={{customData: referralCode, name: 'bala'}}
       />
       <Stack.Screen name="Signup" component={Signup} options={{headerShown: false}} />
-      <Stack.Screen name="Home" component={Home} />
+      <Stack.Screen name="DrawerNavigation" component={DrawerNavigation} />
+      {/* <Stack.Screen name="BottomTabNavigator" component={BottomTabNavigator} /> */}
       <Stack.Screen name="OtpVerify" component={Otp} options={{headerShown: false}} />
       <Stack.Screen name="Tnc" component={TermsConditions} options={{headerShown: false}} />
       <Stack.Screen

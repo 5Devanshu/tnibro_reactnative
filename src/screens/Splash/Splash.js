@@ -30,9 +30,11 @@ const Splash = ({navigation}) => {
           navigation.navigate('OnBoardingScreen');
         } else if (selectedCountry === 'India' || emailVerified === 'true') {
           dispatch(setInternalToken(token));
-          navigation.navigate('Home');
+          // navigation.navigate('Home');//BottomTabNavigator
+          navigation.navigate('DrawerNavigation'); //BottomTabNavigator
+          // navigation.navigate('BottomTabNavigator');//BottomTabNavigator //DrawerNavigation
         } else {
-          navigation.navigate('OnBoardingScreen');//
+          navigation.navigate('OnBoardingScreen'); //
         }
       } catch (error) {
         console.log(error);

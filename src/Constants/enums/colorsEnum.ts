@@ -6,8 +6,8 @@ export enum COLORS {
   blue = '#4285f4',
   gray = '#92959a',
   red = '#FF0000',
-  Binance_green = '#3FA468',  //03A66D
-  Binance_red = '#DA1D1E',// CF304A
+  Binance_green = '#3FA468', //03A66D
+  Binance_red = '#DA1D1E', // CF304A
   B1 = 'rgb(252,232,230)',
   B2 = 'rgb(57,195,79)',
   B3 = 'rgb(216,48,37)',
@@ -32,4 +32,8 @@ export enum COLORS {
   infoGray = '#747474', // rgb 116 116 116
   white = '#ffffff',
   LIGHT_BLACK = 'rgba(0, 0, 0, 0.58)',
+  RGB_104_140_234 = 'rgb(104,140,234)', //remove
+  RGB_104_141_233 = 'rgb(104,141,233)', //remove
+  TAB_GREEN = '#0BDA51',
+  TAB_INACTIVE = '#585858',
 }

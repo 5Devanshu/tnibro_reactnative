@@ -125,9 +125,9 @@ export default function Home() {
       <Drawer.Screen name="WatchList" component={CreateWatchListScreen} />
       <Drawer.Screen name="Sectors / Categories" component={CategoriesScreen} />
       <Drawer.Screen name="Refer Your Friend" component={ReferScreen} />
-      <Drawer.Screen name={DRAWER_ROUTE_NAME.NEWS_SCREEN} component={NewsScreen} />
-      <Drawer.Screen name={DRAWER_ROUTE_NAME.SUBSCRIPTION_SCREEN} component={SubscriptionScreen} />
-      <Drawer.Screen name={DRAWER_ROUTE_NAME.USER_PLAN_DETAIL} component={UserPlanDetailScreen} />
+      {/* <Drawer.Screen name={DRAWER_ROUTE_NAME.NEWS_SCREEN} component={NewsScreen} /> */}
+      {/* <Drawer.Screen name={DRAWER_ROUTE_NAME.SUBSCRIPTION_SCREEN} component={SubscriptionScreen} /> */}
+      {/* <Drawer.Screen name={DRAWER_ROUTE_NAME.USER_PLAN_DETAIL} component={UserPlanDetailScreen} /> */}
       <Drawer.Screen name="Help" component={HelpScreen} />
     </Drawer.Navigator>
   );

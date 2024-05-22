@@ -27,54 +27,50 @@ const SocialSharingComponent = (props: any) => {
   };
   return (
     <View>
-      <View
-        style={{
-          flexDirection: 'row',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          marginHorizontal: scaleWidth(30),
-        }}>
+      <View style={styles.inrows}>
         <TouchableOpacity onPress={handlePressFacebook}>
-          <Image
-            source={IMAGES.FacebookShare}
-            style={{height: scaleHeight(50), width: scaleWidth(50)}}
-          />
+          <Image source={IMAGES.FacebookShare} style={styles.SocialIcon} />
         </TouchableOpacity>
         <TouchableOpacity onPress={handlePressWhatsApp}>
-          <Image
-            source={IMAGES.WhatsappShare}
-            style={{height: scaleHeight(50), width: scaleWidth(50)}}
-          />
+          <Image source={IMAGES.WhatsappShare} style={styles.SocialIcon} />
         </TouchableOpacity>
         <TouchableOpacity onPress={handlePressInstagram}>
-          <Image
-            source={IMAGES.InstagramShare}
-            style={{height: scaleHeight(50), width: scaleWidth(50)}}
-          />
+          <Image source={IMAGES.InstagramShare} style={styles.SocialIcon} />
         </TouchableOpacity>
       </View>
-      <View
-        style={{
-          flexDirection: 'row',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          marginHorizontal: scaleWidth(30),
-          marginTop: scaleHeight(10),
-        }}>
+      <View style={styles.inrows2}>
         <TouchableOpacity onPress={handlePressLinkedin}>
-          <Image source={IMAGES.LinkedinShare} style={{height: 50, width: 50}} />
+          <Image source={IMAGES.LinkedinShare} style={styles.SocialIcon} />
         </TouchableOpacity>
         <TouchableOpacity onPress={handlePressTelegram}>
-          <Image source={IMAGES.TelegramShare} style={{height: 50, width: 50}} />
+          <Image source={IMAGES.TelegramShare} style={styles.SocialIcon} />
         </TouchableOpacity>
         <TouchableOpacity onPress={handlePressYoutube}>
-          <Image source={IMAGES.YoutubeShare} style={{height: 50, width: 50}} />
+          <Image source={IMAGES.YoutubeShare} style={styles.SocialIcon} />
         </TouchableOpacity>
       </View>
     </View>
   );
 };
 
-const styles = StyleSheet.create({});
+const styles = StyleSheet.create({
+  inrows: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginHorizontal: scaleWidth(50),
+  },
+  inrows2: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginHorizontal: scaleWidth(50),
+    marginTop: scaleHeight(10),
+  },
+  SocialIcon: {
+    height: scaleWidth(35),
+    width: scaleWidth(35),
+  },
+});
 
 export default SocialSharingComponent;

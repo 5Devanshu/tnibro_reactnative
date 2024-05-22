@@ -1,186 +1,115 @@
-import React, { memo } from "react";
-import { View, Image, TouchableOpacity, StyleSheet, Text } from "react-native";
-import { useIsFocused, useRoute } from "@react-navigation/native";
-import { useDispatch, useSelector } from "react-redux";
-
-import { BadgeIcon } from "..";
-import { TYPE, COLORS, FONTS, IMAGES, navigateToLogin } from "../../constants";
-import { navigation } from "../../navigationService";
-import { SaveScreenName } from "../../redux/actions/navigation.action";
-import {
-  dynamicSize,
-  normalizeFont,
-  scaleHeight,
-  scaleWidth,
-} from "../../utils/responsive";
-import LuckyPointsText from "../LuckPoints";
-import { ToastHandler } from "../../utils/utils";
-import { fetchNotificationCount } from "../../redux/actions/Notification.action";
+import React, {memo} from 'react';
+import {View, Image, TouchableOpacity, StyleSheet, Text} from 'react-native';
+import {useIsFocused, useRoute} from '@react-navigation/native';
+import {useDispatch, useSelector} from 'react-redux';
+import IMAGES from '../../Constants/enums/ImagesEnum';
+import {COLORS, dynamicSize, normalizeFont, scaleHeight, scaleWidth} from '../../Constants/enums';
+import {toggleDrawer} from '../../Navigation/NavigationService';
 
 const styles = StyleSheet.create({
   inRow: {
-    flexDirection: TYPE.ROW,
-    alignItems: TYPE.CENTER,
+    flexDirection: 'row',
+    alignItems: 'center',
   },
   container: {
-    paddingVertical: scaleHeight(16),
-    borderBottomWidth: 1,
-    borderBottomColor: COLORS.RGB_244_244_244,
-    backgroundColor: COLORS.WHITE,
-    shadowColor: COLORS.BLACK,
-    shadowOffset: { width: 0, height: 1 },
+    // paddingVertical: scaleHeight(10),
+    backgroundColor: COLORS.white,
+    justifyContent: 'space-between',
+    shadowColor: COLORS.Black,
+    shadowOffset: {width: 0, height: 1},
     shadowOpacity: 0.1,
     shadowRadius: 1,
     elevation: 5,
-    justifyContent: "space-between",
+    // borderWidth:1
   },
   addressView: {
     flex: 1,
-    alignItems: "center",
-    alignSelf: "center",
-    right: dynamicSize(10),
+    alignItems: 'center',
+    alignSelf: 'center',
+    borderColor: '#000',
+    borderWidth: 1,
+    marginHorizontal: scaleWidth(20),
+    height: '100%',
+    borderRadius: 10,
+    backgroundColor: '#fff',
   },
   logoView: {
-    position: "absolute",
-    alignItems: "center",
-    justifyContent: "center",
-    width: "100%",
-    zIndex: -1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginLeft: scaleWidth(25),
   },
   iconView: {
-    justifyContent: "space-between",
-    marginRight: 10,
+    justifyContent: 'space-between',
+    marginRight: scaleWidth(25),
   },
   address: {
-    fontFamily: FONTS.WorkSansRegular,
     fontSize: normalizeFont(14),
-    color: COLORS.BLACK,
+    color: COLORS.Black,
   },
-  searchIcon: {
-    width: scaleWidth(24),
-    height: scaleWidth(24),
-    marginHorizontal: dynamicSize(5),
-    justifyContent: "center",
-    alignItems: "center",
+  YoutubeIcon: {
+    width: scaleWidth(36),
+    height: scaleWidth(36),
+    marginRight: dynamicSize(6),
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   notificationIcon: {
-    width: scaleWidth(24),
-    height: scaleWidth(24),
-    marginHorizontal: dynamicSize(5),
-    alignItems: "center",
-    justifyContent: "center",
+    width: scaleWidth(36),
+    height: scaleWidth(36),
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   customStyle: {
-    position: "absolute",
+    position: 'absolute',
     zIndex: 1,
   },
-  appLogo: {
-    marginLeft: dynamicSize(5),
-    tintColor: COLORS.RGB_104_140_234,
-    resizeMode: "contain",
+  profileLogo: {
+    resizeMode: 'contain',
+    height: scaleHeight(36),
+    width: scaleWidth(36),
   },
   countText: {
     fontSize: normalizeFont(14),
-    fontFamily: FONTS.WorkSansMedium,
-    color: COLORS.BLACK,
+    color: COLORS.Black,
     marginRight: scaleWidth(8),
   },
 });
 
-const LocationBar = ({
-  currentAddress,
-  currentLocationCoordinates,
-  showSearchIcon = false,
-  showLogo,
-  activeTab,
-}) => {
-  const { UnreadNotificationCount } = useSelector(
-    (store) => store.NotificationReducer
-  );
-  const { userSelectedLocation } = useSelector((store) => store.homeReducer);
-  const { userLoginInfo } = useSelector((store) => store.loginUser);
+const LocationBar = (
+  {
+    // showSearchIcon = false,
+    // showLogo,
+    // activeTab,
+  },
+) => {
   const dispatch = useDispatch();
   const route = useRoute();
   const isFocused = useIsFocused();
-  const notificationCount =
-    UnreadNotificationCount.onSuccessData?.notification_count ?? 0;
-
-//   const getAddress = () => {
-//     return userSelectedLocation?.address
-//       ? userSelectedLocation?.address
-//       : currentAddress;
-//   };
-
-//   const getUserLocation = () => {
-//     return userSelectedLocation?.address
-//       ? userSelectedLocation
-//       : currentLocationCoordinates;
-//   };
-
-//   const openLocation = () => navigation("LocationScreen");
-
-//   const onPressNotification = () => {
-//     if (userLoginInfo != null) navigation("Notifications");
-//     else {
-//       dispatch(SaveScreenName(route.name));
-//       ToastHandler(false, "Please sign in to explore this feature.");
-//       navigation("LoginPage", {
-//         navigateFrom: navigateToLogin.BOTTOM_TAB,
-//       });
-//     }
-//   };
-
-//   const openSearch = () => {
-//     navigation("Search", {
-//       address: getAddress(),
-//       location: getUserLocation(),
-//       searchType: activeTab,
-//     });
-//   };
-
-//   React.useEffect(() => {
-//     if (isFocused && userLoginInfo != null)
-//       dispatch(fetchNotificationCount({ page: 1 }));
-//   }, [isFocused]);
 
   return (
-    <View style={{ overflow: "hidden", paddingBottom: 5 }}>
+    <View style={{overflow: 'hidden'}}>
       <View style={[styles.container, styles.inRow]}>
-        <LuckyPointsText />
-        <View style={[styles.logoView, styles.inRow]}>
-          <Image source={IMAGES.APP_LOGO} style={[styles.appLogo]} />
-        </View>
-        {!showLogo && (
+        <View style={[styles.logoView]}>
           <TouchableOpacity
-            style={[styles.addressView, styles.inRow]}
-            activeOpacity={1}
-          >
-            <Text style={styles.address} numberOfLines={1}></Text>
+            onPress={() => toggleDrawer()}
+            hitSlop={{top: 50, bottom: 30, left: 50, right: 90}}>
+            <Image source={IMAGES.BOTTOM_TAB_ICON.profileLogo} style={[styles.profileLogo]} />
           </TouchableOpacity>
-        )}
+        </View>
+        {/* {!showLogo && (
+        )} */}
+        {/* <TouchableOpacity style={[styles.addressView, styles.inRow]} activeOpacity={1}>
+          <Text style={styles.address} numberOfLines={1}>
+            lk
+          </Text>
+        </TouchableOpacity> */}
 
         <View style={[styles.inRow, styles.iconView]}>
-          {showSearchIcon && (
-            <TouchableOpacity
-              activeOpacity={1}
-              onPress={openSearch}
-              style={styles.searchIcon}
-            >
-              <Image source={IMAGES.SEARCH_ICON} />
-            </TouchableOpacity>
-          )}
-          <TouchableOpacity
-            activeOpacity={1}
-            style={styles.notificationIcon}
-            onPress={onPressNotification}
-          >
-            <Image source={IMAGES.NOTIFICATION} />
-            {notificationCount > 0 && (
-              <BadgeIcon
-                value={notificationCount}
-                customStyle={styles.customStyle}
-              />
-            )}
+          <TouchableOpacity activeOpacity={1}>
+            <Image source={IMAGES.BOTTOM_TAB_ICON.YoutubeIcon} style={styles.YoutubeIcon} />
+          </TouchableOpacity>
+          <TouchableOpacity activeOpacity={1}>
+            <Image source={IMAGES.BOTTOM_TAB_ICON.AlertIcon} style={styles.notificationIcon} />
           </TouchableOpacity>
         </View>
       </View>

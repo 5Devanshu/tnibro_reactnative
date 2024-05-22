@@ -14,6 +14,7 @@ export enum COLORS {
   B4 = 'rgb(218,244,222)',
   PrimaryGreen = '#339502',
   SecondaryGreen = '#DFFFE8',
+  BackgroundGreen = '#E5FFED',
   PrimaryWhite = '#FFFFFF',
   RGB_255_255_255 = 'rgb(255,255,255)',
   RGB_218_244_222 = 'rgb(218,244,222)', //toast background
@@ -32,8 +33,6 @@ export enum COLORS {
   infoGray = '#747474', // rgb 116 116 116
   white = '#ffffff',
   LIGHT_BLACK = 'rgba(0, 0, 0, 0.58)',
-  RGB_104_140_234 = 'rgb(104,140,234)', //remove
-  RGB_104_141_233 = 'rgb(104,141,233)', //remove
   TAB_GREEN = '#0BDA51',
   TAB_INACTIVE = '#585858',
 }

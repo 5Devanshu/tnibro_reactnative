@@ -1,39 +1,36 @@
 import React from 'react';
-import {View, Text, StyleSheet} from 'react-native';
+import {View, Text, ScrollView} from 'react-native';
 import MainContainer from '../../Components/MainContainer';
 import Header from './Header';
+import LocationBar from '../../Components/BackButton/LocationBar';
+import {styleBase} from '../../Constants/enums';
+import CategoryList from './Categories';
+import IndicesList from './IndicesList';
+import BannerCarousel from './Banner';
+import GainerListCard from './GainerListCard';
+import NewsListCard from './NewsListCard';
+import TrendingStock from './TrendingStock';
+import styles from './styles';
 
-const HomeScreen = () => {
+const HomeScreen: React.FC = () => {
   return (
-    <MainContainer>
-      <Header/>
-      <View style={styles.container}>
-        <Text style={styles.header}>Welcome to the Home Screen</Text>
-        <Text style={styles.text}>This is your home screen content.</Text>
-        <View style={{position: 'absolute', bottom: 0, backgroundColor: 'red'}}>
-          <Text>hi thereii</Text>
-        </View>
+    <MainContainer bgColor="#fff">
+      <View style={styles.Container}>
+        <LocationBar />
+      </View>
+      <Header />
+      <View style={[styleBase.flex1, {}]}>
+        <ScrollView showsVerticalScrollIndicator={false}>
+          <BannerCarousel />
+          <IndicesList />
+          <CategoryList />
+          <TrendingStock />
+          <GainerListCard />
+          <NewsListCard />
+        </ScrollView>
       </View>
     </MainContainer>
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: 'pink',
-  },
-  header: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    marginBottom: 20,
-  },
-  text: {
-    fontSize: 18,
-    textAlign: 'center',
-  },
-});
 
 export default HomeScreen;

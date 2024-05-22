@@ -1,51 +1,70 @@
 import {View, Text, TouchableOpacity, Image, StyleSheet} from 'react-native';
-import React from 'react';
-import {navigation, toggleDrawer} from '../../../Navigation/NavigationService';
+import React, {memo} from 'react';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
-import {COLORS} from '../../../Constants/enums';
+import {COLORS, normalizeFont, scaleHeight, scaleWidth} from '../../../Constants/enums';
 
-const Header = ({title, onPress}) => {
+const SearchHeader = (
+  {
+    // onPress, ovalIcon, onPressNotification
+  },
+) => {
   return (
-    <View style={styles.container}>
-      <View style={{flexDirection: 'row', alignItems: 'center'}}>
-        <TouchableOpacity onPress={() => toggleDrawer()} style={styles.iconContainer}>
-          <Image resizeMode="contain" style={styles.icon} source={IMAGES.Menu} />
+    <View style={styles.coverContainer}>
+      <View style={styles.searchBar}>
+        <TouchableOpacity
+          style={styles.inRow}
+          hitSlop={styles.hitSlopStyle}
+          activeOpacity={1}
+          // onPress={onPress}
+        >
+          <Image style={styles.imageStyle} source={IMAGES.BOTTOM_TAB_ICON.HomeSearch} />
+          <Text style={styles.searchText}>{'Search any stock, (E.g: AXIS BANK)...'}</Text>
         </TouchableOpacity>
-        <Text
-          style={{
-            marginLeft: 12,
-            fontSize: 17,
-            fontWeight: 'bold',
-          }}>
-          {title}
-        </Text>
       </View>
-      <TouchableOpacity onPress={onPress} style={styles.iconContainer}>
-        <Image resizeMode="contain" style={styles.icon} source={IMAGES.Menu} />
-      </TouchableOpacity>
     </View>
   );
 };
 
 const styles = StyleSheet.create({
-  container: {
+  coverContainer: {
+    backgroundColor: COLORS.white,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginTop: 20,
-    marginHorizontal: 16,
-    backgroundColor:'red'
+    marginHorizontal: scaleWidth(25),
+    marginTop: scaleHeight(20),
+    marginBottom: scaleHeight(20),
   },
-  iconContainer: {
-    height: 45,
-    width: 45,
-    borderRadius: 999,
+  searchBar: {
+    padding: scaleHeight(10),
+    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
+    borderWidth: 1,
+    borderColor: '#D6D6D6',
+    borderRadius: 41,
   },
-  icon: {
-    width: 20,
-    height: 20,
+  imageStyle: {
+    height: scaleHeight(15),
+    width: scaleWidth(15),
+    tintColor: '#878787',
+  },
+  searchText: {
+    fontSize: normalizeFont(12),
+    color: '#878787',
+    fontWeight: '400',
+    left: scaleWidth(10),
+  },
+  inRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flex: 1,
+  },
+  hitSlopStyle: {
+    top: 50,
+    bottom: 30,
+    left: 50,
+    right: 90,
   },
 });
-export default Header;
+export default memo(SearchHeader);

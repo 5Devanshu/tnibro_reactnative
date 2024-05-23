@@ -134,8 +134,7 @@ const styles = StyleSheet.create({
   newsTitle: {
     fontSize: normalizeFont(20),
     fontWeight: 'bold',
-    color: 'red',
-    // color: '#000',
+    color: '#000',
     marginBottom: scaleHeight(5),
   },
   newsDescription: {

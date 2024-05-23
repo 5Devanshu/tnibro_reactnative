@@ -100,7 +100,8 @@ export default function Login({navigation, route}) {
         if (isLoginWithEmail?.response?.email_verified === true) {
           clearTimeout(loginTimeout);
           loginTimeout = setTimeout(() => {
-            navigation.push('Home');
+            // navigation.push('Home');
+            navigation.push('DrawerNavigation');
           }, 1000);
         } else if (
           isSignupSuccess?.response?.email_verified === false ||
@@ -198,8 +199,7 @@ export default function Login({navigation, route}) {
           setReferralCode(URLId);
         }
       })
-      .catch(error => {
-      });
+      .catch(error => {});
   }, []);
   const HandleDeepLinking = () => {
     const handleLink = async link => {
@@ -208,8 +208,7 @@ export default function Login({navigation, route}) {
           let Id = link.url.split('jdF1?ref=').pop();
           setReferralCode(Id);
         }
-      } catch (error) {
-      }
+      } catch (error) {}
     };
 
     useEffect(() => {

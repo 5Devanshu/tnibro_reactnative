@@ -97,7 +97,8 @@ export default function Login({navigation, route}) {
         navigation.navigate('OtpVerify', {referred_by: referred_by});
       } else if (countrySelected !== 'India') {
         if (isSignupSuccess?.response?.email_verified === true) {
-          navigation.navigate('Home');
+          // navigation.navigate('Home');
+          navigation.navigate('DrawerNavigation');
         } else if (isSignupSuccess?.response?.email_verified === false) {
           navigation.navigate('VerificationScreen', {referred_by: referred_by});
         }

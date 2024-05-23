@@ -134,7 +134,8 @@ export default function Otp({navigation, route}) {
   const handleSession = async () => {
     try {
       await AsyncStorage.setItem('accessToken', isAccessToken);
-      navigation.push('Home');
+      // navigation.push('Home');
+      navigation.push('DrawerNavigation');
     } catch (error) {}
   };
 

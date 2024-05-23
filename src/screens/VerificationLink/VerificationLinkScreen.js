@@ -22,10 +22,10 @@ import {CONSTANT_TEXT} from '../../Constants/enums/constantText';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import {COLORS} from '../../Constants/enums/colorsEnum';
 import DeviceInfo from 'react-native-device-info';
-import { uploadFcmToken } from '../../apis/Onboarding/authenticationSlice';
+import {uploadFcmToken} from '../../apis/Onboarding/authenticationSlice';
 
 let timeout = null;
-const VerificationScreen = ({navigation,route}) => {
+const VerificationScreen = ({navigation, route}) => {
   const dispatch = useDispatch();
   // const { referred_by, } = route?.params;
   const authenticationData = useSelector(state => state.authentication);
@@ -82,7 +82,8 @@ const VerificationScreen = ({navigation,route}) => {
   const handleSession = async () => {
     try {
       await AsyncStorage.setItem('isverified', isverified);
-      navigation.push('Home');
+      // navigation.push('Home');
+      navigation.push('DrawerNavigation');
     } catch (error) {}
   };
 
@@ -141,7 +142,9 @@ const VerificationScreen = ({navigation,route}) => {
           </View>
           <View style={styles.bottomStyle}>
             <View style={styles.container}>
-              <Text allowFontScaling={false} style={styles.selectBtnTxt}>{CONSTANT_TEXT.VERIFY_OTP}</Text>
+              <Text allowFontScaling={false} style={styles.selectBtnTxt}>
+                {CONSTANT_TEXT.VERIFY_OTP}
+              </Text>
               {/* text verify otp */}
               <View style={styles.forgotDes}>
                 {/* txt  */}
@@ -167,7 +170,9 @@ const VerificationScreen = ({navigation,route}) => {
                 {/* show error */}
                 <View style={styles.error_style}>
                   {errorMessage || isemailOtpVerifyError ? (
-                    <Text allowFontScaling={false} style={styles.danger}>{errorMessage || isemailOtpVerifyError}</Text>
+                    <Text allowFontScaling={false} style={styles.danger}>
+                      {errorMessage || isemailOtpVerifyError}
+                    </Text>
                   ) : null}
                 </View>
                 {/* verify button */}
@@ -176,7 +181,9 @@ const VerificationScreen = ({navigation,route}) => {
                     {loader ? (
                       <ActivityIndicator size="small" color={COLORS.White} />
                     ) : (
-                      <Text allowFontScaling={false} style={styles.btnText}>{CONSTANT_TEXT.VERIFY}</Text>
+                      <Text allowFontScaling={false} style={styles.btnText}>
+                        {CONSTANT_TEXT.VERIFY}
+                      </Text>
                     )}
                   </View>
                 </TouchableOpacity>
@@ -186,13 +193,17 @@ const VerificationScreen = ({navigation,route}) => {
                     flexDirection: 'row-reverse',
                     gap: 100,
                   }}>
-                    {/* resend otp text */}
+                  {/* resend otp text */}
                   <Pressable onPress={handleResend}>
-                    <Text allowFontScaling={false} style={styles.registerLbl}>{CONSTANT_TEXT.RESEND_OTP}</Text>
+                    <Text allowFontScaling={false} style={styles.registerLbl}>
+                      {CONSTANT_TEXT.RESEND_OTP}
+                    </Text>
                   </Pressable>
                   {/* go back txt */}
                   <Pressable onPress={onGoBack}>
-                    <Text allowFontScaling={false} style={styles.registerLbl}>{CONSTANT_TEXT.GO_BACK}</Text>
+                    <Text allowFontScaling={false} style={styles.registerLbl}>
+                      {CONSTANT_TEXT.GO_BACK}
+                    </Text>
                   </Pressable>
                 </View>
               </View>

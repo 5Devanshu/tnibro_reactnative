@@ -12,7 +12,7 @@ import IMAGES from '../../../Constants/enums/ImagesEnum';
 import {useDispatch} from 'react-redux';
 import {resetSubscriptionState} from '../../../apis/Onboarding/PaymentApi/CreateSubscSlice';
 
-const PaymentSuccessScreen = props => {
+const PaymentSuccessScreen: React.FC = props => {
   const status = props.route.params.status ?? false;
   const dispatch = useDispatch();
 

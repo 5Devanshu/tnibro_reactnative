@@ -2,53 +2,49 @@ import React, {memo} from 'react';
 import {View, Text, Image, StyleSheet, ScrollView} from 'react-native';
 import styles from './styles';
 
+interface indicesDataProps {
+  indicesData: any;
+}
 interface IndexData {
-  name: string;
-  value: string;
-  //   imageSource: string; // Use appropriate type for your image source
+  item: any;
+  index: string;
 }
 
-const indicesData: IndexData[] = [
-  {name: 'Nifty 50', value: '16,000'},
-  {name: 'Bank Nifty', value: '35,000'},
-  {name: 'Finnifty', value: '17,500'},
-  // Add more indices as needed
-];
+const IndexCard: React.FC<IndexData> = props => {
+  const {item, index} = props;
 
-const IndexCard: React.FC<IndexData> = ({name, value}) => {
   return (
-    <View style={styles.cardContainer}>
+    <View style={styles.cardContainer} key={index.toString()}>
       <View style={styles.inrow}>
         <Text style={styles.indexName}>
-          {name}
+          {item?.symbol}
           {'   '}
         </Text>
-        <Text>(0.08%)</Text>
+        <Text>({item?.pChange})</Text>
       </View>
       <View style={styles.inrow}>
         <Text style={styles.indexValue}>
-          {value}
+          {item?.valueChange}
           {'  '}
         </Text>
-        <Text>22,200.55</Text>
+        <Text>{item?.close}</Text>
       </View>
     </View>
   );
 };
 
-const IndicesList: React.FC = () => {
+const IndicesList: React.FC<indicesDataProps> = props => {
+  const {indicesData} = props;
   return (
     <>
       <ScrollView horizontal={true} style={styles.marginTop} showsHorizontalScrollIndicator={false}>
         <View style={styles.docsScrollView}>
-          {indicesData.map((val, key) => (
-            <IndexCard key={val.name} {...val} />
-          ))}
+          {indicesData &&
+            indicesData.map((item: any, index: number) => <IndexCard item={item} index={index} />)}
         </View>
       </ScrollView>
     </>
   );
 };
-
 
 export default memo(IndicesList);

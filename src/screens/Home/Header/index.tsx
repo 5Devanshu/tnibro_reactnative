@@ -1,22 +1,21 @@
-import {View, Text, TouchableOpacity, Image, StyleSheet} from 'react-native';
 import React, {memo} from 'react';
+import {View, Text, TouchableOpacity, Image, StyleSheet} from 'react-native';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
-import {COLORS, normalizeFont, scaleHeight, scaleWidth} from '../../../Constants/enums';
+import {COLORS, ROUTE_NAME, normalizeFont, scaleHeight, scaleWidth} from '../../../Constants/enums';
+import {navigation} from '../../../Navigation/NavigationService';
 
-const SearchHeader = (
-  {
-    // onPress, ovalIcon, onPressNotification
-  },
-) => {
+const SearchHeader = () => {
+  const onPress = () => {
+    navigation(ROUTE_NAME.SEARCH_SCREEN);
+  };
   return (
     <View style={styles.coverContainer}>
       <View style={styles.searchBar}>
         <TouchableOpacity
           style={styles.inRow}
-          hitSlop={styles.hitSlopStyle}
+          // hitSlop={styles.hitSlopStyle}
           activeOpacity={1}
-          // onPress={onPress}
-        >
+          onPress={onPress}>
           <Image style={styles.imageStyle} source={IMAGES.BOTTOM_TAB_ICON.HomeSearch} />
           <Text style={styles.searchText}>{'Search any stock, (E.g: AXIS BANK)...'}</Text>
         </TouchableOpacity>

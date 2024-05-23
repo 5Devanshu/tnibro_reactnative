@@ -6,10 +6,9 @@ import TokenVerifySaga from '../apis/Onboarding/TokenVerifyApi/TokenVerifySaga';
 import TinymceSaga from '../apis/Onboarding/TinymceApi/TinymceSaga';
 import PriceActionSaga from '../apis/Onboarding/PriceActionApi/PriceActionSaga';
 import CreateSubscriptionSaga from '../apis/Onboarding/PaymentApi/CreateSubscSaga';
-// import newListSagaSaga from '../apis/Onboarding/NewListingApi/newListingSagaa';
 import TradeSaga from '../apis/Onboarding/TradeApi/TradeSaga';
 import News_ipoSaga from '../apis/Onboarding/News_ipo/News_ipoSaga';
-
+import HomeScreenSaga from '../apis/Onboarding/HomeScreenApi/HomeScreenSaga';
 
 export default function* rootSaga() {
   yield all([
@@ -20,8 +19,8 @@ export default function* rootSaga() {
     TinymceSaga(),
     PriceActionSaga(),
     CreateSubscriptionSaga(),
-    // newListSagaSaga(),
     TradeSaga(),
     News_ipoSaga(),
+    HomeScreenSaga(),
   ]);
 }

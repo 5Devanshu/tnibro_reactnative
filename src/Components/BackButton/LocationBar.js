@@ -1,10 +1,17 @@
 import React, {memo} from 'react';
-import {View, Image, TouchableOpacity, StyleSheet, Text} from 'react-native';
+import {View, Image, TouchableOpacity, StyleSheet, Text, Alert} from 'react-native';
 import {useIsFocused, useRoute} from '@react-navigation/native';
 import {useDispatch, useSelector} from 'react-redux';
 import IMAGES from '../../Constants/enums/ImagesEnum';
-import {COLORS, dynamicSize, normalizeFont, scaleHeight, scaleWidth} from '../../Constants/enums';
-import {toggleDrawer} from '../../Navigation/NavigationService';
+import {
+  COLORS,
+  ROUTE_NAME,
+  dynamicSize,
+  normalizeFont,
+  scaleHeight,
+  scaleWidth,
+} from '../../Constants/enums';
+import {navigation, toggleDrawer} from '../../Navigation/NavigationService';
 
 const styles = StyleSheet.create({
   inRow: {
@@ -12,7 +19,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   container: {
-    // paddingVertical: scaleHeight(10),
     backgroundColor: COLORS.white,
     justifyContent: 'space-between',
     shadowColor: COLORS.Black,
@@ -20,7 +26,6 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.1,
     shadowRadius: 1,
     elevation: 5,
-    // borderWidth:1
   },
   addressView: {
     flex: 1,
@@ -78,14 +83,14 @@ const styles = StyleSheet.create({
 const LocationBar = (
   {
     // showSearchIcon = false,
-    // showLogo,
-    // activeTab,
   },
 ) => {
   const dispatch = useDispatch();
   const route = useRoute();
   const isFocused = useIsFocused();
-
+  const onPressAlert = () => {
+    navigation(ROUTE_NAME.ALERT_SCREEN);
+  };
   return (
     <View style={{overflow: 'hidden'}}>
       <View style={[styles.container, styles.inRow]}>
@@ -105,10 +110,14 @@ const LocationBar = (
         </TouchableOpacity> */}
 
         <View style={[styles.inRow, styles.iconView]}>
-          <TouchableOpacity activeOpacity={1}>
+          <TouchableOpacity
+            activeOpacity={1}
+            onPress={() => {
+              Alert.alert('Under Development');
+            }}>
             <Image source={IMAGES.BOTTOM_TAB_ICON.YoutubeIcon} style={styles.YoutubeIcon} />
           </TouchableOpacity>
-          <TouchableOpacity activeOpacity={1}>
+          <TouchableOpacity activeOpacity={1} onPress={onPressAlert} style={{marginLeft: 10}}>
             <Image source={IMAGES.BOTTOM_TAB_ICON.AlertIcon} style={styles.notificationIcon} />
           </TouchableOpacity>
         </View>

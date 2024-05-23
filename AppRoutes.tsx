@@ -47,9 +47,10 @@ import CouponScreen from './src/screens/SubscriptionScreen/CouponScreen';
 import PaymentSuccessScreen from './src/screens/SubscriptionScreen/PaymentSuccess';
 import BottomTabNavigator from './src/Navigation/BottomTabNavigator';
 import DrawerNavigation from './src/Navigation/DrawerNavigator';
+import CategoriesScreen from './src/screens/Categories';
+import NewsScreen from './src/screens/NewsScreen';
 
 const Stack = createNativeStackNavigator();
-// const AuthStack = createNativeStackNavigator();
 
 export default function Routes() {
   const [referralCode, setReferralCode] = useState(null);
@@ -196,7 +197,11 @@ export default function Routes() {
         component={ResetPasswordScreen}
         options={{headerShown: false}}
       />
-      <Stack.Screen name="SearchScreen" component={SearchScreen} options={{headerShown: false}} />
+      <Stack.Screen
+        name={ROUTE_NAME.SEARCH_SCREEN}
+        component={SearchScreen}
+        options={{headerShown: false}}
+      />
       <Stack.Screen
         name="SearchDetailScreen"
         component={SearchDetailScreen}
@@ -207,7 +212,11 @@ export default function Routes() {
         component={WatchListTable}
         options={{headerShown: false}}
       />
-      <Stack.Screen name="AlertScreen" component={AlertScreen} options={{headerShown: false}} />
+      <Stack.Screen
+        name={ROUTE_NAME.ALERT_SCREEN}
+        component={AlertScreen}
+        options={{headerShown: false}}
+      />
       <Stack.Screen
         name="GainerLooserScreen"
         component={GainerLooserScreen}
@@ -241,7 +250,7 @@ export default function Routes() {
         options={{headerShown: false}}
       />
       <Stack.Screen
-        name="NewListingScreen"
+        name={ROUTE_NAME.NEW_LISTING}
         component={NewListingScreen}
         options={{headerShown: false}}
       />
@@ -251,7 +260,7 @@ export default function Routes() {
         options={{headerShown: false}}
       />
       <Stack.Screen
-        name="PriceActionScreen"
+        name={ROUTE_NAME.PRICE_ACTION}
         component={PriceActionScreen}
         options={{headerShown: false}}
       />
@@ -280,6 +289,21 @@ export default function Routes() {
       <Stack.Screen
         name={ROUTE_NAME.PAYMENT_SUCCESS_SCREEN}
         component={PaymentSuccessScreen}
+        options={{headerShown: false}}
+      />
+      <Stack.Screen
+        name={ROUTE_NAME.WATCHLIST_SCREEN}
+        component={CreateWatchListScreen}
+        options={{headerShown: false}}
+      />
+      <Stack.Screen
+        name={ROUTE_NAME.SECTORS_SCREEN}
+        component={CategoriesScreen}
+        options={{headerShown: false}}
+      />
+      <Stack.Screen
+        name={ROUTE_NAME.NEWS_SCREEN}
+        component={NewsScreen}
         options={{headerShown: false}}
       />
     </Stack.Navigator>

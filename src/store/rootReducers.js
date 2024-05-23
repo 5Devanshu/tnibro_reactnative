@@ -20,9 +20,9 @@ import TokenVerifySlice from '../apis/Onboarding/TokenVerifyApi/TokenVerifySlice
 import TinymceSlice from '../apis/Onboarding/TinymceApi/TinymceSlice';
 import PriceActionSlice from '../apis/Onboarding/PriceActionApi/PriceActionSlice';
 import CreateSubscSlice from '../apis/Onboarding/PaymentApi/CreateSubscSlice';
-// import NewListingSlicee from '../apis/Onboarding/NewListingApi/NewListingSlicee';
 import TradeSlice from '../apis/Onboarding/TradeApi/TradeSlice';
 import news_ipoSlice from '../apis/Onboarding/News_ipo/News_ipoSlice';
+import HomeScreenSlice from '../apis/Onboarding/HomeScreenApi/HomeScreenSlice';
 
 ///Slice
 export const rootReducer = combineReducers({
@@ -49,7 +49,7 @@ export const rootReducer = combineReducers({
   CreateSubscSlice,
   TradeSlice,
   news_ipoSlice,
-  // newListing: NewListingSlicee,
+  HomeScreenSlice,
 });
 
 export type RootState = ReturnType<typeof rootReducer>;

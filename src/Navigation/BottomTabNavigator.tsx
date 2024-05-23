@@ -3,7 +3,14 @@ import {createBottomTabNavigator, BottomTabBarProps} from '@react-navigation/bot
 import {Image, Platform, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import HomeScreen from '../screens/Home';
 import IMAGES from '../Constants/enums/ImagesEnum';
-import {COLORS, dynamicSize, normalizeFont, scaleHeight, scaleWidth} from '../Constants/enums';
+import {
+  COLORS,
+  TAB_BAR_NAME,
+  dynamicSize,
+  normalizeFont,
+  scaleHeight,
+  scaleWidth,
+} from '../Constants/enums';
 import HelpScreen from '../screens/HelpScreen';
 import SubscriptionScreen from '../screens/SubscriptionScreen';
 import ReferScreen from '../screens/ReferScreen';
@@ -101,14 +108,22 @@ const BottomTabNavigator: React.FC = () => {
   return (
     <Tab.Navigator tabBar={props => <MyTabBar {...props} />} screenOptions={screenOptions}>
       <Tab.Screen name="Home" component={HomeScreen} options={{title: 'Home'}} />
-      <Tab.Screen name="Stocks" component={StockView} options={{title: 'Stocks'}} />
+      <Tab.Screen name={TAB_BAR_NAME.STOCKS} component={StockView} options={{title: 'Stocks'}} />
       <Tab.Screen
-        name="Subscription"
+        name={TAB_BAR_NAME.SUBSCRIPTION}
         component={SubscriptionScreen}
         options={{title: 'Subscription'}}
       />
-      <Tab.Screen name="Refer" component={ReferScreen} options={{title: 'Refer'}} />
-      <Tab.Screen name="whatsapp" component={WhatsappScreen} options={{title: 'whatsapp'}} />
+      <Tab.Screen
+        name={TAB_BAR_NAME.REFER_SCREEN}
+        component={ReferScreen}
+        options={{title: 'Refer'}}
+      />
+      <Tab.Screen
+        name={TAB_BAR_NAME.WHATSAPP_SCREEN}
+        component={WhatsappScreen}
+        options={{title: 'whatsapp'}}
+      />
     </Tab.Navigator>
   );
 };

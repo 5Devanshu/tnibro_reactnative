@@ -5,6 +5,7 @@ const styles = StyleSheet.create({
   inrow: {
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'space-between',
   },
   marginTop: {
     paddingVertical: scaleHeight(12),
@@ -16,7 +17,6 @@ const styles = StyleSheet.create({
   },
   cardContainer: {
     backgroundColor: COLORS.PrimaryWhite,
-    alignItems: 'center',
     marginHorizontal: scaleWidth(6),
     paddingVertical: scaleHeight(6),
     paddingHorizontal: scaleWidth(14),

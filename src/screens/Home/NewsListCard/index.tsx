@@ -6,34 +6,17 @@ import {COLORS, normalizeFont, scaleHeight, scaleWidth} from '../../../Constants
 interface NewsItem {
   id: number;
   title: string;
-  description: string;
-  imageUrl: string;
+  image_url: string;
 }
 
-const newsData: NewsItem[] = [
-  {
-    id: 1,
-    title: 'News Title 1',
-    description: 'This is the description for news item 1.',
-    imageUrl: IMAGES.HOME_SCREEN_ICON.NEWS_IMAGES,
-  },
-  {
-    id: 2,
-    title: 'News Title 2',
-    description: 'This is the description for news item 2.',
-    imageUrl: IMAGES.HOME_SCREEN_ICON.NEWS_IMAGES,
-  },
-  {
-    id: 3,
-    title: 'News Title 3',
-    description: 'This is the description for news item 3.',
-    imageUrl: IMAGES.HOME_SCREEN_ICON.NEWS_IMAGES,
-  },
-];
+interface NewsCardProps {
+  newsData: NewsItem[];
+}
+
 const NewsCard: React.FC = ({newsItem}) => {
   return (
-    <View key={newsItem.id} style={styles.cardContainer}>
-      <Image source={newsItem.imageUrl} style={styles.image} />
+    <View key={newsItem?.id} style={styles.cardContainer}>
+      <Image source={{uri: newsItem?.image_url}} style={styles.image} resizeMode="cover" />
       <View style={{position: 'absolute'}}>
         <Image source={IMAGES.HOME_SCREEN_ICON.NEWS_SHADOW} style={styles.image} />
       </View>
@@ -51,21 +34,22 @@ const NewsCard: React.FC = ({newsItem}) => {
             fontWeight: '700',
           }}
           numberOfLines={2}>
-          lleging money laundering and manipulation of stock prices{' '}
+          {newsItem?.title}
         </Text>
-        <Text
+        {/* <Text
           style={{
             color: COLORS.PrimaryWhite,
             fontSize: normalizeFont(8),
             fontWeight: '600',
+            marginTop:5
           }}>
           Sunday, 9 May 2021
-        </Text>
+        </Text> */}
       </View>
     </View>
   );
 };
-const NewsListCard: React.FC = () => {
+const NewsListCard: React.FC<NewsCardProps> = ({newsData}) => {
   return (
     <View style={styles.Container}>
       <View style={styles.inrow}>
@@ -76,9 +60,7 @@ const NewsListCard: React.FC = () => {
       </View>
       <View style={styles.docsScrollView}>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.scrollView}>
-          {newsData.map(newsItem => (
-            <NewsCard newsItem={newsItem} />
-          ))}
+          {newsData && newsData.map(newsItem => <NewsCard newsItem={newsItem} />)}
         </ScrollView>
       </View>
     </View>

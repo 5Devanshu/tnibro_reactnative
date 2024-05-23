@@ -191,9 +191,9 @@ const Dashboard: React.FC<any> = (props: any) => {
     // {text: 'Options', onPress: handleButton3Press}, //
     // {text: 'Top Gainer', onPress: handleButton1Press},
     // {text: 'Top savers', onPress: handleButton2Press},
-    {text: 'New Listing', onPress: handleNewListing},
-    {text: 'Price Action', onPress: handlePriceAction},
-    {text: 'Nifty/Banknifty', onPress: handleRecentTrade},
+    // {text: 'New Listing', onPress: handleNewListing},
+    // {text: 'Price Action', onPress: handlePriceAction},
+    // {text: 'Nifty/Banknifty', onPress: handleRecentTrade},
   ];
   const getDeviceInfo = async () => {
     const UniqueId = await DeviceInfo.getUniqueId();
@@ -426,7 +426,7 @@ const Dashboard: React.FC<any> = (props: any) => {
     props?.navigation.openDrawer();
   };
   const handleSearch = () => {
-    props?.navigation.navigate('SearchScreen');
+    props?.navigation.navigate(ROUTE_NAME.SEARCH_SCREEN);
   };
   let userid, oneSignal_userId;
   useEffect(() => {

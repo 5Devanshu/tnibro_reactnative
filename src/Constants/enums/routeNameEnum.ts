@@ -9,17 +9,26 @@ export enum ROUTE_NAME {
   UPGRADE_PLAN_SCREEN = 'UpGradePlanScreen',
   COUPON_SCREEN = 'CouponScreen',
   PAYMENT_SUCCESS_SCREEN = 'PaymentSuccessScreen',
+  NEW_LISTING = 'NewListingScreen',
+  PRICE_ACTION = 'PriceActionScreen',
+  ALERT_SCREEN = 'AlertScreen',
+  NEWS_SCREEN = 'NewsScreen',
+  SECTORS_SCREEN = 'CategoriesScreen',
+  WATCHLIST_SCREEN = 'CreateWatchListScreen',
+  SEARCH_SCREEN = 'SearchScreen',
 }
 
 export enum navigationEmitType {}
 // TAB_LONG_PRESS = 'tabLongPress',
 // TAB_PRESS = 'tabPress',
 
-export enum TabBarName {}
-// HOME = 'Home',
-// SEARCH = 'Search',
-// NOTIFICATION = 'Notification',
-// PROFILE = 'Profile',
+export enum TAB_BAR_NAME {
+  Home = 'Home',
+  STOCKS = 'StockView',
+  SUBSCRIPTION = 'Subscription',
+  REFER_SCREEN = 'ReferScreen',
+  WHATSAPP_SCREEN = 'WhatsappScreen',
+}
 export enum DRAWER_ROUTE_NAME {
   SUBSCRIPTION_SCREEN = 'Subscription',
   USER_PLAN_DETAIL = 'SubscriptionP',

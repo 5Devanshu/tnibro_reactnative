@@ -48,6 +48,7 @@ const styles = StyleSheet.create({
   inrow: {
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'space-between',
   },
   imageContainer: {
     height: scaleWidth(26),
@@ -59,7 +60,6 @@ const styles = StyleSheet.create({
     color: '#2C362C',
     fontSize: normalizeFont(14),
     fontWeight: '600',
-    marginLeft: scaleWidth(12),
   },
   graphIcon: {
     height: scaleHeight(24),
@@ -78,7 +78,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   txtPercentage: {
-    color: '#339502',
+    color: COLORS.PrimaryGreen,
     fontSize: normalizeFont(14),
     fontWeight: '400',
   },

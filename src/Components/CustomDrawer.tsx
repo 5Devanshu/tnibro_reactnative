@@ -57,33 +57,33 @@ const CustomDrawerContent = (props: any) => {
     <View style={{flex: 1}}>
       <View
         style={{
-          height: 200,
+          height: scaleHeight(200),
           width: '100%',
           justifyContent: 'center',
           alignItems: 'center',
           backgroundColor: COLORS.BackgroundGreen,
-          marginTop:20
+          marginTop: scaleHeight(20),
         }}>
         <Image
           source={IMAGES.DRAWER_TAB_ICON.PROFILE_ICON}
           style={{
-            height: 100,
+            height: scaleHeight(100),
             width: 100,
-            marginBottom: 12,
+            marginBottom: scaleHeight(12),
           }}
         />
         <Text
           style={{
-            fontSize: 18,
+            fontSize: normalizeFont(18),
             fontWeight: 'bold',
             color: COLORS.Black,
-            marginBottom: 6,
+            marginBottom: scaleHeight(6),
           }}>
-          Bhumika bala
+          user_00
         </Text>
         <Text
           style={{
-            fontSize: 16,
+            fontSize: normalizeFont(16),
             color: COLORS.Black,
           }}>
           Manage your account & Preferences
@@ -133,47 +133,6 @@ const CustomDrawerContent = (props: any) => {
       </View>
     </View>
   );
-  // return (
-  //   <View style={{flex: 1}}>
-  //     <ImageBackground source={IMAGES.Tnibro_Back_Light} resizeMode="cover" style={{flex: 1}}>
-  //       <View style={styles.routeContainer}>
-  //         <View style={styles.header}>
-  //           <Image source={IMAGES.Logotnibro_New} style={styles.image1} />
-  //         </View>
-  //         {state?.routes.map((item: any, index: number) => {
-  //           return (
-  //             <TouchableOpacity
-  //               key={`drawer_item${index}`}
-  //               onPress={() => props.navigation.navigate(item?.name)}>
-  //               <View style={styles.optionContainer}>
-  //                 <Text allowFontScaling={false}
-  //                   style={[
-  //                     styles.selectBtnTxt,
-  //                     {color: index === state.index ? 'green' : '#000'},
-  //                   ]}>
-  //                   {item?.name}
-  //                 </Text>
-  //               </View>
-  //             </TouchableOpacity>
-  //           );
-  //         })}
-  //         <TouchableOpacity onPress={() => handleLogout()}>
-  //           <Text allowFontScaling={false} style={[styles.selectBtnTxt2, {color: '#000'}]}>
-  //             {CONSTANT_TEXT.LOGOUT}
-  //           </Text>
-  //         </TouchableOpacity>
-  //       </View>
-  //       <View
-  //         style={{
-  //           position: 'absolute',
-  //           bottom: scaleHeight(10),
-  //           width: '100%',
-  //         }}>
-  //         <SocialSharingComponent />
-  //       </View>
-  //     </ImageBackground>
-  //   </View>
-  // );
 };
 
 const styles = StyleSheet.create({
@@ -181,14 +140,7 @@ const styles = StyleSheet.create({
     fontSize: normalizeFont(14),
     fontWeight: '400',
     textAlign: 'center',
-    marginLeft: 22,
-  },
-  selectBtnTxt2: {
-    color: '#000',
-    fontSize: normalizeFont(20),
-    fontFamily: 'Montreal-Light',
-    marginTop: scaleHeight(20),
-    paddingLeft: scaleWidth(20),
+    marginLeft: scaleWidth(22),
   },
   optionContainer: {
     justifyContent: 'flex-start',
@@ -207,20 +159,7 @@ const styles = StyleSheet.create({
     height: scaleHeight(44),
     width: scaleWidth(44),
     // marginTop: dynamicSize(5),
-    marginLeft: 12,
-  },
-  routeContainer: {
-    height: height - scaleHeight(200),
-    width: '100%',
-  },
-  header: {
-    height: scaleHeight(200),
-    justifyContent: 'center',
-  },
-  image1: {
-    width: '100%',
-    height: scaleHeight(70),
-    resizeMode: 'contain',
+    marginLeft: scaleWidth(12),
   },
 });
 

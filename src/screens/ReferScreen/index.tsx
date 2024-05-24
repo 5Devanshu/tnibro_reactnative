@@ -352,54 +352,30 @@ const ReferScreen: FC<ReferScreenProps> = ({navigation}) => {
                 </TouchableOpacity>
               </View>
             </View>
-            <View
-              style={{
-                borderWidth: 1,
-                borderColor: '#DBDBDB',
-                marginTop: 54,
-                marginHorizontal: 10,
-                backgroundColor: '#FFF',
-                borderRadius: 12.797,
-                shadowColor: 'rgba(0, 0, 0, 0.25)',
-                shadowOpacity: 1,
-                shadowRadius: 3,
-                shadowOffset: {
-                  height: 2,
-                  width: 2,
-                },
-                elevation: 3, // Add elevation here
-                marginBottom: 50,
-              }}>
-              <View style={{flexDirection: 'row'}}>
-                <View style={{marginTop: 29, marginLeft: 15}}>
-                  <Text style={{color: '#8F8F8F', fontSize: 12.18, fontWeight: '600'}}>
-                    Total referal count
+            <View style={styles.Countcontainer}>
+              <View
+                style={{
+                  flexDirection: 'row',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                }}>
+                <View style={styles.ReferCount}>
+                  <Text style={styles.txtCount}>Total referal count</Text>
+                  <Text style={styles.countNumber}>
+                    {isreferalDetailSuccess?.response?.referred_user}
                   </Text>
-                  <Text
-                    style={{color: '#5E5E5E', fontSize: 44.96, fontWeight: '900', marginTop: 15}}>
-                    {isreferalDetailSuccess?.response}
+                  <Text style={styles.txtCount}>Subscription Count</Text>
+                  <Text style={styles.countNumber}>
+                    {isreferalDetailSuccess?.response?.referred_subscribed_user}
                   </Text>
                 </View>
-                <View style={{position: 'relative', marginTop: 10}}>
-                  <Image
-                    source={IMAGES.refercountimg}
-                    style={{height: 160, width: 230, top: 0, right: 60}}
-                  />
+                <View style={{position: 'relative'}}>
+                  <Image source={IMAGES.refercountimg} style={styles.referImage} />
                 </View>
               </View>
             </View>
           </View>
-          {/* <View style={styles.bottomContainer}>
-            <View style={styles.bottomcontent}>
-              <FlatList
-                data={faqs}
-                keyExtractor={(item, index) => index.toString()}
-                renderItem={renderFAQItem}
-              />
-            </View>
-          </View> */}
         </ScrollView>
-        {/* </SafeAreaView> */}
       </ImageBackground>
     </MainComponent>
   );

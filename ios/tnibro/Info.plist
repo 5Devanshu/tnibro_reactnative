@@ -6,8 +6,6 @@
 	<array>
 		<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 	</array>
-	<key>item 0</key>
-	<string>com.transistorsoft.fetch</string>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
@@ -39,14 +37,14 @@
 			</array>
 		</dict>
 	</array>
+	<key>CFBundleVersion</key>
+	<string>14</string>
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
-	   <string>tez</string>
-       <string>phonepe</string>
-       <string>paytmmp</string>
-    </array>
-	<key>CFBundleVersion</key> 
-	<string>14</string>
+		<string>tez</string>
+		<string>phonepe</string>
+		<string>paytmmp</string>
+	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSAppTransportSecurity</key>
@@ -130,5 +128,7 @@
 	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<false/>
+	<key>item 0</key>
+	<string>com.transistorsoft.fetch</string>
 </dict>
 </plist>

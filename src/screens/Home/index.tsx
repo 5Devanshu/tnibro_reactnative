@@ -18,7 +18,6 @@ import {getHomeScreen} from '../../apis/Onboarding/HomeScreenApi/HomeScreenSlice
 import {Loader} from '../../Components/Loader';
 
 const HomeScreen: React.FC = () => {
-  
   const dispatch = useDispatch();
   const isFocused = useIsFocused();
 
@@ -62,13 +61,13 @@ const HomeScreen: React.FC = () => {
       {isLoading && <Loader />}
       <View style={[styleBase.flex1, {}]}>
         <ScrollView showsVerticalScrollIndicator={false}>
-          {bannerData && <BannerCarousel bannerData={bannerData} />}
+          {bannerData?.[0] && <BannerCarousel bannerData={bannerData} />}
           {/* <IndicesList indicesData={IndicesData} /> */}
           <CategoryList />
           <TrendingStock />
           <GainerListCard ishowGainer={true} topperData={topGainers} />
           <GainerListCard ishowGainer={false} topperData={topLooser} />
-          {newsData && <NewsListCard newsData={newsData} />}
+          {newsData?.[0] && <NewsListCard newsData={newsData} />}
         </ScrollView>
       </View>
     </MainContainer>

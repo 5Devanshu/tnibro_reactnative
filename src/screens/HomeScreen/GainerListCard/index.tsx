@@ -1,19 +1,24 @@
 import React, {memo} from 'react';
 import {View, Text, Image, ScrollView, TouchableOpacity} from 'react-native';
-import {COLORS} from '../../../Constants/enums';
+import {COLORS, CONSTANT_TEXT, ROUTE_NAME} from '../../../Constants/enums';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
 import styles from './styles';
+import {navigation} from '../../..//Navigation/NavigationService';
 
 interface IndexData {
-  item: any; // Replace 'any' with the actual type of item
+  item: any;
   index: number;
 }
 interface MyComponentProps {
-  ishowGainer?: boolean;
-  topperData: any; // Use the appropriate type for topperData instead of 'any'
+  ishowGainer?: string;
+  topperData: any;
 }
 const GainerListCard: React.FC<MyComponentProps> = props => {
   const {ishowGainer = false, topperData} = props;
+
+  const handlePress = () => {
+    navigation(ROUTE_NAME.ALL_GAINER_LIST, {ishowGainer: ishowGainer});
+  };
 
   const GainerCard: React.FC<IndexData> = props => {
     const {item, index} = props;
@@ -21,10 +26,12 @@ const GainerListCard: React.FC<MyComponentProps> = props => {
       <View style={styles.cardContainer} key={index.toString()}>
         <View style={styles.inrow}>
           {/* <View style={styles.imageContainer}></View> */}
-          <Text style={styles.headerTxt}>{item?.symbol}</Text>
+          <Text style={styles.headerTxt} allowFontScaling={false}>
+            {item?.symbol}
+          </Text>
           <Image
             source={
-              ishowGainer
+              ishowGainer === 'gain'
                 ? IMAGES.HOME_SCREEN_ICON.GAINER_GRAPH
                 : IMAGES.HOME_SCREEN_ICON.LOOSER_GRAPH
             }
@@ -32,12 +39,15 @@ const GainerListCard: React.FC<MyComponentProps> = props => {
           />
         </View>
         <View style={styles.inrow2}>
-          <Text style={styles.txtPrice}>₹{item?.close}</Text>
+          <Text style={styles.txtPrice} allowFontScaling={false}>
+            ₹{item?.close}
+          </Text>
           <Text
             style={[
               styles.txtPercentage,
-              {color: ishowGainer ? COLORS.PrimaryGreen : COLORS.Binance_red},
-            ]}>
+              {color: ishowGainer === 'gain' ? COLORS.PrimaryGreen : COLORS.Binance_red},
+            ]}
+            allowFontScaling={false}>
             {'   '}
             {item?.valueChange}({item?.pChange})
           </Text>
@@ -48,9 +58,13 @@ const GainerListCard: React.FC<MyComponentProps> = props => {
   return (
     <View style={styles.container}>
       <View style={styles.inrows}>
-        <Text style={styles.headerText}>{ishowGainer ? 'Gainers' : 'Looser'}</Text>
-        <TouchableOpacity>
-          <Text style={styles.txtSeeall}>See all</Text>
+        <Text style={styles.headerText} allowFontScaling={false}>
+          {ishowGainer === 'gain' ? 'Gainers' : 'Looser'}
+        </Text>
+        <TouchableOpacity onPress={handlePress}>
+          <Text style={styles.txtSeeall} allowFontScaling={false}>
+            {CONSTANT_TEXT.SEE_ALL}
+          </Text>
         </TouchableOpacity>
       </View>
       <View style={styles.docsScrollView}>

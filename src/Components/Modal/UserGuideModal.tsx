@@ -13,11 +13,7 @@ interface UserGuideModalProps {
   text_content: string;
 }
 
-const UserGuideModal: React.FC<UserGuideModalProps> = ({
-  visible,
-  onClose,
-  text_content,
-}) => {
+const UserGuideModal: React.FC<UserGuideModalProps> = ({visible, onClose, text_content}) => {
   return (
     <Modal
       animationType="none"

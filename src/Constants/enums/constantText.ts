@@ -64,6 +64,7 @@ export enum CONSTANT_TEXT {
   DELETE_TITLE = 'Your account has been deleted. We appreciate your time with us and hope to welcome you back soon. If you have any questions or need assistance, feel free to contact our support team.',
   NO_INTERNET_TITLE = "It looks like you're offline",
   NO_INTERNET_DESC = 'Check if your device is connected to a\nmobile network or wifi',
+  SEE_ALL = 'See all',
 }
 export const ERROR_MESSAGES = {
   NO_INTERNET: 'No internet',

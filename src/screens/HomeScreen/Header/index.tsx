@@ -13,7 +13,6 @@ const SearchHeader = () => {
       <View style={styles.searchBar}>
         <TouchableOpacity
           style={styles.inRow}
-          // hitSlop={styles.hitSlopStyle}
           activeOpacity={1}
           onPress={onPress}>
           <Image style={styles.imageStyle} source={IMAGES.BOTTOM_TAB_ICON.HomeSearch} />
@@ -29,7 +28,6 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.white,
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
     marginHorizontal: scaleWidth(25),
     marginTop: scaleHeight(20),
     marginBottom: scaleHeight(20),

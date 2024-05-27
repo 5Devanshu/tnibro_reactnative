@@ -49,6 +49,7 @@ import BottomTabNavigator from './src/Navigation/BottomTabNavigator';
 import DrawerNavigation from './src/Navigation/DrawerNavigator';
 import CategoriesScreen from './src/screens/Categories';
 import NewsScreen from './src/screens/NewsScreen';
+import AllGainerList from './src/screens/HomeScreen/GainerListCard/AllGainerList';
 
 const Stack = createNativeStackNavigator();
 
@@ -304,6 +305,11 @@ export default function Routes() {
       <Stack.Screen
         name={ROUTE_NAME.NEWS_SCREEN}
         component={NewsScreen}
+        options={{headerShown: false}}
+      />
+      <Stack.Screen
+        name={ROUTE_NAME.ALL_GAINER_LIST}
+        component={AllGainerList}
         options={{headerShown: false}}
       />
     </Stack.Navigator>

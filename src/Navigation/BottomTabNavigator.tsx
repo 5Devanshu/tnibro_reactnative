@@ -1,8 +1,6 @@
 import React from 'react';
 import {createBottomTabNavigator, BottomTabBarProps} from '@react-navigation/bottom-tabs';
-import {Image, Platform, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
-import HomeScreen from '../screens/Home';
-import IMAGES from '../Constants/enums/ImagesEnum';
+import {Image, Linking, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import {
   COLORS,
   TAB_BAR_NAME,
@@ -11,12 +9,19 @@ import {
   scaleHeight,
   scaleWidth,
 } from '../Constants/enums';
-import HelpScreen from '../screens/HelpScreen';
+import IMAGES from '../Constants/enums/ImagesEnum';
+import HomeScreen from '../screens/HomeScreen';
 import SubscriptionScreen from '../screens/SubscriptionScreen';
 import ReferScreen from '../screens/ReferScreen';
 import WhatsappScreen from '../screens/Whatsapp';
 import StockView from '../screens/Dashboard/Dashboard';
+import FONTS from '../Constants/enums/Fonts';
 
+const Tab = createBottomTabNavigator();
+interface RenderIconsProps {
+  tabName: string;
+  focused: boolean;
+}
 const screenOptions = {
   tabBarHideOnKeyboard: true,
   tabBarShowLabel: false,
@@ -28,8 +33,6 @@ const screenOptions = {
 };
 
 const BottomTabNavigator: React.FC = () => {
-  const Tab = createBottomTabNavigator();
-
   const RenderIcons = (tabName: string, focused: boolean) => {
     switch (tabName) {
       case 'Home':
@@ -57,6 +60,7 @@ const BottomTabNavigator: React.FC = () => {
         return null;
     }
   };
+
   const getTabLabel = (options: any, route: any) => {
     if (options.tabBarLabel !== undefined) {
       return options.tabBarLabel;
@@ -79,7 +83,18 @@ const BottomTabNavigator: React.FC = () => {
             });
 
             if (!isFocused && !event.defaultPrevented) {
-              navigation.navigate({name: route.name, merge: true});
+              if (label === 'whatsapp') {
+                const url = 'https://whatsapp.com/channel/0029VaKLeAKBA1euEWO1Pk18';
+                Linking.canOpenURL(url).then(supported => {
+                  if (supported) {
+                    Linking.openURL(url);
+                  } else {
+                    console.log("Don't know how to open URI: " + url);
+                  }
+                });
+              } else {
+                navigation.navigate({name: route.name, merge: true});
+              }
             }
           };
 
@@ -136,7 +151,7 @@ const styles = StyleSheet.create({
   labelText: isFocused => ({
     color: isFocused ? COLORS.TAB_GREEN : COLORS.TAB_INACTIVE,
     fontSize: normalizeFont(10),
-    // fontFamily: isFocused ? FONTS.MontserratBold : FONTS.MontserratRegular,
+    fontFamily: isFocused ? FONTS.RobotoMedium : FONTS.RobotoMedium,
     marginTop: scaleHeight(5),
     paddingBottom: scaleHeight(5),
   }),

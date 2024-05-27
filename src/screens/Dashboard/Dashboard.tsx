@@ -17,11 +17,9 @@ import {useSelector, useDispatch} from 'react-redux';
 import {useIsFocused, useNavigation} from '@react-navigation/native';
 import DeviceInfo from 'react-native-device-info';
 import VersionCheck from 'react-native-version-check';
-import SwitchToggle from 'react-native-switch-toggle';
 import {ToastHandler} from '../../utils/utils';
 import {uploadFcmToken, getAlert, loginReset} from '../../apis/Onboarding/authenticationSlice';
 import {getDashboardTabData} from '../../apis/Onboarding/dashboardTabDataSlice';
-import {getGainerData} from '../../apis/Onboarding/gainerSlice';
 import {getWatchlist} from '../../apis/Onboarding/watchlistSlice';
 import {getTicker} from '../../apis/Onboarding/TickerSlice';
 import {setClearFilter} from '../../apis/Onboarding/selectedFiltersSlice';
@@ -29,8 +27,6 @@ import {scaleHeight, scaleWidth} from '../../Constants/enums/Dimensions';
 import {CONSTANT_TEXT} from '../../Constants/enums/constantText';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import {ROUTE_NAME, StoreConstants} from '../../Constants/enums';
-import {Marquee} from '@animatereactnative/marquee';
-import MarqueeView from 'react-native-marquee-view';
 import AppLayout from '../../Components/AppLayout';
 import DropdownComnComponent from '../../Components/DropdownComponent/DropdownComponent';
 import UserGuideModal from '../../Components/Modal/UserGuideModal';
@@ -38,12 +34,13 @@ import AnnouncementBanner from './AnnouncementBanner';
 import HorizontalButtonGroup from './TableComponent/chip';
 import TableComponent from './TableComponent/TableComponent';
 import {Recommended, prevDay, Segment, Sector} from '../../utils/dashboardUtils';
-import styles from './style';
 import {getTokenVerify} from '../../apis/Onboarding/TokenVerifyApi/TokenVerifySlice';
+import styles from './style';
 import BackgroundTimer from 'react-native-background-timer';
 import BackgroundFetch from 'react-native-background-fetch';
 import {getTinymce} from '../../apis/Onboarding/TinymceApi/TinymceSlice';
 import {StoreDataLocally, getDataFomLocalStore} from '../../Helper/DataStorage';
+import MainContainer from '../../Components/MainContainer';
 interface SelectedDataProps {
   segment?: string;
   recommend_type?: string;
@@ -61,12 +58,10 @@ interface Tab {
 const Dashboard: React.FC<any> = (props: any) => {
   const authenticationData = useSelector((state: any) => state.authentication);
   const dashboardTabData = useSelector((state: any) => state.dashboardTabData);
-  // const isDashboardTabData = useSelector((state: any) => state.dashboardscreener);
   const tickData = useSelector((state: any) => state.tickerSlice);
   const watchListData = useSelector((state: any) => state.totalWatchlist);
-  const TokenVerifyData = useSelector((state: any) => state.TokenVerifySlice);
 
-  const isFocused = useIsFocused(); // Get the focused state
+  const isFocused = useIsFocused();
   const navigation = useNavigation();
   const dispatch = useDispatch();
 
@@ -88,8 +83,7 @@ const Dashboard: React.FC<any> = (props: any) => {
   const [modalVisible, setModalVisible] = React.useState(false);
 
   const {istickerSuccess} = tickData;
-  const {userData, isFcmUploadError, isAccessToken, isGetAlertSuccess, isGetAlertError} =
-    authenticationData;
+  const {isFcmUploadError} = authenticationData;
   const {
     isDashboardTabDataError,
     TabDataErrorMsg,
@@ -100,20 +94,13 @@ const Dashboard: React.FC<any> = (props: any) => {
     emptymsg,
   } = dashboardTabData;
   const {isWatchlistSuccess, isWatchlistError} = watchListData;
-  const {isTokenVerifySuccess, isTokenVerifyError} = TokenVerifyData;
   const TinymceData = useSelector((state: any) => state.TinymceSlice);
   const {isTinymceSuccess, isTinymceFail, isLoading} = TinymceData;
 
-  const {height} = Dimensions.get('window');
-  // const [data, setData] = useState<Data>({
-  //   segment: 'cash',
-  //   sector: 'all',
-  //   timeframe: '1-d',
-  // });
   const [TableData, setTableData] = React.useState<any[]>([]);
-  const [playing, setPlaying] = useState(true);
   const [tinymcedata, setTinymceData] = React.useState([]);
   const [isclick, setIsClick] = React.useState(true);
+
   const getTinymceData = async () => {
     dispatch(getTinymce({screen_name: 'dashboard'}));
   };
@@ -136,7 +123,6 @@ const Dashboard: React.FC<any> = (props: any) => {
   }, [isTinymceSuccess]);
 
   const userGuidCloseModal = () => {
-    // setPlaying(false);
     setModalVisible(false);
     setIsClick(false);
   };
@@ -160,40 +146,9 @@ const Dashboard: React.FC<any> = (props: any) => {
     });
   const CombinedArray = Segment.concat(renderWatchlist);
 
-  const handleButton1Press = () => {
-    props?.navigation.navigate('GainerLooserScreen', {
-      segment: selectData.segment,
-      category: 'gainer',
-    });
-  };
-
-  const handleButton2Press = () => {
-    props?.navigation.navigate('GainerLooserScreen', {
-      segment: selectData.segment,
-      category: 'loser',
-    });
-  };
-  const handleButton3Press = () => {
-    props?.navigation.navigate('OptionScreen');
-  };
-  const handleNewListing = () => {
-    props?.navigation.navigate('NewListingScreen');
-  };
-  const handlePriceAction = () => {
-    props?.navigation.navigate('PriceActionScreen');
-  };
-  const handleRecentTrade = () => {
-    props?.navigation.navigate(ROUTE_NAME.NIFTYBANKNIFTYSCREEN);
-  };
-
   const Taabs: Tab[] = [
     // {}
     // {text: 'Options', onPress: handleButton3Press}, //
-    // {text: 'Top Gainer', onPress: handleButton1Press},
-    // {text: 'Top savers', onPress: handleButton2Press},
-    // {text: 'New Listing', onPress: handleNewListing},
-    // {text: 'Price Action', onPress: handlePriceAction},
-    // {text: 'Nifty/Banknifty', onPress: handleRecentTrade},
   ];
   const getDeviceInfo = async () => {
     const UniqueId = await DeviceInfo.getUniqueId();
@@ -575,28 +530,29 @@ const Dashboard: React.FC<any> = (props: any) => {
   }, []);
 
   return (
-    <AppLayout
-      title={CONSTANT_TEXT.DASHBOARD}
-      onBackPress={handleGoBack}
-      handleSearch={handleSearch}
-      rightControl={() => (
-        <>
-          <TouchableWithoutFeedback
-            style={{marginLeft: 10}}
-            onPress={() => {
-              props?.navigation.navigate('AlertScreen');
-            }}>
-            <Image
-              alt=""
-              resizeMode="contain"
-              style={styles.rightIcon2}
-              source={IMAGES.Notification_icon}
-            />
-          </TouchableWithoutFeedback>
-        </>
-      )}
-      // isDashboard
-      threeLine>
+    // <AppLayout
+    //   title={CONSTANT_TEXT.DASHBOARD}
+    //   onBackPress={handleGoBack}
+    //   handleSearch={handleSearch}
+    //   rightControl={() => (
+    //     <>
+    //       <TouchableWithoutFeedback
+    //         style={{marginLeft: 10}}
+    //         onPress={() => {
+    //           props?.navigation.navigate('AlertScreen');
+    //         }}>
+    //         <Image
+    //           alt=""
+    //           resizeMode="contain"
+    //           style={styles.rightIcon2}
+    //           source={IMAGES.Notification_icon}
+    //         />
+    //       </TouchableWithoutFeedback>
+    //     </>
+    //   )}
+    //   // isDashboard
+    //   threeLine>
+    <MainContainer>
       <StatusBar backgroundColor="#DFFFE8" barStyle="dark-content" />
       <View style={{backgroundColor: '#DFFFE8', marginTop: 30, flex: 1}}>
         <View
@@ -706,9 +662,6 @@ const Dashboard: React.FC<any> = (props: any) => {
               setTableStockeData={setTableData}
               noDataFound={noDataFound}
               selectData={selectData}
-              // selectedStockCategory={selectedStockCategory}
-              // setSelectedStockCategory={setSelectedStockCategory}
-              // selectData={selectData}
             />
           )}
         </View>
@@ -720,11 +673,11 @@ const Dashboard: React.FC<any> = (props: any) => {
         onClose={userGuidCloseModal}
         // imageUri="https://stockyaari.com/img/mobile/user-guide.jpg" // Pass your image URI as a prop
         // onStateChange={onStateChange}
-        // playing={playing}
-        text_content={tinymcedata[0]?.screen_content}
+        text_content={tinymcedata && tinymcedata[0]?.screen_content}
       />
       {/* )} */}
-    </AppLayout>
+    </MainContainer>
+    // </AppLayout>
   );
 };
 

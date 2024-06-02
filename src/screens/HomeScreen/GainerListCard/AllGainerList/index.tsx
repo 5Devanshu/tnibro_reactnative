@@ -131,11 +131,16 @@ const styles = StyleSheet.create({
     paddingHorizontal: scaleWidth(8),
     marginTop: scaleHeight(20),
     marginBottom: scaleHeight(20),
-    // paddingVertical: Platform.OS === 'ios' ? scaleHeight(12) : scaleHeight(0),
-    padding: Platform.OS === 'ios' ? scaleHeight(10): scaleHeight(2),
+    padding: Platform.OS === 'ios' ? scaleHeight(12) : scaleHeight(0),
     borderWidth: 1,
     borderColor: '#D6D6D6',
     borderRadius: 30,
+    ...Platform.select({
+      ios: {},
+      android: {
+        height: scaleHeight(44),
+      },
+    }),
   },
   searchIcon: {
     height: scaleHeight(15),

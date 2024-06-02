@@ -1,6 +1,4 @@
 export enum ROUTE_NAME {
-  // HOME = 'Home',
-  // DETAILS = 'HomeScreen',
   WEB_VIEW_PAGE = 'WEB_VIEW_PAGE',
   RECENT_TRADE = 'RecentTradeScreen',
   NIFTYBANKNIFTYSCREEN = 'NiftyBankniftyScreen',
@@ -24,7 +22,7 @@ export enum navigationEmitType {}
 // TAB_PRESS = 'tabPress',
 
 export enum TAB_BAR_NAME {
-  Home = 'Home',
+  HOME_SCREEN = 'Home',
   STOCKS = 'StockView',
   SUBSCRIPTION = 'Subscription',
   REFER_SCREEN = 'ReferScreen',
@@ -33,5 +31,5 @@ export enum TAB_BAR_NAME {
 export enum DRAWER_ROUTE_NAME {
   SUBSCRIPTION_SCREEN = 'Subscription',
   USER_PLAN_DETAIL = 'SubscriptionP',
-  NEWS_SCREEN = 'NewsScreen',
+  // NEWS_SCREEN = 'NewsScreen',
 }

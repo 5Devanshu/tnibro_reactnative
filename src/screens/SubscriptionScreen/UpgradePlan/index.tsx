@@ -1,5 +1,5 @@
 import React, {FC, useEffect, useState} from 'react';
-import {Text, TouchableOpacity, ScrollView, View, Alert} from 'react-native';
+import {Text, TouchableOpacity, ScrollView, View, Alert, ActivityIndicator} from 'react-native';
 import MainContainer from '../../../Components/MainContainer';
 import {
   COLORS,
@@ -26,7 +26,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import {RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET} from '@env';
 import RazorpayCheckout from 'react-native-razorpay';
 import {ToastHandler} from '../../../utils/utils';
-import {navigation} from '../../../Navigation/NavigationService';
+import {navigation, popToBack} from '../../../Navigation/NavigationService';
+import TitleWithBackBtnHeader from '../../../Components/BackButton/TitleWithBackBtnHeader';
 
 interface UpGradePlanScreenProps {
   //   navigation: any;
@@ -48,6 +49,7 @@ const UpGradePlanScreen: FC<UpGradePlanScreenProps> = () => {
     isadd_user_topupSuccess,
     istopup_payment_orderSuccess,
     istopup_payment_verifySuccess,
+    isLoad,
   } = paymentData;
 
   const [upgradePlandata, setUpgradePlanData] = useState([]);
@@ -60,18 +62,13 @@ const UpGradePlanScreen: FC<UpGradePlanScreenProps> = () => {
       }
     };
     getDATA();
-  }, [isFocused]);
+  }, []);
 
   useEffect(() => {
     if (istopup_planSuccess?.response) {
       setUpgradePlanData(istopup_planSuccess?.response);
     }
   }, [istopup_planSuccess]);
-  useEffect(() => {
-    if (istopup_payment_verifySuccess?.response === 'true') {
-      navigation(DRAWER_ROUTE_NAME.USER_PLAN_DETAIL);
-    }
-  }, [istopup_payment_verifySuccess]);
 
   const onPressNext = async () => {
     let userid = await AsyncStorage.getItem('userId');
@@ -146,13 +143,16 @@ const UpGradePlanScreen: FC<UpGradePlanScreenProps> = () => {
               payment_mode: 'online',
               invoice_id: invoice_id,
               transaction_id: istopup_payment_orderSuccess?.user_payment_details?.id,
+              topup_price: selectItem?.price,
+              topup_plan_id: selectItem?.id,
             };
             dispatch(topup_payment_verify({...dataobj, ...paymentObj}));
-            navigation(DRAWER_ROUTE_NAME.USER_PLAN_DETAIL);
+            navigation(ROUTE_NAME.PAYMENT_SUCCESS_SCREEN, {status: true});
           })
           .catch(error => {
             Alert.alert(`Error: ${error?.code} | ${error?.description}`);
             ToastHandler(false, error?.description);
+            navigation(ROUTE_NAME.PAYMENT_SUCCESS_SCREEN, {status: false});
           });
       } catch (e) {
         // console.log('errorrrrrr', e);
@@ -166,9 +166,13 @@ const UpGradePlanScreen: FC<UpGradePlanScreenProps> = () => {
   const onSelectPlan = (item: any) => {
     setSelectItem(item);
   };
+  const onPressBackArrow = () => {
+    popToBack();
+  };
+
   return (
     <MainContainer>
-      <BackWithCenterIcons />
+      <TitleWithBackBtnHeader onPressBackArrow={onPressBackArrow} centerTitle="" />
       {isLoadingtopup_plan ? (
         <Loader />
       ) : (
@@ -177,11 +181,17 @@ const UpGradePlanScreen: FC<UpGradePlanScreenProps> = () => {
           <UpgradePlanList data={upgradePlandata} onSelectPlan={onSelectPlan} />
           {selectItem && (
             <LinearGradient colors={['#4BD874', '#2E8447']} style={styles.graidentView}>
-              <TouchableOpacity style={styles.gradientStyle} onPress={onPressNext}>
-                <Text allowFontScaling={false} style={[styles.buttonText]}>
-                  Proceed with ₹{selectItem?.price}
-                </Text>
-              </TouchableOpacity>
+              <View style={styles.gradientStyle}>
+                {isLoad ? (
+                  <ActivityIndicator size="small" color="#fff" />
+                ) : (
+                  <TouchableOpacity onPress={onPressNext}>
+                    <Text allowFontScaling={false} style={[styles.buttonText]}>
+                      Proceed with ₹{selectItem?.price}
+                    </Text>
+                  </TouchableOpacity>
+                )}
+              </View>
             </LinearGradient>
           )}
         </ScrollView>
@@ -189,4 +199,4 @@ const UpGradePlanScreen: FC<UpGradePlanScreenProps> = () => {
     </MainContainer>
   );
 };
-export default UpGradePlanScreen;
+export default React.memo(UpGradePlanScreen);

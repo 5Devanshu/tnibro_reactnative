@@ -37,14 +37,14 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
     const GetSubsPlan = async () => {
       let userid = await AsyncStorage.getItem('userId');
       if (userid) {
-        dispatch(getSubscriptionPlan({userid: userid}));
+        // dispatch(getSubscriptionPlan({userid: userid}));
       }
       if (isFocused) {
         dispatch(subscription_plan());
       }
     };
     GetSubsPlan();
-  }, [isFocused]);
+  }, []);
 
   useEffect(() => {
     if (issubscription_planSuccess?.response) {
@@ -67,6 +67,7 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
   };
   const onPressNext = () => {
     navigation(ROUTE_NAME.PLAN_DETAIL_SCREEN, {selectPlanDetail: selectedItem});
+    // navigation(ROUTE_NAME.PAYMENT_SUCCESS_SCREEN, {status: true});
   };
 
   const renderDetail = ({item}) => (
@@ -140,4 +141,4 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
     </MainContainer>
   );
 };
-export default SubscriptionScreen;
+export default React.memo(SubscriptionScreen);

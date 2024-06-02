@@ -18,7 +18,8 @@ const styles = StyleSheet.create({
     color: COLORS.Black,
     fontSize: normalizeFont(24),
     fontWeight: 'bold',
-    marginTop:scaleHeight(5)
+    marginTop: scaleHeight(5),
+    paddingTop: 30,
   },
   Text_TryPrem: {
     marginTop: scaleHeight(28),

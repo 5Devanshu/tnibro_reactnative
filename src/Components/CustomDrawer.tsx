@@ -64,14 +64,15 @@ const CustomDrawerContent = (props: any) => {
           backgroundColor: COLORS.BackgroundGreen,
           marginTop: scaleHeight(20),
         }}>
-        <Image
-          source={IMAGES.DRAWER_TAB_ICON.PROFILE_ICON}
-          style={{
-            height: scaleHeight(100),
-            width: 100,
-            marginBottom: scaleHeight(12),
-          }}
-        />
+        <TouchableOpacity onPress={() => props.navigation.navigate('Profile')}>
+          <Image
+            source={IMAGES.DRAWER_TAB_ICON.PROFILE_ICON}
+            style={{
+              height: scaleHeight(100),
+              width: scaleWidth(100),
+            }}
+          />
+        </TouchableOpacity>
         <Text
           style={{
             fontSize: normalizeFont(18),

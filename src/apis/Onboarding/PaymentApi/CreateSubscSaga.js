@@ -79,6 +79,7 @@ function* PaymentVerifyApi(action) {
     const response = yield call(() => postRequestAuth(`payment/payment_verify`, action.payload));
     yield put(PaymentVerifySuccess(response?.data));
   } catch (error) {
+    ToastHandler(false, error?.response?.data?.response ?? '');
     yield put(PaymentVerifyFailure(error?.response));
   }
 }
@@ -93,6 +94,7 @@ function* subscription_planApi(action) {
     yield put(subscription_planFailure(error?.response));
   }
 }
+//get user subscription plan
 function* user_subscriptionApi(action) {
   let id = action?.payload?.userid;
   try {
@@ -117,7 +119,7 @@ function* Topup_planApi(action) {
     yield put(topup_planFailure(error?.response));
   }
 }
-///
+/// user all topup plan
 function* user_topup_planApi(action) {
   let id = action?.payload?.userid;
   try {

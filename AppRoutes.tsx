@@ -50,6 +50,7 @@ import DrawerNavigation from './src/Navigation/DrawerNavigator';
 import CategoriesScreen from './src/screens/Categories';
 import NewsScreen from './src/screens/NewsScreen';
 import AllGainerList from './src/screens/HomeScreen/GainerListCard/AllGainerList';
+import Profile from './src/screens/Profile/Profile';
 
 const Stack = createNativeStackNavigator();
 
@@ -312,6 +313,7 @@ export default function Routes() {
         component={AllGainerList}
         options={{headerShown: false}}
       />
+      <Stack.Screen name={'Profile'} component={Profile} options={{headerShown: false}} />
     </Stack.Navigator>
   );
 }

@@ -105,4 +105,4 @@ const CouponScreen: FC<CouponScreenProps> = ({route}) => {
     </MainContainer>
   );
 };
-export default CouponScreen;
+export default React.memo(CouponScreen);

@@ -1,78 +1,61 @@
 import React, {useEffect} from 'react';
 import {View, Text, Image, TouchableOpacity} from 'react-native';
-import {
-  COLORS,
-  DRAWER_ROUTE_NAME,
-  normalizeFont,
-  scaleHeight,
-  scaleWidth,
-} from '../../../Constants/enums';
-import {navigation} from '../../../Navigation/NavigationService';
+import {normalizeFont, scaleHeight, scaleWidth} from '../../../Constants/enums';
+import {navigation, push} from '../../../Navigation/NavigationService';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
 import {useDispatch} from 'react-redux';
-import {resetSubscriptionState} from '../../../apis/Onboarding/PaymentApi/CreateSubscSlice';
+import {
+  resetSubscriptionState,
+  resetTopup,
+} from '../../../apis/Onboarding/PaymentApi/CreateSubscSlice';
+import {useIsFocused} from '@react-navigation/native';
+import styles from './styles';
 
 const PaymentSuccessScreen: React.FC = props => {
-  const status = props.route.params.status ?? false;
+  const status = props.route.params.status;
+
   const dispatch = useDispatch();
+  const isFocused = useIsFocused();
 
   useEffect(() => {
     const timeout = setTimeout(() => {
-      if (status === 'true') {
-        navigation(DRAWER_ROUTE_NAME.USER_PLAN_DETAIL);
+      if (status === true) {
+        push('DrawerNavigation');
       } else {
-        navigation('Stocks');
+        push('DrawerNavigation');
       }
     }, 5000);
-
-    // Clear timeout on unmount to avoid memory leaks
     return () => clearTimeout(timeout);
-  }, [navigation]);
+  }, [push]);
 
   useEffect(() => {
-    dispatch(resetSubscriptionState());
-  }, []);
+    if (isFocused) {
+      console.log('RESET_CLEANSTATE');
+      dispatch(resetTopup());
+      dispatch(resetSubscriptionState());
+    }
+  }, [isFocused]);
 
   return (
-    <View style={{flex: 1, justifyContent: 'center', alignItems: 'center'}}>
+    <View style={styles.container}>
       <Image
         source={status ? IMAGES.paymentSuccess : IMAGES.paymentfail}
-        style={{height: scaleHeight(200), width: scaleWidth(200)}}
+        style={styles.paymentstatueicon}
       />
-      <Text
-        style={{
-          color: '#494949',
-          fontSize: normalizeFont(20),
-          fontWeight: '800',
-          marginTop: scaleHeight(10),
-        }}>
-        {status ? `Thanks for Paying!` : 'Payment Failed!'}
-      </Text>
-      <Text
-        style={{
-          color: '#494949',
-          fontSize: normalizeFont(14),
-          fontWeight: '700',
-          marginTop: scaleHeight(10),
-          textAlign: 'center',
-          marginHorizontal: scaleWidth(30),
-        }}>
+      <Text style={styles.paymentstatue}>{status ? `Thanks for Paying!` : 'Payment Failed!'}</Text>
+      <Text style={styles.paymentDesc}>
         {status
           ? `Your payment has been successfully processed. We appreciate your business.`
           : `Sorry, We can't complete your purchase at this time`}
       </Text>
-      {status ?? (
-        <TouchableOpacity
-          onPress={() => {
-            navigation(DRAWER_ROUTE_NAME.USER_PLAN_DETAIL);
-          }}>
-          <Text style={{color: '#2DBECE', marginTop: scaleHeight(20), fontSize: normalizeFont(18)}}>
-            Done
-          </Text>
-        </TouchableOpacity>
-      )}
+      <TouchableOpacity
+        onPress={() => {
+          push('DrawerNavigation');
+        }}>
+        <Text style={styles.txtDone}>Done</Text>
+      </TouchableOpacity>
     </View>
   );
 };
 
-export default PaymentSuccessScreen;
+export default React.memo(PaymentSuccessScreen);

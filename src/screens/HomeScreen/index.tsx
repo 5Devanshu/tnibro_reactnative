@@ -34,6 +34,7 @@ const HomeScreen: React.FC = () => {
   const [IndicesData, setIndicesData] = useState([]);
   const [bannerData, setBannerData] = useState([]);
   const [tinymcedata, setTinymceData] = React.useState([]);
+  const [topTrending, setTopTrending] = React.useState([]);
 
   const getHomeScreenData = async () => {
     let userid = await AsyncStorage.getItem('userId');
@@ -43,10 +44,10 @@ const HomeScreen: React.FC = () => {
     }
   };
   React.useEffect(() => {
-    if (isFocused) {
-      getHomeScreenData();
-    }
-  }, [isFocused]);
+    // if (isFocused) {
+    // }
+    getHomeScreenData();
+  }, []);
 
   useEffect(() => {
     if (ishomeScreemSuccess?.response) {
@@ -61,6 +62,7 @@ const HomeScreen: React.FC = () => {
     if (ishome_stockSuccess?.response) {
       setTopGainers(ishome_stockSuccess?.response?.[0]?.gainers);
       setTopLooser(ishome_stockSuccess?.response?.[0]?.lossers);
+      setTopTrending(ishome_stockSuccess?.response?.[0]?.top_trending);
     }
   }, [ishome_stockSuccess?.response]);
 
@@ -91,8 +93,8 @@ const HomeScreen: React.FC = () => {
         <LocationBar showDrawer />
       </View>
       <Header />
-      {isLoading && <Loader />}
       <View style={[styleBase.flex1, {}]}>
+        {isLoading && <Loader />}
         <ScrollView showsVerticalScrollIndicator={false}>
           {bannerData?.[0] && <BannerCarousel bannerData={bannerData} />}
           {/* <IndicesList indicesData={IndicesData} /> */}
@@ -100,7 +102,7 @@ const HomeScreen: React.FC = () => {
             <TinymceDataComp text_content={tinymcedata && tinymcedata?.[0]?.symbol} />
           )}
           <CategoryList />
-          <TrendingStock />
+          {topTrending?.[0] && <TrendingStock topTrending={topTrending} />}
           {topGainers?.[0] && <GainerListCard ishowGainer={'gain'} topperData={topGainers} />}
           {topLooser?.[0] && <GainerListCard ishowGainer={'loss'} topperData={topLooser} />}
           {newsData?.[0] && <NewsListCard newsData={newsData} />}
@@ -110,4 +112,4 @@ const HomeScreen: React.FC = () => {
   );
 };
 
-export default HomeScreen;
+export default React.memo(HomeScreen);

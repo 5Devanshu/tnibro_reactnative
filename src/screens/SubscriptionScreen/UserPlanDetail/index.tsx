@@ -24,12 +24,20 @@ const UserPlanDetailScreen: FC<UserPlanDetailScreenProps> = () => {
   const dispatch = useDispatch();
   const isFocused = useIsFocused();
   const paymentData = useSelector(state => state.CreateSubscSlice);
-  const {isuser_subscriptionSuccess, isLoadinguser_subs, isuser_topup_planSuccess, noDataFound,topup_payment_verifySuccess} =
-    paymentData;
+  const {
+    isuser_subscriptionSuccess,
+    isLoadinguser_subs,
+    isuser_topup_planSuccess,
+    noDataFound,
+    topup_payment_verifySuccess,
+    getuserTopup,
+    gettopUpLoading,
+  } = paymentData;
 
   const [userPlanDetail, setUserPlanDetail] = React.useState(); /// api plaan data response
   const [planListItem, setPlanListItem] = React.useState(null); /// plan listing item
-  const [topupList, setTopUpList] = useState(null); /// user topup plan
+  // const [topupList, setTopUpList] = useState(null); /// user topup plan
+  const topupList = isuser_topup_planSuccess && isuser_topup_planSuccess?.response;
 
   useEffect(() => {
     const GetSubsPlan = async () => {
@@ -50,11 +58,12 @@ const UserPlanDetailScreen: FC<UserPlanDetailScreenProps> = () => {
     }
   }, [isuser_subscriptionSuccess]);
 
-  useEffect(() => {
-    if (isuser_topup_planSuccess) {
-      setTopUpList(isuser_topup_planSuccess?.resposne);
-    }
-  }, [isuser_topup_planSuccess]);
+  // useEffect(() => {
+  //   if (isuser_topup_planSuccess?.response) {
+  //     setTopUpList(isuser_topup_planSuccess?.resposne);
+  //   }
+  // }, [isuser_topup_planSuccess?.response]);
+
   // useEffect(() => {
   //   if (topup_payment_verifySuccess) {
   //     setTopUpList(isuser_topup_planSuccess?.resposne);
@@ -70,7 +79,6 @@ const UserPlanDetailScreen: FC<UserPlanDetailScreenProps> = () => {
   }, [isuser_subscriptionSuccess, isFocused]);
   return (
     <MainContainer>
-      <BackWithCenterIcons />
       {isLoadinguser_subs ? (
         <Loader />
       ) : (
@@ -82,7 +90,7 @@ const UserPlanDetailScreen: FC<UserPlanDetailScreenProps> = () => {
             <View style={[styles.Plan_1View]}>
               <View style={styles.monthView}>
                 <Text allowFontScaling={false} style={styles.Text_month}>
-                  ₹{userPlanDetail?.payment_id?.amount}/{userPlanDetail?.plan_id?.interval}
+                  ₹{userPlanDetail?.plan_id?.price}/{userPlanDetail?.plan_id?.interval}
                   {userPlanDetail?.plan_id?.interval_unit}
                 </Text>
               </View>
@@ -97,7 +105,7 @@ const UserPlanDetailScreen: FC<UserPlanDetailScreenProps> = () => {
                 </Text>
               </View>
               <Text allowFontScaling={false} style={styles.txt_Firstday}>
-                12344
+                {userPlanDetail?.consumed_alerts}/{userPlanDetail?.total_alert}
               </Text>
             </View>
           </View>
@@ -105,9 +113,7 @@ const UserPlanDetailScreen: FC<UserPlanDetailScreenProps> = () => {
             Your Premium plan
           </Text>
           <SubscriptionPlanList data={planListItem} />
-          {noDataFound ? (
-            <></>
-          ) : (
+          {getuserTopup && getuserTopup?.response.length > 0 ? (
             <View>
               <Text
                 allowFontScaling={false}
@@ -122,6 +128,8 @@ const UserPlanDetailScreen: FC<UserPlanDetailScreenProps> = () => {
               </Text>
               <UserTopUpList data={topupList} />
             </View>
+          ) : (
+            <></>
           )}
           <LinearGradient colors={['#4BD874', '#2E8447']} style={styles.graidentView}>
             <TouchableOpacity style={styles.gradientStyle} onPress={onPressNext}>
@@ -142,4 +150,4 @@ const UserPlanDetailScreen: FC<UserPlanDetailScreenProps> = () => {
     </MainContainer>
   );
 };
-export default UserPlanDetailScreen;
+export default React.memo(UserPlanDetailScreen);

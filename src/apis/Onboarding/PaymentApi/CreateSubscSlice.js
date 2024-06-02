@@ -5,7 +5,7 @@ const initialState = {
   isCreateSubscSuccess: '',
   isCreateSubscFail: '',
   isLoadingPlan: false,
-  isSubscPlanSuccess: [],
+  isSubscPlanSuccess: '',
   isSubscPlanFail: '',
   isLoadingPaymentOrder: false,
   ispaymentOrderSuccess: '',
@@ -26,9 +26,11 @@ const initialState = {
   istopup_planSuccess: [],
   istopup_planFail: '',
   // get user topup plan
+  gettopUpLoading: false,
   isLoad: false,
   noDataFound: false,
-  isuser_topup_planSuccess: [],
+  getuserTopup: '',
+  isuser_topup_planSuccess: {},
   isuser_topup_planFail: '',
   // buy user top
   isadd_user_topupSuccess: '',
@@ -72,7 +74,7 @@ const CreateSubscSlice = createSlice({
 
     getSubscriptionPlan(state, action) {
       state.isLoadingPlan = true;
-      state.isSubscPlanSuccess = [];
+      state.isSubscPlanSuccess = '';
       state.isSubscPlanFail = '';
     },
     getSubscriptionPlanSuccess(state, action) {
@@ -150,7 +152,7 @@ const CreateSubscSlice = createSlice({
       state.isuser_subscriptionFail = action?.payload?.data;
     },
 
-    /// get all topup plan for
+    /// get all topup plan for admin
     Topup_plan(state, _) {
       state.isLoadingtopup_plan = true;
       state.istopup_planSuccess = [];
@@ -169,21 +171,19 @@ const CreateSubscSlice = createSlice({
 
     ////  paticular topup plan of user
     user_topup_plan(state, _) {
-      state.isLoad = true;
-      state.isuser_topup_planSuccess = [];
+      state.gettopUpLoading = true;
+      state.isuser_topup_planSuccess = {};
+      state.getuserTopup = ''; ///new one
       state.isuser_topup_planFail = '';
-      state.noDataFound = false;
     },
     user_topup_planSuccess(state, action) {
-      state.isLoad = false;
+      state.gettopUpLoading = false;
       state.isuser_topup_planSuccess = action?.payload;
-      if (action?.payload?.resposne.length == 0) {
-        state.noDataFound = true;
-      }
+      state.getuserTopup = action.payload; ///new one
       state.isuser_topup_planFail = '';
     },
     user_topup_planFailure(state, action) {
-      state.isLoad = false;
+      state.gettopUpLoading = false;
       state.isuser_topup_planSuccess = '';
       state.isuser_topup_planFail = action?.payload?.data;
     },
@@ -277,7 +277,7 @@ const CreateSubscSlice = createSlice({
     },
     resetSubscriptionState(state, _) {
       state.isLoadingPlan = false;
-      state.isSubscPlanSuccess = [];
+      state.isSubscPlanSuccess = '';
       state.isSubscPlanFail = '';
       state.isLoading = false;
       state.ispaymentOrderSuccess = '';
@@ -288,6 +288,20 @@ const CreateSubscSlice = createSlice({
       state.isLoadingPaymentVerify = false;
       state.isPaymentVerifySuccess = '';
       state.isPaymentVerifyFail = '';
+    },
+    resetTopup(state, _) {
+      state.isLoad = false;
+      state.istopup_payment_verifySuccess = '';
+      state.istopup_payment_verifyFail = '';
+      state.isLoad = false;
+      state.istopup_payment_orderSuccess = '';
+      state.istopup_payment_orderFail = '';
+      state.isadd_user_topupSuccess = '';
+      state.isadd_user_topupFail = '';
+      state.gettopUpLoading = false;
+      state.isuser_topup_planSuccess = {};
+      state.getuserTopup = ''; ///new one
+      state.isuser_topup_planFail = '';
     },
   },
 });
@@ -334,6 +348,7 @@ export const {
   coupon_validationFailure,
   resetCoupon,
   resetSubscriptionState,
+  resetTopup,
 } = CreateSubscSlice.actions;
 
 export default CreateSubscSlice.reducer;

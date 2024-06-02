@@ -16,31 +16,35 @@ import {
 import * as Yup from 'yup';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {useDispatch} from 'react-redux';
-import {editProfileData, editProfileReset, getProfileData} from '../../apis/Onboarding/authenticationSlice';
+import {
+  editProfileData,
+  editProfileReset,
+  getProfileData,
+} from '../../apis/Onboarding/authenticationSlice';
 import MenuListItem from '../../Components/MenuItem';
 import {useSelector} from 'react-redux';
 import {Formik} from 'formik';
 import FormInput from '../../Components/FormInput';
 import styles from './style';
-import { CONSTANT_TEXT } from '../../Constants/enums/constantText';
-import IMAGES from '../../Constants/enums/ImagesEnum'
+import {CONSTANT_TEXT} from '../../Constants/enums/constantText';
+import IMAGES from '../../Constants/enums/ImagesEnum';
+import {toggleDrawer} from '../../Navigation/NavigationService';
+import LocationBar from '../../Components/BackButton/LocationBar';
+import MainContainer from '../../Components/MainContainer';
 
 const Profile: React.FC = (props: any) => {
   const {height} = Dimensions.get('window');
   const authenticationData = useSelector((state: any) => state.authentication);
-  const {
-    getProfileSuccess,
-    profileLoader,
-    editProfileLoader,
-    editProfileSuccess,
-  } = authenticationData;
+  const {getProfileSuccess, profileLoader, editProfileLoader, editProfileSuccess} =
+    authenticationData;
   const dispatch = useDispatch();
   const [editMode, setEditMode] = useState(false);
   const [formInitialValues, setFormInitialValues] = useState(null);
   const [profileData, setProfileData] = useState(null);
 
   const handleGoBack = () => {
-    props?.navigation.openDrawer();
+    // props?.navigation.openDrawer();
+    toggleDrawer();
   };
 
   const handleEdit = async () => {
@@ -64,13 +68,15 @@ const Profile: React.FC = (props: any) => {
 
   const getProfileDetails = () => {
     AsyncStorage.getItem('userId').then(userId => {
-      dispatch(getProfileData({
-        userId: userId
-      }));
+      dispatch(
+        getProfileData({
+          userId: userId,
+        }),
+      );
     });
-  }
+  };
   useEffect(() => {
-    getProfileDetails()
+    getProfileDetails();
   }, []);
 
   useEffect(() => {
@@ -99,36 +105,38 @@ const Profile: React.FC = (props: any) => {
           userId: userId,
           request: values,
         }),
-      );;
+      );
     });
   };
 
   useEffect(() => {
     if (editProfileSuccess === 'success') {
-      getProfileDetails()
-      setEditMode(false)
+      getProfileDetails();
+      setEditMode(false);
       setTimeout(() => {
         dispatch(editProfileReset());
-      }, 2000)
+      }, 2000);
     }
-  }, [editProfileSuccess])
+  }, [editProfileSuccess]);
 
   return (
-    <AppLayout
-      title={CONSTANT_TEXT.PROFILE}
-      onBackPress={handleGoBack}
-      rightControl={() => (
-        <TouchableWithoutFeedback style={styles.rightContainer} onPress={handleEdit}>
-          <Image
-            alt=""
-            resizeMode="contain"
-            style={styles.rightIcon}
-            source={!editMode ? require('../../assets/edit.png'): IMAGES.Rejected}
-          />
-        </TouchableWithoutFeedback>
-      )}
-      isDashboard
-      threeLine>
+    // <AppLayout
+    //   title={CONSTANT_TEXT.PROFILE}
+    //   onBackPress={() => toggleDrawer()}
+    //   rightControl={() => (
+    //     <TouchableWithoutFeedback style={styles.rightContainer} onPress={handleEdit}>
+    //       <Image
+    //         alt=""
+    //         resizeMode="contain"
+    //         style={styles.rightIcon}
+    //         source={!editMode ? require('../../assets/edit.png') : IMAGES.Rejected}
+    //       />
+    //     </TouchableWithoutFeedback>
+    //   )}
+    //   isDashboard
+    //   threeLine>
+    <MainContainer bgColor="#fff">
+      <LocationBar showBackIcon />
       <KeyboardAvoidingView
         style={styles.keyboardAvoidingView}
         behavior={Platform.OS === 'ios' ? 'padding' : ''}
@@ -146,7 +154,17 @@ const Profile: React.FC = (props: any) => {
           ) : (
             <View style={styles.container}>
               <View style={[styles.settingsHeader, {marginVertical: 10}]}>
-                <Text allowFontScaling={false} style={styles.settingsHeaderTitle}>{CONSTANT_TEXT.PROFILE}</Text>
+                <Text allowFontScaling={false} style={styles.settingsHeaderTitle}>
+                  {CONSTANT_TEXT.PROFILE}
+                </Text>
+                <TouchableWithoutFeedback style={styles.rightContainer} onPress={handleEdit}>
+                  <Image
+                    alt=""
+                    resizeMode="contain"
+                    style={styles.rightIcon}
+                    source={!editMode ? require('../../assets/edit.png') : IMAGES.Rejected}
+                  />
+                </TouchableWithoutFeedback>
               </View>
               <>
                 {editMode ? (
@@ -167,7 +185,9 @@ const Profile: React.FC = (props: any) => {
                           style={styles.inputControl}
                           value={values.username}
                         />
-                        <Text allowFontScaling={false} style={{color: 'red'}}>{touched.username && errors.username}</Text>
+                        <Text allowFontScaling={false} style={{color: 'red'}}>
+                          {touched.username && errors.username}
+                        </Text>
                         <>
                           <MenuListItem title={CONSTANT_TEXT.EMAIL} isStatic />
                           <FormInput
@@ -181,10 +201,12 @@ const Profile: React.FC = (props: any) => {
                             value={values.email}
                             isDisabled={getProfileSuccess?.email ? true : false}
                           />
-                          <Text allowFontScaling={false} style={{color: 'red'}}>{touched.email && errors.email}</Text>
+                          <Text allowFontScaling={false} style={{color: 'red'}}>
+                            {touched.email && errors.email}
+                          </Text>
                         </>
                         <>
-                        <MenuListItem title={CONSTANT_TEXT.PHONE} isStatic />
+                          <MenuListItem title={CONSTANT_TEXT.PHONE} isStatic />
                           <FormInput
                             allowFontScaling={false}
                             autoCapitalize="none"
@@ -193,11 +215,13 @@ const Profile: React.FC = (props: any) => {
                             onChangeText={handleChange('phoneno')}
                             placeholder="Phone number"
                             placeholderTextColor="#6b7280"
-                            style={[styles.inputControl, {color:'silver'}]}
+                            style={[styles.inputControl, {color: 'silver'}]}
                             value={values.phoneno}
                             isDisabled={getProfileSuccess?.email ? false : true}
                           />
-                          <Text allowFontScaling={false} style={{color: 'red'}}>{touched.phoneno && errors.phoneno}</Text>
+                          <Text allowFontScaling={false} style={{color: 'red'}}>
+                            {touched.phoneno && errors.phoneno}
+                          </Text>
                         </>
                         <View style={styles.formAction}>
                           {editProfileLoader ? (
@@ -208,10 +232,18 @@ const Profile: React.FC = (props: any) => {
                             <>
                               <TouchableOpacity onPress={handleSubmit}>
                                 <View style={styles.btn}>
-                                  <Text allowFontScaling={false} style={styles.btnText}>{CONSTANT_TEXT.SAVE}</Text>
+                                  <Text allowFontScaling={false} style={styles.btnText}>
+                                    {CONSTANT_TEXT.SAVE}
+                                  </Text>
                                 </View>
                               </TouchableOpacity>
-                              <Text allowFontScaling={false} style={{color: 'green', marginTop: 20, textAlign: 'center'}}>{editProfileSuccess === CONSTANT_TEXT.SUCCESS ? CONSTANT_TEXT.PROFILE_SAVE: ''}</Text>
+                              <Text
+                                allowFontScaling={false}
+                                style={{color: 'green', marginTop: 20, textAlign: 'center'}}>
+                                {editProfileSuccess === CONSTANT_TEXT.SUCCESS
+                                  ? CONSTANT_TEXT.PROFILE_SAVE
+                                  : ''}
+                              </Text>
                             </>
                           )}
                         </View>
@@ -221,7 +253,9 @@ const Profile: React.FC = (props: any) => {
                 ) : (
                   <>
                     <MenuListItem title={CONSTANT_TEXT.NAME} isStatic />
-                    <Text allowFontScaling={false} style={styles.profileText}>{getProfileSuccess?.username || 'N/A'}</Text>
+                    <Text allowFontScaling={false} style={styles.profileText}>
+                      {getProfileSuccess?.username || 'N/A'}
+                    </Text>
                     <MenuListItem title={CONSTANT_TEXT.EMAIL} isStatic />
                     <Text allowFontScaling={false} style={styles.profileText}>
                       {getProfileSuccess?.email || 'N/A'}
@@ -237,9 +271,8 @@ const Profile: React.FC = (props: any) => {
           )}
         </ScrollView>
       </KeyboardAvoidingView>
-    </AppLayout>
+    </MainContainer>
   );
 };
-
 
 export default Profile;

@@ -63,11 +63,16 @@ const PlanDetailScreen: React.FC<SubscriptionScreenProps> = React.memo(({route})
   const NET_PAYABLE_AMOUNT = couponcode?.final_report?.final_amount
     ? couponcode?.final_report?.final_amount
     : selectPlanDetail?.price;
-
   useEffect(() => {
     const handleVerifyPlayment = async () => {
-      const {customer_id, child_invoice_id, subscription_id, plan, next_billing_at} =
-        isCreateSubscSuccess && isCreateSubscSuccess?.response?.subscription;
+      const {
+        customer_id,
+        child_invoice_id,
+        subscription_id,
+        plan,
+        next_billing_at,
+        current_term_starts_at,
+      } = isCreateSubscSuccess && isCreateSubscSuccess?.response?.subscription;
       let userid = await AsyncStorage.getItem('userId');
       try {
         var options = {
@@ -102,8 +107,9 @@ const PlanDetailScreen: React.FC<SubscriptionScreenProps> = React.memo(({route})
               invoice_id: child_invoice_id,
               subscription_id: subscription_id,
               plan_code: plan?.plan_code,
-              expiry_date: next_billing_at,
               plan_id: selectPlanDetail?.id,
+              start_date: current_term_starts_at,
+              billing_date: next_billing_at,
             };
             dispatch(PaymentVerify({...dataobj, ...paymentObj}));
             navigation(ROUTE_NAME.PAYMENT_SUCCESS_SCREEN, {status: true});
@@ -235,4 +241,4 @@ const PlanDetailScreen: React.FC<SubscriptionScreenProps> = React.memo(({route})
     </MainContainer>
   );
 });
-export default PlanDetailScreen;
+export default React.memo(PlanDetailScreen);

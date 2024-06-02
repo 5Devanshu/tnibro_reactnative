@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import {createBottomTabNavigator, BottomTabBarProps} from '@react-navigation/bottom-tabs';
 import {Image, Linking, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import {
@@ -9,13 +9,18 @@ import {
   scaleHeight,
   scaleWidth,
 } from '../Constants/enums';
+import FONTS from '../Constants/enums/Fonts';
 import IMAGES from '../Constants/enums/ImagesEnum';
+import {useDispatch, useSelector} from 'react-redux';
+import {useIsFocused} from '@react-navigation/native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import {getSubscriptionPlan} from '../apis/Onboarding/PaymentApi/CreateSubscSlice';
 import HomeScreen from '../screens/HomeScreen';
 import SubscriptionScreen from '../screens/SubscriptionScreen';
 import ReferScreen from '../screens/ReferScreen';
 import WhatsappScreen from '../screens/Whatsapp';
 import StockView from '../screens/Dashboard/Dashboard';
-import FONTS from '../Constants/enums/Fonts';
+import UserPlanDetailScreen from '../screens/SubscriptionScreen/UserPlanDetail';
 
 const Tab = createBottomTabNavigator();
 interface RenderIconsProps {
@@ -33,6 +38,21 @@ const screenOptions = {
 };
 
 const BottomTabNavigator: React.FC = () => {
+  const dispatch = useDispatch();
+  const isFocused = useIsFocused();
+
+  const paymentData = useSelector(state => state.CreateSubscSlice);
+  const {isSubscPlanSuccess} = paymentData;
+
+  useEffect(() => {
+    const checkSubscriptionStatus = async () => {
+      let userid = await AsyncStorage.getItem('userId');
+      if (userid) {
+        dispatch(getSubscriptionPlan({userid: userid}));
+      }
+    };
+    checkSubscriptionStatus();
+  }, [dispatch, isFocused]);
   const RenderIcons = (tabName: string, focused: boolean) => {
     switch (tabName) {
       case 'Home':
@@ -51,7 +71,7 @@ const BottomTabNavigator: React.FC = () => {
       case 'Refer':
         return focused ? IMAGES.BOTTOM_TAB_ICON.ActiveRefer : IMAGES.BOTTOM_TAB_ICON.InactiveRefer;
 
-      case 'whatsapp':
+      case 'Whatsapp':
         return focused
           ? IMAGES.BOTTOM_TAB_ICON.ActiveWhatsapp
           : IMAGES.BOTTOM_TAB_ICON.InactiveWhatsapp;
@@ -83,7 +103,7 @@ const BottomTabNavigator: React.FC = () => {
             });
 
             if (!isFocused && !event.defaultPrevented) {
-              if (label === 'whatsapp') {
+              if (label === 'Whatsapp') {
                 const url = 'https://whatsapp.com/channel/0029VaKLeAKBA1euEWO1Pk18';
                 Linking.canOpenURL(url).then(supported => {
                   if (supported) {
@@ -120,13 +140,18 @@ const BottomTabNavigator: React.FC = () => {
     );
   };
 
+  const ActiveScreen =
+    isSubscPlanSuccess && isSubscPlanSuccess?.response?.active
+      ? UserPlanDetailScreen
+      : SubscriptionScreen;
+
   return (
     <Tab.Navigator tabBar={props => <MyTabBar {...props} />} screenOptions={screenOptions}>
       <Tab.Screen name="Home" component={HomeScreen} options={{title: 'Home'}} />
       <Tab.Screen name={TAB_BAR_NAME.STOCKS} component={StockView} options={{title: 'Stocks'}} />
       <Tab.Screen
         name={TAB_BAR_NAME.SUBSCRIPTION}
-        component={SubscriptionScreen}
+        component={ActiveScreen}
         options={{title: 'Subscription'}}
       />
       <Tab.Screen
@@ -137,7 +162,7 @@ const BottomTabNavigator: React.FC = () => {
       <Tab.Screen
         name={TAB_BAR_NAME.WHATSAPP_SCREEN}
         component={WhatsappScreen}
-        options={{title: 'whatsapp'}}
+        options={{title: 'Whatsapp'}}
       />
     </Tab.Navigator>
   );

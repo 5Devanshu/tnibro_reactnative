@@ -18,8 +18,8 @@ const styles = StyleSheet.create({
     color: COLORS.Black,
     fontSize: normalizeFont(24),
     fontWeight: 'bold',
-    marginTop: scaleHeight(5),
-    paddingTop: 30,
+    // marginTop: scaleHeight(5),
+    // paddingTop: 30,
   },
   Text_TryPrem: {
     marginTop: scaleHeight(28),
@@ -167,6 +167,11 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     borderRadius: scaleWidth(16),
     marginTop: scaleHeight(39),
+  },
+  graidentView1: {
+    alignSelf: 'center',
+    borderRadius: scaleWidth(16),
+    marginTop: scaleHeight(20),
   },
   gradientStyle: {
     paddingVertical: scaleHeight(20),

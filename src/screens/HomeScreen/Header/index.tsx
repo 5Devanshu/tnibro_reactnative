@@ -11,12 +11,11 @@ const SearchHeader = () => {
   return (
     <View style={styles.coverContainer}>
       <View style={styles.searchBar}>
-        <TouchableOpacity
-          style={styles.inRow}
-          activeOpacity={1}
-          onPress={onPress}>
+        <TouchableOpacity style={styles.inRow} activeOpacity={1} onPress={onPress}>
           <Image style={styles.imageStyle} source={IMAGES.BOTTOM_TAB_ICON.HomeSearch} />
-          <Text style={styles.searchText}>{'Search any stock, (E.g: AXIS BANK)...'}</Text>
+          <Text style={styles.searchText} allowFontScaling={false}>
+            {'Search any stock, (E.g: AXIS BANK)...'}
+          </Text>
         </TouchableOpacity>
       </View>
     </View>
@@ -39,7 +38,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     borderWidth: 1,
     borderColor: '#D6D6D6',
-    borderRadius: 41,
+    borderRadius: scaleWidth(41),
   },
   imageStyle: {
     height: scaleHeight(15),

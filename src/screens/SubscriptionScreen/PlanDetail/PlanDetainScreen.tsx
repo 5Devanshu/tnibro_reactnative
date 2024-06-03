@@ -165,43 +165,56 @@ const PlanDetailScreen: React.FC<SubscriptionScreenProps> = React.memo(({route})
     <MainContainer>
       <BackWithCenterIcons />
       <ScrollView showsVerticalScrollIndicator={false} style={styles.scrollviewDe}>
-        <Text style={styles.Header}>Buy stockyaari plan </Text>
+        <Text style={styles.Header} allowFontScaling={false}>
+          Buy stockyaari plan{' '}
+        </Text>
         <View style={[styles.Plan_1View]}>
           <View style={styles.monthView}>
-            <Text style={styles.Text_month}>
+            <Text style={styles.Text_month} allowFontScaling={false}>
               ₹{selectPlanDetail?.price}/{selectPlanDetail?.interval}
               {selectPlanDetail?.interval_unit}
             </Text>
           </View>
-          <Text style={styles.txt_Firstday}>{selectPlanDetail?.description}</Text>
+          <Text style={styles.txt_Firstday} allowFontScaling={false}>
+            {selectPlanDetail?.description}
+          </Text>
         </View>
-        <Text style={styles.yourPlan}>Your Plan</Text>
+        <Text style={styles.yourPlan} allowFontScaling={false}>
+          Your Plan
+        </Text>
         <SubscriptionPlanList data={RenderData} />
-        <Text style={styles.yourPlan}>Bill Details</Text>
+        <Text style={styles.yourPlan} allowFontScaling={false}>
+          Bill Details
+        </Text>
         <View style={styles.billDetailContainer}>
           <View style={styles.itemContainer}>
-            <Text style={styles.txtItemTotal}>Base Plan:</Text>
-            <Text style={styles.textAmount}>₹{selectPlanDetail?.price}</Text>
+            <Text style={styles.txtItemTotal} allowFontScaling={false}>
+              Base Plan:
+            </Text>
+            <Text style={styles.textAmount} allowFontScaling={false}>
+              ₹{selectPlanDetail?.price}
+            </Text>
           </View>
           <View style={styles.itemContainer}>
-            <Text style={styles.txtItemTotal}>Discount</Text>
-            <Text style={styles.textAmount}>
+            <Text style={styles.txtItemTotal} allowFontScaling={false}>
+              Discount
+            </Text>
+            <Text style={styles.textAmount} allowFontScaling={false}>
               {couponcode?.final_report?.discount ? '-₹' : ''}
               {couponcode?.final_report?.discount ? couponcode?.final_report?.discount : '..'}
             </Text>
           </View>
 
-          <Text ellipsizeMode="clip" numberOfLines={1} style={styles.dash}>
+          <Text ellipsizeMode="clip" numberOfLines={1} style={styles.dash} allowFontScaling={false}>
             - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
             - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
           </Text>
           <View style={styles.itemContainer}>
-            <Text style={styles.TextPay}>To pay</Text>
-            <Text style={styles.textAmount}>
+            <Text style={styles.TextPay} allowFontScaling={false}>
+              To pay
+            </Text>
+            <Text style={styles.textAmount} allowFontScaling={false}>
               ₹{NET_PAYABLE_AMOUNT}
-              {/* {couponcode?.final_report?.final_amount
-                ? couponcode?.final_report?.final_amount
-                : selectPlanDetail?.price} */}
             </Text>
           </View>
         </View>
@@ -216,7 +229,7 @@ const PlanDetailScreen: React.FC<SubscriptionScreenProps> = React.memo(({route})
             });
           }}>
           <Image source={IMAGES.couponIcon} style={styles.couponIcon} />
-          <Text style={styles.textApplyCoupon}>
+          <Text style={styles.textApplyCoupon} allowFontScaling={false}>
             {couponcode?.response?.coupon_code
               ? couponcode?.response?.coupon_code
               : 'Apply coupon code'}

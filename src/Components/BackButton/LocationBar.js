@@ -103,7 +103,7 @@ const LocationBar = ({
           <TouchableOpacity
             activeOpacity={1}
             onPress={() => {
-              Alert.alert('Under Development');
+              navigation(ROUTE_NAME.VIDEO_PLAYER_SCREEN);
             }}>
             <Image source={IMAGES.BOTTOM_TAB_ICON.YoutubeIcon} style={styles.YoutubeIcon} />
           </TouchableOpacity>

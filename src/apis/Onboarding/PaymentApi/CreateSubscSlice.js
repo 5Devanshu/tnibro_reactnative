@@ -48,6 +48,10 @@ const initialState = {
   isloading: false,
   iscoupon_validationSuccess: '',
   iscoupon_validationFail: '',
+  //payment history
+  ishistoryload: false,
+  ispayment_historySuccess: '',
+  ispayment_historyFail: '',
 };
 
 const CreateSubscSlice = createSlice({
@@ -303,6 +307,22 @@ const CreateSubscSlice = createSlice({
       state.getuserTopup = ''; ///new one
       state.isuser_topup_planFail = '';
     },
+    // user_payment_history?userid=
+    payment_history(state, _) {
+      state.ishistoryload = true;
+      state.ispayment_historySuccess = '';
+      state.ispayment_historyFail = '';
+    },
+    payment_historySuccess(state, action) {
+      state.ishistoryload = false;
+      state.ispayment_historySuccess = action?.payload;
+      state.ispayment_historyFail = '';
+    },
+    payment_historyFailure(state, action) {
+      state.ishistoryload = false;
+      state.ispayment_historySuccess = '';
+      state.ispayment_historyFail = action?.payload?.data;
+    },
   },
 });
 
@@ -349,6 +369,9 @@ export const {
   resetCoupon,
   resetSubscriptionState,
   resetTopup,
+  payment_history,
+  payment_historySuccess,
+  payment_historyFailure,
 } = CreateSubscSlice.actions;
 
 export default CreateSubscSlice.reducer;

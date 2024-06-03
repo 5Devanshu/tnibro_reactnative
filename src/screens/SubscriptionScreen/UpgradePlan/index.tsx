@@ -177,7 +177,7 @@ const UpGradePlanScreen: FC<UpGradePlanScreenProps> = () => {
         <Loader />
       ) : (
         <ScrollView showsVerticalScrollIndicator={false} style={styles.scrollviewDe}>
-          <Text style={styles.Header_Text}>It’s time to upgrade alert</Text>
+          <Text style={styles.Header_Text} allowFontScaling={false}>It’s time to upgrade alert</Text>
           <UpgradePlanList data={upgradePlandata} onSelectPlan={onSelectPlan} />
           {selectItem && (
             <LinearGradient colors={['#4BD874', '#2E8447']} style={styles.graidentView}>

@@ -42,8 +42,10 @@ const PaymentSuccessScreen: React.FC = props => {
         source={status ? IMAGES.paymentSuccess : IMAGES.paymentfail}
         style={styles.paymentstatueicon}
       />
-      <Text style={styles.paymentstatue}>{status ? `Thanks for Paying!` : 'Payment Failed!'}</Text>
-      <Text style={styles.paymentDesc}>
+      <Text style={styles.paymentstatue} allowFontScaling={false}>
+        {status ? `Thanks for Paying!` : 'Payment Failed!'}
+      </Text>
+      <Text style={styles.paymentDesc} allowFontScaling={false}>
         {status
           ? `Your payment has been successfully processed. We appreciate your business.`
           : `Sorry, We can't complete your purchase at this time`}
@@ -52,7 +54,9 @@ const PaymentSuccessScreen: React.FC = props => {
         onPress={() => {
           push('DrawerNavigation');
         }}>
-        <Text style={styles.txtDone}>Done</Text>
+        <Text style={styles.txtDone} allowFontScaling={false}>
+          Done
+        </Text>
       </TouchableOpacity>
     </View>
   );

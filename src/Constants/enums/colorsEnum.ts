@@ -35,4 +35,5 @@ export enum COLORS {
   LIGHT_BLACK = 'rgba(0, 0, 0, 0.58)',
   TAB_GREEN = '#0BDA51',
   TAB_INACTIVE = '#585858',
+  PrimaryBlack = '#494949',
 }

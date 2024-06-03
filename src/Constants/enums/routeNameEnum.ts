@@ -15,6 +15,8 @@ export enum ROUTE_NAME {
   WATCHLIST_SCREEN = 'CreateWatchListScreen',
   SEARCH_SCREEN = 'SearchScreen',
   ALL_GAINER_LIST = 'AllGainerList',
+  SUBSCRIPTION_HISTORY = 'SubscriptionHistory',
+  VIDEO_PLAYER_SCREEN = 'VideoPlayerScreen',
 }
 
 export enum navigationEmitType {}

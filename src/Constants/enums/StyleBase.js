@@ -1,6 +1,6 @@
-import { StyleSheet, Dimensions, Platform } from 'react-native';
-import { COLORS } from './colorsEnum';
-const { width, height } = Dimensions.get('window');
+import {StyleSheet, Dimensions, Platform} from 'react-native';
+import {COLORS} from './colorsEnum';
+const {width, height} = Dimensions.get('window');
 export const DeviceWidth = width;
 export const DeviceHeight = height;
 
@@ -54,5 +54,10 @@ export const styleBase = StyleSheet.create({
   },
   selfCenter: {
     alignSelf: 'center',
+  },
+  inrowspaceBetween: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
   },
 });

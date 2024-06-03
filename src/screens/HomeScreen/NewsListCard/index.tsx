@@ -1,7 +1,13 @@
 import React from 'react';
 import {View, Text, StyleSheet, Image, ScrollView, TouchableOpacity} from 'react-native';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
-import {COLORS, normalizeFont, scaleHeight, scaleWidth} from '../../../Constants/enums';
+import {
+  COLORS,
+  CONSTANT_TEXT,
+  normalizeFont,
+  scaleHeight,
+  scaleWidth,
+} from '../../../Constants/enums';
 
 interface NewsItem {
   id: number;
@@ -24,10 +30,11 @@ const NewsCard: React.FC = ({newsItem}) => {
         style={{
           position: 'absolute',
           bottom: 0,
-          marginHorizontal: 10,
-          marginBottom: 10,
+          marginHorizontal: scaleWidth(10),
+          marginBottom: scaleHeight(10),
         }}>
         <Text
+          allowFontScaling={false}
           style={{
             color: COLORS.PrimaryWhite,
             fontSize: normalizeFont(12),
@@ -36,7 +43,7 @@ const NewsCard: React.FC = ({newsItem}) => {
           numberOfLines={2}>
           {newsItem?.title}
         </Text>
-        {/* <Text
+        {/* <Text allowFontScaling={false}
           style={{
             color: COLORS.PrimaryWhite,
             fontSize: normalizeFont(8),
@@ -53,9 +60,13 @@ const NewsListCard: React.FC<NewsCardProps> = ({newsData}) => {
   return (
     <View style={styles.Container}>
       <View style={styles.inrow}>
-        <Text style={styles.headerText}>News</Text>
+        <Text style={styles.headerText} allowFontScaling={false}>
+          News
+        </Text>
         <TouchableOpacity>
-          <Text style={styles.txtSeeall}>See all</Text>
+          <Text style={styles.txtSeeall} allowFontScaling={false}>
+            {CONSTANT_TEXT.SEE_ALL}
+          </Text>
         </TouchableOpacity>
       </View>
       <View style={styles.docsScrollView}>

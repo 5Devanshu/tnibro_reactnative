@@ -77,7 +77,7 @@ const CouponScreen: FC<CouponScreenProps> = ({route}) => {
         <Loader />
       ) : (
         <ScrollView showsVerticalScrollIndicator={false} style={styles.scrollviewDe}>
-          <Text style={styles.Header_Text}>Apply Coupon</Text>
+          <Text style={styles.Header_Text} allowFontScaling={false}>Apply Coupon</Text>
           <View style={styles.container}>
             <TextInput
               style={styles.input}

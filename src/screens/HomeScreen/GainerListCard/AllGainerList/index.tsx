@@ -1,22 +1,25 @@
 import React, {memo, useEffect, useState} from 'react';
-import {View, Text, FlatList, StyleSheet, Platform, TextInput, Image} from 'react-native';
+import {
+  View,
+  Text,
+  FlatList,
+  StyleSheet,
+  Platform,
+  TextInput,
+  Image,
+  RefreshControl,
+} from 'react-native';
+import {useIsFocused} from '@react-navigation/native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import {COLORS, normalizeFont, styleBase} from '../../../../Constants/enums';
 import {Loader} from '../../../../Components/Loader';
 import MainContainer from '../../../../Components/MainContainer';
 import LocationBar from '../../../../Components/BackButton/LocationBar';
-import {
-  COLORS,
-  normalizeFont,
-  scaleHeight,
-  scaleWidth,
-  styleBase,
-} from '../../../../Constants/enums';
 import {market_trends} from '../../../../apis/Onboarding/HomeScreenApi/HomeScreenSlice';
 import {useDispatch, useSelector} from 'react-redux';
-import {useIsFocused} from '@react-navigation/native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import FONTS from '../../../../Constants/enums/Fonts';
 import GainerLooserTile from '../../../../Components/Tiles/GainerLooserTile';
 import IMAGES from '../../../../Constants/enums/ImagesEnum';
+import styles from './styles';
 
 interface MyComponentProps {
   route?: any;
@@ -32,6 +35,7 @@ const AllGainerList: React.FC<MyComponentProps> = ({route}) => {
   const [originalData, setOriginalData] = useState([]);
   const [marketData, setMarketData] = useState([]);
   const [searchQuery, setSearchQuery] = useState('');
+  const [isRefreshing, setRefreshing] = React.useState(false);
 
   const getScreenData = async () => {
     let userid = await AsyncStorage.getItem('userId');
@@ -43,23 +47,23 @@ const AllGainerList: React.FC<MyComponentProps> = ({route}) => {
     if (isFocused) {
       getScreenData();
     }
-  }, [isFocused]);
+  }, []);
+// }, [isFocused]);
+
 
   useEffect(() => {
     if (ismarket_trendsSuccess?.response) {
       setMarketData(ismarket_trendsSuccess?.response?.[0]?.data);
       setOriginalData(ismarket_trendsSuccess?.response?.[0]?.data);
+      setRefreshing(false);
     }
   }, [ismarket_trendsSuccess?.response]);
-  const ListHeader = () => {
-    return (
-      // <View style={styles.header}>
-      <Text style={styles.header} allowFontScaling={false}>
-        {ishowGainer === 'gain' ? 'Gainers' : 'Loser'}
-      </Text>
-      // </View>
-    );
-  };
+
+  const fetchAllData = React.useCallback(async () => {
+    let userid = await AsyncStorage.getItem('userId');
+    dispatch(market_trends({userid: userid, type: ishowGainer}));
+  }, []);
+
   useEffect(() => {
     if (searchQuery) {
       const filteredData = originalData.filter(item =>
@@ -70,6 +74,18 @@ const AllGainerList: React.FC<MyComponentProps> = ({route}) => {
       setMarketData(originalData);
     }
   }, [searchQuery, originalData]);
+  const onRefresh = React.useCallback(() => {
+    setRefreshing(true);
+    fetchAllData();
+  }, []);
+
+  const ListHeader = () => {
+    return (
+      <Text style={styles.header} allowFontScaling={false}>
+        {ishowGainer === 'gain' ? 'Gainers' : 'Losers'}
+      </Text>
+    );
+  };
   return (
     <MainContainer bgColor={COLORS.PrimaryWhite}>
       <View style={styles.Container}>
@@ -105,54 +121,19 @@ const AllGainerList: React.FC<MyComponentProps> = ({route}) => {
             renderItem={({item}) => <GainerLooserTile item={item} ishowGainer={ishowGainer} />}
             keyExtractor={(item, index) => index.toString()}
             ListHeaderComponent={ListHeader}
+            refreshControl={
+              <RefreshControl
+                refreshing={isRefreshing}
+                onRefresh={onRefresh}
+                tintColor={COLORS.blue}
+                progressViewOffset={50}
+              />
+            }
           />
         </View>
       )}
     </MainContainer>
   );
 };
-const styles = StyleSheet.create({
-  Container: {
-    marginTop: Platform.OS === 'android' ? scaleHeight(10) : 0,
-  },
-  header: {
-    marginTop: scaleHeight(2),
-    marginBottom: scaleHeight(20),
-    marginLeft: scaleWidth(25),
-    color: '#2C362C',
-    fontSize: normalizeFont(17),
-    fontFamily: FONTS.RobotoBold,
-  },
-  searchBox: {
-    backgroundColor: '#fff',
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginHorizontal: scaleWidth(25),
-    paddingHorizontal: scaleWidth(8),
-    marginTop: scaleHeight(20),
-    marginBottom: scaleHeight(20),
-    padding: Platform.OS === 'ios' ? scaleHeight(12) : scaleHeight(0),
-    borderWidth: 1,
-    borderColor: '#D6D6D6',
-    borderRadius: 30,
-    ...Platform.select({
-      ios: {},
-      android: {
-        height: scaleHeight(44),
-      },
-    }),
-  },
-  searchIcon: {
-    height: scaleHeight(15),
-    width: scaleWidth(15),
-    marginRight: 10,
-    tintColor: '#878787',
-  },
-  searchInput: {
-    flex: 1,
-    fontSize: normalizeFont(12),
-    color: '#878787',
-    fontWeight: '400',
-  },
-});
+
 export default memo(AllGainerList);

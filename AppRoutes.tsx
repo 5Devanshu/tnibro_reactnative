@@ -51,6 +51,9 @@ import CategoriesScreen from './src/screens/Categories';
 import NewsScreen from './src/screens/NewsScreen';
 import AllGainerList from './src/screens/HomeScreen/GainerListCard/AllGainerList';
 import Profile from './src/screens/Profile/Profile';
+import AllTrendingStockList from './src/screens/HomeScreen/TrendingStock/AllTrendingStockList';
+import SubscriptionHistory from './src/screens/SubscriptionScreen/SubscriptionHistory';
+import VideoPlayerScreen from './src/screens/HomeScreen/VideoPlayerScreen';
 
 const Stack = createNativeStackNavigator();
 
@@ -314,6 +317,21 @@ export default function Routes() {
         options={{headerShown: false}}
       />
       <Stack.Screen name={'Profile'} component={Profile} options={{headerShown: false}} />
+      <Stack.Screen
+        name={'AllTrendingStockList'}
+        component={AllTrendingStockList}
+        options={{headerShown: false}}
+      />
+      <Stack.Screen
+        name={ROUTE_NAME.SUBSCRIPTION_HISTORY}
+        component={SubscriptionHistory}
+        options={{headerShown: false}}
+      />
+      <Stack.Screen
+        name={ROUTE_NAME.VIDEO_PLAYER_SCREEN}
+        component={VideoPlayerScreen}
+        options={{headerShown: false}}
+      />
     </Stack.Navigator>
   );
 }

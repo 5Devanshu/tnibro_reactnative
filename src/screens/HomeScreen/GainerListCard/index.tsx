@@ -24,34 +24,43 @@ const GainerListCard: React.FC<MyComponentProps> = props => {
     const {item, index} = props;
     return (
       <View style={styles.cardContainer} key={index.toString()}>
-        <View style={styles.inrow}>
-          {/* <View style={styles.imageContainer}></View> */}
-          <Text style={styles.headerTxt} allowFontScaling={false}>
-            {item?.symbol}
-          </Text>
-          <Image
-            source={
-              ishowGainer === 'gain'
-                ? IMAGES.HOME_SCREEN_ICON.GAINER_GRAPH
-                : IMAGES.HOME_SCREEN_ICON.LOOSER_GRAPH
-            }
-            style={styles.graphIcon}
-          />
-        </View>
-        <View style={styles.inrow2}>
-          <Text style={styles.txtPrice} allowFontScaling={false}>
-            ₹{item?.close}
-          </Text>
-          <Text
-            style={[
-              styles.txtPercentage,
-              {color: ishowGainer === 'gain' ? COLORS.PrimaryGreen : COLORS.Binance_red},
-            ]}
-            allowFontScaling={false}>
-            {'   '}
-            {item?.valueChange}({item?.pChange})
-          </Text>
-        </View>
+        <TouchableOpacity
+          onPress={() => {
+            navigation('SearchDetailScreen', {
+              symbol: item?.symbol,
+              segment: item?.segment,
+            });
+          }}
+          activeOpacity={1}>
+          <View style={styles.inrow}>
+            {/* <View style={styles.imageContainer}></View> */}
+            <Text style={styles.headerTxt} allowFontScaling={false}>
+              {item?.symbol}
+            </Text>
+            <Image
+              source={
+                ishowGainer === 'gain'
+                  ? IMAGES.HOME_SCREEN_ICON.GAINER_GRAPH
+                  : IMAGES.HOME_SCREEN_ICON.LOOSER_GRAPH
+              }
+              style={styles.graphIcon}
+            />
+          </View>
+          <View style={styles.inrow2}>
+            <Text style={styles.txtPrice} allowFontScaling={false}>
+              ₹{item?.close}
+            </Text>
+            <Text
+              style={[
+                styles.txtPercentage,
+                {color: ishowGainer === 'gain' ? COLORS.PrimaryGreen : COLORS.Binance_red},
+              ]}
+              allowFontScaling={false}>
+              {'   '}
+              {item?.valueChange}({item?.pChange})
+            </Text>
+          </View>
+        </TouchableOpacity>
       </View>
     );
   };

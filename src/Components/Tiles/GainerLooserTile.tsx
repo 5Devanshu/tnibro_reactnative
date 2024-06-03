@@ -1,35 +1,45 @@
 import React from 'react';
-import {StyleSheet, Text, View} from 'react-native';
+import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import {normalizeFont, scaleHeight, scaleWidth, styleBase} from '../../Constants/enums';
 import FONTS from '../../Constants/enums/Fonts';
+import {navigation} from '../..//Navigation/NavigationService';
 
 const GainerLooserTile: React.FC = (props: any) => {
   const {item, ishowGainer} = props;
 
   return (
     <View style={styles.viewContainer}>
-      <View style={[styleBase.inRow, styleBase.spaceBetween]}>
-        <Text style={styles.Symbolname} allowFontScaling={false}>
-          {item.symbol}
-        </Text>
-        <Text style={styles.currentPrice} allowFontScaling={false}>
-          ₹{item.close}
-        </Text>
-      </View>
-      <View style={[styleBase.inRow, styleBase.spaceBetween]}>
-        <Text style={styles.companyname} allowFontScaling={false}>
-          {item?.company_name}
-        </Text>
-        <Text
-          style={[styles.valuePct, {color: ishowGainer === 'gain' ? '#339502' : '#FD3730'}]}
-          allowFontScaling={false}>
-          {item.valueChange}
-          {' '}
-          <Text style={{fontFamily: FONTS.RobotoBold}} allowFontScaling={false}>
-            ({item?.pChange})
+      <TouchableOpacity
+        onPress={() => {
+          navigation('SearchDetailScreen', {
+            symbol: item?.symbol,
+            segment: item?.segment,
+          });
+        }}
+        activeOpacity={1}>
+        <View style={[styleBase.inRow, styleBase.spaceBetween]}>
+          <Text style={styles.Symbolname} allowFontScaling={false}>
+            {item.symbol}
           </Text>
-        </Text>
-      </View>
+          <Text style={styles.currentPrice} allowFontScaling={false}>
+            ₹{item.close}
+          </Text>
+        </View>
+        <View style={[styleBase.inRow, styleBase.spaceBetween]}>
+          <Text style={styles.companyname} allowFontScaling={false}>
+            {item?.company_name}
+          </Text>
+          <Text
+            style={[styles.valuePct, {color: ishowGainer === 'gain' ? '#339502' : '#FD3730'}]}
+            allowFontScaling={false}>
+            {item.valueChange}
+            {' '}
+            <Text style={{fontFamily: FONTS.RobotoBold}} allowFontScaling={false}>
+              ({item?.pChange})
+            </Text>
+          </Text>
+        </View>
+      </TouchableOpacity>
     </View>
   );
 };

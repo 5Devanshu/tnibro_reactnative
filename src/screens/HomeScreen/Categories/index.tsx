@@ -20,7 +20,9 @@ const Category: React.FC<CategoryProps> = ({category, imageSource, screen}) => {
     <TouchableOpacity onPress={handlePress}>
       <View style={styles.categoryContainer}>
         <Image source={imageSource} style={styles.image} />
-        <Text style={styles.categoryText}>{category}</Text>
+        <Text style={styles.categoryText} allowFontScaling={false}>
+          {category}
+        </Text>
       </View>
     </TouchableOpacity>
   );
@@ -29,7 +31,9 @@ const Category: React.FC<CategoryProps> = ({category, imageSource, screen}) => {
 const Categories: React.FC = () => {
   return (
     <View style={styles.container}>
-      <Text style={styles.headerText}>Categories</Text>
+      <Text style={styles.headerText} allowFontScaling={false}>
+        Categories
+      </Text>
       <View style={styles.rows}>
         <Category
           category="Screener"

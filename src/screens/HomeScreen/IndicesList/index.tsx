@@ -16,7 +16,7 @@ const IndexCard: React.FC<IndexData> = props => {
   return (
     <View style={styles.cardContainer} key={index.toString()}>
       <View style={styles.inrow}>
-        <Text style={styles.indexName}>
+        <Text style={styles.indexName} allowFontScaling={false}>
           {item?.symbol}
           {'   '}
         </Text>

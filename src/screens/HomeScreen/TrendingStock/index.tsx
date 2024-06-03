@@ -9,6 +9,7 @@ import {
 } from '../../../Constants/enums';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
 import FONTS from '../../../Constants/enums/Fonts';
+import {navigation} from '../../../Navigation/NavigationService';
 
 interface IndexData {
   item: any;
@@ -21,30 +22,52 @@ const TrendingStockCard: React.FC<IndexData> = props => {
   const {item, index} = props;
   return (
     <View style={styles.cardContainer}>
-      <View style={{paddingHorizontal: scaleWidth(18)}}>
-        <Text style={styles.stockname}>{item?.symbol}</Text>
-        <Text
-          style={[
-            styles.closePrice,
-            {color: item?.pChange >= 0 ? COLORS.PrimaryGreen : COLORS.Binance_red},
-          ]}>
-          ₹{item?.close}
-          {' '}
-          <Text style={{fontSize: normalizeFont(10), fontFamily: FONTS.RobotoBlack}}>
-            ({item?.pChange}%)
+      <TouchableOpacity
+        onPress={() => {
+          navigation('SearchDetailScreen', {
+            symbol: item?.symbol,
+            segment: item?.segment,
+          });
+        }}
+        activeOpacity={1}>
+        <View style={{paddingHorizontal: scaleWidth(18)}}>
+          <Text style={styles.stockname} allowFontScaling={false}>
+            {item?.symbol}
           </Text>
-        </Text>
-        <Text style={styles.txtCMP}>Current Market Price</Text>
-      </View>
-      <View style={styles.straightline} />
-      <View style={styles.volumecontainer}>
-        <Text style={styles.Txtvolume}>Volume</Text>
-        <Text style={styles.volumeValue}>{item?.volumne}</Text>
-      </View>
-      <View style={styles.weekcontainer}>
-        <Text style={styles.Txtvolume}>52 Week High</Text>
-        <Text style={styles.volumeValue}>{'...'}</Text>
-      </View>
+          <Text
+            style={[
+              styles.closePrice,
+              {color: item?.pChange >= 0 ? COLORS.PrimaryGreen : COLORS.Binance_red},
+            ]}
+            allowFontScaling={false}>
+            ₹{item?.close}
+            {' '}
+            <Text
+              style={{fontSize: normalizeFont(10), fontFamily: FONTS.RobotoBlack}}
+              allowFontScaling={false}>
+              ({item?.pChange}%)
+            </Text>
+          </Text>
+          <Text style={styles.txtCMP} allowFontScaling={false}>
+            Current Market Price
+          </Text>
+        </View>
+        <View style={styles.straightline} />
+        <View style={styles.volumecontainer}>
+          <Text style={styles.Txtvolume} allowFontScaling={false}>
+            Volume
+          </Text>
+          <Text style={styles.volumeValue}>{item?.volumne}</Text>
+        </View>
+        <View style={styles.weekcontainer}>
+          <Text style={styles.Txtvolume} allowFontScaling={false}>
+            52 Week High
+          </Text>
+          <Text style={styles.volumeValue} allowFontScaling={false}>
+            {'...'}
+          </Text>
+        </View>
+      </TouchableOpacity>
     </View>
   );
 };
@@ -52,7 +75,7 @@ const TrendingStockCard: React.FC<IndexData> = props => {
 const TrendingStock: React.FC<MyComponentProps> = props => {
   const {topTrending} = props;
   const handlePress = () => {
-    // navigation(ROUTE_NAME.ALL_GAINER_LIST, {ishowGainer: ishowGainer});
+    navigation('AllTrendingStockList', {ishowGainer: 'trending'});
   };
   return (
     <View style={styles.container}>
@@ -112,7 +135,7 @@ const styles = StyleSheet.create({
     paddingVertical: scaleHeight(13),
     borderWidth: 1,
     borderColor: '#BEBEBE',
-    borderRadius: 6,
+    borderRadius: scaleWidth(6),
     width: scaleWidth(260),
   },
   straightline: {

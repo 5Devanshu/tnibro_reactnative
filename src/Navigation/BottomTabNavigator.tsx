@@ -52,7 +52,9 @@ const BottomTabNavigator: React.FC = () => {
       }
     };
     checkSubscriptionStatus();
-  }, [dispatch, isFocused]);
+  // }, [dispatch, isFocused]);
+}, [dispatch,]);
+
   const RenderIcons = (tabName: string, focused: boolean) => {
     switch (tabName) {
       case 'Home':

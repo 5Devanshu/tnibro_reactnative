@@ -2,7 +2,7 @@ import React, {FC, useEffect, useState} from 'react';
 import {View, Text, TouchableOpacity, ScrollView} from 'react-native';
 import styles from './styles';
 import MainContainer from '../../../Components/MainContainer';
-import {ROUTE_NAME, normalizeFont} from '../../../Constants/enums';
+import {ROUTE_NAME, normalizeFont, styleBase} from '../../../Constants/enums';
 import {navigation} from '../../../Navigation/NavigationService';
 import {Loader} from '../../../Components/Loader';
 import {
@@ -39,14 +39,14 @@ const UserPlanDetailScreen: FC<UserPlanDetailScreenProps> = () => {
   // const [topupList, setTopUpList] = useState(null); /// user topup plan
   const topupList = isuser_topup_planSuccess && isuser_topup_planSuccess?.response;
 
+  const GetSubsPlan = async () => {
+    let userid = await AsyncStorage.getItem('userId');
+    if (userid) {
+      dispatch(user_subscription({userid: userid}));
+      dispatch(user_topup_plan({userid: userid}));
+    }
+  };
   useEffect(() => {
-    const GetSubsPlan = async () => {
-      let userid = await AsyncStorage.getItem('userId');
-      if (userid) {
-        dispatch(user_subscription({userid: userid}));
-        dispatch(user_topup_plan({userid: userid}));
-      }
-    };
     if (isFocused) {
       GetSubsPlan();
     }
@@ -64,12 +64,6 @@ const UserPlanDetailScreen: FC<UserPlanDetailScreenProps> = () => {
   //   }
   // }, [isuser_topup_planSuccess?.response]);
 
-  // useEffect(() => {
-  //   if (topup_payment_verifySuccess) {
-  //     setTopUpList(isuser_topup_planSuccess?.resposne);
-  //   }
-  // }, [topup_payment_verifySuccess]);
-
   const onPressNext = () => {
     navigation(ROUTE_NAME.UPGRADE_PLAN_SCREEN);
   };
@@ -79,74 +73,72 @@ const UserPlanDetailScreen: FC<UserPlanDetailScreenProps> = () => {
   }, [isuser_subscriptionSuccess, isFocused]);
   return (
     <MainContainer>
-      {isLoadinguser_subs ? (
-        <Loader />
-      ) : (
-        <ScrollView showsVerticalScrollIndicator={false} style={styles.scrollviewDe}>
-          <Text allowFontScaling={false} style={styles.Header_Text}>
-            Your plan/alert
-          </Text>
-          <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
-            <View style={[styles.Plan_1View]}>
-              <View style={styles.monthView}>
-                <Text allowFontScaling={false} style={styles.Text_month}>
-                  ₹{userPlanDetail?.plan_id?.price}/{userPlanDetail?.plan_id?.interval}
-                  {userPlanDetail?.plan_id?.interval_unit}
-                </Text>
-              </View>
-              <Text allowFontScaling={false} style={styles.txt_Firstday}>
-                {userPlanDetail?.plan_id?.name}
+      <LinearGradient colors={['#DFFFE8', '#fff']} style={styles.graidentView1}>
+        {isLoadinguser_subs ? (
+          <Loader />
+        ) : (
+          <ScrollView showsVerticalScrollIndicator={false} style={styles.scrollviewDe}>
+            <View style={styleBase.inrowspaceBetween}>
+              <Text allowFontScaling={false} style={styles.Header_Text}>
+                Your plan/alert
               </Text>
-            </View>
-            <View style={[styles.Plan_1View]}>
-              <View style={styles.monthView}>
-                <Text allowFontScaling={false} style={styles.Text_month}>
-                  Alerts
-                </Text>
-              </View>
-              <Text allowFontScaling={false} style={styles.txt_Firstday}>
-                {userPlanDetail?.consumed_alerts}/{userPlanDetail?.total_alert}
-              </Text>
-            </View>
-          </View>
-          <Text allowFontScaling={false} style={styles.Text_TryPrem}>
-            Your Premium plan
-          </Text>
-          <SubscriptionPlanList data={planListItem} />
-          {getuserTopup && getuserTopup?.response.length > 0 ? (
-            <View>
               <Text
-                allowFontScaling={false}
-                style={{
-                  color: '#2B2B2B',
-                  fontSize: normalizeFont(18),
-                  fontWeight: '600',
-                  marginBottom: 22,
-                  marginTop: 5,
+                onPress={() => {
+                  navigation(ROUTE_NAME.SUBSCRIPTION_HISTORY);
                 }}>
-                Your Top up Plans
+                History
               </Text>
-              <UserTopUpList data={topupList} />
             </View>
-          ) : (
-            <></>
-          )}
-          <LinearGradient colors={['#4BD874', '#2E8447']} style={styles.graidentView}>
-            <TouchableOpacity style={styles.gradientStyle} onPress={onPressNext}>
-              <Text allowFontScaling={false} style={[styles.buttonText]}>
-                Upgrade Alert
-              </Text>
-            </TouchableOpacity>
-          </LinearGradient>
-          <Text allowFontScaling={false} style={styles.textDesc}>
-            Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum
-            has been the industry's standard dummy text ever since the 1500s, when anspecimen book.
-          </Text>
-          <Text allowFontScaling={false} style={styles.textTermsCon}>
-            Terms And Conditions / Privacy Policy
-          </Text>
-        </ScrollView>
-      )}
+            <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
+              <View style={[styles.Plan_1View]}>
+                <View style={styles.monthView}>
+                  <Text allowFontScaling={false} style={styles.Text_month}>
+                    ₹{userPlanDetail?.plan_id?.price}/{userPlanDetail?.plan_id?.interval}
+                    {userPlanDetail?.plan_id?.interval_unit}
+                  </Text>
+                </View>
+                <Text allowFontScaling={false} style={styles.txt_Firstday}>
+                  {userPlanDetail?.plan_id?.name}
+                </Text>
+              </View>
+              <View style={[styles.Plan_1View]}>
+                <View style={styles.monthView}>
+                  <Text allowFontScaling={false} style={styles.Text_month}>
+                    Alerts
+                  </Text>
+                </View>
+                <Text allowFontScaling={false} style={styles.txt_Firstday}>
+                  {userPlanDetail?.consumed_alerts}/{userPlanDetail?.total_alert}
+                </Text>
+              </View>
+            </View>
+            <Text allowFontScaling={false} style={styles.Text_TryPrem}>
+              Your Premium plan
+            </Text>
+            <SubscriptionPlanList data={planListItem} />
+            {getuserTopup && getuserTopup?.response.length > 0 ? (
+              <UserTopUpList data={topupList} />
+            ) : (
+              <></>
+            )}
+            <LinearGradient colors={['#4BD874', '#2E8447']} style={styles.graidentView}>
+              <TouchableOpacity style={styles.gradientStyle} onPress={onPressNext}>
+                <Text allowFontScaling={false} style={[styles.buttonText]}>
+                  Upgrade Plan
+                </Text>
+              </TouchableOpacity>
+            </LinearGradient>
+            <Text allowFontScaling={false} style={styles.textDesc}>
+              Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum
+              has been the industry's standard dummy text ever since the 1500s, when anspecimen
+              book.
+            </Text>
+            <Text allowFontScaling={false} style={styles.textTermsCon}>
+              Terms And Conditions / Privacy Policy
+            </Text>
+          </ScrollView>
+        )}
+      </LinearGradient>
     </MainContainer>
   );
 };

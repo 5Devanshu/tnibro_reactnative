@@ -35,6 +35,9 @@ const UserTopUpList: React.FC<UserTopUpListProps> = ({data}) => {
 
   return (
     <View style={{flex: 1}}>
+      <Text allowFontScaling={false} style={styles.HeadText}>
+        Your Top up Plans
+      </Text>
       <FlatList
         data={data}
         renderItem={({item}) => <RenderData item={item} />}
@@ -65,6 +68,13 @@ const styles = StyleSheet.create({
         shadowColor: 'red',
       },
     }),
+  },
+  HeadText: {
+    color: '#2B2B2B',
+    fontSize: normalizeFont(18),
+    fontWeight: '600',
+    marginBottom: 22,
+    marginTop: 5,
   },
   icondetail: {
     height: scaleHeight(13),

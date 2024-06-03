@@ -96,7 +96,7 @@ const AlertScreen = ({navigation}) => {
     setuserGuideModalVisible(false);
     setIsClick(false);
   };
-  
+
   // const onRefresh = useCallback(() => {
   //   ///onrefresh show the updated aler
   //   setRefreshing(true);
@@ -180,15 +180,17 @@ const AlertScreen = ({navigation}) => {
                 {item?.alert_active === true ? 'Alert Active' : 'Alert Trigerred'}
               </Text>
             </View>
-            <View style={{flexDirection: 'row'}}>
-              <TouchableOpacity
-                onPress={() => {
-                  handleEditAlert(item?.id, item?.price, item?.alert_type, item?.timeframe); ///working on this
-                }}>
-                <Text allowFontScaling={false} style={styles.Text_Edit}>
-                  EDIT
-                </Text>
-              </TouchableOpacity>
+            <View style={{flexDirection: 'row', marginRight: 10}}>
+              {item?.alert_active && (
+                <TouchableOpacity
+                  onPress={() => {
+                    handleEditAlert(item?.id, item?.price, item?.alert_type, item?.timeframe); ///working on this
+                  }}>
+                  <Text allowFontScaling={false} style={styles.Text_Edit}>
+                    EDIT
+                  </Text>
+                </TouchableOpacity>
+              )}
               <TouchableOpacity
                 onPress={() => {
                   handleDelete(item?.id);
@@ -257,12 +259,14 @@ const AlertScreen = ({navigation}) => {
               {item?.set_alert_time}
             </Text>
           </Text>
-          <Text allowFontScaling={false} style={styles.text_AlertSet}>
-            Alert Triggered On:
-            <Text allowFontScaling={false} style={styles.text_alertTime}>
-              {item?.triggered_alert_time}
+          {!item?.alert_active && (
+            <Text allowFontScaling={false} style={styles.text_AlertSet}>
+              Alert Triggered On:
+              <Text allowFontScaling={false} style={styles.text_alertTime}>
+                {item?.triggered_alert_time}
+              </Text>
             </Text>
-          </Text>
+          )}
         </View>
       </>
     );

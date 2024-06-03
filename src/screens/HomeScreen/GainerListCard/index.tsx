@@ -68,7 +68,7 @@ const GainerListCard: React.FC<MyComponentProps> = props => {
     <View style={styles.container}>
       <View style={styles.inrows}>
         <Text style={styles.headerText} allowFontScaling={false}>
-          {ishowGainer === 'gain' ? 'Gainers' : 'Looser'}
+          {ishowGainer === 'gain' ? 'Gainers' : 'Losers'}
         </Text>
         <TouchableOpacity onPress={handlePress}>
           <Text style={styles.txtSeeall} allowFontScaling={false}>

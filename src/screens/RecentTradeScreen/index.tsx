@@ -12,6 +12,7 @@ import {formatDate, formatTimeIn12Hour} from '../Dashboard/TableComponent/utils'
 import {COLORS} from '../../Constants/enums';
 import TradesEmpty from '../../Components/EmptyListView/TradesEmpty';
 import PriceAlertPopup from '../../Components/PriceAlertModal';
+import AlertPopupIntraday from './AlertPopupIntraday';
 
 interface Trace {
   id: number;
@@ -364,13 +365,14 @@ const RecentTradeScreen: React.FC = ({route}) => {
         </View>
       )}
       {showPriceDialog ? ( // open modal when we click on bell icon
-        <PriceAlertPopup
+        <AlertPopupIntraday
           isVisible={showPriceDialog} //// show modal
           onCancel={onCancelAlert}
           symbol={activeSymbol} //send symbol
           defaultPrice={activePrice} //send cmp current market price
           defaultData={defaultData}
           symbolId={symbolId} // send symbol id
+          trade_timeframe={trade_timeframe}
         />
       ) : null}
     </MainContainer>

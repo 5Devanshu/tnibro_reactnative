@@ -7,6 +7,7 @@ const initialState = {
   isLoadingPlan: false,
   isSubscPlanSuccess: '',
   isSubscPlanFail: '',
+  isSubscribed: false, // New state to track subscription status
   isLoadingPaymentOrder: false,
   ispaymentOrderSuccess: '',
   ispaymentOrderFail: '',
@@ -52,6 +53,10 @@ const initialState = {
   ishistoryload: false,
   ispayment_historySuccess: '',
   ispayment_historyFail: '',
+  // ALERT TOPUP
+  istopupload: false,
+  isactive_topupSuccess: '',
+  isactive_topupFail: '',
 };
 
 const CreateSubscSlice = createSlice({
@@ -85,11 +90,16 @@ const CreateSubscSlice = createSlice({
       state.isLoadingPlan = false;
       state.isSubscPlanSuccess = action?.payload;
       state.isSubscPlanFail = '';
+      state.isSubscribed = action?.payload?.response?.active; // Set subscription status to false on failure
     },
     getSubscriptionPlanFailure(state, action) {
       state.isLoadingPlan = false;
       state.isSubscPlanSuccess = '';
       state.isSubscPlanFail = action?.payload?.data;
+      state.isSubscribed = false; // Set subscription status to false on failure
+    },
+    resetSubscriptionStatus(state) {
+      state.isSubscribed = false; // Add a way to reset the subscription status if needed
     },
     //payment_order
     PaymentOrder(state, action) {
@@ -323,6 +333,22 @@ const CreateSubscSlice = createSlice({
       state.ispayment_historySuccess = '';
       state.ispayment_historyFail = action?.payload?.data;
     },
+    // active_topup
+    active_topup(state, _) {
+      state.istopupload = true;
+      state.isactive_topupSuccess = '';
+      state.isactive_topupFail = '';
+    },
+    active_topupSuccess(state, action) {
+      state.istopupload = false;
+      state.isactive_topupSuccess = action?.payload;
+      state.isactive_topupFail = '';
+    },
+    active_topupFailure(state, action) {
+      state.istopupload = false;
+      state.isactive_topupSuccess = '';
+      state.isactive_topupFail = action?.payload?.data;
+    },
   },
 });
 
@@ -372,6 +398,9 @@ export const {
   payment_history,
   payment_historySuccess,
   payment_historyFailure,
+  active_topup,
+  active_topupSuccess,
+  active_topupFailure,
 } = CreateSubscSlice.actions;
 
 export default CreateSubscSlice.reducer;

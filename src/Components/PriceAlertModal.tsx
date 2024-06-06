@@ -253,6 +253,9 @@ const PriceAlert = (props: any) => {
   const authenticationData = useSelector((state: any) => state.authentication);
   const {isAlertLoading, isSetAlertSuccess, isSetAlertError, isEditAlertSuccess} =
     authenticationData;
+  const paymentData = useSelector(state => state.CreateSubscSlice);
+  const {isactive_topupSuccess} = paymentData;
+
   const [deviceDetail, setDeviceDetail] = useState({
     getUniqueId: '',
     getDeviceName: '',
@@ -296,6 +299,7 @@ const PriceAlert = (props: any) => {
         alert_type: values?.alert_type?.value2,
         timeframe: values?.time_frame || '1-d',
         set_alert_time: currentDateTime,
+        user_topup_id: isactive_topupSuccess?.response?.active_topup_id,
       };
       if (defaultData) {
         dispatch(editAlert({id: defaultData?.id, reqParams}));

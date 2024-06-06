@@ -98,6 +98,7 @@ const styles = StyleSheet.create({
     fontSize: normalizeFont(12),
     fontWeight: '300',
     lineHeight: scaleHeight(17),
+    textAlign:'center'
   },
   lineaGradient: {
     alignSelf: 'center',

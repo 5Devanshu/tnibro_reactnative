@@ -60,4 +60,9 @@ export const styleBase = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
   },
+  ActivityIndicator: {
+    // alignSelf: 'center',
+    justifyContent: 'center',
+    flex: 1,
+  },
 });

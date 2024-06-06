@@ -21,7 +21,9 @@ import {
   scaleHeight,
   scaleWidth,
 } from '../../Constants/enums';
-import {navigation} from '../../Navigation/NavigationService';
+import {goBack, navigation} from '../../Navigation/NavigationService';
+import TitleWithBackBtnHeader from '../../Components/BackButton/TitleWithBackBtnHeader';
+import {Loader} from '../../Components/Loader';
 
 interface NewsItem {
   title: string;
@@ -82,28 +84,32 @@ const NewsScreen: React.FC = () => {
 
   return (
     <MainContainer>
-      <BackWithCenterIcons />
+      <TitleWithBackBtnHeader centerTitle="News" onPressBackArrow={() => goBack()} />
       {/* <View style={{flex: 1}}> */}
-      <VirtualizedList
-        data={newsData}
-        renderItem={renderNewsItem}
-        keyExtractor={(item, index) => index.toString()}
-        getItemCount={getItemCount}
-        getItem={getItem}
-        initialNumToRender={5} // Adjust this value as needed
-        windowSize={5} // Adjust this value as needed
-        onViewableItemsChanged={({viewableItems}) => {
-          if (viewableItems && viewableItems.length > 0) {
-            setCurrentIndex(viewableItems[0].index || 0);
+      {isLoading ? (
+        <Loader />
+      ) : (
+        <VirtualizedList
+          data={newsData}
+          renderItem={renderNewsItem}
+          keyExtractor={(item, index) => index.toString()}
+          getItemCount={getItemCount}
+          getItem={getItem}
+          initialNumToRender={5} // Adjust this value as needed
+          windowSize={5} // Adjust this value as needed
+          onViewableItemsChanged={({viewableItems}) => {
+            if (viewableItems && viewableItems.length > 0) {
+              setCurrentIndex(viewableItems[0].index || 0);
+            }
+          }}
+          viewabilityConfig={{itemVisiblePercentThreshold: 50}}
+          ListEmptyComponent={
+            <View style={styles.loadingContainer}>
+              <ActivityIndicator size={CONSTANT_TEXT.LARGE} color="blue" />
+            </View>
           }
-        }}
-        viewabilityConfig={{itemVisiblePercentThreshold: 50}}
-        ListEmptyComponent={
-          <View style={styles.loadingContainer}>
-            <ActivityIndicator size={CONSTANT_TEXT.LARGE} color="blue" />
-          </View>
-        }
-      />
+        />
+      )}
       {/* </View> */}
       <View style={styles.pageIndicatorContainer}>
         <Text style={styles.pageIndicatorText}>{`${currentIndex + 1}/${newsData.length}`}</Text>

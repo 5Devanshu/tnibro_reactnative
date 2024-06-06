@@ -1,6 +1,6 @@
 import React, {useEffect} from 'react';
 import {ActivityIndicator, Text, View} from 'react-native';
-import {scaleHeight, scaleWidth} from '../../Constants/enums';
+import {scaleHeight, scaleWidth, styleBase} from '../../Constants/enums';
 import {styles} from './styles';
 import moment from 'moment';
 import {useIsFocused} from '@react-navigation/native';
@@ -13,6 +13,7 @@ import {getNewListing} from '../../apis/Onboarding/NewListingApi/NewListingSlice
 import {postSearchDetail} from '../../apis/Onboarding/SearchSlice';
 import UserGuideModal from '../../Components/Modal/UserGuideModal';
 import {getTinymce} from '../../apis/Onboarding/TinymceApi/TinymceSlice';
+import {Loader} from '../../Components/Loader';
 
 const NewListingScreen: React.FC = ({navigation}) => {
   const dispatch = useDispatch();
@@ -98,9 +99,7 @@ const NewListingScreen: React.FC = ({navigation}) => {
         <NewListingHeader onPressBackArrow={onPressBack} />
         <View style={{flex: 1, marginBottom: scaleHeight(10)}}>
           {isLoading ? (
-            <View style={styles.ActivityIndicator}>
-              <ActivityIndicator size="large" color={'blue'} />
-            </View>
+            <Loader />
           ) : (
             <NewListingList newlistingList={listingData} onSelectStock={onSelectStock} /> //flatlist
           )}

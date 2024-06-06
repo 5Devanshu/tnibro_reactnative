@@ -1,19 +1,41 @@
 import React, {memo} from 'react';
-import {View, Text, TouchableOpacity, Image, ImageSourcePropType} from 'react-native';
+import {View, Text, TouchableOpacity, Image, ImageSourcePropType, Alert} from 'react-native';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
 import styles from './styles';
-import {navigation} from '../../../Navigation/NavigationService';
+import {navigation, push} from '../../../Navigation/NavigationService';
 import {ROUTE_NAME, TAB_BAR_NAME} from '../../../Constants/enums';
+import {useSelector} from 'react-redux';
 
 interface CategoryProps {
   category: string;
   imageSource: ImageSourcePropType;
   screen: string;
+  requiresSubscription?: boolean;
 }
 
-const Category: React.FC<CategoryProps> = ({category, imageSource, screen}) => {
+const Category: React.FC<CategoryProps> = ({
+  category,
+  imageSource,
+  screen,
+  requiresSubscription,
+}) => {
+  const isSubscribed = useSelector(state => state.CreateSubscSlice.isSubscribed);
+
   const handlePress = () => {
-    navigation(screen);
+    if (requiresSubscription && !isSubscribed) {
+      Alert.alert('Subscription Required', 'Please subscribe for this feature', [
+        {
+          text: 'Cancel',
+          style: 'cancel',
+        },
+        {
+          text: 'Yes',
+          onPress: () => navigation(TAB_BAR_NAME.SUBSCRIPTION), // Replace ROUTE_NAME.SUBSCRIPTION_SCREEN with your subscription screen route name
+        },
+      ]);
+    } else {
+      navigation(screen);
+    }
   };
 
   return (
@@ -71,6 +93,7 @@ const Categories: React.FC = () => {
           category="New Listing"
           imageSource={IMAGES.HOME_SCREEN_ICON.NEW_LISTING_ICON}
           screen={ROUTE_NAME.NEW_LISTING}
+          requiresSubscription={true}
         />
         <Category
           category="News"

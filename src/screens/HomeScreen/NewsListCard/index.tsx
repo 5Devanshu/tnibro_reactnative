@@ -4,10 +4,12 @@ import IMAGES from '../../../Constants/enums/ImagesEnum';
 import {
   COLORS,
   CONSTANT_TEXT,
+  ROUTE_NAME,
   normalizeFont,
   scaleHeight,
   scaleWidth,
 } from '../../../Constants/enums';
+import {navigation} from '../../../Navigation/NavigationService';
 
 interface NewsItem {
   id: number;
@@ -18,41 +20,29 @@ interface NewsItem {
 interface NewsCardProps {
   newsData: NewsItem[];
 }
+interface IndexData {
+  newsItem: any;
+  index: number;
+}
 
-const NewsCard: React.FC = ({newsItem}) => {
+const NewsCard: React.FC<IndexData> = ({newsItem, index}) => {
   return (
     <View key={newsItem?.id} style={styles.cardContainer}>
-      <Image source={{uri: newsItem?.image_url}} style={styles.image} resizeMode="cover" />
-      <View style={{position: 'absolute'}}>
-        <Image source={IMAGES.HOME_SCREEN_ICON.NEWS_SHADOW} style={styles.image} />
-      </View>
-      <View
-        style={{
-          position: 'absolute',
-          bottom: 0,
-          marginHorizontal: scaleWidth(10),
-          marginBottom: scaleHeight(10),
+      <TouchableOpacity
+        activeOpacity={1}
+        onPress={() => {
+          navigation(ROUTE_NAME.NEWS_SCREEN);
         }}>
-        <Text
-          allowFontScaling={false}
-          style={{
-            color: COLORS.PrimaryWhite,
-            fontSize: normalizeFont(12),
-            fontWeight: '700',
-          }}
-          numberOfLines={2}>
-          {newsItem?.title}
-        </Text>
-        {/* <Text allowFontScaling={false}
-          style={{
-            color: COLORS.PrimaryWhite,
-            fontSize: normalizeFont(8),
-            fontWeight: '600',
-            marginTop:5
-          }}>
-          Sunday, 9 May 2021
-        </Text> */}
-      </View>
+        <Image source={{uri: newsItem?.image_url}} style={styles.image} resizeMode="cover" />
+        <View style={{position: 'absolute'}}>
+          <Image source={IMAGES.HOME_SCREEN_ICON.NEWS_SHADOW} style={styles.image} />
+        </View>
+        <View style={styles.txtcontainer}>
+          <Text allowFontScaling={false} style={styles.newsTxt} numberOfLines={2}>
+            {newsItem?.title}
+          </Text>
+        </View>
+      </TouchableOpacity>
     </View>
   );
 };
@@ -63,7 +53,10 @@ const NewsListCard: React.FC<NewsCardProps> = ({newsData}) => {
         <Text style={styles.headerText} allowFontScaling={false}>
           News
         </Text>
-        <TouchableOpacity>
+        <TouchableOpacity
+          onPress={() => {
+            navigation(ROUTE_NAME.NEWS_SCREEN);
+          }}>
           <Text style={styles.txtSeeall} allowFontScaling={false}>
             {CONSTANT_TEXT.SEE_ALL}
           </Text>
@@ -71,7 +64,10 @@ const NewsListCard: React.FC<NewsCardProps> = ({newsData}) => {
       </View>
       <View style={styles.docsScrollView}>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.scrollView}>
-          {newsData && newsData.map(newsItem => <NewsCard newsItem={newsItem} />)}
+          {newsData &&
+            newsData.map((newsItem: any, index: number) => (
+              <NewsCard key={index.toString()} newsItem={newsItem} index={index} />
+            ))}
         </ScrollView>
       </View>
     </View>
@@ -120,6 +116,17 @@ const styles = StyleSheet.create({
     height: scaleWidth(180),
     width: scaleWidth(180),
     borderRadius: scaleWidth(16),
+  },
+  txtcontainer: {
+    position: 'absolute',
+    bottom: 0,
+    marginHorizontal: scaleWidth(10),
+    marginBottom: scaleHeight(10),
+  },
+  newsTxt: {
+    color: COLORS.PrimaryWhite,
+    fontSize: normalizeFont(12),
+    fontWeight: '700',
   },
 });
 

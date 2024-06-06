@@ -10,6 +10,9 @@ import {
   market_trends,
   market_trends_Success,
   market_trends_Failure,
+  advertisement_videos,
+  advertisement_videos_Success,
+  advertisement_videos_Failure,
 } from './HomeScreenSlice';
 import {ToastHandler} from '../../../utils/utils';
 
@@ -43,11 +46,23 @@ function* market_trendsApi(action) {
     yield put(market_trends_Failure(error?.response));
   }
 }
+function* advertisement_videosApi(action) {
+  try {
+    const response = yield call(() =>
+      getRequestAuth(`advertisement/videos`, action.payload),
+    );
+    yield put(advertisement_videos_Success(response?.data));
+  } catch (error) {
+    ToastHandler(false, error?.response?.data?.response);
+    yield put(advertisement_videos_Failure(error?.response));
+  }
+}
 
 export default function* HomeScreenSaga() {
   yield all([
     takeLatest(getHomeScreen, getHomeScreenApi),
     takeLatest(home_stock_screen, home_stock_screenApi),
     takeLatest(market_trends, market_trendsApi),
+    takeLatest(advertisement_videos,advertisement_videosApi),
   ]);
 }

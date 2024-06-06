@@ -9,6 +9,9 @@ const initialState = {
   isLoad: false,
   ismarket_trendsSuccess: '',
   ismarket_trendsError: '',
+  isVideoLoad: false,
+  isVideoSuccess: '',
+  isVideoError: '',
 };
 
 const HomeScreenSlice = createSlice({
@@ -61,6 +64,22 @@ const HomeScreenSlice = createSlice({
       state.ismarket_trendsSuccess = '';
       state.ismarket_trendsError = action.payload.data;
     },
+    /// advertisement/videos
+    advertisement_videos(state, action) {
+      state.isVideoLoad = true;
+      state.isVideoSuccess = '';
+      state.isVideoError = '';
+    },
+    advertisement_videos_Success(state, action) {
+      state.isVideoLoad = false;
+      state.isVideoSuccess = action?.payload;
+      state.isVideoError = '';
+    },
+    advertisement_videos_Failure(state, action) {
+      state.isVideoLoad = false;
+      state.isVideoSuccess = '';
+      state.isVideoError = action.payload.data;
+    },
   },
 });
 
@@ -74,6 +93,10 @@ export const {
   market_trends,
   market_trends_Success,
   market_trends_Failure,
+  advertisement_videos,
+  advertisement_videos_Success,
+  advertisement_videos_Failure,
+  
 } = HomeScreenSlice.actions;
 
 export default HomeScreenSlice.reducer;

@@ -13,6 +13,8 @@ import {COLORS} from '../../Constants/enums';
 import TradesEmpty from '../../Components/EmptyListView/TradesEmpty';
 import PriceAlertPopup from '../../Components/PriceAlertModal';
 import AlertPopupIntraday from './AlertPopupIntraday';
+import {active_topup} from '../../apis/Onboarding/PaymentApi/CreateSubscSlice';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 interface Trace {
   id: number;
@@ -58,6 +60,11 @@ const RecentTradeScreen: React.FC = ({route}) => {
       }),
     );
   };
+  useEffect(() => {
+    AsyncStorage.getItem('userId').then(userid => {
+      dispatch(active_topup({userid: userid}));
+    });
+  }, []);
   useEffect(() => {
     if (isFocused) {
       gettotaltradeData();

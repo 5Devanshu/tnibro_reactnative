@@ -21,7 +21,7 @@ interface MyComponentProps {
 const TrendingStockCard: React.FC<IndexData> = props => {
   const {item, index} = props;
   return (
-    <View style={styles.cardContainer}>
+    <View style={styles.cardContainer} key={index.toString()}>
       <TouchableOpacity
         onPress={() => {
           navigation('SearchDetailScreen', {
@@ -93,7 +93,7 @@ const TrendingStock: React.FC<MyComponentProps> = props => {
         <ScrollView horizontal style={styles.scrollView} showsHorizontalScrollIndicator={false}>
           {topTrending &&
             topTrending.map((item: any, index: number) => (
-              <TrendingStockCard item={item} index={index} />
+              <TrendingStockCard item={item} index={index} key={index.toString()} />
             ))}
         </ScrollView>
       </View>

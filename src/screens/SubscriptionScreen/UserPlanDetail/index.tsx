@@ -108,7 +108,8 @@ const UserPlanDetailScreen: FC<UserPlanDetailScreenProps> = () => {
                   </Text>
                 </View>
                 <Text allowFontScaling={false} style={styles.txt_Firstday}>
-                  {userPlanDetail?.consumed_alerts}/{userPlanDetail?.total_alert}
+                  {userPlanDetail?.subscription_consume_alert}/
+                  {userPlanDetail?.subscription_alerts_left}
                 </Text>
               </View>
             </View>

@@ -1,17 +1,19 @@
-import React from 'react';
-import {View, Text, Image, StyleSheet} from 'react-native';
+import React, {useState} from 'react';
+import {View, Text, Image, StyleSheet, TouchableOpacity} from 'react-native';
 import YouTube from 'react-native-youtube-iframe';
+import {COLORS, normalizeFont, styleBase} from '../../../../Constants/enums';
 
 interface VideoProps {
   video: {
     sequence: string;
-    thumbnail: string;
+    thumbnail_url: string;
     title: string;
     video_link: string;
   };
 }
 
 const VideoComponent: React.FC<VideoProps> = ({video}) => {
+  const [isExpanded, setIsExpanded] = useState(false);
   const extractVideoId = (url: string): string | null => {
     const regExp =
       /^.*(youtu.be\/|v\/|\/u\/\w\/|embed\/|watch\?v=|\&v=|\?v=|\&v=|v=|youtu.be\/|\/shorts\/)([^#\&\?]*).*/;
@@ -24,16 +26,35 @@ const VideoComponent: React.FC<VideoProps> = ({video}) => {
   }
   return (
     <View style={styles.container}>
-      <Image source={{uri: video?.thumbnail}} style={styles.thumbnail} />
-      <Text style={styles.title}>{video.title}</Text>
-      <YouTube
-        videoId={videoId}
-        height={200}
-        play={false}
-        onReady={() => console.log('ready---')}
-        onChangeState={e => console.log('onchange', e)}
-        onError={e => console.log('error', e)}
-      />
+      {/* <Image source={{uri: video?.thumbnail}} style={styles.thumbnail} /> */}
+      <TouchableOpacity onPress={() => setIsExpanded(!isExpanded)}>
+        <View style={styleBase.inrowspaceBetween}>
+          {!isExpanded && (
+            <View
+              style={{
+                backgroundColor: 'gray',
+                height: 67,
+                width: 112,
+                borderWidth: 1,
+                borderColor: COLORS.borderGray,
+                borderRadius: 10,
+              }}>
+              <Image source={{uri: video?.thumbnail_url}} style={styles.thumbnail} />
+            </View>
+          )}
+          <Text style={styles.title}numberOfLines={3}>{video?.title}</Text>
+        </View>
+      </TouchableOpacity>
+      {isExpanded && (
+        <YouTube
+          videoId={videoId}
+          height={200}
+          play={false}
+          onReady={() => console.log('ready---')}
+          onChangeState={e => console.log('onchange', e)}
+          onError={e => console.log('error', e)}
+        />
+      )}
     </View>
   );
 };
@@ -42,22 +63,27 @@ const styles = StyleSheet.create({
   container: {
     marginBottom: 25,
     padding: 10,
-    backgroundColor: '#fff',
+    // backgroundColor: '#fff',
     borderRadius: 10,
     shadowColor: '#000',
     shadowOpacity: 0.1,
     shadowRadius: 10,
     elevation: 5,
+    borderWidth: 1,
+    borderColor: '#777777',
   },
   thumbnail: {
-    width: '100%',
-    height: 200,
     borderRadius: 10,
+    height: 67,
+    width: 112,
   },
   title: {
-    fontSize: 16,
+    fontSize: normalizeFont(12),
     fontWeight: 'bold',
     marginVertical: 10,
+    color: '#2C362C',
+    flex: 1,
+    marginLeft: 5,
   },
 });
 

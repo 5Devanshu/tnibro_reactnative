@@ -41,6 +41,8 @@ import BackgroundFetch from 'react-native-background-fetch';
 import {getTinymce} from '../../apis/Onboarding/TinymceApi/TinymceSlice';
 import {StoreDataLocally, getDataFomLocalStore} from '../../Helper/DataStorage';
 import MainContainer from '../../Components/MainContainer';
+import {active_topup} from '../../apis/Onboarding/PaymentApi/CreateSubscSlice';
+
 interface SelectedDataProps {
   segment?: string;
   recommend_type?: string;
@@ -328,6 +330,7 @@ const Dashboard: React.FC<any> = (props: any) => {
         sector: selectData.sector,
       };
       dispatch(getDashboardTabData(payload)); //comment this
+      dispatch(active_topup({userid: userid}));
     });
     updateFcmToken();
   }, []);
@@ -640,6 +643,7 @@ const Dashboard: React.FC<any> = (props: any) => {
           {isloader ? (
             <View style={styles.loaderContainer}>
               <ActivityIndicator size={CONSTANT_TEXT.LARGE} color="blue" />
+              <Text style={{color: 'blue', marginTop: 10}}>Refreshing Data</Text>
             </View>
           ) : TabDataErrorMsg ? (
             <View style={styles.loaderContainer}>

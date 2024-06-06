@@ -1,6 +1,15 @@
-import React from 'react';
-import {View, ScrollView, StyleSheet} from 'react-native';
+import React, {useEffect, useState} from 'react';
+import {View, ScrollView, StyleSheet, ActivityIndicator} from 'react-native';
 import VideoComponent from './VideoComponent';
+import {useDispatch, useSelector} from 'react-redux';
+import {Loader} from '../../../Components/Loader';
+import {useIsFocused} from '@react-navigation/native';
+import {goBack} from '../../../Navigation/NavigationService';
+import MainContainer from '../../../Components/MainContainer';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import {COLORS, scaleWidth, styleBase} from '../../../Constants/enums';
+import TitleWithBackBtnHeader from '../../../Components/BackButton/TitleWithBackBtnHeader';
+import {advertisement_videos} from '../../../apis/Onboarding/HomeScreenApi/HomeScreenSlice';
 
 interface VideoData {
   sequence: string;
@@ -9,54 +18,46 @@ interface VideoData {
   video_link: string;
 }
 
-const videoData: VideoData[] = [
-  {
-    sequence: '1',
-    thumbnail:
-      'https://stockyaari.s3.ap-south-1.amazonaws.com/LearningYTVideos/giNotsbC_d8fa4efe-0b5e-46ee-9f03-1222878c8119.jpg',
-    title:
-      'Stockyaari - No. 1 App For Max Profits In Trading | Easy Stock Selection | Technical Analysis',
-    video_link: 'https://www.youtube.com/watch?v=1-b_w-JZuU8',
-  },
-  {
-    sequence: '2',
-    thumbnail:
-      'https://stockyaari.s3.ap-south-1.amazonaws.com/LearningYTVideos/giNotsbC_d8fa4efe-0b5e-46ee-9f03-1222878c8119.jpg',
-    title: 'Second Video Title',
-    video_link: 'https://youtu.be/fNV0Ch-QEZs?si=pIIuJdfZGLePbJXE',
-  },
-  {
-    sequence: '3',
-    thumbnail:
-      'https://stockyaari.s3.ap-south-1.amazonaws.com/LearningYTVideos/giNotsbC_d8fa4efe-0b5e-46ee-9f03-1222878c8119.jpg',
-    title: 'Third Video Title',
-    video_link: 'https://youtu.be/1m3-rgUWisU?si=nDaaKmr8UrODbQg5',
-  },
-  {
-    sequence: '4',
-    thumbnail:
-      'https://stockyaari.s3.ap-south-1.amazonaws.com/LearningYTVideos/giNotsbC_d8fa4efe-0b5e-46ee-9f03-1222878c8119.jpg',
-    title: 'Fourth Video Title',
-    video_link: 'https://youtu.be/sQzcEbxSdxU?si=SteKQebRD69KWw5z',
-  },
-  {
-    sequence: '5',
-    thumbnail:
-      'https://stockyaari.s3.ap-south-1.amazonaws.com/LearningYTVideos/giNotsbC_d8fa4efe-0b5e-46ee-9f03-1222878c8119.jpg',
-    title: 'Fifth Video Title',
-    video_link: 'https://www.youtube.com/watch?v=1-b_w-JZuU8',
-  },
-];
-
 const VideoPlayerScreen: React.FC = () => {
+  const dispatch = useDispatch();
+  const isFocused = useIsFocused();
+
+  const VideoScreeneData = useSelector((state: any) => state.HomeScreenSlice);
+  const {isVideoLoad, isVideoSuccess, isVideoError} = VideoScreeneData;
+
+  const [isVideodata, setVideoData] = useState([]);
+
+  const getVideoScreenData = async () => {
+    let userid = await AsyncStorage.getItem('userId');
+    if (userid) {
+      dispatch(advertisement_videos({userid: userid}));
+    }
+  };
+  React.useEffect(() => {
+    getVideoScreenData();
+  }, []);
+
+  useEffect(() => {
+    if (isVideoSuccess?.response) {
+      setVideoData(isVideoSuccess?.response);
+    }
+  }, [isVideoSuccess?.response]);
+
   return (
-    <ScrollView style={styles.scrollView}>
-      <View style={styles.container}>
-        {videoData.map((video, index) => (
-          <VideoComponent key={index} video={video} />
-        ))}
-      </View>
-    </ScrollView>
+    <MainContainer bgColor={COLORS.PrimaryWhite}>
+      <TitleWithBackBtnHeader centerTitle="Videos" onPressBackArrow={() => goBack()} />
+      {isVideoLoad ? (
+        <Loader />
+      ) : (
+        <ScrollView style={styles.scrollView}>
+          <View style={styles.container}>
+            {isVideodata.map((video, index) => (
+              <VideoComponent key={index} video={video} />
+            ))}
+          </View>
+        </ScrollView>
+      )}
+    </MainContainer>
   );
 };
 
@@ -65,7 +66,8 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   container: {
-    padding: 10,
+    // padding: 10,
+    marginHorizontal: scaleWidth(25),
   },
 });
 

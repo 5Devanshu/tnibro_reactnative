@@ -20,8 +20,7 @@ const GainerListCard: React.FC<MyComponentProps> = props => {
     navigation(ROUTE_NAME.ALL_GAINER_LIST, {ishowGainer: ishowGainer});
   };
 
-  const GainerCard: React.FC<IndexData> = props => {
-    const {item, index} = props;
+  const GainerCard: React.FC<IndexData> = ({item, index}) => {
     return (
       <View style={styles.cardContainer} key={index.toString()}>
         <TouchableOpacity
@@ -79,7 +78,9 @@ const GainerListCard: React.FC<MyComponentProps> = props => {
       <View style={styles.docsScrollView}>
         <ScrollView horizontal style={styles.scrollView} showsHorizontalScrollIndicator={false}>
           {topperData &&
-            topperData.map((item: any, index: number) => <GainerCard item={item} index={index} />)}
+            topperData.map((item: any, index: number) => (
+              <GainerCard key={index.toString()} item={item} index={index} />
+            ))}
         </ScrollView>
       </View>
     </View>

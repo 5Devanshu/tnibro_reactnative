@@ -143,5 +143,12 @@ const IMAGES = {
   RecentperIcon: require('../../assets/images/recentper.png'),
   paymentSuccess: require('../../assets/images/SubscriptionImage/paymentSuccess.png'),
   paymentfail: require('../../assets/images/SubscriptionImage/paymentfail.png'),
+  SUBSCRIPTION_LOCK: {
+    LOCKICON_RECTANGLE: require('../../assets/images/BuySubscriptionImage/BuysubscriptionRectanle/BuysubscriptionRectanle3x.png'),
+    LOCKICON_SQUARE: require('../../assets/images/BuySubscriptionImage/BuysubscriptionSquare/BuysubscriptionSquare3x.png'),
+    LOCKICON_BIG_RECTANGLE: require('../../assets/images/BuySubscriptionImage/BuysubsBigRect/BuysubsBigRect3x.png'),
+    BlurRectangle: require('../../assets/images/BuySubscriptionImage/BlurRectangle.png'),
+    BlueBackground: require('../../assets/images/BuySubscriptionImage/BlueBackground.png'),
+  },
 };
 export default IMAGES;

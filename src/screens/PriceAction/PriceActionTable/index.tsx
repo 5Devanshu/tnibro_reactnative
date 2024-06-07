@@ -428,7 +428,7 @@ const PriceActionTable: React.FC<PriceActionTableProps> = ({
                             segment: segment,
                           });
                         }}>
-                        {symbol.replace('%26', '&')}
+                        {symbol?.replace('%26', '&') ?? ''}
                       </Text>
                     </View>
                   ),

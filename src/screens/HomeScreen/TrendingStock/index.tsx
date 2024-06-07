@@ -64,7 +64,7 @@ const TrendingStockCard: React.FC<IndexData> = props => {
             52 Week High
           </Text>
           <Text style={styles.volumeValue} allowFontScaling={false}>
-            {'...'}
+          {item?.year_high}
           </Text>
         </View>
       </TouchableOpacity>

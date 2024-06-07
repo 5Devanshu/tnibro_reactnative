@@ -67,6 +67,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
   },
+  LockIcon: {
+    height: '100%',
+    width: '100%',
+  },
   icondetail: {
     height: scaleHeight(15),
     width: scaleWidth(15),

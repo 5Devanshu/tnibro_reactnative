@@ -33,6 +33,10 @@ const styles = StyleSheet.create({
     width: scaleWidth(110),
     // width:scaleWidth(122),
   },
+  LockIcon: {
+    height: '100%',
+    width: '100%',
+  },
   rightCol: {
     flex: 1,
     backgroundColor: '#F0F0F0',
@@ -70,7 +74,7 @@ const styles = StyleSheet.create({
   wrapper: {flexDirection: 'row'},
   title: {flex: 1, backgroundColor: '#f6f8fa'},
   rowbox: {
-    height: scaleHeight(100), //54
+    height: scaleHeight(130), //54
     flexDirection: 'row',
     marginTop: scaleHeight(9),
     backgroundColor: COLORS.PrimaryWhite,
@@ -118,7 +122,7 @@ const styles = StyleSheet.create({
   dataWrapper: {
     // marginTop: -1
     marginTop: scaleHeight(6), //early 10
-    marginBottom: scaleHeight(20), //table bottom
+    // marginBottom: scaleHeight(20), //table bottom
   },
   mainScroll: {
     flex: 1,
@@ -126,7 +130,7 @@ const styles = StyleSheet.create({
     // borderRightWidth: 1,
     // borderColor: 'silver',
     // marginTop: scaleHeight(9), /////toppp-------------------uncomment
-    marginBottom: scaleHeight(20),
+    // marginBottom: scaleHeight(20),
   },
   tableHeader: {
     // height: 75,
@@ -225,8 +229,8 @@ const styles = StyleSheet.create({
     // position: 'absolute',
     // bottom: 5,
     width: '100%',
-    flexDirection: 'row',
-    justifyContent: 'space-evenly',
+    // flexDirection: 'row',
+    // justifyContent: 'space-evenly',
     alignItems: 'center',
     marginTop: scaleHeight(8),
   },
@@ -234,7 +238,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     color: '#1A1A1A',
     fontSize: normalizeFont(12),
-    marginTop: scaleHeight(10),
+    // marginTop: scaleHeight(10),
     // flex: 1,
     // flexWrap: 'wrap',
     // paddingVertical:scaleHeight(15)

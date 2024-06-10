@@ -158,6 +158,10 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     letterSpacing: -0.269,
   },
+  LockIcon: {
+    height: '100%',
+    width: '100%',
+  },
   HighLowView: {
     flexDirection: 'row',
     justifyContent: 'space-between',

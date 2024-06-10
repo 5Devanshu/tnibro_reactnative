@@ -32,6 +32,7 @@ import {useIsFocused} from '@react-navigation/native';
 import {navigation, goBack} from '../../../Navigation/NavigationService';
 import {ROUTE_NAME} from '../../../Constants/enums';
 import LinearGradient from 'react-native-linear-gradient';
+import {showSubscriptionAlert} from '../../../utils/showSubscriptionAlert';
 
 interface SearchDetailProps {
   // navigation: any;
@@ -205,7 +206,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
         </View>
         <View style={styles.BuysignalView}>
           <View style={{width: '65%'}}>
-            <View style={styles.signalView}>
+            <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
               <View>
                 <Text
                   allowFontScaling={false}
@@ -228,31 +229,58 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
                 <Text allowFontScaling={false} style={styles.signalDate}>
                   on {formatdDate(item?.recommended?.date)} at
                 </Text>
+                <Text allowFontScaling={false} style={styles.HighLowText}>
+                  {item?.recommended?.recommendation_signal === 'Buy' ? 'High' : 'Low'}
+                  {' '}made after{'\n'}our{' '}
+                  {item?.recommended?.recommendation_signal === 'Buy'
+                    ? 'Green Signal'
+                    : 'Red Alert'}
+                </Text>
+                <View
+                  style={{
+                    position: 'absolute',
+                    height: '100%',
+                    width: '100%',
+                  }}>
+                  <TouchableOpacity
+                    activeOpacity={1}
+                    style={{
+                      position: 'absolute',
+                      width: '100%',
+                      height: '100%',
+                    }}
+                    onPress={() => {
+                      showSubscriptionAlert();
+                    }}>
+                    <Image
+                      alt=""
+                      style={[styles.LockIcon]}
+                      source={IMAGES.SUBSCRIPTION_LOCK.LOCKICON_RECTANGLE}
+                    />
+                  </TouchableOpacity>
+                </View>
               </View>
-              <Text
-                allowFontScaling={false}
-                style={[
-                  styles.txtPrice,
-                  {
-                    color:
-                      item?.recommended?.recommendation_signal === 'Buy'
-                        ? COLORS.Binance_green
-                        : COLORS.Binance_red,
-                  },
-                ]}>
-                {item?.recommended?.buyprice || item?.recommended?.sellprice}
-              </Text>
+
+              <View style={{justifyContent: 'space-around'}}>
+                <Text
+                  allowFontScaling={false}
+                  style={[
+                    styles.txtPrice,
+                    {
+                      color:
+                        item?.recommended?.recommendation_signal === 'Buy'
+                          ? COLORS.Binance_green
+                          : COLORS.Binance_red,
+                    },
+                  ]}>
+                  {item?.recommended?.buyprice || item?.recommended?.sellprice}
+                </Text>
+                <Text allowFontScaling={false} style={styles.HighLowPrice}>
+                  {item?.recommended?.low || item?.recommended?.high}
+                </Text>
+              </View>
             </View>
-            <View style={styles.HighLowView}>
-              <Text allowFontScaling={false} style={styles.HighLowText}>
-                {item?.recommended?.recommendation_signal === 'Buy' ? 'High' : 'Low'}
-                {' '}made after{'\n'}our{' '}
-                {item?.recommended?.recommendation_signal === 'Buy' ? 'Green Signal' : 'Red Alert'}
-              </Text>
-              <Text allowFontScaling={false} style={styles.HighLowPrice}>
-                {item?.recommended?.low || item?.recommended?.high}
-              </Text>
-            </View>
+
             <View style={styles.HighLowView}>
               <Text allowFontScaling={false} style={styles.GainSaveText}>
                 GAIN / SAVE
@@ -272,6 +300,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
               </View>
             </View>
           </View>
+
           {/* this is for Alert box */}
           <View style={{width: '30%', alignItems: 'flex-end'}}>
             <View style={{flexDirection: 'row'}}>
@@ -472,7 +501,11 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
               {check && (
                 <Text
                   allowFontScaling={false}
-                  style={{paddingVertical: scaleHeight(6), color: colors, fontSize: 14}}>
+                  style={{
+                    paddingVertical: scaleHeight(6),
+                    color: colors,
+                    fontSize: normalizeFont(14),
+                  }}>
                   {'  '}
                   {percent}%
                 </Text>

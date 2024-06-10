@@ -42,6 +42,7 @@ import {getTinymce} from '../../apis/Onboarding/TinymceApi/TinymceSlice';
 import {StoreDataLocally, getDataFomLocalStore} from '../../Helper/DataStorage';
 import MainContainer from '../../Components/MainContainer';
 import {active_topup} from '../../apis/Onboarding/PaymentApi/CreateSubscSlice';
+import HeaderBar from '../../Components/BackButton/HeaderBar';
 
 interface SelectedDataProps {
   segment?: string;
@@ -412,18 +413,23 @@ const Dashboard: React.FC<any> = (props: any) => {
     };
     fcmTokenSS();
   }, [userid, oneSignal_userId, deviceDetail]);
+  // React.useEffect(() => {
+  //   if (isDashboardTabDataSuccess?.status === 'success') {
+  //     const temp =
+  //       isDashboardTabDataSuccess?.response.length > 0 ? isDashboardTabDataSuccess?.response : [];
+  //     const temp22 =
+  //       isDashboardTabDataSuccess?.response &&
+  //       temp?.slice().sort((a, b) => {
+  //         const num1 = parseFloat(a.previous_recommendation?.pct);
+  //         const num2 = parseFloat(b.previous_recommendation?.pct);
+  //         return num2 - num1;
+  //       });
+  //     setTableData(temp22);
+  //   }
+  // }, [isDashboardTabDataSuccess?.response]);
   React.useEffect(() => {
     if (isDashboardTabDataSuccess?.status === 'success') {
-      const temp =
-        isDashboardTabDataSuccess?.response.length > 0 ? isDashboardTabDataSuccess?.response : [];
-      const temp22 =
-        isDashboardTabDataSuccess?.response &&
-        temp?.slice().sort((a, b) => {
-          const num1 = parseFloat(a.previous_recommendation?.pct);
-          const num2 = parseFloat(b.previous_recommendation?.pct);
-          return num2 - num1;
-        });
-      setTableData(temp22);
+      setTableData(isDashboardTabDataSuccess?.response);
     }
   }, [isDashboardTabDataSuccess?.response]);
 
@@ -557,6 +563,7 @@ const Dashboard: React.FC<any> = (props: any) => {
     //   threeLine>
     <MainContainer>
       <StatusBar backgroundColor="#DFFFE8" barStyle="dark-content" />
+      <HeaderBar />
       <View style={{backgroundColor: '#DFFFE8', marginTop: 30, flex: 1}}>
         <View
           style={{

@@ -39,6 +39,8 @@ import {normalizeFont, scaleHeight, scaleWidth} from '../../../Constants/enums/D
 import {useIsFocused} from '@react-navigation/native';
 import {getWatchlist} from '../../../apis/Onboarding/watchlistSlice';
 import {handleWebViewLink} from '../../../utils/linkings';
+import {showSubscriptionAlert} from '../../../utils/showSubscriptionAlert'; // Adjust the path based on your project structure
+import {styleBase} from '../../../Constants/enums';
 
 interface TableComponentProps {
   isdashboardScreenerSuccess: any;
@@ -117,7 +119,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
         if (storedFilters) {
           setSelectedFilters(JSON.parse(storedFilters));
         }
-      } catch (error) { }
+      } catch (error) {}
     };
 
     fetchSelectedFilters();
@@ -135,6 +137,8 @@ const TableComponent: React.FC<TableComponentProps> = ({
     fiftytwo_weeks_low_value,
     recommendation_filter,
   } = selectedFilters;
+  const paymentData = useSelector(state => state.CreateSubscSlice);
+  const {isSubscribed} = paymentData;
 
   useEffect(() => {
     storeSelectedFilters();
@@ -247,7 +251,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
           } else if (j === 7) {
             //
           } else if (j === 8) {
-            // 
+            //
           } else if (j === 10 || j === 11) {
             //
           } else if (j === 15) {
@@ -827,6 +831,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
         symbol: colData?.symbol,
         symbol_id: colData?.symbol_id,
         segment: colData?.segment,
+        isStar: colData?.isStar,
       };
     }); /// use for left side show list of symbol
 
@@ -1404,7 +1409,8 @@ const TableComponent: React.FC<TableComponentProps> = ({
                             symbol,
                             symbol_id,
                             segment,
-                          }: {symbol: string; symbol_id: number; segment: string},
+                            isStar,
+                          }: {symbol: string; symbol_id: number; segment: string; isStar: boolean},
                           index: number,
                         ) => (
                           <View key={index} style={[styles.rowbox]}>
@@ -1416,19 +1422,28 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                   alignItems: 'center',
                                 },
                               ]}>
-                              <Text
-                                allowFontScaling={false}
-                                style={styles.txtsymbolName}
-                                onPress={() => {
-                                  navigation('SearchDetailScreen', {
-                                    symbol: symbol,
-                                    segment: segment,
-                                  });
-                                }}>
-                                {symbol.replace('%26', '&')}
-                              </Text>
+                              <View style={styleBase.inRow}>
+                                <Text
+                                  allowFontScaling={false}
+                                  style={styles.txtsymbolName}
+                                  onPress={() => {
+                                    navigation('SearchDetailScreen', {
+                                      symbol: symbol,
+                                      segment: segment,
+                                    });
+                                  }}>
+                                  {symbol?.replace('%26', '&') ?? ''}
+                                </Text>
+                                {isStar && (
+                                  <Image
+                                    source={IMAGES.STAR_ICON}
+                                    style={{height: scaleHeight(18), width: scaleWidth(18)}}
+                                  />
+                                )}
+                              </View>
+
                               <View style={styles.IconContainer}>
-                                <View>
+                                {/* <View>
                                   <TouchableWithoutFeedback //chart
                                     onPress={() => handleWebViewLink(symbol)}>
                                     <Image // handle webview
@@ -1438,9 +1453,9 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                       source={IMAGES.Chart_icon}
                                     />
                                   </TouchableWithoutFeedback>
-                                </View>
+                                </View> */}
 
-                                {isSymbolAddedToWatchlist(symbol) ? ( /// use for watchlist
+                                {/* {isSymbolAddedToWatchlist(symbol) ? ( /// use for watchlist
                                   <TouchableWithoutFeedback
                                     onPress={() => {
                                       handleWatchlistBox(symbol, symbol_id);
@@ -1464,8 +1479,8 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                       source={IMAGES.unsaveicon}
                                     />
                                   </TouchableWithoutFeedback>
-                                )}
-                                {isAlerted(symbol_id) ? ( //Alert symbol
+                                )} */}
+                                {/* {isAlerted(symbol_id) ? ( //Alert symbol
                                   <TouchableWithoutFeedback
                                     onPress={() => handleAlertSubscribe(symbol, symbol_id)}>
                                     <Image
@@ -1485,9 +1500,117 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                       source={IMAGES.Bell}
                                     />
                                   </TouchableWithoutFeedback>
-                                )}
+                                )} */}
+
+                                <TouchableOpacity
+                                  style={{
+                                    backgroundColor: '#F1F5F9',
+                                    borderRadius: scaleWidth(5),
+                                    marginBottom: 3,
+                                    paddingHorizontal: scaleWidth(7),
+                                  }}>
+                                  <View style={styleBase.inrowspaceBetween}>
+                                    {isAlerted(symbol_id) ? ( //Alert symbol
+                                      <TouchableWithoutFeedback
+                                        onPress={() => handleAlertSubscribe(symbol, symbol_id)}>
+                                        <Image
+                                          alt=""
+                                          resizeMode="contain"
+                                          style={[styles.alertIcon]}
+                                          source={IMAGES.Bell_Ring}
+                                        />
+                                      </TouchableWithoutFeedback>
+                                    ) : (
+                                      <TouchableWithoutFeedback
+                                        onPress={() => handleAlertSubscribe(symbol, symbol_id)}>
+                                        <Image
+                                          alt=""
+                                          resizeMode="contain"
+                                          style={[styles.alertIcon]}
+                                          source={IMAGES.Bell}
+                                        />
+                                      </TouchableWithoutFeedback>
+                                    )}
+                                    <Text style={{fontSize: normalizeFont(8), color: '#37383A'}}>
+                                      ADD ALERT
+                                    </Text>
+                                  </View>
+                                </TouchableOpacity>
+                                <TouchableOpacity
+                                  style={{
+                                    backgroundColor: '#F1F5F9',
+                                    borderRadius: scaleWidth(5),
+                                    paddingHorizontal: scaleWidth(7),
+                                  }}>
+                                  <View style={styleBase.inrowspaceBetween}>
+                                    {isSymbolAddedToWatchlist(symbol) ? ( /// use for watchlist
+                                      <TouchableWithoutFeedback
+                                        onPress={() => {
+                                          handleWatchlistBox(symbol, symbol_id);
+                                        }}>
+                                        <Image //watchlist icon
+                                          alt=""
+                                          resizeMode="contain"
+                                          style={[styles.alertIcon]}
+                                          source={IMAGES.Save_Icon}
+                                        />
+                                      </TouchableWithoutFeedback>
+                                    ) : (
+                                      <TouchableWithoutFeedback
+                                        onPress={() => {
+                                          handleWatchlistBox(symbol, symbol_id);
+                                        }}>
+                                        <Image //watchlist icon
+                                          alt=""
+                                          resizeMode="contain"
+                                          style={[styles.alertIcon]}
+                                          source={IMAGES.unsaveicon}
+                                        />
+                                      </TouchableWithoutFeedback>
+                                    )}
+
+                                    <Text style={{fontSize: normalizeFont(8), color: '#37383A'}}>
+                                      WATCHLIST
+                                    </Text>
+                                  </View>
+                                </TouchableOpacity>
                               </View>
                             </View>
+
+                            {!isSubscribed && (
+                              <View
+                                style={{
+                                  position: 'absolute',
+                                  width: '100%',
+                                  height: '100%',
+                                  justifyContent: 'center',
+                                  alignItems: 'center',
+                                  flex: 1,
+                                  alignSelf: 'center',
+                                }}>
+                                <TouchableOpacity
+                                  activeOpacity={1}
+                                  style={{
+                                    position: 'absolute',
+                                    width: '100%',
+                                    height: '100%',
+                                    justifyContent: 'center',
+                                    alignItems: 'center',
+                                    flex: 1,
+                                    alignSelf: 'center',
+                                  }}
+                                  onPress={() => {
+                                    showSubscriptionAlert();
+                                  }}>
+                                  <Image
+                                    alt=""
+                                    // resizeMode=""
+                                    style={[styles.LockIcon]}
+                                    source={IMAGES.SUBSCRIPTION_LOCK.LOCKICON_SQUARE}
+                                  />
+                                </TouchableOpacity>
+                              </View>
+                            )}
                           </View>
                         ),
                       )}

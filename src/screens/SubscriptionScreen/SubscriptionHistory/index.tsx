@@ -61,9 +61,16 @@ const SubscriptionHistory: FC<SubscriptionHistoryProps> = () => {
             <Text style={styles.txtHead} allowFontScaling={false}>
               {item?.product}
             </Text>
-            <Text style={styles.transationNo} allowFontScaling={false}>
-              Transaction No : {item?.payment_id}
-            </Text>
+            {item?.payment_id && (
+              <Text style={styles.transationNo} allowFontScaling={false}>
+                Transaction No :
+              </Text>
+            )}
+            {item?.payment_id && (
+              <Text style={styles.transationNo} allowFontScaling={false}>
+                {item?.payment_id ?? item?.payment_id}
+              </Text>
+            )}
           </View>
           <Text style={styles.txtamount} allowFontScaling={false}>
             ₹{item?.amount}
@@ -72,8 +79,13 @@ const SubscriptionHistory: FC<SubscriptionHistoryProps> = () => {
         <Text style={styles.dateno} allowFontScaling={false}>
           {item?.payment_date}
         </Text>
-        <Text style={styles.txtActive} allowFontScaling={false}>
-          {item?.payment_status}......
+        <Text
+          style={[
+            styles.txtActive,
+            {color: item?.payment_status === true ? COLORS.Binance_green : COLORS.Binance_red},
+          ]}
+          allowFontScaling={false}>
+          {item?.payment_status === false ? 'failed' : 'Success'}
         </Text>
       </View>
     );

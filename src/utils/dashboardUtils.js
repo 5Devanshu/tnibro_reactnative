@@ -11,7 +11,7 @@ export const prevDay = [
   {index: '6', label: '5-day ago', value: '5-day-ago'},
   {index: '7', label: '6-day ago', value: '6-day-ago'},
   {index: '8', label: '7-day ago', value: '7-day-ago'},
-  {index: '9', label: 'Older', value: 'older'},
+  // {index: '9', label: 'Older', value: 'older'},
 ];
 export const Segment = [
   {index: '1', label: 'Cash', value: 'cash'},

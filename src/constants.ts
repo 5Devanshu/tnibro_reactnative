@@ -13,8 +13,9 @@ export const API_ENV = {
   STAGING: 'STAGING',
   PRODUCTION: 'PRODUCTION',
   LOAD_TEST: 'LOAD_TEST',
+  PROD: 'PROD',
 };
-export const apiEnviornment = API_ENV.PRODUCTION;
+export const apiEnviornment = API_ENV.PROD;
 
 export function getBaseUrl() {
   switch (apiEnviornment) {
@@ -23,9 +24,12 @@ export function getBaseUrl() {
 
     case API_ENV.STAGING:
       return 'https://api.tnibro.com';
- 
+
     case API_ENV.DEV:
       return 'http://192.168.2.123:8000';
+
+    case API_ENV.PROD:
+      return 'http://13.201.223.166:8000';
 
     case API_ENV.LOAD_TEST:
       return '';

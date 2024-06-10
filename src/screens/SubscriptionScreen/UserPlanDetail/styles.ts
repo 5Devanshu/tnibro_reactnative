@@ -21,6 +21,10 @@ const styles = StyleSheet.create({
     // marginTop: scaleHeight(5),
     // paddingTop: 30,
   },
+  historyicon: {
+    height: scaleHeight(22),
+    width: scaleWidth(22),
+  },
   Text_TryPrem: {
     marginTop: scaleHeight(28),
     color: '#2B2B2B',
@@ -98,7 +102,7 @@ const styles = StyleSheet.create({
     fontSize: normalizeFont(12),
     fontWeight: '300',
     lineHeight: scaleHeight(17),
-    textAlign:'center'
+    textAlign: 'center',
   },
   lineaGradient: {
     alignSelf: 'center',

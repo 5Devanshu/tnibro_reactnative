@@ -125,6 +125,8 @@ const IMAGES = {
   Aeroplane_Image: require('../../assets/images/SubscriptionImage/AeroplaneImage.png'),
   tickicon_Image: require('../../assets/images/SubscriptionImage/tickiconSubs.png'),
   couponIcon: require('../../assets/images/SubscriptionImage/copuonIocn.png'),
+  HISTORY_ICON: require('../../assets/images/SubscriptionImage/HistoryIcon.png'),
+  STAR_ICON: require('../../assets/images/SubscriptionImage/StarIcon.png'),
   detailArrow: require('../../assets/images/detailArrow/detailArrow.png'),
   FacebookShare: require('../../assets/images/SocialSharing/facebook.png'),
   InstagramShare: require('../../assets/images/SocialSharing/instagram.png'),

@@ -1,5 +1,5 @@
 import React, {FC, useEffect, useState} from 'react';
-import {View, Text, TouchableOpacity, ScrollView} from 'react-native';
+import {View, Text, TouchableOpacity, ScrollView, Image} from 'react-native';
 import styles from './styles';
 import MainContainer from '../../../Components/MainContainer';
 import {ROUTE_NAME, normalizeFont, styleBase} from '../../../Constants/enums';
@@ -16,6 +16,7 @@ import {useIsFocused} from '@react-navigation/native';
 import LinearGradient from 'react-native-linear-gradient';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import UserTopUpList from '../../../Components/FlatList/TopupList';
+import IMAGES from '../../../Constants/enums/ImagesEnum';
 
 interface UserPlanDetailScreenProps {
   //   navigation: any;
@@ -82,12 +83,12 @@ const UserPlanDetailScreen: FC<UserPlanDetailScreenProps> = () => {
               <Text allowFontScaling={false} style={styles.Header_Text}>
                 Your plan/alert
               </Text>
-              <Text
+              <TouchableOpacity
                 onPress={() => {
                   navigation(ROUTE_NAME.SUBSCRIPTION_HISTORY);
                 }}>
-                History
-              </Text>
+                <Image source={IMAGES.HISTORY_ICON} style={styles.historyicon} />
+              </TouchableOpacity>
             </View>
             <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
               <View style={[styles.Plan_1View]}>

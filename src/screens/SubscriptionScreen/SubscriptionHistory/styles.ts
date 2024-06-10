@@ -66,7 +66,7 @@ const styles = StyleSheet.create({
   },
   txtActive: {
     color: COLORS.PrimaryBlack,
-    fontFamily: FONTS.RobotoLight,
+    fontFamily: FONTS.RobotoMedium,
     fontSize: normalizeFont(10),
     marginTop: scaleHeight(4),
   },

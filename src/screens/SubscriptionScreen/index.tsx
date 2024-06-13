@@ -1,7 +1,7 @@
 import React, {FC, useEffect, useState} from 'react';
 import {View, Text, TouchableOpacity, FlatList, Image, ScrollView} from 'react-native';
 import MainContainer from '../../Components/MainContainer';
-import {COLORS, ROUTE_NAME} from '../../Constants/enums';
+import {COLORS, ROUTE_NAME, styleBase} from '../../Constants/enums';
 import styles from './styles';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
@@ -78,8 +78,9 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
           {
             backgroundColor:
               selectPlan && selectPlan === item?.plan_code ? '#D0FFDD' : COLORS.white,
-            borderColor: selectPlan && selectPlan === item?.plan_code ? '#059D38' : '',
-            borderWidth: selectPlan && selectPlan === item?.plan_code ? 1 : 0,
+            borderColor:
+              selectPlan && selectPlan === item?.plan_code ? '#059D38' : COLORS.borderGray,
+            borderWidth: selectPlan && selectPlan === item?.plan_code ? 1 : 1,
           },
         ]}
         onPress={() => {
@@ -105,39 +106,50 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
 
   return (
     <MainContainer>
-      <BackWithCenterIcons />
-      {isLoadingsubscription_plan ? (
-        <Loader />
-      ) : (
-        <ScrollView showsVerticalScrollIndicator={false} style={styles.scrollviewDe}>
-          <Text allowFontScaling={false} style={styles.Header_Text}>
-            Choose your plan
-          </Text>
-          <Image
-            source={selectedItem?.interval === '6' ? IMAGES.Aeroplane_Image : IMAGES.jetImage}
-            style={selectedItem?.interval === '6' ? styles.planeImage : styles.jetImage}
-          />
-          <Text allowFontScaling={false} style={styles.Text_TryPrem}>
-            Try <Text style={{color: COLORS.PrimaryGreen}}>Stockyaari</Text> Premium plan
-          </Text>
-          <SubscriptionPlanList data={planListItem} />
-          <FlatList data={planDetail} renderItem={renderDetail} keyExtractor={item => item.id} />
-          <LinearGradient colors={['#4BD874', '#2E8447']} style={styles.graidentView}>
-            <TouchableOpacity style={styles.gradientStyle} onPress={onPressNext}>
-              <Text allowFontScaling={false} style={[styles.buttonText]}>
-                Next
+      <LinearGradient colors={['#DFFFE8', '#fff']} style={styles.graidentView1}>
+        {/* <BackWithCenterIcons /> */}
+        {isLoadingsubscription_plan ? (
+          <Loader />
+        ) : (
+          <ScrollView showsVerticalScrollIndicator={false} style={styles.scrollviewDe}>
+            <View style={styleBase.inrowspaceBetween}>
+              <Text allowFontScaling={false} style={styles.Header_Text}>
+                Choose your plan
               </Text>
-            </TouchableOpacity>
-          </LinearGradient>
-          <Text allowFontScaling={false} style={styles.textDesc}>
-            Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum
-            has been the industry's standard dummy text ever since the 1500s, when anspecimen book.
-          </Text>
-          <Text allowFontScaling={false} style={styles.textTermsCon}>
-            Terms And Conditions / Privacy Policy
-          </Text>
-        </ScrollView>
-      )}
+              <TouchableOpacity
+                onPress={() => {
+                  navigation(ROUTE_NAME.SUBSCRIPTION_HISTORY);
+                }}>
+                <Image source={IMAGES.HISTORY_ICON} style={styles.historyicon} />
+              </TouchableOpacity>
+            </View>
+            <Image
+              source={selectedItem?.interval === '12' ? IMAGES.jetImage : IMAGES.Aeroplane_Image}
+              style={selectedItem?.interval === '12' ? styles.jetImage : styles.planeImage}
+            />
+            <Text allowFontScaling={false} style={styles.Text_TryPrem}>
+              Try <Text style={{color: COLORS.PrimaryGreen}}>Stockyaari</Text> Premium plan
+            </Text>
+            <SubscriptionPlanList data={planListItem} />
+            <FlatList data={planDetail} renderItem={renderDetail} keyExtractor={item => item.id} />
+            <LinearGradient colors={['#4BD874', '#2E8447']} style={styles.graidentView}>
+              <TouchableOpacity style={styles.gradientStyle} onPress={onPressNext}>
+                <Text allowFontScaling={false} style={[styles.buttonText]}>
+                  Next
+                </Text>
+              </TouchableOpacity>
+            </LinearGradient>
+            <Text allowFontScaling={false} style={styles.textDesc}>
+              Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum
+              has been the industry's standard dummy text ever since the 1500s, when anspecimen
+              book.
+            </Text>
+            <Text allowFontScaling={false} style={styles.textTermsCon}>
+              Terms And Conditions / Privacy Policy
+            </Text>
+          </ScrollView>
+        )}
+      </LinearGradient>
     </MainContainer>
   );
 };

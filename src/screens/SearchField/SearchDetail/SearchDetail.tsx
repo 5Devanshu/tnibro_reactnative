@@ -51,6 +51,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
   const parsedObject = SearchData && JSON.parse(SearchData?.year_low);
   const parsedObject3 = SearchData && JSON.parse(SearchData?.year_high);
   const authenticationData = useSelector((state: any) => state.authentication);
+  const isSubscribed = useSelector(state => state.CreateSubscSlice.isSubscribed);
   const {isGetAlertSuccess, isdeleteAlertSuccess} = authenticationData;
   const [stockDetail, setStockDetail] = useState();
 
@@ -236,29 +237,31 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
                     ? 'Green Signal'
                     : 'Red Alert'}
                 </Text>
-                <View
-                  style={{
-                    position: 'absolute',
-                    height: '100%',
-                    width: '100%',
-                  }}>
-                  <TouchableOpacity
-                    activeOpacity={1}
+                {!isSubscribed && (
+                  <View
                     style={{
                       position: 'absolute',
-                      width: '100%',
                       height: '100%',
-                    }}
-                    onPress={() => {
-                      showSubscriptionAlert();
+                      width: '100%',
                     }}>
-                    <Image
-                      alt=""
-                      style={[styles.LockIcon]}
-                      source={IMAGES.SUBSCRIPTION_LOCK.LOCKICON_RECTANGLE}
-                    />
-                  </TouchableOpacity>
-                </View>
+                    <TouchableOpacity
+                      activeOpacity={1}
+                      style={{
+                        position: 'absolute',
+                        width: '100%',
+                        height: '100%',
+                      }}
+                      onPress={() => {
+                        showSubscriptionAlert();
+                      }}>
+                      <Image
+                        alt=""
+                        style={[styles.LockIcon]}
+                        source={IMAGES.SUBSCRIPTION_LOCK.LOCKICON_RECTANGLE}
+                      />
+                    </TouchableOpacity>
+                  </View>
+                )}
               </View>
 
               <View style={{justifyContent: 'space-around'}}>

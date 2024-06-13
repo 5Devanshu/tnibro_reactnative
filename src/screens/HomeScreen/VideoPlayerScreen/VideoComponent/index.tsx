@@ -1,7 +1,13 @@
 import React, {useState} from 'react';
 import {View, Text, Image, StyleSheet, TouchableOpacity} from 'react-native';
 import YouTube from 'react-native-youtube-iframe';
-import {COLORS, normalizeFont, styleBase} from '../../../../Constants/enums';
+import {
+  COLORS,
+  normalizeFont,
+  scaleHeight,
+  scaleWidth,
+  styleBase,
+} from '../../../../Constants/enums';
 
 interface VideoProps {
   video: {
@@ -30,19 +36,13 @@ const VideoComponent: React.FC<VideoProps> = ({video}) => {
       <TouchableOpacity onPress={() => setIsExpanded(!isExpanded)}>
         <View style={styleBase.inrowspaceBetween}>
           {!isExpanded && (
-            <View
-              style={{
-                backgroundColor: 'gray',
-                height: 67,
-                width: 112,
-                borderWidth: 1,
-                borderColor: COLORS.borderGray,
-                borderRadius: 10,
-              }}>
+            <View style={styles.thumbnailContainer}>
               <Image source={{uri: video?.thumbnail_url}} style={styles.thumbnail} />
             </View>
           )}
-          <Text style={styles.title}numberOfLines={3}>{video?.title}</Text>
+          <Text style={styles.title} numberOfLines={3}>
+            {video?.title}
+          </Text>
         </View>
       </TouchableOpacity>
       {isExpanded && (
@@ -61,10 +61,10 @@ const VideoComponent: React.FC<VideoProps> = ({video}) => {
 
 const styles = StyleSheet.create({
   container: {
-    marginBottom: 25,
+    marginBottom: scaleHeight(25),
     padding: 10,
     // backgroundColor: '#fff',
-    borderRadius: 10,
+    borderRadius: scaleWidth(10),
     shadowColor: '#000',
     shadowOpacity: 0.1,
     shadowRadius: 10,
@@ -72,18 +72,24 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#777777',
   },
+  thumbnailContainer: {
+    backgroundColor: 'gray',
+    borderWidth: 1,
+    borderColor: COLORS.borderGray,
+    borderRadius: scaleWidth(10),
+  },
   thumbnail: {
-    borderRadius: 10,
-    height: 67,
-    width: 112,
+    borderRadius: scaleWidth(10),
+    height: scaleHeight(67),
+    width: scaleWidth(112),
   },
   title: {
     fontSize: normalizeFont(12),
     fontWeight: 'bold',
-    marginVertical: 10,
+    marginVertical: scaleHeight(10),
     color: '#2C362C',
     flex: 1,
-    marginLeft: 5,
+    marginLeft: scaleWidth(5),
   },
 });
 

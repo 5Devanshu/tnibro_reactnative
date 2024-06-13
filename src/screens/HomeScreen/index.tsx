@@ -10,6 +10,7 @@ import BannerCarousel from './Banner';
 import GainerListCard from './GainerListCard';
 import NewsListCard from './NewsListCard';
 import TrendingStock from './TrendingStock';
+import VideoPlayerHomeCpmp from './VideoPlayerScreen/VideoPlayerHomeCpmp';
 import styles from './styles';
 import {useDispatch, useSelector} from 'react-redux';
 import {useIsFocused} from '@react-navigation/native';
@@ -35,6 +36,7 @@ const HomeScreen: React.FC = () => {
   const [bannerData, setBannerData] = useState([]);
   const [tinymcedata, setTinymceData] = React.useState([]);
   const [topTrending, setTopTrending] = React.useState([]);
+  const [videoData, setVideoData] = React.useState([]);
 
   const getHomeScreenData = async () => {
     let userid = await AsyncStorage.getItem('userId');
@@ -55,6 +57,7 @@ const HomeScreen: React.FC = () => {
       setIndicesData(ishomeScreemSuccess?.response?.[0]?.nift_bank_fin);
       setBannerData(ishomeScreemSuccess?.response?.[0]?.banner_data);
       setTinymceData(ishomeScreemSuccess?.response?.[0]?.tinymce_stocks);
+      setVideoData(ishomeScreemSuccess?.response?.[0]?.youtube_videos);
     }
   }, [ishomeScreemSuccess?.response]);
 
@@ -106,6 +109,7 @@ const HomeScreen: React.FC = () => {
           {topGainers?.[0] && <GainerListCard ishowGainer={'gain'} topperData={topGainers} />}
           {topLooser?.[0] && <GainerListCard ishowGainer={'loss'} topperData={topLooser} />}
           {newsData?.[0] && <NewsListCard newsData={newsData} />}
+          {videoData?.[0] && <VideoPlayerHomeCpmp VideoData={videoData} />}
         </ScrollView>
       </View>
     </MainContainer>

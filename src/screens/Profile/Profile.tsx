@@ -53,6 +53,7 @@ const Profile: React.FC = (props: any) => {
         await setFormInitialValues({
           username: getProfileSuccess?.username || '',
           email: getProfileSuccess?.email || '',
+          phoneno: getProfileSuccess?.phoneno || '',
         });
       } else {
         await setFormInitialValues({
@@ -217,7 +218,7 @@ const Profile: React.FC = (props: any) => {
                             placeholderTextColor="#6b7280"
                             style={[styles.inputControl, {color: 'silver'}]}
                             value={values.phoneno}
-                            isDisabled={getProfileSuccess?.email ? false : true}
+                            isDisabled={true}
                           />
                           <Text allowFontScaling={false} style={{color: 'red'}}>
                             {touched.phoneno && errors.phoneno}

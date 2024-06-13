@@ -119,6 +119,8 @@ const IMAGES = {
     NEWS_SHADOW: require('../../assets/images/HomeScreenIcon/NewsShadow.png'),
     GAINER_GRAPH: require('../../assets/images/HomeScreenIcon/GainerGraph.png'),
     LOOSER_GRAPH: require('../../assets/images/HomeScreenIcon/LooserGraph.png'),
+    RED_FLAG: require('../../assets/images/HomeScreenIcon/RedFlag.png'),
+    GREEN_FLAG: require('../../assets/images/HomeScreenIcon/GreenFlag.png'),
   },
   Hold_Icon: require('../../assets/images/HoldImage/HoldIcon.png'),
   jetImage: require('../../assets/images/SubscriptionImage/jetImage.png'),

@@ -31,7 +31,7 @@ const NewsCard: React.FC<IndexData> = ({newsItem, index}) => {
       <TouchableOpacity
         activeOpacity={1}
         onPress={() => {
-          navigation(ROUTE_NAME.NEWS_SCREEN);
+          navigation(ROUTE_NAME.NEWS_SCREEN, {selectedNews: newsItem, selectedIndex: index});
         }}>
         <Image source={{uri: newsItem?.image_url}} style={styles.image} resizeMode="cover" />
         <View style={{position: 'absolute'}}>
@@ -88,7 +88,7 @@ const styles = StyleSheet.create({
     marginLeft: scaleWidth(5),
   },
   scrollView: {
-    paddingVertical: scaleHeight(12),
+    paddingTop: scaleHeight(12),
     backgroundColor: COLORS.PrimaryWhite,
   },
   headerText: {

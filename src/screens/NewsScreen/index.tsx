@@ -1,5 +1,5 @@
-import {useIsFocused} from '@react-navigation/native';
-import React, {useEffect, useState} from 'react';
+import {useIsFocused, useRoute} from '@react-navigation/native';
+import React, {useEffect, useRef, useState} from 'react';
 import {
   ActivityIndicator,
   Dimensions,
@@ -34,10 +34,14 @@ interface NewsItem {
   url: string;
 }
 const NewsScreen: React.FC = () => {
+  const route = useRoute();
+  const { selectedNews ,selectedIndex} = route.params || {};
+
   const {width, height} = Dimensions.get('window');
 
   const dispatch = useDispatch();
   const isFocused = useIsFocused();
+  const listRef = useRef<VirtualizedList<NewsItem>>(null);
 
   const news_ipoData = useSelector(state => state.news_ipoSlice);
   const {isLoading, isnewsSuccess} = news_ipoData;
@@ -52,11 +56,22 @@ const NewsScreen: React.FC = () => {
     if (isFocused) getNewsData();
   }, [isFocused]);
 
+  // useEffect(() => {
+  //   if (isnewsSuccess) {
+  //     setNewsData(isnewsSuccess);
+  //   }
+  // }, [isnewsSuccess]);
+
   useEffect(() => {
     if (isnewsSuccess) {
       setNewsData(isnewsSuccess);
+      if (selectedIndex !== undefined) {
+        setTimeout(() => {
+          listRef.current?.scrollToIndex({ index: selectedIndex, animated: true });
+        }, 100); // Adding a small delay to ensure the list is ready
+      }
     }
-  }, [isnewsSuccess]);
+  }, [isnewsSuccess, selectedIndex]);
 
   const renderNewsItem = ({item}: {item: NewsItem}) => {
     return (
@@ -90,6 +105,7 @@ const NewsScreen: React.FC = () => {
         <Loader />
       ) : (
         <VirtualizedList
+        ref={listRef}
           data={newsData}
           renderItem={renderNewsItem}
           keyExtractor={(item, index) => index.toString()}

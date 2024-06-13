@@ -1,8 +1,9 @@
 import React from 'react';
-import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
+import {Image, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import {COLORS, normalizeFont, scaleHeight, scaleWidth, styleBase} from '../../Constants/enums';
 import FONTS from '../../Constants/enums/Fonts';
 import {navigation} from '../../Navigation/NavigationService';
+import IMAGES from '../../Constants/enums/ImagesEnum';
 interface IndexData {
   item: any;
   index: number;
@@ -19,27 +20,39 @@ const TrendingStockTile: React.FC<IndexData> = props => {
           });
         }}
         activeOpacity={1}>
-        <View style={{paddingHorizontal: scaleWidth(18)}}>
-          <Text style={styles.stockname} allowFontScaling={false}>
-            {item?.symbol}
-          </Text>
-          <Text
-            style={[
-              styles.closePrice,
-              {color: item?.pChange >= 0 ? COLORS.PrimaryGreen : COLORS.Binance_red},
-            ]}
-            allowFontScaling={false}>
-            ₹{item?.close}
-            {' '}
-            <Text
-              style={{fontSize: normalizeFont(10), fontFamily: FONTS.RobotoBlack}}
-              allowFontScaling={false}>
-              ({item?.pChange}%)
+        <View style={{}}>
+          <View style={[styleBase.inrowspaceBetween, {paddingLeft: scaleWidth(18)}]}>
+            <Text style={styles.stockname} allowFontScaling={false}>
+              {item?.symbol}
             </Text>
-          </Text>
-          <Text style={styles.txtCMP} allowFontScaling={false}>
-            Current Market Price
-          </Text>
+            <Image
+              source={
+                item?.recommendation === 'Buy'
+                  ? IMAGES.HOME_SCREEN_ICON.GREEN_FLAG
+                  : IMAGES.HOME_SCREEN_ICON.RED_FLAG
+              }
+              style={{height: scaleHeight(24.69), width: scaleWidth(54)}}
+            />
+          </View>
+          <View style={{paddingHorizontal: scaleWidth(18)}}>
+            <Text
+              style={[
+                styles.closePrice,
+                {color: item?.pChange >= 0 ? COLORS.PrimaryGreen : COLORS.Binance_red},
+              ]}
+              allowFontScaling={false}>
+              ₹{item?.close}
+              {' '}
+              <Text
+                style={{fontSize: normalizeFont(10), fontFamily: FONTS.RobotoBlack}}
+                allowFontScaling={false}>
+                ({item?.pChange}%)
+              </Text>
+            </Text>
+            <Text style={styles.txtCMP} allowFontScaling={false}>
+              Current Market Price
+            </Text>
+          </View>
         </View>
         <View style={styles.straightline} />
         <View style={styles.volumecontainer}>
@@ -55,7 +68,7 @@ const TrendingStockTile: React.FC<IndexData> = props => {
             52 Week High
           </Text>
           <Text style={styles.volumeValue} allowFontScaling={false}>
-            {'...'}
+            {item?.year_high}
           </Text>
         </View>
       </TouchableOpacity>

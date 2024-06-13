@@ -25,9 +25,9 @@ const MenuItem: React.FC<Props> = ({
   return (
     <TouchableWithoutFeedback onPress={onClick}>
       <View style={styles.settingsItem}>
-        {itemIcon ? (
+        {/* {itemIcon ? (
           <Image alt="" resizeMode="contain" style={styles.settingIcon} source={itemIcon} />
-        ) : null}
+        ) : null} */}
         <Text allowFontScaling={false} style={styles.settingsItemText}>{title}</Text>
       </View>
     </TouchableWithoutFeedback>

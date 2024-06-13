@@ -3,11 +3,11 @@ import {Image, Text, View} from 'react-native';
 import {ScrollView, TouchableWithoutFeedback} from 'react-native-gesture-handler';
 import {useDispatch, useSelector} from 'react-redux';
 import styles from './styles';
-import {CONSTANT_TEXT} from '../../../Constants/enums';
+import {COLORS, CONSTANT_TEXT} from '../../../Constants/enums';
 import {getPredictionStock} from '../../../apis/Onboarding/SectorStock/SectorStockSlice';
 import MainContainer from '../../../Components/MainContainer';
 import BackWithCenterIcons from '../../../Components/BackButton/BackWithCenterIcons';
-import {formatDate} from '../../../screens/Dashboard/TableComponent/utils';
+import {formatDate_InNumber} from '../../../screens/Dashboard/TableComponent/utils';
 import {Loader} from '../../../Components/Loader';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
 import {Table} from 'react-native-table-component';
@@ -42,12 +42,12 @@ const StocksPredictions: React.FC = ({route}) => {
   const tableDataSample = {
     tableHead: [
       {label: `Sno`, col: ''},
-      {label: `Green Signal ${'\n'}Price / Date`, col: 'recommendation_date'},
-      {label: 'High', col: 'buy_pricew'},
-      {label: 'Low', col: 'max_high'},
-      {label: `%Gain or${'\n'}loss`, col: 'profit/loss'},
+      {label: `Green Signal ${'\n'}Price/Date`, col: 'recommendation_date'},
+      {label: `Red Alert ${'\n'}Price/Date`, col: 'recommendation_date'},
+      {label: `Profit/Loss ${'\n'}As Per${'\n'} Red Alert`, col: 'recommendation_date'},
+      {label: `High Price ${'\n'}Date/Max${'\n'}Profit`, col: 'recommendation_date'},
     ],
-    widthArr: [40, 95, 80, 80, 80],
+    widthArr: [40, 100, 100, 80, 100],
   };
   const [data, setData] = React.useState(tableDataSample);
 
@@ -69,44 +69,72 @@ const StocksPredictions: React.FC = ({route}) => {
       } else if (rowIndex === 1) {
         return (
           <>
-            <Text allowFontScaling={false} style={[styles.text, {color: '#3FA468'}]}>
-              {rowData?.buy_price}
+            <Text allowFontScaling={false} style={[styles.text, {color: COLORS.Binance_green}]}>
+              {rowData?.buy_price ? rowData?.buy_price : ''}
             </Text>
             <Text allowFontScaling={false} style={[styles.textDate]}>
-              {formatDate(rowData?.recommendation_date)}
+              {rowData?.recommendation_date
+                ? formatDate_InNumber(rowData?.recommendation_date)
+                : '-'}
             </Text>
           </>
         );
       } else if (rowIndex === 2) {
         return (
           <>
-            <Text allowFontScaling={false} style={[styles.text, {color: '#3FA468'}]}>
-              {rowData?.max_high}
+            <Text allowFontScaling={false} style={[styles.text, {color: COLORS.Binance_red}]}>
+              {rowData?.sell_price ? rowData?.sell_price : ''}
             </Text>
             <Text allowFontScaling={false} style={[styles.textDate]}>
-              {formatDate(rowData?.max_high_date)}
+              {rowData?.sell_price_date ? formatDate_InNumber(rowData?.sell_price_date) : '-'}
             </Text>
           </>
         );
       } else if (rowIndex === 3) {
         return (
           <>
-            <Text allowFontScaling={false} style={[styles.text]}>
-              {rowData?.min_low}
-            </Text>
-            <Text allowFontScaling={false} style={[styles.textDate]}>
-              {formatDate(rowData?.min_low_date)}
+            <Text
+              allowFontScaling={false}
+              style={[
+                styles.text,
+                {
+                  color:
+                    rowData?.profit_loss_asper_red_alert > 0
+                      ? COLORS.Binance_green
+                      : COLORS.Binance_red,
+                },
+              ]}>
+              {rowData?.profit_loss_asper_red_alert}
+              {rowData?.profit_loss_asper_red_alert
+                ? rowData?.profit_loss_asper_red_alert === 'open trade'
+                  ? ''
+                  : '%'
+                : ''}
             </Text>
           </>
         );
       } else if (rowIndex === 4) {
         return (
           <>
+            <Text allowFontScaling={false} style={[styles.text]}>
+              {rowData?.max_high}
+            </Text>
+            <Text allowFontScaling={false} style={[styles.textDate]}>
+              {formatDate_InNumber(rowData?.max_high_date)}
+            </Text>
             <Text
               allowFontScaling={false}
-              style={[styles.text, {color: rowData?.['profit/loss'] > 0 ? '#3FA468' : '#DA1D1E'}]}>
-              {rowData?.['profit/loss']}
-              {rowData?.['profit/loss'] === 'open trade' ? '' : '%'}
+              style={[
+                styles.text,
+                {
+                  color:
+                    rowData?.profit_loss_asper_high_alert > 0
+                      ? COLORS.Binance_green
+                      : COLORS.Binance_red,
+                },
+              ]}>
+              ({rowData?.profit_loss_asper_high_alert}
+              {rowData?.profit_loss_asper_high_alert ? '%' : ''})
             </Text>
           </>
         );
@@ -158,7 +186,11 @@ const StocksPredictions: React.FC = ({route}) => {
                     </TouchableWithoutFeedback>
                   ))}
                 </ScrollView>
-                <ScrollView ref={rightRef} scrollEventThrottle={16} bounces={false}>
+                <ScrollView
+                  ref={rightRef}
+                  scrollEventThrottle={16}
+                  bounces={false}
+                  showsHorizontalScrollIndicator={false}>
                   <Table>
                     {filteredTableFeed &&
                       filteredTableFeed.map((rowData: any, index: number) => (

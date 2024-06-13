@@ -32,7 +32,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   head: {
-    height: scaleHeight(50),
+    height: scaleHeight(80),
     justifyContent: 'center',
     alignItems: 'center',
     borderColor: '#f0f0f0',
@@ -41,7 +41,7 @@ const styles = StyleSheet.create({
   },
   headText: {
     color: '#051933',
-    fontSize: normalizeFont(15),
+    fontSize: normalizeFont(12),
     fontWeight: '600',
     textAlign: 'center',
   },
@@ -58,7 +58,7 @@ const styles = StyleSheet.create({
     borderWidth: scaleWidth(1),
   },
   text: {
-    fontSize: normalizeFont(14),
+    fontSize: normalizeFont(12),
     fontWeight: '700',
     textAlign: 'center',
     letterSpacing: 0.5,

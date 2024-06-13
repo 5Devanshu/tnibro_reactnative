@@ -11,6 +11,15 @@ const styles = StyleSheet.create({
   // backgroundcolor: {
   //   backgroundColor: '#FFFFFF',
   // },
+  historyicon: {
+    height: scaleHeight(22),
+    width: scaleWidth(22),
+  },
+  graidentView1: {
+    alignSelf: 'center',
+    borderRadius: scaleWidth(16),
+    marginTop: scaleHeight(20),
+  },
   scrollviewDe: {
     marginHorizontal: scaleWidth(30),
   },
@@ -65,7 +74,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginHorizontal: 40,
+    marginHorizontal: scaleWidth(40),
   },
   Text_month: {
     color: '#171717',

@@ -28,7 +28,7 @@ import {useDispatch, useSelector} from 'react-redux';
 import {ToastHandler} from '../../../utils/utils';
 import SubscriptionPlanList from '../../../Components/FlatList/SubscriptionPlanList';
 import {navigation} from '../../../Navigation/NavigationService';
-import {DRAWER_ROUTE_NAME, ROUTE_NAME} from '../../../Constants/enums';
+import {DRAWER_ROUTE_NAME, ROUTE_NAME, styleBase} from '../../../Constants/enums';
 
 interface SubscriptionScreenProps {
   //
@@ -56,7 +56,6 @@ const PlanDetailScreen: React.FC<SubscriptionScreenProps> = React.memo(({route})
 
   const [couponcode, setCouponCode] = useState<ItemType | null>(null);
 
-  // console.log('selectPlanDetail', selectPlanDetail);
 
   let razorpayKeyId = RAZORPAY_KEY_ID;
   const currency = 'INR';
@@ -219,7 +218,6 @@ const PlanDetailScreen: React.FC<SubscriptionScreenProps> = React.memo(({route})
           </View>
         </View>
         <TouchableOpacity
-          style={styles.applyCouponContaine}
           onPress={() => {
             dispatch(resetCoupon());
             setCouponCode(null);
@@ -228,12 +226,26 @@ const PlanDetailScreen: React.FC<SubscriptionScreenProps> = React.memo(({route})
               selectPlanDetail: selectPlanDetail,
             });
           }}>
-          <Image source={IMAGES.couponIcon} style={styles.couponIcon} />
-          <Text style={styles.textApplyCoupon} allowFontScaling={false}>
-            {couponcode?.response?.coupon_code
-              ? couponcode?.response?.coupon_code
-              : 'Apply coupon code'}
-          </Text>
+          <View style={styles.applyCouponContaine}>
+            <View style={styleBase.inRow}>
+              <Image source={IMAGES.couponIcon} style={styles.couponIcon} />
+              <Text style={styles.textApplyCoupon} allowFontScaling={false}>
+                {couponcode?.response?.coupon_code
+                  ? couponcode?.response?.coupon_code
+                  : 'Apply coupon code'}
+              </Text>
+            </View>
+            {couponcode && (
+              <Text
+                style={{fontSize: 12}}
+                onPress={() => {
+                  dispatch(resetCoupon());
+                  setCouponCode(null);
+                }}>
+                REMOVE
+              </Text>
+            )}
+          </View>
         </TouchableOpacity>
         <View style={styles.payContainer}>
           <LinearGradient colors={['#4BD874', '#2E8447']} style={styles.graidentView}>

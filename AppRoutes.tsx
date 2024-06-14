@@ -54,6 +54,7 @@ import Profile from './src/screens/Profile/Profile';
 import AllTrendingStockList from './src/screens/HomeScreen/TrendingStock/AllTrendingStockList';
 import SubscriptionHistory from './src/screens/SubscriptionScreen/SubscriptionHistory';
 import VideoPlayerScreen from './src/screens/HomeScreen/VideoPlayerScreen';
+import IpoScreen from './src/screens/HomeScreen/IpoScreen';
 
 const Stack = createNativeStackNavigator();
 
@@ -330,6 +331,11 @@ export default function Routes() {
       <Stack.Screen
         name={ROUTE_NAME.VIDEO_PLAYER_SCREEN}
         component={VideoPlayerScreen}
+        options={{headerShown: false}}
+      />
+      <Stack.Screen
+        name={ROUTE_NAME.IPO_SCREEN}
+        component={IpoScreen}
         options={{headerShown: false}}
       />
     </Stack.Navigator>

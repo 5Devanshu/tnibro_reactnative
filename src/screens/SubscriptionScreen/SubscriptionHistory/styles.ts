@@ -1,5 +1,5 @@
 import {Dimensions, Platform, StyleSheet} from 'react-native';
-import {scaleHeight, scaleWidth, normalizeFont} from '../../../Constants/enums';
+import {scaleHeight, scaleWidth, normalizeFont, dynamicSize} from '../../../Constants/enums';
 import {COLORS} from '../../../Constants/enums/colorsEnum';
 import FONTS from '../../../Constants/enums/Fonts';
 
@@ -17,7 +17,7 @@ const styles = StyleSheet.create({
     color: COLORS.Black,
     fontSize: normalizeFont(24),
     fontWeight: 'bold',
-    marginBottom:scaleHeight(46)
+    marginBottom: scaleHeight(46),
   },
   textDesc: {
     color: '#4E4E4E',
@@ -69,6 +69,16 @@ const styles = StyleSheet.create({
     fontFamily: FONTS.RobotoMedium,
     fontSize: normalizeFont(10),
     marginTop: scaleHeight(4),
+  },
+  noDataView: {
+    alignItems: 'center',
+    paddingHorizontal: dynamicSize(20),
+    justifyContent: 'center',
+    marginBottom: scaleHeight(50),
+  },
+  noDataTitle: {
+    fontSize: normalizeFont(20),
+    color: COLORS.Black,
   },
 });
 export default styles;

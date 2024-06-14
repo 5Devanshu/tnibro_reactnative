@@ -24,12 +24,9 @@ const SubscriptionHistory: FC<SubscriptionHistoryProps> = () => {
   const dispatch = useDispatch();
   const isFocused = useIsFocused();
   const paymentData = useSelector(state => state.CreateSubscSlice);
-  const {ishistoryload, ispayment_historySuccess, ispayment_historyFail} = paymentData;
+  const {ishistoryload, ispayment_historySuccess} = paymentData;
 
   const [userPayment, setUserPayment] = React.useState([]); /// api plaan data response
-  //   const [planListItem, setPlanListItem] = React.useState(null); /// plan listing item
-  //   // const [topupList, setTopUpList] = useState(null); /// user topup plan
-  //   const topupList = isuser_topup_planSuccess && isuser_topup_planSuccess?.response;
 
   useEffect(() => {
     const GetSubsPlan = async () => {
@@ -90,34 +87,41 @@ const SubscriptionHistory: FC<SubscriptionHistoryProps> = () => {
       </View>
     );
   };
+  const HistoryEmpty = () => {
+    return (
+      <View style={styles.noDataView}>
+        <Text style={styles.noDataTitle}>No History found</Text>
+      </View>
+    );
+  };
   return (
     <MainContainer>
       <TitleWithBackBtnHeader onPressBackArrow={onPressBackArrow} centerTitle="" />
-      {/* <LinearGradient colors={['#DFFFE8', '#fff']} style={styles.graidentView}> */}
-      {/* {isLoadinguser_subs ? (
-          <Loader />
-        ) : ( */}
-      <ScrollView showsVerticalScrollIndicator={false} style={styles.scrollviewDe}>
-        <View style={styleBase.inrowspaceBetween}>
-          <Text allowFontScaling={false} style={styles.Header_Text}>
-            Your Plan History
+      {ishistoryload ? (
+        <Loader />
+      ) : (
+        <ScrollView showsVerticalScrollIndicator={false} style={styles.scrollviewDe}>
+          <View style={styleBase.inrowspaceBetween}>
+            <Text allowFontScaling={false} style={styles.Header_Text}>
+              Your Plan History
+            </Text>
+          </View>
+          <FlatList
+            data={userPayment}
+            renderItem={({item, index}) => <PlanContainer item={item} index={index} />}
+            keyExtractor={(item, index) => index.toString()}
+            ListEmptyComponent={() => <HistoryEmpty />}
+            showsVerticalScrollIndicator={false}
+          />
+          <Text allowFontScaling={false} style={styles.textDesc}>
+            Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum
+            has been the industry's standard dummy text ever since the 1500s, when anspecimen book.
           </Text>
-        </View>
-        <FlatList
-          data={userPayment}
-          renderItem={({item, index}) => <PlanContainer item={item} index={index} />}
-          keyExtractor={(item, index) => index.toString()}
-        />
-        <Text allowFontScaling={false} style={styles.textDesc}>
-          Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has
-          been the industry's standard dummy text ever since the 1500s, when anspecimen book.
-        </Text>
-        <Text allowFontScaling={false} style={styles.textTermsCon}>
-          Terms And Conditions / Privacy Policy
-        </Text>
-      </ScrollView>
-      {/* )} */}
-      {/* </LinearGradient> */}
+          <Text allowFontScaling={false} style={styles.textTermsCon}>
+            Terms And Conditions / Privacy Policy
+          </Text>
+        </ScrollView>
+      )}
     </MainContainer>
   );
 };

@@ -84,11 +84,11 @@ const Categories: React.FC = () => {
           imageSource={IMAGES.HOME_SCREEN_ICON.NIFTY_ICON}
           screen={ROUTE_NAME.NIFTYBANKNIFTYSCREEN}
         />
-        {/* <Category
-          category="Price Action"
+        <Category
+          category="IPO"
           imageSource={IMAGES.HOME_SCREEN_ICON.PRICE_ACTION_ICON}
-          screen={ROUTE_NAME.PRICE_ACTION}
-        /> */}
+          screen={ROUTE_NAME.IPO_SCREEN}
+        />
         <Category
           category="New Listing"
           imageSource={IMAGES.HOME_SCREEN_ICON.NEW_LISTING_ICON}

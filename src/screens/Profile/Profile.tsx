@@ -87,6 +87,7 @@ const Profile: React.FC = (props: any) => {
   }, [getProfileSuccess]);
 
   const getValidationSchema = () => {
+    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
     if (getProfileSuccess?.phoneno) {
       return Yup.object().shape({
         username: Yup.string().required('Name is required'),
@@ -94,7 +95,10 @@ const Profile: React.FC = (props: any) => {
     } else {
       return Yup.object().shape({
         username: Yup.string().required('Name is required'),
-        email: Yup.string().email('Invalid email').required('Email is required'),
+        email: Yup.string()
+          .matches(emailRegex, 'Invalid email address')
+          .email('Invalid email')
+          .required('Email is required'),
       });
     }
   };
@@ -196,11 +200,13 @@ const Profile: React.FC = (props: any) => {
                             autoCapitalize="none"
                             autoCorrect={false}
                             onChangeText={handleChange('email')}
+                            onBlur={handleBlur('email')}
                             placeholder="Email address"
                             placeholderTextColor="#6b7280"
                             style={styles.inputControl}
                             value={values.email}
-                            isDisabled={getProfileSuccess?.email ? true : false}
+                            // isDisabled={getProfileSuccess?.email ? true : false}
+                            isDisabled={false}
                           />
                           <Text allowFontScaling={false} style={{color: 'red'}}>
                             {touched.email && errors.email}

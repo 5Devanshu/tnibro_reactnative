@@ -65,4 +65,7 @@ export const styleBase = StyleSheet.create({
     justifyContent: 'center',
     flex: 1,
   },
+  flexrow:{
+    flexDirection:'row'
+  }
 });

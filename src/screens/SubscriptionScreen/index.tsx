@@ -6,7 +6,7 @@ import styles from './styles';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import LinearGradient from 'react-native-linear-gradient';
-import {navigation} from '../../Navigation/NavigationService';
+import {navigation, push} from '../../Navigation/NavigationService';
 import {
   getSubscriptionPlan,
   subscription_plan,
@@ -17,6 +17,8 @@ import {useDispatch, useSelector} from 'react-redux';
 import {useIsFocused} from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import SubscriptionPlanList from '../../Components/FlatList/SubscriptionPlanList';
+import UpdateProfileModal from '../../Components/Modal/UpdateProfileModal';
+import {getProfileData} from '../../apis/Onboarding/authenticationSlice';
 
 interface SubscriptionScreenProps {
   //   navigation: any;
@@ -25,13 +27,52 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
   const insets = useSafeAreaInsets();
   const dispatch = useDispatch();
   const isFocused = useIsFocused();
-  const paymentData = useSelector(state => state.CreateSubscSlice);
+  const paymentData = useSelector((state: any) => state.CreateSubscSlice);
   const {issubscription_planSuccess, isLoadingsubscription_plan} = paymentData;
+
+  const authenticationData = useSelector((state: any) => state.authentication);
+  const {getProfileSuccess} = authenticationData;
 
   const [planDetail, setPlanDetail] = useState(); /// api plaan data response
   const [selectPlan, setSelectPlan] = useState(null); // on click select plan
   const [planListItem, setPlanListItem] = useState(null); /// listing item
   const [selectedItem, setSelectedItem] = useState(null);
+
+  const [modalVisible, setModalVisible] = useState(false);
+
+  const getProfileDetails = () => {
+    AsyncStorage.getItem('userId').then(userId => {
+      dispatch(
+        getProfileData({
+          userId: userId,
+        }),
+      );
+    });
+  };
+  useEffect(() => {
+    if (isFocused) {
+      getProfileDetails();
+    }
+  }, [isFocused]);
+
+  const handleCloseModal = () => {
+    push('Profile');
+    setModalVisible(false);
+  };
+
+  const showUpdateModal = () => {
+    let isShow = false;
+    if (getProfileSuccess?.email && getProfileSuccess?.username && getProfileSuccess?.phoneno) {
+      return (isShow = true);
+    }
+    return (isShow = false);
+  };
+
+  useEffect(() => {
+    if (!showUpdateModal()) {
+      setModalVisible(true);
+    }
+  }, []);
 
   useEffect(() => {
     const GetSubsPlan = async () => {
@@ -66,7 +107,11 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
     //
   };
   const onPressNext = () => {
-    navigation(ROUTE_NAME.PLAN_DETAIL_SCREEN, {selectPlanDetail: selectedItem});
+    if (!showUpdateModal()) {
+      setModalVisible(true);
+    } else {
+      navigation(ROUTE_NAME.PLAN_DETAIL_SCREEN, {selectPlanDetail: selectedItem});
+    }
     // navigation(ROUTE_NAME.PAYMENT_SUCCESS_SCREEN, {status: true});
   };
 
@@ -108,6 +153,9 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
     <MainContainer>
       <LinearGradient colors={['#DFFFE8', '#fff']} style={styles.graidentView1}>
         {/* <BackWithCenterIcons /> */}
+        {!showUpdateModal() && (
+          <UpdateProfileModal visible={modalVisible} onClose={handleCloseModal} />
+        )}
         {isLoadingsubscription_plan ? (
           <Loader />
         ) : (

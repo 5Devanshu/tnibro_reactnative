@@ -46,7 +46,7 @@ export const operatorsArray = [
 
 export const tableHeaders = [
   'previous_recommendation',
-  'recommended',
+  'recommendation',
   'previous_recommendation',
   'close',
   'pChange',
@@ -54,8 +54,8 @@ export const tableHeaders = [
   'week_volume_compare',
   'week_volume_compare',
   'volume_greatest',
-  'previous_pattern',
-  'pattern',
+  'completed_pattern',
+  'emerging_pattern',
   'open',
   'high',
   'low',
@@ -64,7 +64,6 @@ export const tableHeaders = [
   'year_low',
 ];
 export const tableHeaderWatchlist = [
-  // 'recommended',
   'recommended',
   'recommended',
   'close',
@@ -213,7 +212,7 @@ export const stockTable = {
       icon: require('../../../assets/images/question.png'),
     },
     {
-      label: 'Vol Greatest Open days',
+      label: 'Vol Greatest',
       col: 'vol_greatest_open',
       icon: require('../../../assets/images/question.png'),
     },

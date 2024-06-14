@@ -19,7 +19,6 @@ import PriceAlertPopup from '../../../Components/PriceAlertModal';
 import {COLORS} from '../../../Constants/enums/colorsEnum';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
 import {CONSTANT_TEXT} from '../../../Constants/enums/constantText';
-import DropDownElement from '../DropDownElement';
 import {FixedValue} from '../../../Constants/enums/numberEnum';
 import {navigation, goBack} from '../../../Navigation/NavigationService';
 import styles from './style';
@@ -71,19 +70,13 @@ const TableComponent: React.FC<TableComponentProps> = ({
   // export default function TableComponent() {
   const leftRef = useRef<ScrollView>(null);
   const rightRef = useRef<ScrollView>(null);
-  const [stocksDict, setStocksDict] = useState<any>([]);
   const [activePage, setActivePage] = useState<any>(1);
-  const [stockTableData, setStockTableData] = useState<any>([]);
-  const [paginationFaceSet, setPaginationFaceSet] = useState<any>([]);
   const [sorteeCol, setSorteeCol] = useState<any>('');
-  const [paginationSet, setPaginationSet] = useState<any>([]);
   const [rowsPerPage, setRowsPerPage] = useState<any>(8);
   const [sortDirection, setSortDirection] = useState<any>('asc');
   const [showPriceDialog, setShowPriceDialog] = useState<boolean>(false);
   const [activeSymbol, setActiveSymbol] = useState<string>('');
   const [symbolId, setSymbolId] = useState<number>();
-  const [assetList, setAssetList] = useState<any>([]);
-  const [assetDict, setAssetDict] = useState<any>([]);
   const [defaultData, setDefaultData] = useState<any>(null);
   const [activePrice, setActivePrice] = useState<any>('');
   const authenticationData = useSelector((state: any) => state.authentication);
@@ -126,17 +119,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
   }, []);
   const selectedFilters = useSelector((state: any) => state.selectedFilters);
 
-  const {
-    previous_pattern,
-    current_pattern,
-    close_open_pct_operator,
-    close_open_pct_value,
-    fiftytwo_weeks_high_operator,
-    fiftytwo_weeks_high_value,
-    fiftytwo_weeks_low_operator,
-    fiftytwo_weeks_low_value,
-    recommendation_filter,
-  } = selectedFilters;
+  const {completed_pattern, emerging_pattern, recommendation_filter} = selectedFilters;
   const paymentData = useSelector(state => state.CreateSubscSlice);
   const {isSubscribed} = paymentData;
 
@@ -161,23 +144,6 @@ const TableComponent: React.FC<TableComponentProps> = ({
     } catch (error) {}
   };
 
-  function calcOperatorValues(value1, optr, value2) {
-    switch (optr) {
-      case 'gt':
-        return value1 > value2;
-      case 'lt':
-        return value1 < value2;
-      case 'gte':
-        return value1 >= value2;
-      case 'lte':
-        return value1 <= value2;
-      case 'eq':
-        return value1 === value2;
-      default:
-        return true;
-    }
-  }
-
   useEffect(() => {
     if (isdeleteAlertSuccess === 'alert successfully deleted') {
       updateAlerts();
@@ -195,17 +161,14 @@ const TableComponent: React.FC<TableComponentProps> = ({
         paginationArr.push(i);
         i++;
       }
-      setPaginationSet(paginationArr);
-      setPaginationFaceSet(paginationArr.slice(0, 5));
     }
   }, [isdashboardScreenerSuccess]);
 
   const formatTableData = () => {
     try {
-      setActivePage(1);
       const headers = [
         'previous_recommendation',
-        'recommended',
+        'recommendation',
         'previous_recommendation',
         'close',
         'pChange',
@@ -213,8 +176,8 @@ const TableComponent: React.FC<TableComponentProps> = ({
         'week_volume_compare',
         'week_volume_compare',
         'volume_greatest',
-        'previous_pattern',
-        'pattern',
+        'completed_pattern',
+        'emerging_pattern',
         'open',
         'high',
         'low',
@@ -228,8 +191,6 @@ const TableComponent: React.FC<TableComponentProps> = ({
       const recordData = isdashboardScreenerSuccess.map((item: any) => {
         return [item.symbol];
       });
-      setAssetDict(recordData);
-      setAssetList(recordData.slice(0, rowsPerPage));
 
       for (let i = 0; i < isdashboardScreenerSuccess.length; i++) {
         let testArr = [];
@@ -265,8 +226,6 @@ const TableComponent: React.FC<TableComponentProps> = ({
         }
         tableData.push(testArr);
       }
-      setStocksDict(tableData);
-      setStockTableData(tableData.slice(0, rowsPerPage));
     } catch (error) {
       console.log({error});
     }
@@ -788,39 +747,17 @@ const TableComponent: React.FC<TableComponentProps> = ({
   let filteredTableFeed =
     tableStocksData &&
     tableStocksData?.filter(item => {
-      // if (!item?.open_gap_pcnt || !item?.year_high) {
-      //   return true;
-      // }
-      // const closeOpenPct_Toggle = calcOperatorValues(
-      //   item?.open_gap_pcnt,
-      //   close_open_pct_operator,
-      //   close_open_pct_value,
-      // );
-      // const fiftyTwoWeeksHighPcnt = JSON.parse(item?.year_high)?.year_high_gap_pcnt;
-      // const fiftyTwoWeeksHighToggle = calcOperatorValues(
-      //   fiftyTwoWeeksHighPcnt,
-      //   fiftytwo_weeks_high_operator,
-      //   fiftytwo_weeks_high_value,
-      // );
-      // const fiftyTwoWeeksLowPcnt = JSON.parse(item?.year_low)?.year_low_gap_pcnt;
-      // const fiftyTwoWeeksLowToggle = calcOperatorValues(
-      //   fiftyTwoWeeksLowPcnt,
-      //   fiftytwo_weeks_low_operator,
-      //   fiftytwo_weeks_low_value,
-      // );
       const date_toggle =
         recommendation_filter === 'All'
           ? true
           : item.previous_recommendation?.recommendation === recommendation_filter;
       return (
-        (item?.previous_pattern === previous_pattern ||
-          !previous_pattern ||
-          previous_pattern === 'all') &&
-        (item.pattern === current_pattern || !current_pattern || current_pattern === 'all') &&
-        // closeOpenPct_Toggle &&
-        // fiftyTwoWeeksHighToggle &&
-        // fiftyTwoWeeksLowToggle &&
-        date_toggle
+        (item?.completed_pattern === completed_pattern ||
+          !completed_pattern ||
+          completed_pattern === 'all') &&
+        (item.emerging_pattern === emerging_pattern ||
+          !emerging_pattern ||
+          emerging_pattern === 'all')
       );
     });
 
@@ -828,10 +765,11 @@ const TableComponent: React.FC<TableComponentProps> = ({
     filteredTableFeed &&
     filteredTableFeed?.map(colData => {
       return {
-        symbol: colData?.symbol,
-        symbol_id: colData?.symbol_id,
-        segment: colData?.segment,
+        symbol: colData?.stock_id_id__name,
+        symbol_id: colData?.stock_id_id,
+        segment: colData?.stock_id_id__segment,
         isStar: colData?.isStar,
+        isGreen: colData?.isGreen,
       };
     }); /// use for left side show list of symbol
 
@@ -870,7 +808,6 @@ const TableComponent: React.FC<TableComponentProps> = ({
                 }}>
                 <Text allowFontScaling={false} style={[styles.text, {fontWeight: 'bold'}]}>
                   Screener Green Signal
-                  {/* <Text style={{color: COLORS.Binance_green}}>{rowData[item]?.recommendation}</Text> */}
                 </Text>
                 <Text
                   allowFontScaling={false}
@@ -896,7 +833,6 @@ const TableComponent: React.FC<TableComponentProps> = ({
               )}
               <View style={styles.recView}>
                 <Text allowFontScaling={false} style={[styles.text]}>
-                  {/* Recommended {rowData[item]?.recommendation} Date */}
                   Green Signal Date
                 </Text>
                 <Text style={[styles.text]} allowFontScaling={false}>
@@ -954,9 +890,6 @@ const TableComponent: React.FC<TableComponentProps> = ({
                     }}>
                     <Text allowFontScaling={false} style={[styles.text, {fontWeight: 'bold'}]}>
                       Screener Red Alert
-                      {/* <Text style={{color: COLORS.Binance_red}}>
-                        {rowData[item]?.recommendation}
-                      </Text> */}
                     </Text>
                     <Text
                       allowFontScaling={false}
@@ -972,7 +905,6 @@ const TableComponent: React.FC<TableComponentProps> = ({
                   </View>
                   <View style={styles.recView}>
                     <Text allowFontScaling={false} style={[styles.text]}>
-                      {/* Recommended {rowData[item]?.recommendation} Date */}
                       Red Alert Date
                     </Text>
                     <Text style={[styles.text]} allowFontScaling={false}>
@@ -1116,11 +1048,10 @@ const TableComponent: React.FC<TableComponentProps> = ({
         </>
       );
     } else if (rowIndex === 6) {
-      let volObject = JSON.parse(rowData[item]);
       return (
         <>
           <Text allowFontScaling={false} style={[styles.text]}>
-            {volObject?.volume}
+            {rowData[item]?.volume}
           </Text>
           <Text
             allowFontScaling={false}
@@ -1128,20 +1059,19 @@ const TableComponent: React.FC<TableComponentProps> = ({
               styles.text,
               {
                 textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center',
-                color: volObject?.volume_pcnt >= 0 ? COLORS.Binance_green : COLORS.Binance_red,
+                color: rowData[item]?.volume_pcnt >= 0 ? COLORS.Binance_green : COLORS.Binance_red,
               },
             ]}>
-            {volObject?.volume_pcnt?.toString() || '---'}
-            {volObject?.volume_pcnt && '%'}
+            {rowData[item]?.volume_pcnt?.toString() || '---'}
+            {rowData[item]?.volume_pcnt && '%'}
           </Text>
         </>
       );
     } else if (rowIndex === 7) {
-      let volObject = JSON.parse(rowData[item]);
       return (
         <>
           <Text allowFontScaling={false} style={[styles.text]}>
-            {rowData?.ten_days_avgVolume}
+            {rowData?.avgVolume}
           </Text>
           <Text
             allowFontScaling={false}
@@ -1149,12 +1079,11 @@ const TableComponent: React.FC<TableComponentProps> = ({
               styles.text,
               {
                 textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center',
-                color:
-                  rowData?.ten_days_avg_pChange >= 0 ? COLORS.Binance_green : COLORS.Binance_red,
+                color: rowData?.week_pChange >= 0 ? COLORS.Binance_green : COLORS.Binance_red,
               },
             ]}>
-            {rowData?.ten_days_avg_pChange || CONSTANT_TEXT.BLANK_FIELD}
-            {rowData?.ten_days_avg_pChange && '%'}
+            {rowData?.week_pChange || CONSTANT_TEXT.BLANK_FIELD}
+            {rowData?.week_pChange && '%'}
           </Text>
         </>
       );
@@ -1178,40 +1107,42 @@ const TableComponent: React.FC<TableComponentProps> = ({
         </>
       );
     } else if (rowIndex === 15) {
-      let temp = JSON.parse(rowData[item]);
       return (
         <>
           <Text
             allowFontScaling={false}
             style={[styles.text, {textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center'}]}>
-            {temp?.year_high || CONSTANT_TEXT.BLANK_FIELD}
+            {rowData[item]?.year_high || CONSTANT_TEXT.BLANK_FIELD}
           </Text>
           <Text allowFontScaling={false} style={[styles.text]}>
-            {temp?.year_high_gap_pcnt || CONSTANT_TEXT.BLANK_FIELD}
-            {temp?.year_high_gap_pcnt > 0 && '%'}
+            {rowData[item]?.year_high_gap_pcnt || CONSTANT_TEXT.BLANK_FIELD}
+            {rowData[item]?.year_high_gap_pcnt > 0 && '%'}
           </Text>
           <Text allowFontScaling={false} style={[styles.text]}>
-            {temp?.year_high_day_ago}
-            {temp?.year_high_day_ago >= 0 ? CONSTANT_TEXT.DAYS_AGO : CONSTANT_TEXT.BLANK_FIELD}
+            {rowData[item]?.year_high_day_ago}
+            {rowData[item]?.year_high_day_ago >= 0
+              ? CONSTANT_TEXT.DAYS_AGO
+              : CONSTANT_TEXT.BLANK_FIELD}
           </Text>
         </>
       );
     } else if (rowIndex === 16) {
-      let temp = JSON.parse(rowData[item]);
       return (
         <>
           <Text
             allowFontScaling={false}
             style={[styles.text, {textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center'}]}>
-            {temp?.year_low || '---'}
+            {rowData[item]?.year_low || '---'}
           </Text>
           <Text allowFontScaling={false} style={[styles.text]}>
-            {temp?.year_low_gap_pcnt || CONSTANT_TEXT.BLANK_FIELD}
-            {temp?.year_low_gap_pcnt && '%'}
+            {rowData[item]?.year_low_gap_pcnt || CONSTANT_TEXT.BLANK_FIELD}
+            {rowData[item]?.year_low_gap_pcnt && '%'}
           </Text>
           <Text allowFontScaling={false} style={[styles.text]}>
-            {temp?.year_low_day_ago}
-            {temp?.year_low_day_ago >= 0 ? CONSTANT_TEXT.DAYS_AGO : CONSTANT_TEXT.BLANK_FIELD}
+            {rowData[item]?.year_low_day_ago}
+            {rowData[item]?.year_low_day_ago >= 0
+              ? CONSTANT_TEXT.DAYS_AGO
+              : CONSTANT_TEXT.BLANK_FIELD}
           </Text>
         </>
       );
@@ -1244,7 +1175,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
         dispatch(getAlert({userid}));
       });
     }
-  }, [isFocused, getAlert]);
+  }, [isFocused]);
 
   const isAlerted = (symbol_id: number) => {
     const alertIndex = isGetAlertSuccess.findIndex((item: any) => item.symbol_id === symbol_id);
@@ -1262,7 +1193,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
     setIsPrevPatternModal(true);
   };
   const ItemComponent = (props: any) => {
-    //current pattern dropdown ui
+    //current emerging_pattern dropdown ui
     const {item, index, pattern_value} = props;
     return (
       <View>
@@ -1353,7 +1284,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
           symbolId={symbolId} // send symbol id
         />
       ) : null}
-
+      {/* 
       {0 == 1 ? (
         <Spinner
           visible={true}
@@ -1361,224 +1292,184 @@ const TableComponent: React.FC<TableComponentProps> = ({
           textStyle={styles.spinnerTextStyle}
           overlayColor="red"
         />
-      ) : (
-        <>
-          <View style={styles.tableContainer}>
-            <View style={styles.leftCol}>
-              {/* Blank Cell */}
-              <TouchableWithoutFeedback onPress={() => handleSortColumn('symbol')}>
-                <View style={styles.blankCell}>
-                  <Text
-                    allowFontScaling={false}
-                    style={{
-                      color: '#4A5568',
-                      // fontFamily: FONTS.RobotoRegular,
-                      fontSize: normalizeFont(12),
-                    }}>
-                    Symbol
+      ) : ( */}
+      <>
+        <View style={styles.tableContainer}>
+          <View style={styles.leftCol}>
+            {/* Blank Cell */}
+            <TouchableWithoutFeedback onPress={() => handleSortColumn('symbol')}>
+              <View style={styles.blankCell}>
+                <Text
+                  allowFontScaling={false}
+                  style={{
+                    color: '#4A5568',
+                    // fontFamily: FONTS.RobotoRegular,
+                    fontSize: normalizeFont(12),
+                  }}>
+                  Symbol
+                </Text>
+                <Image
+                  resizeMode="contain"
+                  style={[styles.sortIcon]}
+                  source={
+                    sortDirection === 'asc' && sorteeCol === 'symbol'
+                      ? IMAGES.Sorting_Down
+                      : IMAGES.Sorting_Up
+                  }
+                />
+              </View>
+            </TouchableWithoutFeedback>
+            {/* Left Container : scroll synced */}
+            <ScrollView
+              ref={leftRef}
+              style={styles.mainScroll}
+              scrollEnabled={false}
+              showsVerticalScrollIndicator={false}>
+              {noDataFound ? (
+                <View style={{width: '100%', alignItems: 'center'}}>
+                  <Text allowFontScaling={false} style={styles.noDataLabel}>
+                    No Data Found..
                   </Text>
-                  <Image
-                    resizeMode="contain"
-                    style={[styles.sortIcon]}
-                    source={
-                      sortDirection === 'asc' && sorteeCol === 'symbol'
-                        ? IMAGES.Sorting_Down
-                        : IMAGES.Sorting_Up
-                    }
-                  />
                 </View>
-              </TouchableWithoutFeedback>
-              {/* Left Container : scroll synced */}
-              <ScrollView
-                ref={leftRef}
-                style={styles.mainScroll}
-                scrollEnabled={false}
-                showsVerticalScrollIndicator={false}>
-                {noDataFound ? (
-                  <View style={{width: '100%', alignItems: 'center'}}>
-                    <Text allowFontScaling={false} style={styles.noDataLabel}>
-                      No Data Found..
-                    </Text>
-                  </View>
-                ) : (
-                  <Table>
-                    {symblolColumn &&
-                      symblolColumn.map(
-                        (
-                          {
-                            symbol,
-                            symbol_id,
-                            segment,
-                            isStar,
-                          }: {symbol: string; symbol_id: number; segment: string; isStar: boolean},
-                          index: number,
-                        ) => (
-                          <View key={index} style={[styles.rowbox]}>
-                            <View
-                              style={[
-                                styles.cell,
-                                {
-                                  width: '100%',
-                                  alignItems: 'center',
-                                },
-                              ]}>
-                              <View style={styleBase.inRow}>
-                                <Text
-                                  allowFontScaling={false}
-                                  style={styles.txtsymbolName}
-                                  onPress={() => {
-                                    navigation('SearchDetailScreen', {
-                                      symbol: symbol,
-                                      segment: segment,
-                                    });
-                                  }}>
-                                  {symbol?.replace('%26', '&') ?? ''}
-                                </Text>
-                                {isStar && (
-                                  <Image
-                                    source={IMAGES.STAR_ICON}
-                                    style={{height: scaleHeight(18), width: scaleWidth(18)}}
-                                  />
-                                )}
-                              </View>
-
-                              <View style={styles.IconContainer}>
-                                {/* <View>
-                                  <TouchableWithoutFeedback //chart
-                                    onPress={() => handleWebViewLink(symbol)}>
-                                    <Image // handle webview
-                                      alt=""
-                                      resizeMode="contain"
-                                      style={[styles.alertIcon]}
-                                      source={IMAGES.Chart_icon}
-                                    />
-                                  </TouchableWithoutFeedback>
-                                </View> */}
-
-                                {/* {isSymbolAddedToWatchlist(symbol) ? ( /// use for watchlist
-                                  <TouchableWithoutFeedback
-                                    onPress={() => {
-                                      handleWatchlistBox(symbol, symbol_id);
-                                    }}>
-                                    <Image //watchlist icon
-                                      alt=""
-                                      resizeMode="contain"
-                                      style={[styles.alertIcon]}
-                                      source={IMAGES.Save_Icon}
-                                    />
-                                  </TouchableWithoutFeedback>
-                                ) : (
-                                  <TouchableWithoutFeedback
-                                    onPress={() => {
-                                      handleWatchlistBox(symbol, symbol_id);
-                                    }}>
-                                    <Image //watchlist icon
-                                      alt=""
-                                      resizeMode="contain"
-                                      style={[styles.alertIcon]}
-                                      source={IMAGES.unsaveicon}
-                                    />
-                                  </TouchableWithoutFeedback>
-                                )} */}
-                                {/* {isAlerted(symbol_id) ? ( //Alert symbol
-                                  <TouchableWithoutFeedback
-                                    onPress={() => handleAlertSubscribe(symbol, symbol_id)}>
-                                    <Image
-                                      alt=""
-                                      resizeMode="contain"
-                                      style={[styles.alertIcon]}
-                                      source={IMAGES.Bell_Ring}
-                                    />
-                                  </TouchableWithoutFeedback>
-                                ) : (
-                                  <TouchableWithoutFeedback
-                                    onPress={() => handleAlertSubscribe(symbol, symbol_id)}>
-                                    <Image
-                                      alt=""
-                                      resizeMode="contain"
-                                      style={[styles.alertIcon]}
-                                      source={IMAGES.Bell}
-                                    />
-                                  </TouchableWithoutFeedback>
-                                )} */}
-
-                                <TouchableOpacity
-                                  style={{
-                                    backgroundColor: '#F1F5F9',
-                                    borderRadius: scaleWidth(5),
-                                    marginBottom: 3,
-                                    paddingHorizontal: scaleWidth(7),
-                                  }}>
-                                  <View style={styleBase.inrowspaceBetween}>
-                                    {isAlerted(symbol_id) ? ( //Alert symbol
-                                      <TouchableWithoutFeedback
-                                        onPress={() => handleAlertSubscribe(symbol, symbol_id)}>
-                                        <Image
-                                          alt=""
-                                          resizeMode="contain"
-                                          style={[styles.alertIcon]}
-                                          source={IMAGES.Bell_Ring}
-                                        />
-                                      </TouchableWithoutFeedback>
-                                    ) : (
-                                      <TouchableWithoutFeedback
-                                        onPress={() => handleAlertSubscribe(symbol, symbol_id)}>
-                                        <Image
-                                          alt=""
-                                          resizeMode="contain"
-                                          style={[styles.alertIcon]}
-                                          source={IMAGES.Bell}
-                                        />
-                                      </TouchableWithoutFeedback>
-                                    )}
-                                    <Text style={{fontSize: normalizeFont(8), color: '#37383A'}}>
-                                      ADD ALERT
-                                    </Text>
-                                  </View>
-                                </TouchableOpacity>
-                                <TouchableOpacity
-                                  style={{
-                                    backgroundColor: '#F1F5F9',
-                                    borderRadius: scaleWidth(5),
-                                    paddingHorizontal: scaleWidth(7),
-                                  }}>
-                                  <View style={styleBase.inrowspaceBetween}>
-                                    {isSymbolAddedToWatchlist(symbol) ? ( /// use for watchlist
-                                      <TouchableWithoutFeedback
-                                        onPress={() => {
-                                          handleWatchlistBox(symbol, symbol_id);
-                                        }}>
-                                        <Image //watchlist icon
-                                          alt=""
-                                          resizeMode="contain"
-                                          style={[styles.alertIcon]}
-                                          source={IMAGES.Save_Icon}
-                                        />
-                                      </TouchableWithoutFeedback>
-                                    ) : (
-                                      <TouchableWithoutFeedback
-                                        onPress={() => {
-                                          handleWatchlistBox(symbol, symbol_id);
-                                        }}>
-                                        <Image //watchlist icon
-                                          alt=""
-                                          resizeMode="contain"
-                                          style={[styles.alertIcon]}
-                                          source={IMAGES.unsaveicon}
-                                        />
-                                      </TouchableWithoutFeedback>
-                                    )}
-
-                                    <Text style={{fontSize: normalizeFont(8), color: '#37383A'}}>
-                                      WATCHLIST
-                                    </Text>
-                                  </View>
-                                </TouchableOpacity>
-                              </View>
+              ) : (
+                <Table>
+                  {symblolColumn &&
+                    symblolColumn.map(
+                      (
+                        {
+                          symbol,
+                          symbol_id,
+                          segment,
+                          isStar,
+                          isGreen,
+                        }: {
+                          symbol: string;
+                          symbol_id: number;
+                          segment: string;
+                          isStar: boolean;
+                          isGreen: boolean;
+                        },
+                        index: number,
+                      ) => ( 
+                        <View key={index} style={[styles.rowbox]}>
+                          <View
+                            style={[
+                              styles.cell,
+                              {
+                                width: '100%',
+                                alignItems: 'center',
+                                backgroundColor: isGreen ? '#cdeed6' : '#fff',
+                              },
+                            ]}>
+                            <View style={styleBase.inRow}>
+                              <Text
+                                allowFontScaling={false}
+                                style={styles.txtsymbolName}
+                                onPress={() => {
+                                  navigation('SearchDetailScreen', {
+                                    symbol: symbol,
+                                    segment: segment,
+                                  });
+                                }}>
+                                {symbol?.replace('%26', '&') ?? ''}
+                              </Text>
+                              {isStar && (
+                                <Image
+                                  source={IMAGES.STAR_ICON}
+                                  style={{height: scaleHeight(18), width: scaleWidth(18)}}
+                                />
+                              )}
                             </View>
 
-                            {!isSubscribed && (
-                              <View
+                            <View style={styles.IconContainer}>
+                              <TouchableOpacity
+                                style={{
+                                  backgroundColor: '#F1F5F9',
+                                  borderRadius: scaleWidth(5),
+                                  marginBottom: 3,
+                                  paddingHorizontal: scaleWidth(7),
+                                }}>
+                                <View style={styleBase.inrowspaceBetween}>
+                                  {isAlerted(symbol_id) ? ( //Alert symbol
+                                    <TouchableWithoutFeedback
+                                      onPress={() => handleAlertSubscribe(symbol, symbol_id)}>
+                                      <Image
+                                        alt=""
+                                        resizeMode="contain"
+                                        style={[styles.alertIcon]}
+                                        source={IMAGES.Bell_Ring}
+                                      />
+                                    </TouchableWithoutFeedback>
+                                  ) : (
+                                    <TouchableWithoutFeedback
+                                      onPress={() => handleAlertSubscribe(symbol, symbol_id)}>
+                                      <Image
+                                        alt=""
+                                        resizeMode="contain"
+                                        style={[styles.alertIcon]}
+                                        source={IMAGES.Bell}
+                                      />
+                                    </TouchableWithoutFeedback>
+                                  )}
+                                  <Text style={{fontSize: normalizeFont(8), color: '#37383A'}}>
+                                    ADD ALERT
+                                  </Text>
+                                </View>
+                              </TouchableOpacity>
+                              <TouchableOpacity
+                                style={{
+                                  backgroundColor: '#F1F5F9',
+                                  borderRadius: scaleWidth(5),
+                                  paddingHorizontal: scaleWidth(7),
+                                }}>
+                                <View style={styleBase.inrowspaceBetween}>
+                                  {isSymbolAddedToWatchlist(symbol) ? ( /// use for watchlist
+                                    <TouchableWithoutFeedback
+                                      onPress={() => {
+                                        handleWatchlistBox(symbol, symbol_id);
+                                      }}>
+                                      <Image //watchlist icon
+                                        alt=""
+                                        resizeMode="contain"
+                                        style={[styles.alertIcon]}
+                                        source={IMAGES.Save_Icon}
+                                      />
+                                    </TouchableWithoutFeedback>
+                                  ) : (
+                                    <TouchableWithoutFeedback
+                                      onPress={() => {
+                                        handleWatchlistBox(symbol, symbol_id);
+                                      }}>
+                                      <Image //watchlist icon
+                                        alt=""
+                                        resizeMode="contain"
+                                        style={[styles.alertIcon]}
+                                        source={IMAGES.unsaveicon}
+                                      />
+                                    </TouchableWithoutFeedback>
+                                  )}
+
+                                  <Text style={{fontSize: normalizeFont(8), color: '#37383A'}}>
+                                    WATCHLIST
+                                  </Text>
+                                </View>
+                              </TouchableOpacity>
+                            </View>
+                          </View>
+
+                          {!isSubscribed && (
+                            <View
+                              style={{
+                                position: 'absolute',
+                                width: '100%',
+                                height: '100%',
+                                justifyContent: 'center',
+                                alignItems: 'center',
+                                flex: 1,
+                                alignSelf: 'center',
+                              }}>
+                              <TouchableOpacity
+                                activeOpacity={1}
                                 style={{
                                   position: 'absolute',
                                   width: '100%',
@@ -1587,317 +1478,272 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                   alignItems: 'center',
                                   flex: 1,
                                   alignSelf: 'center',
+                                }}
+                                onPress={() => {
+                                  showSubscriptionAlert();
                                 }}>
-                                <TouchableOpacity
-                                  activeOpacity={1}
-                                  style={{
-                                    position: 'absolute',
-                                    width: '100%',
-                                    height: '100%',
-                                    justifyContent: 'center',
-                                    alignItems: 'center',
-                                    flex: 1,
-                                    alignSelf: 'center',
-                                  }}
-                                  onPress={() => {
-                                    showSubscriptionAlert();
-                                  }}>
-                                  <Image
-                                    alt=""
-                                    // resizeMode=""
-                                    style={[styles.LockIcon]}
-                                    source={IMAGES.SUBSCRIPTION_LOCK.LOCKICON_SQUARE}
-                                  />
-                                </TouchableOpacity>
-                              </View>
-                            )}
+                                <Image
+                                  alt=""
+                                  // resizeMode=""
+                                  style={[styles.LockIcon]}
+                                  source={IMAGES.SUBSCRIPTION_LOCK.LOCKICON_SQUARE}
+                                />
+                              </TouchableOpacity>
+                            </View>
+                          )}
+                        </View>
+                      ),
+                    )}
+                </Table>
+              )}
+            </ScrollView>
+          </View>
+          {/* Right Column */}
+          <View style={styles.rightCol}>
+            <ScrollView horizontal={true} bounces={false}>
+              <View>
+                {/* Right Column Tabs -> sell/buy */}
+                <ScrollView horizontal>
+                  {stockTable.tableHead.map((item, index) => (
+                    <TouchableWithoutFeedback
+                      key={`stock${index}`}
+                      onPress={() => handleSortColumn(item.col)}>
+                      <View
+                        style={[
+                          styles.tableHeader,
+                          {
+                            width:
+                              selectData?.recommend_type === 'Sell' ||
+                              selectData?.timeframe === 'latest'
+                                ? stockTable.widthArrsell[index]
+                                : stockTable.widthArr[index],
+                            backgroundColor: '#F0F0F0',
+                          },
+                        ]}>
+                        <View style={{flexDirection: 'column', flex: 1}}>
+                          <View style={styles.tabheaderText}>
+                            <Text allowFontScaling={false} style={[styles.headertxt]}>
+                              {item?.label}
+                            </Text>
                           </View>
-                        ),
-                      )}
-                  </Table>
-                )}
-              </ScrollView>
-            </View>
-            {/* Right Column */}
-            <View style={styles.rightCol}>
-              <ScrollView horizontal={true} bounces={false}>
-                {stocksDict.length > 0 ? (
-                  <View>
-                    {/* Right Column Tabs -> sell/buy */}
-                    <ScrollView horizontal>
-                      {stockTable.tableHead.map((item, index) => (
-                        <TouchableWithoutFeedback
-                          key={`stock${index}`}
-                          onPress={() => handleSortColumn(item.col)}>
                           <View
-                            style={[
-                              styles.tableHeader,
-                              {
-                                width:
-                                  selectData?.recommend_type === 'Sell' ||
-                                  selectData?.timeframe === 'latest'
-                                    ? stockTable.widthArrsell[index]
-                                    : stockTable.widthArr[index],
-                                backgroundColor: '#F0F0F0',
-                              },
-                            ]}>
-                            <View style={{flexDirection: 'column', flex: 1}}>
-                              <View style={styles.tabheaderText}>
-                                <Text allowFontScaling={false} style={[styles.headertxt]}>
-                                  {item?.label}
-                                </Text>
-                              </View>
-                              {/* <View
-                                style={{
-                                  flexDirection: 'row',
-                                  position: 'absolute',
-                                  marginTop: 5,
-                                  width: '100%',
-                                  justifyContent: 'center',
+                            style={{
+                              flexDirection: 'row',
+                              justifyContent: 'center',
+                              marginTop: scaleHeight(4),
+                              height: '100%',
+                            }}>
+                            {index !== 1 &&
+                              index !== 2 &&
+                              index !== 9 &&
+                              index !== 10 && ( //sorting icon
+                                <Image
+                                  alt=""
+                                  resizeMode="contain"
+                                  style={[styles.sortIcon]}
+                                  source={
+                                    sortDirection === 'asc' && sorteeCol === item.col
+                                      ? IMAGES.Sorting_Down
+                                      : IMAGES.Sorting_Up
+                                  }
+                                />
+                              )}
+                            {index !== 2 && (
+                              <TouchableOpacity //question mark tooltip Icon
+                                onPress={() => {
+                                  handleSuggestion(index);
                                 }}>
-                                {index == 0 && ( //all tab
-                                  <TouchableOpacity
-                                    onPress={() =>
-                                      dispatch(
-                                        setSelectedFilters({
-                                          value: 'All',
-                                          filter_type: 'recommendation_filter',
-                                        }),
-                                      )
-                                    }>
-                                    <Image
-                                      source={IMAGES.All_Logo}
-                                      style={{height: 20, width: 20}}
-                                    />
-                                  </TouchableOpacity>
-                                )}
-                              </View> */}
-                              <View
-                                style={{
-                                  flexDirection: 'row',
-                                  justifyContent: 'center',
-                                  marginTop: scaleHeight(4),
-                                  height: '100%',
-                                }}>
-                                {index !== 1 &&
-                                  index !== 2 &&
-                                  index !== 9 &&
-                                  index !== 10 && ( //sorting icon
-                                    <Image
-                                      alt=""
-                                      resizeMode="contain"
-                                      style={[styles.sortIcon]}
-                                      source={
-                                        sortDirection === 'asc' && sorteeCol === item.col
-                                          ? IMAGES.Sorting_Down
-                                          : IMAGES.Sorting_Up
-                                      }
-                                    />
-                                  )}
-                                {index !== 2 && (
-                                  <TouchableOpacity //question mark tooltip Icon
-                                    onPress={() => {
-                                      handleSuggestion(index);
-                                    }}>
-                                    <Image
-                                      source={item?.icon}
-                                      style={{
-                                        height: scaleHeight(18),
-                                        width: scaleWidth(15),
-                                        marginRight: scaleWidth(3),
-                                        marginTop: scaleHeight(3),
-                                      }}
-                                    />
-                                  </TouchableOpacity>
-                                )}
+                                <Image
+                                  source={item?.icon}
+                                  style={{
+                                    height: scaleHeight(18),
+                                    width: scaleWidth(15),
+                                    marginRight: scaleWidth(3),
+                                    marginTop: scaleHeight(3),
+                                  }}
+                                />
+                              </TouchableOpacity>
+                            )}
 
-                                {index == 9 && ( // previoues candlestick pattern
-                                  <View style={{width: '70%', height: '100%'}}>
-                                    <View
-                                      style={{
-                                        width: '100%',
-                                        backgroundColor: COLORS.White,
-                                        padding: FixedValue.CONSTANT_VALUE_1,
-                                      }}>
-                                      <TouchableOpacity
-                                        style={styles.candlestick}
-                                        activeOpacity={0.8}
-                                        onPress={openPrev_Pattern_Modal}>
-                                        <Text
-                                          allowFontScaling={false}
-                                          style={{color: 'black'}}
-                                          numberOfLines={1}>
-                                          {previous_pattern}
-                                        </Text>
-                                        <View>
-                                          <Image
-                                            alt=""
-                                            resizeMode="contain"
-                                            style={[styles.sortIcon2]}
-                                            source={
-                                              isPrevClicked ? IMAGES.Down_Arrow : IMAGES.Up_Arrow
-                                            }
-                                          />
-                                        </View>
-                                      </TouchableOpacity>
-                                      <Modal
-                                        visible={isprevPatternModal}
-                                        animationType="slide"
-                                        transparent>
-                                        <TouchableOpacity
-                                          onPress={() => {
-                                            setIsPrevPatternModal(false);
-                                          }}
-                                          style={styles.modalContainer}>
-                                          <View style={styles.patternView}>
-                                            <TextInput //use for search in modal previous pattern
-                                              placeholder="search Patterns"
-                                              style={styles.searchInputs}
-                                              onChangeText={prev_pattern_Search}
-                                              value={prevSearchTerm}
-                                              placeholderTextColor={COLORS.gray}
-                                            />
-                                            <FlatList
-                                              style={styles.flatListStyle}
-                                              data={patternFilteredData}
-                                              renderItem={({item, index}) => (
-                                                <RenderComponent
-                                                  item={item}
-                                                  pattern_value="previous_pattern"
-                                                  index={index}
-                                                />
-                                              )}
-                                              keyExtractor={item => item.id.toString()}
-                                            />
-                                          </View>
-                                        </TouchableOpacity>
-                                      </Modal>
+                            {index == 9 && ( // previoues candlestick pattern
+                              <View style={{width: '70%', height: '100%'}}>
+                                <View
+                                  style={{
+                                    width: '100%',
+                                    backgroundColor: COLORS.White,
+                                    padding: FixedValue.CONSTANT_VALUE_1,
+                                  }}>
+                                  <TouchableOpacity
+                                    style={styles.candlestick}
+                                    activeOpacity={0.8}
+                                    onPress={openPrev_Pattern_Modal}>
+                                    <Text
+                                      allowFontScaling={false}
+                                      style={{color: 'black'}}
+                                      numberOfLines={1}>
+                                      {completed_pattern}
+                                    </Text>
+                                    <View>
+                                      <Image
+                                        alt=""
+                                        resizeMode="contain"
+                                        style={[styles.sortIcon2]}
+                                        source={isPrevClicked ? IMAGES.Down_Arrow : IMAGES.Up_Arrow}
+                                      />
                                     </View>
-                                  </View>
-                                )}
-                                {index == 10 && ( // use for current candlestick pattern dropdown modal
-                                  <View
-                                    style={{
-                                      width: '70%',
-                                      height: '100%',
-                                    }}>
+                                  </TouchableOpacity>
+                                  <Modal
+                                    visible={isprevPatternModal}
+                                    animationType="none"
+                                    transparent>
                                     <TouchableOpacity
-                                      style={styles.candlestick}
-                                      activeOpacity={0.8}
-                                      onPress={openModal}>
-                                      <Text
-                                        allowFontScaling={false}
-                                        style={{color: 'black'}}
-                                        numberOfLines={1}>
-                                        {current_pattern}
-                                      </Text>
-                                      <View>
-                                        <Image
-                                          alt=""
-                                          resizeMode="contain"
-                                          style={[styles.sortIcon2]}
-                                          source={isClicked ? IMAGES.Down_Arrow : IMAGES.Up_Arrow}
+                                      onPress={() => {
+                                        setIsPrevPatternModal(false);
+                                      }}
+                                      style={styles.modalContainer}>
+                                      <View style={styles.patternView}>
+                                        <TextInput //use for search in modal previous pattern
+                                          placeholder="search Patterns"
+                                          style={styles.searchInputs}
+                                          onChangeText={prev_pattern_Search}
+                                          value={prevSearchTerm}
+                                          placeholderTextColor={COLORS.gray}
+                                        />
+                                        <FlatList
+                                          style={styles.flatListStyle}
+                                          data={patternFilteredData}
+                                          renderItem={({item, index}) => (
+                                            <RenderComponent
+                                              item={item}
+                                              pattern_value="completed_pattern"
+                                              index={index}
+                                            />
+                                          )}
+                                          keyExtractor={item => item.id.toString()}
                                         />
                                       </View>
                                     </TouchableOpacity>
-                                    <Modal visible={modalVisible} animationType="slide" transparent>
-                                      <TouchableOpacity
-                                        onPress={() => {
-                                          setModalVisible(false);
-                                        }}
-                                        style={styles.modalContainer}>
-                                        <View style={styles.patternView}>
-                                          <TextInput
-                                            placeholder="search Patterns"
-                                            style={styles.searchInputs}
-                                            onChangeText={handleSearch}
-                                            value={searchTerm}
-                                            placeholderTextColor={COLORS.gray}
-                                          />
-                                          <FlatList
-                                            style={styles.flatListStyle}
-                                            data={filteredData}
-                                            renderItem={({item, index}) => (
-                                              <ItemComponent
-                                                item={item}
-                                                index={index}
-                                                pattern_value="current_pattern"
-                                              />
-                                            )}
-                                            keyExtractor={item => item.id.toString()}
-                                          />
-                                        </View>
-                                      </TouchableOpacity>
-                                    </Modal>
-                                  </View>
-                                )}
+                                  </Modal>
+                                </View>
                               </View>
-                            </View>
-                          </View>
-                        </TouchableWithoutFeedback>
-                      ))}
-                    </ScrollView>
-                    <ScrollView
-                      ref={rightRef}
-                      style={styles.dataWrapper}
-                      scrollEventThrottle={16}
-                      bounces={false}
-                      onScroll={({nativeEvent}) => {
-                        const {y} = nativeEvent.contentOffset;
-                        leftRef.current?.scrollTo({y, animated: false});
-                      }}>
-                      {isdashboardScreenerSuccess && isdashboardScreenerSuccess.length === 0 ? (
-                        <View style={styles.nodataView}>
-                          <Image
-                            source={IMAGES.Alert}
-                            style={styles.rightIcon}
-                            resizeMode="contain"
-                          />
-                          <Text allowFontScaling={false} style={styles.noDataLabel}>
-                            {CONSTANT_TEXT.NO_DATA_FOUNG}
-                          </Text>
-                        </View>
-                      ) : (
-                        <Table>
-                          {filteredTableFeed &&
-                            filteredTableFeed.map((rowData: any, index: number) => (
+                            )}
+                            {index == 10 && ( // use for current candlestick pattern dropdown modal
                               <View
-                                key={`stockTab${index}`}
-                                style={[
-                                  styles.rowbox,
-                                  {backgroundColor: index % 2 === 0 ? '#fff' : '#f5f5f5'},
-                                ]}>
-                                {tableHeaders.map((item: any, rowIndex: number) => (
-                                  <View
-                                    key={`tableHead${rowIndex}`}
-                                    style={[
-                                      styles.cell,
-                                      {
-                                        width:
-                                          selectData?.recommend_type === 'Sell' ||
-                                          selectData?.timeframe === 'latest'
-                                            ? stockTable.widthArrsell[rowIndex]
-                                            : stockTable.widthArr[rowIndex],
-                                        backgroundColor: [0].includes(rowIndex)
-                                          ? '#DFFFE8'
-                                          : 'transparent',
-                                      },
-                                    ]}>
-                                    {getCellContent(rowIndex, rowData, item)}
+                                style={{
+                                  width: '70%',
+                                  height: '100%',
+                                }}>
+                                <TouchableOpacity
+                                  style={styles.candlestick}
+                                  activeOpacity={0.8}
+                                  onPress={openModal}>
+                                  <Text
+                                    allowFontScaling={false}
+                                    style={{color: 'black'}}
+                                    numberOfLines={1}>
+                                    {emerging_pattern}
+                                  </Text>
+                                  <View>
+                                    <Image
+                                      alt=""
+                                      resizeMode="contain"
+                                      style={[styles.sortIcon2]}
+                                      source={isClicked ? IMAGES.Down_Arrow : IMAGES.Up_Arrow}
+                                    />
                                   </View>
-                                ))}
+                                </TouchableOpacity>
+                                <Modal visible={modalVisible} animationType="slide" transparent>
+                                  <TouchableOpacity
+                                    onPress={() => {
+                                      setModalVisible(false);
+                                    }}
+                                    style={styles.modalContainer}>
+                                    <View style={styles.patternView}>
+                                      <TextInput
+                                        placeholder="search Patterns"
+                                        style={styles.searchInputs}
+                                        onChangeText={handleSearch}
+                                        value={searchTerm}
+                                        placeholderTextColor={COLORS.gray}
+                                      />
+                                      <FlatList
+                                        style={styles.flatListStyle}
+                                        data={filteredData}
+                                        renderItem={({item, index}) => (
+                                          <ItemComponent
+                                            item={item}
+                                            index={index}
+                                            pattern_value="emerging_pattern"
+                                          />
+                                        )}
+                                        keyExtractor={item => item.id.toString()}
+                                      />
+                                    </View>
+                                  </TouchableOpacity>
+                                </Modal>
+                              </View>
+                            )}
+                          </View>
+                        </View>
+                      </View>
+                    </TouchableWithoutFeedback>
+                  ))}
+                </ScrollView>
+                <ScrollView
+                  ref={rightRef}
+                  style={styles.dataWrapper}
+                  scrollEventThrottle={16}
+                  bounces={false}
+                  onScroll={({nativeEvent}) => {
+                    const {y} = nativeEvent.contentOffset;
+                    leftRef.current?.scrollTo({y, animated: false});
+                  }}>
+                  {isdashboardScreenerSuccess && isdashboardScreenerSuccess.length === 0 ? (
+                    <View style={styles.nodataView}>
+                      <Image source={IMAGES.Alert} style={styles.rightIcon} resizeMode="contain" />
+                      <Text allowFontScaling={false} style={styles.noDataLabel}>
+                        {CONSTANT_TEXT.NO_DATA_FOUNG}
+                      </Text>
+                    </View>
+                  ) : (
+                    <Table>
+                      {filteredTableFeed &&
+                        filteredTableFeed.map((rowData: any, index: number) => (
+                          <View
+                            key={`stockTab${index}`}
+                            style={[
+                              styles.rowbox,
+                              {backgroundColor: index % 2 === 0 ? '#fff' : '#f5f5f5'},
+                            ]}>
+                            {tableHeaders.map((item: any, rowIndex: number) => (
+                              <View
+                                key={`tableHead${rowIndex}`}
+                                style={[
+                                  styles.cell,
+                                  {
+                                    width:
+                                      selectData?.recommend_type === 'Sell' ||
+                                      selectData?.timeframe === 'latest'
+                                        ? stockTable.widthArrsell[rowIndex]
+                                        : stockTable.widthArr[rowIndex],
+                                    backgroundColor: [0].includes(rowIndex)
+                                      ? '#DFFFE8'
+                                      : 'transparent',
+                                  },
+                                ]}>
+                                {getCellContent(rowIndex, rowData, item)}
                               </View>
                             ))}
-                        </Table>
-                      )}
-                    </ScrollView>
-                  </View>
-                ) : null}
-              </ScrollView>
-            </View>
+                          </View>
+                        ))}
+                    </Table>
+                  )}
+                </ScrollView>
+              </View>
+            </ScrollView>
           </View>
-        </>
-      )}
+        </View>
+      </>
       {showWatchlist ? (
         <WatchlistPopup
           isVisible={showWatchlist}

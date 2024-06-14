@@ -66,6 +66,9 @@ import {
   getDashboardTabData,
   getDashboardTabDataFailure,
   getDashboardTabDataSuccess,
+  getScreenerData,
+  getScreenerDataSuccess,
+  getScreenerDataFailure,
 } from './dashboardTabDataSlice';
 import {API_ENDPOINTS} from '../../Constants/enums/apiEnum';
 import {
@@ -299,6 +302,7 @@ function* editProfileDataAPI(action) {
     );
     yield put(editProfileDataSuccess(response.data));
   } catch (error) {
+    ToastHandler(false, error?.response?.data?.response?.email?.[0]);
     yield put(editProfileDataError(error.response));
   }
 }
@@ -352,6 +356,16 @@ function* getDashboardTabDataApi(action) {
     yield put(getDashboardTabDataSuccess(response.data));
   } catch (error) {
     yield put(getDashboardTabDataFailure(error.response));
+  }
+}
+function* getScreenerDataApi(action) {
+  try {
+    const response = yield call(() =>
+      getRequestAuth(API_ENDPOINTS.TnibroAppScreener, action.payload),
+    );
+    yield put(getScreenerDataSuccess(response.data));
+  } catch (error) {
+    yield put(getScreenerDataFailure(error.response));
   }
 }
 function* dashboardScreenerApi(action) {
@@ -490,7 +504,7 @@ function* getSymbolListApi(action) {
     yield put(getSymbolListFailure(error.response));
   }
 }
-function* getSearchSymbolApi(action){
+function* getSearchSymbolApi(action) {
   // let userid = action.payload.userid;
   try {
     const response = yield call(() =>
@@ -732,6 +746,7 @@ export default function* rootSaga() {
     takeLatest(verifyEmailOtp, verifyEmailOtpApi),
     takeLatest(getResendEmail, getResendEmailApi),
     takeLatest(getDashboardTabData, getDashboardTabDataApi),
+    takeLatest(getScreenerData, getScreenerDataApi),
     takeLatest(dashboardScreener, dashboardScreenerApi),
     takeLatest(getforgotPasswordEmail, getforgotPasswordEmailApi),
     takeLatest(postVerifyOtp, postVerifyOtpApi),

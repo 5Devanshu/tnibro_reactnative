@@ -90,7 +90,7 @@ const CreateSubscSlice = createSlice({
       state.isLoadingPlan = false;
       state.isSubscPlanSuccess = action?.payload;
       state.isSubscPlanFail = '';
-      state.isSubscribed = action?.payload?.response?.active; // Set subscription status to false on failure
+      state.isSubscribed = action?.payload?.response?.active || action?.payload?.response?.isTrial; // Set subscription status to false on failure
     },
     getSubscriptionPlanFailure(state, action) {
       state.isLoadingPlan = false;

@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from 'react';
-import {View, ScrollView, StyleSheet, ActivityIndicator} from 'react-native';
+import {View, ScrollView, StyleSheet, ActivityIndicator, Text} from 'react-native';
 import VideoComponent from './VideoComponent';
 import {useDispatch, useSelector} from 'react-redux';
 import {Loader} from '../../../Components/Loader';
@@ -7,7 +7,7 @@ import {useIsFocused} from '@react-navigation/native';
 import {goBack} from '../../../Navigation/NavigationService';
 import MainContainer from '../../../Components/MainContainer';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import {COLORS, scaleWidth, styleBase} from '../../../Constants/enums';
+import {COLORS, normalizeFont, scaleHeight, scaleWidth, styleBase} from '../../../Constants/enums';
 import TitleWithBackBtnHeader from '../../../Components/BackButton/TitleWithBackBtnHeader';
 import {advertisement_videos} from '../../../apis/Onboarding/HomeScreenApi/HomeScreenSlice';
 
@@ -23,7 +23,7 @@ const VideoPlayerScreen: React.FC = () => {
   const isFocused = useIsFocused();
 
   const VideoScreeneData = useSelector((state: any) => state.HomeScreenSlice);
-  const {isVideoLoad, isVideoSuccess, isVideoError} = VideoScreeneData;
+  const {isVideoLoad, isVideoSuccess, isVideoError, isVideoLength} = VideoScreeneData;
 
   const [isVideodata, setVideoData] = useState([]);
 
@@ -55,6 +55,17 @@ const VideoPlayerScreen: React.FC = () => {
               <VideoComponent key={index} video={video} />
             ))}
           </View>
+          {isVideoLength === 0 && (
+            <Text
+              style={{
+                fontSize: normalizeFont(20),
+                marginTop: scaleHeight(50),
+                color: COLORS.PrimaryBlack,
+                textAlign: 'center',
+              }}>
+              Currently No Videos Available
+            </Text>
+          )}
         </ScrollView>
       )}
     </MainContainer>

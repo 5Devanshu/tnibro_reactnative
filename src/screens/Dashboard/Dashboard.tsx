@@ -19,7 +19,7 @@ import DeviceInfo from 'react-native-device-info';
 import VersionCheck from 'react-native-version-check';
 import {ToastHandler} from '../../utils/utils';
 import {uploadFcmToken, getAlert, loginReset} from '../../apis/Onboarding/authenticationSlice';
-import {getDashboardTabData} from '../../apis/Onboarding/dashboardTabDataSlice';
+import {getDashboardTabData, getScreenerData} from '../../apis/Onboarding/dashboardTabDataSlice';
 import {getWatchlist} from '../../apis/Onboarding/watchlistSlice';
 import {getTicker} from '../../apis/Onboarding/TickerSlice';
 import {setClearFilter} from '../../apis/Onboarding/selectedFiltersSlice';
@@ -34,7 +34,6 @@ import AnnouncementBanner from './AnnouncementBanner';
 import HorizontalButtonGroup from './TableComponent/chip';
 import TableComponent from './TableComponent/TableComponent';
 import {Recommended, prevDay, Segment, Sector} from '../../utils/dashboardUtils';
-import {getTokenVerify} from '../../apis/Onboarding/TokenVerifyApi/TokenVerifySlice';
 import styles from './style';
 import BackgroundTimer from 'react-native-background-timer';
 import BackgroundFetch from 'react-native-background-fetch';
@@ -95,6 +94,7 @@ const Dashboard: React.FC<any> = (props: any) => {
     isloader,
     noDataFound,
     emptymsg,
+    isScreenerDataSuccess,
   } = dashboardTabData;
   const {isWatchlistSuccess, isWatchlistError} = watchListData;
   const TinymceData = useSelector((state: any) => state.TinymceSlice);
@@ -105,6 +105,7 @@ const Dashboard: React.FC<any> = (props: any) => {
   const [isclick, setIsClick] = React.useState(true);
 
   const getTinymceData = async () => {
+    dispatch(getScreenerData());
     dispatch(getTinymce({screen_name: 'dashboard'}));
   };
   React.useEffect(() => {
@@ -130,13 +131,6 @@ const Dashboard: React.FC<any> = (props: any) => {
     setIsClick(false);
   };
 
-  const getWatchListData = async () => {
-    //use to show all the listing
-    const userid = await AsyncStorage.getItem('userId');
-    if (userid) {
-      // dispatch(getWatchlist({userid: userid}));
-    }
-  };
 
   const renderWatchlist =
     isWatchlistSuccess &&
@@ -330,7 +324,7 @@ const Dashboard: React.FC<any> = (props: any) => {
         timeframe: selectData?.timeframe,
         sector: selectData.sector,
       };
-      dispatch(getDashboardTabData(payload)); //comment this
+      // dispatch(getDashboardTabData(payload)); //comment this
       dispatch(active_topup({userid: userid}));
     });
     updateFcmToken();
@@ -355,7 +349,7 @@ const Dashboard: React.FC<any> = (props: any) => {
           device_id: deviceDetail.getUniqueId,
         }),
       );
-      dispatch(getAlert({userid: userid})); //comment this
+      // dispatch(getAlert({userid: userid})); //comment this
     }
   };
 
@@ -381,12 +375,6 @@ const Dashboard: React.FC<any> = (props: any) => {
     return () => backHandler.remove();
   }, [navigation]);
 
-  const handleGoBack = () => {
-    props?.navigation.openDrawer();
-  };
-  const handleSearch = () => {
-    props?.navigation.navigate(ROUTE_NAME.SEARCH_SCREEN);
-  };
   let userid, oneSignal_userId;
   useEffect(() => {
     const fcmTokenSS = async () => {
@@ -433,21 +421,21 @@ const Dashboard: React.FC<any> = (props: any) => {
     }
   }, [isDashboardTabDataSuccess?.response]);
 
-  useEffect(() => {
-    if (isDashboardTabDataError && isDashboardTabDataError?.detail) {
-      ToastHandler(false, isDashboardTabDataError?.detail || 'Somthing went wrong');
-    }
-  }, [isDashboardTabDataError]);
-  useEffect(() => {
-    if (isWatchlistError && isWatchlistError?.detail) {
-      ToastHandler(false, isWatchlistError?.detail || 'Somthing went wrong');
-    }
-  }, [isWatchlistError]);
-  useEffect(() => {
-    if (isFcmUploadError) {
-      ToastHandler(false, isFcmUploadError?.response || 'Somthing went wrong');
-    }
-  }, [isFcmUploadError]);
+  // useEffect(() => {
+  //   if (isDashboardTabDataError && isDashboardTabDataError?.detail) {
+  //     ToastHandler(false, isDashboardTabDataError?.detail || 'Somthing went wrong');
+  //   }
+  // }, [isDashboardTabDataError]);
+  // useEffect(() => {
+  //   if (isWatchlistError && isWatchlistError?.detail) {
+  //     ToastHandler(false, isWatchlistError?.detail || 'Somthing went wrong');
+  //   }
+  // }, [isWatchlistError]);
+  // useEffect(() => {
+  //   if (isFcmUploadError) {
+  //     ToastHandler(false, isFcmUploadError?.response || 'Somthing went wrong');
+  //   }
+  // }, [isFcmUploadError]);
   const handleSelectedItem = (type: keyof SelectedDataProps, value: string) => {
     setSelectData(currentState => {
       return {...currentState, [type]: value};
@@ -539,28 +527,6 @@ const Dashboard: React.FC<any> = (props: any) => {
   }, []);
 
   return (
-    // <AppLayout
-    //   title={CONSTANT_TEXT.DASHBOARD}
-    //   onBackPress={handleGoBack}
-    //   handleSearch={handleSearch}
-    //   rightControl={() => (
-    //     <>
-    //       <TouchableWithoutFeedback
-    //         style={{marginLeft: 10}}
-    //         onPress={() => {
-    //           props?.navigation.navigate('AlertScreen');
-    //         }}>
-    //         <Image
-    //           alt=""
-    //           resizeMode="contain"
-    //           style={styles.rightIcon2}
-    //           source={IMAGES.Notification_icon}
-    //         />
-    //       </TouchableWithoutFeedback>
-    //     </>
-    //   )}
-    //   // isDashboard
-    //   threeLine>
     <MainContainer>
       <StatusBar backgroundColor="#DFFFE8" barStyle="dark-content" />
       <HeaderBar />
@@ -574,7 +540,7 @@ const Dashboard: React.FC<any> = (props: any) => {
           }}>
           <DropdownComnComponent
             title="Segment"
-            data={CombinedArray}
+            data={isScreenerDataSuccess?.response?.segment}
             Value={selectData.segment}
             defaultValue="cash"
             height={300}
@@ -585,7 +551,7 @@ const Dashboard: React.FC<any> = (props: any) => {
           <DropdownComnComponent
             title="Sector/Category"
             height={350}
-            data={Sector}
+            data={isScreenerDataSuccess?.response?.sector}
             Value={selectData.sector}
             defaultValue="all"
             onSelect={(sector: DropdownItem) => {
@@ -605,7 +571,7 @@ const Dashboard: React.FC<any> = (props: any) => {
             title="Screener"
             height={550}
             Value={selectData.recommend_type}
-            data={Recommended}
+            data={isScreenerDataSuccess?.response?.recommended}
             defaultValue="all"
             onSelect={(Recommended: DropdownItem) => {
               handleSelectedItem('recommend_type', Recommended?.value);
@@ -615,7 +581,7 @@ const Dashboard: React.FC<any> = (props: any) => {
             title="Day"
             height={550}
             Value={selectData.timeframe}
-            data={prevDay}
+            data={isScreenerDataSuccess?.response?.timeframe}
             defaultValue="all"
             onSelect={(timeframe: DropdownItem) => {
               handleSelectedItem('timeframe', timeframe?.value);
@@ -650,7 +616,7 @@ const Dashboard: React.FC<any> = (props: any) => {
           {isloader ? (
             <View style={styles.loaderContainer}>
               <ActivityIndicator size={CONSTANT_TEXT.LARGE} color="blue" />
-              <Text style={{color: 'blue', marginTop: 10}}>Refreshing Data</Text>
+              <Text style={{color: 'blue', marginTop: scaleHeight(10)}}>Refreshing Data</Text>
             </View>
           ) : TabDataErrorMsg ? (
             <View style={styles.loaderContainer}>
@@ -678,17 +644,12 @@ const Dashboard: React.FC<any> = (props: any) => {
         </View>
       </View>
 
-      {/* {!isLoading && ( */}
       <UserGuideModal
         visible={modalVisible}
         onClose={userGuidCloseModal}
-        // imageUri="https://stockyaari.com/img/mobile/user-guide.jpg" // Pass your image URI as a prop
-        // onStateChange={onStateChange}
         text_content={tinymcedata && tinymcedata[0]?.screen_content}
       />
-      {/* )} */}
     </MainContainer>
-    // </AppLayout>
   );
 };
 

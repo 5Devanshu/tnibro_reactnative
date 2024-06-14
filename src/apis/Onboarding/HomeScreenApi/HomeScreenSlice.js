@@ -12,6 +12,7 @@ const initialState = {
   isVideoLoad: false,
   isVideoSuccess: '',
   isVideoError: '',
+  isVideoLength: '',
 };
 
 const HomeScreenSlice = createSlice({
@@ -73,6 +74,7 @@ const HomeScreenSlice = createSlice({
     advertisement_videos_Success(state, action) {
       state.isVideoLoad = false;
       state.isVideoSuccess = action?.payload;
+      state.isVideoLength = action?.payload?.response.length;
       state.isVideoError = '';
     },
     advertisement_videos_Failure(state, action) {

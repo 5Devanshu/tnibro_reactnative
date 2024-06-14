@@ -64,12 +64,25 @@ const CouponScreen: FC<CouponScreenProps> = ({route}) => {
       }),
     );
   };
+  const onPressField = (item: any) => {
+    dispatch(
+      coupon_validation({
+        coupon_code: item,
+        plan_id: selectPlanDetail?.id,
+      }),
+    );
+  };
   useEffect(() => {
-    if (iscoupon_validationSuccess?.response) {
-      setCouponCode(iscoupon_validationSuccess);
-      popToBack();
+    try {
+      if (iscoupon_validationSuccess?.response) {
+        setCouponCode(iscoupon_validationSuccess);
+        popToBack();
+      }
+    } catch (error) {
+      console.error('Error in useEffect:', error);
     }
   }, [iscoupon_validationSuccess]);
+
   return (
     <MainContainer>
       <BackWithCenterIcons />
@@ -77,7 +90,9 @@ const CouponScreen: FC<CouponScreenProps> = ({route}) => {
         <Loader />
       ) : (
         <ScrollView showsVerticalScrollIndicator={false} style={styles.scrollviewDe}>
-          <Text style={styles.Header_Text} allowFontScaling={false}>Apply Coupon</Text>
+          <Text style={styles.Header_Text} allowFontScaling={false}>
+            Apply Coupon
+          </Text>
           <View style={styles.container}>
             <TextInput
               style={styles.input}
@@ -88,13 +103,14 @@ const CouponScreen: FC<CouponScreenProps> = ({route}) => {
               placeholderTextColor="gray"
               autoCorrect={false}
             />
-            <Button
-              title="APPLY"
-              color="#444"
+            <Text
               onPress={() => {
-                // onPressCoupon;
+                onPressField(couponCode);
               }}
-            />
+              allowFontScaling={false}
+              style={{color: '#444', letterSpacing: 0.5, fontSize: 15}}>
+              APPLY
+            </Text>
           </View>
           <CouponList
             data={isavailable_couponsSuccess && isavailable_couponsSuccess?.response}

@@ -127,10 +127,11 @@ const styles = StyleSheet.create({
     backgroundColor: '#D4F5D6',
     borderRadius: scaleWidth(19),
     paddingVertical: scaleHeight(23),
-    paddingHorizontal: scaleWidth(44),
+    paddingHorizontal: scaleWidth(20),
     marginVertical: scaleHeight(27),
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'space-between',
   },
   couponIcon: {
     height: scaleHeight(30),

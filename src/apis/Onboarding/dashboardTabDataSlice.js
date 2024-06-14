@@ -8,6 +8,9 @@ const initialState = {
   noDataFound: false,
   TabDataErrorMsg: '',
   emptymsg: '',
+  isloading: false,
+  isScreenerDataSuccess: '',
+  isScreenerDataerror: '',
 };
 
 const dashboardTabDataSlice = createSlice({
@@ -38,9 +41,31 @@ const dashboardTabDataSlice = createSlice({
       state.isDashboardTabDataSuccess = '';
       state.emptymsg = '';
     },
+    ///////
+    getScreenerData(state, action) {
+      state.isloading = true;
+      state.isScreenerDataSuccess = '';
+      state.isScreenerDataerror = '';
+    },
+    getScreenerDataSuccess(state, action) {
+      state.isloading = false;
+      state.isScreenerDataSuccess = action?.payload;
+      state.isScreenerDataerror = '';
+    },
+    getScreenerDataFailure(state, action) {
+      state.isloading = false;
+      state.isScreenerDataSuccess = '';
+      state.isScreenerDataerror = action?.payload?.data;
+    },
   },
 });
-export const {getDashboardTabData, getDashboardTabDataSuccess, getDashboardTabDataFailure} =
-  dashboardTabDataSlice.actions;
+export const {
+  getDashboardTabData,
+  getDashboardTabDataSuccess,
+  getDashboardTabDataFailure,
+  getScreenerData,
+  getScreenerDataSuccess,
+  getScreenerDataFailure,
+} = dashboardTabDataSlice.actions;
 
 export default dashboardTabDataSlice.reducer;

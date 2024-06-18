@@ -5,6 +5,7 @@ import styles from './styles';
 import {navigation, push} from '../../../Navigation/NavigationService';
 import {ROUTE_NAME, TAB_BAR_NAME} from '../../../Constants/enums';
 import {useSelector} from 'react-redux';
+import {boolean} from 'yup';
 
 interface CategoryProps {
   category: string;
@@ -30,7 +31,10 @@ const Category: React.FC<CategoryProps> = ({
         },
         {
           text: 'Yes',
-          onPress: () => navigation(TAB_BAR_NAME.SUBSCRIPTION), // Replace ROUTE_NAME.SUBSCRIPTION_SCREEN with your subscription screen route name
+          onPress: () => {
+            console.log('User chose to subscribe');
+          },
+          // navigation(TAB_BAR_NAME.SUBSCRIPTION),
         },
       ]);
     } else {
@@ -80,23 +84,23 @@ const Categories: React.FC = () => {
       </View>
       <View style={styles.row2}>
         <Category
-          category="Nifty"
+          category={`Nifty/Bank\nNifty/FinNifty`}
           imageSource={IMAGES.HOME_SCREEN_ICON.NIFTY_ICON}
           screen={ROUTE_NAME.NIFTYBANKNIFTYSCREEN}
         />
         <Category
-          category="IPO"
+          category={`IPO\n`}
           imageSource={IMAGES.HOME_SCREEN_ICON.PRICE_ACTION_ICON}
           screen={ROUTE_NAME.IPO_SCREEN}
         />
         <Category
-          category="New Listing"
+          category={`New Listing\n`}
           imageSource={IMAGES.HOME_SCREEN_ICON.NEW_LISTING_ICON}
           screen={ROUTE_NAME.NEW_LISTING}
           requiresSubscription={true}
         />
         <Category
-          category="News"
+          category={`News\n`}
           imageSource={IMAGES.HOME_SCREEN_ICON.NEWS_ICON}
           screen={ROUTE_NAME.NEWS_SCREEN}
         />

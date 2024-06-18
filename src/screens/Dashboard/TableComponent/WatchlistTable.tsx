@@ -38,7 +38,7 @@ import ToolTipModal from './ToolTipModal';
 import FONTS from '../../../Constants/enums/Fonts';
 import {normalizeFont, scaleHeight, scaleWidth} from '../../../Constants/enums/Dimensions';
 import {useIsFocused} from '@react-navigation/native';
-import { handleWebViewLink } from '../../../utils/linkings';
+import {handleWebViewLink} from '../../../utils/linkings';
 import styles from './watchlistStyles';
 
 interface TableComponentProps {
@@ -103,8 +103,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
         if (storedFilters) {
           setSelectedFilters(JSON.parse(storedFilters));
         }
-      } catch (error) {
-      }
+      } catch (error) {}
     };
 
     fetchSelectedFilters();
@@ -224,13 +223,13 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
           } else if (j === 2) {
             testArr.push(isdashboardScreenerSuccess[i][headers[j]].pct);
           } else if (j === 6) {
-            // 
+            //
           } else if (j === 7) {
-            // 
+            //
           } else if (j === 9 || j === 10) {
-            // 
+            //
           } else if (j === 14) {
-            // 
+            //
           } else if (j === 15) {
             let temp = JSON.parse(isdashboardScreenerSuccess[i][headers[j]]);
             testArr.push(temp?.year_low || '--');
@@ -945,10 +944,14 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
         <>
           {rowData[item]?.buyprice ? (
             <>
-              <Text allowFontScaling={false} style={[styles.text, {textAlign: 'right', color: COLORS.Binance_green}]}>
+              <Text
+                allowFontScaling={false}
+                style={[styles.text, {textAlign: 'right', color: COLORS.Binance_green}]}>
                 {/* {rowData[item]?.recommendation} */}Green Signal
               </Text>
-              <Text allowFontScaling={false} style={[styles.text, {textAlign: 'right', color: COLORS.Binance_green}]}>
+              <Text
+                allowFontScaling={false}
+                style={[styles.text, {textAlign: 'right', color: COLORS.Binance_green}]}>
                 {rowData[item]?.buyprice || '---'}
               </Text>
               <Text allowFontScaling={false} style={[styles.text, {textAlign: 'right'}]}>
@@ -1426,7 +1429,8 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
                                   // left: 0,
                                 }}>
                                 <View>
-                                  <TouchableWithoutFeedback onPress={() => handleWebViewLink(symbol)}>
+                                  <TouchableWithoutFeedback
+                                    onPress={() => handleWebViewLink(symbol)}>
                                     <Image // handle webview
                                       alt=""
                                       resizeMode="contain"
@@ -1547,7 +1551,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
                                   </TouchableOpacity>
                                 )}
                               </View>
-                              <View
+                              {/* <View
                                 style={{
                                   flexDirection: 'row',
                                   position: 'absolute',
@@ -1571,14 +1575,15 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
                                     />
                                   </TouchableOpacity>
                                 )}
-                              </View>
+                              </View> */}
 
                               <View
                                 style={{
                                   flexDirection: 'row',
                                   justifyContent: 'center',
                                 }}>
-                                {index !== 8 &&
+                                {index !== 2 &&
+                                  index !== 8 &&
                                   index !== 9 && ( //sorting icon
                                     <Image
                                       alt=""
@@ -1591,7 +1596,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
                                       }
                                     />
                                   )}
-                                {index !== 14 && index !== 15 && (
+                                {index !== 2 && index !== 14 && index !== 15 && (
                                   <TouchableOpacity //question mark tooltip Icon
                                     onPress={() => {
                                       handleSuggestion(index);

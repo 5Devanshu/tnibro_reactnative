@@ -10,7 +10,10 @@ export const showSubscriptionAlert = () => {
     },
     {
       text: 'Yes',
-      onPress: () => navigation(TAB_BAR_NAME.SUBSCRIPTION), // Replace with your actual subscription screen route name
+      onPress: () => {
+        console.log('User chose to subscribe');
+      },
+      //  navigation(TAB_BAR_NAME.SUBSCRIPTION),
     },
   ]);
 };

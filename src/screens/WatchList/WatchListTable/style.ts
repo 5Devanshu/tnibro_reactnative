@@ -19,9 +19,9 @@ const styles = StyleSheet.create({
     marginBottom: 20,
   },
   backIcon: {
-    height: 30,
-    width: 30,
-    tintColor: '#339502',
+    height: scaleHeight(30),
+    width: scaleWidth(30),
+    // tintColor: '#339502',
   },
   header: {
     color: '#333333',

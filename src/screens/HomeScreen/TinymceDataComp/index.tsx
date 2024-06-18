@@ -23,7 +23,7 @@ const TinymceDataComp: React.FC<MyComponentProps> = ({text_content}) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: COLORS.BackgroundGreen,
+    backgroundColor: COLORS.PrimaryWhite,
     width: '100%',
     padding: 25,
     position: 'relative',

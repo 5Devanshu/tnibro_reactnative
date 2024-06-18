@@ -85,7 +85,7 @@ export const tableHeaderWatchlist = [
 export const stockTableWatchlist = {
   tableHead: [
     {
-      label: 'All',
+      label: 'Screener',
       col: 'All',
       icon: require('../../../assets/images/question.png'),
     },
@@ -100,7 +100,7 @@ export const stockTableWatchlist = {
       icon: require('../../../assets/images/question.png'),
     },
     {
-      label: 'Price % Change',
+      label: 'Price%Change',
       col: 'price_pct_change',
       icon: require('../../../assets/images/question.png'),
     },
@@ -110,17 +110,17 @@ export const stockTableWatchlist = {
       icon: require('../../../assets/images/question.png'),
     },
     {
-      label: '7 days Avg Vol %',
+      label: '7d Avg Vol %',
       col: 'seven_days_vol_total',
       icon: require('../../../assets/images/question.png'),
     },
     {
-      label: '10 days Avg Vol %',
+      label: '10d Avg Vol %',
       col: 'seven_days_avg_vol',
       icon: require('../../../assets/images/question.png'),
     },
     {
-      label: 'Vol Greatest Open days',
+      label: 'Vol Greatest',
       col: 'vol_greatest_open',
       icon: require('../../../assets/images/question.png'),
     },
@@ -166,7 +166,7 @@ export const stockTableWatchlist = {
     },
   ],
   // widthArr: [140, 100, 120, 140, 120, 140, 140, 120, 200, 200, 150, 80, 80, 80, 190, 190],
-  widthArr: [100, 87, 87, 88, 85, 100, 107, 138, 166, 160, 73, 73, 73, 73, 180, 180],
+  widthArr: [100, 100, 0, 88, 85, 100, 107, 138, 166, 160, 73, 73, 73, 73, 180, 180],
 };
 
 export const stockTable = {
@@ -258,8 +258,8 @@ export const stockTable = {
     },
   ],
   // widthArr: [140, 100, 120, 140, 120, 140, 140, 120, 200, 200, 150, 80, 80, 80, 190, 190],
-  widthArr: [250, 90, 0, 87, 100, 85, 100, 107, 138, 166, 160, 73, 73, 73, 73, 120, 130],
-  widthArrsell: [250, 0, 0, 87, 100, 85, 100, 107, 138, 166, 160, 73, 73, 73, 73, 120, 130],
+  widthArr: [250, 90, 0, 0, 100, 85, 100, 107, 138, 166, 160, 73, 73, 73, 73, 120, 130],
+  widthArrsell: [250, 0, 0, 0, 100, 85, 100, 107, 138, 166, 160, 73, 73, 73, 73, 120, 130],
 };
 
 export function formatDate(date: string): string {

@@ -624,7 +624,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
             <Text allowFontScaling={false} style={styles.txtStockDetail}>
               Stock Data
             </Text>
-            <ContentDetail Detail={'CURRENT PRICE'} Value={stockDetail?.CMP} />
+            {/* <ContentDetail Detail={'CURRENT PRICE'} Value={stockDetail?.CMP} /> */}
             <ContentDetail
               Detail={'% CHANGE'}
               check={true}

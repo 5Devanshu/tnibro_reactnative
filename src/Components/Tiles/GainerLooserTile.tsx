@@ -1,8 +1,9 @@
 import React from 'react';
-import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
+import {Image, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import {normalizeFont, scaleHeight, scaleWidth, styleBase} from '../../Constants/enums';
 import FONTS from '../../Constants/enums/Fonts';
 import {navigation} from '../..//Navigation/NavigationService';
+import IMAGES from '../../Constants/enums/ImagesEnum';
 
 const GainerLooserTile: React.FC = (props: any) => {
   const {item, ishowGainer} = props;
@@ -18,9 +19,12 @@ const GainerLooserTile: React.FC = (props: any) => {
         }}
         activeOpacity={1}>
         <View style={[styleBase.inRow, styleBase.spaceBetween]}>
-          <Text style={styles.Symbolname} allowFontScaling={false}>
-            {item.symbol}
-          </Text>
+          <View style={styleBase.inRow}>
+            <Text style={styles.Symbolname} allowFontScaling={false}>
+              {item.symbol}
+            </Text>
+            {item?.isStar === true && <Image source={IMAGES.STAR_ICON} style={styles.starStyle} />}
+          </View>
           <Text style={styles.currentPrice} allowFontScaling={false}>
             ₹{item.close}
           </Text>
@@ -56,6 +60,11 @@ const styles = StyleSheet.create({
     color: '#2C362C',
     fontSize: normalizeFont(18),
     fontFamily: FONTS.RobotoMedium,
+  },
+  starStyle: {
+    height: scaleHeight(18),
+    width: scaleWidth(18),
+    marginLeft: scaleWidth(5),
   },
   currentPrice: {
     color: '#2C362C',

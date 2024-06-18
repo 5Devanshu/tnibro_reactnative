@@ -30,7 +30,7 @@ import {handleWebViewLink} from '../../../utils/linkings';
 import StocksPredictions from '../StocksPredictions';
 import {useIsFocused} from '@react-navigation/native';
 import {navigation, goBack} from '../../../Navigation/NavigationService';
-import {ROUTE_NAME} from '../../../Constants/enums';
+import {ROUTE_NAME, styleBase} from '../../../Constants/enums';
 import LinearGradient from 'react-native-linear-gradient';
 import {showSubscriptionAlert} from '../../../utils/showSubscriptionAlert';
 
@@ -196,10 +196,24 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
 
     return (
       <View>
-        <View style={{flexDirection: 'row', flex: 1, justifyContent: 'space-between'}}>
-          <Text allowFontScaling={false} style={styles.SymbolName}>
-            {item?.symbol.replace('%26', '&')}
-          </Text>
+        <View
+          style={{
+            flexDirection: 'row',
+            flex: 1,
+            justifyContent: 'space-between',
+            alignItems: 'center',
+          }}>
+          <View style={styleBase.inRow}>
+            <Text allowFontScaling={false} style={styles.SymbolName}>
+              {item?.symbol.replace('%26', '&')}
+            </Text>
+            {isSearchDetailSuccess?.response?.isStar === true && (
+              <Image
+                source={IMAGES.STAR_ICON}
+                style={{height: scaleHeight(18), width: scaleWidth(18), marginLeft: scaleWidth(5)}}
+              />
+            )}
+          </View>
           <Image
             style={{resizeMode: 'contain', width: scaleWidth(120)}}
             source={IMAGES.Logotnibro}
@@ -641,7 +655,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
               }
             />
             <ContentDetail
-              Detail={'VOL GREATEST\nOPEN DAYS'}
+              Detail={'VOL GREATEST'}
               Value={[
                 stockDetail?.volume_greatest,
                 stockDetail?.volume_greatest > 0 ? CONSTANT_TEXT.DAYS_AGO : CONSTANT_TEXT.DAY_AGO,

@@ -46,10 +46,10 @@ const HomeScreen: React.FC = () => {
     }
   };
   React.useEffect(() => {
-    // if (isFocused) {
-    // }
-    getHomeScreenData();
-  }, []);
+    if (isFocused) {
+      getHomeScreenData();
+    }
+  }, [isFocused]);
 
   useEffect(() => {
     if (ishomeScreemSuccess?.response) {
@@ -101,7 +101,7 @@ const HomeScreen: React.FC = () => {
         <ScrollView showsVerticalScrollIndicator={false}>
           {bannerData?.[0] && <BannerCarousel bannerData={bannerData} />}
           {/* <IndicesList indicesData={IndicesData} /> */}
-          {tinymcedata?.[0] && (
+          {tinymcedata?.[0]?.symbol && (
             <TinymceDataComp text_content={tinymcedata && tinymcedata?.[0]?.symbol} />
           )}
           <CategoryList />

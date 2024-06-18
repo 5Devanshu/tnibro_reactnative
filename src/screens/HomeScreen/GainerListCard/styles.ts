@@ -61,6 +61,11 @@ const styles = StyleSheet.create({
     fontSize: normalizeFont(14),
     fontWeight: '600',
   },
+  starStyle:{
+    height: scaleHeight(18),
+    width: scaleWidth(18),
+    marginLeft: scaleWidth(5),
+  },
   graphIcon: {
     height: scaleHeight(24),
     width: scaleWidth(50),

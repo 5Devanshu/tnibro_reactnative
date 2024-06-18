@@ -1,6 +1,6 @@
 import React, {memo} from 'react';
 import {View, Text, Image, ScrollView, TouchableOpacity} from 'react-native';
-import {COLORS, CONSTANT_TEXT, ROUTE_NAME} from '../../../Constants/enums';
+import {COLORS, CONSTANT_TEXT, ROUTE_NAME, styleBase} from '../../../Constants/enums';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
 import styles from './styles';
 import {navigation} from '../../..//Navigation/NavigationService';
@@ -33,9 +33,14 @@ const GainerListCard: React.FC<MyComponentProps> = props => {
           activeOpacity={1}>
           <View style={styles.inrow}>
             {/* <View style={styles.imageContainer}></View> */}
-            <Text style={styles.headerTxt} allowFontScaling={false}>
-              {item?.symbol}
-            </Text>
+            <View style={styleBase.inRow}>
+              <Text style={styles.headerTxt} allowFontScaling={false}>
+                {item?.symbol}
+              </Text>
+              {item?.isStar === true && (
+                <Image source={IMAGES.STAR_ICON} style={styles.starStyle} />
+              )}
+            </View>
             <Image
               source={
                 ishowGainer === 'gain'

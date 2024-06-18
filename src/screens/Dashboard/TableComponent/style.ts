@@ -2,6 +2,7 @@ import {Platform, StyleSheet} from 'react-native';
 import {COLORS} from '../../../Constants/enums/colorsEnum';
 import {normalizeFont, scaleHeight, scaleWidth} from '../../../Constants/enums';
 import {FixedValue} from '../../../Constants/enums/numberEnum';
+import FONTS from '../../../Constants/enums/Fonts';
 
 const borderColor = '#C1C0B9';
 
@@ -30,7 +31,7 @@ const styles = StyleSheet.create({
     tintColor: 'blue',
   },
   leftCol: {
-    width: scaleWidth(110),
+    width: scaleWidth(130),
     // width:scaleWidth(122),
   },
   LockIcon: {
@@ -237,7 +238,8 @@ const styles = StyleSheet.create({
   txtsymbolName: {
     textAlign: 'center',
     color: '#1A1A1A',
-    fontSize: normalizeFont(12),
+    fontSize: normalizeFont(13),
+    fontFamily: FONTS.RobotoBold,
     // marginTop: scaleHeight(10),
     // flex: 1,
     // flexWrap: 'wrap',

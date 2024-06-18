@@ -22,9 +22,14 @@ const TrendingStockTile: React.FC<IndexData> = props => {
         activeOpacity={1}>
         <View style={{}}>
           <View style={[styleBase.inrowspaceBetween, {paddingLeft: scaleWidth(18)}]}>
-            <Text style={styles.stockname} allowFontScaling={false}>
-              {item?.symbol}
-            </Text>
+            <View style={styleBase.inRow}>
+              <Text style={styles.stockname} allowFontScaling={false}>
+                {item?.symbol}
+              </Text>
+              {item?.isStar === true && (
+                <Image source={IMAGES.STAR_ICON} style={styles.starStyle} />
+              )}
+            </View>
             <Image
               source={
                 item?.recommendation === 'Buy'
@@ -113,6 +118,11 @@ const styles = StyleSheet.create({
     color: '#2C362C',
     fontSize: normalizeFont(14),
     fontFamily: FONTS.RobotoBold,
+  },
+  starStyle: {
+    height: scaleHeight(18),
+    width: scaleWidth(18),
+    marginLeft: scaleWidth(5),
   },
   closePrice: {
     // color: '#339502',

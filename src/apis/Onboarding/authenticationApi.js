@@ -258,6 +258,7 @@ function* fcmUploadApi(action) {
     );
     yield put(uploadFcmTokenSuccess(response?.data));
   } catch (error) {
+    ToastHandler(false, error?.response?.data?.response ?? 'Somthing went wrong');
     yield put(uploadFcmTokenFailure(error.response));
   }
 }
@@ -355,6 +356,7 @@ function* getDashboardTabDataApi(action) {
     );
     yield put(getDashboardTabDataSuccess(response.data));
   } catch (error) {
+    ToastHandler(false, error?.response?.data?.response ?? 'Somthing went wrong');
     yield put(getDashboardTabDataFailure(error.response));
   }
 }
@@ -435,6 +437,7 @@ function* getWatchlistApi(action) {
     );
     yield put(getWatchlistSuccess(response.data));
   } catch (error) {
+    ToastHandler(false, error?.response?.data?.response ?? 'Somthing went wrong');
     yield put(getWatchlistFailure(error.response));
   }
 }

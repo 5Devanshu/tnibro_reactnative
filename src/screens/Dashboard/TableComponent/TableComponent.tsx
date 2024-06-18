@@ -40,6 +40,7 @@ import {getWatchlist} from '../../../apis/Onboarding/watchlistSlice';
 import {handleWebViewLink} from '../../../utils/linkings';
 import {showSubscriptionAlert} from '../../../utils/showSubscriptionAlert'; // Adjust the path based on your project structure
 import {styleBase} from '../../../Constants/enums';
+import FONTS from '../../../Constants/enums/Fonts';
 
 interface TableComponentProps {
   isdashboardScreenerSuccess: any;
@@ -1350,7 +1351,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                           isGreen: boolean;
                         },
                         index: number,
-                      ) => ( 
+                      ) => (
                         <View key={index} style={[styles.rowbox]}>
                           <View
                             style={[
@@ -1358,13 +1359,16 @@ const TableComponent: React.FC<TableComponentProps> = ({
                               {
                                 width: '100%',
                                 alignItems: 'center',
-                                backgroundColor: isGreen ? '#cdeed6' : '#fff',
+                                backgroundColor: isGreen ? '#62cb70' : '#fff',
                               },
                             ]}>
                             <View style={styleBase.inRow}>
                               <Text
                                 allowFontScaling={false}
-                                style={styles.txtsymbolName}
+                                style={[
+                                  styles.txtsymbolName,
+                                  {color: isGreen ? '#fff' : '#1A1A1A'},
+                                ]}
                                 onPress={() => {
                                   navigation('SearchDetailScreen', {
                                     symbol: symbol,
@@ -1376,23 +1380,29 @@ const TableComponent: React.FC<TableComponentProps> = ({
                               {isStar && (
                                 <Image
                                   source={IMAGES.STAR_ICON}
-                                  style={{height: scaleHeight(18), width: scaleWidth(18)}}
+                                  style={{
+                                    height: scaleHeight(18),
+                                    width: scaleWidth(18),
+                                    marginLeft: scaleWidth(5),
+                                  }}
                                 />
                               )}
                             </View>
 
                             <View style={styles.IconContainer}>
                               <TouchableOpacity
+                                activeOpacity={1}
+                                onPress={() => handleAlertSubscribe(symbol, symbol_id)}
                                 style={{
                                   backgroundColor: '#F1F5F9',
                                   borderRadius: scaleWidth(5),
-                                  marginBottom: 3,
-                                  paddingHorizontal: scaleWidth(7),
+                                  marginBottom: scaleHeight(5),
+                                  paddingHorizontal: scaleWidth(10),
+                                  paddingVertical: scaleHeight(4),
                                 }}>
                                 <View style={styleBase.inrowspaceBetween}>
                                   {isAlerted(symbol_id) ? ( //Alert symbol
-                                    <TouchableWithoutFeedback
-                                      onPress={() => handleAlertSubscribe(symbol, symbol_id)}>
+                                    <TouchableWithoutFeedback>
                                       <Image
                                         alt=""
                                         resizeMode="contain"
@@ -1401,8 +1411,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                       />
                                     </TouchableWithoutFeedback>
                                   ) : (
-                                    <TouchableWithoutFeedback
-                                      onPress={() => handleAlertSubscribe(symbol, symbol_id)}>
+                                    <TouchableWithoutFeedback>
                                       <Image
                                         alt=""
                                         resizeMode="contain"
@@ -1411,23 +1420,32 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                       />
                                     </TouchableWithoutFeedback>
                                   )}
-                                  <Text style={{fontSize: normalizeFont(8), color: '#37383A'}}>
+                                  <Text
+                                    style={{
+                                      fontSize: normalizeFont(11),
+                                      color: '#37383A',
+                                      fontFamily: FONTS.RobotoBold,
+                                      marginLeft: scaleWidth(6),
+                                    }}>
                                     ADD ALERT
                                   </Text>
                                 </View>
                               </TouchableOpacity>
                               <TouchableOpacity
+                                activeOpacity={1}
+                                onPress={() => {
+                                  handleWatchlistBox(symbol, symbol_id);
+                                }}
                                 style={{
                                   backgroundColor: '#F1F5F9',
                                   borderRadius: scaleWidth(5),
-                                  paddingHorizontal: scaleWidth(7),
+                                  marginBottom: scaleHeight(5),
+                                  paddingHorizontal: scaleWidth(8),
+                                  paddingVertical: scaleHeight(4),
                                 }}>
                                 <View style={styleBase.inrowspaceBetween}>
                                   {isSymbolAddedToWatchlist(symbol) ? ( /// use for watchlist
-                                    <TouchableWithoutFeedback
-                                      onPress={() => {
-                                        handleWatchlistBox(symbol, symbol_id);
-                                      }}>
+                                    <TouchableWithoutFeedback>
                                       <Image //watchlist icon
                                         alt=""
                                         resizeMode="contain"
@@ -1437,9 +1455,10 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                     </TouchableWithoutFeedback>
                                   ) : (
                                     <TouchableWithoutFeedback
-                                      onPress={() => {
-                                        handleWatchlistBox(symbol, symbol_id);
-                                      }}>
+                                    // onPress={() => {
+                                    //   handleWatchlistBox(symbol, symbol_id);
+                                    // }}
+                                    >
                                       <Image //watchlist icon
                                         alt=""
                                         resizeMode="contain"
@@ -1448,8 +1467,13 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                       />
                                     </TouchableWithoutFeedback>
                                   )}
-
-                                  <Text style={{fontSize: normalizeFont(8), color: '#37383A'}}>
+                                  <Text
+                                    style={{
+                                      fontSize: normalizeFont(11),
+                                      color: '#37383A',
+                                      fontFamily: FONTS.RobotoBold,
+                                      marginLeft: scaleWidth(6),
+                                    }}>
                                     WATCHLIST
                                   </Text>
                                 </View>

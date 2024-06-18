@@ -154,5 +154,6 @@ const IMAGES = {
     BlurRectangle: require('../../assets/images/BuySubscriptionImage/BlurRectangle.png'),
     BlueBackground: require('../../assets/images/BuySubscriptionImage/BlueBackground.png'),
   },
+  App_Logo: require('../../assets/images/APPLOGO/appstore.png'),
 };
 export default IMAGES;

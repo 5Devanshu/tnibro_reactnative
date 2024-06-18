@@ -53,9 +53,9 @@ const PlanDetailScreen: React.FC<SubscriptionScreenProps> = React.memo(({route})
     isPaymentVerifySuccess,
     isLoading,
   } = paymentData;
-
+  const authenticationData = useSelector((state: any) => state.authentication);
+  const {getProfileSuccess} = authenticationData;
   const [couponcode, setCouponCode] = useState<ItemType | null>(null);
-
 
   let razorpayKeyId = RAZORPAY_KEY_ID;
   const currency = 'INR';
@@ -76,16 +76,16 @@ const PlanDetailScreen: React.FC<SubscriptionScreenProps> = React.memo(({route})
       try {
         var options = {
           description: 'Thanks for paying',
-          image: 'https://i.imgur.com/3g7nmJC.jpg',
+          image: IMAGES.App_Logo,
           currency: currency,
           key: razorpayKeyId,
           amount: ispaymentOrderSuccess?.response?.amount.toString(),
           name: 'StockYaari',
           order_id: ispaymentOrderSuccess?.response?.id,
           prefill: {
-            email: 'gaurav.kumar@example.com',
-            contact: '9191919191',
-            name: 'Gaurav Kumar',
+            email: getProfileSuccess?.email,
+            contact: getProfileSuccess?.phoneno,
+            name: getProfileSuccess?.username,
           },
           theme: {color: '#53a20e'},
         };

@@ -33,9 +33,21 @@ const TrendingStockCard: React.FC<IndexData> = props => {
         activeOpacity={1}>
         <View style={{}}>
           <View style={[styleBase.inrowspaceBetween, {paddingLeft: scaleWidth(18)}]}>
-            <Text style={styles.stockname} allowFontScaling={false}>
-              {item?.symbol}
-            </Text>
+            <View style={styleBase.inRow}>
+              <Text style={styles.stockname} allowFontScaling={false}>
+                {item?.symbol}
+              </Text>
+              {item?.isStar === true && (
+                <Image
+                  source={IMAGES.STAR_ICON}
+                  style={{
+                    height: scaleHeight(18),
+                    width: scaleWidth(18),
+                    marginLeft: scaleWidth(5),
+                  }}
+                />
+              )}
+            </View>
             <Image
               source={
                 item?.recommendation === 'Buy'

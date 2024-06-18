@@ -62,6 +62,8 @@ const Dashboard: React.FC<any> = (props: any) => {
   const dashboardTabData = useSelector((state: any) => state.dashboardTabData);
   const tickData = useSelector((state: any) => state.tickerSlice);
   const watchListData = useSelector((state: any) => state.totalWatchlist);
+  const paymentData = useSelector((state: any) => state.CreateSubscSlice);
+  const {isSubscribed} = paymentData;
 
   const isFocused = useIsFocused();
   const navigation = useNavigation();
@@ -79,7 +81,7 @@ const Dashboard: React.FC<any> = (props: any) => {
     getDeviceType: '',
   });
   const [isrefreshTime, setrefreshTime] = useState({
-    refreshtime: '3',
+    refreshtime: isSubscribed ? '3' : '15',
   });
   const [isAutoRefreshEnabled, setAutoRefreshEnabled] = useState(true); ///use for autorefreshing
   const [modalVisible, setModalVisible] = React.useState(false);
@@ -130,7 +132,6 @@ const Dashboard: React.FC<any> = (props: any) => {
     setModalVisible(false);
     setIsClick(false);
   };
-
 
   const renderWatchlist =
     isWatchlistSuccess &&
@@ -421,21 +422,6 @@ const Dashboard: React.FC<any> = (props: any) => {
     }
   }, [isDashboardTabDataSuccess?.response]);
 
-  // useEffect(() => {
-  //   if (isDashboardTabDataError && isDashboardTabDataError?.detail) {
-  //     ToastHandler(false, isDashboardTabDataError?.detail || 'Somthing went wrong');
-  //   }
-  // }, [isDashboardTabDataError]);
-  // useEffect(() => {
-  //   if (isWatchlistError && isWatchlistError?.detail) {
-  //     ToastHandler(false, isWatchlistError?.detail || 'Somthing went wrong');
-  //   }
-  // }, [isWatchlistError]);
-  // useEffect(() => {
-  //   if (isFcmUploadError) {
-  //     ToastHandler(false, isFcmUploadError?.response || 'Somthing went wrong');
-  //   }
-  // }, [isFcmUploadError]);
   const handleSelectedItem = (type: keyof SelectedDataProps, value: string) => {
     setSelectData(currentState => {
       return {...currentState, [type]: value};

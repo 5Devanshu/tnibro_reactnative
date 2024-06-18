@@ -5,6 +5,7 @@ import {CONSTANT_TEXT} from '../../../Constants/enums/constantText';
 import SwitchToggle from 'react-native-switch-toggle';
 import {scaleHeight, scaleWidth} from '../../../Constants/enums';
 import RefreshDropdown from '../../../Components/DropdownComponent/RefreshDropdown';
+import {useSelector} from 'react-redux';
 
 interface Tab {
   text: string;
@@ -29,6 +30,8 @@ const HorizontalButtonGroup: React.FC<HorizontalButtonGroupProps> = ({
   handleRefresh,
   isrefreshTime,
 }) => {
+  const paymentData = useSelector((state: any) => state.CreateSubscSlice);
+  const {isSubscribed} = paymentData;
   const [selectedButtonColor, setSelectedButtonColor] = useState(null);
   const handleButtonPress = index => {
     setSelectedButtonColor(index);
@@ -39,6 +42,7 @@ const HorizontalButtonGroup: React.FC<HorizontalButtonGroupProps> = ({
     {index: '2', value: '5', label: '5-min'},
     {index: '3', value: '15', label: '15-min'},
   ];
+  const nonPrimetimerefresh = [{index: '1', value: '15', label: '15-min'}];
   return (
     <ScrollView
       horizontal
@@ -72,7 +76,7 @@ const HorizontalButtonGroup: React.FC<HorizontalButtonGroupProps> = ({
           height={550}
           disable={isAutoRefreshEnabled === true ? false : true}
           Value={isrefreshTime}
-          data={timerefresh}
+          data={isSubscribed ? timerefresh : nonPrimetimerefresh}
           defaultValue="all"
           onSelect={(Recommended: DropdownItem) => {
             handleRefresh('refreshtime', Recommended);
@@ -114,7 +118,7 @@ const styles = StyleSheet.create({
   buttonText: {
     color: '#525151',
     fontWeight: 'bold',
-    letterSpacing:1
+    letterSpacing: 1,
   },
   switch: {
     transform: Platform.OS === 'ios' ? [{scaleX: 0.7}, {scaleY: 0.7}] : [{scaleX: 1}, {scaleY: 1}],

@@ -115,7 +115,7 @@ const NiftyBankniftyScreen: React.FC = () => {
               handleIntraday(item?.item);
             }}>
             <Text style={styles.TextIntraday} allowFontScaling={false}>
-              Intraday
+              15 Mins Candle{'\n'}Carry Forward
             </Text>
             <Text style={styles.timeframeText} allowFontScaling={false}>
               15-min
@@ -127,7 +127,7 @@ const NiftyBankniftyScreen: React.FC = () => {
               handleSwing(item?.item);
             }}>
             <Text style={styles.TextIntraday} allowFontScaling={false}>
-              Swing
+              Day Candle{'\n'}carry Forward
             </Text>
             <Text style={styles.timeframeText} allowFontScaling={false}>
               Daily
@@ -155,11 +155,6 @@ const NiftyBankniftyScreen: React.FC = () => {
           </View>
         </View>
       )}
-      <View style={styles.disclamerView}>
-        <Text style={styles.disclamer}>
-          we are currently testing nifty and bank nifty trades. We will update once testing is done.
-        </Text>
-      </View>
       <UserGuideModal
         visible={userGuideModalVisible}
         onClose={userGuidCloseModal}

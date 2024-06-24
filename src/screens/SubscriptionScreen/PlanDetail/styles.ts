@@ -29,7 +29,7 @@ const styles = StyleSheet.create({
         },
       },
       android: {
-        elevation: 20,
+        elevation: 5,
         shadowColor: '#000',
       },
     }),

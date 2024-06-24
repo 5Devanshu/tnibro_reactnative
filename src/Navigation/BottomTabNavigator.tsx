@@ -65,10 +65,10 @@ const BottomTabNavigator: React.FC = () => {
           ? IMAGES.BOTTOM_TAB_ICON.ActiveStocks
           : IMAGES.BOTTOM_TAB_ICON.InactiveStocks;
 
-      // case 'Subscription':
-      //   return focused
-      //     ? IMAGES.BOTTOM_TAB_ICON.ActiveSubscription
-      //     : IMAGES.BOTTOM_TAB_ICON.InactiveSubscription;
+      case 'Subscription':
+        return focused
+          ? IMAGES.BOTTOM_TAB_ICON.ActiveSubscription
+          : IMAGES.BOTTOM_TAB_ICON.InactiveSubscription;
 
       case 'Refer':
         return focused ? IMAGES.BOTTOM_TAB_ICON.ActiveRefer : IMAGES.BOTTOM_TAB_ICON.InactiveRefer;
@@ -151,11 +151,11 @@ const BottomTabNavigator: React.FC = () => {
     <Tab.Navigator tabBar={props => <MyTabBar {...props} />} screenOptions={screenOptions}>
       <Tab.Screen name="Home" component={HomeScreen} options={{title: 'Home'}} />
       <Tab.Screen name={TAB_BAR_NAME.STOCKS} component={StockView} options={{title: 'Stocks'}} />
-      {/* <Tab.Screen
+      <Tab.Screen
         name={TAB_BAR_NAME.SUBSCRIPTION}
         component={ActiveScreen}
         options={{title: 'Subscription'}}
-      /> */}
+      />
       <Tab.Screen
         name={TAB_BAR_NAME.REFER_SCREEN}
         component={ReferScreen}

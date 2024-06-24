@@ -4,7 +4,7 @@ import {createSlice} from '@reduxjs/toolkit';
 const initialState = {
   isloader: false,
   isDashboardTabDataError: '',
-  isDashboardTabDataSuccess: [],
+  isDashboardTabDataSuccess: '',
   noDataFound: false,
   TabDataErrorMsg: '',
   emptymsg: '',
@@ -20,7 +20,7 @@ const dashboardTabDataSlice = createSlice({
     getDashboardTabData(state, action) {
       state.isloader = true;
       state.isDashboardTabDataError = '';
-      state.isDashboardTabDataSuccess = [];
+      state.isDashboardTabDataSuccess = '';
       state.noDataFound = false;
       state.emptymsg = '';
     },
@@ -39,6 +39,13 @@ const dashboardTabDataSlice = createSlice({
       state.isDashboardTabDataError = action?.payload?.data;
       state.TabDataErrorMsg = action?.payload?.data?.response;
       state.isDashboardTabDataSuccess = '';
+      state.emptymsg = '';
+    },
+    resetDashboardTabData(state, action) {
+      state.isloader = false;
+      state.isDashboardTabDataError = '';
+      state.isDashboardTabDataSuccess = '';
+      state.noDataFound = false;
       state.emptymsg = '';
     },
     ///////
@@ -66,6 +73,7 @@ export const {
   getScreenerData,
   getScreenerDataSuccess,
   getScreenerDataFailure,
+  resetDashboardTabData,
 } = dashboardTabDataSlice.actions;
 
 export default dashboardTabDataSlice.reducer;

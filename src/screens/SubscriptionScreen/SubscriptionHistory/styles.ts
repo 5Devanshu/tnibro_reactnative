@@ -19,23 +19,6 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     marginBottom: scaleHeight(46),
   },
-  textDesc: {
-    color: '#4E4E4E',
-    fontSize: normalizeFont(9),
-    fontWeight: '400',
-    lineHeight: scaleHeight(20),
-    textAlign: 'center',
-    marginTop: scaleHeight(25),
-  },
-  textTermsCon: {
-    color: '#878787',
-    fontSize: normalizeFont(9),
-    fontWeight: '500',
-    lineHeight: scaleHeight(20),
-    marginBottom: scaleHeight(120),
-    alignSelf: 'center',
-    marginTop: scaleHeight(14),
-  },
   cardContainer: {
     backgroundColor: COLORS.PrimaryWhite,
     marginBottom: scaleHeight(18),

@@ -1,7 +1,7 @@
 import React, {FC, useEffect, useState} from 'react';
 import {View, Text, TouchableOpacity, FlatList, Image, ScrollView} from 'react-native';
 import MainContainer from '../../Components/MainContainer';
-import {COLORS, ROUTE_NAME, styleBase} from '../../Constants/enums';
+import {COLORS, ROUTE_NAME, normalizeFont, styleBase} from '../../Constants/enums';
 import styles from './styles';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
@@ -19,6 +19,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import SubscriptionPlanList from '../../Components/FlatList/SubscriptionPlanList';
 import UpdateProfileModal from '../../Components/Modal/UpdateProfileModal';
 import {getProfileData} from '../../apis/Onboarding/authenticationSlice';
+import {WebPagesUrl} from '../../Constants/WebPageUrl';
 
 interface SubscriptionScreenProps {
   //   navigation: any;
@@ -187,14 +188,32 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
                 </Text>
               </TouchableOpacity>
             </LinearGradient>
-            <Text allowFontScaling={false} style={styles.textDesc}>
-              Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum
-              has been the industry's standard dummy text ever since the 1500s, when anspecimen
-              book.
-            </Text>
-            <Text allowFontScaling={false} style={styles.textTermsCon}>
-              Terms And Conditions / Privacy Policy
-            </Text>
+            <View style={styles.Termandcondition}>
+              <TouchableOpacity
+                onPress={() => {
+                  navigation(ROUTE_NAME.WEB_VIEW_PAGE, {
+                    uri: `${WebPagesUrl.TERMS_OF_USE}`,
+                  });
+                }}>
+                <Text
+                  style={{color: COLORS.Black, fontSize: normalizeFont(14), fontWeight: '500'}}
+                  allowFontScaling={false}>
+                  Terms & Conditions
+                </Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                onPress={() => {
+                  navigation(ROUTE_NAME.WEB_VIEW_PAGE, {
+                    uri: `${WebPagesUrl.PRIVACY_POLICY}`,
+                  });
+                }}>
+                <Text
+                  style={{color: COLORS.Black, fontSize: normalizeFont(14), fontWeight: '500'}}
+                  allowFontScaling={false}>
+                  Privacy policy
+                </Text>
+              </TouchableOpacity>
+            </View>
           </ScrollView>
         )}
       </LinearGradient>

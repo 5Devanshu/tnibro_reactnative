@@ -356,7 +356,8 @@ function* getDashboardTabDataApi(action) {
     );
     yield put(getDashboardTabDataSuccess(response.data));
   } catch (error) {
-    ToastHandler(false, error?.response?.data?.response ?? 'Somthing went wrong');
+    // ToastHandler(false, error?.response?.data?.response ?? 'Somthing went wrong');
+    ToastHandler(false, error?.message ?? 'Somthing went wrong');
     yield put(getDashboardTabDataFailure(error.response));
   }
 }
@@ -722,7 +723,7 @@ function* getTickerApi(action) {
   let id = action.payload.userid;
   try {
     const response = yield call(() =>
-      getRequestAuth(`appdashboard/announcement?userid=${id}`, action.payload),
+      getRequestAuth(`appdashboard/announcement?userid=${id}&marquee=true`, action.payload),
     );
     yield put(getTickerSuccess(response.data));
   } catch (error) {

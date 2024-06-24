@@ -113,13 +113,6 @@ const SubscriptionHistory: FC<SubscriptionHistoryProps> = () => {
             ListEmptyComponent={() => <HistoryEmpty />}
             showsVerticalScrollIndicator={false}
           />
-          <Text allowFontScaling={false} style={styles.textDesc}>
-            Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum
-            has been the industry's standard dummy text ever since the 1500s, when anspecimen book.
-          </Text>
-          <Text allowFontScaling={false} style={styles.textTermsCon}>
-            Terms And Conditions / Privacy Policy
-          </Text>
         </ScrollView>
       )}
     </MainContainer>

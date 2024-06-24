@@ -12,22 +12,6 @@ const styles = StyleSheet.create({
     marginBottom: scaleHeight(60),
     marginHorizontal: scaleWidth(30),
   },
-  disclamerView: {
-    backgroundColor: COLORS.white,
-    position: 'absolute',
-    bottom: 0,
-    width: '100%',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  disclamer: {
-    color: COLORS.Black,
-    marginBottom: Platform.OS === 'ios' ? scaleHeight(50) : scaleHeight(30),
-    margin: scaleHeight(10),
-    fontSize: normalizeFont(14),
-    fontWeight: '500',
-    textTransform: 'uppercase',
-  },
   headerContainer: {
     // marginHorizontal: scaleWidth(30),
   },
@@ -71,8 +55,9 @@ const styles = StyleSheet.create({
   },
   TextIntraday: {
     color: COLORS.white,
-    fontSize: normalizeFont(18),
-    fontWeight: '900',
+    fontSize: normalizeFont(14),
+    fontWeight: '600',
+    textAlign: 'center',
   },
   timeframeText: {
     color: COLORS.Black,

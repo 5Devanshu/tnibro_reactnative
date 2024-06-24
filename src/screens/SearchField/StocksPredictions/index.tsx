@@ -101,6 +101,8 @@ const StocksPredictions: React.FC = ({route}) => {
                   color:
                     rowData?.profit_loss_asper_red_alert > 0
                       ? COLORS.Binance_green
+                      : rowData?.profit_loss_asper_red_alert === 'open trade'
+                      ? COLORS.Black
                       : COLORS.Binance_red,
                 },
               ]}>

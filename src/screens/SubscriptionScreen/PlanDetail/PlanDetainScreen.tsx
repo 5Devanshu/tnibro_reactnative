@@ -133,7 +133,6 @@ const PlanDetailScreen: React.FC<SubscriptionScreenProps> = React.memo(({route})
       dispatch(
         PaymentOrder({
           userid: userid,
-          // amount: selectPlanDetail?.price,
           amount: NET_PAYABLE_AMOUNT,
           plan_type: selectPlanDetail?.plan_code,
           paymentmode: 'online',

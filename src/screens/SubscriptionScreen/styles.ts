@@ -161,22 +161,12 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     fontSize: normalizeFont(16),
   },
-  textDesc: {
-    color: '#4E4E4E',
-    fontSize: normalizeFont(9),
-    fontWeight: '400',
-    lineHeight: scaleHeight(20),
-    textAlign: 'center',
-    marginTop: scaleHeight(25),
-  },
-  textTermsCon: {
-    color: '#878787',
-    fontSize: normalizeFont(9),
-    fontWeight: '500',
-    lineHeight: scaleHeight(20),
-    marginBottom: scaleHeight(120),
-    alignSelf: 'center',
-    marginTop: scaleHeight(14),
+  Termandcondition: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginTop: scaleHeight(10),
+    marginHorizontal: scaleWidth(10),
+    marginBottom: scaleHeight(50),
   },
 });
 export default styles;

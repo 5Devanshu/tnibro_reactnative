@@ -31,7 +31,7 @@ const NewsCard: React.FC<IndexData> = ({newsItem, index}) => {
       <TouchableOpacity
         activeOpacity={1}
         onPress={() => {
-          navigation(ROUTE_NAME.NEWS_SCREEN, {selectedNews: newsItem, selectedIndex: index});
+          navigation(ROUTE_NAME.NEWS_SCREEN, {selectedIndex: index});
         }}>
         <Image source={{uri: newsItem?.image_url}} style={styles.image} resizeMode="cover" />
         <View style={{position: 'absolute'}}>

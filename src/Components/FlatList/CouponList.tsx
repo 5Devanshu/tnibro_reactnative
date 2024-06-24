@@ -67,8 +67,8 @@ const styles = StyleSheet.create({
         },
       },
       android: {
-        elevation: 20,
-        shadowColor: 'red',
+        elevation: 5,
+        shadowColor: '#000',
       },
     }),
   },
@@ -96,10 +96,8 @@ const styles = StyleSheet.create({
     color: COLORS.Black,
     fontSize: normalizeFont(16),
     fontWeight: '700',
-    // backgroundColor: 'pink',
   },
   descriptiontxt: {
-    // backgroundColor: 'red',
     color: '#4E4E4E',
     fontSize: normalizeFont(10),
     fontWeight: '400',

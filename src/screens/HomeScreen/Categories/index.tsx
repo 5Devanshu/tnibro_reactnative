@@ -62,7 +62,7 @@ const Categories: React.FC = () => {
       </Text>
       <View style={styles.rows}>
         <Category
-          category="Screener"
+          category="Signals"
           imageSource={IMAGES.HOME_SCREEN_ICON.SCREENER_ICON}
           screen={TAB_BAR_NAME.STOCKS}
         />

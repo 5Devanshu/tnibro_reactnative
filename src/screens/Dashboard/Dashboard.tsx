@@ -19,7 +19,11 @@ import DeviceInfo from 'react-native-device-info';
 import VersionCheck from 'react-native-version-check';
 import {ToastHandler} from '../../utils/utils';
 import {uploadFcmToken, getAlert, loginReset} from '../../apis/Onboarding/authenticationSlice';
-import {getDashboardTabData, getScreenerData} from '../../apis/Onboarding/dashboardTabDataSlice';
+import {
+  getDashboardTabData,
+  getScreenerData,
+  resetDashboardTabData,
+} from '../../apis/Onboarding/dashboardTabDataSlice';
 import {getWatchlist} from '../../apis/Onboarding/watchlistSlice';
 import {getTicker} from '../../apis/Onboarding/TickerSlice';
 import {setClearFilter} from '../../apis/Onboarding/selectedFiltersSlice';
@@ -132,17 +136,6 @@ const Dashboard: React.FC<any> = (props: any) => {
     setModalVisible(false);
     setIsClick(false);
   };
-
-  const renderWatchlist =
-    isWatchlistSuccess &&
-    isWatchlistSuccess?.response.map(item => {
-      return {
-        index: item.id,
-        label: item?.name,
-        value: JSON.stringify(item?.id),
-      };
-    });
-  const CombinedArray = Segment.concat(renderWatchlist);
 
   const Taabs: Tab[] = [
     // {}
@@ -423,6 +416,7 @@ const Dashboard: React.FC<any> = (props: any) => {
   }, [isDashboardTabDataSuccess?.response]);
 
   const handleSelectedItem = (type: keyof SelectedDataProps, value: string) => {
+    dispatch(resetDashboardTabData())
     setSelectData(currentState => {
       return {...currentState, [type]: value};
     });

@@ -33,11 +33,11 @@ interface NewsItem {
   image_url: string;
   url: string;
 }
-const NewsScreen: React.FC = () => {
-  const route = useRoute();
-  const { selectedNews ,selectedIndex} = route.params || {};
-
-  const {width, height} = Dimensions.get('window');
+interface NewsScreenProps {
+  route: any;
+}
+const NewsScreen: React.FC<NewsScreenProps> = ({route}) => {
+  const {selectedIndex} = route.params || {};
 
   const dispatch = useDispatch();
   const isFocused = useIsFocused();
@@ -48,13 +48,13 @@ const NewsScreen: React.FC = () => {
   const [newsData, setNewsData] = useState<NewsItem[]>([]);
   const [currentIndex, setCurrentIndex] = useState<number>(0);
 
-  const getNewsData = async () => {
+  const getNewsData = () => {
     dispatch(getNews());
   };
 
   useEffect(() => {
     if (isFocused) getNewsData();
-  }, [isFocused]);
+  }, [isFocused]); // remove isFocus deeplinking
 
   // useEffect(() => {
   //   if (isnewsSuccess) {
@@ -67,7 +67,7 @@ const NewsScreen: React.FC = () => {
       setNewsData(isnewsSuccess);
       if (selectedIndex !== undefined) {
         setTimeout(() => {
-          listRef.current?.scrollToIndex({ index: selectedIndex, animated: true });
+          listRef.current?.scrollToIndex({index: selectedIndex, animated: true});
         }, 100); // Adding a small delay to ensure the list is ready
       }
     }
@@ -105,7 +105,7 @@ const NewsScreen: React.FC = () => {
         <Loader />
       ) : (
         <VirtualizedList
-        ref={listRef}
+          ref={listRef}
           data={newsData}
           renderItem={renderNewsItem}
           keyExtractor={(item, index) => index.toString()}
@@ -194,4 +194,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default NewsScreen;
+export default React.memo(NewsScreen);

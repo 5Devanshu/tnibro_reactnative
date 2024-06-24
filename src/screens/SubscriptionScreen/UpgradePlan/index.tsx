@@ -28,6 +28,7 @@ import RazorpayCheckout from 'react-native-razorpay';
 import {ToastHandler} from '../../../utils/utils';
 import {navigation, popToBack} from '../../../Navigation/NavigationService';
 import TitleWithBackBtnHeader from '../../../Components/BackButton/TitleWithBackBtnHeader';
+import {getProfileData} from '../../../apis/Onboarding/authenticationSlice';
 
 interface UpGradePlanScreenProps {
   //   navigation: any;
@@ -52,8 +53,26 @@ const UpGradePlanScreen: FC<UpGradePlanScreenProps> = () => {
     isLoad,
   } = paymentData;
 
+  const authenticationData = useSelector((state: any) => state.authentication);
+  const {getProfileSuccess} = authenticationData;
+
   const [upgradePlandata, setUpgradePlanData] = useState([]);
   const [selectItem, setSelectItem] = useState<ItemType | null>(null);
+
+  const getProfileDetails = () => {
+    AsyncStorage.getItem('userId').then(userId => {
+      dispatch(
+        getProfileData({
+          userId: userId,
+        }),
+      );
+    });
+  };
+  useEffect(() => {
+    if (isFocused) {
+      getProfileDetails();
+    }
+  }, [isFocused]);
   useEffect(() => {
     const getDATA = async () => {
       let userid = await AsyncStorage.getItem('userId');
@@ -121,9 +140,9 @@ const UpGradePlanScreen: FC<UpGradePlanScreenProps> = () => {
           name: 'StockYaari',
           order_id: istopup_payment_orderSuccess?.response?.id,
           prefill: {
-            email: 'gaurav.kumar@example.com',
-            contact: '9191919191',
-            name: 'Gaurav Kumar',
+            email: getProfileSuccess && getProfileSuccess?.email,
+            contact: getProfileSuccess && getProfileSuccess?.phoneno,
+            name: getProfileSuccess && getProfileSuccess?.username,
           },
           theme: {color: '#53a20e'},
         };
@@ -177,7 +196,9 @@ const UpGradePlanScreen: FC<UpGradePlanScreenProps> = () => {
         <Loader />
       ) : (
         <ScrollView showsVerticalScrollIndicator={false} style={styles.scrollviewDe}>
-          <Text style={styles.Header_Text} allowFontScaling={false}>It’s time to upgrade alert</Text>
+          <Text style={styles.Header_Text} allowFontScaling={false}>
+            It’s time to upgrade plan
+          </Text>
           <UpgradePlanList data={upgradePlandata} onSelectPlan={onSelectPlan} />
           {selectItem && (
             <LinearGradient colors={['#4BD874', '#2E8447']} style={styles.graidentView}>

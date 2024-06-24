@@ -12,7 +12,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF',
   },
   scrollviewDe: {
-    marginHorizontal: scaleWidth(30),
+    paddingHorizontal: scaleWidth(30),
   },
   Header_Text: {
     color: COLORS.Black,
@@ -65,8 +65,8 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.white,
     paddingVertical: scaleHeight(12),
     borderRadius: scaleWidth(12),
-    elevation: 20,
-    shadowColor: 'red',
+    elevation: 5,
+    shadowColor: '000',
     marginTop: scaleHeight(32),
     ...Platform.select({
       ios: {
@@ -79,8 +79,8 @@ const styles = StyleSheet.create({
         },
       },
       android: {
-        elevation: 20,
-        shadowColor: 'red',
+        elevation: 5,
+        shadowColor: '000',
       },
     }),
     alignSelf: 'flex-start',
@@ -124,8 +124,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     marginTop: scaleHeight(12),
-    // backgroundColor:'red',
-    marginHorizontal: 35,
+    marginHorizontal: scaleWidth(35),
   },
 
   text_12month: {
@@ -175,8 +174,7 @@ const styles = StyleSheet.create({
   },
   graidentView1: {
     alignSelf: 'center',
-    borderRadius: scaleWidth(16),
-    marginTop: scaleHeight(20),
+    paddingTop: scaleHeight(20),
   },
   gradientStyle: {
     paddingVertical: scaleHeight(20),
@@ -187,23 +185,6 @@ const styles = StyleSheet.create({
     fontWeight: '500',
     textAlign: 'center',
     fontSize: normalizeFont(16),
-  },
-  textDesc: {
-    color: '#4E4E4E',
-    fontSize: normalizeFont(9),
-    fontWeight: '400',
-    lineHeight: scaleHeight(20),
-    textAlign: 'center',
-    marginTop: scaleHeight(25),
-  },
-  textTermsCon: {
-    color: '#878787',
-    fontSize: normalizeFont(9),
-    fontWeight: '500',
-    lineHeight: scaleHeight(20),
-    marginBottom: scaleHeight(120),
-    alignSelf: 'center',
-    marginTop: scaleHeight(14),
   },
 });
 export default styles;

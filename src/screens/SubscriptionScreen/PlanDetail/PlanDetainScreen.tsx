@@ -57,7 +57,7 @@ const PlanDetailScreen: React.FC<SubscriptionScreenProps> = React.memo(({route})
   const {getProfileSuccess} = authenticationData;
   const [couponcode, setCouponCode] = useState<ItemType | null>(null);
 
-  let razorpayKeyId = RAZORPAY_KEY_ID;
+  let razorpayKeyId = RAZORPAY_KEY_SECRET;
   const currency = 'INR';
   const NET_PAYABLE_AMOUNT = couponcode?.final_report?.final_amount
     ? couponcode?.final_report?.final_amount

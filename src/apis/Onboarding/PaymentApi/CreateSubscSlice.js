@@ -57,6 +57,10 @@ const initialState = {
   istopupload: false,
   isactive_topupSuccess: '',
   isactive_topupFail: '',
+  // invoice detail
+  isinvoiceload: false,
+  isinvoiceSuccess: '',
+  isinvoiceFail: '',
 };
 
 const CreateSubscSlice = createSlice({
@@ -349,6 +353,22 @@ const CreateSubscSlice = createSlice({
       state.isactive_topupSuccess = '';
       state.isactive_topupFail = action?.payload?.data;
     },
+    /// invoice detail
+    invoice_detail(state, _) {
+      state.isinvoiceload = true;
+      state.isinvoiceSuccess = '';
+      state.isinvoiceFail = '';
+    },
+    invoice_detailSuccess(state, action) {
+      state.isinvoiceload = false;
+      state.isinvoiceSuccess = action?.payload;
+      state.isinvoiceFail = '';
+    },
+    invoice_detailFailure(state, action) {
+      state.isinvoiceload = false;
+      state.isinvoiceSuccess = '';
+      state.isinvoiceFail = action?.payload?.data;
+    },
   },
 });
 
@@ -401,6 +421,9 @@ export const {
   active_topup,
   active_topupSuccess,
   active_topupFailure,
+  invoice_detail,
+  invoice_detailSuccess,
+  invoice_detailFailure,
 } = CreateSubscSlice.actions;
 
 export default CreateSubscSlice.reducer;

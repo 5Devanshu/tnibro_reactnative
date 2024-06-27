@@ -46,6 +46,9 @@ import {
   active_topup,
   active_topupSuccess,
   active_topupFailure,
+  invoice_detail,
+  invoice_detailSuccess,
+  invoice_detailFailure,
 } from './CreateSubscSlice';
 import {ToastHandler} from '../../../utils/utils';
 
@@ -220,6 +223,23 @@ function* active_topupApi(action) {
     yield put(active_topupFailure(error?.response));
   }
 }
+//payment invoice
+function* invoice_detailApi(action) {
+  let id = action?.payload?.userid;
+  let paymentId = action?.payload?.payment_id;
+  try {
+    const response = yield call(() =>
+      getRequestAuth(
+        `payment/user_payment_history?userid=${id}&payment_id=${paymentId}`,
+        action.payload,
+      ),
+    );
+    yield put(invoice_detailSuccess(response?.data));
+  } catch (error) {
+    ToastHandler(false, error?.response?.data?.response ?? '');
+    yield put(invoice_detailFailure(error?.response));
+  }
+}
 
 export default function* CreateSubscriptionSaga() {
   yield all([takeLatest(CreateSubscription, CreateSubscriptionApi)]);
@@ -237,4 +257,5 @@ export default function* CreateSubscriptionSaga() {
   yield all([takeLatest(coupon_validation, coupon_validationApi)]);
   yield all([takeLatest(payment_history, payment_historyApi)]);
   yield all([takeLatest(active_topup, active_topupApi)]);
+  yield all([takeLatest(invoice_detail, invoice_detailApi)]);
 }

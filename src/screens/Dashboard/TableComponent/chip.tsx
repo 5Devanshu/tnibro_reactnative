@@ -49,7 +49,7 @@ const HorizontalButtonGroup: React.FC<HorizontalButtonGroupProps> = ({
       style={{}}
       contentContainerStyle={styles.scrollContainer}
       showsHorizontalScrollIndicator={false}>
-      <View style={{alignItems: 'center', justifyContent: 'center'}}>
+      <View style={{alignItems: 'center', justifyContent: 'center', marginLeft: scaleWidth(30)}}>
         <SwitchToggle
           switchOn={isAutoRefreshEnabled}
           onPress={handleToggle}

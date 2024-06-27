@@ -27,14 +27,13 @@ const SubscriptionHistory: FC<SubscriptionHistoryProps> = () => {
   const {ishistoryload, ispayment_historySuccess} = paymentData;
 
   const [userPayment, setUserPayment] = React.useState([]); /// api plaan data response
-
+  const GetSubsPlan = async () => {
+    let userid = await AsyncStorage.getItem('userId');
+    if (userid) {
+      dispatch(payment_history({userid: userid}));
+    }
+  };
   useEffect(() => {
-    const GetSubsPlan = async () => {
-      let userid = await AsyncStorage.getItem('userId');
-      if (userid) {
-        dispatch(payment_history({userid: userid}));
-      }
-    };
     if (isFocused) {
       GetSubsPlan();
     }
@@ -53,44 +52,49 @@ const SubscriptionHistory: FC<SubscriptionHistoryProps> = () => {
     const {item, index} = props;
     return (
       <View style={styles.cardContainer}>
-        <View style={styleBase.inrowspaceBetween}>
-          <View>
-            <Text style={styles.txtHead} allowFontScaling={false}>
-              {item?.product}
+        <TouchableOpacity
+          onPress={() => {
+            navigation(ROUTE_NAME.INVOICE_SCREEN, {id: item?.id});
+          }}>
+          <View style={styleBase.inrowspaceBetween}>
+            <View>
+              <Text style={styles.txtHead} allowFontScaling={false}>
+                {item?.product}
+              </Text>
+              {item?.payment_id && (
+                <Text style={styles.transationNo} allowFontScaling={false}>
+                  Transaction No :
+                </Text>
+              )}
+              {item?.payment_id && (
+                <Text style={styles.transationNo} allowFontScaling={false}>
+                  {item?.payment_id ?? item?.payment_id}
+                </Text>
+              )}
+            </View>
+            <Text style={styles.txtamount} allowFontScaling={false}>
+              ₹{item?.amount}
             </Text>
-            {item?.payment_id && (
-              <Text style={styles.transationNo} allowFontScaling={false}>
-                Transaction No :
-              </Text>
-            )}
-            {item?.payment_id && (
-              <Text style={styles.transationNo} allowFontScaling={false}>
-                {item?.payment_id ?? item?.payment_id}
-              </Text>
-            )}
           </View>
-          <Text style={styles.txtamount} allowFontScaling={false}>
-            ₹{item?.amount}
+          <Text style={styles.dateno} allowFontScaling={false}>
+            {item?.payment_date}
           </Text>
-        </View>
-        <Text style={styles.dateno} allowFontScaling={false}>
-          {item?.payment_date}
-        </Text>
-        <Text
-          style={[
-            styles.txtActive,
-            {color: item?.payment_status === true ? COLORS.Binance_green : COLORS.Binance_red},
-          ]}
-          allowFontScaling={false}>
-          {item?.payment_status === false ? 'failed' : 'Success'}
-        </Text>
+          <Text
+            style={[
+              styles.txtActive,
+              {color: item?.payment_status === true ? COLORS.Binance_green : COLORS.Binance_red},
+            ]}
+            allowFontScaling={false}>
+            {item?.payment_status === false ? 'failed' : 'Success'}
+          </Text>
+        </TouchableOpacity>
       </View>
     );
   };
   const HistoryEmpty = () => {
     return (
       <View style={styles.noDataView}>
-        <Text style={styles.noDataTitle}>No History found</Text>
+        <Text style={styles.noDataTitle} allowFontScaling={false}>No History found</Text>
       </View>
     );
   };
@@ -103,7 +107,7 @@ const SubscriptionHistory: FC<SubscriptionHistoryProps> = () => {
         <ScrollView showsVerticalScrollIndicator={false} style={styles.scrollviewDe}>
           <View style={styleBase.inrowspaceBetween}>
             <Text allowFontScaling={false} style={styles.Header_Text}>
-              Your Plan History
+              Your Payment History
             </Text>
           </View>
           <FlatList

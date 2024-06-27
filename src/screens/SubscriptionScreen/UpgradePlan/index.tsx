@@ -58,6 +58,7 @@ const UpGradePlanScreen: FC<UpGradePlanScreenProps> = () => {
 
   const [upgradePlandata, setUpgradePlanData] = useState([]);
   const [selectItem, setSelectItem] = useState<ItemType | null>(null);
+  let razorpayKeyId = RAZORPAY_KEY_SECRET;
 
   const getProfileDetails = () => {
     AsyncStorage.getItem('userId').then(userId => {
@@ -120,7 +121,6 @@ const UpGradePlanScreen: FC<UpGradePlanScreenProps> = () => {
     }
   }, [isadd_user_topupSuccess?.response]);
   const currency = 'INR';
-  let razorpayKeyId = RAZORPAY_KEY_ID;
 
   useEffect(() => {
     const handleVerifyPlayment = async () => {
@@ -133,7 +133,7 @@ const UpGradePlanScreen: FC<UpGradePlanScreenProps> = () => {
       try {
         var options = {
           description: 'Thanks for paying',
-          image: 'https://i.imgur.com/3g7nmJC.jpg',
+          image: 'https://stockyaari.s3.ap-south-1.amazonaws.com/Payment/stockyaari_logo.jpg',
           currency: istopup_payment_orderSuccess?.response?.currency,
           key: razorpayKeyId,
           amount: istopup_payment_orderSuccess?.response?.amount.toString(),

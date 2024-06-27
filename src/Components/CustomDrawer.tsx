@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect} from 'react';
 import {
   View,
   Image,
@@ -11,9 +11,9 @@ import {
   ScrollView,
 } from 'react-native';
 import IMAGES from '../Constants/enums/ImagesEnum';
-import {useDispatch} from 'react-redux';
+import {useDispatch, useSelector} from 'react-redux';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import {loginReset} from '../apis/Onboarding/authenticationSlice';
+import {getProfileData, loginReset} from '../apis/Onboarding/authenticationSlice';
 import {CONSTANT_TEXT} from '../Constants/enums/constantText';
 import {COLORS, dynamicSize, normalizeFont, scaleHeight, scaleWidth} from '../Constants/enums';
 import SocialSharingComponent from './SocialSharing';
@@ -22,7 +22,22 @@ const {height} = Dimensions.get('window');
 const CustomDrawerContent = (props: any) => {
   const {state} = props;
   const dispatch = useDispatch();
+  const authenticationData = useSelector((state: any) => state.authentication);
+  const {getProfileSuccess} = authenticationData;
 
+  const GetSubsPlan = async () => {
+    let userid = await AsyncStorage.getItem('userId');
+    if (userid) {
+      dispatch(
+        getProfileData({
+          userId: userid,
+        }),
+      );
+    }
+  };
+  useEffect(() => {
+    GetSubsPlan();
+  }, []);
   const removeLocalStorage = () => {
     AsyncStorage.removeItem('accessToken');
     AsyncStorage.removeItem('activeSymbol');
@@ -80,11 +95,11 @@ const CustomDrawerContent = (props: any) => {
             color: COLORS.Black,
             marginBottom: scaleHeight(6),
           }}>
-          user_00
+          {getProfileSuccess?.username ?? 'user_00'}
         </Text>
         <Text
           style={{
-            fontSize: normalizeFont(16),
+            fontSize: normalizeFont(15),
             color: COLORS.Black,
           }}>
           Manage your account & Preferences
@@ -164,4 +179,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default CustomDrawerContent;
+export default React.memo(CustomDrawerContent);

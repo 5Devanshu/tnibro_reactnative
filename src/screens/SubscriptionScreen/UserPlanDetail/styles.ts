@@ -12,7 +12,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF',
   },
   scrollviewDe: {
-    paddingHorizontal: scaleWidth(30),
+    marginHorizontal: 30,
   },
   Header_Text: {
     color: COLORS.Black,
@@ -63,11 +63,11 @@ const styles = StyleSheet.create({
   },
   Plan_1View: {
     backgroundColor: COLORS.white,
+    alignItems: 'center',
     paddingVertical: scaleHeight(12),
     borderRadius: scaleWidth(12),
     elevation: 5,
     shadowColor: '000',
-    marginTop: scaleHeight(32),
     ...Platform.select({
       ios: {
         shadowColor: '#000',
@@ -83,7 +83,6 @@ const styles = StyleSheet.create({
         shadowColor: '000',
       },
     }),
-    alignSelf: 'flex-start',
     paddingHorizontal: scaleWidth(20),
   },
 
@@ -103,6 +102,7 @@ const styles = StyleSheet.create({
     fontWeight: '300',
     lineHeight: scaleHeight(17),
     textAlign: 'center',
+    flex: 1,
   },
   lineaGradient: {
     alignSelf: 'center',

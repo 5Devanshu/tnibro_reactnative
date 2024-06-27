@@ -2,6 +2,7 @@ import {Dimensions, Platform, StyleSheet} from 'react-native';
 const {height} = Dimensions.get('window');
 import {scaleHeight, scaleWidth, normalizeFont} from '../../Constants/enums';
 import {COLORS} from '../../Constants/enums/colorsEnum';
+import FONTS from '../../Constants/enums/Fonts';
 
 const styles = StyleSheet.create({
   // safeArea: {
@@ -12,7 +13,7 @@ const styles = StyleSheet.create({
   //   backgroundColor: '#FFFFFF',
   // },
   historyicon: {
-    height: scaleHeight(22),
+    height: scaleWidth(22),
     width: scaleWidth(22),
   },
   graidentView1: {
@@ -27,6 +28,8 @@ const styles = StyleSheet.create({
     color: COLORS.Black,
     fontSize: normalizeFont(24),
     fontWeight: 'bold',
+    textAlign: 'center',
+    flex: 1,
   },
   Text_TryPrem: {
     color: COLORS.Black,
@@ -37,18 +40,27 @@ const styles = StyleSheet.create({
   planContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 12,
+  },
+  firstItem: {
+    borderTopLeftRadius: 10,
+    borderTopRightRadius: 10,
+  },
+  lastItem: {
+    borderBottomLeftRadius: 10,
+    borderBottomRightRadius: 10,
   },
   tickIcon: {
     height: scaleHeight(12),
     width: scaleWidth(12),
+    marginLeft: 22,
   },
   PremiumPlan: {
     marginLeft: scaleWidth(13),
     fontSize: normalizeFont(14),
     fontWeight: '500',
-    lineHeight: scaleHeight(24),
+    lineHeight: scaleHeight(24.734),
     color: '#2B2B2B',
+    paddingVertical: 10,
   },
   planeImage: {
     alignSelf: 'center',
@@ -160,13 +172,112 @@ const styles = StyleSheet.create({
     fontWeight: '500',
     textAlign: 'center',
     fontSize: normalizeFont(16),
+    fontFamily: FONTS.RobotoMedium,
   },
-  Termandcondition: {
+
+  ////
+  container: {
+    marginTop: 40,
+    padding: 2, // Padding to show gradient border
+    // backgroundColor:'red'
+  },
+  gradientBorder: {
+    borderRadius: 10,
+    padding: 2, // Padding to show gradient border
+  },
+  innerContainer: {
+    borderRadius: 10,
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginTop: scaleHeight(10),
-    marginHorizontal: scaleWidth(10),
-    marginBottom: scaleHeight(50),
+    backgroundColor: '#fff',
+    // width: '100%',
+  },
+  textContainer: {
+    paddingVertical: 14,
+    justifyContent: 'center',
+    marginLeft: 14,
+  },
+  textContainer2: {
+    paddingVertical: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  txttotalamount: {
+    color: '#2D2D2D',
+    fontSize: 12,
+    fontFamily: FONTS.RobotoLight,
+    textDecorationLine: 'line-through',
+  },
+  totalPrice: {
+    color: '#393939',
+    fontSize: 18,
+    fontFamily: FONTS.RobotoBold,
+  },
+  BestvalueView: {
+    backgroundColor: '#4BD874',
+    borderRadius: 10,
+    padding: 5,
+  },
+  txtbestValue: {
+    color: '#fff',
+    fontSize: 10,
+    fontFamily: FONTS.RobotoMedium,
+  },
+  text: {
+    color: '#171717',
+    fontSize: normalizeFont(15),
+    fontFamily: FONTS.RobotoBold,
+  },
+  textDesc: {
+    color: '#2B2B2B',
+    fontSize: normalizeFont(10),
+    fontFamily: FONTS.RobotoMedium,
+    flex: 1,
+    marginTop: 8,
+  },
+  separator: {
+    borderWidth: 0.5,
+    borderColor: '#2F8648',
+    marginVertical: 5,
+  },
+  ///
+  mainheader: {
+    color: '#2C362C',
+    fontSize: normalizeFont(28),
+    fontFamily: FONTS.RobotoBold,
+    textAlign: 'center',
+  },
+  centermessage: {
+    color: '#2C362C',
+    fontSize: normalizeFont(16),
+    fontFamily: FONTS.RobotoMedium,
+    textAlign: 'center',
+    marginTop: 12,
+  },
+  lastMessage: {
+    color: '#777',
+    fontSize: normalizeFont(12),
+    fontFamily: FONTS.RobotoThin,
+    textAlign: 'center',
+    marginTop: 10,
+  },
+  offerView: {
+    backgroundColor: '#4BD673',
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderTopRightRadius: 10,
+    borderBottomRightRadius: 10,
+  },
+  offertxt: {
+    color: '#fff',
+    fontSize: normalizeFont(22),
+    fontFamily: FONTS.RobotoBold,
+    paddingHorizontal: 5,
+  },
+  offertxtoff: {
+    color: '#fff',
+    fontSize: normalizeFont(19),
+    fontFamily: FONTS.RobotoBold,
   },
 });
 export default styles;

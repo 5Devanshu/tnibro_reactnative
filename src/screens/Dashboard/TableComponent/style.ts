@@ -240,6 +240,7 @@ const styles = StyleSheet.create({
     color: '#1A1A1A',
     fontSize: normalizeFont(13),
     fontFamily: FONTS.RobotoBold,
+    flex:1
     // marginTop: scaleHeight(10),
     // flex: 1,
     // flexWrap: 'wrap',

@@ -18,6 +18,7 @@ export enum ROUTE_NAME {
   SUBSCRIPTION_HISTORY = 'SubscriptionHistory',
   VIDEO_PLAYER_SCREEN = 'VideoPlayerScreen',
   IPO_SCREEN = 'IpoScreen',
+  INVOICE_SCREEN = 'InvoiceScreen',
 }
 
 export enum navigationEmitType {}

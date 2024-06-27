@@ -2,8 +2,8 @@ import React, {FC, useEffect, useState} from 'react';
 import {View, Text, TouchableOpacity, ScrollView, Image} from 'react-native';
 import styles from './styles';
 import MainContainer from '../../../Components/MainContainer';
-import {ROUTE_NAME, normalizeFont, styleBase} from '../../../Constants/enums';
-import {navigation} from '../../../Navigation/NavigationService';
+import {ROUTE_NAME, normalizeFont, scaleHeight, styleBase} from '../../../Constants/enums';
+import {navigation, push} from '../../../Navigation/NavigationService';
 import {Loader} from '../../../Components/Loader';
 import {
   user_subscription,
@@ -17,6 +17,8 @@ import LinearGradient from 'react-native-linear-gradient';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import UserTopUpList from '../../../Components/FlatList/TopupList';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
+import UpdateProfileModal from '../../../Components/Modal/UpdateProfileModal';
+import {getProfileData} from '../../../apis/Onboarding/authenticationSlice';
 
 interface UserPlanDetailScreenProps {
   //   navigation: any;
@@ -34,9 +36,12 @@ const UserPlanDetailScreen: FC<UserPlanDetailScreenProps> = () => {
     getuserTopup,
     gettopUpLoading,
   } = paymentData;
-
+  const authenticationData = useSelector((state: any) => state.authentication);
+  const {getProfileSuccess} = authenticationData;
   const [userPlanDetail, setUserPlanDetail] = React.useState(); /// api plaan data response
   const [planListItem, setPlanListItem] = React.useState(null); /// plan listing item
+  const [modalVisible, setModalVisible] = useState(false);
+
   // const [topupList, setTopUpList] = useState(null); /// user topup plan
   const topupList = isuser_topup_planSuccess && isuser_topup_planSuccess?.response;
 
@@ -45,6 +50,11 @@ const UserPlanDetailScreen: FC<UserPlanDetailScreenProps> = () => {
     if (userid) {
       dispatch(user_subscription({userid: userid}));
       dispatch(user_topup_plan({userid: userid}));
+      dispatch(
+        getProfileData({
+          userId: userid,
+        }),
+      );
     }
   };
   useEffect(() => {
@@ -64,9 +74,24 @@ const UserPlanDetailScreen: FC<UserPlanDetailScreenProps> = () => {
   //     setTopUpList(isuser_topup_planSuccess?.resposne);
   //   }
   // }, [isuser_topup_planSuccess?.response]);
+  const showUpdateModal = () => {
+    let isShow = false;
+    if (getProfileSuccess?.email && getProfileSuccess?.username && getProfileSuccess?.phoneno) {
+      return (isShow = true);
+    }
+    return (isShow = false);
+  };
+  const handleCloseModal = () => {
+    push('Profile');
+    setModalVisible(false);
+  };
 
   const onPressNext = () => {
-    navigation(ROUTE_NAME.UPGRADE_PLAN_SCREEN);
+    if (!showUpdateModal()) {
+      setModalVisible(true);
+    } else {
+      navigation(ROUTE_NAME.UPGRADE_PLAN_SCREEN);
+    }
   };
 
   useEffect(() => {
@@ -79,7 +104,10 @@ const UserPlanDetailScreen: FC<UserPlanDetailScreenProps> = () => {
           <Loader />
         ) : (
           <ScrollView showsVerticalScrollIndicator={false} style={styles.scrollviewDe}>
-            <View style={styleBase.inrowspaceBetween}>
+            {!showUpdateModal() && (
+              <UpdateProfileModal visible={modalVisible} onClose={handleCloseModal} />
+            )}
+            <View style={[styleBase.inrowspaceBetween, {width: '100%'}]}>
               <Text allowFontScaling={false} style={styles.Header_Text}>
                 Your plan/alert
               </Text>
@@ -90,19 +118,26 @@ const UserPlanDetailScreen: FC<UserPlanDetailScreenProps> = () => {
                 <Image source={IMAGES.HISTORY_ICON} style={styles.historyicon} />
               </TouchableOpacity>
             </View>
-            <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
-              <View style={[styles.Plan_1View]}>
+            <View
+              style={{
+                flexDirection: 'row',
+                justifyContent: 'space-between',
+                width: '100%',
+                marginTop: scaleHeight(32),
+              }}>
+              <View style={[styles.Plan_1View, {width: '60%'}]}>
                 <View style={styles.monthView}>
                   <Text allowFontScaling={false} style={styles.Text_month}>
                     ₹{userPlanDetail?.plan_id?.price}/{userPlanDetail?.plan_id?.interval}
                     {userPlanDetail?.plan_id?.interval_unit}
                   </Text>
                 </View>
-                <Text allowFontScaling={false} style={styles.txt_Firstday}>
+                <Text allowFontScaling={false} style={styles.txt_Firstday} numberOfLines={2}>
                   {userPlanDetail?.plan_id?.name}
                 </Text>
               </View>
-              <View style={[styles.Plan_1View]}>
+              {/* <View style={{width: 10, borderColor: '#fff', borderWidth: 10}} /> */}
+              <View style={[styles.Plan_1View, {width: '35%'}]}>
                 <View style={styles.monthView}>
                   <Text allowFontScaling={false} style={styles.Text_month}>
                     Alerts

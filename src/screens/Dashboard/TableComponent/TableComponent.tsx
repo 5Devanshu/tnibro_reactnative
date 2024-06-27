@@ -1402,23 +1402,19 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                 }}>
                                 <View style={styleBase.inrowspaceBetween}>
                                   {isAlerted(symbol_id) ? ( //Alert symbol
-                                    <TouchableWithoutFeedback>
-                                      <Image
-                                        alt=""
-                                        resizeMode="contain"
-                                        style={[styles.alertIcon]}
-                                        source={IMAGES.Bell_Ring}
-                                      />
-                                    </TouchableWithoutFeedback>
+                                    <Image
+                                      alt=""
+                                      resizeMode="contain"
+                                      style={[styles.alertIcon]}
+                                      source={IMAGES.Bell_Ring}
+                                    />
                                   ) : (
-                                    <TouchableWithoutFeedback>
-                                      <Image
-                                        alt=""
-                                        resizeMode="contain"
-                                        style={[styles.alertIcon]}
-                                        source={IMAGES.Bell}
-                                      />
-                                    </TouchableWithoutFeedback>
+                                    <Image
+                                      alt=""
+                                      resizeMode="contain"
+                                      style={[styles.alertIcon]}
+                                      source={IMAGES.Bell}
+                                    />
                                   )}
                                   <Text
                                     style={{
@@ -1445,27 +1441,19 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                 }}>
                                 <View style={styleBase.inrowspaceBetween}>
                                   {isSymbolAddedToWatchlist(symbol) ? ( /// use for watchlist
-                                    <TouchableWithoutFeedback>
-                                      <Image //watchlist icon
-                                        alt=""
-                                        resizeMode="contain"
-                                        style={[styles.alertIcon]}
-                                        source={IMAGES.Save_Icon}
-                                      />
-                                    </TouchableWithoutFeedback>
+                                    <Image //watchlist icon
+                                      alt=""
+                                      resizeMode="contain"
+                                      style={[styles.alertIcon]}
+                                      source={IMAGES.Save_Icon}
+                                    />
                                   ) : (
-                                    <TouchableWithoutFeedback
-                                    // onPress={() => {
-                                    //   handleWatchlistBox(symbol, symbol_id);
-                                    // }}
-                                    >
-                                      <Image //watchlist icon
-                                        alt=""
-                                        resizeMode="contain"
-                                        style={[styles.alertIcon]}
-                                        source={IMAGES.unsaveicon}
-                                      />
-                                    </TouchableWithoutFeedback>
+                                    <Image //watchlist icon
+                                      alt=""
+                                      resizeMode="contain"
+                                      style={[styles.alertIcon]}
+                                      source={IMAGES.unsaveicon}
+                                    />
                                   )}
                                   <Text
                                     style={{

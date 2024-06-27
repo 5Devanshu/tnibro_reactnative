@@ -25,7 +25,7 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: COLORS.PrimaryWhite,
     width: '100%',
-    padding: 25,
+    paddingHorizontal: scaleWidth(25),
     position: 'relative',
     marginVertical: scaleHeight(10),
   },

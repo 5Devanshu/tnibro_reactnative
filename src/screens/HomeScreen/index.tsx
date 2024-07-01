@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from 'react';
-import {View, Text, ScrollView, BackHandler, Alert} from 'react-native';
+import {View, Text, ScrollView, BackHandler, Alert, Linking, Platform} from 'react-native';
 import MainContainer from '../../Components/MainContainer';
 import Header from './Header';
 import LocationBar from '../../Components/BackButton/LocationBar';
@@ -22,6 +22,7 @@ import {
 import {Loader} from '../../Components/Loader';
 import {navigation} from '../../Navigation/NavigationService';
 import TinymceDataComp from './TinymceDataComp';
+import VersionCheck from 'react-native-version-check';
 
 const HomeScreen: React.FC = () => {
   const dispatch = useDispatch();
@@ -69,6 +70,63 @@ const HomeScreen: React.FC = () => {
     }
   }, [ishome_stockSuccess?.response]);
 
+  useEffect(() => {
+    const checkAppVersion = async () => {
+      try {
+        let versionConfig = {};
+        const currentVersion = VersionCheck.getCurrentVersion();
+        const bundleId = 'org.reactjs.native.example.tnibro';
+        if (Platform.OS === 'ios') {
+          const packageName = await VersionCheck.getPackageName();
+          const countryName = await VersionCheck.getCountry();
+          versionConfig['provider'] = () =>
+            fetch(
+              `https://itunes.apple.com/${countryName.toLowerCase()}/lookup?bundleId=${packageName}`,
+            )
+              .then(r => r.json())
+              .then(res => res?.results[0]?.version || currentVersion);
+        }
+
+        const latestVersion =
+          Platform.OS === 'ios'
+            ? await VersionCheck.getLatestVersion(versionConfig)
+            : await VersionCheck.getLatestVersion({
+                provider: 'playStore',
+                packageName: 'com.tnibro',
+                ignoreErrors: true,
+              });
+
+        if (latestVersion > currentVersion) {
+          Alert.alert(
+            'Update Required',
+            'A new version of the app is available. Please update to continue using the app.',
+            [
+              {
+                text: 'Update now',
+                style: 'default',
+                onPress: () => {
+                  Linking.openURL(
+                    Platform.OS === 'ios'
+                      ? // ? VersionCheck.getAppStoreUrl({appID: '1664406057'})
+                        'https://apps.apple.com/in/app/stockyaari/id1664406057'
+                      : VersionCheck.getPlayStoreUrl({packageName: 'com.tnibro'})['_j'],
+                  );
+                },
+              },
+            ],
+            {cancelable: false, onDismiss: () => {}},
+          );
+        } else {
+          // App is up-to-date; proceed with the app
+        }
+      } catch (error) {
+        // Handle error while checking app version
+        console.error('Error checking app version:', error);
+      }
+    };
+    checkAppVersion();
+  }, []);
+  
   useEffect(() => {
     const backAction = () => {
       if (navigation.isFocused()) {

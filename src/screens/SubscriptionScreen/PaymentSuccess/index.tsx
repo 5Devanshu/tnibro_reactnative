@@ -30,7 +30,6 @@ const PaymentSuccessScreen: React.FC = props => {
 
   useEffect(() => {
     if (isFocused) {
-      console.log('RESET_CLEANSTATE');
       dispatch(resetTopup());
       dispatch(resetSubscriptionState());
     }

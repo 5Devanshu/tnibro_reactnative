@@ -6,7 +6,7 @@ import {useDispatch, useSelector} from 'react-redux';
 import {useIsFocused} from '@react-navigation/native';
 import MainContainer from '../../../Components/MainContainer';
 import TitleWithBackBtnHeader from '../../../Components/BackButton/TitleWithBackBtnHeader';
-import {goBack} from '../../../Navigation/setTopLevelNavigator';
+import { goBack } from '../../../Navigation/NavigationService';
 import FONTS from '../../../Constants/enums/Fonts';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {invoice_detail} from '../../../apis/Onboarding/PaymentApi/CreateSubscSlice';
@@ -19,7 +19,6 @@ interface InvoiceScreenProps {
 }
 const InvoiceScreen: React.FC<InvoiceScreenProps> = ({route}) => {
   const {id} = route.params;
-  console.log(id);
   const dispatch = useDispatch();
   const isFocused = useIsFocused();
 
@@ -64,7 +63,7 @@ const InvoiceScreen: React.FC<InvoiceScreenProps> = ({route}) => {
 
   return (
     <MainContainer bgColor="#fff">
-      <TitleWithBackBtnHeader onPressBackArrow={onPressBackArrow} centerTitle="Invoice" />
+      <TitleWithBackBtnHeader onPressBackArrow={() => goBack()} centerTitle="Invoice" />
 
       {isinvoiceload ? (
         <Loader />

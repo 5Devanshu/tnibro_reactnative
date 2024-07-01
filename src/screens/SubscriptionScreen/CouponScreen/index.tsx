@@ -33,7 +33,6 @@ interface CouponScreenProps {
 
 const CouponScreen: FC<CouponScreenProps> = ({route}) => {
   const {setCouponCode, selectPlanDetail} = route.params;
-  // console.log('selectPlanDetail', selectPlanDetail);
   const dispatch = useDispatch();
   const isFocused = useIsFocused();
 

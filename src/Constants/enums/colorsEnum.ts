@@ -26,6 +26,8 @@ export enum COLORS {
   RGB_173_177_180 = 'rgb(173,177,180)',
   CLEAR = 'transparent',
   RGB_114_114_114 = 'rgb(114,114,114)',
+  RGB_173_173_173 = 'rgb(173,173,173)',
+  LIGHT_GRAY = 'rgba(0, 0, 0, 0.1)',
   inActiveColor = '#747474',
   primaryGreen = '#00f83e', // rgb 0, 248, 62//
   borderGray = '#363636', // rgb 54 54 54

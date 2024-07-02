@@ -285,7 +285,7 @@ const CreateSubscSlice = createSlice({
       state.iscoupon_validationSuccess = '';
       state.iscoupon_validationFail = action?.payload?.data;
     },
-    resetCoupon(state, _) {
+    resetCoupon(state) {
       state.isLoads = false;
       state.isavailable_couponsSuccess = '';
       state.isavailable_couponsFail = '';
@@ -293,10 +293,10 @@ const CreateSubscSlice = createSlice({
       state.iscoupon_validationSuccess = '';
       state.iscoupon_validationFail = '';
     },
-    resetSubscriptionState(state, _) {
-      state.isLoadingPlan = false;
-      state.isSubscPlanSuccess = '';
-      state.isSubscPlanFail = '';
+    resetSubscriptionState(state) {
+      // state.isLoadingPlan = false;
+      // state.isSubscPlanSuccess = '';
+      // state.isSubscPlanFail = '';
       state.isLoading = false;
       state.ispaymentOrderSuccess = '';
       state.ispaymentOrderFail = '';
@@ -307,7 +307,7 @@ const CreateSubscSlice = createSlice({
       state.isPaymentVerifySuccess = '';
       state.isPaymentVerifyFail = '';
     },
-    resetTopup(state, _) {
+    resetTopup(state) {
       state.isLoad = false;
       state.istopup_payment_verifySuccess = '';
       state.istopup_payment_verifyFail = '';

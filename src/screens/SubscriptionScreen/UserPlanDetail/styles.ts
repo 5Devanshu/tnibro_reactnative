@@ -93,7 +93,7 @@ const styles = StyleSheet.create({
   },
   Text_month: {
     color: '#000',
-    fontSize: normalizeFont(22),
+    fontSize: normalizeFont(18),
     fontWeight: '500',
   },
   txt_Firstday: {

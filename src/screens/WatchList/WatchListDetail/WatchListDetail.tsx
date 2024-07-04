@@ -1,5 +1,5 @@
 import React, {useCallback, useEffect, useState, useRef} from 'react';
-import {Image, TouchableOpacity, Text, View, FlatList, RefreshControl} from 'react-native';
+import {Image, TouchableOpacity, Text, View, FlatList, RefreshControl, Alert} from 'react-native';
 import CreateNewWatchlist from './CreateNewWatchlist';
 import styles from './style';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
@@ -299,7 +299,20 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
             <TouchableOpacity
               style={styles.deleteButton}
               onPress={() => {
-                handleDelete(item?.id);
+                Alert.alert(
+                  'Delete this Watchlist',
+                  'Are you sure you want to delete this watchlist? All your data will be removed.',
+                  [
+                    {
+                      text: CONSTANT_TEXT.YES_DELETE,
+                      onPress: () => handleDelete(item?.id),
+                      style: 'destructive',
+                    },
+                    {
+                      text: CONSTANT_TEXT.NOT_NOW,
+                    },
+                  ],
+                );
               }}>
               <Text allowFontScaling={false} style={styles.buttonText}>
                 {CONSTANT_TEXT.DELETE}

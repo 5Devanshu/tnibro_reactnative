@@ -65,6 +65,10 @@ export enum CONSTANT_TEXT {
   NO_INTERNET_TITLE = "It looks like you're offline",
   NO_INTERNET_DESC = 'Check if your device is connected to a\nmobile network or wifi',
   SEE_ALL = 'See all',
+  YES_DELETE = 'Yes, Delete',
+  YES_CLOSE = 'Yes, Close',
+  YES_REMOVE = 'Yes, Remove',
+  NOT_NOW = 'Not Now',
 }
 export const ERROR_MESSAGES = {
   NO_INTERNET: 'No internet',

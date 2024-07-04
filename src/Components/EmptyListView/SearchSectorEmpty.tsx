@@ -25,4 +25,4 @@ const SearchSectorEmpty: React.FC<SearchSectorEmptyProps> = () => {
     </View>
   );
 };
-export default SearchSectorEmpty;
+export default React.memo(SearchSectorEmpty);

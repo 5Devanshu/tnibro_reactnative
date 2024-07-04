@@ -1,5 +1,13 @@
 import React, {useState, useEffect} from 'react';
-import {FlatList, View, Text, Image, ActivityIndicator, TouchableOpacity} from 'react-native';
+import {
+  FlatList,
+  View,
+  Text,
+  Image,
+  ActivityIndicator,
+  TouchableOpacity,
+  RefreshControl,
+} from 'react-native';
 import MainContainer from '../../Components/MainContainer';
 import BackWithCenterIcons from '../../Components/BackButton/BackWithCenterIcons';
 import IMAGES from '../../Constants/enums/ImagesEnum';
@@ -16,6 +24,7 @@ import AlertPopupIntraday from './AlertPopupIntraday';
 import {active_topup} from '../../apis/Onboarding/PaymentApi/CreateSubscSlice';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {showSubscriptionAlert} from '../../utils/showSubscriptionAlert';
+import {getAlert} from '../../apis/Onboarding/authenticationSlice';
 
 interface Trace {
   id: number;
@@ -34,7 +43,10 @@ const RecentTradeScreen: React.FC = ({route}) => {
   const {symbol, trade_timeframe} = route.params;
   const dispatch = useDispatch();
   const isFocused = useIsFocused();
-
+  const obj = {
+    swing: '1-d',
+    intraday: '15-min',
+  };
   const TradeSliceData = useSelector((state: any) => state.TradeSlice);
   const {isTradeDataSuccess, isTradeDataFail, isloader} = TradeSliceData;
 
@@ -50,6 +62,7 @@ const RecentTradeScreen: React.FC = ({route}) => {
   const [activeSymbol, setActiveSymbol] = useState<string>('');
   const [activePrice, setActivePrice] = useState<any>('');
   const [symbolId, setSymbolId] = useState<number>();
+  const [isRefreshing, setRefreshing] = React.useState(false);
 
   const onCancelAlert = () => {
     setShowPriceDialog(false);
@@ -62,11 +75,14 @@ const RecentTradeScreen: React.FC = ({route}) => {
       }),
     );
   };
+
   useEffect(() => {
     AsyncStorage.getItem('userId').then(userid => {
+      dispatch(getAlert({userid: userid})); //comment this
       dispatch(active_topup({userid: userid}));
     });
   }, []);
+
   useEffect(() => {
     if (isFocused) {
       gettotaltradeData();
@@ -76,10 +92,16 @@ const RecentTradeScreen: React.FC = ({route}) => {
   useEffect(() => {
     if (isTradeDataSuccess) {
       setTradeData(isTradeDataSuccess);
+      setRefreshing(false);
     }
   }, [isTradeDataSuccess]);
   const clearAllData = () => {
     dispatch(getclearDate());
+    setDefaultData(null);
+    setActiveSymbol('');
+    setActivePrice('');
+    setSymbolId(null);
+    setTradeData([]);
   };
 
   const handleAlertSubscribe = (data: string, symbol_id: number, price: string) => {
@@ -89,11 +111,10 @@ const RecentTradeScreen: React.FC = ({route}) => {
     setShowPriceDialog(true);
   };
   const isAlerted = (symbol_id: number) => {
-    const alertIndex = isGetAlertSuccess.findIndex((item: any) => item.symbol_id === symbol_id);
-    if (alertIndex > -1) {
-      return true;
-    }
-    return false;
+    const alertObj = isGetAlertSuccess.find(
+      (item: any) => item.symbol_id === symbol_id && obj[trade_timeframe] === item.timeframe,
+    );
+    return alertObj?.alert_active;
   };
   const Header = () => {
     const Currenttime = tradeData && formatTimeIn12Hour(tradeData[0]?.current_trade?.timeframe);
@@ -127,7 +148,7 @@ const RecentTradeScreen: React.FC = ({route}) => {
                   {!isSubscribed ? (
                     <Image
                       alt=""
-                      style={{height:scaleHeight(20), width: scaleWidth(100)}}
+                      style={{height: scaleHeight(20), width: scaleWidth(100)}}
                       source={IMAGES.SUBSCRIPTION_LOCK.BlueBackground}
                     />
                   ) : (
@@ -411,6 +432,10 @@ const RecentTradeScreen: React.FC = ({route}) => {
       </View>
     );
   };
+  const onRefresh = React.useCallback(() => {
+    setRefreshing(true);
+    gettotaltradeData();
+  }, []);
   return (
     <MainContainer>
       <BackWithCenterIcons additionalAction={clearAllData} />
@@ -426,6 +451,14 @@ const RecentTradeScreen: React.FC = ({route}) => {
               ListEmptyComponent={() => <TradesEmpty />}
               renderItem={({item, index}) => <RenderItem item={item} index={index} />}
               keyExtractor={(item, index) => index.toString()} // Use index as key for each item
+              refreshControl={
+                <RefreshControl
+                  refreshing={isRefreshing}
+                  onRefresh={onRefresh}
+                  tintColor={COLORS.blue}
+                  progressViewOffset={30}
+                />
+              }
             />
           </View>
         </View>

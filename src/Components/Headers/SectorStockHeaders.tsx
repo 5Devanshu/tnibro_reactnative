@@ -8,6 +8,7 @@ import {
   scaleHeight,
   scaleWidth,
 } from '../../Constants/enums/Dimensions';
+import FONTS from '../../Constants/enums/Fonts';
 
 interface SectorStockHeaderProps {
   onPressBackArrow: () => void;
@@ -19,12 +20,15 @@ interface SectorStockHeaderProps {
 const styles = StyleSheet.create({
   mainContainer: {
     paddingHorizontal: scaleWidth(20),
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 30,
+    alignItems: 'center',
   },
   DataTitle: {
-    marginTop: dynamicSize(28),
-    fontSize: normalizeFont(25),
+    fontSize: normalizeFont(18),
     color: COLORS.Black,
-    fontWeight: '700',
+    fontFamily: FONTS.RobotoBold,
   },
   hitSlop: {
     top: 20,
@@ -48,9 +52,6 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: scaleWidth(8),
     backgroundColor: '#fff',
-    marginTop: scaleHeight(11),
-    marginBottom: scaleHeight(17),
-    flexWrap: 'wrap',
   },
   sortIcon: {
     width: scaleWidth(30),
@@ -76,19 +77,17 @@ const SectorStockHeader: React.FC<SectorStockHeaderProps> = ({
       <Text style={styles.DataTitle} allowFontScaling={false}>
         {Sector.label}
       </Text>
-      <View style={{alignItems: 'flex-start'}}>
-        <TouchableOpacity activeOpacity={1} onPress={onSortPress} style={styles.sorting_container}>
-          <Image
-            source={ascendingOrder ? IMAGES.Sorting_Down : IMAGES.Sorting_Up}
-            style={styles.sortIcon}
-            resizeMode="contain"
-          />
-          <Text style={{color: '#000', fontSize: normalizeFont(10)}} allowFontScaling={false}>
-            Sorting
-          </Text>
-        </TouchableOpacity>
-      </View>
+      <TouchableOpacity activeOpacity={1} onPress={onSortPress} style={styles.sorting_container}>
+        <Image
+          source={ascendingOrder ? IMAGES.Sorting_Down : IMAGES.Sorting_Up}
+          style={styles.sortIcon}
+          resizeMode="contain"
+        />
+        <Text style={{color: '#000', fontSize: normalizeFont(10)}} allowFontScaling={false}>
+          SORT
+        </Text>
+      </TouchableOpacity>
     </View>
   );
 };
-export default  React.memo(SectorStockHeader);
+export default React.memo(SectorStockHeader);

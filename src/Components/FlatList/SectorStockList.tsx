@@ -1,8 +1,15 @@
 import React from 'react';
 import {FlatList, Image, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
-import {dynamicSize, normalizeFont, scaleHeight, scaleWidth} from '../../Constants/enums';
+import {
+  dynamicSize,
+  normalizeFont,
+  scaleHeight,
+  scaleWidth,
+  styleBase,
+} from '../../Constants/enums';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import SectorStockEmpty from '../EmptyListView/SectorStockEmpty';
+import FONTS from '../../Constants/enums/Fonts';
 
 interface SectorStockListProps {
   stockList: Array<{index: number}>;
@@ -15,22 +22,32 @@ const SectorStockList: React.FC<SectorStockListProps> = ({stockList, onSelectSto
     return (
       <TouchableOpacity
         onPress={() => onSelectStock(item)}
-        style={[styles.ListBox, {backgroundColor: '#FFF'}]}>
-        <View style={{}}>
-          <Image
-            source={IMAGES.EllipseBlack}
-            style={{height: scaleHeight(4), width: scaleWidth(4)}}
-          />
-        </View>
-        <View style={{marginLeft: dynamicSize(11), alignSelf: 'center', width: '80%'}}>
-          <Text style={styles.label} allowFontScaling={false}>
-            {item?.name}
+        style={[styles.ListBox]}
+        activeOpacity={1}>
+        <View style={styles.inRow}>
+          <View style={styleBase.inRow}>
+            <Text style={styles.label} allowFontScaling={false}>
+              {item?.name}
+            </Text>
+            {item?.isStar === true && <Image source={IMAGES.STAR_ICON} style={styles.starStyle} />}
+          </View>
+          <Text style={styles.currentPrice} allowFontScaling={false}>
+            ₹{item?.close}
           </Text>
         </View>
-        <Image
-          source={IMAGES.arrowforward}
-          style={{height: scaleHeight(32), width: scaleWidth(32)}}
-        />
+        <View style={[styleBase.inRow, styleBase.spaceBetween]}>
+          <Text style={styles.Companyname} allowFontScaling={false}>
+            {item?.company_name}
+          </Text>
+          <Text
+            allowFontScaling={false}
+            style={[
+              styles.valuePct,
+              {color: parseFloat(item?.pChange) >= 0 ? '#339502' : '#FD3730'},
+            ]}>
+            {item?.pChange}%
+          </Text>
+        </View>
       </TouchableOpacity>
     );
   };
@@ -38,7 +55,9 @@ const SectorStockList: React.FC<SectorStockListProps> = ({stockList, onSelectSto
     <View style={{flex: 1}}>
       <FlatList
         data={stockList}
-        style={{marginHorizontal: scaleWidth(20)}}
+        style={{
+          marginHorizontal: scaleWidth(20),
+        }}
         // keyExtractor={item => item.index.toString()}
         showsVerticalScrollIndicator={false}
         ListEmptyComponent={() => <SectorStockEmpty />}
@@ -48,18 +67,46 @@ const SectorStockList: React.FC<SectorStockListProps> = ({stockList, onSelectSto
   );
 };
 const styles = StyleSheet.create({
-  ListBox: {
+  inRow: {
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  ListBox: {
     paddingHorizontal: scaleWidth(10),
     paddingVertical: scaleHeight(10),
-    marginBottom: scaleHeight(24),
-    borderRadius: 8,
+    marginBottom: scaleHeight(23),
+    borderRadius: scaleWidth(8),
+    borderWidth: 0.5,
+    borderColor: '#9C9C9C',
+    backgroundColor: '#fff',
+  },
+  valuePct: {
+    fontSize: normalizeFont(12),
+    fontFamily: FONTS.RobotoRegular,
   },
   label: {
     color: '#3D3D3D',
     fontSize: normalizeFont(17),
+    marginLeft: dynamicSize(11),
+    fontFamily: FONTS.RobotoRegular,
+  },
+  starStyle: {
+    height: scaleHeight(18),
+    width: scaleWidth(18),
+    marginLeft: scaleWidth(5),
+  },
+  currentPrice: {
+    color: '#2C362C',
+    fontSize: normalizeFont(22),
+    fontFamily: FONTS.RobotoMedium,
+  },
+  Companyname: {
+    color: '#818181',
+    fontSize: normalizeFont(11),
     fontWeight: '400',
+    marginLeft: dynamicSize(11),
+    fontFamily: FONTS.RobotoRegular,
   },
 });
 export default React.memo(SectorStockList);

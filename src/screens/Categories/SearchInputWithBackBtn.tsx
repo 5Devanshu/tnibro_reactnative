@@ -3,6 +3,7 @@ import {View, TextInput, StyleSheet, Image, TouchableOpacity, Platform, Text} fr
 import {COLORS} from '../../Constants/enums/colorsEnum';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import {normalizeFont, scaleHeight, scaleWidth} from '../../Constants/enums/Dimensions';
+import FONTS from '../../Constants/enums/Fonts';
 
 type SearchInputWithBackBtnProps = {
   value: string;
@@ -30,8 +31,7 @@ const styles = StyleSheet.create({
     right: 50,
   },
   backIconstyle: {
-    paddingHorizontal: scaleWidth(20),
-    alignSelf:'flex-start'
+    alignSelf: 'flex-start',
   },
   backIcon: {
     height: scaleHeight(30),
@@ -41,9 +41,9 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF',
     borderTopRightRadius: scaleWidth(30),
     borderTopLeftRadius: scaleWidth(30),
-    marginTop: scaleHeight(23),
+    marginTop: scaleHeight(20),
     paddingHorizontal: scaleWidth(30),
-    paddingBottom: scaleHeight(27),
+    paddingBottom: scaleHeight(20),
   },
   searchinputcontainer: {
     width: '70%',
@@ -66,7 +66,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: scaleWidth(8),
     backgroundColor: '#fff',
-    flexWrap: 'wrap',
+    // flexWrap: 'wrap',
   },
   sortIcon: {
     width: scaleWidth(30),
@@ -90,19 +90,36 @@ const SearchInputWithBackBtn: React.FC<SearchInputWithBackBtnProps> = ({
   }, []);
   return (
     <View style={styles.mainContainer}>
-      <TouchableOpacity
-        activeOpacity={1}
-        onPress={onPressBackArrow}
-        hitSlop={styles.hitSlop}
-        style={styles.backIconstyle}>
-        <Image source={IMAGES.Back_Icon} style={styles.backIcon} />
-      </TouchableOpacity>
+      <View
+        style={{
+          flexDirection: 'row',
+          justifyContent: 'space-between',
+          paddingHorizontal: scaleWidth(20),
+          alignItems: 'center',
+        }}>
+        <TouchableOpacity
+          activeOpacity={1}
+          onPress={onPressBackArrow}
+          hitSlop={styles.hitSlop}
+          style={styles.backIconstyle}>
+          <Image source={IMAGES.Back_Icon} style={styles.backIcon} />
+        </TouchableOpacity>
+        <Text
+          style={{
+            fontSize: normalizeFont(20),
+            fontFamily: FONTS.RobotoRegular,
+          }}
+          allowFontScaling={false}>
+          Sector/Categories
+        </Text>
+        <View style={{width: 20, height: 10}} />
+      </View>
       {/* backbutton closing */}
       <View style={styles.container}>
         <View
           style={{
             flexDirection: 'row',
-            marginTop: scaleHeight(50),
+            marginTop: scaleHeight(25),
             justifyContent: 'space-between',
             alignItems: 'center',
           }}>
@@ -146,7 +163,9 @@ const SearchInputWithBackBtn: React.FC<SearchInputWithBackBtnProps> = ({
               style={styles.sortIcon}
               resizeMode="contain"
             />
-            <Text style={{color: '#000', fontSize: normalizeFont(10)}}>sorting</Text>
+            <Text style={{color: '#000', fontSize: normalizeFont(10)}} allowFontScaling={false}>
+              SORT
+            </Text>
           </TouchableOpacity>
         </View>
       </View>

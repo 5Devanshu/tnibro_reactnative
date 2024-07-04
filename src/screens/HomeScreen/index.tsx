@@ -13,20 +13,21 @@ import TrendingStock from './TrendingStock';
 import VideoPlayerHomeCpmp from './VideoPlayerScreen/VideoPlayerHomeCpmp';
 import styles from './styles';
 import {useDispatch, useSelector} from 'react-redux';
-import {useIsFocused} from '@react-navigation/native';
+import {useIsFocused, useNavigation} from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
   getHomeScreen,
   home_stock_screen,
 } from '../../apis/Onboarding/HomeScreenApi/HomeScreenSlice';
 import {Loader} from '../../Components/Loader';
-import {navigation} from '../../Navigation/NavigationService';
+// import {navigation} from '../../Navigation/NavigationService';
 import TinymceDataComp from './TinymceDataComp';
 import VersionCheck from 'react-native-version-check';
 
 const HomeScreen: React.FC = () => {
   const dispatch = useDispatch();
   const isFocused = useIsFocused();
+  const navigation = useNavigation();
 
   const HomeScreeneData = useSelector((state: any) => state.HomeScreenSlice);
   const {isLoading, ishomeScreemSuccess, ishomeScreenError, ishome_stockSuccess} = HomeScreeneData;
@@ -126,7 +127,7 @@ const HomeScreen: React.FC = () => {
     };
     checkAppVersion();
   }, []);
-  
+
   useEffect(() => {
     const backAction = () => {
       if (navigation.isFocused()) {

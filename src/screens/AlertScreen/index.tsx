@@ -1,5 +1,6 @@
 import {useDispatch, useSelector} from 'react-redux';
 import {
+  Alert,
   FlatList,
   Image,
   Pressable,
@@ -193,7 +194,20 @@ const AlertScreen = ({navigation}) => {
               )}
               <TouchableOpacity
                 onPress={() => {
-                  handleDelete(item?.id);
+                  Alert.alert(
+                    'Delete this Alert',
+                    'Are you sure you want to delete this alert? All your data will be removed.',
+                    [
+                      {
+                        text: CONSTANT_TEXT.YES_DELETE,
+                        onPress: () => handleDelete(item?.id),
+                        style: 'destructive',
+                      },
+                      {
+                        text: CONSTANT_TEXT.NOT_NOW,
+                      },
+                    ],
+                  );
                 }}>
                 <Text allowFontScaling={false} style={styles.Text_Delete}>
                   DELETE

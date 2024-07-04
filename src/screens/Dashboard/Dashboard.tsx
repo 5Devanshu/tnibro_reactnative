@@ -70,7 +70,7 @@ const Dashboard: React.FC<any> = (props: any) => {
   const {isSubscribed} = paymentData;
 
   const isFocused = useIsFocused();
-  const navigation = useNavigation();
+  // const navigation = useNavigation();
   const dispatch = useDispatch();
 
   const [selectData, setSelectData] = useState({
@@ -347,27 +347,27 @@ const Dashboard: React.FC<any> = (props: any) => {
     }
   };
 
-  useEffect(() => {
-    const backAction = () => {
-      if (navigation.isFocused()) {
-        Alert.alert('', CONSTANT_TEXT.ARE_YOUSURE_GO_BACK, [
-          {
-            text: CONSTANT_TEXT.CANCEL,
-            onPress: () => null,
-            style: 'cancel',
-          },
-          {
-            text: 'YES',
-            onPress: () => BackHandler.exitApp(),
-          },
-        ]);
-        return true;
-      }
-      return false;
-    };
-    const backHandler = BackHandler.addEventListener('hardwareBackPress', backAction);
-    return () => backHandler.remove();
-  }, [navigation]);
+  // useEffect(() => {
+  //   const backAction = () => {
+  //     if (navigation.isFocused()) {
+  //       Alert.alert('', CONSTANT_TEXT.ARE_YOUSURE_GO_BACK, [
+  //         {
+  //           text: CONSTANT_TEXT.CANCEL,
+  //           onPress: () => null,
+  //           style: 'cancel',
+  //         },
+  //         {
+  //           text: 'YES',
+  //           onPress: () => BackHandler.exitApp(),
+  //         },
+  //       ]);
+  //       return true;
+  //     }
+  //     return false;
+  //   };
+  //   const backHandler = BackHandler.addEventListener('hardwareBackPress', backAction);
+  //   return () => backHandler.remove();
+  // }, [navigation]);
 
   let userid, oneSignal_userId;
   useEffect(() => {
@@ -416,7 +416,7 @@ const Dashboard: React.FC<any> = (props: any) => {
   }, [isDashboardTabDataSuccess?.response]);
 
   const handleSelectedItem = (type: keyof SelectedDataProps, value: string) => {
-    dispatch(resetDashboardTabData())
+    dispatch(resetDashboardTabData());
     setSelectData(currentState => {
       return {...currentState, [type]: value};
     });

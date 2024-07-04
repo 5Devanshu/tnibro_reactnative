@@ -37,10 +37,9 @@ export const styles = StyleSheet.create({
     marginHorizontal: scaleWidth(20),
     borderColor: '#E8E8E8',
     borderWidth: 1,
-    height: '70%',
+    height: '75%',
     borderRadius: scaleWidth(20),
     backgroundColor: '#fff',
-    marginTop: scaleHeight(16),
   },
   nameBox: {
     backgroundColor: '#fff',

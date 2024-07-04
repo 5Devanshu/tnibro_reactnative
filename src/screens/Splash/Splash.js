@@ -54,17 +54,6 @@ const Splash = ({navigation}) => {
           <Text style={styles.infoText}>{'V' + DeviceInfo.getVersion()}</Text>
         </View>
       </ImageBackground>
-      {/* <ImageBackground source={IMAGES.Tni_Back} resizeMode="cover" style={styles.container}>
-      <StatusBar barStyle="light-content" />
-      <View style={styles.splashContainer}>
-        <View>
-          <Image source={require('../../assets/logotnibro-new.png')} style={styles.image1} />
-        </View>
-        <View>
-          <Image source={require('../../assets/splash-about.png')} style={styles.image2} />
-        </View>
-      </View>
-      </ImageBackground> */}
     </View>
   );
 };

@@ -235,12 +235,18 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginTop: scaleHeight(8),
   },
+  inRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    width: '100%',
+    justifyContent: 'center',
+  },
   txtsymbolName: {
     textAlign: 'center',
     color: '#1A1A1A',
     fontSize: normalizeFont(13),
     fontFamily: FONTS.RobotoBold,
-    flex:1
+    // flex:1
     // marginTop: scaleHeight(10),
     // flex: 1,
     // flexWrap: 'wrap',

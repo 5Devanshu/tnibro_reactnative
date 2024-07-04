@@ -49,7 +49,7 @@ const dashboardTabDataSlice = createSlice({
       state.emptymsg = '';
     },
     ///////
-    getScreenerData(state, action) {
+    getScreenerData(state) {
       state.isloading = true;
       state.isScreenerDataSuccess = '';
       state.isScreenerDataerror = '';

@@ -23,4 +23,11 @@ export const styles = StyleSheet.create({
     alignSelf: 'center',
     width: '80%',
   },
+  arrow:{
+    height: scaleWidth(32),
+    width: scaleWidth(32),
+    borderColor: '#9C9C9C',
+    borderWidth: 0.5,
+    borderRadius: scaleWidth(25),
+  }
 });

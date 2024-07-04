@@ -1362,19 +1362,20 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                 backgroundColor: isGreen ? '#62cb70' : '#fff',
                               },
                             ]}>
-                            <View style={styleBase.inRow}>
+                            <TouchableOpacity
+                              style={styles.inRow}
+                              onPress={() => {
+                                navigation('SearchDetailScreen', {
+                                  symbol: symbol,
+                                  segment: segment,
+                                });
+                              }}>
                               <Text
                                 allowFontScaling={false}
                                 style={[
                                   styles.txtsymbolName,
                                   {color: isGreen ? '#fff' : '#1A1A1A'},
-                                ]}
-                                onPress={() => {
-                                  navigation('SearchDetailScreen', {
-                                    symbol: symbol,
-                                    segment: segment,
-                                  });
-                                }}>
+                                ]}>
                                 {symbol?.replace('%26', '&') ?? ''}
                               </Text>
                               {isStar && (
@@ -1387,7 +1388,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                   }}
                                 />
                               )}
-                            </View>
+                            </TouchableOpacity>
 
                             <View style={styles.IconContainer}>
                               <TouchableOpacity

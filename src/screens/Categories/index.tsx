@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from 'react';
-import {View, StyleSheet} from 'react-native';
+import {View, StyleSheet, ActivityIndicator} from 'react-native';
 import {scaleHeight} from '../../Constants/enums';
 import MainContainer from '../../Components/MainContainer';
 import SearchInputWithBackBtn from './SearchInputWithBackBtn';
@@ -8,6 +8,7 @@ import UserGuideModal from '../../Components/Modal/UserGuideModal';
 import {getTinymce} from '../../apis/Onboarding/TinymceApi/TinymceSlice';
 import {useDispatch, useSelector} from 'react-redux';
 import {useIsFocused} from '@react-navigation/native';
+import {getScreenerData} from '../../apis/Onboarding/dashboardTabDataSlice';
 
 type DataType = {index: string; label: string; value: string};
 
@@ -67,17 +68,34 @@ const CategoriesScreen: React.FC = ({navigation, route}) => {
     {index: '52', label: 'Tyres', value: 'tyres'},
     {index: '53', label: 'Utilities', value: 'utilities'},
   ];
-  const [data, setData] = React.useState<DataType[]>(initialData);
-  const [searchText, setSearchText] = React.useState<string>('');
-  const [ascendingOrder, setAscendingOrder] = React.useState<boolean>(true);
+
+  const dispatch = useDispatch();
+  const isFocused = useIsFocused();
+
   const TinymceData = useSelector((state: any) => state.TinymceSlice);
   const {isTinymceSuccess} = TinymceData;
-  const [userGuideModalVisible, setuserGuideModalVisible] = React.useState(false);
+
+  const dashboardTabData = useSelector((state: any) => state.dashboardTabData);
+  const {isScreenerDataSuccess, isloading} = dashboardTabData;
+
+  const [data, setData] = React.useState<DataType[]>([]); /// use for show all list
+  const [searchText, setSearchText] = React.useState<string>('');
+  const [ascendingOrder, setAscendingOrder] = React.useState<boolean>(true); // toggle for shorting icon
+  const [userGuideModalVisible, setuserGuideModalVisible] = React.useState(false); // show tinymce Modal
 
   const [tinymcedata, setTinymceData] = React.useState([]);
   const [isclick, setIsClick] = React.useState(true);
-  const dispatch = useDispatch();
-  const isFocused = useIsFocused();
+
+  const getSectoreData = async () => {
+    dispatch(getScreenerData());
+  };
+  React.useEffect(() => {
+    if (isFocused) getSectoreData();
+  }, [isFocused]);
+
+  useEffect(() => {
+    setData(isScreenerDataSuccess?.response?.sector);
+  }, [isScreenerDataSuccess]);
 
   const handleSort = () => {
     const sorted = [...data].sort((a, b) =>
@@ -88,7 +106,7 @@ const CategoriesScreen: React.FC = ({navigation, route}) => {
   };
   const handleSearch = (text: string) => {
     setSearchText(text);
-    const filteredData = initialData.filter(item =>
+    const filteredData = isScreenerDataSuccess?.response?.sector.filter(item =>
       item.label.toLowerCase().includes(text.toLowerCase()),
     );
     setData(filteredData);
@@ -96,7 +114,7 @@ const CategoriesScreen: React.FC = ({navigation, route}) => {
 
   const clearSearchText = () => {
     setSearchText('');
-    setData(initialData);
+    setData(isScreenerDataSuccess?.response?.sector);
   };
   const onPressBack = () => {
     navigation.goBack();
@@ -104,18 +122,20 @@ const CategoriesScreen: React.FC = ({navigation, route}) => {
   const onSectorSelected = item => {
     navigation.navigate('SectorStocksScreen', {Sector: item});
   };
-  
+
   const getTinymceData = async () => {
     dispatch(getTinymce({screen_name: 'categories'}));
   };
   React.useEffect(() => {
     if (isFocused) getTinymceData();
   }, [isFocused]);
+
   useEffect(() => {
     if (isTinymceSuccess) {
       setTinymceData(isTinymceSuccess?.response);
     }
   }, [isTinymceSuccess]);
+
   useEffect(() => {
     if (isTinymceSuccess && isclick) {
       const timer = setTimeout(() => {
@@ -132,20 +152,24 @@ const CategoriesScreen: React.FC = ({navigation, route}) => {
   return (
     <MainContainer bgColor="#DFFFE8">
       <View style={styles.mainContainer}>
-        <SearchInputWithBackBtn
-          value={searchText}
-          onChangeText={handleSearch}
-          onPressCross={clearSearchText}
-          onPressBackArrow={onPressBack}
-          onSortPress={handleSort}
-          ascendingOrder={ascendingOrder} // Pass the sorting order to the component
-        />
-        {/* {loading ? (
+        {isloading ? (
           <View style={styles.ActivityIndicator}>
-            <ActivityIndicator size="large" />
+            <ActivityIndicator size="large" color={'blue'} />
           </View>
-        ) : ( */}
-        <SearchSectorList data={data} onSectorSelected={onSectorSelected} />
+        ) : (
+          <>
+            <SearchInputWithBackBtn
+              value={searchText}
+              onChangeText={handleSearch}
+              onPressCross={clearSearchText}
+              onPressBackArrow={onPressBack}
+              onSortPress={handleSort}
+              ascendingOrder={ascendingOrder} // Pass the sorting order to the component
+            />
+
+            <SearchSectorList data={data} onSectorSelected={onSectorSelected} />
+          </>
+        )}
       </View>
       <UserGuideModal
         visible={userGuideModalVisible}
@@ -163,7 +187,9 @@ const styles = StyleSheet.create({
   ActivityIndicator: {
     marginTop: scaleHeight(26),
     alignSelf: 'center',
+    flex: 1,
+    justifyContent: 'center',
   },
 });
 
-export default CategoriesScreen;
+export default React.memo(CategoriesScreen);

@@ -60,7 +60,7 @@ const SectorStocksScreen: React.FC = ({navigation, route}) => {
     setAscendingOrder(!ascendingOrder); // Toggle the order for the next click
   };
   return (
-    <MainContainer bgColor="#DFFFE8">
+    <MainContainer bgColor="#fff">
       <View style={styles.mainContainer}>
         <SectorStockHeader
           onPressBackArrow={onPressBack}

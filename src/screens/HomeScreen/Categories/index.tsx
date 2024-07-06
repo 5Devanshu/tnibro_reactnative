@@ -33,8 +33,8 @@ const Category: React.FC<CategoryProps> = ({
           text: 'Yes',
           onPress: () => {
             console.log('User chose to subscribe');
+            navigation(TAB_BAR_NAME.SUBSCRIPTION);
           },
-          // navigation(TAB_BAR_NAME.SUBSCRIPTION),
         },
       ]);
     } else {

@@ -9,9 +9,8 @@ import {
   Image,
   TouchableWithoutFeedback,
 } from 'react-native';
-import {COLORS, normalizeFont, scaleHeight, scaleWidth} from '../../Constants/enums';
-import IMAGES from '../../Constants/enums/ImagesEnum';
-import {formatDate_InNumber} from '../../screens/Dashboard/TableComponent/utils';
+import {COLORS, dynamicSize, normalizeFont, scaleHeight, scaleWidth} from '../../Constants/enums';
+import FONTS from '../../Constants/enums/Fonts';
 
 interface CouponListProps {
   data: [];
@@ -38,13 +37,20 @@ const CouponList: React.FC<CouponListProps> = ({data, onPressCoupon}) => {
       </View>
     );
   };
-
+  const CouponListEmpty: React.FC = () => {
+    return (
+      <View style={styles.noDataView}>
+        <Text style={styles.noDataTitle}>you dont have any coupons</Text>
+      </View>
+    );
+  };
   return (
     <View style={{flex: 1}}>
       <FlatList
         data={data}
         renderItem={({item}) => <RenderData item={item} onPressCoupon={onPressCoupon} />}
         keyExtractor={(item, index) => index.toString()}
+        ListEmptyComponent={() => <CouponListEmpty />}
       />
     </View>
   );
@@ -72,7 +78,17 @@ const styles = StyleSheet.create({
       },
     }),
   },
-
+  noDataView: {
+    alignItems: 'center',
+    marginTop: dynamicSize(30),
+    paddingHorizontal: dynamicSize(20),
+  },
+  noDataTitle: {
+    marginTop: dynamicSize(35),
+    fontSize: normalizeFont(22),
+    color: COLORS.Black,
+    fontFamily: FONTS.RobotoRegular,
+  },
   contentcontainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',

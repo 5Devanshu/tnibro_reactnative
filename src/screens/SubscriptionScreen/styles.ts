@@ -42,12 +42,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   firstItem: {
-    borderTopLeftRadius: 10,
-    borderTopRightRadius: 10,
+    borderTopLeftRadius: scaleWidth(15),
+    borderTopRightRadius: scaleWidth(15),
   },
   lastItem: {
-    borderBottomLeftRadius: 10,
-    borderBottomRightRadius: 10,
+    borderBottomLeftRadius: scaleWidth(10),
+    borderBottomRightRadius: scaleWidth(10),
   },
   tickIcon: {
     height: scaleHeight(12),
@@ -126,38 +126,26 @@ const styles = StyleSheet.create({
     fontWeight: '500',
     lineHeight: scaleHeight(17),
   },
-  // container_2plan: {
-  //   paddingVertical: scaleHeight(12),
-  //   marginTop: scaleHeight(19),
-  //   borderRadius: scaleWidth(12),
-  //   marginBottom: scaleHeight(39),
-  // },
-  // Text12: {
-  //   color: '#171717',
-  //   fontSize: normalizeFont(22),
-  //   fontWeight: '500',
-  //   marginLeft: scaleWidth(41),
-  // },
-  // container2: {
-  //   flexDirection: 'row',
-  //   justifyContent: 'space-between',
-  //   alignItems: 'center',
-  //   marginTop: scaleHeight(12),
-  // },
-  // plan2_Text: {
-  //   color: '#2B2B2B',
-  //   fontSize: normalizeFont(12),
-  //   fontWeight: '300',
-  //   lineHeight: scaleHeight(17),
-  //   marginLeft: scaleWidth(41),
-  // },
-  // plan2_Text2: {
-  //   color: COLORS.Black,
-  //   fontSize: normalizeFont(12),
-  //   fontWeight: '500',
-  //   lineHeight: scaleHeight(17),
-  //   marginRight: scaleWidth(40),
-  // },
+  applyCouponContaine: {
+    backgroundColor: '#D4F5D6',
+    borderRadius: scaleWidth(19),
+    paddingVertical: scaleHeight(23),
+    paddingHorizontal: scaleWidth(20),
+    marginTop: scaleHeight(27),
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  couponIcon: {
+    height: scaleHeight(30),
+    width: scaleWidth(30),
+    marginRight: scaleWidth(19),
+  },
+  textApplyCoupon: {
+    color: '#8B8B8B',
+    fontSize: normalizeFont(16),
+    fontWeight: '600',
+  },
   graidentView: {
     alignSelf: 'center',
     borderRadius: scaleWidth(16),
@@ -177,35 +165,33 @@ const styles = StyleSheet.create({
 
   ////
   container: {
-    marginTop: 40,
+    marginTop: scaleHeight(27),
     padding: 2, // Padding to show gradient border
-    // backgroundColor:'red'
   },
   gradientBorder: {
-    borderRadius: 10,
+    borderRadius: scaleWidth(10),
     padding: 2, // Padding to show gradient border
   },
   innerContainer: {
     borderRadius: 10,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
     backgroundColor: '#fff',
-    // width: '100%',
+    paddingVertical:scaleHeight(5)
+
   },
   textContainer: {
-    paddingVertical: 14,
+    paddingVertical: scaleHeight(14),
     justifyContent: 'center',
-    marginLeft: 14,
+    marginLeft: scaleWidth(14),
   },
   textContainer2: {
-    paddingVertical: 10,
+    paddingVertical: scaleHeight(10),
     alignItems: 'center',
     justifyContent: 'center',
   },
   txttotalamount: {
-    color: '#2D2D2D',
-    fontSize: 12,
-    fontFamily: FONTS.RobotoLight,
+    color: '#7F7F7F',
+    fontSize: normalizeFont(26),
+    fontFamily: FONTS.RobotoMedium,
     textDecorationLine: 'line-through',
   },
   totalPrice: {
@@ -225,7 +211,7 @@ const styles = StyleSheet.create({
   },
   text: {
     color: '#171717',
-    fontSize: normalizeFont(15),
+    fontSize: normalizeFont(22),
     fontFamily: FONTS.RobotoBold,
   },
   textDesc: {
@@ -259,24 +245,22 @@ const styles = StyleSheet.create({
     fontSize: normalizeFont(12),
     fontFamily: FONTS.RobotoThin,
     textAlign: 'center',
-    marginTop: 10,
+    marginTop: scaleHeight(10),
   },
   offerView: {
-    backgroundColor: '#4BD673',
     alignItems: 'center',
     justifyContent: 'center',
-    borderTopRightRadius: 10,
-    borderBottomRightRadius: 10,
+    paddingVertical: 6,
+    paddingHorizontal: 6,
   },
   offertxt: {
     color: '#fff',
-    fontSize: normalizeFont(22),
+    fontSize: normalizeFont(20),
     fontFamily: FONTS.RobotoBold,
-    paddingHorizontal: 5,
   },
   offertxtoff: {
     color: '#fff',
-    fontSize: normalizeFont(19),
+    fontSize: normalizeFont(16),
     fontFamily: FONTS.RobotoBold,
   },
 });

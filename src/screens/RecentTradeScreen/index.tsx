@@ -55,7 +55,7 @@ const RecentTradeScreen: React.FC = ({route}) => {
 
   const isSubscribed = useSelector(state => state.CreateSubscSlice.isSubscribed);
   const [tradeData, setTradeData] = useState([]);
-  const slicedTradeData = tradeData.slice(1);
+  const slicedTradeData = tradeData && tradeData.slice(1);
 
   const [showPriceDialog, setShowPriceDialog] = useState<boolean>(false);
   const [defaultData, setDefaultData] = useState<any>(null);
@@ -91,7 +91,7 @@ const RecentTradeScreen: React.FC = ({route}) => {
 
   useEffect(() => {
     if (isTradeDataSuccess) {
-      setTradeData(isTradeDataSuccess);
+      setTradeData(isTradeDataSuccess?.data);
       setRefreshing(false);
     }
   }, [isTradeDataSuccess]);
@@ -117,13 +117,15 @@ const RecentTradeScreen: React.FC = ({route}) => {
     return alertObj?.alert_active;
   };
   const Header = () => {
-    const Currenttime = tradeData && formatTimeIn12Hour(tradeData[0]?.current_trade?.timeframe);
+    const Currenttime = tradeData && formatTimeIn12Hour(tradeData?.[0]?.current_trade?.timeframe);
     let Timeinsec = '0';
-    Timeinsec = tradeData ? tradeData[0]?.current_trade?.timeframe.split('T') : '';
+    Timeinsec = tradeData ? tradeData?.[0]?.current_trade?.timeframe.split('T') : '';
     return (
       <View style={styles.headerContainer}>
         <Text style={styles.title} allowFontScaling={false}>
-          {trade_timeframe} Trades
+          {trade_timeframe === 'intraday'
+            ? '15 Mins Candle Carry Forward'
+            : 'Day Candle carry Forward'}
         </Text>
         <View style={styles.tradeView}>
           <Text style={styles.tradename} allowFontScaling={false}>
@@ -153,7 +155,7 @@ const RecentTradeScreen: React.FC = ({route}) => {
                     />
                   ) : (
                     <Text style={styles.Pricetext} allowFontScaling={false}>
-                      {formatDate(tradeData[0]?.current_trade?.timeframe)}
+                      {formatDate(tradeData?.[0]?.current_trade?.timeframe)}
                     </Text>
                   )}
                 </View>
@@ -200,13 +202,13 @@ const RecentTradeScreen: React.FC = ({route}) => {
                           {
                             fontWeight: '700',
                             color:
-                              tradeData[0]?.current_trade?.recommendation === 'Buy'
+                              tradeData?.[0]?.current_trade?.recommendation === 'Buy'
                                 ? COLORS.Binance_green
                                 : COLORS.Binance_red,
                           },
                         ]}
                         allowFontScaling={false}>
-                        {tradeData[0]?.current_trade?.recommendation === 'Buy'
+                        {tradeData?.[0]?.current_trade?.recommendation === 'Buy'
                           ? 'Green Signal'
                           : 'Red Alert'}
                       </Text>
@@ -216,13 +218,13 @@ const RecentTradeScreen: React.FC = ({route}) => {
                         styles.Pricetext,
                         {
                           color:
-                            tradeData[0]?.current_trade?.recommendation === 'Buy'
+                            tradeData?.[0]?.current_trade?.recommendation === 'Buy'
                               ? COLORS.Binance_green
                               : COLORS.Binance_red,
                         },
                       ]}
                       allowFontScaling={false}>
-                      {tradeData[0]?.current_trade?.price}
+                      {tradeData?.[0]?.current_trade?.price}
                     </Text>
                   </View>
                 )}
@@ -238,12 +240,12 @@ const RecentTradeScreen: React.FC = ({route}) => {
                   <Text
                     style={{
                       color:
-                        tradeData[0]?.current_trade?.points > 0
+                        tradeData?.[0]?.current_trade?.points > 0
                           ? COLORS.Binance_green
                           : COLORS.Binance_red,
                       fontWeight: '700',
                     }}>
-                    {tradeData[0]?.current_trade?.points > 0 ? 'Profit' : 'Loss'}
+                    {tradeData?.[0]?.current_trade?.points > 0 ? 'Profit' : 'Loss'}
                   </Text>
                 </Text>
               </View>
@@ -252,25 +254,25 @@ const RecentTradeScreen: React.FC = ({route}) => {
                   styles.Pricetext,
                   {
                     color:
-                      tradeData[0]?.current_trade?.points > 0
+                      tradeData?.[0]?.current_trade?.points > 0
                         ? COLORS.Binance_green
                         : COLORS.Binance_red,
                   },
                 ]}
                 allowFontScaling={false}>
-                {tradeData[0]?.current_trade?.points}
+                {tradeData?.[0]?.current_trade?.points}
               </Text>
             </View>
           </View>
           {/* Alert box */}
           <View style={styles.AlertContainer}>
-            {isAlerted(tradeData[0]?.current_trade?.symbol_id) ? (
+            {isAlerted(tradeData?.[0]?.current_trade?.symbol_id) ? (
               <TouchableOpacity
                 onPress={() =>
                   handleAlertSubscribe(
-                    tradeData[0]?.current_trade?.symbol,
-                    tradeData[0]?.current_trade?.symbol_id,
-                    tradeData[0]?.current_trade?.price,
+                    tradeData?.[0]?.current_trade?.symbol,
+                    tradeData?.[0]?.current_trade?.symbol_id,
+                    tradeData?.[0]?.current_trade?.price,
                   )
                 }>
                 <Image source={IMAGES.Bell_Ring} style={styles.AlertIcon} />
@@ -279,9 +281,9 @@ const RecentTradeScreen: React.FC = ({route}) => {
               <TouchableOpacity
                 onPress={() =>
                   handleAlertSubscribe(
-                    tradeData[0]?.current_trade?.symbol,
-                    tradeData[0]?.current_trade?.symbol_id,
-                    tradeData[0]?.current_trade?.price,
+                    tradeData?.[0]?.current_trade?.symbol,
+                    tradeData?.[0]?.current_trade?.symbol_id,
+                    tradeData?.[0]?.current_trade?.price,
                   )
                 }>
                 <Image source={IMAGES.Bell} style={styles.AlertIcon} />
@@ -373,9 +375,13 @@ const RecentTradeScreen: React.FC = ({route}) => {
             </Text>
              
             {Points(item) === 'Loss'
-              ? `-${item?.item[2]?.['profit/loss']}`
-              : item?.item[2]?.['profit/loss']}
-            {' '}Points
+              ? `-${item?.item[2]?.['profit/loss']} Points ₹-${
+                  item?.item[2]?.['profit/loss'] * isTradeDataSuccess?.price
+                }`
+              : `${item?.item[2]?.['profit/loss']} Points ₹${
+                  item?.item[2]?.['profit/loss'] * isTradeDataSuccess?.price
+                }`}
+            {' '}
           </Text>
         </View>
         <View>

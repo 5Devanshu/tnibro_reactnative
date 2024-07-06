@@ -26,18 +26,20 @@ import FONTS from '../../Constants/enums/Fonts';
 
 const UpdateProfileField = ({isVisible, onClose, onSubmit}) => {
   const {height} = Dimensions.get('window');
+
   const authenticationData = useSelector((state: any) => state.authentication);
   const {getProfileSuccess, profileLoader, editProfileLoader, editProfileSuccess} =
     authenticationData;
+
   const paymentData = useSelector((state: any) => state.CreateSubscSlice);
   const {isLoading} = paymentData;
+
   const dispatch = useDispatch();
   const [formInitialValues, setFormInitialValues] = useState({
     username: (getProfileSuccess && getProfileSuccess?.username) || '',
     email: (getProfileSuccess && getProfileSuccess?.email) || '',
     phoneno: (getProfileSuccess && getProfileSuccess?.phoneno) || '',
   });
-  console.log('formInitialValues', formInitialValues);
   const getProfileDetails = () => {
     AsyncStorage.getItem('userId').then(userId => {
       dispatch(
@@ -170,7 +172,7 @@ const UpdateProfileField = ({isVisible, onClose, onSubmit}) => {
                     <LinearGradient colors={['#4BD874', '#2E8447']} style={styles.graidentView}>
                       <TouchableOpacity onPress={handleSubmit}>
                         <View style={styles.gradientStyle}>
-                          {isLoading ? (
+                          {isLoading || editProfileLoader ? (
                             <ActivityIndicator size="small" color="#fff" />
                           ) : (
                             <Text allowFontScaling={false} style={[styles.buttonText]}>
@@ -264,7 +266,7 @@ const styles = StyleSheet.create({
     marginBottom: 10,
     borderRadius: 5,
     fontSize: normalizeFont(16),
-    color:'#000'
+    color: '#000',
   },
   error: {
     color: 'red',

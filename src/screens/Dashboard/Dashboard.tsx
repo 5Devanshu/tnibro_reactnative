@@ -44,7 +44,7 @@ import BackgroundFetch from 'react-native-background-fetch';
 import {getTinymce} from '../../apis/Onboarding/TinymceApi/TinymceSlice';
 import {StoreDataLocally, getDataFomLocalStore} from '../../Helper/DataStorage';
 import MainContainer from '../../Components/MainContainer';
-import {active_topup} from '../../apis/Onboarding/PaymentApi/CreateSubscSlice';
+import {active_topup, getSubscriptionPlan} from '../../apis/Onboarding/PaymentApi/CreateSubscSlice';
 import HeaderBar from '../../Components/BackButton/HeaderBar';
 
 interface SelectedDataProps {
@@ -163,6 +163,17 @@ const Dashboard: React.FC<any> = (props: any) => {
     // Run the fetchSelectedData function only once when the component mounts
     fetchSelectedData();
   }, []);
+
+  useEffect(() => {
+    const checkSubscriptionStatus = async () => {
+      let userid = await AsyncStorage.getItem('userId');
+      if (userid) {
+        dispatch(getSubscriptionPlan({userid: userid}));
+      }
+    };
+    checkSubscriptionStatus();
+}, []);
+
   const storeClickData = async () => {
     // Function to store the clicked data in AsyncStorage
     try {

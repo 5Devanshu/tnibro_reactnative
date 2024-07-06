@@ -85,7 +85,7 @@ const NiftyBankniftyScreen: React.FC = () => {
     return (
       <View style={styles.headerContainer}>
         <Text style={styles.title} allowFontScaling={false}>
-          Nifty/Banknifty
+        NIfty / Bank Nifty / Fin Nifty
         </Text>
       </View>
     );

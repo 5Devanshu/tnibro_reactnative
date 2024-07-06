@@ -16,7 +16,7 @@ const styles = StyleSheet.create({
     // marginHorizontal: scaleWidth(30),
   },
   title: {
-    fontSize: normalizeFont(24),
+    fontSize: normalizeFont(22),
     fontWeight: 'bold',
     marginBottom: scaleWidth(16),
     color: COLORS.Black,

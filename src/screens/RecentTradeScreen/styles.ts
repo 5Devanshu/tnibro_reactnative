@@ -1,5 +1,6 @@
 import {StyleSheet, Platform} from 'react-native';
 import {COLORS, normalizeFont, scaleHeight, scaleWidth, styleBase} from '../../Constants/enums';
+import FONTS from '../../Constants/enums/Fonts';
 
 const styles = StyleSheet.create({
   flexarea: {
@@ -14,11 +15,12 @@ const styles = StyleSheet.create({
     marginHorizontal: scaleWidth(30),
   },
   title: {
-    fontSize: normalizeFont(24),
+    fontSize: normalizeFont(22),
     fontWeight: 'bold',
     marginBottom: scaleWidth(16),
     color: COLORS.Black,
     textTransform: 'capitalize',
+    fontFamily: FONTS.RobotoRegular,
   },
   Currentrade: {
     color: COLORS.Black,
@@ -37,7 +39,7 @@ const styles = StyleSheet.create({
   },
   tradename: {
     color: COLORS.Black,
-    fontSize: normalizeFont(26),
+    fontSize: normalizeFont(22),
     fontWeight: 'bold',
   },
   tradeDetailcontainer: {

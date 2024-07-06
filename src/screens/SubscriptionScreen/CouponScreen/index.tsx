@@ -66,7 +66,7 @@ const CouponScreen: FC<CouponScreenProps> = ({route}) => {
   const onPressField = (item: any) => {
     dispatch(
       coupon_validation({
-        coupon_code: item,
+        coupon_code: item.toUpperCase(),
         plan_id: selectPlanDetail?.id,
       }),
     );

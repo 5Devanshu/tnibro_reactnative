@@ -12,7 +12,7 @@ import {
   View,
 } from 'react-native';
 import {COLORS} from '../../Constants/enums/colorsEnum';
-import {normalizeFont} from '../../Constants/enums/Dimensions';
+import {normalizeFont, scaleHeight} from '../../Constants/enums/Dimensions';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import React, {useCallback, useEffect, useState} from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -31,6 +31,9 @@ import MainComponent from '../../Components/MainContainer';
 import {ToastHandler} from '../../utils/utils';
 import UserGuideModal from '../../Components/Modal/UserGuideModal';
 import {getTinymce} from '../../apis/Onboarding/TinymceApi/TinymceSlice';
+import FONTS from '../../Constants/enums/Fonts';
+import TitleWithBackBtnHeader from '../../Components/BackButton/TitleWithBackBtnHeader';
+import {goBack} from '../../Navigation/NavigationService';
 
 const AlertScreen = ({navigation}) => {
   const dispatch = useDispatch();
@@ -147,16 +150,26 @@ const AlertScreen = ({navigation}) => {
   }
   const Header = () => {
     return (
-      <>
-        <View>
-          <Pressable onPress={handleBack}>
+      <View>
+        {/* <TitleWithBackBtnHeader
+          centerTitle={CONSTANT_TEXT.ALERTS}
+          onPressBackArrow={() => goBack()}
+        /> */}
+        {/* <View
+          style={{
+            flexDirection: 'row',
+            backgroundColor: 'red',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+          }}>
+          <Pressable onPress={handleBack} style={{backgroundColor: 'yellow'}}>
             <Image source={IMAGES.Back_Icon} style={styles.back_button} />
           </Pressable>
-        </View>
-        <Text allowFontScaling={false} style={styles.header_text}>
-          {CONSTANT_TEXT.ALERTS}
-        </Text>
-      </>
+          <Text allowFontScaling={false} style={styles.header_text}>
+            {CONSTANT_TEXT.ALERTS}
+          </Text>
+        </View> */}
+      </View>
     );
   };
   const AlertCart = (props: any) => {
@@ -304,7 +317,14 @@ const AlertScreen = ({navigation}) => {
     return (
       <View style={styles.flex}>
         <View style={styles.emptyView}>
-          <Text allowFontScaling={false} style={{color: COLORS.Black}}>
+          <Text
+            allowFontScaling={false}
+            style={{
+              color: COLORS.Black,
+              marginTop: scaleHeight(20),
+              fontFamily: FONTS.RobotoRegular,
+              fontSize: normalizeFont(22),
+            }}>
             {CONSTANT_TEXT.NO_ALERT}
           </Text>
         </View>
@@ -317,6 +337,10 @@ const AlertScreen = ({navigation}) => {
   return (
     <MainComponent>
       <SafeAreaView style={styles.container}>
+      <TitleWithBackBtnHeader
+          centerTitle={CONSTANT_TEXT.ALERTS}
+          onPressBackArrow={() => goBack()}
+        />
         <StatusBar backgroundColor="#DFFFE8" barStyle="dark-content" />
         {isLoading ? (
           <View style={styles.loader_Container}>

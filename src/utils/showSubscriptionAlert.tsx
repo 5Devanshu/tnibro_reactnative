@@ -11,9 +11,8 @@ export const showSubscriptionAlert = () => {
     {
       text: 'Yes',
       onPress: () => {
-        console.log('User chose to subscribe');
+        navigation(TAB_BAR_NAME.SUBSCRIPTION);
       },
-      //  navigation(TAB_BAR_NAME.SUBSCRIPTION),
     },
   ]);
 };

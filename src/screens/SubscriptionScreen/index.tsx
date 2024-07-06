@@ -112,7 +112,7 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
     }
     return (isShow = false);
   };
-
+  
 
   useEffect(() => {
     const GetSubsPlan = async () => {
@@ -122,7 +122,7 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
       }
     };
     GetSubsPlan();
-  }, []);
+  }, [isFocused]);
 
   useEffect(() => {
     if (issubscription_planSuccess?.response) {
@@ -301,38 +301,39 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
       <View style={styles.container}>
         <LinearGradient colors={['#4BD673', '#2E8447']} style={styles.gradientBorder}>
           <View style={styles.innerContainer}>
-            <View style={styles.textContainer}>
-              <Text style={styles.text} allowFontScaling={false}>
-                {item?.[0]?.interval}
-                {' '}
-                {item?.[0]?.interval_unit}
+            <Text
+              style={{
+                color: '#393939',
+                fontSize: normalizeFont(37.176),
+                fontFamily: FONTS.RobotoBlack,
+                textAlign: 'center',
+              }}>
+              ₹{item?.[0]?.price}/-{' '}
+              <Text
+                style={{
+                  color: '#017F38',
+                  fontSize: normalizeFont(37.176),
+                  fontFamily: FONTS.RobotoBold,
+                }}>
+                Yearly
               </Text>
-              <Text style={styles.textDesc} allowFontScaling={false}>
-                {item?.[0]?.description}
-              </Text>
-            </View>
-
-            <View style={styles.separator} />
-            <View style={styles.textContainer2}>
+            </Text>
+            <View style={[styleBase.inRow, styleBase.inCenter]}>
               <Text style={styles.txttotalamount} allowFontScaling={false}>
                 ₹10000
               </Text>
-              <Text style={styles.totalPrice} allowFontScaling={false}>
-                ₹{item?.[0]?.price}
-              </Text>
-              <View style={styles.BestvalueView}>
-                <Text style={styles.txtbestValue} allowFontScaling={false}>
-                  limited offer{' '}
-                </Text>
-              </View>
-            </View>
-            <View style={styles.offerView}>
-              <Text style={styles.offertxt} allowFontScaling={false}>
-                75%
-              </Text>
-              <Text style={styles.offertxtoff} allowFontScaling={false}>
-                OFF
-              </Text>
+              <LinearGradient
+                colors={['#4BD874', '#2E8447']}
+                style={{marginHorizontal: 15, borderRadius: 5}}>
+                <View style={styles.offerView}>
+                  <Text style={styles.offertxt} allowFontScaling={false}>
+                    75%
+                    <Text style={styles.offertxtoff} allowFontScaling={false}>
+                      OFF
+                    </Text>
+                  </Text>
+                </View>
+              </LinearGradient>
             </View>
           </View>
         </LinearGradient>
@@ -346,7 +347,7 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
           Get Premium at 75% off
         </Text>
         <Text style={styles.centermessage} allowFontScaling={false}>
-          "Special offer for the
+          "Special offer for the{' '}
           <Text style={{color: '#017F38'}} allowFontScaling={false}>
             first 100 users !"
           </Text>
@@ -397,8 +398,8 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
                 </TouchableOpacity>
               </View>
             </View>
-            <PlanContainer item={planDetail} />
             <CenterContent />
+            <PlanContainer item={planDetail} />
 
             <FlatList
               data={planListItem}
@@ -413,6 +414,36 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
                 marginTop: scaleHeight(30),
               }}
             />
+            <TouchableOpacity
+              onPress={() => {
+                dispatch(resetCoupon());
+                setCouponCode(null);
+                navigation(ROUTE_NAME.COUPON_SCREEN, {
+                  setCouponCode: setCouponCode,
+                  selectPlanDetail: selectedItem,
+                });
+              }}>
+              <View style={styles.applyCouponContaine}>
+                <View style={styleBase.inRow}>
+                  <Image source={IMAGES.couponIcon} style={styles.couponIcon} />
+                  <Text style={styles.textApplyCoupon} allowFontScaling={false}>
+                    {couponcode?.response?.coupon_code
+                      ? couponcode?.response?.coupon_code
+                      : 'Apply coupon code'}
+                  </Text>
+                </View>
+                {couponcode && (
+                  <Text
+                    style={{fontSize: 12, color: COLORS.gray, fontFamily: FONTS.RobotoRegular}}
+                    onPress={() => {
+                      dispatch(resetCoupon());
+                      setCouponCode(null);
+                    }}>
+                    REMOVE
+                  </Text>
+                )}
+              </View>
+            </TouchableOpacity>
             <LinearGradient colors={['#4BD874', '#2E8447']} style={styles.graidentView}>
               <TouchableOpacity onPress={onPressNext}>
                 <View style={styles.gradientStyle}>
@@ -420,7 +451,7 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
                     <ActivityIndicator size="small" color="#fff" />
                   ) : (
                     <Text allowFontScaling={false} style={[styles.buttonText]}>
-                      Pay now
+                      Pay now ₹{NET_PAYABLE_AMOUNT}
                     </Text>
                   )}
                 </View>

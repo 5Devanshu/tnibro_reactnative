@@ -62,18 +62,20 @@ const SectorStocksScreen: React.FC = ({navigation, route}) => {
   return (
     <MainContainer bgColor="#fff">
       <View style={styles.mainContainer}>
-        <SectorStockHeader
-          onPressBackArrow={onPressBack}
-          Sector={Sector}
-          onSortPress={handleSort}
-          ascendingOrder={ascendingOrder}
-        />
         {isLoading ? (
           <View style={styles.ActivityIndicator}>
-            <ActivityIndicator size="large" />
+            <ActivityIndicator size="large" color={'blue'} />
           </View>
         ) : (
-          <SectorStockList stockList={stockaName} onSelectStock={onSelectStock} />
+          <>
+            <SectorStockHeader
+              onPressBackArrow={onPressBack}
+              Sector={Sector}
+              onSortPress={handleSort}
+              ascendingOrder={ascendingOrder}
+            />
+            <SectorStockList stockList={stockaName} onSelectStock={onSelectStock} />
+          </>
         )}
       </View>
     </MainContainer>

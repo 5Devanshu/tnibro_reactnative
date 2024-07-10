@@ -58,10 +58,10 @@ const SectorStockList: React.FC<SectorStockListProps> = ({stockList, onSelectSto
         style={{
           marginHorizontal: scaleWidth(20),
         }}
-        // keyExtractor={item => item.index.toString()}
         showsVerticalScrollIndicator={false}
         ListEmptyComponent={() => <SectorStockEmpty />}
         renderItem={({item}) => <SectorStockTile item={item} onSelectStock={onSelectStock} />}
+        keyExtractor={(item, index) => index.toString()}
       />
     </View>
   );

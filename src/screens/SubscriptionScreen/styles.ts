@@ -241,9 +241,9 @@ const styles = StyleSheet.create({
     marginTop: 12,
   },
   lastMessage: {
-    color: '#777',
+    color: '#575757',
     fontSize: normalizeFont(12),
-    fontFamily: FONTS.RobotoThin,
+    fontFamily: FONTS.RobotoRegular,
     textAlign: 'center',
     marginTop: scaleHeight(10),
   },

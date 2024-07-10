@@ -28,8 +28,8 @@ const styles = StyleSheet.create({
   },
   txtHead: {
     color: COLORS.Black,
-    fontFamily: FONTS.RobotoMedium,
-    fontSize: normalizeFont(12),
+    fontFamily: FONTS.RobotoBold,
+    fontSize: normalizeFont(18),
   },
   txtamount: {
     color: COLORS.PrimaryBlack,
@@ -43,14 +43,14 @@ const styles = StyleSheet.create({
   },
   dateno: {
     color: COLORS.PrimaryBlack,
-    fontFamily: FONTS.RobotoLight,
-    fontSize: normalizeFont(9),
+    fontFamily: FONTS.RobotoRegular,
+    fontSize: normalizeFont(14),
     marginTop: scaleHeight(4),
   },
   txtActive: {
     color: COLORS.PrimaryBlack,
     fontFamily: FONTS.RobotoMedium,
-    fontSize: normalizeFont(10),
+    fontSize: normalizeFont(14),
     marginTop: scaleHeight(4),
   },
   noDataView: {

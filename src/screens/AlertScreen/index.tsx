@@ -131,7 +131,7 @@ const AlertScreen = ({navigation}) => {
   const handleBack = () => {
     dispatch(resetList());
     setOffset(1);
-    navigation.goBack();
+    goBack();
   };
   function formatAlertPrice(alert_type, alert_price, alert_active) {
     if (!alert_price) {
@@ -172,7 +172,7 @@ const AlertScreen = ({navigation}) => {
       </View>
     );
   };
-  const AlertCart = (props: any) => {
+  const AlertCart = React.memo((props: any) => {
     const {item} = props;
     return (
       <>
@@ -297,7 +297,7 @@ const AlertScreen = ({navigation}) => {
         </View>
       </>
     );
-  };
+  });
   const fetchMoreData = () => {
     if (offset < totalPages) {
       setOffset(offset + 1);
@@ -337,9 +337,9 @@ const AlertScreen = ({navigation}) => {
   return (
     <MainComponent>
       <SafeAreaView style={styles.container}>
-      <TitleWithBackBtnHeader
+        <TitleWithBackBtnHeader
           centerTitle={CONSTANT_TEXT.ALERTS}
-          onPressBackArrow={() => goBack()}
+          onPressBackArrow={handleBack}
         />
         <StatusBar backgroundColor="#DFFFE8" barStyle="dark-content" />
         {isLoading ? (

@@ -112,8 +112,8 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
     }
     return (isShow = false);
   };
-  
 
+  
   useEffect(() => {
     const GetSubsPlan = async () => {
       let userid = await AsyncStorage.getItem('userId');
@@ -278,7 +278,11 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
         })
         .catch(error => {
           if (Platform.OS === 'android') {
-            ToastHandler(false, error?.error?.description);
+            ToastHandler(
+              false,
+              error?.error?.description ||
+                'You may have cancelled the payment or there was a delay in response from the UPI app',
+            );
           } else if (Platform.OS === 'ios') {
             ToastHandler(false, error?.description);
           }

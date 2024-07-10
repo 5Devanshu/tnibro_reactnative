@@ -375,12 +375,12 @@ const RecentTradeScreen: React.FC = ({route}) => {
             </Text>
              
             {Points(item) === 'Loss'
-              ? `-${item?.item[2]?.['profit/loss']} Points ₹-${
+              ? `-${item?.item[2]?.['profit/loss']} Points ₹-${(
                   item?.item[2]?.['profit/loss'] * isTradeDataSuccess?.price
-                }`
-              : `${item?.item[2]?.['profit/loss']} Points ₹${
+                ).toFixed(2)}`
+              : `${item?.item[2]?.['profit/loss']} Points ₹${(
                   item?.item[2]?.['profit/loss'] * isTradeDataSuccess?.price
-                }`}
+                ).toFixed(2)}`}
             {' '}
           </Text>
         </View>

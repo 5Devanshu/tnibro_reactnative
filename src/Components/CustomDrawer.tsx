@@ -63,7 +63,9 @@ const CustomDrawerContent = (props: any) => {
 
       case 'Help':
         return IMAGES.DRAWER_TAB_ICON.HELP_ICON;
-
+      case 'Refund':
+        return IMAGES.DRAWER_TAB_ICON.REFUND_ICON;
+        
       default:
         return null;
     }

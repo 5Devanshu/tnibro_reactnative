@@ -56,6 +56,7 @@ import SubscriptionHistory from './src/screens/SubscriptionScreen/SubscriptionHi
 import VideoPlayerScreen from './src/screens/HomeScreen/VideoPlayerScreen';
 import IpoScreen from './src/screens/HomeScreen/IpoScreen';
 import InvoiceScreen from './src/screens/SubscriptionScreen/InvoiceScreen';
+import RefundSuccessScreen from './src/screens/RefundScreen/RefundSuccessScreen';
 
 const Stack = createNativeStackNavigator();
 
@@ -342,6 +343,11 @@ export default function Routes() {
       <Stack.Screen
         name={ROUTE_NAME.INVOICE_SCREEN}
         component={InvoiceScreen}
+        options={{headerShown: false}}
+      />
+      <Stack.Screen
+        name={ROUTE_NAME.REFUND_SUCCESS}
+        component={RefundSuccessScreen}
         options={{headerShown: false}}
       />
     </Stack.Navigator>

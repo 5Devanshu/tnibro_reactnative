@@ -52,8 +52,8 @@ const BottomTabNavigator: React.FC = () => {
       }
     };
     checkSubscriptionStatus();
-  // }, [dispatch, isFocused]);
-}, [dispatch,]);
+    // }, [dispatch, isFocused]);
+  }, [dispatch]);
 
   const RenderIcons = (tabName: string, focused: boolean) => {
     switch (tabName) {
@@ -133,7 +133,9 @@ const BottomTabNavigator: React.FC = () => {
                   source={RenderIcons(label, isFocused)}
                   style={styles.tabItem}
                 />
-                <Text style={styles.labelText(isFocused)}>{label}</Text>
+                <Text style={styles.labelText(isFocused)} allowFontScaling={false}>
+                  {label}
+                </Text>
               </TouchableOpacity>
             </>
           );

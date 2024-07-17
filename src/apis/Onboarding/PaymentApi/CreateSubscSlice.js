@@ -61,6 +61,14 @@ const initialState = {
   isinvoiceload: false,
   isinvoiceSuccess: '',
   isinvoiceFail: '',
+  ///refund
+  refundMoneyloading: '',
+  refundMoneySuccess: '',
+  refundMoneyFail: '',
+  ///post sendfeedback
+  isMoneyFeedbackLoading: false,
+  isMoneyFeedbackSuccess: '',
+  isMoneyFeedbackFail: '',
 };
 
 const CreateSubscSlice = createSlice({
@@ -369,6 +377,45 @@ const CreateSubscSlice = createSlice({
       state.isinvoiceSuccess = '';
       state.isinvoiceFail = action?.payload?.data;
     },
+    /// get refund Detail 
+    refundMoneyBack(state) {
+      state.refundMoneyloading = true;
+      state.refundMoneySuccess = '';
+      state.refundMoneyFail = '';
+    },
+    refundMoneyBackSuccess(state, action) {
+      state.refundMoneyloading = false;
+      state.refundMoneySuccess = action?.payload?.response;
+      state.refundMoneyFail = '';
+    },
+    refundMoneyBackFail(state, action) {
+      state.refundMoneyloading = false;
+      state.refundMoneySuccess = '';
+      state.refundMoneyFail = action?.payload?.data;
+    },
+    MoneyFeedback(state) {
+      state.isMoneyFeedbackLoading = true;
+      state.isMoneyFeedbackSuccess = '';
+      state.isMoneyFeedbackFail = '';
+    },
+    MoneyFeedbackSuccess(state, action) {
+      state.isMoneyFeedbackLoading = false;
+      state.isMoneyFeedbackSuccess = action?.payload;
+      state.isMoneyFeedbackFail = '';
+    },
+    MoneyFeedbackFail(state, action) {
+      state.isMoneyFeedbackLoading = false;
+      state.isMoneyFeedbackSuccess = '';
+      state.isMoneyFeedbackFail = action?.payload?.data;
+    },
+    resetRefund(state) {
+      state.refundMoneyloading = false;
+      state.refundMoneySuccess = '';
+      state.refundMoneyFail = '';
+      state.isMoneyFeedbackLoading = false;
+      state.isMoneyFeedbackSuccess = '';
+      state.isMoneyFeedbackFail = '';
+    },
   },
 });
 
@@ -424,6 +471,13 @@ export const {
   invoice_detail,
   invoice_detailSuccess,
   invoice_detailFailure,
+  refundMoneyBack,
+  refundMoneyBackSuccess,
+  refundMoneyBackFail,
+  MoneyFeedback,
+  MoneyFeedbackSuccess,
+  MoneyFeedbackFail,
+  resetRefund,
 } = CreateSubscSlice.actions;
 
 export default CreateSubscSlice.reducer;

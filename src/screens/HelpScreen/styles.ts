@@ -23,7 +23,7 @@ const styles = StyleSheet.create({
   backIcon: {
     height: scaleHeight(30),
     width: scaleWidth(30),
-    tintColor: '#339502',
+    // tintColor: '#339502',
   },
   bottomContainer: {
     marginTop: scaleHeight(19),

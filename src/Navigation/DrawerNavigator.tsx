@@ -15,6 +15,7 @@ import Profile from '../screens/Profile/Profile';
 import CustomDrawerContent from '../Components/CustomDrawer';
 import HelpScreen from '../screens/HelpScreen';
 import BottomTabNavigator from './BottomTabNavigator';
+import RefundScreen from '../screens/RefundScreen';
 
 const Drawer = createDrawerNavigator();
 
@@ -63,6 +64,18 @@ const DrawerNavigation = () => {
         options={{
           drawerLabel: 'Help',
           title: 'Help',
+          headerShadowVisible: false,
+          drawerIcon: () => (
+            <Image source={IMAGES.DRAWER_TAB_ICON.HELP_ICON} style={{height: 30, width: 30}} />
+          ),
+        }}
+      />
+      <Drawer.Screen
+        name="Refund"
+        component={RefundScreen}
+        options={{
+          drawerLabel: 'Refund',
+          title: 'RefundScreen',
           headerShadowVisible: false,
           drawerIcon: () => (
             <Image source={IMAGES.DRAWER_TAB_ICON.HELP_ICON} style={{height: 30, width: 30}} />

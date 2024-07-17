@@ -104,6 +104,7 @@ const IMAGES = {
     SETTING_ICON: require('../../assets/images/Tabs/SettingIcon.png'),
     ALL_ORDERS_ICON: require('../../assets/images/Tabs/AllOrdersIcon.png'),
     MY_PROFILE_ICON: require('../../assets/images/Tabs/MyProfileIcon.png'),
+    REFUND_ICON: require('../../assets/images/Tabs/refund.png'),
   },
   HOME_SCREEN_ICON: {
     SCREENER_ICON: require('../../assets/images/HomeScreenIcon/ScreenerIcon.png'),
@@ -155,5 +156,11 @@ const IMAGES = {
     BlueBackground: require('../../assets/images/BuySubscriptionImage/BlueBackground.png'),
   },
   App_Logo: require('../../assets/images/APPLOGO/appstore.png'),
+  REFUND_SCREEN: {
+    Refundcancel: require('../../assets/images/RefundFolder/Refundcancel.png'),
+    RefundExpire: require('../../assets/images/RefundFolder/RefundExpire.png'),
+    RefundSuccess: require('../../assets/images/RefundFolder/RefundSuccess.png'),
+    RefundLogo: require('../../assets/images/RefundFolder/RefundLogo.png'),
+  },
 };
 export default IMAGES;

@@ -49,6 +49,12 @@ import {
   invoice_detail,
   invoice_detailSuccess,
   invoice_detailFailure,
+  refundMoneyBack,
+  refundMoneyBackSuccess,
+  refundMoneyBackFail,
+  MoneyFeedback,
+  MoneyFeedbackSuccess,
+  MoneyFeedbackFail,
 } from './CreateSubscSlice';
 import {ToastHandler} from '../../../utils/utils';
 
@@ -88,7 +94,7 @@ function* PaymentVerifyApi(action) {
     const response = yield call(() => postRequestAuth(`payment/payment_verify`, action.payload));
     yield put(PaymentVerifySuccess(response?.data));
   } catch (error) {
-    ToastHandler(false, error?.response?.data?.response ?? '');
+    ToastHandler(false, error?.response?.data?.response ?? 'Payment Fail!');
     yield put(PaymentVerifyFailure(error?.response));
   }
 }
@@ -240,6 +246,26 @@ function* invoice_detailApi(action) {
     yield put(invoice_detailFailure(error?.response));
   }
 }
+// subscription refund get api
+function* refundMoneyBackApi(action) {
+  try {
+    const response = yield call(() => getRequestAuth(`payment/moneyback/price`, action.payload));
+    yield put(refundMoneyBackSuccess(response?.data));
+  } catch (error) {
+    ToastHandler(false, error?.response?.data?.response ?? '');
+    yield put(refundMoneyBackFail(error?.response));
+  }
+}
+// post api for refund
+function* MoneyFeedbackApi(action) {
+  try {
+    const response = yield call(() => postRequestAuth(`payment/moneyback`, action.payload));
+    yield put(MoneyFeedbackSuccess(response?.data));
+  } catch (error) {
+    ToastHandler(false, error?.response?.data?.response ?? '');
+    yield put(MoneyFeedbackFail(error?.response));
+  }
+}
 
 export default function* CreateSubscriptionSaga() {
   yield all([takeLatest(CreateSubscription, CreateSubscriptionApi)]);
@@ -258,4 +284,6 @@ export default function* CreateSubscriptionSaga() {
   yield all([takeLatest(payment_history, payment_historyApi)]);
   yield all([takeLatest(active_topup, active_topupApi)]);
   yield all([takeLatest(invoice_detail, invoice_detailApi)]);
+  yield all([takeLatest(refundMoneyBack, refundMoneyBackApi)]);
+  yield all([takeLatest(MoneyFeedback, MoneyFeedbackApi)]);
 }

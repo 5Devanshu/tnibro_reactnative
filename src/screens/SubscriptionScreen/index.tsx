@@ -250,6 +250,10 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
           name: getProfileSuccess?.username,
         },
         theme: {color: '#53a20e'},
+        hidden: {
+          contact: true,
+          email: true,
+        },
       };
       RazorpayCheckout.open(options)
         .then(data => {
@@ -331,7 +335,7 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
                 style={{marginHorizontal: 15, borderRadius: 5}}>
                 <View style={styles.offerView}>
                   <Text style={styles.offertxt} allowFontScaling={false}>
-                    75%
+                    65%
                     <Text style={styles.offertxtoff} allowFontScaling={false}>
                       OFF
                     </Text>
@@ -348,16 +352,14 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
     return (
       <View style={{marginTop: scaleHeight(20)}}>
         <Text style={styles.mainheader} allowFontScaling={false}>
-          Get Premium at 75% off
+          Join Premium Now
         </Text>
         <Text style={styles.centermessage} allowFontScaling={false}>
-          "Special offer for the{' '}
-          <Text style={{color: '#017F38'}} allowFontScaling={false}>
-            first 100 users !"
-          </Text>
+          <Text style={{fontWeight: '900'}}>30 Days </Text>100%{'\n'}Guaranteed
+          <Text style={{fontWeight: '900', color: '#017F38'}}> Refund</Text>
         </Text>
         <Text style={styles.lastMessage} allowFontScaling={false}>
-          Unlock all the power of this mobile tool and enjoy digital experience like never before!
+          "No Questions will be asked !"
         </Text>
       </View>
     );
@@ -404,7 +406,10 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
             </View>
             <CenterContent />
             <PlanContainer item={planDetail} />
-
+            <Text style={styles.txtunlock}>
+              Unlock all the power of this mobile tool and enjoy digital experience like never
+              before!
+            </Text>
             <FlatList
               data={planListItem}
               renderItem={({item, index}) => (

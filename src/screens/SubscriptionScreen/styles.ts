@@ -16,6 +16,13 @@ const styles = StyleSheet.create({
     height: scaleWidth(22),
     width: scaleWidth(22),
   },
+  txtunlock: {
+    color: '#575757',
+    fontSize: normalizeFont(16),
+    textAlign: 'center',
+    marginTop: scaleHeight(22),
+    fontFamily: FONTS.RobotoRegular,
+  },
   graidentView1: {
     alignSelf: 'center',
     borderRadius: scaleWidth(16),
@@ -173,10 +180,9 @@ const styles = StyleSheet.create({
     padding: 2, // Padding to show gradient border
   },
   innerContainer: {
-    borderRadius: 10,
+    borderRadius: scaleWidth(10),
     backgroundColor: '#fff',
-    paddingVertical:scaleHeight(5)
-
+    paddingVertical: scaleHeight(5),
   },
   textContainer: {
     paddingVertical: scaleHeight(14),
@@ -229,20 +235,20 @@ const styles = StyleSheet.create({
   ///
   mainheader: {
     color: '#2C362C',
-    fontSize: normalizeFont(28),
+    fontSize: normalizeFont(21),
     fontFamily: FONTS.RobotoBold,
     textAlign: 'center',
   },
   centermessage: {
     color: '#2C362C',
-    fontSize: normalizeFont(16),
-    fontFamily: FONTS.RobotoMedium,
+    fontSize: normalizeFont(30),
+    fontFamily: FONTS.RobotoBold,
     textAlign: 'center',
-    marginTop: 12,
+    marginTop: scaleHeight(16),
   },
   lastMessage: {
-    color: '#575757',
-    fontSize: normalizeFont(12),
+    color: '#2C362C',
+    fontSize: normalizeFont(20),
     fontFamily: FONTS.RobotoRegular,
     textAlign: 'center',
     marginTop: scaleHeight(10),

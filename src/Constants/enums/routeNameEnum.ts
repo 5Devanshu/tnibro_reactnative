@@ -19,6 +19,7 @@ export enum ROUTE_NAME {
   VIDEO_PLAYER_SCREEN = 'VideoPlayerScreen',
   IPO_SCREEN = 'IpoScreen',
   INVOICE_SCREEN = 'InvoiceScreen',
+  REFUND_SUCCESS = 'RefundSuccessScreen',
 }
 
 export enum navigationEmitType {}

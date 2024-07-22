@@ -57,6 +57,8 @@ import VideoPlayerScreen from './src/screens/HomeScreen/VideoPlayerScreen';
 import IpoScreen from './src/screens/HomeScreen/IpoScreen';
 import InvoiceScreen from './src/screens/SubscriptionScreen/InvoiceScreen';
 import RefundSuccessScreen from './src/screens/RefundScreen/RefundSuccessScreen';
+import CreateTicketScreen from './src/screens/SupportScreen/CreateTicketScreen';
+import ChatBoxScreen from './src/screens/SupportScreen/ChatBoxScreen';
 
 const Stack = createNativeStackNavigator();
 
@@ -348,6 +350,16 @@ export default function Routes() {
       <Stack.Screen
         name={ROUTE_NAME.REFUND_SUCCESS}
         component={RefundSuccessScreen}
+        options={{headerShown: false}}
+      />
+      <Stack.Screen
+        name={ROUTE_NAME.CREATE_TICKET}
+        component={CreateTicketScreen}
+        options={{headerShown: false}}
+      />
+      <Stack.Screen
+        name={ROUTE_NAME.CHAT_BOX}
+        component={ChatBoxScreen}
         options={{headerShown: false}}
       />
     </Stack.Navigator>

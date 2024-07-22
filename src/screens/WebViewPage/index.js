@@ -24,8 +24,10 @@ function WebViewPage(props) {
     <MainContainer>
       <BackWithCenterIcons />
       <View style={styles.mainContainerView}>
-        {/* <BackWithoutSafeArea /> */}
-        <View style={{flex: 1, backgroundColor: COLORS.SecondaryGreen}}>
+        <View
+          style={{
+            flex: 1,
+          }}>
           <WebView
             automaticallyAdjustContentInsets={true}
             source={{uri: uri}}
@@ -46,4 +48,4 @@ function WebViewPage(props) {
 const ActivityIndicatorElement = () => {
   return <Loader showForBlankScreen={true} />;
 };
-export default WebViewPage;
+export default React.memo(WebViewPage);

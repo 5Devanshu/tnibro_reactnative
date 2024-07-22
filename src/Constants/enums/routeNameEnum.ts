@@ -20,6 +20,8 @@ export enum ROUTE_NAME {
   IPO_SCREEN = 'IpoScreen',
   INVOICE_SCREEN = 'InvoiceScreen',
   REFUND_SUCCESS = 'RefundSuccessScreen',
+  CREATE_TICKET = 'CreateTicketScreen',
+  CHAT_BOX = 'ChatBoxScreen',
 }
 
 export enum navigationEmitType {}

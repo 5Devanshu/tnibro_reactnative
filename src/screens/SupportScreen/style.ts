@@ -16,6 +16,15 @@ const styles = StyleSheet.create({
     letterSpacing: 1,
     flex: 1,
     marginRight: 5,
+    marginBottom: 2,
+  },
+  TxtTitle2: {
+    color: '#2C362C',
+    fontSize: normalizeFont(14),
+    fontFamily: FONTS.RobotoRegular,
+    letterSpacing: 1,
+    flex: 1,
+    marginRight: 5,
   },
   txtDate: {
     color: '#333',

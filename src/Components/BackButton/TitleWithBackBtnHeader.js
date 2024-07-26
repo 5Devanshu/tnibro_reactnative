@@ -13,7 +13,7 @@ const styles = StyleSheet.create({
   centerText: {
     left: scaleWidth(-30),
     color: COLORS.Black,
-    fontSize: normalizeFont(24),
+    fontSize: normalizeFont(20),
     fontWeight: 'bold',
   },
   sideView: {

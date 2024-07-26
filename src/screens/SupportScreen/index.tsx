@@ -1,7 +1,15 @@
 import React, {FC, useCallback, useEffect} from 'react';
-import {View, Text, Image, StyleSheet, ScrollView, TouchableOpacity, FlatList} from 'react-native';
+import {View, Text, ScrollView, TouchableOpacity, FlatList, ActivityIndicator} from 'react-native';
 import MainContainer from '../../Components/MainContainer';
-import {normalizeFont, ROUTE_NAME, scaleHeight, scaleWidth, styleBase} from '../../Constants/enums';
+import {
+  COLORS,
+  HEADER_TITLE,
+  normalizeFont,
+  ROUTE_NAME,
+  scaleHeight,
+  scaleWidth,
+  styleBase,
+} from '../../Constants/enums';
 import TitleWithBackBtnHeader from '../../Components/BackButton/TitleWithBackBtnHeader';
 import {useDispatch, useSelector} from 'react-redux';
 import FloatingButton from './RaiseTicketButton';
@@ -20,7 +28,7 @@ const SupportScreen: FC<SubscriptionScreenProps> = ({navigation}) => {
   const [isTicketData, setTicketData] = React.useState([]);
 
   const SupportTicketData = useSelector((state: any) => state.news_ipoSlice);
-  const {isLoad, israiseTicketSuccess} = SupportTicketData;
+  const {isLoad, israiseTicketSuccess, isticketLength} = SupportTicketData;
 
   const getRaiseTicketDataApi = useCallback(() => {
     dispatch(getraise_ticket());
@@ -37,19 +45,18 @@ const SupportScreen: FC<SubscriptionScreenProps> = ({navigation}) => {
       setTicketData(israiseTicketSuccess?.response);
     }
   }, [israiseTicketSuccess]);
-  // console.log('isTicketData', isTicketData);
+
   const onPressBack = useCallback(() => {
     navigation.goBack();
   }, [navigation]);
 
   const handlePress = useCallback(() => {
     navigation.navigate(ROUTE_NAME.CREATE_TICKET);
-    console.log('Floating Button Pressed');
   }, [navigation]);
-  const isChecked = false;
+
+  const isChecked = isticketLength > 0 ? true : false;
 
   const RenderDataList = React.memo(({item}) => {
-    // console.log('item', item);
     return (
       <TouchableOpacity
         onPress={() =>
@@ -58,35 +65,53 @@ const SupportScreen: FC<SubscriptionScreenProps> = ({navigation}) => {
           })
         }>
         <View style={styles.listContainer}>
+          <Text style={styles.TxtTitle} allowFontScaling={false}>
+            {item?.ticket_id}
+          </Text>
           <View style={[styleBase.inrowspaceBetween, {width: '100%'}]}>
-            <Text style={styles.TxtTitle}>{item?.title}</Text>
-            <Text style={styles.txtDate}>{formatDate(item?.created_at)}</Text>
+            <Text style={styles.TxtTitle2} numberOfLines={2} allowFontScaling={false}>
+              {item?.title}
+            </Text>
+            <Text style={styles.txtDate} allowFontScaling={false}>
+              {formatDate(item?.created_at)}
+            </Text>
           </View>
-          <Text style={styles.Description}>{item?.description}</Text>
+          <Text style={styles.Description} numberOfLines={4} allowFontScaling={false}>
+            {item?.description}
+          </Text>
           <View style={styles.view_currentStatue}>
-            <Text style={styles.txtCurrentStatue}>{item?.status}</Text>
+            <Text style={styles.txtCurrentStatue} allowFontScaling={false}>
+              {item?.status}
+            </Text>
           </View>
-          <Text  style={{color:'#000'}}>{item?.id}</Text>
-          <Text style={{color:'#000'}}>{item?.ticket_id}</Text>
         </View>
       </TouchableOpacity>
     );
   });
   return (
     <MainContainer bgColor="#FFF">
-      <TitleWithBackBtnHeader centerTitle="Customer Care" onPressBackArrow={onPressBack} />
-      <View style={{flex: 1, backgroundColor: '#fff'}}>
-        <ScrollView style={{paddingHorizontal: 30}}>
-          <FlatList
-            data={isTicketData}
-            renderItem={({item, index}) => <RenderDataList item={item} index={index} />}
-            keyExtractor={(item, index) => index.toString()}
-            showsVerticalScrollIndicator={false}
-            showsHorizontalScrollIndicator={false}
-          />
-        </ScrollView>
-        <FloatingButton onPress={handlePress} isChecked={isChecked} />
-      </View>
+      <TitleWithBackBtnHeader
+        centerTitle={HEADER_TITLE.CUSTOMER_CARE}
+        onPressBackArrow={onPressBack}
+      />
+      {isLoad ? (
+        <View style={styleBase.emptyContainer}>
+          <ActivityIndicator color={COLORS.LOADER_COLOR} size={'large'} />
+        </View>
+      ) : (
+        <View style={{flex: 1, backgroundColor: '#fff'}}>
+          <ScrollView style={{paddingHorizontal: 30}}>
+            <FlatList
+              data={isTicketData}
+              renderItem={({item, index}) => <RenderDataList item={item} index={index} />}
+              keyExtractor={(item, index) => index.toString()}
+              showsVerticalScrollIndicator={false}
+              showsHorizontalScrollIndicator={false}
+            />
+          </ScrollView>
+          <FloatingButton onPress={handlePress} isChecked={isChecked} />
+        </View>
+      )}
     </MainContainer>
   );
 };

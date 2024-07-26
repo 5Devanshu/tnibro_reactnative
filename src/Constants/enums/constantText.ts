@@ -83,4 +83,5 @@ export const ERROR_MESSAGES = {
 export const HEADER_TITLE = {
   STAR_STOCK: 'Star Stocks Triggered ',
   YOUR_STOCK_ALERT: 'Stock Triggered ',
+  CUSTOMER_CARE : 'Customer Care',
 };

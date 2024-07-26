@@ -145,6 +145,10 @@ const UpGradePlanScreen: FC<UpGradePlanScreenProps> = () => {
             name: getProfileSuccess && getProfileSuccess?.username,
           },
           theme: {color: '#53a20e'},
+          hidden: {
+            contact: true,
+            email: true,
+          },
         };
         RazorpayCheckout.open(options)
           .then(data => {

@@ -32,7 +32,7 @@ const DrawerNavigation = () => {
           width: scaleWidth(320),
         },
         headerStyle: {
-          backgroundColor: 'yellow',
+          // backgroundColor: 'yellow',
         },
         headerTintColor: COLORS.Black,
         headerTitleStyle: {

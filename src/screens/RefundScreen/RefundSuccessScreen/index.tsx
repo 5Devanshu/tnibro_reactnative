@@ -23,8 +23,10 @@ const RefundSuccessScreen: FC<SubscriptionScreenProps> = ({navigation}) => {
       <TitleWithBackBtnHeader centerTitle="Your Plan/Refund" onPressBackArrow={onPressBack} />
       <View style={styles.container}>
         <Image source={IMAGES.REFUND_SCREEN.RefundSuccess} style={styles.successImage} />
-        <Text style={styles.txtheader}>Your Request Is Submitted Successfully!!</Text>
-        <Text style={styles.txtDescription}>
+        <Text style={styles.txtheader} allowFontScaling={false}>
+          Your Request Is Submitted Successfully!!
+        </Text>
+        <Text style={styles.txtDescription} allowFontScaling={false}>
           Thank you for your request. We have received your refund request and it is now being
           processed. Please allow 5 to 7 working days for the refund to be completed. You will
           receive a confirmation email once the refund has been processed. If you have any questions

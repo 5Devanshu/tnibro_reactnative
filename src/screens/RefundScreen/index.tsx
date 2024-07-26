@@ -147,7 +147,7 @@ const RefundScreen: FC<SubscriptionScreenProps> = ({navigation}) => {
             </Text>
             <Text style={styles.purchaseDate} allowFontScaling={false}>
               Purchase on {formatDate(refundData?.purchase_date)}
-            </Text>
+             </Text>
             <Text style={styles.Refundvalid} allowFontScaling={false}>
               Refund valid up to: {formatDate(refundData?.refund_valid_date)}
             </Text>
@@ -155,19 +155,25 @@ const RefundScreen: FC<SubscriptionScreenProps> = ({navigation}) => {
               <View style={styles.refundcontainer}>
                 <LinearGradient colors={['#4BD874', '#2E8447']} style={styles.graidentcontainer}>
                   <View style={styles.refundInnerContainer}>
-                    <Text style={styles.Txt_yourefund}>Your refund status</Text>
-                    <Text style={styles.refundtxt}>Refund ID :{refundData?.refund_id}</Text>
-                    <Text style={styles.refundtxt}>
+                    <Text style={styles.Txt_yourefund} allowFontScaling={false}>
+                      Your refund status
+                    </Text>
+                    <Text style={styles.refundtxt} allowFontScaling={false}>
+                      Refund ID :{refundData?.refund_id}
+                    </Text>
+                    <Text style={styles.refundtxt} allowFontScaling={false}>
                       Purchase On {formatDate(refundData?.purchase_date)}
                     </Text>
-                    <Text style={styles.refundtxt}>
+                    <Text style={styles.refundtxt} allowFontScaling={false}>
                       Request Refund :{formatDate(refundData?.refund_initiated_date)}
                     </Text>
-                    <Text style={[styles.refundtxt, {marginBottom: scaleHeight(26)}]}>
+                    <Text
+                      style={[styles.refundtxt, {marginBottom: scaleHeight(26)}]}
+                      allowFontScaling={false}>
                       Refund Status :{refundData?.refund_status}
                     </Text>
                     {refundData?.refund_inited === false && (
-                      <Text style={styles.refundDes}>
+                      <Text style={styles.refundDes} allowFontScaling={false}>
                         We are currently processing your refund request. Please allow 5 to 7 working
                         days for the refund to be completed. You will receive a confirmation
                         notification once the process is finalized. Thank you for your patience and

@@ -88,6 +88,10 @@ const PlanDetailScreen: React.FC<SubscriptionScreenProps> = React.memo(({route})
             name: getProfileSuccess?.username,
           },
           theme: {color: '#53a20e'},
+          hidden: {
+            contact: true,
+            email: true,
+          },
         };
         RazorpayCheckout.open(options)
           .then(data => {

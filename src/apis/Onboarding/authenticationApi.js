@@ -138,6 +138,18 @@ import {
   getTotalAlert,
   getTotalAlertFailure,
   getTotalAlertSuccess,
+  premiumStockAlert,
+  premiumStockAlertSuccess,
+  premiumStockAlertFail,
+  alertTriggeredList,
+  alertTriggeredListSuccess,
+  alertTriggeredListFail,
+  useralertTriggeredList,
+  useralertTriggeredListSuccess,
+  useralertTriggeredListFail,
+  StockAlertToggle,
+  StockAlertToggleSuccess,
+  StockAlertToggleFail,
 } from './totalAlertSlice';
 import {
   getOptions,
@@ -578,17 +590,14 @@ function* getGainerDataApi(action) {
   }
 }
 function* getTotalAlertApi(action) {
-  let userid = action.payload.userid;
-  let page_no = action.payload.page_no;
   try {
-    const response = yield call(() =>
-      getRequestAuth(
-        `tnibroapp/pagination_alert?userid=${userid}&per_page=10&page_no=${page_no}`,
-        action.payload.userid,
-      ),
-    );
+    const response = yield call(() => getRequestAuth(`tnibroapp/pagination_alert`, action.payload));
     yield put(getTotalAlertSuccess(response.data));
   } catch (error) {
+    // ToastHandler(
+    //   false,
+    //   error?.response?.data?.response ?? error?.response?.data?.detail ?? 'Somthing went wrong',
+    // );
     yield put(getTotalAlertFailure(error.response));
   }
 }
@@ -612,6 +621,53 @@ function* editAlertListApi(action) {
     yield put(editAlertListSuccess(response.data));
   } catch (error) {
     yield put(editAlertListFailure(error.response));
+  }
+}
+function* premiumStockAlertApi(action) {
+  try {
+    const response = yield call(() =>
+      getRequestAuth(`user/premiumstockalert/status`, action.payload),
+    );
+    yield put(premiumStockAlertSuccess(response.data));
+  } catch (error) {
+    ToastHandler(false, error?.response?.data?.response ?? 'Somthing went wrong');
+
+    yield put(premiumStockAlertFail(error.response));
+  }
+}
+function* alertTriggeredListApi(action) {
+  try {
+    const response = yield call(() =>
+      getRequestAuth(`appdashboard/premium/stocks`, action.payload),
+    );
+    yield put(alertTriggeredListSuccess(response.data));
+  } catch (error) {
+    ToastHandler(false, error?.response?.data?.response ?? 'Somthing went wrong');
+
+    yield put(alertTriggeredListFail(error.response));
+  }
+}
+function* useralertTriggeredListApi(action) {
+  try {
+    const response = yield call(() =>
+      getRequestAuth(`tnibroapp/pagination_alert/triggered?`, action.payload),
+    );
+    yield put(useralertTriggeredListSuccess(response.data));
+  } catch (error) {
+    ToastHandler(false, error?.response?.data?.response ?? 'Somthing went wrong');
+
+    yield put(useralertTriggeredListFail(error.response));
+  }
+}
+function* StockAlertToggleApi(action) {
+  try {
+    const response = yield call(() =>
+      patchRequestAuth(`user/premiumstockalert/status`, action.payload),
+    );
+    yield put(StockAlertToggleSuccess(response.data));
+  } catch (error) {
+    ToastHandler(false, error?.response?.data?.response ?? 'Somthing went wrong');
+    yield put(StockAlertToggleFail(error.response));
   }
 }
 function* getOptionsApi(action) {
@@ -771,6 +827,10 @@ export default function* rootSaga() {
     takeLatest(getTotalAlert, getTotalAlertApi),
     takeLatest(deleteAlertList, deleteAlertListApi),
     takeLatest(editAlertList, editAlertListApi),
+    takeLatest(premiumStockAlert, premiumStockAlertApi),
+    takeLatest(alertTriggeredList, alertTriggeredListApi),
+    takeLatest(useralertTriggeredList, useralertTriggeredListApi),
+    takeLatest(StockAlertToggle, StockAlertToggleApi),
     takeLatest(getOptions, getOptionsApi),
     takeLatest(optionchain, optionchainApi),
     takeLatest(optionchainSymbol, optionchainSymbolApi),

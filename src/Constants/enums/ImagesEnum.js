@@ -105,6 +105,7 @@ const IMAGES = {
     ALL_ORDERS_ICON: require('../../assets/images/Tabs/AllOrdersIcon.png'),
     MY_PROFILE_ICON: require('../../assets/images/Tabs/MyProfileIcon.png'),
     REFUND_ICON: require('../../assets/images/Tabs/refund.png'),
+    SUPPORT_ICON: require('../../assets/images/Tabs/Suppport.png'),
   },
   HOME_SCREEN_ICON: {
     SCREENER_ICON: require('../../assets/images/HomeScreenIcon/ScreenerIcon.png'),

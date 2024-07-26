@@ -12,10 +12,12 @@ interface FloatingButtonProps {
 const FloatingButton: React.FC<FloatingButtonProps> = ({onPress, isChecked}) => {
   return (
     <View style={styles.container}>
-      {isChecked && (
+      {!isChecked && (
         <View>
-          <Text style={styles.headerTxt}>How Can I Help You?</Text>
-          <Text style={styles.description}>
+          <Text style={styles.headerTxt} allowFontScaling={false}>
+            How Can I Help You?
+          </Text>
+          <Text style={styles.description} allowFontScaling={false}>
             Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum
             has been the industry's standard dummy text ever since the 1500s, when an unknown
             printer took a galley of type and scrambled
@@ -24,7 +26,9 @@ const FloatingButton: React.FC<FloatingButtonProps> = ({onPress, isChecked}) => 
       )}
       <LinearGradient colors={['#4BD874', '#2E8447']} style={styles.gradientView}>
         <TouchableOpacity style={[styles.button]} onPress={onPress}>
-          <Text style={styles.buttontxt}>+ ANY PROBLEM</Text>
+          <Text style={styles.buttontxt} allowFontScaling={false}>
+            + ANY PROBLEM
+          </Text>
         </TouchableOpacity>
       </LinearGradient>
     </View>

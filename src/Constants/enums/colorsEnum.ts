@@ -38,4 +38,5 @@ export enum COLORS {
   TAB_GREEN = '#0BDA51',
   TAB_INACTIVE = '#585858',
   PrimaryBlack = '#494949',
+  LOADER_COLOR = '#339502',
 }

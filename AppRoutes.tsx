@@ -23,6 +23,7 @@ import CreateWatchListScreen from './src/screens/WatchList/WatchListDetail/Watch
 import WatchListTable from './src/screens/WatchList/WatchListTable/WatchListTable';
 import OnBoardingScreen from './src/screens/OnBoardingScreen';
 import AlertScreen from './src/screens/AlertScreen';
+import AlertTabsScreen from './src/screens/AlertScreen/AlertTabs/';
 import GainerLooserScreen from './src/screens/GainerLooserScreen';
 import OptionScreen from './src/screens/OptionsScreen';
 import OptionDetailScreen from './src/screens/OptionsScreen/OptionDetail';
@@ -59,6 +60,8 @@ import InvoiceScreen from './src/screens/SubscriptionScreen/InvoiceScreen';
 import RefundSuccessScreen from './src/screens/RefundScreen/RefundSuccessScreen';
 import CreateTicketScreen from './src/screens/SupportScreen/CreateTicketScreen';
 import ChatBoxScreen from './src/screens/SupportScreen/ChatBoxScreen';
+import StarTriggeredAlertScreen from './src/screens/AlertScreen/StarTriggeredAlertScreen';
+import UserTriggeredAlertScreen from './src/screens/AlertScreen/UserTriggeredAlertScreen';
 
 const Stack = createNativeStackNavigator();
 
@@ -74,7 +77,6 @@ export default function Routes() {
   // getid();
   //add userID
 
-  // StatusBar.setBackgroundColor('#DFFFE8F'); // White background color
   StatusBar.setBarStyle('dark-content'); // Dark text color
   // useEffect(() => {
   //   const unsubscribe = NetInfo.addEventListener(state => {
@@ -224,7 +226,7 @@ export default function Routes() {
       />
       <Stack.Screen
         name={ROUTE_NAME.ALERT_SCREEN}
-        component={AlertScreen}
+        component={AlertTabsScreen}
         options={{headerShown: false}}
       />
       <Stack.Screen
@@ -360,6 +362,16 @@ export default function Routes() {
       <Stack.Screen
         name={ROUTE_NAME.CHAT_BOX}
         component={ChatBoxScreen}
+        options={{headerShown: false}}
+      />
+      <Stack.Screen
+        name={ROUTE_NAME.STAR_ALERT_TRIGGER_SCREEN}
+        component={StarTriggeredAlertScreen}
+        options={{headerShown: false}}
+      />
+      <Stack.Screen
+        name={ROUTE_NAME.USER_TRIGGER_ALERT}
+        component={UserTriggeredAlertScreen}
         options={{headerShown: false}}
       />
     </Stack.Navigator>

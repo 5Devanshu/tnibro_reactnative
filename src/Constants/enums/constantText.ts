@@ -69,10 +69,18 @@ export enum CONSTANT_TEXT {
   YES_CLOSE = 'Yes, Close',
   YES_REMOVE = 'Yes, Remove',
   NOT_NOW = 'Not Now',
+  TRIGGERED_ALERTS = 'TRIGGERED ALERTS',
+  SET_GREEN_SIGNAL = 'Set Green Signals On Star Rated Stocks By Default. So Whenever Any Star Rated Stock Trigger With Green Signal You Will Get The Notification.',
+  TOTAL_ALERTS = 'Total Alerts',
 }
 export const ERROR_MESSAGES = {
   NO_INTERNET: 'No internet',
   DELETE_SELECTED_ITEM: 'Select the item first',
   TOKEN_EXPIRE: 'Token expired, try login again',
   ACCOUNT_DELETED: 'Account deleted successfully.',
+  TO_ACCESS_THIS_FETURE: 'To access this exclusive feature, please subscribe to our premium plan.',
+};
+export const HEADER_TITLE = {
+  STAR_STOCK: 'Star Stocks Triggered ',
+  YOUR_STOCK_ALERT: 'Stock Triggered ',
 };

@@ -22,6 +22,8 @@ export enum ROUTE_NAME {
   REFUND_SUCCESS = 'RefundSuccessScreen',
   CREATE_TICKET = 'CreateTicketScreen',
   CHAT_BOX = 'ChatBoxScreen',
+  STAR_ALERT_TRIGGER_SCREEN = 'StarTriggeredAlertScreen',
+  USER_TRIGGER_ALERT = 'UserTriggeredAlertScreen',
 }
 
 export enum navigationEmitType {}

@@ -22,7 +22,9 @@ const GradientButton: React.FC<CommonButtonProps> = ({
   return (
     <LinearGradient colors={gradientColors} style={[styles.gradientView]}>
       <TouchableOpacity style={[styles.button, style]} onPress={onPress}>
-        <Text style={[styles.buttonText, textStyle]}>{text}</Text>
+        <Text style={[styles.buttonText, textStyle]} allowFontScaling={false}>
+          {text}
+        </Text>
       </TouchableOpacity>
     </LinearGradient>
   );

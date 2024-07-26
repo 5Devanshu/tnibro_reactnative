@@ -15,25 +15,42 @@ const initialState = {
   isdeleteAlertLiError: '',
   iseditAlertLiSuccess: '',
   iseditAlertLiError: '',
+  isStartAlertLoading: false,
+  isStartAlertSuccess: '',
+  isStartAlertFail: '',
+  isTriggeredAlertLoad: false,
+  isTriggeredAlertSuccess: '',
+  isTriggeredAlertFail: '',
+  isUserTriggeredAlertLoad: false,
+  isUSerTriggeredAlertSuccess: '',
+  isUserTriggeredAlertFail: '',
+  isStockAlertToggletLoading: false,
+  isStockAlertToggleSuccess: '',
+  isStockAlertToggleFail: '',
 };
 
 const totalAlertSlice = createSlice({
   name: 'totalalert',
   initialState,
   reducers: {
-    getTotalAlert(state, action) {
-      if (action?.payload?.page_no === 1) {
-        state.isLoading = true;
-      } else {
-        state.moreLoading = true;
-      }
+    getTotalAlert(state) {
+      // if (action?.payload?.page_no === 1) {
+      //   state.isLoading = true;
+      // } else {
+      //   state.moreLoading = true;
+      // }
+      state.isLoading = true;
+      state.isTotalAlertSuccess = '';
+      state.isTotalAlertError = '';
     },
     getTotalAlertSuccess(state, action) {
       state.isLoading = false;
-      state.isTotalAlertSuccess = [...state.isTotalAlertSuccess, ...action?.payload?.response];
+      // state.isTotalAlertSuccess = [...state.isTotalAlertSuccess, ...action?.payload?.response];
+      state.isTotalAlertSuccess = action?.payload?.response;
       state.isTotalAlertError = '';
       state.moreLoading = false;
-      state.totalPages = Math.ceil(action.payload?.total_length / 10);
+      // state.totalPages = Math.ceil(action.payload?.total_length / 10);
+      state.totalPages = action.payload?.total_length;
     },
     getTotalAlertFailure(state, action) {
       state.isLoading = false;
@@ -77,6 +94,70 @@ const totalAlertSlice = createSlice({
       state.iseditAlertLiSuccess = '';
       state.iseditAlertLiError = action?.payload?.data;
     },
+    /// api to get premium  star stocks
+    premiumStockAlert(state) {
+      state.isStartAlertLoading = true;
+      state.isStartAlertSuccess = '';
+      state.isStartAlertFail = '';
+    },
+    premiumStockAlertSuccess(state, action) {
+      state.isStartAlertLoading = false;
+      state.isStartAlertSuccess = action?.payload;
+      state.isStartAlertFail = '';
+    },
+    premiumStockAlertFail(state, action) {
+      state.isStartAlertLoading = false;
+      state.isStartAlertSuccess = '';
+      state.isStartAlertFail = action?.payload?.data;
+    },
+    ///// star stock auto triggered alert list
+    alertTriggeredList(state) {
+      state.isTriggeredAlertLoad = true;
+      state.isTriggeredAlertSuccess = '';
+      state.isTriggeredAlertFail = '';
+    },
+    alertTriggeredListSuccess(state, action) {
+      state.isTriggeredAlertLoad = false;
+      state.isTriggeredAlertSuccess = action?.payload;
+      state.isTriggeredAlertFail = '';
+    },
+    alertTriggeredListFail(state, action) {
+      state.isTriggeredAlertLoad = false;
+      state.isTriggeredAlertSuccess = '';
+      state.isTriggeredAlertFail = action?.payload?.data;
+    },
+    ////// user alert trigger list
+    useralertTriggeredList(state) {
+      state.isUserTriggeredAlertLoad = true;
+      state.isUSerTriggeredAlertSuccess = '';
+      state.isUserTriggeredAlertFail = '';
+    },
+    useralertTriggeredListSuccess(state, action) {
+      state.isUserTriggeredAlertLoad = false;
+      state.isUSerTriggeredAlertSuccess = action?.payload;
+      state.isUserTriggeredAlertFail = '';
+    },
+    useralertTriggeredListFail(state, action) {
+      state.isUserTriggeredAlertLoad = false;
+      state.isUSerTriggeredAlertSuccess = '';
+      state.isUserTriggeredAlertFail = action?.payload?.data;
+    },
+    //alert toggle
+    StockAlertToggle(state) {
+      state.isStockAlertToggletLoading = true;
+      state.isStockAlertToggleSuccess = '';
+      state.isStockAlertToggleFail = '';
+    },
+    StockAlertToggleSuccess(state, action) {
+      state.isStockAlertToggletLoading = false;
+      state.isStockAlertToggleSuccess = action?.payload;
+      state.isStockAlertToggleFail = '';
+    },
+    StockAlertToggleFail(state, action) {
+      state.isStockAlertToggletLoading = false;
+      state.isStockAlertToggleSuccess = '';
+      state.isStockAlertToggleFail = action?.payload?.data;
+    },
   },
 });
 
@@ -92,6 +173,18 @@ export const {
   editAlertListFailure,
   deleteAlert,
   resetList,
+  premiumStockAlert,
+  premiumStockAlertSuccess,
+  premiumStockAlertFail,
+  alertTriggeredList,
+  alertTriggeredListSuccess,
+  alertTriggeredListFail,
+  useralertTriggeredList,
+  useralertTriggeredListSuccess,
+  useralertTriggeredListFail,
+  StockAlertToggle,
+  StockAlertToggleSuccess,
+  StockAlertToggleFail,
 } = totalAlertSlice.actions;
 
 export default totalAlertSlice.reducer;

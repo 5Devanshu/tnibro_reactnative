@@ -27,7 +27,6 @@ interface SubscriptionScreenProps {
 const ChatBoxScreen: FC<SubscriptionScreenProps> = ({navigation, route}) => {
   const {ticketId} = route.params;
 
-  // const [messages, setMessages] = React.useState([]);
   const [inputText, setInputText] = React.useState('');
   const [isCommentData, setIsCommentData] = React.useState([]);
 
@@ -57,30 +56,24 @@ const ChatBoxScreen: FC<SubscriptionScreenProps> = ({navigation, route}) => {
 
   React.useEffect(() => {
     if (ispostTicketSuccess) {
-      console.log(' api refresh');
       getTicketCommentDataApi();
     }
   }, [ispostTicketSuccess]);
 
   const sendMessage = sender => {
     if (inputText.trim()) {
-      // const newMessage = {
-      //   id: Math.random().toString(),
-      //   text: inputText,
-      //   sender: sender,
-      // };
-      // setMessages(prevMessages => [...prevMessages, newMessage]);
       dispatch(postTicketComment({id: ticketId, comments: inputText}));
       setInputText('');
     }
   };
   const RenderMessage = React.memo(({item}) => {
-    const isUser = item.commenter_type === 'Refund';
+    const isUser = item.commenter_type === 'Premium';
     const isAdmin = item.commenter_type === 'Admin';
-    // const isUser = item?.sender === 'user';
     return (
       <View style={[styles.messageContainer, isUser ? styles.userMessage : styles.adminMessage]}>
-        <Text style={[styles.messageText, isUser ? styles.txtMessage : styles.txtadmin]}>
+        <Text
+          style={[styles.messageText, isUser ? styles.txtMessage : styles.txtadmin]}
+          allowFontScaling={false}>
           {item?.comments}
         </Text>
       </View>
@@ -90,15 +83,6 @@ const ChatBoxScreen: FC<SubscriptionScreenProps> = ({navigation, route}) => {
   const onPressBack = () => {
     navigation.goBack();
   };
-  // const OnpressSendMsg = () => {
-  //   sendMessage('user');
-  //   dispatch(
-  //     postTicketComment({
-  //       id: ticketId,
-  //       comments: inputText,
-  //     }),
-  //   );
-  // };
   return (
     <MainContainer bgColor="#FFF">
       <TitleWithBackBtnHeader centerTitle="Customer Care" onPressBackArrow={onPressBack} />
@@ -107,11 +91,10 @@ const ChatBoxScreen: FC<SubscriptionScreenProps> = ({navigation, route}) => {
         style={styles.container}>
         <FlatList
           data={isCommentData}
-          // renderItem={renderMessage}
           renderItem={({item, index}) => <RenderMessage item={item} index={index} />}
           keyExtractor={item => item.id.toString()}
           style={styles.messageList}
-          contentContainerStyle={{marginBottom:20,paddingBottom:40}}
+          contentContainerStyle={{marginBottom: 20, paddingBottom: 40}}
         />
         <View style={styles.inputContainer}>
           <TextInput
@@ -119,17 +102,14 @@ const ChatBoxScreen: FC<SubscriptionScreenProps> = ({navigation, route}) => {
             value={inputText}
             onChangeText={setInputText}
             placeholder="Type a message"
-            
           />
           <TouchableOpacity style={styles.sendButton} onPress={() => sendMessage('user')}>
-            <Text style={styles.sendButtonText}>Send</Text>
+            <Text style={styles.sendButtonText} allowFontScaling={false}>
+              Send
+            </Text>
           </TouchableOpacity>
         </View>
       </KeyboardAvoidingView>
-
-      {/* <View style={{flex: 1}}>
-        <Text>ChatBoxScreen</Text>
-      </View> */}
     </MainContainer>
   );
 };
@@ -143,14 +123,14 @@ const styles = StyleSheet.create({
     padding: 10,
   },
   messageContainer: {
-    marginVertical: 5,
+    marginVertical: scaleHeight(5),
     padding: 10,
-    borderRadius: 10,
+    borderRadius: scaleWidth(10),
+    maxWidth: '90%',
   },
   userMessage: {
     alignSelf: 'flex-end',
     backgroundColor: '#20A25C',
-    // backgroundColor:'red'
   },
   adminMessage: {
     alignSelf: 'flex-start',
@@ -174,23 +154,23 @@ const styles = StyleSheet.create({
   },
   input: {
     flex: 1,
-    height: 40,
+    height: scaleHeight(40),
     borderColor: '#ccc',
-    borderWidth: 1,
-    borderRadius: 20,
-    paddingHorizontal: 10,
+    borderWidth: scaleWidth(1),
+    borderRadius: scaleWidth(20),
+    paddingHorizontal: scaleWidth(10),
   },
   sendButton: {
-    marginLeft: 10,
+    marginLeft: scaleWidth(10),
     backgroundColor: '#4bd874',
-    borderRadius: 20,
+    borderRadius: scaleWidth(20),
     justifyContent: 'center',
     alignItems: 'center',
-    paddingHorizontal: 15,
+    paddingHorizontal: scaleWidth(15),
   },
   sendButtonText: {
     color: '#fff',
-    fontSize: 16,
+    fontSize: normalizeFont(16),
   },
 });
 export default React.memo(ChatBoxScreen);

@@ -13,6 +13,9 @@ const initialState = {
   isVideoSuccess: '',
   isVideoError: '',
   isVideoLength: '',
+  isadvertisementBannerLoad: false,
+  isAdvertisementBannerSuccess: '',
+  isAdvertisementBannerFail: '',
 };
 
 const HomeScreenSlice = createSlice({
@@ -82,6 +85,22 @@ const HomeScreenSlice = createSlice({
       state.isVideoSuccess = '';
       state.isVideoError = action.payload.data;
     },
+    ///advertisement/banner
+    advertisement_Banner(state) {
+      state.isadvertisementBannerLoad = true;
+      state.isAdvertisementBannerSuccess = '';
+      state.isAdvertisementBannerFail = '';
+    },
+    advertisement_BannerSuccess(state, action) {
+      state.isadvertisementBannerLoad = false;
+      state.isAdvertisementBannerSuccess = action?.payload;
+      state.isAdvertisementBannerFail = '';
+    },
+    advertisement_BannerFail(state, action) {
+      state.isadvertisementBannerLoad = false;
+      state.isAdvertisementBannerSuccess = '';
+      state.isAdvertisementBannerFail = action.payload.data;
+    },
   },
 });
 
@@ -98,7 +117,9 @@ export const {
   advertisement_videos,
   advertisement_videos_Success,
   advertisement_videos_Failure,
-  
+  advertisement_Banner,
+  advertisement_BannerSuccess,
+  advertisement_BannerFail,
 } = HomeScreenSlice.actions;
 
 export default HomeScreenSlice.reducer;

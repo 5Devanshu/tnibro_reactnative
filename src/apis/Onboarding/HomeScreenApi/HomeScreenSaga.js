@@ -13,6 +13,9 @@ import {
   advertisement_videos,
   advertisement_videos_Success,
   advertisement_videos_Failure,
+  advertisement_Banner,
+  advertisement_BannerSuccess,
+  advertisement_BannerFail,
 } from './HomeScreenSlice';
 import {ToastHandler} from '../../../utils/utils';
 
@@ -48,13 +51,20 @@ function* market_trendsApi(action) {
 }
 function* advertisement_videosApi(action) {
   try {
-    const response = yield call(() =>
-      getRequestAuth(`advertisement/videos`, action.payload),
-    );
+    const response = yield call(() => getRequestAuth(`advertisement/videos`, action.payload));
     yield put(advertisement_videos_Success(response?.data));
   } catch (error) {
     ToastHandler(false, error?.response?.data?.response);
     yield put(advertisement_videos_Failure(error?.response));
+  }
+}
+function* advertisement_BannerApi(action) {
+  try {
+    const response = yield call(() => getRequestAuth(`advertisement/screens/banner`, action.payload));
+    yield put(advertisement_BannerSuccess(response?.data));
+  } catch (error) {
+    ToastHandler(false, error?.response?.data?.response);
+    yield put(advertisement_BannerFail(error?.response));
   }
 }
 
@@ -63,6 +73,7 @@ export default function* HomeScreenSaga() {
     takeLatest(getHomeScreen, getHomeScreenApi),
     takeLatest(home_stock_screen, home_stock_screenApi),
     takeLatest(market_trends, market_trendsApi),
-    takeLatest(advertisement_videos,advertisement_videosApi),
+    takeLatest(advertisement_videos, advertisement_videosApi),
+    takeLatest(advertisement_Banner, advertisement_BannerApi),
   ]);
 }

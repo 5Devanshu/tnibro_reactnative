@@ -6,6 +6,7 @@ const initialState = {
   isnewsError: '',
   isLoad: false,
   israiseTicketSuccess: '',
+  isticketLength: '',
   israiseTicketFail: '',
   isLoads: false,
   iscreateTicketSuccess: '',
@@ -46,6 +47,7 @@ const News_ipoSlice = createSlice({
     getraise_ticketSuccess(state, action) {
       state.isLoad = false;
       state.israiseTicketSuccess = action?.payload;
+      state.isticketLength = action?.payload?.response?.length;
       state.israiseTicketFail = '';
     },
     getraise_ticketFail(state, action) {

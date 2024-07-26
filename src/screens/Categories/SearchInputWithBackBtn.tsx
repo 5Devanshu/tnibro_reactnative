@@ -108,6 +108,7 @@ const SearchInputWithBackBtn: React.FC<SearchInputWithBackBtnProps> = ({
           style={{
             fontSize: normalizeFont(20),
             fontFamily: FONTS.RobotoRegular,
+            color:COLORS.Black
           }}
           allowFontScaling={false}>
           Sector/Categories

@@ -3,6 +3,8 @@ import {createSlice} from '@reduxjs/toolkit';
 const initialState = {
   isLoading: false,
   ishomeScreemSuccess: '',
+  isRefunButton: false,
+  isSupportButton: false,
   ishomeScreenError: '',
   ishome_stockSuccess: '',
   ishome_stockError: '',
@@ -30,11 +32,15 @@ const HomeScreenSlice = createSlice({
     getHomeScreenSuccess(state, action) {
       state.isLoading = false;
       state.ishomeScreemSuccess = action?.payload;
+      state.isRefunButton = action?.payload?.response?.[0]?.isRefunButton;
+      state.isSupportButton = action?.payload?.response?.[0]?.isSupportButton;
       state.ishomeScreenError = '';
     },
     getHomeScreenFailure(state, action) {
       state.isLoading = false;
       state.ishomeScreemSuccess = '';
+      state.isRefunButton = false;
+      state.isSupportButton = false;
       state.ishomeScreenError = action.payload.data;
     },
     home_stock_screen(state, action) {

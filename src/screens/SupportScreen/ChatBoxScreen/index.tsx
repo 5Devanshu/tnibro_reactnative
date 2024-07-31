@@ -70,9 +70,9 @@ const ChatBoxScreen: FC<SubscriptionScreenProps> = ({navigation, route}) => {
     const isUser = item.commenter_type === 'Premium';
     const isAdmin = item.commenter_type === 'Admin';
     return (
-      <View style={[styles.messageContainer, isUser ? styles.userMessage : styles.adminMessage]}>
+      <View style={[styles.messageContainer, isAdmin ? styles.adminMessage : styles.userMessage]}>
         <Text
-          style={[styles.messageText, isUser ? styles.txtMessage : styles.txtadmin]}
+          style={[styles.messageText, isAdmin ? styles.txtadmin : styles.txtMessage]}
           allowFontScaling={false}>
           {item?.comments}
         </Text>
@@ -95,6 +95,7 @@ const ChatBoxScreen: FC<SubscriptionScreenProps> = ({navigation, route}) => {
           keyExtractor={item => item.id.toString()}
           style={styles.messageList}
           contentContainerStyle={{marginBottom: 20, paddingBottom: 40}}
+          showsVerticalScrollIndicator={false}
         />
         <View style={styles.inputContainer}>
           <TextInput

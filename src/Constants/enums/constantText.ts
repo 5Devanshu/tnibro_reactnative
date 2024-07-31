@@ -72,6 +72,7 @@ export enum CONSTANT_TEXT {
   TRIGGERED_ALERTS = 'TRIGGERED ALERTS',
   SET_GREEN_SIGNAL = 'Set Green Signals On Star Rated Stocks By Default. So Whenever Any Star Rated Stock Trigger With Green Signal You Will Get The Notification.',
   TOTAL_ALERTS = 'Total Alerts',
+  SEARCH_ANY_STOCKS = `Search any stock, (E.g: TATA MOTORS)...`,
 }
 export const ERROR_MESSAGES = {
   NO_INTERNET: 'No internet',
@@ -83,5 +84,5 @@ export const ERROR_MESSAGES = {
 export const HEADER_TITLE = {
   STAR_STOCK: 'Star Stocks Triggered ',
   YOUR_STOCK_ALERT: 'Stock Triggered ',
-  CUSTOMER_CARE : 'Customer Care',
+  CUSTOMER_CARE: 'Customer Care',
 };

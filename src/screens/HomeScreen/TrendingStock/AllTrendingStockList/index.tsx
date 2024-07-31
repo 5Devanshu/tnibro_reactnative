@@ -11,7 +11,7 @@ import {
 } from 'react-native';
 import {useIsFocused} from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import {COLORS, normalizeFont, styleBase} from '../../../../Constants/enums';
+import {COLORS, CONSTANT_TEXT, normalizeFont, styleBase} from '../../../../Constants/enums';
 import {Loader} from '../../../../Components/Loader';
 import MainContainer from '../../../../Components/MainContainer';
 import LocationBar from '../../../../Components/BackButton/LocationBar';
@@ -80,7 +80,7 @@ const AllTrendingStockList: React.FC<MyComponentProps> = ({route}) => {
   const ListHeader = () => {
     return (
       <Text style={styles.header} allowFontScaling={false}>
-        Top Trending Stock
+        Trending Stock
       </Text>
     );
   };
@@ -103,7 +103,7 @@ const AllTrendingStockList: React.FC<MyComponentProps> = ({route}) => {
             ]}
             onChangeText={text => setSearchQuery(text)}
             value={searchQuery}
-            placeholder="Search any stock(E.g:AXIS BANK)..."
+            placeholder={CONSTANT_TEXT.SEARCH_ANY_STOCKS}
             placeholderTextColor="gray"
             keyboardType="default"
           />

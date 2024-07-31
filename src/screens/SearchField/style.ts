@@ -33,9 +33,8 @@ const styles = StyleSheet.create({
     right: 50,
   },
   backButton: {
-    height: 30,
-    width: 30,
-    tintColor: '#339502',
+    height: scaleWidth(30),
+    width: scaleWidth(30),
   },
   backButtonContainer: {
     marginTop: Platform.OS === 'ios' ? 0 : 30,

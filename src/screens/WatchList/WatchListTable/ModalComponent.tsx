@@ -23,6 +23,7 @@ import {
   deleteSymbol,
 } from '../../../apis/Onboarding/watchlistSlice';
 import {postSearchDetail} from '../../../apis/Onboarding/SearchSlice';
+import {CONSTANT_TEXT} from '../../../Constants/enums';
 
 const ModalComponent = (props: any) => {
   const {visible, onClose, navigation, watchlistid} = props;
@@ -233,7 +234,7 @@ const ModalComponent = (props: any) => {
               ]}
               onChangeText={text => setSearchQuery(text)}
               value={searchQuery}
-              placeholder="Search any stock(E.g:AXIS BANK)"
+              placeholder={CONSTANT_TEXT.SEARCH_ANY_STOCKS}
               placeholderTextColor="gray"
               keyboardType="default"
             />

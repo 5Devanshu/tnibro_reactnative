@@ -1,12 +1,10 @@
-import React, {useEffect} from 'react';
+import React, {useEffect, useState} from 'react';
 import {
   View,
   Image,
   Text,
-  ImageBackground,
   TouchableOpacity,
   StyleSheet,
-  SafeAreaView,
   Dimensions,
   ScrollView,
 } from 'react-native';
@@ -16,15 +14,26 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import {getProfileData, loginReset} from '../apis/Onboarding/authenticationSlice';
 import {CONSTANT_TEXT} from '../Constants/enums/constantText';
 import {COLORS, dynamicSize, normalizeFont, scaleHeight, scaleWidth} from '../Constants/enums';
-import SocialSharingComponent from './SocialSharing';
+import DeviceInfo from 'react-native-device-info';
 
 const {height} = Dimensions.get('window');
 const CustomDrawerContent = (props: any) => {
   const {state} = props;
   const dispatch = useDispatch();
+  const [bannerUrl, setBannerUrl] = useState(null);
   const authenticationData = useSelector((state: any) => state.authentication);
   const {getProfileSuccess} = authenticationData;
-
+  const HomeScreeneData = useSelector((state: any) => state.HomeScreenSlice);
+  const {isAdvertisementBannerSuccess} = HomeScreeneData;
+  const currentScreen = 'DrawerNavigation';
+  useEffect(() => {
+    const banner = isAdvertisementBannerSuccess?.response?.data.find(
+      b => b.screen_name === currentScreen,
+    );
+    if (banner) {
+      setBannerUrl(banner.screen_url);
+    }
+  }, [isAdvertisementBannerSuccess]);
   const GetSubsPlan = async () => {
     let userid = await AsyncStorage.getItem('userId');
     if (userid) {
@@ -65,7 +74,9 @@ const CustomDrawerContent = (props: any) => {
         return IMAGES.DRAWER_TAB_ICON.HELP_ICON;
       case 'Refund':
         return IMAGES.DRAWER_TAB_ICON.REFUND_ICON;
-        
+      case 'Support':
+        return IMAGES.DRAWER_TAB_ICON.SUPPORT_ICON;
+
       default:
         return null;
     }
@@ -74,7 +85,7 @@ const CustomDrawerContent = (props: any) => {
     <View style={{flex: 1}}>
       <View
         style={{
-          height: scaleHeight(200),
+          // height: scaleHeight(200),
           width: '100%',
           justifyContent: 'center',
           alignItems: 'center',
@@ -97,7 +108,7 @@ const CustomDrawerContent = (props: any) => {
             color: COLORS.Black,
             marginBottom: scaleHeight(6),
           }}>
-          {getProfileSuccess?.username ?? 'user_00'}
+          Hello {getProfileSuccess?.username ?? 'user_00'}
         </Text>
         <Text
           style={{
@@ -144,10 +155,20 @@ const CustomDrawerContent = (props: any) => {
       </ScrollView>
       <View
         style={{
-          marginBottom: scaleHeight(10),
+          marginBottom: scaleHeight(20),
           width: '100%',
         }}>
-        <SocialSharingComponent />
+        {bannerUrl && (
+          <Image
+            source={{uri: bannerUrl}}
+            style={{height: 95, width: '70%', marginTop: 8, alignSelf: 'center'}}
+            resizeMode="cover"
+          />
+        )}
+        <View style={styles.version}>
+          <Text style={styles.infoText}>App Version</Text>
+          <Text style={styles.infoText}>{'V' + DeviceInfo.getVersion()}</Text>
+        </View>
       </View>
     </View>
   );
@@ -178,6 +199,16 @@ const styles = StyleSheet.create({
     width: scaleWidth(44),
     // marginTop: dynamicSize(5),
     marginLeft: scaleWidth(12),
+  },
+  version: {
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  infoText: {
+    color: COLORS.Black,
+    fontSize: normalizeFont(12),
+    lineHeight: 17,
+    textAlign: 'center',
   },
 });
 

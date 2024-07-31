@@ -21,7 +21,6 @@ import {
 } from '../../Constants/enums';
 import styles from './styles';
 import IMAGES from '../../Constants/enums/ImagesEnum';
-import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import LinearGradient from 'react-native-linear-gradient';
 import {navigation, push} from '../../Navigation/NavigationService';
 import {
@@ -49,6 +48,8 @@ import {ToastHandler} from '../../utils/utils';
 import {RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET} from '@env';
 import RazorpayCheckout from 'react-native-razorpay';
 import UpdateProfileField from '../../Components/Modal/UpdateProfileField';
+import SubscriptionAgreementText from '../../Components/DisclamerContainer/PrivacyPolicy';
+import GradientButton from '../../Components/Button/GradientButton';
 
 interface SubscriptionScreenProps {
   //   navigation: any;
@@ -113,7 +114,6 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
     return (isShow = false);
   };
 
-  
   useEffect(() => {
     const GetSubsPlan = async () => {
       let userid = await AsyncStorage.getItem('userId');
@@ -355,7 +355,7 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
           Join Premium Now
         </Text>
         <Text style={styles.centermessage} allowFontScaling={false}>
-          <Text style={{fontWeight: '900'}}>30 Days </Text>100%{'\n'}Guaranteed
+          <Text style={{fontWeight: '900'}}>30 Days </Text>100%{'\n'}Instant Guaranteed
           <Text style={{fontWeight: '900', color: '#017F38'}}> Refund</Text>
         </Text>
         <Text style={styles.lastMessage} allowFontScaling={false}>
@@ -453,51 +453,29 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
                 )}
               </View>
             </TouchableOpacity>
-            <LinearGradient colors={['#4BD874', '#2E8447']} style={styles.graidentView}>
+            <GradientButton
+              text={`Pay Now ₹${NET_PAYABLE_AMOUNT}`}
+              onPress={onPressNext}
+              style={styles.gradientStyle}
+              textStyle={styles.buttonText}
+              isLoading={isLoading}
+            />
+
+            {/* <LinearGradient colors={['#4BD874', '#2E8447']} style={styles.graidentView}>
               <TouchableOpacity onPress={onPressNext}>
                 <View style={styles.gradientStyle}>
                   {isLoading ? (
                     <ActivityIndicator size="small" color="#fff" />
                   ) : (
                     <Text allowFontScaling={false} style={[styles.buttonText]}>
-                      Pay now ₹{NET_PAYABLE_AMOUNT}
+                      Pay Now ₹{NET_PAYABLE_AMOUNT}
                     </Text>
                   )}
                 </View>
               </TouchableOpacity>
-            </LinearGradient>
-            <Text
-              style={{
-                marginTop: scaleHeight(30),
-                textAlign: 'center',
-                fontSize: normalizeFont(9),
-                marginBottom: scaleHeight(40),
-                color: '#000',
-              }}
-              allowFontScaling={false}>
-              By placing this order, you agree to our{' '}
-              <Text
-                style={{fontFamily: FONTS.RobotoBold}}
-                onPress={() => {
-                  navigation(ROUTE_NAME.WEB_VIEW_PAGE, {
-                    uri: `${WebPagesUrl.TERMS_OF_USE}`,
-                  });
-                }}>
-                Terms of Service, Refund Policy, Disclaimer
-              </Text>
-              and{' '}
-              <Text
-                style={{fontFamily: FONTS.RobotoBold}}
-                onPress={() => {
-                  navigation(ROUTE_NAME.WEB_VIEW_PAGE, {
-                    uri: `${WebPagesUrl.PRIVACY_POLICY}`,
-                  });
-                }}>
-                Privacy Policy
-              </Text>
-              . Your subscription will auto-renew unless you cancel your subscription at least 24
-              hours before the current term expires.
-            </Text>
+            </LinearGradient> */}
+
+            <SubscriptionAgreementText />
           </ScrollView>
           {!showUpdateModal() && (
             <UpdateProfileField

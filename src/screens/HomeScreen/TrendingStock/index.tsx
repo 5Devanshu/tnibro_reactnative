@@ -106,7 +106,7 @@ const TrendingStock: React.FC<MyComponentProps> = props => {
     <View style={styles.container}>
       <View style={styles.inrows}>
         <Text style={styles.headerText} allowFontScaling={false}>
-          Top Trending Stock
+          Trending Stock
         </Text>
         <TouchableOpacity onPress={handlePress}>
           <Text style={styles.txtSeeall} allowFontScaling={false}>

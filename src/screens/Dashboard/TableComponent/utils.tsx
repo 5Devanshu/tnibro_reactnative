@@ -362,7 +362,7 @@ export const Suggestiondata = [
     Green Signal Date – This is the date when we provide you the green signal price. 
     High After Green Signal – This is a high price made after our green signal price is given.
     Maximum Profit – This is calculated based on the difference between Green Signal Price and High Price.
-    \nBefore you take entry please do your own research and take advice from your financial advisor.`,
+    \nBefore you take entry please do your own research and take advice from your financial advisor. (For Research & educational Purpose only).`,
     link: 'Click here for video tutoria',
     //all
   },

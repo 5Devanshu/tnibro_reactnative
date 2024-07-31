@@ -103,7 +103,7 @@ const styles = StyleSheet.create({
   },
   cardContainer: {
     backgroundColor: '#fff',
-    marginHorizontal: scaleWidth(20),
+    marginHorizontal: scaleWidth(8),
     borderRadius: scaleWidth(16),
     overflow: 'hidden',
     shadowColor: '#000',

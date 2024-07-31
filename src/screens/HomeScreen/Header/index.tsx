@@ -1,7 +1,14 @@
 import React, {memo} from 'react';
 import {View, Text, TouchableOpacity, Image, StyleSheet} from 'react-native';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
-import {COLORS, ROUTE_NAME, normalizeFont, scaleHeight, scaleWidth} from '../../../Constants/enums';
+import {
+  COLORS,
+  ROUTE_NAME,
+  normalizeFont,
+  scaleHeight,
+  scaleWidth,
+  CONSTANT_TEXT,
+} from '../../../Constants/enums';
 import {navigation} from '../../../Navigation/NavigationService';
 
 const SearchHeader = () => {
@@ -14,7 +21,7 @@ const SearchHeader = () => {
         <TouchableOpacity style={styles.inRow} activeOpacity={1} onPress={onPress}>
           <Image style={styles.imageStyle} source={IMAGES.BOTTOM_TAB_ICON.HomeSearch} />
           <Text style={styles.searchText} allowFontScaling={false}>
-            {'Search any stock, (E.g: AXIS BANK)...'}
+            {CONSTANT_TEXT.SEARCH_ANY_STOCKS}
           </Text>
         </TouchableOpacity>
       </View>

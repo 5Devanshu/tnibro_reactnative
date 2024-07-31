@@ -109,7 +109,7 @@ const UserPlanDetailScreen: FC<UserPlanDetailScreenProps> = () => {
             )}
             <View style={[styleBase.inrowspaceBetween, {width: '100%'}]}>
               <Text allowFontScaling={false} style={styles.Header_Text}>
-                Your plan/alert
+                My Current Plan Details
               </Text>
               <TouchableOpacity
                 onPress={() => {

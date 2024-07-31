@@ -17,10 +17,14 @@ import HelpScreen from '../screens/HelpScreen';
 import BottomTabNavigator from './BottomTabNavigator';
 import RefundScreen from '../screens/RefundScreen';
 import SupportScreen from '../screens/SupportScreen';
+import {useSelector} from 'react-redux';
 
 const Drawer = createDrawerNavigator();
 
 const DrawerNavigation = () => {
+  const isRefunButton = useSelector((state: any) => state.HomeScreenSlice?.isRefunButton);
+  const isSupportButton = useSelector((state: any) => state.HomeScreenSlice?.isSupportButton);
+
   return (
     <Drawer.Navigator
       initialRouteName="BottomTabNavigator"
@@ -71,30 +75,35 @@ const DrawerNavigation = () => {
           ),
         }}
       />
-      <Drawer.Screen
-        name="Refund"
-        component={RefundScreen}
-        options={{
-          drawerLabel: 'Refund',
-          title: 'Refund',
-          headerShadowVisible: false,
-          drawerIcon: () => (
-            <Image source={IMAGES.DRAWER_TAB_ICON.HELP_ICON} style={{height: 30, width: 30}} />
-          ),
-        }}
-      />
-       <Drawer.Screen
-        name="Support"
-        component={SupportScreen}
-        options={{
-          drawerLabel: 'Support',
-          title: 'Support',
-          headerShadowVisible: false,
-          drawerIcon: () => (
-            <Image source={IMAGES.DRAWER_TAB_ICON.HELP_ICON} style={{height: 30, width: 30}} />
-          ),
-        }}
-      />
+      {isRefunButton && (
+        <Drawer.Screen
+          name="Refund"
+          component={RefundScreen}
+          options={{
+            drawerLabel: 'Refund',
+            title: 'Refund',
+            headerShadowVisible: false,
+            drawerIcon: () => (
+              <Image source={IMAGES.DRAWER_TAB_ICON.HELP_ICON} style={{height: 30, width: 30}} />
+            ),
+          }}
+        />
+      )}
+
+      {isSupportButton && (
+        <Drawer.Screen
+          name="Support"
+          component={SupportScreen}
+          options={{
+            drawerLabel: 'Support',
+            title: 'Support',
+            headerShadowVisible: false,
+            drawerIcon: () => (
+              <Image source={IMAGES.DRAWER_TAB_ICON.HELP_ICON} style={{height: 30, width: 30}} />
+            ),
+          }}
+        />
+      )}
       {/* <Drawer.Screen name="Stocks" component={StockView} />
       <Drawer.Screen name="Settings" component={Settings} />
       <Drawer.Screen name="Profile" component={Profile} />*/}

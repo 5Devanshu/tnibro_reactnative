@@ -1,5 +1,13 @@
 import React from 'react';
-import {StyleSheet, Text, TouchableOpacity, ViewStyle} from 'react-native';
+import {
+  ActivityIndicator,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+  ViewStyle,
+  TextStyle,
+} from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import {dynamicSize, normalizeFont, scaleHeight, scaleWidth} from '../../Constants/enums';
 import FONTS from '../../Constants/enums/Fonts';
@@ -9,7 +17,8 @@ interface CommonButtonProps {
   text: string;
   gradientColors?: string[];
   style?: ViewStyle;
-  textStyle?: ViewStyle;
+  textStyle?: TextStyle;
+  isLoading?: boolean;
 }
 
 const GradientButton: React.FC<CommonButtonProps> = ({
@@ -18,13 +27,20 @@ const GradientButton: React.FC<CommonButtonProps> = ({
   gradientColors = ['#4BD874', '#2E8447'],
   style,
   textStyle,
+  isLoading,
 }) => {
   return (
     <LinearGradient colors={gradientColors} style={[styles.gradientView]}>
-      <TouchableOpacity style={[styles.button, style]} onPress={onPress}>
-        <Text style={[styles.buttonText, textStyle]} allowFontScaling={false}>
-          {text}
-        </Text>
+      <TouchableOpacity onPress={onPress}>
+        <View style={[styles.button, style]}>
+          {isLoading ? (
+            <ActivityIndicator size="small" color="#fff" />
+          ) : (
+            <Text style={[styles.buttonText, textStyle]} allowFontScaling={false}>
+              {text}
+            </Text>
+          )}
+        </View>
       </TouchableOpacity>
     </LinearGradient>
   );
@@ -33,7 +49,7 @@ const GradientButton: React.FC<CommonButtonProps> = ({
 const styles = StyleSheet.create({
   gradientView: {
     alignSelf: 'center',
-    borderRadius: scaleWidth(16),
+    borderRadius: scaleWidth(11),
     marginTop: scaleHeight(25),
   },
   button: {
@@ -44,8 +60,9 @@ const styles = StyleSheet.create({
   },
   buttonText: {
     color: '#fff',
+    fontWeight: '500',
     fontSize: normalizeFont(14),
-    fontFamily: FONTS.RobotoBold,
+    fontFamily: FONTS.RobotoMedium,
   },
 });
 

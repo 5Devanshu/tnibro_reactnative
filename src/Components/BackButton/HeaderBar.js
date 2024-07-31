@@ -1,10 +1,9 @@
 import React, {memo} from 'react';
-import {View, Image, TouchableOpacity, StyleSheet, Text, Alert} from 'react-native';
-import {useIsFocused, useRoute} from '@react-navigation/native';
-import {useDispatch, useSelector} from 'react-redux';
+import {View, Image, TouchableOpacity, StyleSheet, Text} from 'react-native';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import {
   COLORS,
+  CONSTANT_TEXT,
   ROUTE_NAME,
   dynamicSize,
   normalizeFont,
@@ -62,9 +61,6 @@ const styles = StyleSheet.create({
 });
 
 const HeaderBar = () => {
-  const dispatch = useDispatch();
-  const route = useRoute();
-  const isFocused = useIsFocused();
   const onPressAlert = () => {
     navigation(ROUTE_NAME.ALERT_SCREEN);
   };
@@ -77,7 +73,7 @@ const HeaderBar = () => {
         <TouchableOpacity style={styles.inRow} activeOpacity={1} onPress={onPress}>
           <Image style={styles.imageStyle} source={IMAGES.BOTTOM_TAB_ICON.HomeSearch} />
           <Text style={styles.searchText} allowFontScaling={false}>
-            {'Search any stock, (E.g:AXIS BANK)...'}
+            {CONSTANT_TEXT.SEARCH_ANY_STOCKS}
           </Text>
         </TouchableOpacity>
       </View>

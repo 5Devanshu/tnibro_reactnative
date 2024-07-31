@@ -12,14 +12,22 @@ import {Loader} from '../../../Components/Loader';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
 import {Table} from 'react-native-table-component';
 import {useIsFocused} from '@react-navigation/native';
+import TitleWithBackBtnHeader from '../../../Components/BackButton/TitleWithBackBtnHeader';
+import {goBack} from '../../../Navigation/NavigationService';
 
 const StocksPredictions: React.FC = ({route}) => {
   const {symbol_id, symbol} = route.params;
   const dispatch = useDispatch();
   const isFocused = useIsFocused(); // Get the focused state
 
+  const [bannerUrl, setBannerUrl] = useState(null);
+
   const SectorStockData = useSelector((state: any) => state.SectorStockSlice);
   const {getPredictStockFail, getPredictStockSuccess, isloading, noDataFound} = SectorStockData;
+  const HomeScreeneData = useSelector((state: any) => state.HomeScreenSlice);
+  const {isAdvertisementBannerSuccess} = HomeScreeneData;
+
+  const currentScreen = 'StocksPredictions'; // Get the current screen name
 
   const [tableData, setTableData] = useState([]);
   const rightRef = useRef<ScrollView>(null);
@@ -35,10 +43,17 @@ const StocksPredictions: React.FC = ({route}) => {
   };
   React.useEffect(() => {
     if (getPredictStockSuccess) {
-      setTableData(getPredictStockSuccess?.response);
+      setTableData(getPredictStockSuccess?.response?.data);
     }
   }, [getPredictStockSuccess]);
-
+  useEffect(() => {
+    const banner = isAdvertisementBannerSuccess?.response?.data.find(
+      b => b.screen_name === currentScreen,
+    );
+    if (banner) {
+      setBannerUrl(banner.screen_url);
+    }
+  }, [isAdvertisementBannerSuccess]);
   const tableDataSample = {
     tableHead: [
       {label: `Sno`, col: ''},
@@ -52,7 +67,7 @@ const StocksPredictions: React.FC = ({route}) => {
   const [data, setData] = React.useState(tableDataSample);
 
   let filteredTableFeed;
-  filteredTableFeed = getPredictStockSuccess && getPredictStockSuccess?.response;
+  filteredTableFeed = getPredictStockSuccess && getPredictStockSuccess?.response?.data;
   useEffect(() => {}, [getPredictStockSuccess]);
   const tableHeaders = ['Sno', 'recommendation_date', 'max_high', 'min_low', 'profit/loss'];
 
@@ -152,15 +167,41 @@ const StocksPredictions: React.FC = ({route}) => {
 
   return (
     <MainContainer>
-      <BackWithCenterIcons />
+      {/* <BackWithCenterIcons /> */}
+      <TitleWithBackBtnHeader centerTitle="Recent Performance" onPressBackArrow={() => goBack()} />
       <View style={styles.backcontainer}>
-        <Text style={styles.textRecent} allowFontScaling={false}>
-          Recent Performance
-        </Text>
-        <Text style={styles.description} allowFontScaling={false}>
-          Green Signal on {symbol}
-        </Text>
+        <View style={{flex: 1}}>
+          {/* <Text style={styles.textRecent} allowFontScaling={false}></Text> */}
+          <Text style={styles.description} allowFontScaling={false}>
+            Green Signal on <Text style={styles.textRecent}>{symbol}</Text>
+          </Text>
+        </View>
+        <View
+          style={{
+            borderWidth: 1,
+            backgroundColor: '#fff',
+            borderColor: '#8D8D8D',
+            borderRadius: 5,
+            padding: 5,
+          }}>
+          <Text style={styles.totalproft} allowFontScaling={false}>
+            Total Profit ={' '}
+            <Text style={{color: '#3FA468'}}>{getPredictStockSuccess?.response?.profit}%</Text>
+          </Text>
+          <Text style={styles.totalproft} allowFontScaling={false}>
+            Total Loss ={' '}
+            <Text style={{color: '#F44336'}}>{getPredictStockSuccess?.response?.loss}%</Text>
+          </Text>
+          <Text style={styles.totalproft}>Based on Below Table</Text>
+        </View>
       </View>
+      {bannerUrl && (
+        <Image
+          source={{uri: bannerUrl}}
+          style={{height: 95, width: '100%', marginTop: 8}}
+          resizeMode="cover"
+        />
+      )}
       {/* Right Column */}
       {isloading ? (
         <Loader />
@@ -174,10 +215,19 @@ const StocksPredictions: React.FC = ({route}) => {
       ) : (
         <View style={styles.tableContainer}>
           <View style={styles.container3}>
-            <ScrollView horizontal={true} bounces={false}>
+            <ScrollView
+              horizontal={true}
+              bounces={false}
+              showsHorizontalScrollIndicator={false}
+              // showsVerticalScrollIndicator={false}
+            >
               <View>
                 {/* Right Column Tabs -> sell/buy */}
-                <ScrollView horizontal style={{}}>
+                <ScrollView
+                  horizontal
+                  style={{}}
+                  showsHorizontalScrollIndicator={false}
+                  showsVerticalScrollIndicator={false}>
                   {data.tableHead.map((item, index) => (
                     <TouchableWithoutFeedback key={index}>
                       <View style={[styles.head, {width: data.widthArr[index]}]}>
@@ -192,7 +242,8 @@ const StocksPredictions: React.FC = ({route}) => {
                   ref={rightRef}
                   scrollEventThrottle={16}
                   bounces={false}
-                  showsHorizontalScrollIndicator={false}>
+                  showsHorizontalScrollIndicator={false}
+                  showsVerticalScrollIndicator={false}>
                   <Table>
                     {filteredTableFeed &&
                       filteredTableFeed.map((rowData: any, index: number) => (

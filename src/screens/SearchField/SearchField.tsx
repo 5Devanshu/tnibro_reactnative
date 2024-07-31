@@ -19,9 +19,9 @@ import {setSearchText, getSearch, postSearchDetail} from '../../apis/Onboarding/
 import moment from 'moment';
 import styles from './style';
 import StockSearchListTile from '../../Components/Tiles/StockSearchListTile';
-import {navigation,goBack} from '../../Navigation/NavigationService';
+import {navigation, goBack} from '../../Navigation/NavigationService';
 
-interface SearchScreenProps { 
+interface SearchScreenProps {
   // navigation: any;
 }
 
@@ -80,7 +80,7 @@ const SearchScreen: React.FC<SearchScreenProps> = () => {
             // onChangeText={text => dispatch(setSearchText(text.toUpperCase()))}
             onChangeText={text => setSearchQuery(text)}
             value={searchText}
-            placeholder="Search any stock(E.g:AXIS BANK)"
+            placeholder={CONSTANT_TEXT.SEARCH_ANY_STOCKS}
             placeholderTextColor="gray"
             keyboardType="default"
             autoCorrect={false}

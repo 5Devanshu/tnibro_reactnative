@@ -72,6 +72,11 @@ const News_ipoSlice = createSlice({
       state.iscreateTicketSuccess = '';
       state.iscreateTicketFail = action?.payload?.data;
     },
+    resetCreatTicket(state) {
+      state.isLoads = false;
+      state.iscreateTicketSuccess = '';
+      state.iscreateTicketFail = '';
+    },
     ///
     getTicketComment(state) {
       state.isLoadingcomment = true;
@@ -117,6 +122,7 @@ export const {
   createNewTicket,
   createNewTicketSuccess,
   createNewTicketFail,
+  resetCreatTicket,
   getTicketComment,
   getTicketCommentSuccess,
   getTicketCommentFail,

@@ -19,6 +19,7 @@ import {
   scaleHeight,
   scaleWidth,
   styleBase,
+  TAB_BAR_NAME,
 } from '../../../Constants/enums';
 import {useDispatch, useSelector} from 'react-redux';
 import {useIsFocused} from '@react-navigation/native';
@@ -26,6 +27,7 @@ import FONTS from '../../../Constants/enums/Fonts';
 import {premiumStockAlert, StockAlertToggle} from '../../../apis/Onboarding/totalAlertSlice';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
 import {navigation} from '../../../Navigation/NavigationService';
+import GradientButton from '../../../Components/Button/GradientButton';
 
 const StarStocksAlertScreen: React.FC = () => {
   const dispatch = useDispatch();
@@ -114,21 +116,7 @@ const StarStocksAlertScreen: React.FC = () => {
   }, []);
   const Header = useMemo(() => {
     return (
-      <View style={[styleBase.inrowspaceBetween, {marginTop: 20}]}>
-        <View>
-          <Text style={styles.headerText} allowFontScaling={false}>
-            Alerts On-Off
-          </Text>
-          <Switch
-            style={styles.switch}
-            // style={{transform: [{scaleX: 0.8}, {scaleY: 0.8}]}}
-            thumbColor={autoClose ? COLORS.white : COLORS.white}
-            trackColor={{true: COLORS.PrimaryGreen, false: '#bbbbbb'}}
-            ios_backgroundColor={COLORS.white}
-            onValueChange={set => setAutoCloseEnable(set)}
-            value={autoClose}
-          />
-        </View>
+      <View style={[styleBase.inrowspaceBetween, {marginTop: scaleHeight(20)}]}>
         <TouchableOpacity onPress={() => navigation(ROUTE_NAME.STAR_ALERT_TRIGGER_SCREEN)}>
           <View style={styles.triggeredStocksButton}>
             <Text style={styles.triggeredStocksText} allowFontScaling={false}>
@@ -136,6 +124,19 @@ const StarStocksAlertScreen: React.FC = () => {
             </Text>
           </View>
         </TouchableOpacity>
+        <View style={{}}>
+          <Text style={styles.headerText} allowFontScaling={false}>
+            Alerts On-Off
+          </Text>
+          <Switch
+            style={styles.switch}
+            thumbColor={autoClose ? COLORS.white : COLORS.white}
+            trackColor={{true: COLORS.PrimaryGreen, false: '#bbbbbb'}}
+            ios_backgroundColor={COLORS.white}
+            onValueChange={set => setAutoCloseEnable(set)}
+            value={autoClose}
+          />
+        </View>
       </View>
     );
   }, [autoClose, setAutoCloseEnable]);
@@ -178,6 +179,14 @@ const StarStocksAlertScreen: React.FC = () => {
               <Text style={styles.emptyDescription} allowFontScaling={false}>
                 {ERROR_MESSAGES.TO_ACCESS_THIS_FETURE}
               </Text>
+              {isStartAlertFail?.response === 'You are not Premium User' && (
+                <GradientButton
+                  text={`Go To Subscription`}
+                  onPress={() => {
+                    navigation(TAB_BAR_NAME.SUBSCRIPTION);
+                  }}
+                />
+              )}
             </View>
           ) : (
             <View style={{flex: 1}}>
@@ -201,6 +210,7 @@ const styles = StyleSheet.create({
     transform:
       Platform.OS === 'ios' ? [{scaleX: 0.7}, {scaleY: 0.7}] : [{scaleX: 1.5}, {scaleY: 1.5}],
     marginRight: scaleWidth(20),
+    alignSelf: 'center',
   },
   container: {
     backgroundColor: '#F8FFEF',
@@ -213,7 +223,6 @@ const styles = StyleSheet.create({
   symbolText: {
     fontSize: 18,
     fontFamily: FONTS.RobotoBold,
-    // marginBottom: 2,
     color: '#181818',
     marginLeft: 10,
   },
@@ -231,11 +240,12 @@ const styles = StyleSheet.create({
   headerText: {
     color: '#303030',
     fontSize: normalizeFont(15),
-    fontFamily: FONTS.RobotoRegular,
+    fontFamily: FONTS.RobotoLight,
   },
   triggeredStocksButton: {
     backgroundColor: '#197C5D',
     padding: 10,
+    borderRadius: 4,
   },
   triggeredStocksText: {
     fontSize: normalizeFont(12),

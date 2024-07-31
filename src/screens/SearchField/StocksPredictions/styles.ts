@@ -3,21 +3,25 @@ import {COLORS, normalizeFont, scaleHeight, scaleWidth} from '../../../Constants
 
 const styles = StyleSheet.create({
   backcontainer: {
-    justifyContent: 'center',
+    justifyContent: 'space-between',
     marginTop: Platform.OS === 'ios' ? scaleHeight(10) : scaleHeight(10),
-    marginHorizontal: scaleWidth(30),
+    marginHorizontal: scaleWidth(25),
+    flexDirection: 'row',
   },
   textRecent: {
     color: COLORS.Black,
-    fontSize: normalizeFont(20),
+    fontSize: normalizeFont(16),
     fontWeight: '600',
   },
   description: {
     color: '#5D6166',
-    fontSize: normalizeFont(15),
+    fontSize: normalizeFont(12),
     fontWeight: '600',
-    letterSpacing: 1,
     marginTop: scaleHeight(5),
+  },
+  totalproft: {
+    color: '#444',
+    fontSize: normalizeFont(11),
   },
   tableContainer: {
     flexDirection: 'row',

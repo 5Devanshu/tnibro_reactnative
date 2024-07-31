@@ -18,16 +18,15 @@ const FloatingButton: React.FC<FloatingButtonProps> = ({onPress, isChecked}) => 
             How Can I Help You?
           </Text>
           <Text style={styles.description} allowFontScaling={false}>
-            Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum
-            has been the industry's standard dummy text ever since the 1500s, when an unknown
-            printer took a galley of type and scrambled
+            You can raise a ticket if you have any queries or issues with the app. Our dedicated
+            agent will respond within 24 to 48 working hours.
           </Text>
         </View>
       )}
       <LinearGradient colors={['#4BD874', '#2E8447']} style={styles.gradientView}>
         <TouchableOpacity style={[styles.button]} onPress={onPress}>
           <Text style={styles.buttontxt} allowFontScaling={false}>
-            + ANY PROBLEM
+            RAISE A TICKET
           </Text>
         </TouchableOpacity>
       </LinearGradient>

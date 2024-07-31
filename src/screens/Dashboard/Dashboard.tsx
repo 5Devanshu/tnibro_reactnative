@@ -46,6 +46,7 @@ import {StoreDataLocally, getDataFomLocalStore} from '../../Helper/DataStorage';
 import MainContainer from '../../Components/MainContainer';
 import {active_topup, getSubscriptionPlan} from '../../apis/Onboarding/PaymentApi/CreateSubscSlice';
 import HeaderBar from '../../Components/BackButton/HeaderBar';
+import {advertisement_Banner} from '../../apis/Onboarding/HomeScreenApi/HomeScreenSlice';
 
 interface SelectedDataProps {
   segment?: string;
@@ -68,6 +69,11 @@ const Dashboard: React.FC<any> = (props: any) => {
   const watchListData = useSelector((state: any) => state.totalWatchlist);
   const paymentData = useSelector((state: any) => state.CreateSubscSlice);
   const {isSubscribed} = paymentData;
+  const HomeScreeneData = useSelector((state: any) => state.HomeScreenSlice);
+  const {isAdvertisementBannerSuccess} = HomeScreeneData;
+  const currentScreen = 'Dashboard'; // Get the current screen name
+
+  const [bannerUrl, setBannerUrl] = useState(null);
 
   const isFocused = useIsFocused();
   // const navigation = useNavigation();
@@ -132,6 +138,16 @@ const Dashboard: React.FC<any> = (props: any) => {
     }
   }, [isTinymceSuccess]);
 
+  useEffect(() => {
+    // Filter the banner based on the current screen name
+    const banner = isAdvertisementBannerSuccess?.response?.data.find(
+      b => b.screen_name === currentScreen,
+    );
+    if (banner) {
+      setBannerUrl(banner.screen_url);
+    }
+  }, [isAdvertisementBannerSuccess]);
+
   const userGuidCloseModal = () => {
     setModalVisible(false);
     setIsClick(false);
@@ -141,6 +157,7 @@ const Dashboard: React.FC<any> = (props: any) => {
     // {}
     // {text: 'Options', onPress: handleButton3Press}, //
   ];
+
   const getDeviceInfo = async () => {
     const UniqueId = await DeviceInfo.getUniqueId();
     const deviceName = await DeviceInfo.getDeviceName();
@@ -172,7 +189,7 @@ const Dashboard: React.FC<any> = (props: any) => {
       }
     };
     checkSubscriptionStatus();
-}, []);
+  }, []);
 
   const storeClickData = async () => {
     // Function to store the clicked data in AsyncStorage
@@ -357,28 +374,6 @@ const Dashboard: React.FC<any> = (props: any) => {
       // dispatch(getAlert({userid: userid})); //comment this
     }
   };
-
-  // useEffect(() => {
-  //   const backAction = () => {
-  //     if (navigation.isFocused()) {
-  //       Alert.alert('', CONSTANT_TEXT.ARE_YOUSURE_GO_BACK, [
-  //         {
-  //           text: CONSTANT_TEXT.CANCEL,
-  //           onPress: () => null,
-  //           style: 'cancel',
-  //         },
-  //         {
-  //           text: 'YES',
-  //           onPress: () => BackHandler.exitApp(),
-  //         },
-  //       ]);
-  //       return true;
-  //     }
-  //     return false;
-  //   };
-  //   const backHandler = BackHandler.addEventListener('hardwareBackPress', backAction);
-  //   return () => backHandler.remove();
-  // }, [navigation]);
 
   let userid, oneSignal_userId;
   useEffect(() => {
@@ -595,7 +590,15 @@ const Dashboard: React.FC<any> = (props: any) => {
             isrefreshTime={isrefreshTime?.refreshtime}
           />
         </View>
+        {bannerUrl && (
+          <Image
+            source={{uri: bannerUrl}}
+            style={{height: 95, width: '100%', marginTop: 8}}
+            resizeMode="cover"
+          />
+        )}
         {istickerSuccess[0] && <AnnouncementBanner istickerSuccess={istickerSuccess} />}
+
         <View
           style={[
             styles.tableBox,

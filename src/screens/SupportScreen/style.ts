@@ -7,7 +7,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#B6B6B6',
     marginBottom: scaleHeight(10),
-    padding: dynamicSize(28),
+    padding: dynamicSize(20),
   },
   TxtTitle: {
     color: '#2C362C',

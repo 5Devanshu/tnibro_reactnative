@@ -30,7 +30,7 @@ const styles = StyleSheet.create({
   },
   cardContainer: {
     backgroundColor: COLORS.PrimaryWhite,
-    marginHorizontal: scaleWidth(20),
+    marginHorizontal: scaleWidth(8),
     paddingVertical: scaleHeight(12),
     paddingHorizontal: scaleWidth(12),
     borderWidth: 1,

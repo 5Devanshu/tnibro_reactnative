@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from 'react';
-import {View, Text, ScrollView, BackHandler, Alert, Linking, Platform} from 'react-native';
+import {View, Text, ScrollView, BackHandler, Alert, Linking, Platform, Image} from 'react-native';
 import MainContainer from '../../Components/MainContainer';
 import Header from './Header';
 import LocationBar from '../../Components/BackButton/LocationBar';
@@ -16,6 +16,7 @@ import {useDispatch, useSelector} from 'react-redux';
 import {useIsFocused, useNavigation} from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
+  advertisement_Banner,
   getHomeScreen,
   home_stock_screen,
 } from '../../apis/Onboarding/HomeScreenApi/HomeScreenSlice';
@@ -30,7 +31,13 @@ const HomeScreen: React.FC = () => {
   const navigation = useNavigation();
 
   const HomeScreeneData = useSelector((state: any) => state.HomeScreenSlice);
-  const {isLoading, ishomeScreemSuccess, ishomeScreenError, ishome_stockSuccess} = HomeScreeneData;
+  const {
+    isLoading,
+    ishomeScreemSuccess,
+    ishomeScreenError,
+    ishome_stockSuccess,
+    isAdvertisementBannerSuccess,
+  } = HomeScreeneData;
   const [newsData, setNewsData] = useState([]);
   const [topGainers, setTopGainers] = useState([]);
   const [topLooser, setTopLooser] = useState([]);
@@ -45,6 +52,7 @@ const HomeScreen: React.FC = () => {
     if (userid) {
       dispatch(getHomeScreen({userid: userid}));
       dispatch(home_stock_screen({userid: userid}));
+      dispatch(advertisement_Banner());
     }
   };
   React.useEffect(() => {
@@ -160,10 +168,10 @@ const HomeScreen: React.FC = () => {
         <ScrollView showsVerticalScrollIndicator={false}>
           {bannerData?.[0] && <BannerCarousel bannerData={bannerData} />}
           {/* <IndicesList indicesData={IndicesData} /> */}
+          <CategoryList />
           {tinymcedata?.[0]?.symbol && (
             <TinymceDataComp text_content={tinymcedata && tinymcedata?.[0]?.symbol} />
           )}
-          <CategoryList />
           {topTrending?.[0] && <TrendingStock topTrending={topTrending} />}
           {topGainers?.[0] && <GainerListCard ishowGainer={'gain'} topperData={topGainers} />}
           {topLooser?.[0] && <GainerListCard ishowGainer={'loss'} topperData={topLooser} />}

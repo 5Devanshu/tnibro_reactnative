@@ -9,9 +9,9 @@ import {useDispatch, useSelector} from 'react-redux';
 import SectorStockHeader from '../../../Components/Headers/SectorStockHeaders';
 import SectorStockList from '../../../Components/FlatList/SectorStockList';
 import {getSectorStock} from '../../../apis/Onboarding/SectorStock/SectorStockSlice';
-import {postSearchDetail} from '../../../apis/Onboarding/SearchSlice';
+import {goBack, navigation} from '../../../Navigation/NavigationService';
 
-const SectorStocksScreen: React.FC = ({navigation, route}) => {
+const SectorStocksScreen: React.FC = ({route}) => {
   const {Sector} = route.params;
   const dispatch = useDispatch();
   const isFocused = useIsFocused();
@@ -41,13 +41,10 @@ const SectorStocksScreen: React.FC = ({navigation, route}) => {
   }, [isSectorStockSuccess]);
 
   const onPressBack = () => {
-    navigation.goBack();
+    goBack();
   };
   const onSelectStock = item => {
-    dispatch(
-      postSearchDetail({symbol: item?.name, segment: item?.segment, timeframe: formattedDate}),
-    );
-    navigation.navigate('SearchDetailScreen', {
+    navigation('SearchDetailScreen', {
       symbol: item?.name,
       segment: item?.segment,
     });

@@ -26,6 +26,8 @@ const StocksPredictions: React.FC = ({route}) => {
   const {getPredictStockFail, getPredictStockSuccess, isloading, noDataFound} = SectorStockData;
   const HomeScreeneData = useSelector((state: any) => state.HomeScreenSlice);
   const {isAdvertisementBannerSuccess} = HomeScreeneData;
+  const paymentData = useSelector((state: any) => state.CreateSubscSlice);
+  const {isPremiumUser} = paymentData;
 
   const currentScreen = 'StocksPredictions'; // Get the current screen name
 
@@ -195,13 +197,15 @@ const StocksPredictions: React.FC = ({route}) => {
           <Text style={styles.totalproft}>Based on Below Table</Text>
         </View>
       </View>
-      {bannerUrl && (
-        <Image
-          source={{uri: bannerUrl}}
-          style={{height: 95, width: '100%', marginTop: 8}}
-          resizeMode="cover"
-        />
-      )}
+      {isPremiumUser
+        ? null
+        : bannerUrl && (
+            <Image
+              source={{uri: bannerUrl}}
+              style={{height: 95, width: '100%', marginTop: 8}}
+              resizeMode="cover"
+            />
+          )}
       {/* Right Column */}
       {isloading ? (
         <Loader />

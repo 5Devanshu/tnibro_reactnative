@@ -8,6 +8,7 @@ const initialState = {
   isSubscPlanSuccess: '',
   isSubscPlanFail: '',
   isSubscribed: false, // New state to track subscription status
+  isPremiumUser: false,
   isLoadingPaymentOrder: false,
   ispaymentOrderSuccess: '',
   ispaymentOrderFail: '',
@@ -103,12 +104,14 @@ const CreateSubscSlice = createSlice({
       state.isSubscPlanSuccess = action?.payload;
       state.isSubscPlanFail = '';
       state.isSubscribed = action?.payload?.response?.active || action?.payload?.response?.isTrial; // Set subscription status to false on failure
+      state.isPremiumUser = action?.payload?.response?.active; // Set subscription status to false on failure
     },
     getSubscriptionPlanFailure(state, action) {
       state.isLoadingPlan = false;
       state.isSubscPlanSuccess = '';
       state.isSubscPlanFail = action?.payload?.data;
       state.isSubscribed = false; // Set subscription status to false on failure
+      state.isPremiumUser = false;
     },
     resetSubscriptionStatus(state) {
       state.isSubscribed = false; // Add a way to reset the subscription status if needed
@@ -377,7 +380,7 @@ const CreateSubscSlice = createSlice({
       state.isinvoiceSuccess = '';
       state.isinvoiceFail = action?.payload?.data;
     },
-    /// get refund Detail 
+    /// get refund Detail
     refundMoneyBack(state) {
       state.refundMoneyloading = true;
       state.refundMoneySuccess = '';

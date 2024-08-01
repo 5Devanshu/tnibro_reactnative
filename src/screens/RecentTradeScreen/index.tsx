@@ -231,22 +231,28 @@ const RecentTradeScreen: React.FC = ({route}) => {
               </View>
             </View>
 
-            {/* statue */}
+            {/* Pointss */}
             <View style={styles.Datecontainer}>
               <View style={styles.flexDirJustCon}>
-                <Image source={IMAGES.ProfitIcon} style={styles.Profit_LossIcon} />
-                <Text style={styles.Datetext} allowFontScaling={false}>
-                  Status{' '}
-                  <Text
-                    style={{
+                <Image
+                  source={
+                    tradeData?.[0]?.current_trade?.points > 0 ? IMAGES.ProfitIcon : IMAGES.LossIcon
+                  }
+                  style={styles.Profit_LossIcon}
+                />
+                <Text
+                  allowFontScaling={false}
+                  style={[
+                    styles.Datetext,
+                    {
                       color:
                         tradeData?.[0]?.current_trade?.points > 0
                           ? COLORS.Binance_green
                           : COLORS.Binance_red,
                       fontWeight: '700',
-                    }}>
-                    {tradeData?.[0]?.current_trade?.points > 0 ? 'Profit' : 'Loss'}
-                  </Text>
+                    },
+                  ]}>
+                  Points
                 </Text>
               </View>
               <Text
@@ -261,6 +267,50 @@ const RecentTradeScreen: React.FC = ({route}) => {
                 ]}
                 allowFontScaling={false}>
                 {tradeData?.[0]?.current_trade?.points}
+              </Text>
+            </View>
+            {/* ////Profittt */}
+            <View style={styles.Datecontainer}>
+              <View style={styles.flexDirJustCon}>
+                <Image
+                  source={
+                    tradeData?.[0]?.current_trade?.points > 0 ? IMAGES.ProfitIcon : IMAGES.LossIcon
+                  }
+                  style={styles.Profit_LossIcon}
+                />
+                <Text
+                  style={[
+                    styles.Datetext,
+                    {
+                      color:
+                        tradeData?.[0]?.current_trade?.points > 0
+                          ? COLORS.Binance_green
+                          : COLORS.Binance_red,
+                      fontWeight: '700',
+                    },
+                  ]}
+                  allowFontScaling={false}>
+                  {tradeData?.[0]?.current_trade?.points > 0 ? 'Profit' : 'Loss'} in INR{' '}
+                </Text>
+              </View>
+              <Text
+                style={[
+                  styles.Pricetext,
+                  {
+                    color:
+                      tradeData?.[0]?.current_trade?.points > 0
+                        ? COLORS.Binance_green
+                        : COLORS.Binance_red,
+                  },
+                ]}
+                allowFontScaling={false}>
+                {tradeData?.[0]?.current_trade?.points > 0
+                  ? `₹${(tradeData?.[0]?.current_trade?.points * isTradeDataSuccess?.price).toFixed(
+                      2,
+                    )}`
+                  : `₹${(tradeData?.[0]?.current_trade?.points * isTradeDataSuccess?.price).toFixed(
+                      2,
+                    )}`}
               </Text>
             </View>
           </View>

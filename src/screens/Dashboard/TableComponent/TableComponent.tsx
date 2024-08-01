@@ -1471,38 +1471,21 @@ const TableComponent: React.FC<TableComponentProps> = ({
                           </View>
 
                           {!isSubscribed && (
-                            <View
-                              style={{
-                                position: 'absolute',
-                                width: '100%',
-                                height: '100%',
-                                justifyContent: 'center',
-                                alignItems: 'center',
-                                flex: 1,
-                                alignSelf: 'center',
+                            <TouchableOpacity
+                              activeOpacity={1}
+                              style={styles.hideContainer}
+                              onPress={() => {
+                                showSubscriptionAlert();
                               }}>
-                              <TouchableOpacity
-                                activeOpacity={1}
-                                style={{
-                                  position: 'absolute',
-                                  width: '100%',
-                                  height: '100%',
-                                  justifyContent: 'center',
-                                  alignItems: 'center',
-                                  flex: 1,
-                                  alignSelf: 'center',
-                                }}
-                                onPress={() => {
-                                  showSubscriptionAlert();
-                                }}>
+                              <View style={styles.hideContainer}>
                                 <Image
                                   alt=""
                                   // resizeMode=""
                                   style={[styles.LockIcon]}
                                   source={IMAGES.SUBSCRIPTION_LOCK.LOCKICON_SQUARE}
                                 />
-                              </TouchableOpacity>
-                            </View>
+                              </View>
+                            </TouchableOpacity>
                           )}
                         </View>
                       ),

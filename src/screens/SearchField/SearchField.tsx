@@ -15,7 +15,7 @@ import IMAGES from '../../Constants/enums/ImagesEnum';
 import {normalizeFont} from '../../Constants/enums/Dimensions';
 import {CONSTANT_TEXT} from '../../Constants/enums/constantText';
 import {useDispatch, useSelector} from 'react-redux';
-import {setSearchText, getSearch, postSearchDetail} from '../../apis/Onboarding/SearchSlice';
+import {setSearchText, getSearch} from '../../apis/Onboarding/SearchSlice';
 import moment from 'moment';
 import styles from './style';
 import StockSearchListTile from '../../Components/Tiles/StockSearchListTile';

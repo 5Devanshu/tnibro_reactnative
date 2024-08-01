@@ -62,7 +62,7 @@ interface ItemType {
 const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
   const dispatch = useDispatch();
   const isFocused = useIsFocused();
-  let razorpayKeyId = RAZORPAY_KEY_ID;
+  let razorpayKeyId = RAZORPAY_KEY_SECRET;
   const currency = 'INR';
 
   const paymentData = useSelector((state: any) => state.CreateSubscSlice);

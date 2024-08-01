@@ -22,11 +22,11 @@ import {
   symboleAddedWatchList,
   deleteSymbol,
 } from '../../../apis/Onboarding/watchlistSlice';
-import {postSearchDetail} from '../../../apis/Onboarding/SearchSlice';
 import {CONSTANT_TEXT} from '../../../Constants/enums';
+import { navigation } from '../../../Navigation/NavigationService';
 
 const ModalComponent = (props: any) => {
-  const {visible, onClose, navigation, watchlistid} = props;
+  const {visible, onClose, watchlistid} = props;
   const dispatch = useDispatch();
   const watchListData = useSelector((state: any) => state.totalWatchlist);
   const {isSymbolListSuccess, isSymbolSuccess, isWatchlistTableSuccess, isdeleteSymbolSuccess} =
@@ -163,7 +163,10 @@ const ModalComponent = (props: any) => {
         <TouchableOpacity
           style={styles.itemContainer}
           onPress={() => {
-            dispatch(postSearchDetail({symbol: item?.name, segment: item?.segment}));
+            navigation('SearchDetailScreen', {
+              symbol: item?.name,
+              segment: item?.segment,
+            });
             onClose();
           }}>
           <Text allowFontScaling={false} style={styles.itemName}>

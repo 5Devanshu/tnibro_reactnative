@@ -10,7 +10,6 @@ import MainContainer from '../../Components/MainContainer';
 import NewListingHeader from '../../Components/Headers/NewListingHeader';
 import NewListingList from '../../Components/FlatList/NewListingList';
 import {getNewListing} from '../../apis/Onboarding/NewListingApi/NewListingSlice';
-import {postSearchDetail} from '../../apis/Onboarding/SearchSlice';
 import UserGuideModal from '../../Components/Modal/UserGuideModal';
 import {getTinymce} from '../../apis/Onboarding/TinymceApi/TinymceSlice';
 import {Loader} from '../../Components/Loader';
@@ -81,13 +80,6 @@ const NewListingScreen: React.FC = ({navigation}) => {
   };
 
   const onSelectStock = item => {
-    dispatch(
-      postSearchDetail({
-        symbol: item?.symbol,
-        segment: item?.segment,
-        timeframe: formattedDate,
-      }),
-    );
     navigation.navigate('SearchDetailScreen', {
       symbol: item?.symbol,
       segment: item?.segment,

@@ -93,6 +93,8 @@ const styles = StyleSheet.create({
     color: '#07090B',
     fontSize: Platform.OS === 'ios' ? normalizeFont(14) : normalizeFont(16),
     fontWeight: '700',
+    flex: 1,
+    textAlign: 'right',
   },
   AlertContainer: {
     borderLeftWidth: 1,

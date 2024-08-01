@@ -16,7 +16,17 @@ const SubscriptionAgreementText = () => {
             uri: WebPagesUrl.TERMS_OF_USE,
           });
         }}>
-        Terms of Service, Refund Policy, Disclaimer
+        Terms of Service,{' '}
+        <Text
+          style={styles.boldText}
+          onPress={() => {
+            navigation(ROUTE_NAME.WEB_VIEW_PAGE, {
+              uri: WebPagesUrl.REFUND_POLICY,
+            });
+          }}>
+          {' '}
+          Refund Policy, Disclaimer
+        </Text>
       </Text>
       and{' '}
       <Text

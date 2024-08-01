@@ -8,7 +8,8 @@ import IMAGES from '../Constants/enums/ImagesEnum';
 import OneSignal from 'react-native-onesignal';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import MainComponent from '../Components/MainContainer';
-import { scaleWidth } from '../Constants/enums/Dimensions';
+import {scaleWidth} from '../Constants/enums/Dimensions';
+import OneSignalConfig from '../Services/PushNotification';
 
 export default function SelectCountry({navigation}) {
   const [selectedCountry, setSelectedCountry] = useState(null);
@@ -56,6 +57,7 @@ export default function SelectCountry({navigation}) {
 
   return (
     <MainComponent bgColor="#fff">
+      <OneSignalConfig />
       <View style={{flex: 1, paddingHorizontal: scaleWidth(20), backgroundColor: '#fff'}}>
         <ImageBackground
           source={IMAGES.Splash_Back}

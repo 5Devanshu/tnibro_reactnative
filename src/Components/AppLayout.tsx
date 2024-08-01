@@ -18,7 +18,7 @@ import IMAGES from '../Constants/enums/ImagesEnum';
 import {COLORS} from '../Constants/enums/colorsEnum';
 import FONTS from '../Constants/enums/Fonts';
 import MainComponent from './MainContainer';
-import {scaleHeight, scaleWidth} from '../Constants/enums';
+import {CONSTANT_TEXT, scaleHeight, scaleWidth} from '../Constants/enums';
 
 var Sound = require('react-native-sound');
 interface Props {
@@ -117,14 +117,11 @@ const AppLayout: React.FC<Props> = ({
                   }}>
                   <Image source={IMAGES.Search_icon} style={{height: 14, width: 14}} />
                   <Text
-                    // allowFontScaling={false}
                     style={{
                       color: '#6D7985',
-                      // fontFamily: FONTS.RobotoRegular,
                       fontSize: 8,
-                      // lineHeight: 10,
                     }}>
-                    Search any stock(E.g: AXIS BANK)
+                    {CONSTANT_TEXT.SEARCH_ANY_STOCKS}
                   </Text>
                 </TouchableOpacity>
               </>

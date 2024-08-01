@@ -96,7 +96,7 @@ const WatchListTable: React.FC<WatchListProps> = ({navigation, route}) => {
           <SymbolPopup //modal open of add symbol
             visible={modalVisible}
             onClose={onCloseModal}
-            navigation={navigation}
+            // navigation={navigation}
             watchlistid={watchlist_id}
           />
         </View>

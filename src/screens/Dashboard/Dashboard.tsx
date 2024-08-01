@@ -68,7 +68,7 @@ const Dashboard: React.FC<any> = (props: any) => {
   const tickData = useSelector((state: any) => state.tickerSlice);
   const watchListData = useSelector((state: any) => state.totalWatchlist);
   const paymentData = useSelector((state: any) => state.CreateSubscSlice);
-  const {isSubscribed} = paymentData;
+  const {isSubscribed, isPremiumUser} = paymentData;
   const HomeScreeneData = useSelector((state: any) => state.HomeScreenSlice);
   const {isAdvertisementBannerSuccess} = HomeScreeneData;
   const currentScreen = 'Dashboard'; // Get the current screen name
@@ -590,13 +590,15 @@ const Dashboard: React.FC<any> = (props: any) => {
             isrefreshTime={isrefreshTime?.refreshtime}
           />
         </View>
-        {bannerUrl && (
-          <Image
-            source={{uri: bannerUrl}}
-            style={{height: 95, width: '100%', marginTop: 8}}
-            resizeMode="cover"
-          />
-        )}
+        {isPremiumUser
+          ? null
+          : bannerUrl && (
+              <Image
+                source={{uri: bannerUrl}}
+                style={{height: 95, width: '100%', marginTop: 8}}
+                resizeMode="cover"
+              />
+            )}
         {istickerSuccess[0] && <AnnouncementBanner istickerSuccess={istickerSuccess} />}
 
         <View

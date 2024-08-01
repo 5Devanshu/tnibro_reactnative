@@ -9,7 +9,7 @@ import {
   ScrollView,
 } from 'react-native';
 import MainContainer from '../../Components/MainContainer';
-import {ROUTE_NAME, scaleHeight, scaleWidth} from '../../Constants/enums';
+import {COLORS, ROUTE_NAME, scaleHeight, scaleWidth, styleBase} from '../../Constants/enums';
 import TitleWithBackBtnHeader from '../../Components/BackButton/TitleWithBackBtnHeader';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import styles from './styles';
@@ -32,7 +32,6 @@ const RefundScreen: FC<SubscriptionScreenProps> = ({navigation}) => {
   const {ishomeScreemSuccess} = HomeScreeneData;
 
   const isTRuee = ishomeScreemSuccess?.response?.[0]?.isRefund;
-  // const isTRuee = false;
 
   const dispatch = useDispatch();
   const isfocused = useIsFocused();
@@ -71,13 +70,13 @@ const RefundScreen: FC<SubscriptionScreenProps> = ({navigation}) => {
     .filter(option => option.checked === true)
     .map(option => option.code)
     .join(', ');
-
-  const isButtonDisable = options.every(option => !option.checked);
+    
+  // const isButtonDisable = options.every(option => !option.checked);
 
   const onPressRefund = async () => {
     const userid = await AsyncStorage.getItem('userId');
     let requestBody = {
-      feedback: Checked_data,
+      feedback: 'FB103',
       payment: refundData?.payment_id,
     };
     //
@@ -124,67 +123,76 @@ const RefundScreen: FC<SubscriptionScreenProps> = ({navigation}) => {
   };
   return (
     <MainContainer bgColor="#FFF">
-      <TitleWithBackBtnHeader centerTitle="Your Plan/Refund" onPressBackArrow={onPressBack} />
-      <View
-        style={{
-          flex: 1,
-        }}>
-        {isTRuee ? (
-          <View
-            style={{
-              flex: 1,
-              marginHorizontal: scaleWidth(25),
-            }}>
-            <Image source={IMAGES.REFUND_SCREEN.RefundLogo} style={styles.applogo} />
-            <Text style={[styles.txthead, {marginTop: scaleHeight(18)}]} allowFontScaling={false}>
-              Stockyaari Subscription
-            </Text>
-            <Text style={styles.txthead} allowFontScaling={false}>
-              for the Cost
-            </Text>
-            <Text style={styles.txtamount} allowFontScaling={false}>
-              ₹{refundData?.amount}/- Plan
-            </Text>
-            <Text style={styles.purchaseDate} allowFontScaling={false}>
-              Purchase on {formatDate(refundData?.purchase_date)}
-             </Text>
-            <Text style={styles.Refundvalid} allowFontScaling={false}>
-              Refund valid up to: {formatDate(refundData?.refund_valid_date)}
-            </Text>
-            {refundData?.process_inited && (
-              <View style={styles.refundcontainer}>
-                <LinearGradient colors={['#4BD874', '#2E8447']} style={styles.graidentcontainer}>
-                  <View style={styles.refundInnerContainer}>
-                    <Text style={styles.Txt_yourefund} allowFontScaling={false}>
-                      Your refund status
-                    </Text>
-                    <Text style={styles.refundtxt} allowFontScaling={false}>
-                      Refund ID :{refundData?.refund_id}
-                    </Text>
-                    <Text style={styles.refundtxt} allowFontScaling={false}>
-                      Purchase On {formatDate(refundData?.purchase_date)}
-                    </Text>
-                    <Text style={styles.refundtxt} allowFontScaling={false}>
-                      Request Refund :{formatDate(refundData?.refund_initiated_date)}
-                    </Text>
-                    <Text
-                      style={[styles.refundtxt, {marginBottom: scaleHeight(26)}]}
-                      allowFontScaling={false}>
-                      Refund Status :{refundData?.refund_status}
-                    </Text>
-                    {refundData?.refund_inited === false && (
-                      <Text style={styles.refundDes} allowFontScaling={false}>
-                        We are currently processing your refund request. Please allow 5 to 7 working
-                        days for the refund to be completed. You will receive a confirmation
-                        notification once the process is finalized. Thank you for your patience and
-                        understanding.
+      <TitleWithBackBtnHeader centerTitle="Refund Details" onPressBackArrow={onPressBack} />
+      {refundMoneyloading ? (
+        <View style={styleBase.emptyContainer}>
+          <ActivityIndicator color={COLORS.LOADER_COLOR} size={'large'} />
+        </View>
+      ) : (
+        <View
+          style={{
+            flex: 1,
+          }}>
+          {isTRuee ? (
+            <View
+              style={{
+                flex: 1,
+                marginHorizontal: scaleWidth(25),
+              }}>
+              <Image source={IMAGES.REFUND_SCREEN.RefundLogo} style={styles.applogo} />
+              <Text style={[styles.txthead, {marginTop: scaleHeight(18)}]} allowFontScaling={false}>
+                Stockyaari Premium
+              </Text>
+              <Text style={styles.txthead} allowFontScaling={false}>
+                Subscription
+              </Text>
+              <Text style={styles.txtamount} allowFontScaling={false}>
+                ₹{refundData?.amount}/- Plan
+              </Text>
+              <Text style={styles.purchaseDate} allowFontScaling={false}>
+                Purchase on {formatDate(refundData?.purchase_date)}
+              </Text>
+              <Text style={styles.Refundvalid} allowFontScaling={false}>
+                Refund valid up to: {formatDate(refundData?.refund_valid_date)}
+              </Text>
+              {refundData?.process_inited && (
+                <View style={styles.refundcontainer}>
+                  <LinearGradient colors={['#4BD874', '#2E8447']} style={styles.graidentcontainer}>
+                    <View style={styles.refundInnerContainer}>
+                      <Text style={styles.Txt_yourefund} allowFontScaling={false}>
+                        Your refund status
                       </Text>
-                    )}
-                  </View>
-                </LinearGradient>
-              </View>
-            )}
-            {refundData?.process_inited === false && (
+                      <Text style={styles.refundtxt} allowFontScaling={false}>
+                        Refund ID : {refundData?.refund_id}
+                      </Text>
+                      <Text style={styles.refundtxt} allowFontScaling={false}>
+                        Purchase On :{' '}
+                        {refundData?.purchase_date ? formatDate(refundData?.purchase_date) : '---'}
+                      </Text>
+                      <Text style={styles.refundtxt} allowFontScaling={false}>
+                        Request Refund :{' '}
+                        {refundData?.refund_initiated_date
+                          ? formatDate(refundData?.refund_initiated_date)
+                          : '---'}
+                      </Text>
+                      <Text
+                        style={[styles.refundtxt, {marginBottom: scaleHeight(26)}]}
+                        allowFontScaling={false}>
+                        Refund Status : {refundData?.refund_status}
+                      </Text>
+                      {refundData?.refund_inited === false && (
+                        <Text style={styles.refundDes} allowFontScaling={false}>
+                          We are currently processing your refund request. Please allow 5 to 7
+                          working days for the refund to be completed. You will receive a
+                          confirmation notification once the process is finalized. Thank you for
+                          your patience and understanding.
+                        </Text>
+                      )}
+                    </View>
+                  </LinearGradient>
+                </View>
+              )}
+              {/* {refundData?.process_inited === false && (
               <View>
                 <Text style={styles.txtReason} allowFontScaling={false}>
                   Reason
@@ -200,46 +208,50 @@ const RefundScreen: FC<SubscriptionScreenProps> = ({navigation}) => {
                   ))}
                 </View>
               </View>
-            )}
+            )} */}
 
-            {refundData?.process_inited === false && (
-              <LinearGradient
-                colors={['#4BD874', '#2E8447']}
-                style={{borderRadius: 11, marginTop: 20, opacity: isButtonDisable ? 0.5 : 1}}>
-                <TouchableOpacity onPress={onPressRefund} disabled={isButtonDisable}>
-                  <View style={styles.offerView}>
-                    {refundMoneyloading ? (
-                      <ActivityIndicator size="small" color="#fff" />
-                    ) : (
-                      <Text style={styles.offertxt} allowFontScaling={false}>
-                        Request Refund
-                      </Text>
-                    )}
-                  </View>
-                </TouchableOpacity>
-              </LinearGradient>
-            )}
-          </View>
-        ) : (
-          <ScrollView>
-            <View
-              style={{
-                flex: 1,
-              }}>
-              <Image source={IMAGES.REFUND_SCREEN.RefundExpire} style={styles.RefundExpireImage} />
-              <Text style={styles.txtpleaseNote} allowFontScaling={false}>
-                Please Note
-              </Text>
-              <Text style={styles.txtDesc} allowFontScaling={false}>
-                Please note that you are not eligible for a refund after 30 days from the date of
-                purchase. This policy ensures that we can continue to offer high-quality service to
-                all our valued customers. Thank you for your understanding and cooperation. If
-                you're not subscribed yet, you can purchase our annual subscription here.
-              </Text>
+              {refundData?.process_inited === false && (
+                <LinearGradient
+                  colors={['#4BD874', '#2E8447']}
+                  style={{borderRadius: 11, marginTop: scaleHeight(80), opacity: 1}}>
+                  <TouchableOpacity onPress={onPressRefund}>
+                    <View style={styles.offerView}>
+                      {isMoneyFeedbackLoading ? (
+                        <ActivityIndicator size="small" color="#fff" />
+                      ) : (
+                        <Text style={styles.offertxt} allowFontScaling={false}>
+                          Request Refund
+                        </Text>
+                      )}
+                    </View>
+                  </TouchableOpacity>
+                </LinearGradient>
+              )}
             </View>
-          </ScrollView>
-        )}
-      </View>
+          ) : (
+            <ScrollView>
+              <View
+                style={{
+                  flex: 1,
+                }}>
+                <Image
+                  source={IMAGES.REFUND_SCREEN.RefundExpire}
+                  style={styles.RefundExpireImage}
+                />
+                <Text style={styles.txtpleaseNote} allowFontScaling={false}>
+                  Please Note
+                </Text>
+                <Text style={styles.txtDesc} allowFontScaling={false}>
+                  Please note that you are not eligible for a refund after 30 days from the date of
+                  purchase. This policy ensures that we can continue to offer high-quality service
+                  to all our valued customers. Thank you for your understanding and cooperation. If
+                  you're not subscribed yet, you can purchase our annual subscription here.
+                </Text>
+              </View>
+            </ScrollView>
+          )}
+        </View>
+      )}
     </MainContainer>
   );
 };

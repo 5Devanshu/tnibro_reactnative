@@ -23,6 +23,8 @@ const CustomDrawerContent = (props: any) => {
   const [bannerUrl, setBannerUrl] = useState(null);
   const authenticationData = useSelector((state: any) => state.authentication);
   const {getProfileSuccess} = authenticationData;
+  const paymentData = useSelector((state: any) => state.CreateSubscSlice);
+  const {isPremiumUser} = paymentData;
   const HomeScreeneData = useSelector((state: any) => state.HomeScreenSlice);
   const {isAdvertisementBannerSuccess} = HomeScreeneData;
   const currentScreen = 'DrawerNavigation';
@@ -158,13 +160,15 @@ const CustomDrawerContent = (props: any) => {
           marginBottom: scaleHeight(20),
           width: '100%',
         }}>
-        {bannerUrl && (
-          <Image
-            source={{uri: bannerUrl}}
-            style={{height: 95, width: '70%', marginTop: 8, alignSelf: 'center'}}
-            resizeMode="cover"
-          />
-        )}
+        {isPremiumUser
+          ? null
+          : bannerUrl && (
+              <Image
+                source={{uri: bannerUrl}}
+                style={{height: 95, width: '70%', marginTop: 8, alignSelf: 'center'}}
+                resizeMode="cover"
+              />
+            )}
         <View style={styles.version}>
           <Text style={styles.infoText}>App Version</Text>
           <Text style={styles.infoText}>{'V' + DeviceInfo.getVersion()}</Text>

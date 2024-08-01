@@ -51,6 +51,11 @@
 	<dict/>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string></string>
+	<key>NSPhotoLibraryUsageDescription</key>
+    <string>We need your permission to access your photo library</string>
+    <key>NSCameraUsageDescription</key>
+    <string>We need your permission to use your camera</string>
+
 	<key>UIAppFonts</key>
 	<array>
 		<string>Montreal-Light.ttf</string>

@@ -7,14 +7,18 @@ import {
   scaleWidth,
 } from '../../Constants/enums';
 import {COLORS} from '../../Constants/enums/colorsEnum';
+import FONTS from '../../Constants/enums/Fonts';
 
 const styles = StyleSheet.create({
   flex: {
     flex: 1,
   },
+  mainContainer: {
+    flex: 1,
+    backgroundColor: '#fff',
+  },
   container: {
     flex: 1,
-    backgroundColor: COLORS.SecondaryGreen,
   },
   back_button: {
     height: scaleHeight(30),
@@ -32,7 +36,6 @@ const styles = StyleSheet.create({
   },
   list_Container: {
     marginHorizontal: scaleWidth(30),
-    backgroundColor: COLORS.SecondaryGreen,
     flex: 1,
   },
   item_Container: {
@@ -116,6 +119,19 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     flex: 1,
+  },
+  triggeredStocksButton: {
+    backgroundColor: '#197C5D',
+    padding: 10,
+    alignSelf: 'flex-start',
+    marginVertical: scaleHeight(16),
+    borderRadius: 4,
+  },
+  triggeredStocksText: {
+    fontSize: normalizeFont(12),
+    color: '#fff',
+    fontFamily: FONTS.RobotoMedium,
+    letterSpacing: 1,
   },
 });
 export default styles;

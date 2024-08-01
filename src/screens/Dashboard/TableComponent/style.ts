@@ -38,6 +38,15 @@ const styles = StyleSheet.create({
     height: '100%',
     width: '100%',
   },
+  hideContainer:{
+    position: 'absolute',
+    width: '100%',
+    height: '100%',
+    justifyContent: 'center',
+    alignItems: 'center',
+    flex: 1,
+    alignSelf: 'center',
+  },
   rightCol: {
     flex: 1,
     backgroundColor: '#F0F0F0',

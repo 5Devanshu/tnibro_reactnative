@@ -34,8 +34,8 @@ const styles = StyleSheet.create({
   },
   txthead: {
     color: '#4B4B4B',
-    fontFamily: FONTS.RobotoRegular,
-    fontSize: normalizeFont(20),
+    fontFamily: FONTS.RobotoMedium,
+    fontSize: normalizeFont(28),
     alignSelf: 'center',
   },
   txtamount: {
@@ -43,18 +43,19 @@ const styles = StyleSheet.create({
     fontFamily: FONTS.RobotoBold,
     fontSize: normalizeFont(20),
     alignSelf: 'center',
+    marginTop: scaleHeight(26),
   },
   purchaseDate: {
     color: '#575757',
     fontFamily: FONTS.RobotoRegular,
-    fontSize: normalizeFont(14),
+    fontSize: normalizeFont(19),
     alignSelf: 'center',
-    marginTop: scaleHeight(6),
+    marginTop: scaleHeight(26),
   },
   Refundvalid: {
     color: '#575757',
     fontFamily: FONTS.RobotoRegular,
-    fontSize: normalizeFont(14),
+    fontSize: normalizeFont(19),
     alignSelf: 'center',
   },
   txtReason: {
@@ -108,7 +109,7 @@ const styles = StyleSheet.create({
   offertxt: {
     color: '#fff',
     fontSize: normalizeFont(16),
-    fontFamily: FONTS.RobotoRegular,
+    fontFamily: FONTS.RobotoBold,
   },
   refundcontainer: {
     marginTop: scaleHeight(40),

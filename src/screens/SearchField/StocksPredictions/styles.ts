@@ -15,9 +15,8 @@ const styles = StyleSheet.create({
   },
   description: {
     color: '#5D6166',
-    fontSize: normalizeFont(12),
+    fontSize: normalizeFont(16),
     fontWeight: '600',
-    marginTop: scaleHeight(5),
   },
   totalproft: {
     color: '#444',

@@ -178,7 +178,7 @@ const StocksPredictions: React.FC = ({route}) => {
             Green Signal on <Text style={styles.textRecent}>{symbol}</Text>
           </Text>
         </View>
-        <View
+        {/* <View
           style={{
             borderWidth: 1,
             backgroundColor: '#fff',
@@ -195,7 +195,7 @@ const StocksPredictions: React.FC = ({route}) => {
             <Text style={{color: '#F44336'}}>{getPredictStockSuccess?.response?.loss}%</Text>
           </Text>
           <Text style={styles.totalproft}>Based on Below Table</Text>
-        </View>
+        </View> */}
       </View>
       {isPremiumUser
         ? null

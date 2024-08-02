@@ -469,8 +469,8 @@ const TableComponent: React.FC<TableComponentProps> = ({
       let temp = [...response];
       if (direction === 'asc') {
         temp.sort(function (a, b) {
-          const num1 = parseFloat(JSON.parse(a.week_volume_compare)?.volume_pcnt);
-          const num2 = parseFloat(JSON.parse(b.week_volume_compare)?.volume_pcnt);
+          const num1 = parseFloat(a.week_volume_compare?.volume_pcnt);
+          const num2 = parseFloat(b.week_volume_compare?.volume_pcnt);
           if (num1 < num2) {
             return -1;
           }
@@ -481,8 +481,8 @@ const TableComponent: React.FC<TableComponentProps> = ({
         });
       } else {
         temp.sort(function (a, b) {
-          const num1 = parseFloat(JSON.parse(a.week_volume_compare)?.volume_pcnt);
-          const num2 = parseFloat(JSON.parse(b.week_volume_compare)?.volume_pcnt);
+          const num1 = parseFloat(a.week_volume_compare?.volume_pcnt);
+          const num2 = parseFloat(b.week_volume_compare?.volume_pcnt);
           if (num1 < num2) {
             return 1;
           }
@@ -498,8 +498,8 @@ const TableComponent: React.FC<TableComponentProps> = ({
       let temp = [...response];
       if (direction === 'asc') {
         temp.sort(function (a, b) {
-          const num1 = parseFloat(a.ten_days_avg_pChange); //string data type
-          const num2 = parseFloat(b.ten_days_avg_pChange);
+          const num1 = parseFloat(a.week_pChange); //string data type
+          const num2 = parseFloat(b.week_pChange);
           if (num1 < num2) {
             return -1;
           }
@@ -510,8 +510,8 @@ const TableComponent: React.FC<TableComponentProps> = ({
         });
       } else {
         temp.sort(function (a, b) {
-          const num1 = parseFloat(a.ten_days_avg_pChange);
-          const num2 = parseFloat(b.ten_days_avg_pChange);
+          const num1 = parseFloat(a.week_pChange);
+          const num2 = parseFloat(b.week_pChange);
           if (num1 < num2) {
             return 1;
           }
@@ -666,8 +666,8 @@ const TableComponent: React.FC<TableComponentProps> = ({
       let temp = [...response];
       if (direction === 'asc') {
         temp.sort(function (a, b) {
-          const num1 = parseFloat(JSON.parse(a.year_high)?.year_high_gap_pcnt);
-          const num2 = parseFloat(JSON.parse(b.year_high)?.year_high_gap_pcnt);
+          const num1 = parseFloat(a.year_high?.year_high_gap_pcnt);
+          const num2 = parseFloat(b.year_high?.year_high_gap_pcnt);
           if (num1 < num2) {
             return -1;
           }
@@ -678,8 +678,8 @@ const TableComponent: React.FC<TableComponentProps> = ({
         });
       } else {
         temp.sort(function (a, b) {
-          const num1 = parseFloat(JSON.parse(a.year_high)?.year_high_gap_pcnt);
-          const num2 = parseFloat(JSON.parse(b.year_high)?.year_high_gap_pcnt);
+          const num1 = parseFloat(a.year_high?.year_high_gap_pcnt);
+          const num2 = parseFloat(b.year_high?.year_high_gap_pcnt);
           if (num1 < num2) {
             return 1;
           }
@@ -694,8 +694,8 @@ const TableComponent: React.FC<TableComponentProps> = ({
       let temp = [...response];
       if (direction === 'asc') {
         temp.sort(function (a, b) {
-          const num1 = parseFloat(JSON.parse(a.year_low)?.year_low_gap_pcnt);
-          const num2 = parseFloat(JSON.parse(b.year_low)?.year_low_gap_pcnt);
+          const num1 = parseFloat(a.year_low?.year_low_gap_pcnt);
+          const num2 = parseFloat(b.year_low?.year_low_gap_pcnt);
           if (num1 < num2) {
             return -1;
           }
@@ -706,8 +706,8 @@ const TableComponent: React.FC<TableComponentProps> = ({
         });
       } else {
         temp.sort(function (a, b) {
-          const num1 = parseFloat(JSON.parse(a.year_low)?.year_low_gap_pcnt);
-          const num2 = parseFloat(JSON.parse(b.year_low)?.year_low_gap_pcnt);
+          const num1 = parseFloat(a.year_low?.year_low_gap_pcnt);
+          const num2 = parseFloat(b.year_low?.year_low_gap_pcnt);
           if (num1 < num2) {
             return 1;
           }

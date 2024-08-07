@@ -26,6 +26,7 @@ const initialState = {
   //
   isLoadingtopup_plan: false,
   istopup_planSuccess: [],
+  topup_plan_length: '',
   istopup_planFail: '',
   // get user topup plan
   gettopUpLoading: false,
@@ -185,16 +186,19 @@ const CreateSubscSlice = createSlice({
     Topup_plan(state, _) {
       state.isLoadingtopup_plan = true;
       state.istopup_planSuccess = [];
+      state.topup_plan_length = '';
       state.istopup_planFail = '';
     },
     topup_planSuccess(state, action) {
       state.isLoadingtopup_plan = false;
       state.istopup_planSuccess = action?.payload;
+      state.topup_plan_length = action?.payload?.response.length;
       state.istopup_planFail = '';
     },
     topup_planFailure(state, action) {
       state.isLoadingtopup_plan = false;
       state.istopup_planSuccess = '';
+      state.topup_plan_length = '';
       state.istopup_planFail = action?.payload?.data;
     },
 

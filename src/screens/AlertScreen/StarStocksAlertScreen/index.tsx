@@ -5,8 +5,6 @@ import {
   Image,
   TouchableOpacity,
   Switch,
-  StyleSheet,
-  Platform,
   FlatList,
   ActivityIndicator,
 } from 'react-native';
@@ -23,11 +21,11 @@ import {
 } from '../../../Constants/enums';
 import {useDispatch, useSelector} from 'react-redux';
 import {useIsFocused} from '@react-navigation/native';
-import FONTS from '../../../Constants/enums/Fonts';
 import {premiumStockAlert, StockAlertToggle} from '../../../apis/Onboarding/totalAlertSlice';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
 import {navigation} from '../../../Navigation/NavigationService';
 import GradientButton from '../../../Components/Button/GradientButton';
+import styles from './styles';
 
 const StarStocksAlertScreen: React.FC = () => {
   const dispatch = useDispatch();
@@ -117,13 +115,6 @@ const StarStocksAlertScreen: React.FC = () => {
   const Header = useMemo(() => {
     return (
       <View style={[styleBase.inrowspaceBetween, {marginTop: scaleHeight(20)}]}>
-        <TouchableOpacity onPress={() => navigation(ROUTE_NAME.STAR_ALERT_TRIGGER_SCREEN)}>
-          <View style={styles.triggeredStocksButton}>
-            <Text style={styles.triggeredStocksText} allowFontScaling={false}>
-              {CONSTANT_TEXT.TRIGGERED_ALERTS}
-            </Text>
-          </View>
-        </TouchableOpacity>
         <View style={{}}>
           <Text style={styles.headerText} allowFontScaling={false}>
             Alerts On-Off
@@ -205,84 +196,3 @@ const StarStocksAlertScreen: React.FC = () => {
 };
 
 export default React.memo(StarStocksAlertScreen);
-const styles = StyleSheet.create({
-  switch: {
-    transform:
-      Platform.OS === 'ios' ? [{scaleX: 0.7}, {scaleY: 0.7}] : [{scaleX: 1.5}, {scaleY: 1.5}],
-    marginRight: scaleWidth(20),
-    alignSelf: 'center',
-  },
-  container: {
-    backgroundColor: '#F8FFEF',
-    paddingVertical: 15,
-    borderLeftWidth: 4,
-    borderLeftColor: '#23A047',
-    paddingHorizontal: 20,
-    marginTop: 13,
-  },
-  symbolText: {
-    fontSize: 18,
-    fontFamily: FONTS.RobotoBold,
-    color: '#181818',
-    marginLeft: 10,
-  },
-  symbolValue: {
-    fontSize: 14,
-    color: '#4E4E4E',
-    fontFamily: FONTS.RobotoRegular,
-    marginLeft: 18,
-  },
-  starStyle: {
-    height: scaleHeight(18),
-    width: scaleWidth(18),
-    marginLeft: scaleWidth(5),
-  },
-  headerText: {
-    color: '#303030',
-    fontSize: normalizeFont(15),
-    fontFamily: FONTS.RobotoLight,
-  },
-  triggeredStocksButton: {
-    backgroundColor: '#197C5D',
-    padding: 10,
-    borderRadius: 4,
-  },
-  triggeredStocksText: {
-    fontSize: normalizeFont(12),
-    color: '#fff',
-    fontFamily: FONTS.RobotoBold,
-    letterSpacing: 1,
-  },
-  emptyContainer: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  emptyTitle: {
-    color: '#2C362C',
-    fontSize: normalizeFont(24),
-    fontFamily: FONTS.RobotoRegular,
-  },
-  emptyDescription: {
-    color: '#777',
-    fontSize: normalizeFont(14),
-    fontFamily: FONTS.RobotoRegular,
-    textAlign: 'center',
-    marginTop: scaleHeight(12),
-  },
-  emptyNote: {
-    color: '#2C362C',
-    fontSize: normalizeFont(12),
-    fontFamily: FONTS.RobotoBold,
-    textAlign: 'center',
-    marginTop: scaleHeight(12),
-  },
-  mainContainer: {
-    flex: 1,
-    backgroundColor: '#fff',
-  },
-  innerContainer: {
-    flex: 1,
-    marginHorizontal: 25,
-  },
-});

@@ -42,7 +42,7 @@ const UserTriggeredAlertScreen: React.FC = () => {
   const ListHeaderUserAlert = useCallback(
     () => (
       <Text style={styles.headerText} allowFontScaling={false}>
-        {CONSTANT_TEXT.TOTAL_ALERTS} : {isUSerTriggeredAlertSuccess?.total_length}
+        {CONSTANT_TEXT.TOTAL_TRIGGER_ALERTS} : {isUSerTriggeredAlertSuccess?.total_length}
       </Text>
     ),
     [isUSerTriggeredAlertSuccess],

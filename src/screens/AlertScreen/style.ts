@@ -125,10 +125,10 @@ const styles = StyleSheet.create({
     padding: 10,
     alignSelf: 'flex-start',
     marginVertical: scaleHeight(16),
-    borderRadius: 4,
+    borderRadius: 8,
   },
   triggeredStocksText: {
-    fontSize: normalizeFont(12),
+    fontSize: normalizeFont(10),
     color: '#fff',
     fontFamily: FONTS.RobotoMedium,
     letterSpacing: 1,

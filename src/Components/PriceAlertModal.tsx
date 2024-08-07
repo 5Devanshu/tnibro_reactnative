@@ -227,7 +227,7 @@ const ValueAlert = (props: any) => {
               </TouchableOpacity>
             )}
             {isSetAlertError && (
-              <Text style={{color: COLORS.red, marginTop: 5}}>{isSetAlertError?.response}</Text>
+              <Text style={{color: COLORS.red, marginTop: scaleHeight(5)}}>{isSetAlertError?.response}</Text>
             )}
           </View>
         </View>
@@ -272,18 +272,6 @@ const PriceAlert = (props: any) => {
       getDeviceType: DeviceType,
     });
   };
-  // useEffect(() => {
-  //   if (isSetAlertError) {
-  //     Toast.show({
-  //       position: 'top',
-  //       type: 'error',
-  //       text1: 'Alert Msg',
-  //       text2: isSetAlertError?.response,
-  //       autoHide: true,
-  //       visibilityTime: 4000,
-  //     });
-  //   }
-  // }, [isSetAlertError]);
   useEffect(() => {
     getDeviceInfo();
   }, []);

@@ -1,21 +1,9 @@
 import {useDispatch, useSelector} from 'react-redux';
-import {
-  Alert,
-  FlatList,
-  Image,
-  Pressable,
-  RefreshControl,
-  SafeAreaView,
-  StatusBar,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import {Alert, FlatList, Image, Text, TouchableOpacity, View} from 'react-native';
 import {COLORS} from '../../Constants/enums/colorsEnum';
 import {normalizeFont, scaleHeight} from '../../Constants/enums/Dimensions';
 import IMAGES from '../../Constants/enums/ImagesEnum';
-import React, {useCallback, useEffect, useState} from 'react';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import React, {useEffect, useState} from 'react';
 import {useIsFocused} from '@react-navigation/native';
 import {
   getTotalAlert,
@@ -27,58 +15,77 @@ import AlertModalPopup from './EditModal';
 import {ActivityIndicator} from 'react-native';
 import {CONSTANT_TEXT} from '../../Constants/enums/constantText';
 import styles from './style';
-import MainComponent from '../../Components/MainContainer';
 import {ToastHandler} from '../../utils/utils';
 import UserGuideModal from '../../Components/Modal/UserGuideModal';
 import {getTinymce} from '../../apis/Onboarding/TinymceApi/TinymceSlice';
 import FONTS from '../../Constants/enums/Fonts';
-import TitleWithBackBtnHeader from '../../Components/BackButton/TitleWithBackBtnHeader';
 import {goBack, navigation} from '../../Navigation/NavigationService';
-import {ROUTE_NAME} from '../../Constants/enums';
+import {ROUTE_NAME, styleBase} from '../../Constants/enums';
+import GradientButton from '../../Components/Button/GradientButton';
 
-const AlertScreen = () => {
+interface AlertItem {
+  id: number;
+  alert_active: boolean;
+  symbol_id: {name: string};
+  price: string;
+  alert_type: string;
+  timeframe: string;
+  set_alert_time: string;
+  triggered_alert_time: string;
+}
+interface RootState {
+  totalalert: {
+    isTotalAlertSuccess: AlertItem[];
+    totalPages: number;
+    moreLoading: boolean;
+    isLoading: boolean;
+    isTotalAlertError: boolean;
+  };
+  TinymceSlice: {
+    isTinymceSuccess: {response: any[]};
+  };
+}
+const AlertScreen: React.FC = () => {
   const dispatch = useDispatch();
   const isFocused = useIsFocused();
-  const totalalertData = useSelector((state: any) => state.totalalert);
-  const {isTotalAlertSuccess, totalPages, moreLoading, isLoading, isTotalAlertError} =
-    totalalertData;
-  const [alertData, setAlertData] = useState();
-  const [refreshing, setRefreshing] = useState(false);
+
+  const [alertData, setAlertData] = React.useState<AlertItem[]>([]);
   const [modalVisible, setModalVisible] = useState<boolean>(false);
-  const [alertId, setAlertId] = useState<number>(); // use to store the edit alert id
-  const [alertPrice, setAlertPrice] = useState<string>();
-  const [alertType, setAlertType] = useState<string>();
-  const [defaulTimeframe, setDefaulTimeframe] = useState<string>();
-  const [offset, setOffset] = useState(1); //use for page
+  const [alertId, setAlertId] = useState<number | null>(null); // use to store the edit alert id
+  const [alertPrice, setAlertPrice] = useState<string>('');
+  const [alertType, setAlertType] = useState<string>('');
+  const [defaulTimeframe, setDefaulTimeframe] = useState<string>('');
+  const [userGuideModalVisible, setuserGuideModalVisible] = React.useState<boolean>(false);
+  const [tinymcedata, setTinymceData] = React.useState<any>([]);
+  const [isclick, setIsClick] = React.useState<boolean>(true);
+
+  const totalalertData = useSelector((state: any) => state.totalalert);
+  const {isTotalAlertSuccess, totalPages, isLoading} = totalalertData;
+
   const TinymceData = useSelector((state: any) => state.TinymceSlice);
   const {isTinymceSuccess} = TinymceData;
-  const [userGuideModalVisible, setuserGuideModalVisible] = React.useState(false);
-
-  const [tinymcedata, setTinymceData] = React.useState([]);
-  const [isclick, setIsClick] = React.useState(true);
 
   const getAlertList = () => {
     dispatch(getTotalAlert());
   };
-  //use to show all the Alert listing
   useEffect(() => {
     if (isFocused) {
       getAlertList();
     }
   }, [isFocused]);
 
+  
+  const getTinymceData = async () => {
+    dispatch(getTinymce({screen_name: 'alert'}));
+  };
+  useEffect(() => {
+    getTinymceData();
+  }, []);
   React.useEffect(() => {
     if (isTotalAlertSuccess) {
       setAlertData(isTotalAlertSuccess);
     }
   }, [isTotalAlertSuccess]);
-
-  const getTinymceData = async () => {
-    dispatch(getTinymce({screen_name: 'alert'}));
-  };
-  React.useEffect(() => {
-    if (isFocused) getTinymceData();
-  }, [isFocused]);
 
   useEffect(() => {
     if (isTinymceSuccess) {
@@ -90,7 +97,7 @@ const AlertScreen = () => {
     if (isTinymceSuccess && isclick) {
       const timer = setTimeout(() => {
         setuserGuideModalVisible(true);
-      }, 5000); // 5000 milliseconds = 5 seconds
+      }, 5000);
       return () => clearTimeout(timer); // Cleanup function to clear the timer
     }
   }, [isTinymceSuccess]);
@@ -99,17 +106,6 @@ const AlertScreen = () => {
     setuserGuideModalVisible(false);
     setIsClick(false);
   };
-
-  // const onRefresh = useCallback(() => {
-  //   ///onrefresh show the updated aler
-  //   setRefreshing(true);
-  //   AsyncStorage.getItem('userId').then(userid => {
-  //     dispatch(getTotalAlert({userid: userid, per_page: 10, page_no: 1}));
-  //   });
-  //   setTimeout(() => {
-  //     setRefreshing(false);
-  //   }, 1000);
-  // }, []);
   const handleDelete = (id: number) => {
     dispatch(deleteAlertList({alert_id: id}));
     dispatch(deleteAlert({response: id}));
@@ -127,11 +123,10 @@ const AlertScreen = () => {
     setModalVisible(false);
   };
 
-  const handleBack = () => {
-    dispatch(resetList());
-    // setOffset(1);
-    goBack();
-  };
+  // const handleBack = () => {
+  //   dispatch(resetList());
+  //   goBack();
+  // };
   function formatAlertPrice(alert_type, alert_price, alert_active) {
     if (!alert_price) {
       return '-';
@@ -150,11 +145,24 @@ const AlertScreen = () => {
   const Header = () => {
     return (
       <View>
-        <TouchableOpacity onPress={() => navigation(ROUTE_NAME.USER_TRIGGER_ALERT)}>
-          <View style={styles.triggeredStocksButton}>
-            <Text style={styles.triggeredStocksText}>{CONSTANT_TEXT.TRIGGERED_ALERTS}</Text>
-          </View>
-        </TouchableOpacity>
+        <View style={styleBase.inrowspaceBetween}>
+          <TouchableOpacity
+            onPress={() => navigation(ROUTE_NAME.USER_TRIGGER_ALERT)}
+            style={{alignSelf: 'flex-end'}}>
+            <View style={styles.triggeredStocksButton}>
+              <Text style={styles.triggeredStocksText}>ALL Triggered Alerts</Text>
+            </View>
+          </TouchableOpacity>
+          <TouchableOpacity onPress={() => navigation(ROUTE_NAME.STAR_ALERT_TRIGGER_SCREEN)}>
+            <View style={styles.triggeredStocksButton}>
+              <Text style={styles.triggeredStocksText} allowFontScaling={false}>
+                {/* {CONSTANT_TEXT.TRIGGERED_ALERTS} */}
+                Star Stocks Triggered Alerts
+              </Text>
+            </View>
+          </TouchableOpacity>
+        </View>
+
         <Text
           style={{
             color: '#2C362C',
@@ -164,24 +172,6 @@ const AlertScreen = () => {
           }}>
           {CONSTANT_TEXT.TOTAL_ALERTS} : {totalPages}
         </Text>
-        {/* <TitleWithBackBtnHeader
-          centerTitle={CONSTANT_TEXT.ALERTS}
-          onPressBackArrow={() => goBack()}
-        /> */}
-        {/* <View
-          style={{
-            flexDirection: 'row',
-            backgroundColor: 'red',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-          }}>
-          <Pressable onPress={handleBack} style={{backgroundColor: 'yellow'}}>
-            <Image source={IMAGES.Back_Icon} style={styles.back_button} />
-          </Pressable>
-          <Text allowFontScaling={false} style={styles.header_text}>
-            {CONSTANT_TEXT.ALERTS}
-          </Text>
-        </View> */}
       </View>
     );
   };
@@ -257,7 +247,6 @@ const AlertScreen = () => {
                 Alert Price
               </Text>
               <Text allowFontScaling={false} style={styles.txt_Price}>
-                {/* {item?.price ? item?.price : '-'} */}
                 {formatAlertPrice(item.alert_type, item.price, item.alert_active)}
               </Text>
             </View>
@@ -278,20 +267,6 @@ const AlertScreen = () => {
                 {item?.alert_type && item?.alert_type === 'Price Alert' ? 'Price Alert' : ''}
               </Text>
             </View>
-            {/* <View
-              style={[
-                styles.AlertPrice_Content,
-                {
-                  borderColor: item?.alert_active === true ? COLORS.PrimaryGreen : '#f35a4d',
-                },
-              ]}>
-              <Text allowFontScaling={false} style={styles.alertPrice}>
-                Timeframe
-              </Text>
-              <Text allowFontScaling={false} style={styles.txt_Price}>
-                {item?.timeframe ? item?.timeframe : '-'}
-              </Text>
-            </View> */}
           </View>
           <Text allowFontScaling={false} style={styles.text_AlertSet}>
             Alert Set On:{' '}
@@ -311,20 +286,6 @@ const AlertScreen = () => {
       </>
     );
   });
-  // const fetchMoreData = () => {
-  //   if (offset < totalPages) {
-  //     setOffset(offset + 1);
-  //   }
-  // };
-  // const requestApi = async () => {
-  //   let userid = await AsyncStorage.getItem('userId');
-  //   if (userid) {
-  //     // dispatch(getTotalAlert({userid: userid, per_page: 10, page_no: offset}));
-  //   }
-  // };
-  // useEffect(() => {
-  //   requestApi();
-  // }, [offset]);
 
   const renderEmpty = () => {
     return (
@@ -344,16 +305,8 @@ const AlertScreen = () => {
       </View>
     );
   };
-  // const renderFooter = () => {
-  //   return <View style={styles.flex}>{moreLoading && <ActivityIndicator />}</View>;
-  // };
   return (
     <View style={styles.mainContainer}>
-      {/* <SafeAreaView style={styles.container}> */}
-      {/* <TitleWithBackBtnHeader
-          centerTitle={CONSTANT_TEXT.ALERTS}
-          onPressBackArrow={handleBack}
-        /> */}
       {isLoading ? (
         <View style={styles.loader_Container}>
           <ActivityIndicator size={CONSTANT_TEXT.LARGE} color="blue" />
@@ -366,10 +319,7 @@ const AlertScreen = () => {
             keyExtractor={item => item.id}
             ListHeaderComponent={<Header />}
             renderItem={({item}) => <AlertCart item={item} />}
-            // ListFooterComponent={renderFooter}
             ListEmptyComponent={renderEmpty}
-            // onEndReachedThreshold={0.2}
-            // onEndReached={fetchMoreData}
           />
         </View>
       )}
@@ -382,7 +332,6 @@ const AlertScreen = () => {
         defaulTimeframe={defaulTimeframe}
         setAlertData={setAlertData}
       />
-      {/* </SafeAreaView> */}
       <UserGuideModal
         visible={userGuideModalVisible}
         onClose={userGuidCloseModal}

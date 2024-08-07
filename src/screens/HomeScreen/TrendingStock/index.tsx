@@ -161,7 +161,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#BEBEBE',
     borderRadius: scaleWidth(6),
-    width: scaleWidth(260),
+    width: scaleWidth(240),
   },
   straightline: {
     borderWidth: 0.5,

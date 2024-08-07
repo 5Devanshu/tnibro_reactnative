@@ -10,6 +10,7 @@ import {
   KeyboardAvoidingView,
   Platform,
   ScrollView,
+  ActivityIndicator,
 } from 'react-native';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import {useDispatch, useSelector} from 'react-redux';
@@ -18,9 +19,10 @@ import * as Yup from 'yup';
 import FormInput from '../../Components/FormInput';
 
 import DropdownComponent from '../../Components/DropDownPicker';
-import {editAlertList} from '../../apis/Onboarding/totalAlertSlice';
+import {editAlertList, getTotalAlert, resetEditAlert} from '../../apis/Onboarding/totalAlertSlice';
 import moment from 'moment';
-import {scaleHeight, scaleWidth} from '../../Constants/enums/Dimensions';
+import {normalizeFont, scaleHeight, scaleWidth} from '../../Constants/enums/Dimensions';
+import {COLORS} from '../../Constants/enums';
 
 const AlertInterval = [
   // {index: '1', label: '1-Min', value: '1-min'},
@@ -46,7 +48,11 @@ const SelectBuy_Sell = (props: any) => {
     onChangeAlertType,
     handleSubmit,
     defaulTimeframe,
+    iseditAlertLiError,
+    totalalertData,
   } = props;
+  const {isLoaded} = totalalertData;
+
   const getAlertType = () => {
     const alertTypeIndex = AlertIal.findIndex(
       item => item.value === (selectedAlertType || defaultalertType),
@@ -102,14 +108,23 @@ const SelectBuy_Sell = (props: any) => {
             <Text allowFontScaling={false} style={{color: 'red'}}>{errors.time_frame}</Text>
           </View> */}
           <View style={styles.formAction}>
-            <TouchableOpacity onPress={handleSubmit}>
+            {isLoaded ? (
               <View style={styles.btn}>
-                <Text allowFontScaling={false} style={styles.btnText}>
-                  Set Alert
-                </Text>
+                <ActivityIndicator size="small" color="#fff" />
               </View>
-            </TouchableOpacity>
+            ) : (
+              <TouchableOpacity onPress={handleSubmit}>
+                <View style={styles.btn}>
+                  <Text allowFontScaling={false} style={styles.btnText}>
+                    Set Alert
+                  </Text>
+                </View>
+              </TouchableOpacity>
+            )}
           </View>
+          {iseditAlertLiError && (
+            <Text style={styles.errormsg}>{iseditAlertLiError?.response}</Text>
+          )}
         </View>
       )}
     </Formik>
@@ -123,7 +138,10 @@ const SelectPrice = (props: any) => {
     defaultalertType,
     onChangeAlertType,
     handleSubmit,
+    iseditAlertLiError,
+    totalalertData,
   } = props;
+  const {isLoaded} = totalalertData;
   const getAlertType = () => {
     const alertTypeIndex = AlertIal.findIndex(item => item.value === selectedAlertType);
     if (alertTypeIndex > -1) {
@@ -136,7 +154,11 @@ const SelectPrice = (props: any) => {
         alert_type: defaultalertType || selectedAlertType ? getAlertType() : '',
         price: alertPrice,
       }}
-      onSubmit={handleSubmit}>
+      onSubmit={handleSubmit}
+      validationSchema={Yup.object().shape({
+        alert_type: Yup.object().required('Alert type is Required').nullable(),
+        price: Yup.string().required('Price is Required'),
+      })}>
       {({handleSubmit, setFieldValue, values, errors}) => (
         <View>
           <View style={styles.input}>
@@ -176,14 +198,23 @@ const SelectPrice = (props: any) => {
             </View>
           ) : null}
           <View style={styles.formAction}>
-            <TouchableOpacity onPress={handleSubmit}>
+            {isLoaded ? (
               <View style={styles.btn}>
-                <Text allowFontScaling={false} style={styles.btnText}>
-                  Set Alert
-                </Text>
+                <ActivityIndicator size="small" color="#fff" />
               </View>
-            </TouchableOpacity>
+            ) : (
+              <TouchableOpacity onPress={handleSubmit}>
+                <View style={styles.btn}>
+                  <Text allowFontScaling={false} style={styles.btnText}>
+                    Set Alert
+                  </Text>
+                </View>
+              </TouchableOpacity>
+            )}
           </View>
+          {iseditAlertLiError && (
+            <Text style={styles.errormsg}>{iseditAlertLiError?.response}</Text>
+          )}
         </View>
       )}
     </Formik>
@@ -197,6 +228,9 @@ const EditAlertModal = (props: any) => {
 
   const [selectedAlertType, setSelectedAlertType] = useState('');
   const currentDateTime = moment().format('DD/MM/YYYY HH:mm:ss');
+
+  const totalalertData = useSelector((state: any) => state.totalalert);
+  const {iseditAlertLiSuccess, iseditAlertLiError} = totalalertData;
   const handleSubmit = (values: any) => {
     const reqParams = {
       alert_id: alertId,
@@ -208,29 +242,24 @@ const EditAlertModal = (props: any) => {
       timeframe: values?.time_frame || '1-d',
     };
     dispatch(editAlertList(reqParams));
-    onClose();
-    setAlertData(currentState => {
-      const newALERTdata = currentState.map(alertItem => {
-        if (alertItem?.id === alertId) {
-          return {
-            ...alertItem,
-            alert_active: true,
-            alert_type: values?.alert_type?.value,
-            price: values.price,
-            set_alert_time: currentDateTime,
-            triggered_alert_time: null,
-            timeframe: values?.time_frame || '1-d',
-          };
-        } else {
-          return alertItem;
-        }
-      });
-      return newALERTdata;
-    });
   };
+
+  const updateAlerts = async () => {
+    await dispatch(getTotalAlert());
+  };
+  const handleFinalizeAlert = async () => {
+    await updateAlerts();
+    handleClose();
+  };
+  useEffect(() => {
+    if (iseditAlertLiSuccess) {
+      handleFinalizeAlert();
+    }
+  }, [iseditAlertLiSuccess]);
+
   const handleClose = async () => {
     setSelectedAlertType('');
-    // await dispatch(resetAlert());
+    await dispatch(resetEditAlert());
     onClose();
   };
   return (
@@ -282,11 +311,12 @@ const EditAlertModal = (props: any) => {
                     selectedAlertType={selectedAlertType}
                     alertId={alertId}
                     onChangeAlertType={(value: any) => {
-                      // console.log(value);
                       setSelectedAlertType(value.value);
                     }}
                     defaultalertType={defaultalertType}
                     defaulTimeframe={defaulTimeframe}
+                    iseditAlertLiError={iseditAlertLiError}
+                    totalalertData={totalalertData}
                   />
                 ) : (
                   <SelectPrice
@@ -295,10 +325,11 @@ const EditAlertModal = (props: any) => {
                     alertPrice={alertPrice}
                     selectedAlertType={selectedAlertType}
                     onChangeAlertType={(value: any) => {
-                      // console.log(value);
                       setSelectedAlertType(value.value);
                     }}
                     defaultalertType={defaultalertType}
+                    iseditAlertLiError={iseditAlertLiError}
+                    totalalertData={totalalertData}
                   />
                 )}
               </View>
@@ -382,6 +413,12 @@ const styles = StyleSheet.create({
   },
   formAction: {
     marginVertical: 24,
+  },
+  errormsg: {
+    color: COLORS.red,
+    fontSize: normalizeFont(12),
+    textAlign: 'center',
+    marginTop: scaleHeight(5),
   },
 });
 const AlertModalPopup = React.memo(EditAlertModal);

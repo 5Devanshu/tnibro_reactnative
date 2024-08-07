@@ -76,7 +76,8 @@ const StarTriggeredAlertScreen: React.FC = () => {
             fontSize: normalizeFont(15),
           }}
           allowFontScaling={false}>
-          {CONSTANT_TEXT.TOTAL_ALERTS} : {isTriggeredAlertSuccess?.count}
+          {/* {CONSTANT_TEXT.TOTAL_TRIGGER_ALERTS} : {isTriggeredAlertSuccess?.count} */}
+          {'Total Star Stocks Triggered Alerts'} : {isTriggeredAlertSuccess?.count}
         </Text>
       </View>
     );

@@ -6,6 +6,7 @@ import {ROUTE_NAME, normalizeFont, scaleHeight, styleBase} from '../../../Consta
 import {navigation, push} from '../../../Navigation/NavigationService';
 import {Loader} from '../../../Components/Loader';
 import {
+  Topup_plan,
   user_subscription,
   user_topup_plan,
 } from '../../../apis/Onboarding/PaymentApi/CreateSubscSlice';
@@ -31,10 +32,8 @@ const UserPlanDetailScreen: FC<UserPlanDetailScreenProps> = () => {
     isuser_subscriptionSuccess,
     isLoadinguser_subs,
     isuser_topup_planSuccess,
-    noDataFound,
-    topup_payment_verifySuccess,
     getuserTopup,
-    gettopUpLoading,
+    topup_plan_length,
   } = paymentData;
   const authenticationData = useSelector((state: any) => state.authentication);
   const {getProfileSuccess} = authenticationData;
@@ -62,6 +61,15 @@ const UserPlanDetailScreen: FC<UserPlanDetailScreenProps> = () => {
       GetSubsPlan();
     }
   }, [isFocused]);
+  useEffect(() => {
+    const getDATA = async () => {
+      let userid = await AsyncStorage.getItem('userId');
+      if (userid) {
+        dispatch(Topup_plan({userid: userid}));
+      }
+    };
+    getDATA();
+  }, []);
 
   useEffect(() => {
     if (isuser_subscriptionSuccess?.response) {
@@ -158,13 +166,15 @@ const UserPlanDetailScreen: FC<UserPlanDetailScreenProps> = () => {
             ) : (
               <></>
             )}
-            <LinearGradient colors={['#4BD874', '#2E8447']} style={styles.graidentView}>
-              <TouchableOpacity style={styles.gradientStyle} onPress={onPressNext}>
-                <Text allowFontScaling={false} style={[styles.buttonText]}>
-                  Upgrade Plan
-                </Text>
-              </TouchableOpacity>
-            </LinearGradient>
+            {topup_plan_length > 0 && (
+              <LinearGradient colors={['#4BD874', '#2E8447']} style={styles.graidentView}>
+                <TouchableOpacity style={styles.gradientStyle} onPress={onPressNext}>
+                  <Text allowFontScaling={false} style={[styles.buttonText]}>
+                    Upgrade Plan
+                  </Text>
+                </TouchableOpacity>
+              </LinearGradient>
+            )}
           </ScrollView>
         )}
       </LinearGradient>

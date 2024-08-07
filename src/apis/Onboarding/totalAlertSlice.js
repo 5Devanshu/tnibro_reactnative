@@ -83,6 +83,8 @@ const totalAlertSlice = createSlice({
     ////// Edit Alert
     editAlertList(state, action) {
       state.isLoaded = true;
+      state.iseditAlertLiSuccess = '';
+      state.iseditAlertLiError = '';
     },
     editAlertListSuccess(state, action) {
       state.isLoaded = false;
@@ -93,6 +95,11 @@ const totalAlertSlice = createSlice({
       state.isLoaded = false;
       state.iseditAlertLiSuccess = '';
       state.iseditAlertLiError = action?.payload?.data;
+    },
+    resetEditAlert(state) {
+      state.isLoaded = false;
+      state.iseditAlertLiSuccess = '';
+      state.iseditAlertLiError = '';
     },
     /// api to get premium  star stocks
     premiumStockAlert(state) {
@@ -171,6 +178,7 @@ export const {
   editAlertList,
   editAlertListSuccess,
   editAlertListFailure,
+  resetEditAlert,
   deleteAlert,
   resetList,
   premiumStockAlert,

@@ -72,7 +72,7 @@ const HorizontalButtonGroup: React.FC<HorizontalButtonGroupProps> = ({
       </View>
       <View style={{alignItems: 'center', justifyContent: 'center', marginLeft: scaleWidth(10)}}>
         <RefreshDropdown
-          title="Tefresh"
+          title="Screen Refresh"
           height={550}
           disable={isAutoRefreshEnabled === true ? false : true}
           Value={isrefreshTime}

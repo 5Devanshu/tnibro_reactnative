@@ -32,14 +32,30 @@ const UpgradePlanList: React.FC<UpgradePlanListProps> = ({data, onSelectPlan}) =
       </TouchableOpacity>
     );
   };
-
+  const renderEmpty = () => {
+    return (
+      <View
+        style={{
+          alignItems: 'center',
+          justifyContent: 'center',
+          flex: 1,
+          marginTop: scaleHeight(200),
+        }}>
+        <Text allowFontScaling={false} style={{color: COLORS.Black, fontSize: normalizeFont(20)}}>
+          No Plans Present...
+        </Text>
+      </View>
+    );
+  };
   return (
     <View style={{flex: 1}}>
       <FlatList
+        showsVerticalScrollIndicator={false}
         data={data}
         renderItem={({item, index}) => (
           <RenderData item={item} onSelectPlan={onSelectPlan} index={index} />
         )}
+        ListEmptyComponent={renderEmpty}
         keyExtractor={(item, index) => index.toString()}
       />
     </View>

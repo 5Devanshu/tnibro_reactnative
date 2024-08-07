@@ -2,19 +2,16 @@ import React, {useState, useEffect, useCallback} from 'react';
 import {
   View,
   Image,
-  Dimensions,
   Text,
-  TouchableWithoutFeedback,
   ActivityIndicator,
   Alert,
-  BackHandler,
   StatusBar,
   Platform,
   Linking,
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {useSelector, useDispatch} from 'react-redux';
-import {useIsFocused, useNavigation} from '@react-navigation/native';
+import {useIsFocused} from '@react-navigation/native';
 import DeviceInfo from 'react-native-device-info';
 import VersionCheck from 'react-native-version-check';
 import {ToastHandler} from '../../utils/utils';
@@ -30,7 +27,7 @@ import {setClearFilter} from '../../apis/Onboarding/selectedFiltersSlice';
 import {scaleHeight, scaleWidth} from '../../Constants/enums/Dimensions';
 import {CONSTANT_TEXT} from '../../Constants/enums/constantText';
 import IMAGES from '../../Constants/enums/ImagesEnum';
-import {ROUTE_NAME, StoreConstants} from '../../Constants/enums';
+import {COLORS, ROUTE_NAME, StoreConstants} from '../../Constants/enums';
 import AppLayout from '../../Components/AppLayout';
 import DropdownComnComponent from '../../Components/DropdownComponent/DropdownComponent';
 import UserGuideModal from '../../Components/Modal/UserGuideModal';
@@ -47,6 +44,7 @@ import MainContainer from '../../Components/MainContainer';
 import {active_topup, getSubscriptionPlan} from '../../apis/Onboarding/PaymentApi/CreateSubscSlice';
 import HeaderBar from '../../Components/BackButton/HeaderBar';
 import {advertisement_Banner} from '../../apis/Onboarding/HomeScreenApi/HomeScreenSlice';
+import SwitchToggle from 'react-native-switch-toggle';
 
 interface SelectedDataProps {
   segment?: string;
@@ -62,6 +60,7 @@ interface Tab {
   text: string;
   onPress: () => void;
 }
+
 const Dashboard: React.FC<any> = (props: any) => {
   const authenticationData = useSelector((state: any) => state.authentication);
   const dashboardTabData = useSelector((state: any) => state.dashboardTabData);
@@ -129,6 +128,14 @@ const Dashboard: React.FC<any> = (props: any) => {
       setTinymceData(isTinymceSuccess?.response);
     }
   }, [isTinymceSuccess]);
+
+  const timerefresh = [
+    {index: '1', value: '3', label: '3-min'},
+    {index: '2', value: '5', label: '5-min'},
+    {index: '3', value: '15', label: '15-min'},
+  ];
+  const nonPrimetimerefresh = [{index: '1', value: '15', label: '15-min'}];
+
   useEffect(() => {
     if (isTinymceSuccess && isclick) {
       const timer = setTimeout(() => {
@@ -577,6 +584,47 @@ const Dashboard: React.FC<any> = (props: any) => {
         <View
           style={{
             flexDirection: 'row',
+            backgroundColor: '#DFFFE8',
+            paddingHorizontal: scaleWidth(30),
+            marginTop: 22,
+            alignItems: 'center',
+          }}>
+          <DropdownComnComponent
+            title="Screen Refresh"
+            height={550}
+            disable={isAutoRefreshEnabled === true ? false : true}
+            Value={isrefreshTime?.refreshtime}
+            data={isSubscribed ? timerefresh : nonPrimetimerefresh}
+            defaultValue="all"
+            onSelect={(Recommended: DropdownItem) => {
+              handleRefresh('refreshtime', Recommended);
+            }}
+          />
+          <View style={{marginLeft: 15}}>
+            <SwitchToggle
+              switchOn={isAutoRefreshEnabled}
+              onPress={handleToggle}
+              circleColorOn="white"
+              circleColorOff="white"
+              backgroundColorOn={COLORS.PrimaryGreen}
+              backgroundColorOff="lightgray"
+              containerStyle={{
+                width: scaleWidth(47),
+                height: scaleHeight(23),
+                borderRadius: scaleWidth(25),
+                padding: 5,
+              }}
+              circleStyle={{
+                width: scaleWidth(16),
+                height: scaleHeight(16),
+                borderRadius: scaleWidth(10),
+              }}
+            />
+          </View>
+        </View>
+        {/* <View
+          style={{
+            flexDirection: 'row',
             justifyContent: 'center',
             backgroundColor: '#DFFFE8',
             paddingHorizontal: scaleWidth(5),
@@ -589,7 +637,7 @@ const Dashboard: React.FC<any> = (props: any) => {
             handleRefresh={handleRefresh}
             isrefreshTime={isrefreshTime?.refreshtime}
           />
-        </View>
+        </View> */}
         {isPremiumUser
           ? null
           : bannerUrl && (

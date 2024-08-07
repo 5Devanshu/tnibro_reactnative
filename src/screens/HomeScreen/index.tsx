@@ -177,6 +177,11 @@ const HomeScreen: React.FC = () => {
           {topLooser?.[0] && <GainerListCard ishowGainer={'loss'} topperData={topLooser} />}
           {newsData?.[0] && <NewsListCard newsData={newsData} />}
           {videoData?.[0] && <VideoPlayerHomeCpmp VideoData={videoData} />}
+          {!isLoading && (
+            <Text style={styles.sebitxt} allowFontScaling={false}>
+              Stockyaari Technologies Private Limited{'\n'}SEBI REGISTRATION NUMBER: INH000018188
+            </Text>
+          )}
         </ScrollView>
       </View>
     </MainContainer>

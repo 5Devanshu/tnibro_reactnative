@@ -71,7 +71,8 @@ export enum CONSTANT_TEXT {
   NOT_NOW = 'Not Now',
   TRIGGERED_ALERTS = 'TRIGGERED ALERTS',
   SET_GREEN_SIGNAL = 'Set Green Signals On Star Rated Stocks By Default. So Whenever Any Star Rated Stock Trigger With Green Signal You Will Get The Notification.',
-  TOTAL_ALERTS = 'Total Alerts',
+  TOTAL_ALERTS = 'Total Active Alerts',
+  TOTAL_TRIGGER_ALERTS = 'Total Triggered Alerts',
   SEARCH_ANY_STOCKS = `Search any stock, (E.g: TATA MOTORS)...`,
 }
 export const ERROR_MESSAGES = {

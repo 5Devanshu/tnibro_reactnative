@@ -26,7 +26,7 @@ const AlertTabsScreen: React.FC = props => {
           tabBarItemStyle: styles.tabBarItemStyle, // Added tabBarItemStyle
         }}>
         <Tab.Screen name="Your Alerts" component={AlertScreen} />
-        <Tab.Screen name="StarStock" component={StarStocksAlertScreen} />
+        <Tab.Screen name="Star Stocks" component={StarStocksAlertScreen} />
       </Tab.Navigator>
     </MainContainer>
   );

@@ -1173,7 +1173,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
     // Use this for showing alerts when the page is focused
     if (isFocused) {
       AsyncStorage.getItem('userId').then(userid => {
-        dispatch(getAlert({userid}));
+        dispatch(getAlert({userid: userid}));
       });
     }
   }, [isFocused]);

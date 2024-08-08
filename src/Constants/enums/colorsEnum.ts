@@ -39,4 +39,13 @@ export enum COLORS {
   TAB_INACTIVE = '#585858',
   PrimaryBlack = '#494949',
   LOADER_COLOR = '#339502',
+  border_line = 'rgba(84, 84, 88, 0.65)',
+  red_color = '#FF3333', //rgb 255 44 61
+  blue_color = '#0A84FF', //rgb 10 132 255
+  text_color_gray = '#EBF5EB', //rgb(235 235 245, 0.6)
+  bottomsheet_background_color = '#1c1c1e',
+  separator = '#2c2c2c', // rgb 44 44 44
+  descGray = '#898989', // rgb 137 137 137
+  modalSlider = 'rgb(72, 72, 72)',
+  textInputBG = '#1e1e1e', // rgb 30 30 30
 }

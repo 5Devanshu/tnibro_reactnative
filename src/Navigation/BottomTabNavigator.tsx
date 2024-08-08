@@ -1,6 +1,6 @@
 import React, {useEffect, useState} from 'react';
 import {createBottomTabNavigator, BottomTabBarProps} from '@react-navigation/bottom-tabs';
-import {Image, Linking, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
+import {Alert, Image, Linking, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import {
   COLORS,
   TAB_BAR_NAME,
@@ -43,6 +43,7 @@ const BottomTabNavigator: React.FC = () => {
 
   const paymentData = useSelector(state => state.CreateSubscSlice);
   const {isSubscPlanSuccess} = paymentData;
+  const lock_data = useSelector((state: any) => state.HomeScreenSlice?.lock_data);
 
   useEffect(() => {
     const checkSubscriptionStatus = async () => {
@@ -89,6 +90,9 @@ const BottomTabNavigator: React.FC = () => {
     }
     return options.title !== undefined ? options.title : route.name;
   };
+  const phoneNumber = '9355789123';
+  const URL = `whatsapp://send?phone=91${phoneNumber}`;
+
   const MyTabBar: React.FC<BottomTabBarProps> = ({state, descriptors, navigation}) => {
     return (
       <View style={styles.tabBarCustomStyle}>
@@ -106,14 +110,18 @@ const BottomTabNavigator: React.FC = () => {
 
             if (!isFocused && !event.defaultPrevented) {
               if (label === 'Whatsapp') {
-                const url = 'https://whatsapp.com/channel/0029VaKLeAKBA1euEWO1Pk18';
-                Linking.canOpenURL(url).then(supported => {
-                  if (supported) {
-                    Linking.openURL(url);
-                  } else {
-                    console.log("Don't know how to open URI: " + url);
-                  }
-                });
+                Linking.canOpenURL(URL)
+                  .then(supported => {
+                    if (supported) {
+                      Linking.openURL(URL);
+                    } else {
+                      Alert.alert(
+                        'WhatsApp not found',
+                        'Please install WhatsApp to contact support.',
+                      );
+                    }
+                  })
+                  .catch(err => console.error('An error occurred', err));
               } else {
                 navigation.navigate({name: route.name, merge: true});
               }
@@ -152,22 +160,28 @@ const BottomTabNavigator: React.FC = () => {
   return (
     <Tab.Navigator tabBar={props => <MyTabBar {...props} />} screenOptions={screenOptions}>
       <Tab.Screen name="Home" component={HomeScreen} options={{title: 'Home'}} />
-      <Tab.Screen name={TAB_BAR_NAME.STOCKS} component={StockView} options={{title: 'Stocks'}} />
+      {!lock_data && (
+        <Tab.Screen name={TAB_BAR_NAME.STOCKS} component={StockView} options={{title: 'Stocks'}} />
+      )}
       <Tab.Screen
         name={TAB_BAR_NAME.SUBSCRIPTION}
         component={ActiveScreen}
         options={{title: 'Subscription'}}
       />
-      <Tab.Screen
-        name={TAB_BAR_NAME.REFER_SCREEN}
-        component={ReferScreen}
-        options={{title: 'Refer'}}
-      />
-      <Tab.Screen
-        name={TAB_BAR_NAME.WHATSAPP_SCREEN}
-        component={WhatsappScreen}
-        options={{title: 'Whatsapp'}}
-      />
+      {!lock_data && (
+        <Tab.Screen
+          name={TAB_BAR_NAME.REFER_SCREEN}
+          component={ReferScreen}
+          options={{title: 'Refer'}}
+        />
+      )}
+      {!lock_data && (
+        <Tab.Screen
+          name={TAB_BAR_NAME.WHATSAPP_SCREEN}
+          component={WhatsappScreen}
+          options={{title: 'Whatsapp'}}
+        />
+      )}
     </Tab.Navigator>
   );
 };
@@ -206,3 +220,12 @@ const styles = StyleSheet.create({
   },
 });
 export default React.memo(BottomTabNavigator);
+
+// const url = 'https://whatsapp.com/channel/0029VaKLeAKBA1euEWO1Pk18';
+// Linking.canOpenURL(url).then(supported => {
+//   if (supported) {
+//     Linking.openURL(url);
+//   } else {
+//     console.log("Don't know how to open URI: " + url);
+//   }
+// });

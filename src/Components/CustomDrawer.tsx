@@ -7,6 +7,8 @@ import {
   StyleSheet,
   Dimensions,
   ScrollView,
+  Linking,
+  Alert,
 } from 'react-native';
 import IMAGES from '../Constants/enums/ImagesEnum';
 import {useDispatch, useSelector} from 'react-redux';
@@ -170,8 +172,28 @@ const CustomDrawerContent = (props: any) => {
               />
             )}
         <View style={styles.version}>
-          <Text style={styles.infoText}>App Version</Text>
-          <Text style={styles.infoText}>{'V' + DeviceInfo.getVersion()}</Text>
+          <Text style={styles.infoText}>App Version {'V' + DeviceInfo.getVersion()}</Text>
+          <TouchableOpacity
+            activeOpacity={1}
+            onPress={() =>
+              Alert.alert(
+                'Contact Us',
+                'For any queries or support, please email us on support@stockyaari.com.',
+                [
+                  {
+                    text: 'Email',
+                    onPress: () => {
+                      Linking.openURL(`mailto:${CONSTANT_TEXT.CONTACT_SUPPORT_EMAIL}`);
+                    },
+                  },
+                  {
+                    text: 'OK',
+                  },
+                ],
+              )
+            }>
+            <Text style={styles.infoText}>support@stockyaari.com</Text>
+          </TouchableOpacity>
         </View>
       </View>
     </View>

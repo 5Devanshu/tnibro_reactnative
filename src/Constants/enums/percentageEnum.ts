@@ -5,6 +5,7 @@ export enum Percentage {
     PRECENTAGE_45 = '45%',
     PRECENTAGE_48 = '48%',
     PRECENTAGE_50 = '50%',
+    PRECENTAGE_55= '55%',
     PRECENTAGE_80 = '80%',
     PRECENTAGE_70 = '70%',
     PRECENTAGE_75 = '75%',

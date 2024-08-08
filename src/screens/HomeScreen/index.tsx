@@ -3,7 +3,7 @@ import {View, Text, ScrollView, BackHandler, Alert, Linking, Platform, Image} fr
 import MainContainer from '../../Components/MainContainer';
 import Header from './Header';
 import LocationBar from '../../Components/BackButton/LocationBar';
-import {CONSTANT_TEXT, styleBase} from '../../Constants/enums';
+import {CONSTANT_TEXT, styleBase, TAB_BAR_NAME} from '../../Constants/enums';
 import CategoryList from './Categories';
 import IndicesList from './IndicesList';
 import BannerCarousel from './Banner';
@@ -24,6 +24,7 @@ import {Loader} from '../../Components/Loader';
 // import {navigation} from '../../Navigation/NavigationService';
 import TinymceDataComp from './TinymceDataComp';
 import VersionCheck from 'react-native-version-check';
+import VideoModal from '../../Components/VideoModal';
 
 const HomeScreen: React.FC = () => {
   const dispatch = useDispatch();
@@ -46,6 +47,8 @@ const HomeScreen: React.FC = () => {
   const [tinymcedata, setTinymceData] = React.useState([]);
   const [topTrending, setTopTrending] = React.useState([]);
   const [videoData, setVideoData] = React.useState([]);
+  const [showVideomodal, setShowVideoModal] = React.useState(false);
+  const [VideoLink, setVideoLink] = React.useState();
 
   const getHomeScreenData = async () => {
     let userid = await AsyncStorage.getItem('userId');
@@ -64,10 +67,12 @@ const HomeScreen: React.FC = () => {
   useEffect(() => {
     if (ishomeScreemSuccess?.response) {
       setNewsData(ishomeScreemSuccess?.response?.[0]?.news);
-      setIndicesData(ishomeScreemSuccess?.response?.[0]?.nift_bank_fin);
+      // setIndicesData(ishomeScreemSuccess?.response?.[0]?.nift_bank_fin);
       setBannerData(ishomeScreemSuccess?.response?.[0]?.banner_data);
       setTinymceData(ishomeScreemSuccess?.response?.[0]?.tinymce_stocks);
       setVideoData(ishomeScreemSuccess?.response?.[0]?.youtube_videos);
+      setShowVideoModal(ishomeScreemSuccess?.response?.[0]?.lock_data); ///for videos
+      setVideoLink(ishomeScreemSuccess?.response?.[0]?.video_link?.[0]);
     }
   }, [ishomeScreemSuccess?.response]);
 
@@ -157,6 +162,12 @@ const HomeScreen: React.FC = () => {
     const backHandler = BackHandler.addEventListener('hardwareBackPress', backAction);
     return () => backHandler.remove();
   }, [navigation]);
+
+  const onPressPayment = () => {
+    navigation.navigate(TAB_BAR_NAME.SUBSCRIPTION);
+    setShowVideoModal(false);
+  };
+
   return (
     <MainContainer bgColor="#fff">
       <View style={styles.Container}>
@@ -184,6 +195,11 @@ const HomeScreen: React.FC = () => {
           )}
         </ScrollView>
       </View>
+      <VideoModal
+        onClose={onPressPayment}
+        seeAllModal={showVideomodal}
+        video={VideoLink && VideoLink}
+      />
     </MainContainer>
   );
 };

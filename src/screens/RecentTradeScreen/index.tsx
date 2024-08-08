@@ -132,6 +132,9 @@ const RecentTradeScreen: React.FC = ({route}) => {
             {symbol?.symbol}
           </Text>
         </View>
+        <Text style={styles.StoplossTxt} allowFontScaling={false}>
+          Set Your Stop-Loss According To Your Risk Capacity!
+        </Text>
         <Text style={styles.Currentrade} allowFontScaling={false}>
           Current Trade
         </Text>

@@ -29,13 +29,20 @@ const styles = StyleSheet.create({
     marginBottom: scaleWidth(16),
     textTransform: 'capitalize',
   },
+ StoplossTxt: {
+    color: COLORS.Black,
+    fontSize: normalizeFont(14),
+    fontWeight: '300',
+    marginBottom: scaleWidth(10),
+    fontFamily:FONTS.RobotoRegular
+  },
   tradeView: {
     alignSelf: 'flex-start',
     backgroundColor: COLORS.white,
     borderRadius: scaleWidth(6),
     paddingHorizontal: scaleWidth(25),
     paddingVertical: scaleHeight(10),
-    marginBottom: scaleHeight(22),
+    marginBottom: scaleHeight(10),
   },
   tradename: {
     color: COLORS.Black,
@@ -111,7 +118,7 @@ const styles = StyleSheet.create({
     color: COLORS.Black,
     fontSize: normalizeFont(16),
     fontWeight: '500',
-    marginTop: scaleHeight(32),
+    marginTop: scaleHeight(20),
     marginBottom: scaleHeight(14),
   },
   Redalertbox: {

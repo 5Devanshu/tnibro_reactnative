@@ -1,7 +1,6 @@
 import React, {useState} from 'react';
-import {Dimensions, StyleSheet, View, Image, Alert, TouchableOpacity} from 'react-native';
+import {Dimensions, StyleSheet, View, Image, TouchableOpacity} from 'react-native';
 import Carousel from 'react-native-reanimated-carousel';
-import IMAGES from '../../../Constants/enums/ImagesEnum';
 import {COLORS, scaleHeight, scaleWidth} from '../../../Constants/enums';
 
 interface MyComponentProps {
@@ -39,7 +38,7 @@ const BannerCarousel: React.FC<MyComponentProps> = props => {
     <View style={{flex: 1}}>
       <Carousel
         width={width}
-        height={150}
+        height={190}
         data={bannerData}
         autoPlay={true}
         pagingEnabled={pagingEnabled}
@@ -63,7 +62,7 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     overflow: 'hidden',
-    marginHorizontal: scaleWidth(25),
+    marginHorizontal: scaleWidth(10),
     backgroundColor: COLORS.gray,
   },
   img: {

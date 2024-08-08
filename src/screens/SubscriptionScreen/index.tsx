@@ -355,11 +355,12 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
           Join Premium Now
         </Text>
         <Text style={styles.centermessage} allowFontScaling={false}>
-          <Text style={{fontWeight: '900'}}>30 Days </Text>100%{'\n'}Instant Guaranteed
+          Instant Guaranteed
           <Text style={{fontWeight: '900', color: '#017F38'}}> Refund</Text>
         </Text>
+        <Text style={styles.mainheader} allowFontScaling={false}>Anytime within 30 days</Text>
         <Text style={styles.lastMessage} allowFontScaling={false}>
-          "No Questions will be asked !"
+          "No questions will be asked !"
         </Text>
       </View>
     );

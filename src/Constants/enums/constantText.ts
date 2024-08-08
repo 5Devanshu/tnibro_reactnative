@@ -74,6 +74,7 @@ export enum CONSTANT_TEXT {
   TOTAL_ALERTS = 'Total Active Alerts',
   TOTAL_TRIGGER_ALERTS = 'Total Triggered Alerts',
   SEARCH_ANY_STOCKS = `Search any stock, (E.g: TATA MOTORS)...`,
+  CONTACT_SUPPORT_EMAIL = 'support@stockyaari.com',
 }
 export const ERROR_MESSAGES = {
   NO_INTERNET: 'No internet',

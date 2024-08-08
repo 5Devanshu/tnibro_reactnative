@@ -33,7 +33,8 @@ const CouponList: React.FC<CouponListProps> = ({data, onPressCoupon}) => {
         <Text ellipsizeMode="clip" numberOfLines={1} style={styles.dash}>
           - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
         </Text>
-        <Text style={styles.descriptiontxt}>{item?.discount}</Text>
+        {item?.description && <Text style={styles.descriptiontxt}>{item?.description}</Text>}
+        {item?.discount && <Text style={styles.descriptiontxt}>{item?.discount}</Text>}
       </View>
     );
   };

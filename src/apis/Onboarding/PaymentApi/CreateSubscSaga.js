@@ -199,6 +199,7 @@ function* coupon_validationApi(action) {
       ),
     );
     yield put(coupon_validationSuccess(response?.data));
+    ToastHandler(true, 'Coupon Applied Successfully');
   } catch (error) {
     ToastHandler(false, error?.response?.data?.response ?? '');
     yield put(coupon_validationFailure(error?.response));

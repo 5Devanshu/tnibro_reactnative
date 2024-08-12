@@ -588,6 +588,7 @@ const Dashboard: React.FC<any> = (props: any) => {
             paddingHorizontal: scaleWidth(30),
             marginTop: 22,
             alignItems: 'center',
+            justifyContent: 'space-between',
           }}>
           <DropdownComnComponent
             title="Screen Refresh"
@@ -659,8 +660,10 @@ const Dashboard: React.FC<any> = (props: any) => {
           ]}>
           {isloader ? (
             <View style={styles.loaderContainer}>
-              <ActivityIndicator size={CONSTANT_TEXT.LARGE} color="blue" />
-              <Text style={{color: 'blue', marginTop: scaleHeight(10)}}>Refreshing Data</Text>
+              <ActivityIndicator size={CONSTANT_TEXT.LARGE} color={COLORS.LOADER_COLOR} />
+              <Text style={{color: COLORS.LOADER_COLOR, marginTop: scaleHeight(10)}}>
+                Refreshing Data
+              </Text>
             </View>
           ) : TabDataErrorMsg ? (
             <View style={styles.loaderContainer}>

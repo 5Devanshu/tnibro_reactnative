@@ -219,7 +219,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
           } else if (j === 15) {
             //
           } else if (j === 16) {
-            let temp = JSON.parse(isdashboardScreenerSuccess[i][headers[j]]);
+            let temp = isdashboardScreenerSuccess[i][headers[j]];
             testArr.push(temp?.year_low || '--');
           } else {
             testArr.push(isdashboardScreenerSuccess[i][headers[j]]);
@@ -247,20 +247,20 @@ const TableComponent: React.FC<TableComponentProps> = ({
       let temp = [...response];
       if (direction === 'asc') {
         temp.sort(function (a, b) {
-          if (a.symbol < b.symbol) {
+          if (a.stock_id_id__name < b.stock_id_id__name) {
             return -1;
           }
-          if (a.symbol > b.symbol) {
+          if (a.stock_id_id__name > b.stock_id_id__name) {
             return 1;
           }
           return 0;
         });
       } else {
         temp.sort(function (a, b) {
-          if (a.symbol < b.symbol) {
+          if (a.stock_id_id__name < b.stock_id_id__name) {
             return 1;
           }
-          if (a.symbol > b.symbol) {
+          if (a.stock_id_id__name > b.stock_id_id__name) {
             return -1;
           }
           return 0;
@@ -722,8 +722,10 @@ const TableComponent: React.FC<TableComponentProps> = ({
   };
 
   const handleAlertSubscribe = async (data: any, symbol_id: number) => {
-    const temp = isdashboardScreenerSuccess.findIndex((item: any) => item?.symbol === data);
-    await setActivePrice(isdashboardScreenerSuccess[temp]?.CMP);
+    const temp = isdashboardScreenerSuccess.findIndex(
+      (item: any) => item?.stock_id_id__name === data,
+    );
+    await setActivePrice(isdashboardScreenerSuccess[temp]?.close);
     setActiveSymbol(data);
     setSymbolId(symbol_id);
     setShowPriceDialog(true);

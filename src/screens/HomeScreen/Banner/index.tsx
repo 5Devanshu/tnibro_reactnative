@@ -42,7 +42,7 @@ const BannerCarousel: React.FC<MyComponentProps> = props => {
         data={bannerData}
         autoPlay={true}
         pagingEnabled={pagingEnabled}
-        scrollAnimationDuration={1000}
+        scrollAnimationDuration={3000}
         onSnapToItem={index => setCurrentIndex(index)}
         renderItem={({item}) => (
           <View style={styles.CarouselItem}>

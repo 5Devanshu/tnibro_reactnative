@@ -358,7 +358,9 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
           Instant Guaranteed
           <Text style={{fontWeight: '900', color: '#017F38'}}> Refund</Text>
         </Text>
-        <Text style={styles.mainheader} allowFontScaling={false}>Anytime within 30 days</Text>
+        <Text style={styles.mainheader} allowFontScaling={false}>
+          Anytime within 30 days
+        </Text>
         <Text style={styles.lastMessage} allowFontScaling={false}>
           "No questions will be asked !"
         </Text>
@@ -390,7 +392,7 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
       {isLoadingsubscription_plan ? (
         <Loader />
       ) : (
-        <>
+        <View style={{flex: 1}}>
           <ScrollView showsVerticalScrollIndicator={false} style={styles.scrollviewDe}>
             <View style={styleBase.inrowspaceBetween}>
               <Text allowFontScaling={false} style={styles.Header_Text}>
@@ -454,30 +456,29 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
                 )}
               </View>
             </TouchableOpacity>
-            <GradientButton
+            {/* <GradientButton
               text={`Pay Now ₹${NET_PAYABLE_AMOUNT}`}
               onPress={onPressNext}
               style={styles.gradientStyle}
               textStyle={styles.buttonText}
               isLoading={isLoading}
-            />
-
-            {/* <LinearGradient colors={['#4BD874', '#2E8447']} style={styles.graidentView}>
-              <TouchableOpacity onPress={onPressNext}>
-                <View style={styles.gradientStyle}>
-                  {isLoading ? (
-                    <ActivityIndicator size="small" color="#fff" />
-                  ) : (
-                    <Text allowFontScaling={false} style={[styles.buttonText]}>
-                      Pay Now ₹{NET_PAYABLE_AMOUNT}
-                    </Text>
-                  )}
-                </View>
-              </TouchableOpacity>
-            </LinearGradient> */}
+            /> */}
 
             <SubscriptionAgreementText />
           </ScrollView>
+          <LinearGradient colors={['#4BD874', '#2E8447']} style={styles.graidentView}>
+            <TouchableOpacity onPress={onPressNext}>
+              <View style={styles.gradientStyle}>
+                {isLoading ? (
+                  <ActivityIndicator size="small" color="#fff" />
+                ) : (
+                  <Text allowFontScaling={false} style={[styles.buttonText]}>
+                    Pay Now ₹{NET_PAYABLE_AMOUNT}
+                  </Text>
+                )}
+              </View>
+            </TouchableOpacity>
+          </LinearGradient>
           {!showUpdateModal() && (
             <UpdateProfileField
               isVisible={modalVisible}
@@ -485,7 +486,7 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
               onSubmit={onSubmitProfileDetail}
             />
           )}
-        </>
+        </View>
       )}
     </MainContainer>
   );

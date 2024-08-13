@@ -154,13 +154,14 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   graidentView: {
-    alignSelf: 'center',
-    borderRadius: scaleWidth(16),
-    marginTop: scaleHeight(39),
+    // alignSelf: 'center',
+    // borderRadius: scaleWidth(16),
+    marginTop: scaleHeight(20),
+    marginBottom: 10,
   },
   gradientStyle: {
     paddingVertical: scaleHeight(20),
-    paddingHorizontal: scaleWidth(72),
+    paddingHorizontal: scaleWidth(80),
   },
   buttonText: {
     color: '#FFF',

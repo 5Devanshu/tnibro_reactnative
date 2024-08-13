@@ -141,7 +141,7 @@ const UpdateProfileField = ({isVisible, onClose, onSubmit}) => {
                       autoCorrect={false}
                       keyboardType="number-pad"
                       onChangeText={handleChange('phoneno')}
-                      style={[styles.input, {color: 'silver'}]}
+                      style={[styles.input]}
                       onBlur={handleBlur('phoneno')}
                       value={values.phoneno}
                       editable={false}

@@ -164,8 +164,8 @@ const HomeScreen: React.FC = () => {
   }, [navigation]);
 
   const onPressPayment = () => {
-    navigation.navigate(TAB_BAR_NAME.SUBSCRIPTION);
     setShowVideoModal(false);
+    navigation.navigate(TAB_BAR_NAME.SUBSCRIPTION);
   };
 
   return (

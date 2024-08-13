@@ -22,7 +22,7 @@ export const styles = StyleSheet.create({
     borderRadius: scaleWidth(FixedValue.CONSTANT_VALUE_24),
     backgroundColor: '#F3FFF6',
     width: Percentage.PRECENTAGE_100,
-    height: scaleHeight(300),
+    // height: scaleHeight(300),
     paddingHorizontal: scaleWidth(FixedValue.CONSTANT_VALUE_30),
   },
   modalClose: {

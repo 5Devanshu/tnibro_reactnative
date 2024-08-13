@@ -1,8 +1,11 @@
 import React from 'react';
-import {Text, View, Dimensions} from 'react-native';
+import {Text, View, Dimensions, Image, TouchableOpacity, Linking, Alert} from 'react-native';
 import Modal from 'react-native-modal';
 import {styles} from './styles';
 import YoutubeIframe from 'react-native-youtube-iframe';
+import GradientButton from '../Button/GradientButton';
+import {scaleHeight, styleBase, TAB_BAR_NAME} from '../../Constants/enums';
+import IMAGES from '../../Constants/enums/ImagesEnum';
 
 interface IndexData {
   video: any;
@@ -25,6 +28,9 @@ const VideoModal: React.FC<IndexData> = props => {
   if (!videoId) {
     return <Text>Invalid video link</Text>;
   }
+  const phoneNumber = '9355789123';
+  const URL = `whatsapp://send?phone=91${phoneNumber}`;
+
   return (
     <Modal
       propagateSwipe={true}
@@ -40,15 +46,42 @@ const VideoModal: React.FC<IndexData> = props => {
       backdropTransitionOutTiming={0}
       backdropOpacity={0.1}>
       <View style={styles.modalContainer}>
-        <View style={{marginTop: 60}}>
+        <View style={{marginTop: 60, paddingBottom: 10}}>
           <YoutubeIframe
             videoId={videoId}
-            height={350}
+            height={200}
             play={false}
             onReady={() => console.log('ready---')}
             onChangeState={e => console.log('onchange', e)}
             onError={e => console.log('error', e)}
           />
+          <View style={styleBase.inrowspaceBetween}>
+            <TouchableOpacity
+              onPress={() => {
+                Linking.canOpenURL(URL).then(supported => {
+                  if (supported) {
+                    Linking.openURL(URL);
+                  } else {
+                    Alert.alert(
+                      'WhatsApp not found',
+                      'Please install WhatsApp to contact support.',
+                    );
+                  }
+                });
+              }}>
+              <Image
+                source={IMAGES.whatsapp}
+                style={{height: 45, width: 45, marginTop: scaleHeight(25)}}
+              />
+            </TouchableOpacity>
+
+            <GradientButton
+              text={`Go to Subscription`}
+              onPress={() => {
+                onClose();
+              }}
+            />
+          </View>
         </View>
       </View>
     </Modal>

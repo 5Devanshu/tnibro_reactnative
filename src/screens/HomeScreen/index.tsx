@@ -25,6 +25,7 @@ import {Loader} from '../../Components/Loader';
 import TinymceDataComp from './TinymceDataComp';
 import VersionCheck from 'react-native-version-check';
 import VideoModal from '../../Components/VideoModal';
+import AdvertismentComponent from './AdvertismentComponent/index';
 
 const HomeScreen: React.FC = () => {
   const dispatch = useDispatch();
@@ -49,6 +50,9 @@ const HomeScreen: React.FC = () => {
   const [videoData, setVideoData] = React.useState([]);
   const [showVideomodal, setShowVideoModal] = React.useState(false);
   const [VideoLink, setVideoLink] = React.useState();
+  const [bannerUrl, setBannerUrl] = useState(null);
+
+  const currentScreen = 'home_advertisment';
 
   const getHomeScreenData = async () => {
     let userid = await AsyncStorage.getItem('userId');
@@ -83,6 +87,15 @@ const HomeScreen: React.FC = () => {
       setTopTrending(ishome_stockSuccess?.response?.[0]?.top_trending);
     }
   }, [ishome_stockSuccess?.response]);
+
+  useEffect(() => {
+    const banner = isAdvertisementBannerSuccess?.response?.data.find(
+      b => b.screen_name === currentScreen,
+    );
+    if (banner) {
+      setBannerUrl(banner.screen_url);
+    }
+  }, [isAdvertisementBannerSuccess]);
 
   useEffect(() => {
     const checkAppVersion = async () => {
@@ -179,6 +192,7 @@ const HomeScreen: React.FC = () => {
         <ScrollView showsVerticalScrollIndicator={false}>
           {bannerData?.[0] && <BannerCarousel bannerData={bannerData} />}
           {/* <IndicesList indicesData={IndicesData} /> */}
+          {bannerUrl && <AdvertismentComponent />}
           <CategoryList />
           {tinymcedata?.[0]?.symbol && (
             <TinymceDataComp text_content={tinymcedata && tinymcedata?.[0]?.symbol} />

@@ -36,7 +36,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginHorizontal: scaleWidth(25),
     marginTop: scaleHeight(20),
-    marginBottom: scaleHeight(20),
+    marginBottom: scaleHeight(12),
   },
   searchBar: {
     padding: scaleHeight(10),

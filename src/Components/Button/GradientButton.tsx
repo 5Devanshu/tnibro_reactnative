@@ -17,6 +17,7 @@ interface CommonButtonProps {
   text: string;
   gradientColors?: string[];
   style?: ViewStyle;
+  mainstyle?: ViewStyle;
   textStyle?: TextStyle;
   isLoading?: boolean;
 }
@@ -28,9 +29,10 @@ const GradientButton: React.FC<CommonButtonProps> = ({
   style,
   textStyle,
   isLoading,
+  mainstyle,
 }) => {
   return (
-    <LinearGradient colors={gradientColors} style={[styles.gradientView]}>
+    <LinearGradient colors={gradientColors} style={[styles.gradientView, mainstyle]}>
       <TouchableOpacity onPress={onPress}>
         <View style={[styles.button, style]}>
           {isLoading ? (

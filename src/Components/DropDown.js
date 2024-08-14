@@ -2,7 +2,7 @@ import React, {useRef, useState} from 'react';
 import {FlatList, StyleSheet, Text, TouchableOpacity, Modal, View, Dimensions} from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import Flag from 'react-native-flags';
-import { scaleHeight, scaleWidth } from '../Constants/enums';
+import {scaleHeight, scaleWidth} from '../Constants/enums';
 
 const Dropdown = ({data, onSelect}) => {
   const DropdownButton = useRef();
@@ -38,10 +38,14 @@ const Dropdown = ({data, onSelect}) => {
       ]}
       onPress={() => onItemPress(item)}>
       <View style={styles.listItemContainer}>
-        <Text allowFontScaling={false} style={styles.country}>{item.country}</Text>
+        <Text allowFontScaling={false} style={styles.country}>
+          {item.country}
+        </Text>
         <Flag code={item?.iso} size={32} />
       </View>
-      <Text allowFontScaling={false} style={[styles.country,{marginTop:10}]}>More to come</Text>
+      <Text allowFontScaling={false} style={[styles.country, {marginTop: 10}]}>
+        More to come
+      </Text>
     </TouchableOpacity>
   );
 
@@ -68,9 +72,13 @@ const Dropdown = ({data, onSelect}) => {
         {renderDropdown()}
         <View style={styles.selectBtn}>
           {selectedCountry ? (
-            <Text allowFontScaling={false} style={styles.selectBtnTxt}>{selectedCountry?.country}</Text>
+            <Text allowFontScaling={false} style={styles.selectBtnTxt}>
+              {selectedCountry?.country}
+            </Text>
           ) : (
-            <Text allowFontScaling={false} style={styles.selectBtnTxt}>Select your Country</Text>
+            <Text allowFontScaling={false} style={styles.selectBtnTxt}>
+              Select your Country
+            </Text>
           )}
         </View>
       </LinearGradient>

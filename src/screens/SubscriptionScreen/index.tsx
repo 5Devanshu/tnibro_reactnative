@@ -328,14 +328,14 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
             </Text>
             <View style={[styleBase.inRow, styleBase.inCenter]}>
               <Text style={styles.txttotalamount} allowFontScaling={false}>
-                ₹10000
+                ₹5499
               </Text>
               <LinearGradient
                 colors={['#4BD874', '#2E8447']}
                 style={{marginHorizontal: 15, borderRadius: 5}}>
                 <View style={styles.offerView}>
                   <Text style={styles.offertxt} allowFontScaling={false}>
-                    65%
+                    35%
                     <Text style={styles.offertxtoff} allowFontScaling={false}>
                       OFF
                     </Text>

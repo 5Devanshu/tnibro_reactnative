@@ -2,6 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key></key>
+	<string></string>
 	<key>BGTaskSchedulerPermittedIdentifiers</key>
 	<array>
 		<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
@@ -39,24 +41,25 @@
 	</array>
 	<key>CFBundleVersion</key>
 	<string>22</string>
+	<key>CodePushDeploymentKey</key>
+	<string>viHWjHOsH7ZiJ-yU5u1YQ_zPPHRMGpUE9VvGU</string>
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
 		<string>tez</string>
 		<string>phonepe</string>
 		<string>paytmmp</string>
-	    <string>whatsapp</string>
+		<string>whatsapp</string>
 	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSAppTransportSecurity</key>
 	<dict/>
+	<key>NSCameraUsageDescription</key>
+	<string>We need your permission to use your camera</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string></string>
 	<key>NSPhotoLibraryUsageDescription</key>
-    <string>We need your permission to access your photo library</string>
-    <key>NSCameraUsageDescription</key>
-    <string>We need your permission to use your camera</string>
-
+	<string>We need your permission to access your photo library</string>
 	<key>UIAppFonts</key>
 	<array>
 		<string>Montreal-Light.ttf</string>

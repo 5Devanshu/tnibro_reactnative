@@ -3,6 +3,10 @@
 #import <React/RCTBundleURLProvider.h>
 #import <Firebase.h>
 #import <TSBackgroundFetch/TSBackgroundFetch.h>
+#import <CodePush/CodePush.h>
+#import <AppCenterReactNative.h>
+#import <AppCenterReactNativeAnalytics.h>
+#import <AppCenterReactNativeCrashes.h>
 
 @implementation AppDelegate
 
@@ -13,6 +17,9 @@
   [FIRApp configure];
   [RNFBDynamicLinksAppDelegateInterceptor sharedInstance];
   self.moduleName = @"tnibro";
+  [AppCenterReactNative register];
+  [AppCenterReactNativeAnalytics registerWithInitiallyEnabled:true];
+  [AppCenterReactNativeCrashes registerWithAutomaticProcessing];
   return [super application:application didFinishLaunchingWithOptions:launchOptions];
 }
 
@@ -21,7 +28,7 @@
 #if DEBUG
   return [[RCTBundleURLProvider sharedSettings] jsBundleURLForBundleRoot:@"index"];
 #else
-  return [[NSBundle mainBundle] URLForResource:@"main" withExtension:@"jsbundle"];
+  return [CodePush bundleURL];
 #endif
 }
 

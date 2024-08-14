@@ -13,8 +13,12 @@ import {scaleWidth, styleBase} from './src/Constants/enums';
 import {GestureHandlerRootView} from 'react-native-gesture-handler';
 import NoInternetModal from './src/Components/Modal/NoInternetModal';
 import OneSignalConfig from './src/Services/PushNotification';
+import CodePush from 'react-native-code-push';
 
-export default function App() {
+// export default
+let codePushOptions = { checkFrequency: CodePush.CheckFrequency.ON_APP_START };
+
+function App() {
   const [initialRouteName, setInitialRouteName] = React.useState<string | undefined>();
 
   const renderFlashMessageIcon = icon => (
@@ -40,3 +44,5 @@ export default function App() {
     </GestureHandlerRootView>
   );
 }
+export default CodePush(codePushOptions)(App);
+

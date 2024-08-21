@@ -40,6 +40,9 @@ const HomeScreen: React.FC = () => {
     ishome_stockSuccess,
     isAdvertisementBannerSuccess,
   } = HomeScreeneData;
+  const paymentData = useSelector((state: any) => state.CreateSubscSlice);
+  const {isSubscribed, isPremiumUser} = paymentData;
+
   const [newsData, setNewsData] = useState([]);
   const [topGainers, setTopGainers] = useState([]);
   const [topLooser, setTopLooser] = useState([]);
@@ -192,7 +195,7 @@ const HomeScreen: React.FC = () => {
         <ScrollView showsVerticalScrollIndicator={false}>
           {bannerData?.[0] && <BannerCarousel bannerData={bannerData} />}
           {/* <IndicesList indicesData={IndicesData} /> */}
-          {bannerUrl && <AdvertismentComponent />}
+          {isPremiumUser ? null : bannerUrl && <AdvertismentComponent />}
           <CategoryList />
           {tinymcedata?.[0]?.symbol && (
             <TinymceDataComp text_content={tinymcedata && tinymcedata?.[0]?.symbol} />

@@ -5,7 +5,6 @@ import styles from './styles';
 import {navigation, push} from '../../../Navigation/NavigationService';
 import {ROUTE_NAME, TAB_BAR_NAME} from '../../../Constants/enums';
 import {useSelector} from 'react-redux';
-import {boolean} from 'yup';
 
 interface CategoryProps {
   category: string;

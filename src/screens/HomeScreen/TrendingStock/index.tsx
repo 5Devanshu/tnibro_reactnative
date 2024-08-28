@@ -139,7 +139,8 @@ const styles = StyleSheet.create({
   headerText: {
     color: '#2C362C',
     fontSize: normalizeFont(16),
-    fontWeight: '600',
+    // fontWeight: '600',
+    fontFamily: FONTS.RobotoBold,
   },
   txtSeeall: {
     color: '#C2C2C2',

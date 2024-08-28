@@ -33,6 +33,7 @@ import {navigation, goBack} from '../../../Navigation/NavigationService';
 import {ROUTE_NAME, styleBase} from '../../../Constants/enums';
 import LinearGradient from 'react-native-linear-gradient';
 import {showSubscriptionAlert} from '../../../utils/showSubscriptionAlert';
+import FONTS from '../../../Constants/enums/Fonts';
 
 interface SearchDetailProps {
   // navigation: any;
@@ -219,6 +220,15 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
             source={IMAGES.Logotnibro}
           />
         </View>
+        <Text
+          style={{
+            marginTop: scaleHeight(5),
+            fontSize: normalizeFont(15),
+            color: COLORS.Black,
+            fontFamily: FONTS.RobotoRegular,
+          }}>
+          {item?.company_name}
+        </Text>
         <View style={styles.BuysignalView}>
           <View style={{width: '65%'}}>
             <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>

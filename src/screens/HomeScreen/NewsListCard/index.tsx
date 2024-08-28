@@ -111,6 +111,7 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.8,
     shadowRadius: 2,
     elevation: 5,
+    marginLeft: scaleWidth(15),
   },
   image: {
     height: scaleWidth(180),

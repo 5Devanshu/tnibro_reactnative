@@ -1,5 +1,6 @@
 import {StyleSheet} from 'react-native';
 import {COLORS, normalizeFont, scaleHeight, scaleWidth} from '../../../Constants/enums';
+import FONTS from '../../../Constants/enums/Fonts';
 
 const styles = StyleSheet.create({
   container: {
@@ -14,7 +15,8 @@ const styles = StyleSheet.create({
   headerText: {
     color: '#1D1D21',
     fontSize: normalizeFont(16),
-    fontWeight: '600',
+    // fontWeight: '600',
+    fontFamily: FONTS.RobotoBold,
   },
   txtSeeall: {
     color: '#C2C2C2',

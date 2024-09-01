@@ -15,7 +15,14 @@ import {useDispatch, useSelector} from 'react-redux';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {getProfileData, loginReset} from '../apis/Onboarding/authenticationSlice';
 import {CONSTANT_TEXT} from '../Constants/enums/constantText';
-import {COLORS, dynamicSize, normalizeFont, scaleHeight, scaleWidth} from '../Constants/enums';
+import {
+  COLORS,
+  dynamicSize,
+  normalizeFont,
+  scaleHeight,
+  scaleWidth,
+  styleBase,
+} from '../Constants/enums';
 import DeviceInfo from 'react-native-device-info';
 
 const {height} = Dimensions.get('window');
@@ -61,6 +68,8 @@ const CustomDrawerContent = (props: any) => {
     AsyncStorage.removeItem('segment_Detail');
     AsyncStorage.removeItem('isverified');
   };
+  const phoneNumber = '9355789123';
+  const URL = `whatsapp://send?phone=91${phoneNumber}`;
 
   const handleLogout = async () => {
     await removeLocalStorage();
@@ -173,27 +182,49 @@ const CustomDrawerContent = (props: any) => {
             )}
         <View style={styles.version}>
           <Text style={styles.infoText}>App Version {'V' + DeviceInfo.getVersion()}</Text>
-          <TouchableOpacity
-            activeOpacity={1}
-            onPress={() =>
-              Alert.alert(
-                'Contact Us',
-                'For any queries or support, please email us on support@stockyaari.com.',
-                [
-                  {
-                    text: 'Email',
-                    onPress: () => {
-                      Linking.openURL(`mailto:${CONSTANT_TEXT.CONTACT_SUPPORT_EMAIL}`);
+          <View style={styleBase.inRow}>
+            <TouchableOpacity
+              activeOpacity={1}
+              onPress={() =>
+                Alert.alert(
+                  'Contact Us',
+                  'For any queries or support, please email us on support@stockyaari.com.',
+                  [
+                    {
+                      text: 'Email',
+                      onPress: () => {
+                        Linking.openURL(`mailto:${CONSTANT_TEXT.CONTACT_SUPPORT_EMAIL}`);
+                      },
                     },
-                  },
-                  {
-                    text: 'OK',
-                  },
-                ],
-              )
-            }>
-            <Text style={styles.infoText}>support@stockyaari.com</Text>
-          </TouchableOpacity>
+                    {
+                      text: 'OK',
+                    },
+                  ],
+                )
+              }>
+              <Text style={styles.infoText}>support@stockyaari.com</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              onPress={() => {
+                Linking.canOpenURL(URL)
+                  .then(supported => {
+                    if (supported) {
+                      Linking.openURL(URL);
+                    } else {
+                      Alert.alert(
+                        'WhatsApp not found',
+                        'Please install WhatsApp to contact support.',
+                      );
+                    }
+                  })
+                  .catch(err => console.error('An error occurred', err));
+              }}>
+              <Image
+                source={IMAGES.whatsapp}
+                style={{height: scaleHeight(30), width: scaleWidth(30), marginLeft: scaleWidth(10)}}
+              />
+            </TouchableOpacity>
+          </View>
         </View>
       </View>
     </View>

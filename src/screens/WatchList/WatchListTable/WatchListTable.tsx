@@ -5,6 +5,7 @@ import {
   Platform,
   SafeAreaView,
   Text,
+  TextInput,
   TouchableOpacity,
   View,
 } from 'react-native';
@@ -18,6 +19,8 @@ import SymbolPopup from './ModalComponent';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import WatchTableComponent from '../../Dashboard/TableComponent/WatchlistTable';
 import styles from './style';
+import MainContainer from '../../../Components/MainContainer';
+import {scaleHeight, scaleWidth} from '../../../Constants/enums';
 
 interface WatchListProps {
   navigation: any;
@@ -27,6 +30,11 @@ const WatchListTable: React.FC<WatchListProps> = ({navigation, route}) => {
   const {watchlist_id, name, description} = route.params;
   const dispatch = useDispatch();
   const {height} = Dimensions.get('window');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [WatchListData, setWatchListData] = useState();
+  const [originalData, setOriginalData] = useState([]);
+  const [modalVisible, setModalVisible] = useState(false);
+
   const watchListData = useSelector((state: any) => state.totalWatchlist);
   const {
     isWatchlistTableSuccess,
@@ -36,7 +44,7 @@ const WatchListTable: React.FC<WatchListProps> = ({navigation, route}) => {
     noTabClickData,
     isWatchlistTableError,
   } = watchListData;
-  const [modalVisible, setModalVisible] = useState(false);
+
   useEffect(() => {
     getWatchListTable();
   }, []);
@@ -50,17 +58,25 @@ const WatchListTable: React.FC<WatchListProps> = ({navigation, route}) => {
           userid: userid,
         }),
       );
+      dispatch(getSymbolList({userid: userid}));
     }
   };
-
-  const getSymbol = async () => {
-    //disptch the symbol list in modal
-    const userid = await AsyncStorage.getItem('userId');
-    dispatch(getSymbolList({userid: userid}));
-  };
   useEffect(() => {
-    getSymbol();
-  }, []);
+    if (isWatchlistTableSuccess) {
+      setWatchListData(isWatchlistTableSuccess);
+      setOriginalData(isWatchlistTableSuccess);
+    }
+  }, [isWatchlistTableSuccess]);
+  useEffect(() => {
+    if (searchQuery) {
+      const filteredData = originalData.filter(item =>
+        item?.symbol.toLowerCase().includes(searchQuery.toLowerCase()),
+      );
+      setWatchListData(filteredData);
+    } else {
+      setWatchListData(originalData);
+    }
+  }, [searchQuery, originalData]);
 
   const onAddWatchlistPress = () => {
     setModalVisible(true);
@@ -70,15 +86,41 @@ const WatchListTable: React.FC<WatchListProps> = ({navigation, route}) => {
     setModalVisible(false);
   };
   return (
-    <SafeAreaView style={styles.safeArea}>
+    <MainContainer bgColor="#E5FFED">
       <View style={styles.backgroundcolor}>
         <View style={styles.container}>
-          <TouchableOpacity
-            onPress={() => navigation.goBack()}
-            hitSlop={{top: 20, bottom: 20, left: 50, right: 50}}
-            style={{marginTop: Platform.OS === 'ios' ? 0 : 30}}>
-            <Image source={IMAGES.Back_Icon} style={styles.backIcon} />
-          </TouchableOpacity>
+          <View
+            style={{
+              flexDirection: 'row',
+              alignItems: 'center',
+              marginTop: Platform.OS === 'android' ? scaleHeight(20) : 0,
+            }}>
+            <View>
+              <TouchableOpacity
+                onPress={() => navigation.goBack()}
+                hitSlop={{top: 20, bottom: 20, left: 50}}>
+                <Image source={IMAGES.Back_Icon} style={styles.backIcon} />
+              </TouchableOpacity>
+            </View>
+
+            <View style={styles.searchBox}>
+              <Image
+                alt=""
+                resizeMode="contain"
+                style={styles.searchIcon}
+                source={IMAGES.BOTTOM_TAB_ICON.HomeSearch}
+              />
+              <TextInput
+                allowFontScaling={false}
+                style={[styles.searchInput]}
+                onChangeText={text => setSearchQuery(text)}
+                value={searchQuery}
+                placeholder={CONSTANT_TEXT.SEARCH_WATCHLIST_STOCKS}
+                placeholderTextColor="gray"
+                keyboardType="default"
+              />
+            </View>
+          </View>
           <Text allowFontScaling={false} style={styles.header}>
             {name}
           </Text>
@@ -100,7 +142,14 @@ const WatchListTable: React.FC<WatchListProps> = ({navigation, route}) => {
             watchlistid={watchlist_id}
           />
         </View>
-        <View style={styles.tableContainer}>
+        <View
+          style={[
+            styles.tableContainer,
+            {
+              marginTop: scaleHeight(10),
+              paddingLeft: scaleWidth(10),
+            },
+          ]}>
           {tableloading ? (
             isWatchlistTableError ? (
               <View style={styles.loaderContainer}>
@@ -126,13 +175,13 @@ const WatchListTable: React.FC<WatchListProps> = ({navigation, route}) => {
             </View>
           ) : (
             <WatchTableComponent
-              isdashboardScreenerSuccess={isWatchlistTableSuccess}
+              isdashboardScreenerSuccess={WatchListData && WatchListData}
               isScreenerSaveData={isWatchlistTable}
             />
           )}
         </View>
       </View>
-    </SafeAreaView>
+    </MainContainer>
   );
 };
 export default WatchListTable;

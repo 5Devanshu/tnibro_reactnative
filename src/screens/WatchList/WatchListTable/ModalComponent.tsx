@@ -32,7 +32,8 @@ const ModalComponent = (props: any) => {
   const {isSymbolListSuccess, isSymbolSuccess, isWatchlistTableSuccess, isdeleteSymbolSuccess} =
     watchListData;
   const listing = isSymbolListSuccess?.response;
-  const watchlistSymbols = isWatchlistTableSuccess.map(item => item.symbol);
+  const watchlistSymbols =
+    isWatchlistTableSuccess && isWatchlistTableSuccess.map(item => item.symbol);
   const newListing =
     isSymbolListSuccess &&
     isSymbolListSuccess?.response?.map(value => {

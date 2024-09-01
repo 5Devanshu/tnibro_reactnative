@@ -90,8 +90,9 @@ const BottomTabNavigator: React.FC = () => {
     }
     return options.title !== undefined ? options.title : route.name;
   };
-  const phoneNumber = '9355789123';
-  const URL = `whatsapp://send?phone=91${phoneNumber}`;
+  // const phoneNumber = '9355789123';
+  // const URL = `whatsapp://send?phone=91${phoneNumber}`;
+  const url = 'https://whatsapp.com/channel/0029VaKLeAKBA1euEWO1Pk18';
 
   const MyTabBar: React.FC<BottomTabBarProps> = ({state, descriptors, navigation}) => {
     return (
@@ -110,18 +111,13 @@ const BottomTabNavigator: React.FC = () => {
 
             if (!isFocused && !event.defaultPrevented) {
               if (label === 'Whatsapp') {
-                Linking.canOpenURL(URL)
-                  .then(supported => {
-                    if (supported) {
-                      Linking.openURL(URL);
-                    } else {
-                      Alert.alert(
-                        'WhatsApp not found',
-                        'Please install WhatsApp to contact support.',
-                      );
-                    }
-                  })
-                  .catch(err => console.error('An error occurred', err));
+                Linking.canOpenURL(url).then(supported => {
+                  if (supported) {
+                    Linking.openURL(url);
+                  } else {
+                    console.log("Don't know how to open URI: " + url);
+                  }
+                });
               } else {
                 navigation.navigate({name: route.name, merge: true});
               }
@@ -221,11 +217,18 @@ const styles = StyleSheet.create({
 });
 export default React.memo(BottomTabNavigator);
 
-// const url = 'https://whatsapp.com/channel/0029VaKLeAKBA1euEWO1Pk18';
-// Linking.canOpenURL(url).then(supported => {
-//   if (supported) {
-//     Linking.openURL(url);
-//   } else {
-//     console.log("Don't know how to open URI: " + url);
-//   }
-// });
+
+// if (label === 'Whatsapp') {
+//   Linking.canOpenURL(URL)
+//     .then(supported => {
+//       if (supported) {
+//         Linking.openURL(URL);
+//       } else {
+//         Alert.alert(
+//           'WhatsApp not found',
+//           'Please install WhatsApp to contact support.',
+//         );
+//       }
+//     })
+//     .catch(err => console.error('An error occurred', err));
+// }

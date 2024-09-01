@@ -1,4 +1,4 @@
-import {Dimensions, StyleSheet} from 'react-native';
+import {Dimensions, Platform, StyleSheet} from 'react-native';
 const {height} = Dimensions.get('window');
 import {scaleHeight, scaleWidth, normalizeFont} from '../../../Constants/enums/Dimensions';
 import {COLORS} from '../../../Constants/enums/colorsEnum';
@@ -10,6 +10,7 @@ const styles = StyleSheet.create({
   },
   backgroundcolor: {
     backgroundColor: '#FFFFFF',
+    flex: 1,
   },
   container: {
     paddingHorizontal: scaleWidth(30),
@@ -22,6 +23,36 @@ const styles = StyleSheet.create({
     height: scaleHeight(30),
     width: scaleWidth(30),
     // tintColor: '#339502',
+  },
+  searchBox: {
+    backgroundColor: '#fff',
+    flexDirection: 'row',
+    flex: 1,
+    alignItems: 'center',
+    marginHorizontal: scaleWidth(25),
+    paddingHorizontal: scaleWidth(8),
+    padding: Platform.OS === 'ios' ? scaleHeight(10) : scaleHeight(0),
+    borderWidth: 1,
+    borderColor: '#D6D6D6',
+    borderRadius: scaleWidth(30),
+    ...Platform.select({
+      ios: {},
+      android: {
+        height: scaleHeight(44),
+      },
+    }),
+  },
+  searchIcon: {
+    height: scaleHeight(15),
+    width: scaleWidth(15),
+    marginRight: 10,
+    tintColor: '#878787',
+  },
+  searchInput: {
+    flex: 1,
+    fontSize: normalizeFont(10),
+    color: '#878787',
+    fontWeight: '400',
   },
   header: {
     color: '#333333',
@@ -38,8 +69,8 @@ const styles = StyleSheet.create({
   },
   symContainer: {
     alignItems: 'flex-start',
-    marginBottom: 26,
-    marginTop: 32,
+    marginBottom: scaleHeight(26),
+    marginTop: scaleHeight(15),
   },
   symButton: {
     backgroundColor: '#0079FE',
@@ -63,11 +94,9 @@ const styles = StyleSheet.create({
   tableContainer: {
     borderWidth: 1,
     borderColor: '#f5f5f5',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#f5f5f5',
     elevation: 5,
-    borderRadius: 10,
-    height: (height * 65.5) / 100,
-    paddingHorizontal: scaleWidth(10),
+    flex: 1,
   },
   loaderContainer: {
     height: '100%',

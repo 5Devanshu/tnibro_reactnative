@@ -97,6 +97,10 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
 
   ///// for filter all dropdown data state
   useEffect(() => {
+    setTableStockeData(isdashboardScreenerSuccess);
+  }, [isdashboardScreenerSuccess]);
+
+  useEffect(() => {
     const fetchSelectedFilters = async () => {
       try {
         const storedFilters = await AsyncStorage.getItem('selected_Filters');
@@ -209,19 +213,25 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
         let testArr = [];
         for (let j = 0; j < headers.length; j++) {
           if (j === 0) {
-            if (isdashboardScreenerSuccess[i].recommended.buyprice) {
+            if (
+              isdashboardScreenerSuccess[i]?.recommended?.buyprice &&
+              isdashboardScreenerSuccess[i]?.recommended?.buyprice
+            ) {
               testArr.push(isdashboardScreenerSuccess[i][headers[j]].date);
             } else {
               testArr.push('--');
             }
           } else if (j === 1) {
-            if (isdashboardScreenerSuccess[i].recommended.sellprice) {
+            if (
+              isdashboardScreenerSuccess[i]?.recommended?.sellprice &&
+              isdashboardScreenerSuccess[i]?.recommended?.sellprice
+            ) {
               testArr.push(isdashboardScreenerSuccess[i][headers[j]].date);
             } else {
               testArr.push('--');
             }
           } else if (j === 2) {
-            testArr.push(isdashboardScreenerSuccess[i][headers[j]].pct);
+            testArr.push(isdashboardScreenerSuccess[i][headers[j]]?.pct);
           } else if (j === 6) {
             //
           } else if (j === 7) {
@@ -942,7 +952,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
     if (rowIndex === 0) {
       return (
         <>
-          {rowData[item]?.buyprice ? (
+          {rowData[item]?.buyprice && rowData[item]?.buyprice ? (
             <>
               <Text
                 allowFontScaling={false}
@@ -960,7 +970,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
             </>
           ) : (
             <>
-              {rowData[item]?.sellprice ? (
+              {rowData[item]?.sellprice && rowData[item]?.sellprice ? (
                 <>
                   <Text
                     allowFontScaling={false}
@@ -987,7 +997,11 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
           <Text
             allowFontScaling={false}
             style={[styles.text, {textAlign: 'right', color: COLORS.Black}]}>
-            {rowData[item]?.high || rowData[item]?.low}
+            {rowData[item]?.high
+              ? rowData[item]?.high
+              : '-' || rowData[item]?.low
+              ? rowData[item]?.low
+              : '-'}
           </Text>
           <View style={{flexDirection: 'row', justifyContent: 'flex-end'}}>
             <Image
@@ -1000,7 +1014,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
                 styles.text,
                 {textAlign: 'right', color: COLORS.Binance_green, fontWeight: 'bold'},
               ]}>
-              {rowData[item]?.pct}
+              {rowData[item]?.pct || '-'}
             </Text>
           </View>
         </>

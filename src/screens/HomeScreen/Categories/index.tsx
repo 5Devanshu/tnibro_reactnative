@@ -71,9 +71,9 @@ const Categories: React.FC = () => {
           screen={ROUTE_NAME.WATCHLIST_SCREEN}
         />
         <Category
-          category={`Alerts\n`}
+          category={`Open Trades\n`}
           imageSource={IMAGES.HOME_SCREEN_ICON.ALERT_ICON}
-          screen={ROUTE_NAME.ALERT_SCREEN}
+          screen={ROUTE_NAME.OPEN_TRADE}
         />
         <Category
           category={`Sectors\n`}

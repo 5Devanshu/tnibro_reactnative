@@ -24,6 +24,7 @@ export enum ROUTE_NAME {
   CHAT_BOX = 'ChatBoxScreen',
   STAR_ALERT_TRIGGER_SCREEN = 'StarTriggeredAlertScreen',
   USER_TRIGGER_ALERT = 'UserTriggeredAlertScreen',
+  OPEN_TRADE = 'OpenTradeScreen',
 }
 
 export enum navigationEmitType {}

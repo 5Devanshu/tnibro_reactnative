@@ -16,6 +16,12 @@ import {
   advertisement_Banner,
   advertisement_BannerSuccess,
   advertisement_BannerFail,
+  OpenTrade,
+  OpenTradeSuccess,
+  OpenTradeFailure,
+  OpenTradeRedAlert,
+  OpenTradeRedAlertSuccess,
+  OpenTradeRedAlertFailure,
 } from './HomeScreenSlice';
 import {ToastHandler} from '../../../utils/utils';
 
@@ -60,11 +66,32 @@ function* advertisement_videosApi(action) {
 }
 function* advertisement_BannerApi(action) {
   try {
-    const response = yield call(() => getRequestAuth(`advertisement/screens/banner`, action.payload));
+    const response = yield call(() =>
+      getRequestAuth(`advertisement/screens/banner`, action.payload),
+    );
     yield put(advertisement_BannerSuccess(response?.data));
   } catch (error) {
     ToastHandler(false, error?.response?.data?.response);
     yield put(advertisement_BannerFail(error?.response));
+  }
+}
+
+function* OpenTradeApi(action) {
+  try {
+    const response = yield call(() => getRequestAuth(`home/opentrade/gainers`, action.payload));
+    yield put(OpenTradeSuccess(response?.data));
+  } catch (error) {
+    ToastHandler(false, error?.response?.data?.response);
+    yield put(OpenTradeFailure(error?.response));
+  }
+}
+function* OpenTradeRedAlertApi(action) {
+  try {
+    const response = yield call(() => getRequestAuth(`home/opentrade/losers`, action.payload));
+    yield put(OpenTradeRedAlertSuccess(response?.data));
+  } catch (error) {
+    ToastHandler(false, error?.response?.data?.response);
+    yield put(OpenTradeRedAlertFailure(error?.response));
   }
 }
 
@@ -75,5 +102,7 @@ export default function* HomeScreenSaga() {
     takeLatest(market_trends, market_trendsApi),
     takeLatest(advertisement_videos, advertisement_videosApi),
     takeLatest(advertisement_Banner, advertisement_BannerApi),
+    takeLatest(OpenTrade, OpenTradeApi),
+    takeLatest(OpenTradeRedAlert, OpenTradeRedAlertApi),
   ]);
 }

@@ -300,10 +300,10 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
                           : COLORS.Binance_red,
                     },
                   ]}>
-                  {item?.recommended?.buyprice || item?.recommended?.sellprice}
+                  {item?.recommended?.buyprice || item?.recommended?.sellprice || '--'}
                 </Text>
                 <Text allowFontScaling={false} style={styles.HighLowPrice}>
-                  {item?.recommended?.low || item?.recommended?.high}
+                  {item?.recommended?.low || item?.recommended?.high || '--'}
                 </Text>
               </View>
             </View>
@@ -322,7 +322,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
                   }}
                 />
                 <Text allowFontScaling={false} style={styles.Percentage}>
-                  {item?.recommended?.pct}
+                  {item?.recommended?.pct || '--'}
                 </Text>
               </View>
             </View>

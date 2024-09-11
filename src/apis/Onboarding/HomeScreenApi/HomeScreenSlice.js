@@ -19,6 +19,11 @@ const initialState = {
   isadvertisementBannerLoad: false,
   isAdvertisementBannerSuccess: '',
   isAdvertisementBannerFail: '',
+  isLoads: false,
+  isOpenTradeSuccess: '',
+  isOpenTradeError: '',
+  isOpenTradeRedAlertSuccess: '',
+  isOpenTradeRedAlertError: '',
 };
 
 const HomeScreenSlice = createSlice({
@@ -110,6 +115,37 @@ const HomeScreenSlice = createSlice({
       state.isAdvertisementBannerSuccess = '';
       state.isAdvertisementBannerFail = action.payload.data;
     },
+    ///
+    OpenTrade(state) {
+      state.isLoads = true;
+      state.isOpenTradeSuccess = '';
+      state.isOpenTradeError = '';
+    },
+    OpenTradeSuccess(state, action) {
+      state.isLoads = false;
+      state.isOpenTradeSuccess = action?.payload?.response;
+      state.isOpenTradeError = '';
+    },
+    OpenTradeFailure(state, action) {
+      state.isLoads = false;
+      state.isOpenTradeSuccess = '';
+      state.isOpenTradeError = action.payload.data;
+    },
+    OpenTradeRedAlert(state) {
+      state.isLoads = true;
+      state.isOpenTradeRedAlertSuccess = '';
+      state.isOpenTradeRedAlertError = '';
+    },
+    OpenTradeRedAlertSuccess(state, action) {
+      state.isLoads = false;
+      state.isOpenTradeRedAlertSuccess = action?.payload?.response;
+      state.isOpenTradeRedAlertError = '';
+    },
+    OpenTradeRedAlertFailure(state, action) {
+      state.isLoads = false;
+      state.isOpenTradeRedAlertSuccess = '';
+      state.isOpenTradeRedAlertError = action.payload.data;
+    },
   },
 });
 
@@ -129,6 +165,12 @@ export const {
   advertisement_Banner,
   advertisement_BannerSuccess,
   advertisement_BannerFail,
+  OpenTrade,
+  OpenTradeSuccess,
+  OpenTradeFailure,
+  OpenTradeRedAlert,
+  OpenTradeRedAlertSuccess,
+  OpenTradeRedAlertFailure,
 } = HomeScreenSlice.actions;
 
 export default HomeScreenSlice.reducer;

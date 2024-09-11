@@ -18,7 +18,7 @@ export const Loader = (props) => {
           size={scaleHeight(props?.height ?? 22)}
           endAngle={0.8}
           borderWidth={2}
-          borderColor={COLORS.blue}
+          borderColor={COLORS.LOADER_COLOR}
           indeterminateAnimationDuration={1000}
           indeterminate={true}
           color={COLORS.blue}

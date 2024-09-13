@@ -12,6 +12,7 @@ interface CommonButtonProps extends TouchableOpacityProps {
   marginHorizontal?: number;
   marginVertical?: number;
   color?: string;
+  disabled?: boolean;
 }
 const CommonButton: React.FC<CommonButtonProps> = ({
   text,
@@ -24,6 +25,7 @@ const CommonButton: React.FC<CommonButtonProps> = ({
   marginHorizontal = scaleWidth(0),
   marginVertical = 0,
   color = '#fff',
+  disabled = false,
   ...props
 }) => {
   return (
@@ -31,7 +33,7 @@ const CommonButton: React.FC<CommonButtonProps> = ({
       style={[
         styles.buttonDesign,
         {
-          backgroundColor,
+          backgroundColor: disabled ? '#d3d3d3' : backgroundColor,
           paddingHorizontal,
           paddingVertical,
           borderRadius,
@@ -39,9 +41,12 @@ const CommonButton: React.FC<CommonButtonProps> = ({
           marginVertical,
         },
       ]}
-      onPress={onPress}
+      onPress={!disabled ? onPress : undefined}
+      disabled={disabled}
       {...props}>
-      <Text allowFontScaling={false} style={[styles.buttonText, {fontSize, color}]}>
+      <Text
+        allowFontScaling={false}
+        style={[styles.buttonText, {fontSize, color: disabled ? '#000' : color}]}>
         {text}
       </Text>
     </TouchableOpacity>
@@ -60,4 +65,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default CommonButton;
+export default React.memo(CommonButton);

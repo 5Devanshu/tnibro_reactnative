@@ -23,7 +23,7 @@ import IMAGES from '../../Constants/enums/ImagesEnum';
 import WatchListDropdown from './WatchListDropdown';
 import {CONSTANT_TEXT} from '../../Constants/enums/constantText';
 import CommonButton from '../Button/CommonButton';
-import { scaleWidth } from '../../Constants/enums';
+import {scaleWidth} from '../../Constants/enums';
 
 const WatchListPopUp = (props: any) => {
   const {isVisible, onCancel, symbol_name, updateWatchlistTable, updateWatchlistRemove} = props;
@@ -35,7 +35,6 @@ const WatchListPopUp = (props: any) => {
   const [modalVisible, setModalVisible] = useState(false); //open modal when we click on create new
   const [removeWatchlist, setremoveWatchlist] = useState('');
   const [removeWatchlist_id, setRemoveWatchlist_id] = useState(''); //use to store the  delet the symbol from watchlist
-
   const getWatchList = async () => {
     //use to show all the listing
     const userid = await AsyncStorage.getItem('userId');
@@ -125,7 +124,10 @@ const WatchListPopUp = (props: any) => {
         enabled
         keyboardVerticalOffset={Platform.OS === 'ios' ? 30 : 30}>
         <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
-          <TouchableOpacity activeOpacity={1} onPress={onCancel} style={styles.itemContainer}>
+          <TouchableOpacity
+            activeOpacity={1}
+            // onPress={onCancel}
+            style={styles.itemContainer}>
             <View style={styles.containerCard}>
               <View style={styles.closeContainer}>
                 <TouchableOpacity onPress={() => onCancel()}>
@@ -137,11 +139,17 @@ const WatchListPopUp = (props: any) => {
                   />
                 </TouchableOpacity>
               </View>
-              <Text allowFontScaling={false}style={styles.txtheading}>{CONSTANT_TEXT.ADD_TO_WATCHLIST}</Text>
+              <Text allowFontScaling={false} style={styles.txtheading}>
+                {CONSTANT_TEXT.ADD_TO_WATCHLIST}
+              </Text>
               <View style={styles.SecondContainer}>
-                <Text  allowFontScaling={false} style={styles.txtline}>{CONSTANT_TEXT.SAVE_TO_WATCHLIST}</Text>
+                <Text allowFontScaling={false} style={styles.txtline}>
+                  {CONSTANT_TEXT.SAVE_TO_WATCHLIST}
+                </Text>
                 <View style={styles.containerMargin}>
-                  <Text allowFontScaling={false} style={styles.txtheader}>{CONSTANT_TEXT.CHOOSE_A_WATCHLIST}</Text>
+                  <Text allowFontScaling={false} style={styles.txtheader}>
+                    {CONSTANT_TEXT.CHOOSE_A_WATCHLIST}
+                  </Text>
                   <WatchListDropdown
                     data={isWatchlistSuccess?.response}
                     height={350}
@@ -149,7 +157,11 @@ const WatchListPopUp = (props: any) => {
                     onSelect={value => handleWatchlistData(value)}
                   />
                   <View style={styles.mainView}>
-                    <CommonButton text={CONSTANT_TEXT.SAVE} onPress={handleAddSymbol} />
+                    <CommonButton
+                      text={CONSTANT_TEXT.SAVE}
+                      onPress={handleAddSymbol}
+                      disabled={!selectedWatchlist}
+                    />
                     <CommonButton
                       text={CONSTANT_TEXT.CREATE_NEW}
                       onPress={handleOpenModal}

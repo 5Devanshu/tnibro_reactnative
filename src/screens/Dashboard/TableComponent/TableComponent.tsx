@@ -12,19 +12,16 @@ import {
 } from 'react-native';
 import {Table} from 'react-native-table-component';
 import {useSelector, useDispatch} from 'react-redux';
-import {deleteAlert, getAlert} from '../../../apis/Onboarding/authenticationSlice';
-import Spinner from 'react-native-loading-spinner-overlay';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import PriceAlertPopup from '../../../Components/PriceAlertModal';
 import {COLORS} from '../../../Constants/enums/colorsEnum';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
 import {CONSTANT_TEXT} from '../../../Constants/enums/constantText';
 import {FixedValue} from '../../../Constants/enums/numberEnum';
-import {navigation, goBack} from '../../../Navigation/NavigationService';
+import {navigation} from '../../../Navigation/NavigationService';
 import styles from './style';
 import {
   candlestick_patterns_arr,
-  operatorsArray,
   tableHeaders,
   stockTable,
   formatDate,
@@ -35,9 +32,6 @@ import {setSelectedFilters} from '../../../apis/Onboarding/selectedFiltersSlice'
 import WatchlistPopup from '../../../Components/WatchlistModal/WatchlistModal';
 import ToolTipModal from './ToolTipModal';
 import {normalizeFont, scaleHeight, scaleWidth} from '../../../Constants/enums/Dimensions';
-import {useIsFocused} from '@react-navigation/native';
-import {getWatchlist} from '../../../apis/Onboarding/watchlistSlice';
-import {handleWebViewLink} from '../../../utils/linkings';
 import {showSubscriptionAlert} from '../../../utils/showSubscriptionAlert'; // Adjust the path based on your project structure
 import {styleBase} from '../../../Constants/enums';
 import FONTS from '../../../Constants/enums/Fonts';
@@ -80,8 +74,6 @@ const TableComponent: React.FC<TableComponentProps> = ({
   const [symbolId, setSymbolId] = useState<number>();
   const [defaultData, setDefaultData] = useState<any>(null);
   const [activePrice, setActivePrice] = useState<any>('');
-  const authenticationData = useSelector((state: any) => state.authentication);
-  const {isGetAlertSuccess, isdeleteAlertSuccess} = authenticationData;
   const [isClicked, setisClicked] = useState(false); // use for down and up arrow in current pattern
   const [modalVisible, setModalVisible] = useState(false);
   const [data, setData] = useState(candlestick_patterns_arr);
@@ -101,9 +93,6 @@ const TableComponent: React.FC<TableComponentProps> = ({
   const [headermodalVisible, setHeaderModalVisible] = useState<boolean>(false);
   const [headerIcon, setHeaderIcon] = useState<SuggestionData | null>(null);
   const dispatch = useDispatch();
-  const isFocused = useIsFocused(); // Get the focused state
-  const watchListData = useSelector((state: any) => state.totalWatchlist);
-  const {isWatchlistSuccess} = watchListData;
 
   ///// for filter all dropdown data state
   useEffect(() => {
@@ -127,30 +116,12 @@ const TableComponent: React.FC<TableComponentProps> = ({
   useEffect(() => {
     storeSelectedFilters();
   }, [selectedFilters]);
-  useEffect(() => {
-    // call the function show all the watchlist
-    if (isFocused) getWatchList();
-  }, [isFocused]);
-  const getWatchList = async () => {
-    //use to show all the listing
-    let userid = await AsyncStorage.getItem('userId');
-    if (userid) {
-      dispatch(getWatchlist({userid: userid}));
-    }
-  };
   //// use to store the the filters data in async storage
   const storeSelectedFilters = async () => {
     try {
       await AsyncStorage.setItem('selected_Filters', JSON.stringify(selectedFilters));
     } catch (error) {}
   };
-
-  useEffect(() => {
-    if (isdeleteAlertSuccess === 'alert successfully deleted') {
-      updateAlerts();
-      setDefaultData(null);
-    }
-  }, [isdeleteAlertSuccess]);
 
   useEffect(() => {
     if (isdashboardScreenerSuccess && isdashboardScreenerSuccess.length > 0) {
@@ -773,29 +744,52 @@ const TableComponent: React.FC<TableComponentProps> = ({
         segment: colData?.stock_id_id__segment,
         isStar: colData?.isStar,
         isGreen: colData?.isGreen,
+        is_watchlist: colData?.is_watchlist,
+        is_user_alert: colData?.is_user_alert,
       };
     }); /// use for left side show list of symbol
 
-  const updateWatchlist = () => {
-    getWatchList();
-  };
-  const updateWatchlistRemove = () => {
-    getWatchList();
-  };
-  const isSymbolAddedToWatchlist = (symbol_name: string) => {
-    if (!isWatchlistSuccess) {
-      return;
-    }
-    // if (!symbol_name || isWatchlistSuccess?.response === 0) return;
-    let isAdded = false;
-    isWatchlistSuccess?.response.forEach(item => {
-      if (item?.symbol.includes(symbol_name)) {
-        isAdded = true;
-        return; // If found, exit the loop early
-      }
+  const updateWatchlist = value => {
+    setTableStockeData(prevState => {
+      return prevState.map(state => {
+        if (state.stock_id_id__name === value) {
+          return {
+            ...state,
+            is_watchlist: true,
+          };
+        }
+        return state;
+      });
     });
-    return isAdded;
   };
+
+  const updateWatchlistRemove = value => {
+    setTableStockeData(prevState => {
+      return prevState.map(state => {
+        if (state.stock_id_id__name === value) {
+          return {
+            ...state,
+            is_watchlist: false,
+          };
+        }
+        return state;
+      });
+    });
+  };
+  // const isSymbolAddedToWatchlist = (symbol_name: string) => {
+  //   if (!isWatchlistSuccess) {
+  //     return;
+  //   }
+  //   // if (!symbol_name || isWatchlistSuccess?.response === 0) return;
+  //   let isAdded = false;
+  //   isWatchlistSuccess?.response.forEach(item => {
+  //     if (item?.symbol.includes(symbol_name)) {
+  //       isAdded = true;
+  //       return; // If found, exit the loop early
+  //     }
+  //   });
+  //   return isAdded;
+  // };
 
   const getCellContent = (rowIndex: number, rowData: any, item: string) => {
     if (rowIndex === 0) {
@@ -1164,29 +1158,6 @@ const TableComponent: React.FC<TableComponentProps> = ({
     setShowPriceDialog(false);
   };
 
-  const updateAlerts = async () => {
-    const userid = await AsyncStorage.getItem('userId');
-    if (userid) {
-      dispatch(getAlert({userid: userid}));
-    }
-  };
-
-  useEffect(() => {
-    // Use this for showing alerts when the page is focused
-    if (isFocused) {
-      AsyncStorage.getItem('userId').then(userid => {
-        dispatch(getAlert({userid: userid}));
-      });
-    }
-  }, [isFocused]);
-
-  const isAlerted = (symbol_id: number) => {
-    const alertIndex = isGetAlertSuccess.findIndex((item: any) => item.symbol_id === symbol_id);
-    if (alertIndex > -1) {
-      return true;
-    }
-    return false;
-  };
   const openModal = () => {
     setisClicked(!isClicked);
     setModalVisible(true);
@@ -1285,6 +1256,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
           defaultPrice={activePrice} //send cmp current market price
           defaultData={defaultData}
           symbolId={symbolId} // send symbol id
+          setTableStockeData={setTableStockeData}
         />
       ) : null}
       {/* 
@@ -1345,12 +1317,16 @@ const TableComponent: React.FC<TableComponentProps> = ({
                           segment,
                           isStar,
                           isGreen,
+                          is_watchlist,
+                          is_user_alert,
                         }: {
                           symbol: string;
                           symbol_id: number;
                           segment: string;
                           isStar: boolean;
                           isGreen: boolean;
+                          is_watchlist: boolean;
+                          is_user_alert: boolean;
                         },
                         index: number,
                       ) => (
@@ -1404,7 +1380,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                   paddingVertical: scaleHeight(4),
                                 }}>
                                 <View style={styleBase.inrowspaceBetween}>
-                                  {isAlerted(symbol_id) ? ( //Alert symbol
+                                  {is_user_alert ? (
                                     <Image
                                       alt=""
                                       resizeMode="contain"
@@ -1443,7 +1419,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                   paddingVertical: scaleHeight(4),
                                 }}>
                                 <View style={styleBase.inrowspaceBetween}>
-                                  {isSymbolAddedToWatchlist(symbol) ? ( /// use for watchlist
+                                  {is_watchlist ? (
                                     <Image //watchlist icon
                                       alt=""
                                       resizeMode="contain"

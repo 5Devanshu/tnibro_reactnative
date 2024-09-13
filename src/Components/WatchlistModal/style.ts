@@ -70,9 +70,10 @@ const styles = StyleSheet.create({
   txtheader: {
     color: '#181818',
     fontSize: 12,
-    fontWeight: '200',
+    // fontWeight: '200',
     marginTop: 15,
     lineHeight: 28,
+    fontFamily:FONTS.RobotoRegular
   },
   mainView: {
     alignSelf: 'flex-start',
@@ -91,8 +92,9 @@ const styles = StyleSheet.create({
   txtRemovewatchlist: {
     color: '#181818',
     fontSize: 12,
-    fontWeight: '200',
+    // fontWeight: '200',
     lineHeight: 28,
+    fontFamily:FONTS.RobotoRegular
   },
   RemoveButtonView: {
     alignSelf: 'flex-start',

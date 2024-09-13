@@ -227,7 +227,9 @@ const ValueAlert = (props: any) => {
               </TouchableOpacity>
             )}
             {isSetAlertError && (
-              <Text style={{color: COLORS.red, marginTop: scaleHeight(5)}}>{isSetAlertError?.response}</Text>
+              <Text style={{color: COLORS.red, marginTop: scaleHeight(5)}}>
+                {isSetAlertError?.response}
+              </Text>
             )}
           </View>
         </View>
@@ -247,7 +249,15 @@ const intervalTypes = [
 ];
 
 const PriceAlert = (props: any) => {
-  const {isVisible, onCancel, symbol, defaultPrice = '0.0', defaultData = null, symbolId} = props;
+  const {
+    isVisible,
+    onCancel,
+    symbol,
+    defaultPrice = '0.0',
+    defaultData = null,
+    symbolId,
+    setTableStockeData = {},
+  } = props;
   const dispatch = useDispatch();
   const [selectedAlertType, setSelectedAlertType] = useState('');
   const authenticationData = useSelector((state: any) => state.authentication);
@@ -311,7 +321,18 @@ const PriceAlert = (props: any) => {
           device_id: deviceDetail.getUniqueId,
         }),
       );
-      dispatch(getAlert({userid: userid}));
+      setTableStockeData(prevState => {
+        return prevState.map(sts => {
+          if (sts.stock_id_id === symbolId) {
+            console.log();
+            return {
+              ...sts,
+              is_user_alert: true,
+            };
+          }
+          return sts;
+        });
+      });
     }
   };
 

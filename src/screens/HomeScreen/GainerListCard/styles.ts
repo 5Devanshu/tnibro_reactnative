@@ -27,8 +27,8 @@ const styles = StyleSheet.create({
     marginLeft: scaleWidth(10),
   },
   scrollView: {
-    paddingVertical: scaleHeight(18),
-    backgroundColor: COLORS.PrimaryWhite,
+    paddingTop: scaleHeight(18),
+    // backgroundColor: COLORS.PrimaryWhite,
   },
   cardContainer: {
     backgroundColor: COLORS.PrimaryWhite,

@@ -1,5 +1,5 @@
 import {createSlice} from '@reduxjs/toolkit';
-
+// Nifty /banknifty,finnifty api
 const initialState = {
   isloader: false,
   isTradeDataFail: '',

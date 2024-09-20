@@ -11,6 +11,7 @@ interface CategoryProps {
   imageSource: ImageSourcePropType;
   screen: string;
   requiresSubscription?: boolean;
+  categorytitle?: string;
 }
 
 const Category: React.FC<CategoryProps> = ({
@@ -18,6 +19,7 @@ const Category: React.FC<CategoryProps> = ({
   imageSource,
   screen,
   requiresSubscription,
+  categorytitle = '',
 }) => {
   const isSubscribed = useSelector(state => state.CreateSubscSlice.isSubscribed);
 
@@ -48,6 +50,9 @@ const Category: React.FC<CategoryProps> = ({
         <Text style={styles.categoryText} allowFontScaling={false}>
           {category}
         </Text>
+        <Text style={styles.categoryText2} allowFontScaling={false}>
+          {categorytitle}
+        </Text>
       </View>
     </TouchableOpacity>
   );
@@ -61,45 +66,50 @@ const Categories: React.FC = () => {
       </Text>
       <View style={styles.rows}>
         <Category
-          category={`Equity\nSignals`}
+          category={`Equity`}
+          categorytitle={`Signals`}
           imageSource={IMAGES.HOME_SCREEN_ICON.SCREENER_ICON}
           screen={TAB_BAR_NAME.STOCKS}
         />
         <Category
-          category={`Watchlist\n`}
+          category={`Watchlist`}
           imageSource={IMAGES.HOME_SCREEN_ICON.WATCHLIST_ICON}
           screen={ROUTE_NAME.WATCHLIST_SCREEN}
         />
         <Category
-          category={`Open Trades\n`}
+          category={`Open Trades`}
           imageSource={IMAGES.HOME_SCREEN_ICON.ALERT_ICON}
           screen={ROUTE_NAME.OPEN_TRADE}
         />
         <Category
-          category={`Sectors\n`}
+          category={`Sectors`}
           imageSource={IMAGES.HOME_SCREEN_ICON.SECTOR_ICON}
           screen={ROUTE_NAME.SECTORS_SCREEN}
         />
       </View>
       <View style={styles.row2}>
         <Category
-          category={`Nifty/Bank\nNifty/FinNifty`}
+          category={`Nifty/Bank`}
+          categorytitle={`Nifty/FinNifty`}
           imageSource={IMAGES.HOME_SCREEN_ICON.NIFTY_ICON}
           screen={ROUTE_NAME.NIFTYBANKNIFTYSCREEN}
         />
         <Category
-          category={`IPO\n`}
+          // category={`IPO\n`}
+          category={`Trades`}
+          categorytitle={`By SEBI Reg.RA`}
           imageSource={IMAGES.HOME_SCREEN_ICON.PRICE_ACTION_ICON}
-          screen={ROUTE_NAME.IPO_SCREEN}
+          // screen={ROUTE_NAME.IPO_SCREEN}
+          screen={ROUTE_NAME.ADVISORY_SCREEN}
         />
         <Category
-          category={`New Listing\n`}
+          category={`New Listing`}
           imageSource={IMAGES.HOME_SCREEN_ICON.NEW_LISTING_ICON}
           screen={ROUTE_NAME.NEW_LISTING}
           requiresSubscription={true}
         />
         <Category
-          category={`News\n`}
+          category={`News`}
           imageSource={IMAGES.HOME_SCREEN_ICON.NEWS_ICON}
           screen={ROUTE_NAME.NEWS_SCREEN}
         />

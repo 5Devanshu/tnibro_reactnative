@@ -23,6 +23,7 @@ import CreateSubscSlice from '../apis/Onboarding/PaymentApi/CreateSubscSlice';
 import TradeSlice from '../apis/Onboarding/TradeApi/TradeSlice';
 import news_ipoSlice from '../apis/Onboarding/News_ipo/News_ipoSlice';
 import HomeScreenSlice from '../apis/Onboarding/HomeScreenApi/HomeScreenSlice';
+import AdvisoryTradeSlice from '../apis/Onboarding/AdvisoryTradeApi/AdvisoryTradeSlice';
 
 ///Slice
 export const rootReducer = combineReducers({
@@ -50,6 +51,7 @@ export const rootReducer = combineReducers({
   TradeSlice,
   news_ipoSlice,
   HomeScreenSlice,
+  AdvisoryTradeSlice,
 });
 
 export type RootState = ReturnType<typeof rootReducer>;

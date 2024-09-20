@@ -2,37 +2,45 @@ import moment from 'moment';
 
 export const candlestick_patterns_arr = [
   {id: 0, label: 'select any', value: 'all'},
-  {id: 27, label: 'abandoned baby bullish', value: 'abandoned baby bullish'},
-  {id: 1, label: 'bearish', value: 'bearish'},
-  {id: 30, label: 'bearish doji', value: 'bearish doji'},
-  {id: 29, label: 'belt hold bullish', value: 'belt hold bullish'},
-  {id: 2, label: 'bullish', value: 'bullish'},
-  {id: 31, label: 'bullish doji', value: 'bullish doji'},
-  {id: 28, label: 'bullish doji star pattern', value: 'bullish doji star pattern'}, // not in new list
-  {id: 18, label: 'darkcloud ever pattern', value: 'darkcloud ever pattern'},
-  {id: 21, label: 'deliberation bearish', value: 'deliberation bearish'},
-  {id: 14, label: 'dojistar', value: 'dojistar'}, // not in new list
-  {id: 20, label: 'down', value: 'down'}, // not in new list
-  {id: 8, label: 'DragonFly Doji', value: 'DragonFly Doji'},
-  {id: 3, label: 'engulfing_bearish', value: 'engulfing_bearish'},
-  {id: 4, label: 'engulfing_bullish', value: 'engulfing_bullish'},
-  {id: 24, label: 'falling three method', value: 'falling three method'},
-  {id: 10, label: 'gravestone doji', value: 'gravestone doji'},
-  {id: 11, label: 'hammer', value: 'hammer'}, // not in new list
-  {id: 12, label: 'hanging man', value: 'hanging man'},
-  {id: 5, label: 'harami bearish', value: 'harami bearish'},
-  {id: 6, label: 'harami bullish', value: 'harami bullish'},
-  {id: 7, label: 'Inverted Hammer', value: 'Inverted Hammer'},
-  {id: 13, label: 'morning star', value: 'morning star'},
-  {id: 9, label: 'morning star doji', value: 'morning star doji'},
-  {id: 15, label: 'piercing pattern', value: 'piercing pattern'},
-  {id: 16, label: 'raindrop pattern', value: 'raindrop pattern'}, // not in new list
-  {id: 17, label: 'shooting star', value: 'shooting star'},
-  {id: 26, label: 'tri-star bullish', value: 'tri-star bullish'}, // not in new list
-  {id: 23, label: 'three inside down', value: 'three inside down'},
-  {id: 25, label: 'three outside down', value: 'three outside down'},
-  {id: 19, label: 'up', value: 'up'}, // not in new list
-  {id: 22, label: 'upside gap method', value: 'upside gap method'}, // not in new list
+  {id: 1, label: 'Three Outside Up', value: 'Three Outside Up'},
+  {id: 2, label: 'Three Outside Down', value: 'Three Outside Down'},
+  {id: 3, label: 'Hammer', value: 'Hammer'},
+  {id: 4, label: 'Inverted Hammer', value: 'Inverted Hammer'},
+  {id: 5, label: 'Bullish Engulfing', value: 'Bullish Engulfing'},
+  {id: 6, label: 'Bearish Engulfing', value: 'Bearish Engulfing'},
+  {id: 7, label: 'Bullish Harami', value: 'Bullish Harami'},
+  {id: 8, label: 'Bearish Harami', value: 'Bearish Harami'},
+  {id: 9, label: 'Hanging Man', value: 'Hanging Man'},
+  {id: 10, label: 'Morning Star', value: 'Morning Star'},
+  {id: 11, label: 'Gravestone Doji', value: 'Gravestone Doji'},
+  {id: 12, label: 'Dragonfly Doji', value: 'DragonFly Doji'},
+  {id: 13, label: 'Doji', value: 'Doji'},
+  {id: 14, label: 'Shooting Star', value: 'Shooting Star'},
+  {id: 15, label: 'Dark Cloud Cover', value: 'Dark Cloud Cover'},
+  {id: 16, label: 'Bullish', value: 'Bullish'},
+  {id: 17, label: 'Bearish', value: 'Bearish'},
+
+  // {id: 27, label: 'abandoned baby bullish', value: 'abandoned baby bullish'},
+  // {id: 30, label: 'bearish doji', value: 'bearish doji'},
+  // {id: 29, label: 'belt hold bullish', value: 'belt hold bullish'},
+  // {id: 31, label: 'bullish doji', value: 'bullish doji'},
+  // {id: 28, label: 'bullish doji star pattern', value: 'bullish doji star pattern'}, // not in new list
+  // {id: 18, label: 'darkcloud ever pattern', value: 'darkcloud ever pattern'},
+  // {id: 21, label: 'deliberation bearish', value: 'deliberation bearish'},
+  // {id: 14, label: 'dojistar', value: 'dojistar'}, // not in new list
+  // {id: 20, label: 'down', value: 'down'}, // not in new list
+  // {id: 3, label: 'engulfing_bearish', value: 'engulfing_bearish'},
+  // {id: 4, label: 'engulfing_bullish', value: 'engulfing_bullish'},
+  // {id: 24, label: 'falling three method', value: 'falling three method'},
+  // {id: 5, label: 'harami bearish', value: 'harami bearish'},
+  // {id: 6, label: 'harami bullish', value: 'harami bullish'},
+  // {id: 9, label: 'morning star doji', value: 'morning star doji'},
+  // {id: 15, label: 'piercing pattern', value: 'piercing pattern'},
+  // {id: 16, label: 'raindrop pattern', value: 'raindrop pattern'}, // not in new list
+  // {id: 26, label: 'tri-star bullish', value: 'tri-star bullish'}, // not in new list
+  // {id: 23, label: 'three inside down', value: 'three inside down'},
+  // {id: 19, label: 'up', value: 'up'}, // not in new list
+  // {id: 22, label: 'upside gap method', value: 'upside gap method'}, // not in new list
 ];
 
 export const operatorsArray = [

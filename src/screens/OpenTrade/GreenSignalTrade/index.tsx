@@ -57,8 +57,7 @@ const GreenSignalTrade = () => {
       </View>
       <View style={styles.selectedValueContainer}>
         <FlatList
-          // data={selectedSort === 'all' ? isOpenTradeSuccess?.[0]?.data : sortedData} // Show all or sorted data
-          data={sortedData} // Show all or sorted data
+          data={sortedData}
           showsVerticalScrollIndicator={false}
           renderItem={({item}) => <OpenTradeTile item={item} />}
           keyExtractor={(item, index) => index.toString()}
@@ -80,6 +79,7 @@ const styles = StyleSheet.create({
   },
   selectedValueContainer: {
     marginTop: 19,
+    flex: 1,
   },
 });
 

@@ -23,7 +23,7 @@ const TabBarComponent = ({activeTab, setActiveTab}) => {
       <TouchableOpacity
         style={[
           styles.tabButton,
-          activeTab === 'RED_ALERT' ? styles.activeTab : styles.inactiveTab,
+          activeTab === 'RED_ALERT' ? styles.activeTabRed : styles.inactiveTab,
         ]}
         onPress={() => setActiveTab('RED_ALERT')}>
         <Text
@@ -76,6 +76,9 @@ const styles = StyleSheet.create({
   inactiveTabTxt: {
     color: '#9A9A9A', // Inactive tab color
   },
+  activeTabRed: {
+    backgroundColor: '#FF3838', // Active tab color for Red Alert
+  },
 });
 
-export default TabBarComponent;
+export default React.memo(TabBarComponent);

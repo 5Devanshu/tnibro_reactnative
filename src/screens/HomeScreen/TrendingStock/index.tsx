@@ -128,7 +128,7 @@ const TrendingStock: React.FC<MyComponentProps> = props => {
 
 const styles = StyleSheet.create({
   container: {
-    marginTop: scaleHeight(43),
+    marginTop: scaleHeight(20),
   },
   inrows: {
     flexDirection: 'row',
@@ -152,8 +152,7 @@ const styles = StyleSheet.create({
     marginLeft: scaleWidth(10),
   },
   scrollView: {
-    paddingVertical: scaleHeight(25),
-    backgroundColor: COLORS.PrimaryWhite,
+    paddingTop: scaleHeight(25),
   },
   cardContainer: {
     backgroundColor: COLORS.PrimaryWhite,

@@ -1,6 +1,6 @@
 import {StyleSheet, Dimensions, Platform} from 'react-native';
 import {COLORS} from './colorsEnum';
-import { scaleHeight, scaleWidth } from './Dimensions';
+import {scaleHeight, scaleWidth} from './Dimensions';
 const {width, height} = Dimensions.get('window');
 export const DeviceWidth = width;
 export const DeviceHeight = height;
@@ -66,8 +66,8 @@ export const styleBase = StyleSheet.create({
     justifyContent: 'center',
     flex: 1,
   },
-  flexrow:{
-    flexDirection:'row'
+  flexrow: {
+    flexDirection: 'row',
   },
   starStyle: {
     height: scaleWidth(18),

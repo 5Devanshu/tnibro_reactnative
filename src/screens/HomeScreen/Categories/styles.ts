@@ -12,8 +12,8 @@ const styles = StyleSheet.create({
     fontSize: normalizeFont(16),
     // fontWeight: '600',
     marginHorizontal: scaleWidth(25),
-    marginBottom: scaleHeight(23),
-    fontFamily:FONTS.RobotoBold
+    marginBottom: scaleHeight(15),
+    fontFamily: FONTS.RobotoBold,
   },
   rows: {
     flexDirection: 'row',
@@ -26,7 +26,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginHorizontal: scaleWidth(25),
     justifyContent: 'space-between',
-    marginTop: scaleHeight(32),
+    marginTop: scaleHeight(15),
   },
   categoryContainer: {
     justifyContent: 'center',
@@ -40,9 +40,14 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     color: '#2C362C',
     fontSize: normalizeFont(12),
-    // fontWeight: '600',
     marginTop: scaleHeight(8),
-    fontFamily:FONTS.RobotoMedium
+    fontFamily: FONTS.RobotoMedium,
+  },
+  categoryText2: {
+    textAlign: 'center',
+    color: '#2C362C',
+    fontSize: normalizeFont(11),
+    fontFamily: FONTS.RobotoMedium,
   },
 });
 export default styles;

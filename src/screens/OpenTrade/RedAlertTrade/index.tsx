@@ -1,11 +1,13 @@
 import React, {useEffect, useState} from 'react';
-import {View, StyleSheet, FlatList, Image, TouchableOpacity} from 'react-native';
+import {View, StyleSheet, FlatList, Image, TouchableOpacity, Text} from 'react-native';
 import SortingDropdown from '../SortingDropdown'; // Import the Dropdown component
 import {useSelector} from 'react-redux';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
 import OpenTradeTile from '../OpenTradeTile'; // Import the new OpenTradeTile component
 import {sortAllData, sortingData} from '../sortUtils'; // Import the sorting utility function
 import {Loader} from '../../../Components/Loader';
+import {COLORS, normalizeFont, scaleHeight, scaleWidth, styleBase} from '../../../Constants/enums';
+import FONTS from '../../../Constants/enums/Fonts';
 
 const RedAlertTrade = () => {
   const [selectedSort, setSelectedSort] = useState('all');
@@ -37,7 +39,18 @@ const RedAlertTrade = () => {
     const sorted = sortAllData(selectedSort, listOpnedata, newDirection); // Sort based on new direction
     setSortedData(sorted);
   };
-
+  const renderEmpty = () => {
+    return (
+      <View style={styleBase.emptyContainer}>
+        <Text allowFontScaling={false} style={styles.emptytexthead}>
+          No Data Available Yet
+        </Text>
+        <Text style={styles.emptytexttitle} allowFontScaling={false}>
+          "No records found at this moment. Stay tuned for updates!"
+        </Text>
+      </View>
+    );
+  };
   return (
     <View style={styles.container}>
       {isLoads && <Loader />}
@@ -52,7 +65,14 @@ const RedAlertTrade = () => {
           }}
         />
         <TouchableOpacity onPress={handlesortDirection}>
-          <Image source={IMAGES.Arrow} style={{height: 30, width: 30, marginRight: 25}} />
+          <Image
+            source={IMAGES.sortingicon}
+            style={{
+              height: scaleHeight(20),
+              width: scaleWidth(28),
+              marginRight: scaleWidth(25),
+            }}
+          />
         </TouchableOpacity>
       </View>
       <View style={styles.selectedValueContainer}>
@@ -61,6 +81,7 @@ const RedAlertTrade = () => {
           showsVerticalScrollIndicator={false}
           renderItem={({item}) => <OpenTradeTile item={item} />}
           keyExtractor={(item, index) => index.toString()}
+          ListEmptyComponent={renderEmpty}
         />
       </View>
     </View>
@@ -70,7 +91,7 @@ const RedAlertTrade = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    marginTop: 22,
+    marginTop: scaleHeight(22),
   },
   sortcontainer: {
     flexDirection: 'row',
@@ -78,7 +99,22 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   selectedValueContainer: {
-    marginTop: 19,
+    marginTop: scaleHeight(19),
+    flex: 1,
+  },
+  emptytexthead: {
+    color: COLORS.Black,
+    fontSize: normalizeFont(25),
+    marginTop: scaleHeight(200),
+    fontFamily: FONTS.RobotoBlack,
+  },
+  emptytexttitle: {
+    color: COLORS.Black,
+    fontSize: normalizeFont(15),
+    marginTop: scaleHeight(10),
+    alignSelf: 'center',
+    textAlign: 'center',
+    fontFamily: FONTS.RobotoRegular,
   },
 });
 

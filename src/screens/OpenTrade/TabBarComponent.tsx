@@ -1,6 +1,7 @@
 import React from 'react';
 import {View, Text, TouchableOpacity, StyleSheet} from 'react-native';
 import FONTS from '../../Constants/enums/Fonts';
+import {COLORS, normalizeFont, scaleHeight, scaleWidth} from '../../Constants/enums';
 
 const TabBarComponent = ({activeTab, setActiveTab}) => {
   return (
@@ -15,7 +16,8 @@ const TabBarComponent = ({activeTab, setActiveTab}) => {
           style={[
             styles.tabText,
             activeTab === 'GREEN_SIGNAL' ? styles.activeTabTxt : styles.inactiveTabTxt,
-          ]}>
+          ]}
+          allowFontScaling={false}>
           GREEN SIGNAL
         </Text>
       </TouchableOpacity>
@@ -30,7 +32,8 @@ const TabBarComponent = ({activeTab, setActiveTab}) => {
           style={[
             styles.tabText,
             activeTab === 'RED_ALERT' ? styles.activeTabTxt : styles.inactiveTabTxt,
-          ]}>
+          ]}
+          allowFontScaling={false}>
           RED ALERT
         </Text>
       </TouchableOpacity>
@@ -42,21 +45,21 @@ const styles = StyleSheet.create({
   tabBar: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    borderRadius: 53,
+    borderRadius: scaleWidth(53),
     overflow: 'hidden',
     borderWidth: 1,
     borderColor: '#D4D4D4',
-    marginHorizontal: 25,
+    marginHorizontal: scaleWidth(25),
     backgroundColor: '#F3F9F4',
-    paddingHorizontal: 10,
-    paddingVertical: 5,
+    paddingHorizontal: scaleWidth(10),
+    paddingVertical: scaleHeight(5),
   },
   tabButton: {
     flex: 1,
-    paddingVertical: 14,
+    paddingVertical: scaleHeight(14),
     justifyContent: 'center',
     alignItems: 'center',
-    borderRadius: 81,
+    borderRadius: scaleWidth(81),
   },
   activeTab: {
     backgroundColor: 'green', // Active tab color
@@ -65,7 +68,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#F3F9F4', // Inactive tab color
   },
   tabText: {
-    fontSize: 12,
+    fontSize: normalizeFont(12),
     color: '#FFF',
     fontFamily: FONTS.RobotoBlack,
     letterSpacing: 1,

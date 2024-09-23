@@ -1,7 +1,14 @@
 import React, {useMemo, useState} from 'react';
 import {View, StyleSheet, Text} from 'react-native';
 import {Dropdown} from 'react-native-element-dropdown';
-import {FixedValue, GlobalStyleValues, scaleWidth} from '../../Constants/enums';
+import {
+  COLORS,
+  FixedValue,
+  GlobalStyleValues,
+  normalizeFont,
+  scaleHeight,
+  scaleWidth,
+} from '../../Constants/enums';
 
 const SortingDropdown = ({data, setSelectedValue, Value, onSelect, title}) => {
   const [value, setValue] = useState(null);
@@ -24,6 +31,7 @@ const SortingDropdown = ({data, setSelectedValue, Value, onSelect, title}) => {
         selectedTextStyle={styles.selectedTextStyle}
         iconStyle={styles.iconStyle}
         data={data}
+        itemTextStyle={{color: COLORS.Black}}
         maxHeight={300}
         labelField="label"
         valueField="value"
@@ -44,8 +52,8 @@ const SortingDropdown = ({data, setSelectedValue, Value, onSelect, title}) => {
 
 const styles = StyleSheet.create({
   container: {
-    width: 150,
-    marginLeft: 25,
+    width: scaleWidth(150),
+    marginLeft: scaleWidth(25),
   },
   label: {
     position: GlobalStyleValues.ABSOLUTE,
@@ -58,23 +66,25 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
   },
   dropdown: {
-    height: 34,
+    height: scaleHeight(34),
     borderColor: '#777777',
     borderWidth: 1,
-    borderRadius: 53,
-    paddingHorizontal: 8,
+    borderRadius: scaleWidth(53),
+    paddingHorizontal: scaleWidth(8),
+    color: COLORS.Black,
   },
   placeholderStyle: {
-    fontSize: 14,
+    fontSize: normalizeFont(14),
     color: '#a9a9a9',
   },
   selectedTextStyle: {
-    fontSize: 14,
+    fontSize: normalizeFont(14),
+    color: '#525151',
   },
   iconStyle: {
-    width: 20,
-    height: 20,
+    width: scaleWidth(20),
+    height: scaleHeight(20),
   },
 });
 
-export default SortingDropdown;
+export default React.memo(SortingDropdown);

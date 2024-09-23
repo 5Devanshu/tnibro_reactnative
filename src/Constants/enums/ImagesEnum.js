@@ -151,6 +151,7 @@ const IMAGES = {
   pdfIcon: require('../../assets/images/TradesIcons/pdfIcon/pdfIcon.png'),
   closedIcon: require('../../assets/images/TradesIcons/closedIcon/closed.png'),
   WhiteUpicon: require('../../assets/images/TradesIcons/WhiteUpicon/WhiteUpicon.png'),
+  sortingicon: require('../../assets/images/TradesIcons/sortingicon.png'),
   GreenDownIcon: require('../../assets/images/TradesIcons/GreenDownicon/GreenDownicon.png'),
   RecentperIcon: require('../../assets/images/recentper.png'),
   paymentSuccess: require('../../assets/images/SubscriptionImage/paymentSuccess.png'),

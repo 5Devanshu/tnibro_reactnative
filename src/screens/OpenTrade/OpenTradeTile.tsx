@@ -18,12 +18,16 @@ const OpenTradeTile = ({item}) => {
               });
             }}>
             <View style={{flexDirection: 'row'}}>
-              <Text style={styles.symbolName}>{item?.symbol_name}</Text>
+              <Text style={styles.symbolName} allowFontScaling={false}>
+                {item?.symbol_name}
+              </Text>
               {item?.is_star && <Image source={IMAGES.STAR_ICON} style={styles.starStyle} />}
             </View>
           </TouchableOpacity>
-          <Text style={styles.daysAgo}>{item?.days_ago} Days Ago</Text>
-          <Text style={styles.signalText}>
+          <Text style={styles.daysAgo} allowFontScaling={false}>
+            {item?.days_ago} Days Ago
+          </Text>
+          <Text style={styles.signalText} allowFontScaling={false}>
             {item?.recommendation === 'Buy' ? 'Gain' : 'Save'}{' '}
             <Text style={[styles.boldText, {color: COLORS.Binance_green}]}>
               {item?.profit_loss_as_per_high_price || item?.profit_loss_as_per_low_price}%
@@ -31,7 +35,7 @@ const OpenTradeTile = ({item}) => {
           </Text>
         </View>
         <View style={styles.priceContainer}>
-          <Text style={styles.signalText}>
+          <Text style={styles.signalText} allowFontScaling={false}>
             Signal Price{' '}
             <Text
               style={[
@@ -42,9 +46,8 @@ const OpenTradeTile = ({item}) => {
             </Text>{' '}
             ({item?.recommendation_date})
           </Text>
-          <Text style={styles.signalText}>
-            {item?.recommendation === 'Buy' ? 'High Price' : 'Low Price'}
-            {' '}
+          <Text style={styles.signalText} allowFontScaling={false}>
+            {item?.recommendation === 'Buy' ? 'High Price' : 'Low Price'}{' '}
             {item?.max_high_price || item?.min_low_price}
             {'  '}({item?.max_high_price_date || item?.min_low_price_date})
           </Text>
@@ -56,18 +59,18 @@ const OpenTradeTile = ({item}) => {
 
 const styles = StyleSheet.create({
   container: {
-    marginBottom: 16,
+    marginBottom: scaleWidth(16),
     borderBottomWidth: 1,
     borderTopWidth: 1,
     borderBottomColor: '#E2E2E2',
     borderTopColor: '#E2E2E2',
     backgroundColor: '#FFF',
-    paddingHorizontal: 25,
+    paddingHorizontal: scaleWidth(25),
   },
   row: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    paddingVertical: 12,
+    paddingVertical: scaleHeight(12),
   },
   symbolContainer: {
     width: '40%',
@@ -92,13 +95,13 @@ const styles = StyleSheet.create({
     color: '#2C362C',
     fontSize: normalizeFont(10),
     fontFamily: FONTS.RobotoRegular,
-    marginTop: 4,
+    marginTop: scaleHeight(4),
   },
   signalText: {
     color: '#2C362C',
     fontSize: normalizeFont(12),
     fontFamily: FONTS.RobotoRegular,
-    marginTop: 4,
+    marginTop: scaleHeight(4),
   },
   boldText: {
     fontFamily: FONTS.RobotoBold,

@@ -2,6 +2,7 @@ import React, {useMemo, useState} from 'react';
 import {View, StyleSheet, Text} from 'react-native';
 import {Dropdown} from 'react-native-element-dropdown';
 import {
+  COLORS,
   FixedValue,
   GlobalStyleValues,
   normalizeFont,
@@ -28,6 +29,7 @@ const SortDropDown = ({data, setSelectedValue, Value, onSelect, title}) => {
         style={[styles.dropdown, isFocus && {borderColor: 'blue'}]}
         placeholderStyle={styles.placeholderStyle}
         selectedTextStyle={styles.selectedTextStyle}
+        itemTextStyle={{color: COLORS.Black}}
         iconStyle={styles.iconStyle}
         data={data}
         maxHeight={300}
@@ -68,6 +70,7 @@ const styles = StyleSheet.create({
     borderRadius: scaleWidth(6),
     paddingHorizontal: scaleWidth(15),
     flex: 1,
+    color: COLORS.Black,
   },
   placeholderStyle: {
     fontSize: normalizeFont(16),
@@ -75,6 +78,7 @@ const styles = StyleSheet.create({
   },
   selectedTextStyle: {
     fontSize: normalizeFont(16),
+    color: '#525151',
   },
   iconStyle: {
     width: scaleWidth(30),

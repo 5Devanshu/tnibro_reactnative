@@ -1,5 +1,5 @@
-import React, {useEffect} from 'react';
-import {StyleSheet, Text, View} from 'react-native';
+import React from 'react';
+import {StyleSheet, View} from 'react-native';
 import {useIsFocused} from '@react-navigation/native';
 import {useDispatch} from 'react-redux';
 import MainContainer from '../../Components/MainContainer';

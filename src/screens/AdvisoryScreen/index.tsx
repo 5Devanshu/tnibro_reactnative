@@ -31,10 +31,7 @@ const AdvisoryScreen: React.FC = () => {
 
   return (
     <MainContainer bgColor="#FFF">
-      <TitleWithBackBtnHeader
-        centerTitle="Trades / Investment"
-        onPressBackArrow={() => goBack()}
-      />
+      <TitleWithBackBtnHeader centerTitle="Trades/Investment" onPressBackArrow={() => goBack()} />
       <TabBarCompo activeTab={activeTab} setActiveTab={setActiveTab} />
 
       <View style={styles.content}>

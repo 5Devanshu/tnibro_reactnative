@@ -1,11 +1,94 @@
 import React from 'react';
-import {View, Text, StyleSheet, TouchableOpacity, Image} from 'react-native';
+import {
+  View,
+  Text,
+  StyleSheet,
+  TouchableOpacity,
+  Image,
+  PermissionsAndroid,
+  Platform,
+  Alert,
+} from 'react-native';
 import FONTS from '../../Constants/enums/Fonts';
 import IMAGES from '../../Constants/enums/ImagesEnum';
-import {normalizeFont, scaleHeight, scaleWidth} from '../../Constants/enums';
+import {normalizeFont, scaleHeight, scaleWidth, styleBase} from '../../Constants/enums';
 import {formatDate} from '../Dashboard/TableComponent/utils';
+import RNFetchBlob from 'rn-fetch-blob';
+import DeviceInfo from 'react-native-device-info';
 
 const CardList = ({item}) => {
+  //
+  const requestStoragePermission = async url => {
+    try {
+      if (Platform.OS === 'android') {
+        const granted = await PermissionsAndroid.request(
+          PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE,
+          {
+            title: 'Write Storage Permission',
+            message: 'The app needs access to your storage to download files.',
+            buttonNeutral: 'Ask Me Later',
+            buttonNegative: 'Cancel',
+            buttonPositive: 'OK',
+          },
+        );
+        console.log('granted->', granted);
+        if (granted === PermissionsAndroid.RESULTS.GRANTED) {
+          downloadFile(url);
+        } else {
+          console.log('Storage permission denied');
+          Alert.alert('Permission Denied', 'Storage permission is required to download files');
+        }
+        // return granted === PermissionsAndroid.RESULTS.GRANTED;
+      }
+      return true;
+    } catch (err) {
+      console.log('ERRORR in this', err);
+    }
+  };
+  const downloadFile = async url => {
+    console.log('downloadFile_url--', url);
+    const {config, fs} = RNFetchBlob;
+    const fileDir = fs.dirs.DownloadDir;
+
+    const response = await fetch(url);
+    console.log('response--', response);
+    const blob = await response.blob();
+
+    const filePath = `${fileDir}/document.pdf`;
+
+    console.log('filePath', filePath);
+    // const exists = await fs.exists(filePath);
+    // if (exists) {
+    //   await fs.unlink(filePath);
+    // }
+    try {
+      const configOptions = {
+        path: filePath,
+        fileCache: true,
+        addAndroidDownloads: {
+          useDownloadManager: true,
+          notification: true,
+          path: filePath,
+          description: 'Downloading the file...',
+        },
+      };
+
+      const result = await config(configOptions).fetch('GET', response.url);
+      console.log('---------------------------');
+      console.log('Response', result);
+      console.log('PDF document downloaded successfully', result.path());
+
+      if (Platform.OS === 'android') {
+        Alert.alert('Download Complete', `File saved to ${filePath}`);
+      }
+      return result;
+    } catch (error) {
+      console.error(error);
+      Alert.alert('Download Failed', 'Unable to download the file');
+
+      return null;
+    }
+  };
   return (
     <View style={styles.card}>
       <View style={styles.cardContent}>
@@ -16,6 +99,7 @@ const CardList = ({item}) => {
             Posted on {formatDate(item?.created_at) || '-'}
           </Text>
         </View>
+        {/* closed Trade  */}
         {item?.adviosry_status === 'CLOSED' && (
           <View style={[styles.header, {marginTop: scaleHeight(10)}]}>
             <Image source={IMAGES.closedIcon} style={styles.calenderImage} />
@@ -42,9 +126,12 @@ const CardList = ({item}) => {
         {/* Stock Info */}
         <View style={styles.stockInfoContainer}>
           <View style={styles.stockHeader}>
-            <Text style={styles.stockName} allowFontScaling={false}>
-              {item?.symbol_name || '-'}
-            </Text>
+            <View style={styleBase.inRow}>
+              <Text style={styles.stockName} allowFontScaling={false}>
+                {item?.symbol_name || '-'}
+              </Text>
+              {item?.is_star ?? <Image source={IMAGES.STAR_ICON} style={styleBase.starStyle} />}
+            </View>
             <View style={styles.netGainContainer}>
               <Text style={styles.netGainLabel} allowFontScaling={false}>
                 Net gain:{' '}
@@ -78,7 +165,7 @@ const CardList = ({item}) => {
           </Text>
           <View style={styles.divider} />
           <Text style={styles.suggestedEntryText} allowFontScaling={false}>
-            (entry range: {item?.price_range || '-'})
+            entry range: {item?.price_range || '-'}
           </Text>
         </View>
 
@@ -114,11 +201,26 @@ const CardList = ({item}) => {
         <View style={styles.pdfContainer}>
           <TouchableOpacity style={styles.pdfButton}>
             <Image source={IMAGES.pdfIcon} style={styles.pdfIcon} />
-            <Text style={styles.pdfText} allowFontScaling={false}>
-              N/A
+            <Text style={styles.pdfText} allowFontScaling={false} numberOfLines={1}>
+              {item?.file_name}
             </Text>
           </TouchableOpacity>
-          <TouchableOpacity>
+          <TouchableOpacity
+            onPress={async () => {
+              const granted = await requestStoragePermission(item?.file);
+              console.log('granted-', granted);
+              if (granted) {
+                const response = await downloadFile(item?.file);
+                if (response && Platform.OS === 'ios') {
+                  RNFetchBlob.ios.previewDocument(response.path());
+                }
+              } else {
+                Alert.alert(
+                  'Permission Denied',
+                  'Storage permission is required to download files',
+                );
+              }
+            }}>
             <Image source={IMAGES.DownloadIcon} style={styles.shareIcon} />
           </TouchableOpacity>
         </View>
@@ -257,6 +359,7 @@ const styles = StyleSheet.create({
     borderWidth: 0.5,
     borderColor: '#5B4F65',
     marginVertical: scaleHeight(8),
+    backgroundColor: '#5B4F65',
   },
   detailsContainer: {
     flexDirection: 'row',
@@ -302,6 +405,7 @@ const styles = StyleSheet.create({
     fontSize: normalizeFont(11),
     color: '#1C1C1C',
     fontFamily: FONTS.RobotoRegular,
+    width: '75%',
   },
   shareIcon: {
     width: scaleWidth(27.345),

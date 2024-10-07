@@ -257,6 +257,7 @@ const PriceAlert = (props: any) => {
     defaultData = null,
     symbolId,
     setTableStockeData = {},
+    ischeck = false,
   } = props;
   const dispatch = useDispatch();
   const [selectedAlertType, setSelectedAlertType] = useState('');
@@ -321,18 +322,20 @@ const PriceAlert = (props: any) => {
           device_id: deviceDetail.getUniqueId,
         }),
       );
-      setTableStockeData(prevState => {
-        return prevState.map(sts => {
-          if (sts.stock_id_id === symbolId) {
-            console.log();
-            return {
-              ...sts,
-              is_user_alert: true,
-            };
-          }
-          return sts;
-        });
-      });
+      {
+        !ischeck &&
+          setTableStockeData(prevState => {
+            return prevState.map(sts => {
+              if (sts.stock_id_id === symbolId) {
+                return {
+                  ...sts,
+                  is_user_alert: true,
+                };
+              }
+              return sts;
+            });
+          });
+      }
     }
   };
 

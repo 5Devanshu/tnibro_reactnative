@@ -699,6 +699,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
               defaultPrice={activePrice} //send cmp current market price
               defaultData={defaultData}
               symbolId={symbolId} // send symbol id
+              ischeck = {true}
             />
           ) : null}
           <DatePicker

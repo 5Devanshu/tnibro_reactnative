@@ -57,6 +57,7 @@ import SubscriptionHistory from './src/screens/SubscriptionScreen/SubscriptionHi
 import VideoPlayerScreen from './src/screens/HomeScreen/VideoPlayerScreen';
 import IpoScreen from './src/screens/HomeScreen/IpoScreen';
 import InvoiceScreen from './src/screens/SubscriptionScreen/InvoiceScreen';
+import SubscriptionScreen from './src/screens/SubscriptionScreen';
 import RefundSuccessScreen from './src/screens/RefundScreen/RefundSuccessScreen';
 import CreateTicketScreen from './src/screens/SupportScreen/CreateTicketScreen';
 import ChatBoxScreen from './src/screens/SupportScreen/ChatBoxScreen';
@@ -108,7 +109,7 @@ export default function Routes() {
     });
 
     messaging().onMessage(async remoteMessage => {
-      console.log('FOREGROUMD_MESSAGE>>', remoteMessage);
+      // console.log('FOREGROUMD_MESSAGE>>', remoteMessage);
       dispatch(
         setNotification({
           isVisible: true,
@@ -349,6 +350,11 @@ export default function Routes() {
       <Stack.Screen
         name={ROUTE_NAME.INVOICE_SCREEN}
         component={InvoiceScreen}
+        options={{headerShown: false}}
+      />
+      <Stack.Screen
+        name={ROUTE_NAME.SUBSCRIPTION_SCREEN}
+        component={SubscriptionScreen}
         options={{headerShown: false}}
       />
       <Stack.Screen

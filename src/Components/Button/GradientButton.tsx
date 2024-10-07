@@ -62,7 +62,6 @@ const styles = StyleSheet.create({
   },
   buttonText: {
     color: '#fff',
-    fontWeight: '500',
     fontSize: normalizeFont(14),
     fontFamily: FONTS.RobotoMedium,
   },

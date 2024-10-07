@@ -3,12 +3,6 @@ import {View, Text, Image, StyleSheet} from 'react-native';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import {normalizeFont, scaleHeight, scaleWidth} from '../../Constants/enums';
 
-// const SubscriptionTile: React.FC = ({item}) => (
-//   <View style={styles.planContainer}>
-//     <Image source={IMAGES.tickicon_Image} style={styles.tickIcon} />
-//     <Text style={styles.PremiumPlan}>{item}</Text>
-//   </View>
-// );
 const SubscriptionTile: React.FC = ({item}) => {
   return (
     <View style={styles.planContainer}>

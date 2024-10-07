@@ -130,7 +130,7 @@ function* Topup_planApi(action) {
     );
     yield put(topup_planSuccess(response?.data));
   } catch (error) {
-    ToastHandler(false, error?.response?.data?.response ?? '');
+    ToastHandler(false, error?.response?.data?.response ?? 'Something Went Wrong');
     yield put(topup_planFailure(error?.response));
   }
 }
@@ -143,7 +143,7 @@ function* user_topup_planApi(action) {
     );
     yield put(user_topup_planSuccess(response?.data));
   } catch (error) {
-    ToastHandler(false, error?.response?.data?.response ?? '');
+    ToastHandler(false, error?.response?.data?.response ?? 'Something Went Wrong');
     yield put(user_topup_planFailure(error?.response));
   }
 }
@@ -152,7 +152,7 @@ function* add_user_topupApi(action) {
     const response = yield call(() => postRequestAuth(`subscription/user_topup`, action.payload));
     yield put(add_user_topupSuccess(response?.data));
   } catch (error) {
-    ToastHandler(false, error?.response?.data?.response ?? '');
+    ToastHandler(false, error?.response?.data?.response ?? 'Something Went Wrong');
     yield put(add_user_topupFailure(error?.response));
   }
 }
@@ -163,7 +163,7 @@ function* topup_payment_orderApi(action) {
     );
     yield put(topup_payment_orderSuccess(response?.data));
   } catch (error) {
-    ToastHandler(false, error?.response?.data?.response ?? '');
+    ToastHandler(false, error?.response?.data?.response ?? 'Something Went Wrong');
     yield put(topup_payment_orderFailure(error?.response));
   }
 }

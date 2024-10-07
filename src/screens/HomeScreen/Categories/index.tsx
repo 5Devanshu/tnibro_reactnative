@@ -33,7 +33,6 @@ const Category: React.FC<CategoryProps> = ({
         {
           text: 'Yes',
           onPress: () => {
-            console.log('User chose to subscribe');
             navigation(TAB_BAR_NAME.SUBSCRIPTION);
           },
         },
@@ -66,8 +65,7 @@ const Categories: React.FC = () => {
       </Text>
       <View style={styles.rows}>
         <Category
-          category={`Equity`}
-          categorytitle={`Signals`}
+          category={`Screener`}
           imageSource={IMAGES.HOME_SCREEN_ICON.SCREENER_ICON}
           screen={TAB_BAR_NAME.STOCKS}
         />

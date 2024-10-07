@@ -70,7 +70,6 @@ const StarStocksAlertScreen: React.FC = () => {
 
   const setAutoCloseEnable = useCallback(
     set => {
-      console.log('set', set);
       setAutoClose(set);
       dispatch(StockAlertToggle({status: set}));
     },

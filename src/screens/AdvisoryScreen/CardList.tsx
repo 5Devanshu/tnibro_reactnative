@@ -31,11 +31,9 @@ const CardList = ({item}) => {
             buttonPositive: 'OK',
           },
         );
-        console.log('granted->', granted);
         if (granted === PermissionsAndroid.RESULTS.GRANTED) {
           downloadFile(url);
         } else {
-          console.log('Storage permission denied');
           Alert.alert('Permission Denied', 'Storage permission is required to download files');
         }
         // return granted === PermissionsAndroid.RESULTS.GRANTED;
@@ -46,21 +44,18 @@ const CardList = ({item}) => {
     }
   };
   const downloadFile = async url => {
-    console.log('downloadFile_url--', url);
     const {config, fs} = RNFetchBlob;
     const fileDir = fs.dirs.DownloadDir;
 
     const response = await fetch(url);
-    console.log('response--', response);
-    const blob = await response.blob();
+    // const blob = await response.blob();
 
     const filePath = `${fileDir}/document.pdf`;
 
-    console.log('filePath', filePath);
-    // const exists = await fs.exists(filePath);
-    // if (exists) {
-    //   await fs.unlink(filePath);
-    // }
+    const exists = await fs.exists(filePath);
+    if (exists) {
+      await fs.unlink(filePath);
+    }
     try {
       const configOptions = {
         path: filePath,
@@ -74,16 +69,13 @@ const CardList = ({item}) => {
       };
 
       const result = await config(configOptions).fetch('GET', response.url);
-      console.log('---------------------------');
-      console.log('Response', result);
-      console.log('PDF document downloaded successfully', result.path());
 
       if (Platform.OS === 'android') {
         Alert.alert('Download Complete', `File saved to ${filePath}`);
       }
       return result;
     } catch (error) {
-      console.error(error);
+      console.error('error--', error);
       Alert.alert('Download Failed', 'Unable to download the file');
 
       return null;
@@ -208,7 +200,6 @@ const CardList = ({item}) => {
           <TouchableOpacity
             onPress={async () => {
               const granted = await requestStoragePermission(item?.file);
-              console.log('granted-', granted);
               if (granted) {
                 const response = await downloadFile(item?.file);
                 if (response && Platform.OS === 'ios') {

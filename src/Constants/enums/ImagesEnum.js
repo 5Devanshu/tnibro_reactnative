@@ -156,6 +156,11 @@ const IMAGES = {
   RecentperIcon: require('../../assets/images/recentper.png'),
   paymentSuccess: require('../../assets/images/SubscriptionImage/paymentSuccess.png'),
   paymentfail: require('../../assets/images/SubscriptionImage/paymentfail.png'),
+  SubsBackground: require('../../assets/images/SubscriptionImage/SubscriptionBackground.png'),
+  TickActive: require('../../assets/images/SubscriptionImage/TickActive.png'),
+  NonTick: require('../../assets/images/SubscriptionImage/NonTick.png'),
+  LOGOSTOCKYAARI: require('../../assets/images/SubscriptionImage/LOGOSTOCKYAARI.png'),
+  Subscription_Alert: require('../../assets/images/SubscriptionImage/Subscription_Alert.png'),
   SUBSCRIPTION_LOCK: {
     LOCKICON_RECTANGLE: require('../../assets/images/BuySubscriptionImage/BuysubscriptionRectanle/BuysubscriptionRectanle3x.png'),
     LOCKICON_SQUARE: require('../../assets/images/BuySubscriptionImage/BuysubscriptionSquare/BuysubscriptionSquare3x.png'),

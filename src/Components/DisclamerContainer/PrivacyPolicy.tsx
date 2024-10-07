@@ -46,10 +46,10 @@ const SubscriptionAgreementText = () => {
 
 const styles = StyleSheet.create({
   text: {
-    marginTop: scaleHeight(30),
+    marginTop: scaleHeight(5),
     textAlign: 'center',
     fontSize: normalizeFont(9),
-    marginBottom: scaleHeight(40),
+    marginBottom: scaleHeight(5),
     color: '#000',
   },
   boldText: {

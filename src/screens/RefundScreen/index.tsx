@@ -84,7 +84,6 @@ const RefundScreen: FC<SubscriptionScreenProps> = ({navigation}) => {
       {
         text: 'Confirm',
         onPress: () => {
-          console.log('deleted');
           dispatch(MoneyFeedback(requestBody));
         },
         style: 'destructive',

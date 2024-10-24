@@ -9,10 +9,10 @@ import {
   ActivityIndicator,
   Alert,
   Platform,
+  ImageBackground,
 } from 'react-native';
 import MainContainer from '../../Components/MainContainer';
 import {
-  COLORS,
   ROUTE_NAME,
   normalizeFont,
   scaleHeight,
@@ -22,9 +22,8 @@ import {
 import styles from './styles';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import LinearGradient from 'react-native-linear-gradient';
-import {navigation, push} from '../../Navigation/NavigationService';
+import {goBack, navigation} from '../../Navigation/NavigationService';
 import {
-  CreateSubscription,
   PaymentOrder,
   PaymentVerify,
   resetCoupon,
@@ -36,45 +35,39 @@ import {Loader} from '../../Components/Loader';
 import {useDispatch, useSelector} from 'react-redux';
 import {useIsFocused} from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import UpdateProfileModal from '../../Components/Modal/UpdateProfileModal';
 import {
   editProfileData,
   editProfileReset,
   getProfileData,
 } from '../../apis/Onboarding/authenticationSlice';
-import {WebPagesUrl} from '../../Constants/WebPageUrl';
-import FONTS from '../../Constants/enums/Fonts';
 import {ToastHandler} from '../../utils/utils';
 import {RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET} from '@env';
 import RazorpayCheckout from 'react-native-razorpay';
 import UpdateProfileField from '../../Components/Modal/UpdateProfileField';
 import SubscriptionAgreementText from '../../Components/DisclamerContainer/PrivacyPolicy';
-import GradientButton from '../../Components/Button/GradientButton';
+import SubscriptionPlanContainer from './CustomComponent/SubscriptionPlanContainer';
+import SubscriptionPrize from './CustomComponent/SubscriptionPrize';
+import FeaturesList from './CustomComponent/FeaturesList';
+import BillContainer from './CustomComponent/BillContainer';
 
 interface SubscriptionScreenProps {
   //   navigation: any;
+  isShowBack?: boolean;
 }
 interface ItemType {
   coupon_code: string;
   final_report: object;
   final_amount: number;
 }
-const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
+const SubscriptionScreen: FC<SubscriptionScreenProps> = isShowBack => {
   const dispatch = useDispatch();
   const isFocused = useIsFocused();
   let razorpayKeyId = RAZORPAY_KEY_SECRET;
   const currency = 'INR';
 
   const paymentData = useSelector((state: any) => state.CreateSubscSlice);
-  const {
-    issubscription_planSuccess,
-    isLoadingsubscription_plan,
-    isCreateSubscSuccess,
-    ispaymentOrderSuccess,
-    isCreateSubscFail,
-    isPaymentVerifySuccess,
-    isLoading,
-  } = paymentData;
+  const {issubscription_planSuccess, isLoadingsubscription_plan, ispaymentOrderSuccess, isLoading} =
+    paymentData;
 
   const authenticationData = useSelector((state: any) => state.authentication);
   const {getProfileSuccess, profileLoader, editProfileLoader, editProfileSuccess} =
@@ -82,11 +75,15 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
 
   const [couponcode, setCouponCode] = useState<ItemType | null>(null);
   const [planDetail, setPlanDetail] = useState(); /// api plaan data response
-  const [selectPlan, setSelectPlan] = useState(null); // on click select plan
-  const [planListItem, setPlanListItem] = useState(null); /// listing item
+  const [selectPlan, setSelectPlan] = useState(null); // on click select plan code,
+  const [planListItem, setPlanListItem] = useState(null); /// listing item  description (alerts,ads)
   const [selectedItem, setSelectedItem] = useState(null);
   const [modalVisible, setModalVisible] = useState(false);
-  const [isPaymentInProgress, setIsPaymentInProgress] = useState(false); // New state
+  const [isChecked, setIsChecked] = useState(true); // Track the checkbox state
+  const toggleCheckbox = () => {
+    setIsChecked(!isChecked); // Toggle the state when the checkbox is pressed
+  };
+
   const getProfileDetails = () => {
     AsyncStorage.getItem('userId').then(userId => {
       dispatch(
@@ -126,15 +123,17 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
 
   useEffect(() => {
     if (issubscription_planSuccess?.response) {
-      setPlanDetail(issubscription_planSuccess?.response);
+      setPlanDetail(issubscription_planSuccess?.response?.plans);
     }
   }, [issubscription_planSuccess]);
 
   useEffect(() => {
     // show initally
-    setSelectPlan(issubscription_planSuccess?.response?.[0]?.plan_code);
-    setPlanListItem(issubscription_planSuccess?.response?.[0]?.plan_description.split(', '));
-    setSelectedItem(issubscription_planSuccess?.response?.[0]);
+    setSelectPlan(
+      issubscription_planSuccess?.response?.plans?.[0]?.data?.[0]?.plan_description.split(', '),
+    );
+    setPlanListItem(issubscription_planSuccess?.response?.plans?.[0]);
+    setSelectedItem(issubscription_planSuccess?.response?.plans?.[0]?.data?.[0]);
   }, [issubscription_planSuccess, isFocused]);
 
   useEffect(() => {
@@ -144,22 +143,29 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
     dispatch(resetCoupon());
   }, []);
 
+  const NET_PAYABLE_AMOUNT = couponcode?.final_report?.final_amount
+    ? couponcode?.final_report?.final_amount
+    : selectedItem?.price;
+
+  const handlePaymentOrder = async () => {
+    let userid = await AsyncStorage.getItem('userId');
+    dispatch(
+      PaymentOrder({
+        userid: userid,
+        amount: NET_PAYABLE_AMOUNT,
+        plan_type: selectedItem?.plan_code,
+        paymentmode: 'online',
+        currency: 'INR',
+      }),
+    );
+  };
   const onPressNext = async () => {
     let userid = await AsyncStorage.getItem('userId');
 
     if (!showUpdateModal()) {
       setModalVisible(true);
     } else {
-      if (userid) {
-        dispatch(
-          CreateSubscription({
-            userid: userid,
-            plan_id: selectedItem?.id,
-            plan_code: selectedItem?.plan_code,
-            user_coupon: couponcode?.response?.id || null,
-          }),
-        );
-      }
+      handlePaymentOrder();
     }
   };
 
@@ -180,16 +186,7 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
         try {
           setModalVisible(false);
           const userId = await AsyncStorage.getItem('userId');
-          if (userId) {
-            dispatch(
-              CreateSubscription({
-                userid: userId,
-                plan_id: selectedItem?.id,
-                plan_code: selectedItem?.plan_code,
-                user_coupon: couponcode?.response?.id || null,
-              }),
-            );
-          }
+          handlePaymentOrder();
           setTimeout(() => {
             dispatch(editProfileReset());
           }, 2000);
@@ -202,38 +199,7 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
     handleSubscription();
   }, [editProfileSuccess === 'success']);
 
-  const NET_PAYABLE_AMOUNT = couponcode?.final_report?.final_amount
-    ? couponcode?.final_report?.final_amount
-    : selectedItem?.price;
-
-  const handlePaymentOrder = async () => {
-    let userid = await AsyncStorage.getItem('userId');
-    dispatch(
-      PaymentOrder({
-        userid: userid,
-        amount: NET_PAYABLE_AMOUNT,
-        plan_type: selectedItem?.plan_code,
-        paymentmode: 'online',
-        currency: 'INR',
-      }),
-    );
-    setIsPaymentInProgress(true);
-  };
-  useEffect(() => {
-    if (isCreateSubscSuccess?.response && !isPaymentInProgress) {
-      handlePaymentOrder();
-    }
-  }, [isCreateSubscSuccess?.response, setIsPaymentInProgress]);
-
   const handleVerifyPlayment = async () => {
-    const {
-      customer_id,
-      child_invoice_id,
-      subscription_id,
-      plan,
-      next_billing_at,
-      current_term_starts_at,
-    } = isCreateSubscSuccess && isCreateSubscSuccess?.response?.subscription;
     let userid = await AsyncStorage.getItem('userId');
     try {
       var options = {
@@ -260,25 +226,21 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
           Alert.alert(`Success: ${data?.razorpay_payment_id}`);
           const dataobj = {
             userid: userid,
-            transaction_id: ispaymentOrderSuccess?.user_payment_details?.id,
+            plan_id: selectedItem?.id,
+            user_coupon: couponcode?.response?.id || null,
+            order_id: ispaymentOrderSuccess?.response?.id,
             razorpay_payment_id: data?.razorpay_payment_id,
-            razorpay_order_id: data?.razorpay_order_id,
             razorpay_signature: data?.razorpay_signature,
+            transaction_id: ispaymentOrderSuccess?.user_payment_details?.id,
+            start_date: ispaymentOrderSuccess?.user_payment_details?.payment_date,
+            billing_date: ispaymentOrderSuccess?.user_payment_details?.payment_date,
+            razorpay_order_id: data?.razorpay_order_id,
           };
           const paymentObj = {
-            customer_id: customer_id,
-            payment_mode: 'online',
             amount: ispaymentOrderSuccess?.user_payment_details?.amount,
-            invoice_id: child_invoice_id,
-            subscription_id: subscription_id,
-            plan_code: plan?.plan_code,
-            plan_id: selectedItem?.id,
-            start_date: current_term_starts_at,
-            billing_date: next_billing_at,
           };
           dispatch(PaymentVerify({...dataobj, ...paymentObj}));
           navigation(ROUTE_NAME.PAYMENT_SUCCESS_SCREEN, {status: true});
-          setIsPaymentInProgress(false);
         })
         .catch(error => {
           if (Platform.OS === 'android') {
@@ -291,202 +253,170 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
             ToastHandler(false, error?.description);
           }
           navigation(ROUTE_NAME.PAYMENT_SUCCESS_SCREEN, {status: false});
-          setIsPaymentInProgress(false);
         });
     } catch (e) {
       console.log('error', e);
-      setIsPaymentInProgress(false);
     }
   };
   useEffect(() => {
-    if (ispaymentOrderSuccess?.response && isPaymentInProgress) {
+    if (ispaymentOrderSuccess?.response) {
       handleVerifyPlayment();
     }
-  }, [ispaymentOrderSuccess?.response, isPaymentInProgress]);
-
-  const PlanContainer = ({item}) => {
-    return (
-      <View style={styles.container}>
-        <LinearGradient colors={['#4BD673', '#2E8447']} style={styles.gradientBorder}>
-          <View style={styles.innerContainer}>
-            <Text
-              style={{
-                color: '#393939',
-                fontSize: normalizeFont(37.176),
-                fontFamily: FONTS.RobotoBlack,
-                textAlign: 'center',
-              }}>
-              ₹{item?.[0]?.price}/-{' '}
-              <Text
-                style={{
-                  color: '#017F38',
-                  fontSize: normalizeFont(37.176),
-                  fontFamily: FONTS.RobotoBold,
-                }}>
-                Yearly
-              </Text>
-            </Text>
-            <View style={[styleBase.inRow, styleBase.inCenter]}>
-              <Text style={styles.txttotalamount} allowFontScaling={false}>
-                ₹5499
-              </Text>
-              <LinearGradient
-                colors={['#4BD874', '#2E8447']}
-                style={{marginHorizontal: 15, borderRadius: 5}}>
-                <View style={styles.offerView}>
-                  <Text style={styles.offertxt} allowFontScaling={false}>
-                    35%
-                    <Text style={styles.offertxtoff} allowFontScaling={false}>
-                      OFF
-                    </Text>
-                  </Text>
-                </View>
-              </LinearGradient>
-            </View>
-          </View>
-        </LinearGradient>
-      </View>
-    );
+  }, [ispaymentOrderSuccess?.response]);
+  const handleSubscriptionContainer = item => {
+    setPlanListItem(item);
+    setSelectedItem(item?.data?.[0]);
+    setCouponCode(null);
+    setSelectPlan(item?.data?.[0]?.plan_description.split(', '));
   };
-  const CenterContent = () => {
-    return (
-      <View style={{marginTop: scaleHeight(20)}}>
-        <Text style={styles.mainheader} allowFontScaling={false}>
-          Join Premium Now
-        </Text>
-        <Text style={styles.centermessage} allowFontScaling={false}>
-          Instant Guaranteed
-          <Text style={{fontWeight: '900', color: '#017F38'}}> Refund</Text>
-        </Text>
-        <Text style={styles.mainheader} allowFontScaling={false}>
-          Anytime within 30 days
-        </Text>
-        <Text style={styles.lastMessage} allowFontScaling={false}>
-          "No questions will be asked !"
-        </Text>
-      </View>
-    );
+  const handleubscriptionPrize = item => {
+    setSelectPlan(item?.plan_description.split(', '));
+    setSelectedItem(item);
+    setCouponCode(null);
   };
-
-  const RenderNewPlans = ({item, index, length}) => {
-    const isFirstItem = index === 0;
-    const isLastItem = index === length - 1;
-    return (
-      <View
-        style={[
-          styles.planContainer,
-          {backgroundColor: index % 2 === 0 ? '#fff' : '#CCFFCE'},
-          isFirstItem && styles.firstItem,
-          isLastItem && styles.lastItem,
-        ]}>
-        <Image source={IMAGES.tickicon_Image} style={styles.tickIcon} />
-        <Text style={styles.PremiumPlan} allowFontScaling={false}>
-          {item}
-        </Text>
-      </View>
-    );
-  };
-
   return (
     <MainContainer bgColor="#fff">
       {isLoadingsubscription_plan ? (
         <Loader />
       ) : (
-        <View style={{flex: 1}}>
-          <ScrollView showsVerticalScrollIndicator={false} style={styles.scrollviewDe}>
-            <View style={styleBase.inrowspaceBetween}>
-              <Text allowFontScaling={false} style={styles.Header_Text}>
-                Subscription
-              </Text>
-              <View style={{position: 'absolute', right: 0, alignItems: 'center'}}>
-                <TouchableOpacity
-                  onPress={() => {
-                    navigation(ROUTE_NAME.SUBSCRIPTION_HISTORY);
-                  }}>
-                  <Image source={IMAGES.HISTORY_ICON} style={styles.historyicon} />
-                </TouchableOpacity>
-              </View>
-            </View>
-            <CenterContent />
-            <PlanContainer item={planDetail} />
-            <Text style={styles.txtunlock}>
-              Unlock all the power of this mobile tool and enjoy digital experience like never
-              before!
-            </Text>
-            <FlatList
-              data={planListItem}
-              renderItem={({item, index}) => (
-                <RenderNewPlans item={item} index={index} length={planListItem.length} />
-              )}
-              keyExtractor={(item, index) => index.toString()}
-              contentContainerStyle={{
-                borderWidth: 1,
-                borderColor: '#4BD874',
-                borderRadius: scaleWidth(12),
-                marginTop: scaleHeight(30),
-              }}
-            />
-            <TouchableOpacity
-              onPress={() => {
-                dispatch(resetCoupon());
-                setCouponCode(null);
-                navigation(ROUTE_NAME.COUPON_SCREEN, {
-                  setCouponCode: setCouponCode,
-                  selectPlanDetail: selectedItem,
-                });
-              }}>
-              <View style={styles.applyCouponContaine}>
-                <View style={styleBase.inRow}>
-                  <Image source={IMAGES.couponIcon} style={styles.couponIcon} />
-                  <Text style={styles.textApplyCoupon} allowFontScaling={false}>
-                    {couponcode?.response?.coupon_code
-                      ? couponcode?.response?.coupon_code
-                      : 'Apply coupon code'}
-                  </Text>
+        <ImageBackground source={IMAGES.SubsBackground} resizeMode="cover" style={{flex: 1}}>
+          <View style={{flex: 1}}>
+            <ScrollView showsVerticalScrollIndicator={false} style={styles.scrollviewDe}>
+              {/* Header subscription and history icon */}
+              <View style={styleBase.inrowspaceBetween}>
+                {isShowBack && (
+                  <TouchableOpacity onPress={goBack}>
+                    <Image source={IMAGES.Back_Icon} style={styles.backIcon} />
+                  </TouchableOpacity>
+                )}
+                <Text allowFontScaling={false} style={styles.Header_Text}>
+                  Subscription
+                </Text>
+                <View style={{position: 'absolute', right: 0, alignItems: 'center'}}>
+                  <TouchableOpacity
+                    onPress={() => {
+                      navigation(ROUTE_NAME.SUBSCRIPTION_HISTORY);
+                    }}>
+                    <Image source={IMAGES.HISTORY_ICON} style={styles.historyicon} />
+                  </TouchableOpacity>
                 </View>
-                {couponcode && (
-                  <Text
-                    style={{fontSize: 12, color: COLORS.gray, fontFamily: FONTS.RobotoRegular}}
+              </View>
+              <View style={{marginTop: scaleHeight(20), marginBottom: scaleWidth(20)}}>
+                {/* //planDetail */}
+                <FlatList
+                  data={planDetail}
+                  renderItem={({item}) => (
+                    <SubscriptionPlanContainer
+                      item={item}
+                      planListItem={planListItem}
+                      handleSubscriptionContainer={handleSubscriptionContainer}
+                    />
+                  )}
+                  keyExtractor={(item, index) => index.toString()}
+                  showsVerticalScrollIndicator={false}
+                />
+                <ScrollView horizontal style={{}} showsHorizontalScrollIndicator={false}>
+                  <FlatList
+                    horizontal
+                    data={planListItem?.data}
+                    renderItem={({item}) => (
+                      <SubscriptionPrize
+                        item={item}
+                        setSelectPlan={setSelectPlan}
+                        setSelectedItem={setSelectedItem}
+                        setCouponCode={setCouponCode}
+                        selectedItem={selectedItem}
+                        handleubscriptionPrize={handleubscriptionPrize}
+                      />
+                    )}
+                    keyExtractor={(item, index) => index.toString()}
+                    showsHorizontalScrollIndicator={false}
+                  />
+                </ScrollView>
+                <FeaturesList selectPlan={selectPlan} />
+                {selectedItem?.is_coupon_visible && (
+                  <TouchableOpacity
                     onPress={() => {
                       dispatch(resetCoupon());
                       setCouponCode(null);
+                      navigation(ROUTE_NAME.COUPON_SCREEN, {
+                        setCouponCode: setCouponCode,
+                        selectPlanDetail: selectedItem,
+                      });
                     }}>
-                    REMOVE
-                  </Text>
+                    <View style={styles.couponContainer}>
+                      <View style={styleBase.inRow}>
+                        <Image source={IMAGES.couponIcon} style={styles.couponIcon} />
+                        <Text style={styles.textApplyCoupon} allowFontScaling={false}>
+                          {couponcode?.response?.coupon_code
+                            ? couponcode?.response?.coupon_code
+                            : 'Apply Coupon Code'}
+                        </Text>
+                      </View>
+                      {couponcode && (
+                        <Text
+                          style={styles.textRemove}
+                          onPress={() => {
+                            dispatch(resetCoupon());
+                            setCouponCode(null);
+                          }}
+                          allowFontScaling={false}>
+                          REMOVE
+                        </Text>
+                      )}
+                    </View>
+                  </TouchableOpacity>
                 )}
+                <BillContainer
+                  selectedItem={selectedItem}
+                  couponcode={couponcode}
+                  NET_PAYABLE_AMOUNT={NET_PAYABLE_AMOUNT}
+                />
               </View>
-            </TouchableOpacity>
-            {/* <GradientButton
-              text={`Pay Now ₹${NET_PAYABLE_AMOUNT}`}
-              onPress={onPressNext}
-              style={styles.gradientStyle}
-              textStyle={styles.buttonText}
-              isLoading={isLoading}
-            /> */}
+            </ScrollView>
+            <View style={styles.bottomContainer}>
+              <View style={styles.bottominnercontainer}>
+                <TouchableOpacity onPress={toggleCheckbox}>
+                  {isChecked ? (
+                    <Image source={IMAGES.ActiveCheck} style={styles.iconTick} />
+                  ) : (
+                    <Image source={IMAGES.InActiveCheck} style={styles.iconTick} />
+                  )}
+                </TouchableOpacity>
+                <Text
+                  style={{fontSize: normalizeFont(12), color: '#2C362C'}}
+                  allowFontScaling={false}>
+                  {' '}
+                  I Agree To The Terms And Conditions
+                </Text>
+              </View>
+              <LinearGradient
+                colors={['#4BD874', '#2E8447']}
+                style={[styles.graidentView, !isChecked && {opacity: 0.5}]}>
+                <TouchableOpacity onPress={onPressNext} disabled={!isChecked}>
+                  <View style={styles.gradientStyle}>
+                    {isLoading ? (
+                      <ActivityIndicator size="small" color="#fff" />
+                    ) : (
+                      <Text allowFontScaling={false} style={[styles.buttonText]}>
+                        Pay Now ₹{NET_PAYABLE_AMOUNT}
+                      </Text>
+                    )}
+                  </View>
+                </TouchableOpacity>
+              </LinearGradient>
+              <SubscriptionAgreementText />
+            </View>
 
-            <SubscriptionAgreementText />
-          </ScrollView>
-          <LinearGradient colors={['#4BD874', '#2E8447']} style={styles.graidentView}>
-            <TouchableOpacity onPress={onPressNext}>
-              <View style={styles.gradientStyle}>
-                {isLoading ? (
-                  <ActivityIndicator size="small" color="#fff" />
-                ) : (
-                  <Text allowFontScaling={false} style={[styles.buttonText]}>
-                    Pay Now ₹{NET_PAYABLE_AMOUNT}
-                  </Text>
-                )}
-              </View>
-            </TouchableOpacity>
-          </LinearGradient>
-          {!showUpdateModal() && (
-            <UpdateProfileField
-              isVisible={modalVisible}
-              onClose={handleCloseModal}
-              onSubmit={onSubmitProfileDetail}
-            />
-          )}
-        </View>
+            {!showUpdateModal() && (
+              <UpdateProfileField
+                isVisible={modalVisible}
+                onClose={handleCloseModal}
+                onSubmit={onSubmitProfileDetail}
+              />
+            )}
+          </View>
+        </ImageBackground>
       )}
     </MainContainer>
   );

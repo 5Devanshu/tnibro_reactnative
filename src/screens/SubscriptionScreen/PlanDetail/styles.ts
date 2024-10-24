@@ -1,7 +1,6 @@
 import {Platform, StyleSheet} from 'react-native';
 import {scaleHeight, scaleWidth, normalizeFont} from '../../../Constants/enums';
 import {COLORS} from '../../../Constants/enums/colorsEnum';
-// const {height} = Dimensions.get('window');
 
 const styles = StyleSheet.create({
   scrollviewDe: {

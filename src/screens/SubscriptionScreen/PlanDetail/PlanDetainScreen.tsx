@@ -3,7 +3,6 @@ import {
   View,
   Text,
   TouchableOpacity,
-  FlatList,
   Image,
   ScrollView,
   Alert,
@@ -28,7 +27,7 @@ import {useDispatch, useSelector} from 'react-redux';
 import {ToastHandler} from '../../../utils/utils';
 import SubscriptionPlanList from '../../../Components/FlatList/SubscriptionPlanList';
 import {navigation} from '../../../Navigation/NavigationService';
-import {DRAWER_ROUTE_NAME, ROUTE_NAME, styleBase} from '../../../Constants/enums';
+import {ROUTE_NAME, styleBase} from '../../../Constants/enums';
 
 interface SubscriptionScreenProps {
   //
@@ -46,13 +45,7 @@ const PlanDetailScreen: React.FC<SubscriptionScreenProps> = React.memo(({route})
   const dispatch = useDispatch();
 
   const paymentData = useSelector(state => state.CreateSubscSlice);
-  const {
-    isCreateSubscSuccess,
-    ispaymentOrderSuccess,
-    isCreateSubscFail,
-    isPaymentVerifySuccess,
-    isLoading,
-  } = paymentData;
+  const {isCreateSubscSuccess, ispaymentOrderSuccess, isLoading} = paymentData;
   const authenticationData = useSelector((state: any) => state.authentication);
   const {getProfileSuccess} = authenticationData;
   const [couponcode, setCouponCode] = useState<ItemType | null>(null);

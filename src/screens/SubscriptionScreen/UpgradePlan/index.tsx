@@ -1,20 +1,11 @@
 import React, {FC, useEffect, useState} from 'react';
 import {Text, TouchableOpacity, ScrollView, View, Alert, ActivityIndicator} from 'react-native';
 import MainContainer from '../../../Components/MainContainer';
-import {
-  COLORS,
-  DRAWER_ROUTE_NAME,
-  ROUTE_NAME,
-  normalizeFont,
-  scaleHeight,
-  scaleWidth,
-} from '../../../Constants/enums';
+import {ROUTE_NAME} from '../../../Constants/enums';
 import styles from './styles';
 import LinearGradient from 'react-native-linear-gradient';
-import BackWithCenterIcons from '../../../Components/BackButton/BackWithCenterIcons';
 import {Loader} from '../../../Components/Loader';
 import {
-  Add_user_topup,
   Topup_plan,
   topup_payment_order,
   topup_payment_verify,
@@ -47,12 +38,9 @@ const UpGradePlanScreen: FC<UpGradePlanScreenProps> = () => {
     istopup_planSuccess,
     isLoadingtopup_plan,
     isuser_subscriptionSuccess,
-    isadd_user_topupSuccess,
     istopup_payment_orderSuccess,
-    istopup_payment_verifySuccess,
     isLoad,
   } = paymentData;
-
   const authenticationData = useSelector((state: any) => state.authentication);
   const {getProfileSuccess} = authenticationData;
 
@@ -94,19 +82,6 @@ const UpGradePlanScreen: FC<UpGradePlanScreenProps> = () => {
     let userid = await AsyncStorage.getItem('userId');
     if (userid) {
       dispatch(
-        Add_user_topup({
-          userid: userid,
-          user_subscription_id: isuser_subscriptionSuccess?.response?.id,
-          topup_plan_id: selectItem?.id,
-        }),
-      );
-    }
-  };
-
-  useEffect(() => {
-    const handlePaymentOrder = async () => {
-      let userid = await AsyncStorage.getItem('userId');
-      dispatch(
         topup_payment_order({
           userid: userid,
           amount: selectItem?.price,
@@ -115,20 +90,11 @@ const UpGradePlanScreen: FC<UpGradePlanScreenProps> = () => {
           paymentmode: 'online',
         }),
       );
-    };
-    if (isadd_user_topupSuccess?.response) {
-      handlePaymentOrder();
     }
-  }, [isadd_user_topupSuccess?.response]);
-  const currency = 'INR';
+  };
 
   useEffect(() => {
     const handleVerifyPlayment = async () => {
-      const {customer_id, invoice_id} =
-        isadd_user_topupSuccess && isadd_user_topupSuccess?.response?.invoice;
-
-      const {id} = isadd_user_topupSuccess && isadd_user_topupSuccess?.data;
-
       let userid = await AsyncStorage.getItem('userId');
       try {
         var options = {
@@ -155,16 +121,14 @@ const UpGradePlanScreen: FC<UpGradePlanScreenProps> = () => {
             Alert.alert(`Success: ${data?.razorpay_payment_id}`);
             const dataobj = {
               userid: userid,
-              user_topup_id: id,
               razorpay_payment_id: data?.razorpay_payment_id,
               razorpay_order_id: data?.razorpay_order_id,
               razorpay_signature: data?.razorpay_signature,
               amount: selectItem?.price,
+              user_subscription_id: isuser_subscriptionSuccess?.response?.id,
             };
             const paymentObj = {
-              customer_id: customer_id,
               payment_mode: 'online',
-              invoice_id: invoice_id,
               transaction_id: istopup_payment_orderSuccess?.user_payment_details?.id,
               topup_price: selectItem?.price,
               topup_plan_id: selectItem?.id,
@@ -199,27 +163,31 @@ const UpGradePlanScreen: FC<UpGradePlanScreenProps> = () => {
       {isLoadingtopup_plan ? (
         <Loader />
       ) : (
-        <ScrollView showsVerticalScrollIndicator={false} style={styles.scrollviewDe}>
-          <Text style={styles.Header_Text} allowFontScaling={false}>
-            It’s time to upgrade plan
-          </Text>
-          <UpgradePlanList data={upgradePlandata} onSelectPlan={onSelectPlan} />
+        <View style={{flex: 1}}>
+          <ScrollView showsVerticalScrollIndicator={false} style={styles.scrollviewDe}>
+            <Text style={styles.Header_Text} allowFontScaling={false}>
+              It’s time to upgrade alert
+            </Text>
+            <UpgradePlanList data={upgradePlandata} onSelectPlan={onSelectPlan} />
+          </ScrollView>
           {selectItem && (
-            <LinearGradient colors={['#4BD874', '#2E8447']} style={styles.graidentView}>
-              <View style={styles.gradientStyle}>
-                {isLoad ? (
-                  <ActivityIndicator size="small" color="#fff" />
-                ) : (
-                  <TouchableOpacity onPress={onPressNext}>
-                    <Text allowFontScaling={false} style={[styles.buttonText]}>
-                      Proceed with ₹{selectItem?.price}
-                    </Text>
-                  </TouchableOpacity>
-                )}
-              </View>
-            </LinearGradient>
+            <View style={styles.bottomContainer}>
+              <LinearGradient colors={['#4BD874', '#2E8447']} style={styles.graidentView}>
+                <View style={styles.gradientStyle}>
+                  {isLoad ? (
+                    <ActivityIndicator size="small" color="#fff" />
+                  ) : (
+                    <TouchableOpacity onPress={onPressNext}>
+                      <Text allowFontScaling={false} style={[styles.buttonText]}>
+                        Proceed with ₹{selectItem?.price}
+                      </Text>
+                    </TouchableOpacity>
+                  )}
+                </View>
+              </LinearGradient>
+            </View>
           )}
-        </ScrollView>
+        </View>
       )}
     </MainContainer>
   );

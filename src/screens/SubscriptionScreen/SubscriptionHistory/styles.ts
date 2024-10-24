@@ -11,7 +11,7 @@ const styles = StyleSheet.create({
   },
 
   scrollviewDe: {
-    marginHorizontal: scaleWidth(30),
+    marginHorizontal: scaleWidth(20),
   },
   Header_Text: {
     color: COLORS.Black,
@@ -24,7 +24,7 @@ const styles = StyleSheet.create({
     marginBottom: scaleHeight(18),
     borderRadius: scaleWidth(12),
     paddingVertical: scaleHeight(12),
-    paddingHorizontal: scaleWidth(22),
+    paddingHorizontal: scaleWidth(20),
   },
   txtHead: {
     color: COLORS.Black,

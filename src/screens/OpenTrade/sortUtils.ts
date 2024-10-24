@@ -174,7 +174,7 @@ export const stockTable = {
       col: 'date',
     },
   ],
-  widthArr: [100, 100, 100, 100],
+  widthArr: [120, 120, 100, 100],
 };
 export const tableHeaders = [
   'recommendation_price',

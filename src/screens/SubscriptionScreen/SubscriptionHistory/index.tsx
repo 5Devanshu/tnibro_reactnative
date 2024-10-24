@@ -1,18 +1,16 @@
-import React, {FC, useEffect, useState} from 'react';
+import React, {FC, useEffect} from 'react';
 import {View, Text, TouchableOpacity, ScrollView, FlatList} from 'react-native';
 import styles from './styles';
 import MainContainer from '../../../Components/MainContainer';
-import {COLORS, ROUTE_NAME, normalizeFont, styleBase} from '../../../Constants/enums';
+import {COLORS, ROUTE_NAME, styleBase} from '../../../Constants/enums';
 import {navigation, popToBack} from '../../../Navigation/NavigationService';
 import {Loader} from '../../../Components/Loader';
 import {payment_history} from '../../../apis/Onboarding/PaymentApi/CreateSubscSlice';
-import BackWithCenterIcons from '../../../Components/BackButton/BackWithCenterIcons';
 import {useDispatch, useSelector} from 'react-redux';
 import {useIsFocused} from '@react-navigation/native';
-import LinearGradient from 'react-native-linear-gradient';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import TitleWithBackBtnHeader from '../../../Components/BackButton/TitleWithBackBtnHeader';
-import {formatDate, formatDate_InNum24, formatDate_InNumber} from '../../../screens/Dashboard/TableComponent/utils';
+import {formatDate_InNumber} from '../../../screens/Dashboard/TableComponent/utils';
 
 interface SubscriptionHistoryProps {
   //   navigation: any;
@@ -63,14 +61,14 @@ const SubscriptionHistory: FC<SubscriptionHistoryProps> = () => {
                 {item?.product}
               </Text>
               {item?.payment_id && (
-              <Text style={styles.transationNo} allowFontScaling={false}>
-                Transaction No :
-              </Text>
+                <Text style={styles.transationNo} allowFontScaling={false}>
+                  Transaction No :
+                </Text>
               )}
               {item?.payment_id && (
-              <Text style={styles.transationNo} allowFontScaling={false}>
-                {item?.payment_id ?? item?.payment_id}
-              </Text>
+                <Text style={styles.transationNo} allowFontScaling={false}>
+                  {item?.payment_id ?? item?.payment_id}
+                </Text>
               )}
             </View>
             <Text style={styles.txtamount} allowFontScaling={false}>
@@ -83,10 +81,20 @@ const SubscriptionHistory: FC<SubscriptionHistoryProps> = () => {
           <Text
             style={[
               styles.txtActive,
-              {color: item?.payment_status === true ? COLORS.Binance_green : COLORS.Binance_red},
+              {
+                color: item?.payment_refund
+                  ? COLORS.Binance_green
+                  : item?.payment_status === false
+                  ? COLORS.Binance_red
+                  : COLORS.Binance_green,
+              },
             ]}
             allowFontScaling={false}>
-            {item?.payment_status === false ? 'Failed' : 'Success'}
+            {item?.payment_refund
+              ? 'Refunded'
+              : item?.payment_status === false
+              ? 'Failed'
+              : 'Success'}
           </Text>
         </TouchableOpacity>
       </View>
@@ -96,7 +104,7 @@ const SubscriptionHistory: FC<SubscriptionHistoryProps> = () => {
     return (
       <View style={styles.noDataView}>
         <Text style={styles.noDataTitle} allowFontScaling={false}>
-          No History found
+          No History Found
         </Text>
       </View>
     );

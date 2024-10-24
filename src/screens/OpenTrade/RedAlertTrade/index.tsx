@@ -1,23 +1,51 @@
 import React, {useEffect, useState} from 'react';
-import {View, StyleSheet, FlatList, Image, TouchableOpacity, Text} from 'react-native';
-import SortingDropdown from '../SortingDropdown'; // Import the Dropdown component
-import {useSelector} from 'react-redux';
-import IMAGES from '../../../Constants/enums/ImagesEnum';
-import OpenTradeTile from '../OpenTradeTile'; // Import the new OpenTradeTile component
-import {sortAllData, sortingData} from '../sortUtils'; // Import the sorting utility function
+import {View, StyleSheet, Text} from 'react-native';
+import {useDispatch, useSelector} from 'react-redux';
+import {sortAllData} from '../sortUtils';
 import {Loader} from '../../../Components/Loader';
-import {COLORS, normalizeFont, scaleHeight, scaleWidth, styleBase} from '../../../Constants/enums';
+import {COLORS, normalizeFont, scaleHeight, styleBase} from '../../../Constants/enums';
 import FONTS from '../../../Constants/enums/Fonts';
+import {OpenTradeRedAlert} from '../../../apis/Onboarding/HomeScreenApi/HomeScreenSlice';
+import {useIsFocused} from '@react-navigation/native';
+import OpenTradeTable from '../OpenTradeTable';
 
 const RedAlertTrade = () => {
+  const dispatch = useDispatch();
+  const isFocused = useIsFocused();
+
   const [selectedSort, setSelectedSort] = useState('all');
-  const [sortedData, setSortedData] = useState([]); // sorted data
-  const [listOpnedata, setListOpenData] = useState(['']); //main data listing
+  const [sortedData, setSortedData] = useState([]);
+  const [listOpnedata, setListOpenData] = useState(['']);
   const [sortDirection, setSortDirection] = useState<any>('asc');
 
   const HomeScreeneData = useSelector((state: any) => state.HomeScreenSlice);
-  const {isOpenTradeRedAlertSuccess, isLoads} = HomeScreeneData;
+  const {isOpenTradeRedAlertSuccess, isredAlertLoads, openTradelength} = HomeScreeneData;
 
+  const getOpenTradeLData = () => {
+    dispatch(OpenTradeRedAlert());
+  };
+
+  useEffect(() => {
+    if (isFocused) {
+      getOpenTradeLData();
+    }
+  }, [isFocused]);
+
+  let filteredTableFeed =
+    sortedData &&
+    sortedData.map(item => {
+      return item;
+    });
+
+  const symbolList =
+    filteredTableFeed &&
+    filteredTableFeed.map(colData => {
+      return {
+        symbol_name: colData?.symbol_name,
+        segment: colData?.segment,
+        is_star: colData?.is_star,
+      };
+    });
   useEffect(() => {
     setListOpenData(isOpenTradeRedAlertSuccess[0]?.data);
     if (selectedSort === 'all') {
@@ -25,21 +53,16 @@ const RedAlertTrade = () => {
     }
   }, [isOpenTradeRedAlertSuccess]);
 
-  const handleDropdown = data => {
-    setSortDirection('asc'); /// sorting direction
-    setSelectedSort(data?.value); /// state dropdown value
-    const sorted = sortAllData(data?.value, listOpnedata, 'asc'); // Default to 'asc' when a new column is selected
-    setSortedData(sorted);
+  const handleDropdown = (data: string) => {
+    setSelectedSort(data);
+    if (sortDirection === 'asc') {
+      setSortDirection('desc');
+    } else {
+      setSortDirection('asc');
+    }
+    sortAllData(data, listOpnedata, sortDirection, setSortedData); // Default to 'asc' when a new column is selected
   };
-
-  const handlesortDirection = () => {
-    const newDirection = sortDirection === 'asc' ? 'desc' : 'asc';
-
-    setSortDirection(newDirection);
-    const sorted = sortAllData(selectedSort, listOpnedata, newDirection); // Sort based on new direction
-    setSortedData(sorted);
-  };
-  const renderEmpty = () => {
+  const RenderEmpty = () => {
     return (
       <View style={styleBase.emptyContainer}>
         <Text allowFontScaling={false} style={styles.emptytexthead}>
@@ -53,50 +76,29 @@ const RedAlertTrade = () => {
   };
   return (
     <View style={styles.container}>
-      {isLoads && <Loader />}
-      <View style={styles.sortcontainer}>
-        <SortingDropdown
-          data={sortingData}
-          setSelectedValue={setSelectedSort}
-          Value={selectedSort}
-          title="Sort By"
-          onSelect={value => {
-            handleDropdown(value);
-          }}
-        />
-        <TouchableOpacity onPress={handlesortDirection}>
-          <Image
-            source={IMAGES.sortingicon}
-            style={{
-              height: scaleHeight(20),
-              width: scaleWidth(28),
-              marginRight: scaleWidth(25),
-            }}
-          />
-        </TouchableOpacity>
-      </View>
+      {isredAlertLoads && <Loader />}
       <View style={styles.selectedValueContainer}>
-        <FlatList
-          data={sortedData} // Show all or sorted data
-          showsVerticalScrollIndicator={false}
-          renderItem={({item}) => <OpenTradeTile item={item} />}
-          keyExtractor={(item, index) => index.toString()}
-          ListEmptyComponent={renderEmpty}
-        />
+        <>
+          {openTradelength > 0 ? (
+            <OpenTradeTable
+              symbolList={symbolList}
+              filteredTableFeed={filteredTableFeed}
+              sortDirection={sortDirection}
+              selectedSort={selectedSort}
+              handleDropdown={handleDropdown}
+            />
+          ) : (
+            <RenderEmpty />
+          )}
+        </>
       </View>
     </View>
   );
 };
-
 const styles = StyleSheet.create({
   container: {
     flex: 1,
     marginTop: scaleHeight(22),
-  },
-  sortcontainer: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
   },
   selectedValueContainer: {
     marginTop: scaleHeight(19),
@@ -105,7 +107,6 @@ const styles = StyleSheet.create({
   emptytexthead: {
     color: COLORS.Black,
     fontSize: normalizeFont(25),
-    marginTop: scaleHeight(200),
     fontFamily: FONTS.RobotoBlack,
   },
   emptytexttitle: {

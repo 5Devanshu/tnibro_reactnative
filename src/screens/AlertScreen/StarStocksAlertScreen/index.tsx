@@ -142,6 +142,11 @@ const StarStocksAlertScreen: React.FC = () => {
         <Text style={styles.emptyNote} allowFontScaling={false}>
           *Star Rated Stocks - These Are All{'\n'} Nifty 50, PSU, Ratna.
         </Text>
+        <Text style={styles.note}>
+          Note: These alerts will be deducted from the total number of alerts included in your
+          subscription plan. You'll be alerted whenever Star-Rated stocks are triggered with Green
+          Signals, in line with your subscription limits.
+        </Text>
       </View>
     );
   }, []);
@@ -159,7 +164,6 @@ const StarStocksAlertScreen: React.FC = () => {
             EmptyTxt
           ) : isStockAlertToggleFail || isStartAlertFail ? (
             <View style={styles.emptyContainer}>
-              {/* <Text style={styles.emptyTitle}>{isStockAlertToggleFail?.response}</Text> */}
               <Text style={styles.emptyTitle} allowFontScaling={false}>
                 {isStartAlertFail?.response}
               </Text>

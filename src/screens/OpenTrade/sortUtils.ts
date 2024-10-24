@@ -1,40 +1,150 @@
 // sortUtils.ts
-export const sortAllData = (column, response, sortDirection) => {
+export const sortAllData = (column, response, sortDirection, setSortedData) => {
   let sortedData = [...response];
 
-  if (column === 'all') {
-    sortedData.sort((a, b) => {
-      const gain1 = a.profit_loss_as_per_high_price || a.profit_loss_as_per_low_price;
-      const gain2 = b.profit_loss_as_per_high_price || b.profit_loss_as_per_low_price;
-      return sortDirection === 'asc' ? gain1 - gain2 : gain2 - gain1;
-    });
+  if (column === 'symbol') {
+    let sortedData = [...response];
+    if (sortDirection === 'asc') {
+      sortedData.sort(function (a, b) {
+        const date1 = a.symbol_name;
+        const date2 = b.symbol_name;
+        if (date1 < date2) {
+          return -1;
+        }
+        if (date1 > date2) {
+          return 1;
+        }
+        return 0;
+      });
+    } else {
+      sortedData.sort(function (a, b) {
+        const date1 = a.symbol_name;
+        const date2 = b.symbol_name;
+        if (date1 < date2) {
+          return 1;
+        }
+        if (date1 > date2) {
+          return -1;
+        }
+        return 0;
+      });
+    }
+    setSortedData(sortedData);
   } else if (column === 'date') {
-    sortedData.sort((a, b) => {
-      const date1 = new Date(a.days_ago);
-      const date2 = new Date(b.days_ago);
-      return sortDirection === 'asc' ? date1 - date2 : date2 - date1;
-    });
+    let sortedData = [...response];
+    if (sortDirection === 'asc') {
+      sortedData.sort(function (a, b) {
+        const date1 = new Date(a.days_ago);
+        const date2 = new Date(b.days_ago);
+        if (date1 < date2) {
+          return -1;
+        }
+        if (date1 > date2) {
+          return 1;
+        }
+        return 0;
+      });
+    } else {
+      sortedData.sort(function (a, b) {
+        const date1 = new Date(a.days_ago);
+        const date2 = new Date(b.days_ago);
+        if (date1 < date2) {
+          return 1;
+        }
+        if (date1 > date2) {
+          return -1;
+        }
+        return 0;
+      });
+    }
+    setSortedData(sortedData);
   } else if (column === 'signal_price') {
-    sortedData.sort((a, b) => {
-      const price1 = a.recommendation_price;
-      const price2 = b.recommendation_price;
-      return sortDirection === 'asc' ? price1 - price2 : price2 - price1;
-    });
+    let sortedData = [...response];
+    if (sortDirection === 'asc') {
+      sortedData.sort(function (a, b) {
+        const price1 = a.recommendation_price;
+        const price2 = b.recommendation_price;
+        if (price1 < price2) {
+          return -1;
+        }
+        if (price1 > price2) {
+          return 1;
+        }
+        return 0;
+      });
+    } else {
+      sortedData.sort(function (a, b) {
+        const price1 = a.recommendation_price;
+        const price2 = b.recommendation_price;
+        if (price1 < price2) {
+          return 1;
+        }
+        if (price1 > price2) {
+          return -1;
+        }
+        return 0;
+      });
+    }
+    setSortedData(sortedData);
   } else if (column === 'high_price') {
-    sortedData.sort((a, b) => {
-      const highPrice1 = a.max_high_price || a.min_low_price;
-      const highPrice2 = b.max_high_price || b.min_low_price;
-      return sortDirection === 'asc' ? highPrice1 - highPrice2 : highPrice2 - highPrice1;
-    });
+    let sortedData = [...response];
+    if (sortDirection === 'asc') {
+      sortedData.sort(function (a, b) {
+        const highPrice1 = a.max_high_price || a.min_low_price;
+        const highPrice2 = b.max_high_price || b.min_low_price;
+        if (highPrice1 < highPrice2) {
+          return -1;
+        }
+        if (highPrice1 > highPrice2) {
+          return 1;
+        }
+        return 0;
+      });
+    } else {
+      sortedData.sort(function (a, b) {
+        const highPrice1 = a.max_high_price || a.min_low_price;
+        const highPrice2 = b.max_high_price || b.min_low_price;
+        if (highPrice1 < highPrice2) {
+          return 1;
+        }
+        if (highPrice1 > highPrice2) {
+          return -1;
+        }
+        return 0;
+      });
+    }
+    setSortedData(sortedData);
   } else if (column === 'gain') {
-    sortedData.sort((a, b) => {
-      const gain1 = a.profit_loss_as_per_high_price || a.profit_loss_as_per_low_price;
-      const gain2 = b.profit_loss_as_per_high_price || b.profit_loss_as_per_low_price;
-      return sortDirection === 'asc' ? gain1 - gain2 : gain2 - gain1;
-    });
+    let sortedData = [...response];
+    if (sortDirection === 'asc') {
+      sortedData.sort(function (a, b) {
+        const gain1 = a.profit_loss_as_per_high_price || a.profit_loss_as_per_low_price;
+        const gain2 = b.profit_loss_as_per_high_price || b.profit_loss_as_per_low_price;
+        if (gain1 < gain2) {
+          return -1;
+        }
+        if (gain1 > gain2) {
+          return 1;
+        }
+        return 0;
+      });
+    } else {
+      sortedData.sort(function (a, b) {
+        const gain1 = a.profit_loss_as_per_high_price || a.profit_loss_as_per_low_price;
+        const gain2 = b.profit_loss_as_per_high_price || b.profit_loss_as_per_low_price;
+        if (gain1 < gain2) {
+          return 1;
+        }
+        if (gain1 > gain2) {
+          return -1;
+        }
+        return 0;
+      });
+    }
+    setSortedData(sortedData);
   }
 
-  return sortedData;
+  // return sortedData;
 };
 
 export const sortingData = [
@@ -43,6 +153,34 @@ export const sortingData = [
   {label: 'Signal Price', value: 'signal_price'},
   {label: 'High/Low Price', value: 'high_price'},
   {label: 'Gain/Save%', value: 'gain'},
+];
+
+export const stockTable = {
+  tableHead: [
+    {
+      label: 'Signal Price',
+      col: 'signal_price',
+    },
+    {
+      label: `High/Low Price`,
+      col: 'high_price',
+    },
+    {
+      label: `Gain/Save`,
+      col: 'gain',
+    },
+    {
+      label: `Days ago`,
+      col: 'date',
+    },
+  ],
+  widthArr: [100, 100, 100, 100],
+};
+export const tableHeaders = [
+  'recommendation_price',
+  'min_low_price',
+  'profit_loss_as_per_low_price',
+  'days_ago',
 ];
 // const sortAllData = (column, response, sortDirection) => {
 //   if (column === 'date') {

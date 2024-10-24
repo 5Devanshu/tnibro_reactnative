@@ -54,6 +54,7 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
+    marginBottom: scaleHeight(100),
   },
   emptyTitle: {
     color: '#2C362C',
@@ -66,6 +67,14 @@ const styles = StyleSheet.create({
     fontFamily: FONTS.RobotoRegular,
     textAlign: 'center',
     marginTop: scaleHeight(12),
+  },
+  note: {
+    color: '#777',
+    fontSize: normalizeFont(14),
+    fontFamily: FONTS.RobotoMediumItalic,
+    textAlign: 'center',
+    marginTop: scaleHeight(12),
+    letterSpacing: 2,
   },
   emptyNote: {
     color: '#2C362C',

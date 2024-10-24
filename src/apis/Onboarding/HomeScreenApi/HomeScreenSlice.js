@@ -20,9 +20,12 @@ const initialState = {
   isAdvertisementBannerSuccess: '',
   isAdvertisementBannerFail: '',
   isLoads: false,
+  isredAlertLoads: false,
   isOpenTradeSuccess: '',
+  openTradeGreenlength: '',
   isOpenTradeError: '',
   isOpenTradeRedAlertSuccess: '',
+  openTradelength: '',
   isOpenTradeRedAlertError: '',
 };
 
@@ -124,6 +127,7 @@ const HomeScreenSlice = createSlice({
     OpenTradeSuccess(state, action) {
       state.isLoads = false;
       state.isOpenTradeSuccess = action?.payload?.response;
+      state.openTradeGreenlength = action?.payload?.response?.[0]?.data.length;
       state.isOpenTradeError = '';
     },
     OpenTradeFailure(state, action) {
@@ -132,17 +136,18 @@ const HomeScreenSlice = createSlice({
       state.isOpenTradeError = action.payload.data;
     },
     OpenTradeRedAlert(state) {
-      state.isLoads = true;
+      state.isredAlertLoads = true;
       state.isOpenTradeRedAlertSuccess = '';
       state.isOpenTradeRedAlertError = '';
     },
     OpenTradeRedAlertSuccess(state, action) {
-      state.isLoads = false;
+      state.isredAlertLoads = false;
       state.isOpenTradeRedAlertSuccess = action?.payload?.response;
+      state.openTradelength = action?.payload?.response?.[0]?.data.length;
       state.isOpenTradeRedAlertError = '';
     },
     OpenTradeRedAlertFailure(state, action) {
-      state.isLoads = false;
+      state.isredAlertLoads = false;
       state.isOpenTradeRedAlertSuccess = '';
       state.isOpenTradeRedAlertError = action.payload.data;
     },

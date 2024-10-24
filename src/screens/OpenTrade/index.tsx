@@ -17,7 +17,7 @@ const OpenTradeScreen: React.FC = () => {
 
   const getOpenTradeLData = async () => {
     await dispatch(OpenTrade());
-    dispatch(OpenTradeRedAlert());
+    await dispatch(OpenTradeRedAlert());
   };
   React.useEffect(() => {
     if (isFocused) {

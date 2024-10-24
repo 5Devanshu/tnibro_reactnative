@@ -93,12 +93,12 @@ const Categories: React.FC = () => {
           screen={ROUTE_NAME.NIFTYBANKNIFTYSCREEN}
         />
         <Category
-          // category={`IPO\n`}
-          category={`Trades`}
-          categorytitle={`By SEBI Reg.RA`}
+          category={`IPO`}
+          // category={`Trades`}
+          // categorytitle={`By SEBI Reg.RA`}
           imageSource={IMAGES.HOME_SCREEN_ICON.PRICE_ACTION_ICON}
-          // screen={ROUTE_NAME.IPO_SCREEN}
-          screen={ROUTE_NAME.ADVISORY_SCREEN}
+          screen={ROUTE_NAME.IPO_SCREEN}
+          // screen={ROUTE_NAME.ADVISORY_SCREEN}
         />
         <Category
           category={`New Listing`}

@@ -1259,15 +1259,6 @@ const TableComponent: React.FC<TableComponentProps> = ({
           setTableStockeData={setTableStockeData}
         />
       ) : null}
-      {/* 
-      {0 == 1 ? (
-        <Spinner
-          visible={true}
-          textContent={'Loading...'}
-          textStyle={styles.spinnerTextStyle}
-          overlayColor="red"
-        />
-      ) : ( */}
       <>
         <View style={styles.tableContainer}>
           <View style={styles.leftCol}>
@@ -1278,7 +1269,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                   allowFontScaling={false}
                   style={{
                     color: '#4A5568',
-                    // fontFamily: FONTS.RobotoRegular,
+                    fontFamily: FONTS.RobotoRegular,
                     fontSize: normalizeFont(12),
                   }}>
                   Symbol

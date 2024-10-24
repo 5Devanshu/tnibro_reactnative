@@ -19,7 +19,7 @@ const FloatingButton: React.FC<FloatingButtonProps> = ({onPress, isChecked}) => 
           </Text>
           <Text style={styles.description} allowFontScaling={false}>
             You can raise a ticket if you have any queries or issues with the app. Our dedicated
-            agent will respond within 24 to 48 working hours.
+            agent will respond within 1-2 business days.
           </Text>
         </View>
       )}

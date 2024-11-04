@@ -10,7 +10,7 @@ const styles = StyleSheet.create({
   },
 
   scrollviewDe: {
-    marginHorizontal: scaleWidth(20), //mew
+    marginHorizontal: scaleWidth(20),
   },
   backIcon: {
     height: scaleHeight(30),
@@ -23,7 +23,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     flex: 1,
   },
-  couponContainer:{
+  couponContainer: {
     backgroundColor: '#fff',
     borderRadius: scaleWidth(8),
     paddingVertical: scaleHeight(14),
@@ -45,7 +45,7 @@ const styles = StyleSheet.create({
     fontSize: normalizeFont(16),
     fontFamily: FONTS.RobotoRegular,
   },
-  textRemove:{
+  textRemove: {
     fontSize: normalizeFont(12),
     color: COLORS.gray,
     fontFamily: FONTS.RobotoRegular,
@@ -75,15 +75,15 @@ const styles = StyleSheet.create({
     padding: 5,
     marginTop: scaleHeight(10),
   },
-  bottomContainer:{
+  bottomContainer: {
     backgroundColor: '#fff',
     paddingHorizontal: scaleWidth(20),
     borderTopWidth: 0.3,
     paddingBottom: scaleHeight(10),
   },
   iconTick: {
-    height: scaleHeight(25),
-    width: scaleWidth(25),
+    height: scaleHeight(22),
+    width: scaleWidth(22),
   },
 });
 export default styles;

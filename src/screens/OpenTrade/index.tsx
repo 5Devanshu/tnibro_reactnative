@@ -28,7 +28,7 @@ const OpenTradeScreen: React.FC = () => {
   return (
     <MainContainer bgColor="#FFF">
       <TitleWithBackBtnHeader
-        centerTitle="Open Trades Till Yesterday"
+        centerTitle="Trades Till Yesterday"
         onPressBackArrow={() => goBack()}
       />
       <TabBarComponent activeTab={activeTab} setActiveTab={setActiveTab} />

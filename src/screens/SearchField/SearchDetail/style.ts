@@ -2,6 +2,7 @@ import {COLORS} from '../../../Constants/enums/colorsEnum';
 import {Platform} from 'react-native';
 import {StyleSheet} from 'react-native';
 import {FixedValue, normalizeFont, scaleHeight, scaleWidth} from '../../../Constants/enums';
+import FONTS from '../../../Constants/enums/Fonts';
 
 const styles = StyleSheet.create({
   scrollContainer: {
@@ -293,6 +294,29 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     textTransform: 'capitalize',
     fontSize: normalizeFont(15),
+  },
+  txtgreyarea: {
+    color: '#fff',
+    fontSize: normalizeFont(14),
+    fontFamily: FONTS.RobotoMedium,
+  },
+  greyareaContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flex: 1,
+    marginTop: scaleHeight(5),
+  },
+  greyContainer: {
+    backgroundColor: 'gray',
+    borderRadius: scaleWidth(8),
+    padding: 8,
+  },
+  greyareaDesc: {
+    flex: 1,
+    marginLeft: scaleWidth(10),
+    fontFamily: FONTS.RobotoRegular,
+    color: '#000',
+    fontSize: normalizeFont(14),
   },
 });
 export default styles;

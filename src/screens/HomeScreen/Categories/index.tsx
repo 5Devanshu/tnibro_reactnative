@@ -65,22 +65,22 @@ const Categories: React.FC = () => {
       </Text>
       <View style={styles.rows}>
         <Category
-          category={`Screener`}
+          category={`Screener\n`}
           imageSource={IMAGES.HOME_SCREEN_ICON.SCREENER_ICON}
           screen={TAB_BAR_NAME.STOCKS}
         />
         <Category
-          category={`Watchlist`}
+          category={`Watchlist\n`}
           imageSource={IMAGES.HOME_SCREEN_ICON.WATCHLIST_ICON}
           screen={ROUTE_NAME.WATCHLIST_SCREEN}
         />
         <Category
-          category={`Open Trades`}
+          category={`Trade\nPerformances`}
           imageSource={IMAGES.HOME_SCREEN_ICON.ALERT_ICON}
           screen={ROUTE_NAME.OPEN_TRADE}
         />
         <Category
-          category={`Sectors`}
+          category={`Sectors\n`}
           imageSource={IMAGES.HOME_SCREEN_ICON.SECTOR_ICON}
           screen={ROUTE_NAME.SECTORS_SCREEN}
         />

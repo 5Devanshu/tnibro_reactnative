@@ -12,13 +12,7 @@ import {
   ImageBackground,
 } from 'react-native';
 import MainContainer from '../../Components/MainContainer';
-import {
-  ROUTE_NAME,
-  normalizeFont,
-  scaleHeight,
-  scaleWidth,
-  styleBase,
-} from '../../Constants/enums';
+import {ROUTE_NAME, normalizeFont, scaleHeight, scaleWidth, styleBase} from '../../Constants/enums';
 import styles from './styles';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import LinearGradient from 'react-native-linear-gradient';
@@ -80,6 +74,7 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = isShowBack => {
   const [selectedItem, setSelectedItem] = useState(null);
   const [modalVisible, setModalVisible] = useState(false);
   const [isChecked, setIsChecked] = useState(true); // Track the checkbox state
+  const [paymentVerified, setPaymentVerified] = useState(false);
   const toggleCheckbox = () => {
     setIsChecked(!isChecked); // Toggle the state when the checkbox is pressed
   };
@@ -165,6 +160,7 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = isShowBack => {
     if (!showUpdateModal()) {
       setModalVisible(true);
     } else {
+      setPaymentVerified(false); // Reset verification status
       handlePaymentOrder();
     }
   };
@@ -240,9 +236,14 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = isShowBack => {
             amount: ispaymentOrderSuccess?.user_payment_details?.amount,
           };
           dispatch(PaymentVerify({...dataobj, ...paymentObj}));
+          setPaymentVerified(true);
           navigation(ROUTE_NAME.PAYMENT_SUCCESS_SCREEN, {status: true});
         })
         .catch(error => {
+          setSelectedItem(null);
+          setCouponCode(null);
+          setPaymentVerified(true);
+          dispatch(resetSubscriptionState());
           if (Platform.OS === 'android') {
             ToastHandler(
               false,
@@ -255,17 +256,19 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = isShowBack => {
           navigation(ROUTE_NAME.PAYMENT_SUCCESS_SCREEN, {status: false});
         });
     } catch (e) {
-      console.log('error', e);
+      setSelectedItem(null);
+      setCouponCode(null);
+      dispatch(resetSubscriptionState());
     }
   };
   useEffect(() => {
-    if (ispaymentOrderSuccess?.response) {
+    if (ispaymentOrderSuccess?.response && !paymentVerified) {
       handleVerifyPlayment();
     }
-  }, [ispaymentOrderSuccess?.response]);
+  }, [ispaymentOrderSuccess, paymentVerified]);
   const handleSubscriptionContainer = item => {
     setPlanListItem(item);
-    setSelectedItem(item?.data?.[0]);
+    setSelectedItem(item?.data?.[0]); ///used to show tick by default 1 box in price container
     setCouponCode(null);
     setSelectPlan(item?.data?.[0]?.plan_description.split(', '));
   };

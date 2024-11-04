@@ -78,8 +78,8 @@ const BillContainer = ({selectedItem, couponcode, NET_PAYABLE_AMOUNT}) => {
             fontFamily: FONTS.RobotoRegular,
           }}
           allowFontScaling={false}>
-          {couponcode?.final_report?.discount ? '-₹' : ''}
-          {couponcode?.final_report?.discount ? couponcode?.final_report?.discount : '- - - - '}
+          {couponcode?.final_report?.discount ? '- ₹' : ''}
+          {couponcode?.final_report?.discount ? couponcode?.final_report?.discount : '- - - - -'}
         </Text>
       </View>
       <Text

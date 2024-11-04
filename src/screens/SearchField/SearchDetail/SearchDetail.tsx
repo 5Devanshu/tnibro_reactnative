@@ -387,6 +387,17 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
             </View>
           )}
         </View>
+        {isSearchDetailSuccess?.response?.is_grey === true && (
+          <View style={styles.greyareaContainer}>
+            <View style={styles.greyContainer}>
+              <Text style={styles.txtgreyarea}>Gray Signal</Text>
+            </View>
+            <Text style={styles.greyareaDesc}>
+              This stock is now in the gray area, having moved from Green Signal to Red Alert.
+            </Text>
+          </View>
+        )}
+
         {/* backend testing */}
         <LinearGradient colors={['#4BD874', '#2E8447']} style={styles.lineaGradient}>
           <TouchableOpacity
@@ -699,7 +710,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
               defaultPrice={activePrice} //send cmp current market price
               defaultData={defaultData}
               symbolId={symbolId} // send symbol id
-              ischeck = {true}
+              ischeck={true}
             />
           ) : null}
           <DatePicker

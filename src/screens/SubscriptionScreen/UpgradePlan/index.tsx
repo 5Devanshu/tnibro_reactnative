@@ -1,5 +1,13 @@
 import React, {FC, useEffect, useState} from 'react';
-import {Text, TouchableOpacity, ScrollView, View, Alert, ActivityIndicator} from 'react-native';
+import {
+  Text,
+  TouchableOpacity,
+  ScrollView,
+  View,
+  Alert,
+  ActivityIndicator,
+  Platform,
+} from 'react-native';
 import MainContainer from '../../../Components/MainContainer';
 import {ROUTE_NAME} from '../../../Constants/enums';
 import styles from './styles';
@@ -138,7 +146,16 @@ const UpGradePlanScreen: FC<UpGradePlanScreenProps> = () => {
           })
           .catch(error => {
             Alert.alert(`Error: ${error?.code} | ${error?.description}`);
-            ToastHandler(false, error?.description);
+
+            if (Platform.OS === 'android') {
+              ToastHandler(
+                false,
+                error?.error?.description ||
+                  'You may have cancelled the payment or there was a delay in response from the UPI app',
+              );
+            } else if (Platform.OS === 'ios') {
+              ToastHandler(false, error?.description);
+            }
             navigation(ROUTE_NAME.PAYMENT_SUCCESS_SCREEN, {status: false});
           });
       } catch (e) {
@@ -166,7 +183,7 @@ const UpGradePlanScreen: FC<UpGradePlanScreenProps> = () => {
         <View style={{flex: 1}}>
           <ScrollView showsVerticalScrollIndicator={false} style={styles.scrollviewDe}>
             <Text style={styles.Header_Text} allowFontScaling={false}>
-              It’s time to upgrade alert
+              It's time to upgrade alert
             </Text>
             <UpgradePlanList data={upgradePlandata} onSelectPlan={onSelectPlan} />
           </ScrollView>

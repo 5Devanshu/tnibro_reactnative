@@ -315,7 +315,6 @@ const CreateSubscSlice = createSlice({
       state.isLoading = false;
       state.ispaymentOrderSuccess = '';
       state.ispaymentOrderFail = '';
-      state.isLoading = false;
       state.isCreateSubscSuccess = '';
       state.isCreateSubscFail = '';
       state.isLoadingPaymentVerify = false;

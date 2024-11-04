@@ -94,7 +94,7 @@ const styles = StyleSheet.create({
   emptytexthead: {
     color: COLORS.Black,
     fontSize: normalizeFont(25),
-    marginTop: scaleHeight(200),
+    // marginTop: scaleHeight(200),
     fontFamily: FONTS.RobotoBlack,
   },
   emptytexttitle: {

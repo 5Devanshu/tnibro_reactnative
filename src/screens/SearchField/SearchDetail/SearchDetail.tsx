@@ -390,11 +390,11 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
         {isSearchDetailSuccess?.response?.is_grey === true && (
           <View style={styles.greyareaContainer}>
             <View style={styles.greyContainer}>
-              <Text style={styles.txtgreyarea}>Gray Signal</Text>
+              <Text style={styles.txtgreyarea}>
+                Gray Signal : <Text> {isSearchDetailSuccess?.response?.gray_text} </Text>
+              </Text>
             </View>
-            <Text style={styles.greyareaDesc}>
-              This stock is now in the gray area, having moved from Green Signal to Red Alert.
-            </Text>
+            {/* <Text style={styles.greyareaDesc}>{isSearchDetailSuccess?.response?.gray_text} </Text> */}
           </View>
         )}
 

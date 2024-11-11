@@ -162,11 +162,32 @@ export const stockTable = {
       col: 'signal_price',
     },
     {
-      label: `High/Low Price`,
+      label: `High Price`,
       col: 'high_price',
     },
     {
-      label: `Gain/Save`,
+      label: `Gain`,
+      col: 'gain',
+    },
+    {
+      label: `Days ago`,
+      col: 'date',
+    },
+  ],
+  widthArr: [110, 110, 100, 120],
+};
+export const stockTableRedALert = {
+  tableHead: [
+    {
+      label: 'Signal Price',
+      col: 'signal_price',
+    },
+    {
+      label: `Low Price`,
+      col: 'high_price',
+    },
+    {
+      label: `Save`,
       col: 'gain',
     },
     {

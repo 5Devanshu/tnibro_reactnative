@@ -5,6 +5,7 @@ const initialState = {
   ishomeScreemSuccess: '',
   isRefunButton: false,
   isSupportButton: false,
+  isStarStocksScreen: false,
   lock_data: false,
   ishomeScreenError: '',
   ishome_stockSuccess: '',
@@ -43,6 +44,7 @@ const HomeScreenSlice = createSlice({
       state.ishomeScreemSuccess = action?.payload;
       state.isRefunButton = action?.payload?.response?.[0]?.isRefunButton;
       state.isSupportButton = action?.payload?.response?.[0]?.isSupportButton;
+      state.isStarStocksScreen = action?.payload?.response?.[0]?.isStarStocksScreen;
       state.lock_data = action?.payload?.response?.[0]?.lock_data;
       state.ishomeScreenError = '';
     },
@@ -51,6 +53,7 @@ const HomeScreenSlice = createSlice({
       state.ishomeScreemSuccess = '';
       state.isRefunButton = false;
       state.isSupportButton = false;
+      state.isStarStocksScreen = false;
       state.lock_data = false;
       state.ishomeScreenError = action.payload.data;
     },

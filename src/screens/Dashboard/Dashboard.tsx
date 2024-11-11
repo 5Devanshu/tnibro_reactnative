@@ -79,7 +79,7 @@ const Dashboard: React.FC<any> = (props: any) => {
   const dispatch = useDispatch();
 
   const [selectData, setSelectData] = useState({
-    segment: 'cash',
+    segment: 'nifty500',
     recommend_type: 'Buy',
     timeframe: 'latest',
     sector: 'all',
@@ -535,7 +535,7 @@ const Dashboard: React.FC<any> = (props: any) => {
             title="Segment"
             data={isScreenerDataSuccess?.response?.segment}
             Value={selectData.segment}
-            defaultValue="cash"
+            defaultValue="nifty500"
             height={300}
             onSelect={(segment: DropdownItem) => {
               handleSelectedItem('segment', segment?.value);

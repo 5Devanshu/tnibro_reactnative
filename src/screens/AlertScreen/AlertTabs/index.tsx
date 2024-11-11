@@ -8,10 +8,12 @@ import TriggeredAlertScreen from '../StarTriggeredAlertScreen';
 import AlertScreen from '../index';
 import TitleWithBackBtnHeader from '../../../Components/BackButton/TitleWithBackBtnHeader';
 import {goBack} from '../../../Navigation/NavigationService';
+import {useSelector} from 'react-redux';
 
 const Tab = createMaterialTopTabNavigator();
 
 const AlertTabsScreen: React.FC = props => {
+  const isStarStocksScreen = useSelector((state: any) => state.HomeScreenSlice?.isStarStocksScreen);
   return (
     <MainContainer bgColor="#fff">
       {/* <BackWithCenterIcons /> */}
@@ -26,7 +28,7 @@ const AlertTabsScreen: React.FC = props => {
           tabBarItemStyle: styles.tabBarItemStyle, // Added tabBarItemStyle
         }}>
         <Tab.Screen name="Your Alerts" component={AlertScreen} />
-        <Tab.Screen name="Star Stocks" component={StarStocksAlertScreen} />
+        {isStarStocksScreen && <Tab.Screen name="Star Stocks" component={StarStocksAlertScreen} />}
       </Tab.Navigator>
     </MainContainer>
   );

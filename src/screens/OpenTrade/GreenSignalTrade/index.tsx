@@ -72,6 +72,7 @@ const GreenSignalTrade = () => {
               sortDirection={sortDirection}
               selectedSort={selectedSort}
               handleDropdown={handleDropdown}
+              GreenTab={true}
             />
           ) : (
             <RenderEmpty />

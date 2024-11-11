@@ -61,7 +61,7 @@ const AlertScreen: React.FC = () => {
 
   const totalalertData = useSelector((state: any) => state.totalalert);
   const {isTotalAlertSuccess, totalPages, isLoading} = totalalertData;
-
+  const isStarStocksScreen = useSelector((state: any) => state.HomeScreenSlice?.isStarStocksScreen);
   const TinymceData = useSelector((state: any) => state.TinymceSlice);
   const {isTinymceSuccess} = TinymceData;
 
@@ -123,10 +123,6 @@ const AlertScreen: React.FC = () => {
     setModalVisible(false);
   };
 
-  // const handleBack = () => {
-  //   dispatch(resetList());
-  //   goBack();
-  // };
   function formatAlertPrice(alert_type, alert_price, alert_active) {
     if (!alert_price) {
       return '-';
@@ -153,14 +149,16 @@ const AlertScreen: React.FC = () => {
               <Text style={styles.triggeredStocksText}>ALL Triggered Alerts</Text>
             </View>
           </TouchableOpacity>
-          <TouchableOpacity onPress={() => navigation(ROUTE_NAME.STAR_ALERT_TRIGGER_SCREEN)}>
-            <View style={styles.triggeredStocksButton}>
-              <Text style={styles.triggeredStocksText} allowFontScaling={false}>
-                {/* {CONSTANT_TEXT.TRIGGERED_ALERTS} */}
-                Star Stocks Triggered Alerts
-              </Text>
-            </View>
-          </TouchableOpacity>
+          {isStarStocksScreen && (
+            <TouchableOpacity onPress={() => navigation(ROUTE_NAME.STAR_ALERT_TRIGGER_SCREEN)}>
+              <View style={styles.triggeredStocksButton}>
+                <Text style={styles.triggeredStocksText} allowFontScaling={false}>
+                  {/* {CONSTANT_TEXT.TRIGGERED_ALERTS} */}
+                  Star Stocks Triggered Alerts
+                </Text>
+              </View>
+            </TouchableOpacity>
+          )}
         </View>
 
         <Text

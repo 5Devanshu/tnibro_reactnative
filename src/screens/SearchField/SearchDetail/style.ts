@@ -295,25 +295,24 @@ const styles = StyleSheet.create({
     textTransform: 'capitalize',
     fontSize: normalizeFont(15),
   },
-  txtgreyarea: {
-    color: '#fff',
-    fontSize: normalizeFont(14),
-    fontFamily: FONTS.RobotoMedium,
-  },
   greyareaContainer: {
-    flexDirection: 'row',
     alignItems: 'center',
-    flex: 1,
+    justifyContent:'center',
     marginTop: scaleHeight(5),
   },
   greyContainer: {
     backgroundColor: 'gray',
     borderRadius: scaleWidth(8),
     padding: 8,
+    justifyContent:'center',
+    alignItems: 'center',
+  },
+  txtgreyarea: {
+    color: '#fff',
+    fontSize: normalizeFont(14),
+    fontFamily: FONTS.RobotoMedium,
   },
   greyareaDesc: {
-    flex: 1,
-    marginLeft: scaleWidth(10),
     fontFamily: FONTS.RobotoRegular,
     color: '#000',
     fontSize: normalizeFont(14),

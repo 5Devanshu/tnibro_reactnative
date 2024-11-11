@@ -5,7 +5,7 @@ import FONTS from '../../Constants/enums/Fonts';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import {navigation} from '../../Navigation/NavigationService';
 import {Table} from 'react-native-table-component';
-import {stockTable, tableHeaders} from './sortUtils';
+import {stockTable, stockTableRedALert, tableHeaders} from './sortUtils';
 
 const OpenTradeTable = ({
   symbolList = [],
@@ -13,6 +13,7 @@ const OpenTradeTable = ({
   sortDirection,
   selectedSort,
   handleDropdown,
+  GreenTab,
 }) => {
   const leftRef = useRef<ScrollView>(null);
   const rightRef = useRef<ScrollView>(null);
@@ -121,27 +122,49 @@ const OpenTradeTable = ({
           <View>
             <View>
               <ScrollView horizontal>
-                {stockTable.tableHead.map((item, index) => (
-                  <TouchableOpacity
-                    style={styles.flex}
-                    key={`stock${index}`}
-                    onPress={() => handleDropdown(item.col)}>
-                    <View style={[styles.header2, {width: stockTable.widthArr[index]}]}>
-                      <Text allowFontScaling={false} style={styles.headerText}>
-                        {item?.label}
-                      </Text>
-                      <Image
-                        resizeMode="contain"
-                        style={styles.sortIcon}
-                        source={
-                          sortDirection === 'asc' && selectedSort === item.col
-                            ? IMAGES.Sorting_Down
-                            : IMAGES.Sorting_Up
-                        }
-                      />
-                    </View>
-                  </TouchableOpacity>
-                ))}
+                {GreenTab
+                  ? stockTable.tableHead.map((item, index) => (
+                      <TouchableOpacity
+                        style={styles.flex}
+                        key={`stock${index}`}
+                        onPress={() => handleDropdown(item.col)}>
+                        <View style={[styles.header2, {width: stockTable.widthArr[index]}]}>
+                          <Text allowFontScaling={false} style={styles.headerText}>
+                            {item?.label}
+                          </Text>
+                          <Image
+                            resizeMode="contain"
+                            style={styles.sortIcon}
+                            source={
+                              sortDirection === 'asc' && selectedSort === item.col
+                                ? IMAGES.Sorting_Down
+                                : IMAGES.Sorting_Up
+                            }
+                          />
+                        </View>
+                      </TouchableOpacity>
+                    ))
+                  : stockTableRedALert.tableHead.map((item, index) => (
+                      <TouchableOpacity
+                        style={styles.flex}
+                        key={`stock${index}`}
+                        onPress={() => handleDropdown(item.col)}>
+                        <View style={[styles.header2, {width: stockTable.widthArr[index]}]}>
+                          <Text allowFontScaling={false} style={styles.headerText}>
+                            {item?.label}
+                          </Text>
+                          <Image
+                            resizeMode="contain"
+                            style={styles.sortIcon}
+                            source={
+                              sortDirection === 'asc' && selectedSort === item.col
+                                ? IMAGES.Sorting_Down
+                                : IMAGES.Sorting_Up
+                            }
+                          />
+                        </View>
+                      </TouchableOpacity>
+                    ))}
               </ScrollView>
             </View>
             <ScrollView

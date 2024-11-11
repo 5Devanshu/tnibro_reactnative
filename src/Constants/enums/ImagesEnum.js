@@ -124,6 +124,10 @@ const IMAGES = {
     RED_FLAG: require('../../assets/images/HomeScreenIcon/RedFlag.png'),
     GREEN_FLAG: require('../../assets/images/HomeScreenIcon/GreenFlag.png'),
   },
+  LOGIN_ICON: {
+    LogInLogo: require('../../assets/images/LoginSignIcon/LogInLogo.png'),
+    Call_Icon: require('../../assets/images/LoginSignIcon/Call_Icon.png'),
+  },
   Hold_Icon: require('../../assets/images/HoldImage/HoldIcon.png'),
   jetImage: require('../../assets/images/SubscriptionImage/jetImage.png'),
   Aeroplane_Image: require('../../assets/images/SubscriptionImage/AeroplaneImage.png'),

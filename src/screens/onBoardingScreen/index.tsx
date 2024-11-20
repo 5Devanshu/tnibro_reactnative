@@ -5,6 +5,8 @@ import IMAGES from '../../Constants/enums/ImagesEnum';
 import {scaleHeight, scaleWidth, normalizeFont} from '../../Constants/enums/Dimensions';
 import {COLORS} from '../../Constants/enums/colorsEnum';
 import FONTS from '../../Constants/enums/Fonts';
+import MainContainer from '../../Components/MainContainer';
+import {styleBase} from '../../Constants/enums';
 
 const data = [
   {
@@ -29,49 +31,34 @@ const data = [
   },
 ];
 const OnBoardingScreen = ({navigation}) => {
-  const renderItem = ({item}) => {
+  const renderItem = ({item, index}) => {
     return (
-      <View style={{flex: 1, marginHorizontal: 32, marginTop: 59}}>
-        <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
-          <Image source={IMAGES.Logotnibro} style={{height: 21.14, width: '50%'}} />
-          {/* <Text allowFontScaling={false}
-            style={{
-              fontWeight: '400',
-              fontSize: 15.33,
-              lineHeight: 23,
-              color: COLORS.PrimaryGreen,
-            }}>
-            login
-          </Text> */}
+      <View style={styles.itemContainer}>
+        <View style={styles.indexContainer}>
+          <Text style={styles.indextxt} allowFontScaling={false}>
+            {index + 1} of 4
+          </Text>
         </View>
-        <View style={{alignItems: 'center'}}>
-          <Image source={item.image} style={styles.mainImage} resizeMode={'contain'} />
-          <View style={styles.parentTitleText}>
-            <Text allowFontScaling={false} style={styles.titleText}>
-              {item.title}
-            </Text>
-            <Text allowFontScaling={false} style={styles.descText}>
-              {item.text}
-            </Text>
-            {/* <Text allowFontScaling={false} style={styles.Logintext}>
-              Already have an account?{' '}
-              <Text allowFontScaling={false} style={{color: COLORS.PrimaryGreen, fontWeight: '600'}}>Login</Text>
-            </Text> */}
-          </View>
-        </View>
+        <Image source={item.image} style={styles.mainImage} resizeMode={'contain'} />
+        <Text allowFontScaling={false} style={styles.titleText}>
+          {item.title}
+        </Text>
+        <Text allowFontScaling={false} style={styles.descText}>
+          {item.text}
+        </Text>
       </View>
     );
   };
   const keyExtractor = item => item.title;
+
   const renderNextButton = () => {
     return (
-      <View style={{flexDirection: 'row', alignItems: 'center'}}>
+      <View style={styleBase.inRow}>
         <View style={styles.rightTextWrapper}>
           <Text allowFontScaling={false} style={styles.rightText}>
             NEXT
           </Text>
         </View>
-        {/* <Image source={IMAGES.arrowRight} style={styles.arrowRight} /> */}
       </View>
     );
   };
@@ -81,7 +68,7 @@ const OnBoardingScreen = ({navigation}) => {
         style={styles.donContinerr}
         onPress={() => navigation.navigate('SelectCountry')}>
         <Text allowFontScaling={false} style={styles.doneButtonText}>
-          START
+          Get Started
         </Text>
       </TouchableOpacity>
     );
@@ -98,48 +85,44 @@ const OnBoardingScreen = ({navigation}) => {
     );
   };
   return (
-    <View style={{flex: 1, backgroundColor: '#DFFFE8'}}>
+    <MainContainer bgColor={COLORS.PrimaryBackGround}>
       <StatusBar backgroundColor={'transparent'} translucent />
-      <AppIntroSlider
-        keyExtractor={keyExtractor}
-        renderItem={renderItem}
-        data={data}
-        // showSkipButton={true}
-        renderDoneButton={renderDoneButton}
-        renderNextButton={renderNextButton}
-        // renderSkipButton={renderPrevButton}
-        dotStyle={{
-          backgroundColor: '#FFFFFF',
-          // width: 10,
-          // height: 10,
-          // position: 'relative',
-          // bottom: 50,
-        }}
-        activeDotStyle={{
-          backgroundColor: COLORS.PrimaryGreen,
-          // bottom: 50,
-        }}
-      />
-    </View>
+      <View style={{backgroundColor: COLORS.PrimaryBackGround, flex: 1}}>
+        <AppIntroSlider
+          keyExtractor={keyExtractor}
+          renderItem={renderItem}
+          data={data}
+          showSkipButton={true}
+          renderDoneButton={renderDoneButton}
+          renderNextButton={renderNextButton}
+          renderSkipButton={renderPrevButton}
+          dotStyle={{
+            backgroundColor: COLORS.PrimaryWhite,
+          }}
+          activeDotStyle={{
+            backgroundColor: COLORS.PrimaryGreen,
+          }}
+        />
+      </View>
+    </MainContainer>
   );
 };
 const styles = StyleSheet.create({
   titleText: {
-    color: '#17181A',
-    // fontFamily: FONTS.RobotoBold,
-    fontSize: normalizeFont(34),
-    // fontStyle:'normal',
-    // fontWeight: '700',
+    color: COLORS.PrimaryBlack,
+    fontFamily: FONTS.RobotoBold,
+    fontSize: normalizeFont(28),
     textAlign: 'center',
+    marginTop: scaleHeight(40),
   },
   descText: {
-    color: '#5D6166',
+    color: '#4A4A4A',
     textAlign: 'center',
-    // fontFamily: FONTS.RobotoRegular,
+    fontFamily: FONTS.RobotoRegular,
     fontSize: normalizeFont(16),
-    // fontWeight: '900', ///////
     lineHeight: scaleHeight(24),
     marginTop: scaleHeight(27),
+    marginBottom: scaleHeight(37),
   },
   rightTextWrapper: {
     marginRight: scaleWidth(20),
@@ -150,7 +133,6 @@ const styles = StyleSheet.create({
   },
   rightText: {
     fontSize: normalizeFont(16),
-    // color: COLORS.RGB_33_77_166,
   },
   leftTextWrapper: {
     marginLeft: scaleWidth(20),
@@ -161,46 +143,44 @@ const styles = StyleSheet.create({
   },
   leftText: {
     fontSize: normalizeFont(16),
-    // color: COLORS.RGB_24_24_24,
     lineHeight: scaleHeight(24),
   },
   doneButtonText: {
-    // marginVertical: scaleHeight(16),
     color: COLORS.PrimaryWhite,
-    fontSize: normalizeFont(16),
-    borderRadius: scaleWidth(10),
-    alignSelf: 'center',
-    width: scaleWidth(170),
+    fontSize: normalizeFont(18),
     textAlign: 'center',
+    width: scaleWidth(200),
   },
   donContinerr: {
     flex: 1,
-    backgroundColor: COLORS.PrimaryGreen,
-    borderRadius: scaleWidth(16),
-    alignSelf: 'center',
-    bottom: scaleHeight(92),
+    backgroundColor: '#228B22',
+    borderRadius: scaleWidth(26),
+    bottom: scaleHeight(72),
+    paddingVertical: scaleHeight(15),
     marginHorizontal: scaleWidth(65),
-    paddingHorizontal: scaleWidth(28),
-    paddingVertical: scaleHeight(17),
   },
   mainImage: {
-    // flex: 1,
-    height: scaleHeight(200),
-    width: scaleWidth(195),
-    marginTop: scaleHeight(68.86),
+    height: scaleHeight(279),
+    width: scaleWidth(272),
+    marginTop: scaleHeight(41),
   },
-  arrowRight: {
-    marginTop: scaleHeight(26),
+  itemContainer: {
+    marginHorizontal: scaleWidth(20),
+    backgroundColor: COLORS.PrimaryWhite,
+    borderRadius: scaleWidth(20),
+    alignItems: 'center',
   },
-  parentTitleText: {
-    marginTop: scaleHeight(93),
+  indexContainer: {
+    backgroundColor: '#228B22',
+    paddingHorizontal: scaleWidth(21),
+    paddingVertical: scaleHeight(7),
+    borderRadius: scaleWidth(18),
+    marginTop: scaleHeight(23),
   },
-  Logintext: {
-    color: '#5D6166',
-    textAlign: 'center',
-    fontSize: normalizeFont(14),
-    fontWeight: '400',
-    marginTop: scaleHeight(31),
+  indextxt: {
+    color: COLORS.PrimaryWhite,
+    fontSize: normalizeFont(18),
+    fontFamily: FONTS.RobotoRegular,
   },
 });
 

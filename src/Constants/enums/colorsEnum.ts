@@ -37,7 +37,7 @@ export enum COLORS {
   LIGHT_BLACK = 'rgba(0, 0, 0, 0.58)',
   TAB_GREEN = '#0BDA51',
   TAB_INACTIVE = '#585858',
-  PrimaryBlack = '#494949',
+  // PrimaryBlack = '#494949',
   LOADER_COLOR = '#339502',
   border_line = 'rgba(84, 84, 88, 0.65)',
   red_color = '#FF3333', //rgb 255 44 61
@@ -48,4 +48,8 @@ export enum COLORS {
   descGray = '#898989', // rgb 137 137 137
   modalSlider = 'rgb(72, 72, 72)',
   textInputBG = '#1e1e1e', // rgb 30 30 30
+  /// new color pallet in new design
+  PrimaryBackGround = '#F4F5F7',
+  PrimaryBlack = '#151716',
+  SecondaryBlack = '#15294B',
 }

@@ -41,6 +41,8 @@ const IMAGES = {
   onboarding2: require('../../assets/images/onboarding/onboarding2.png'),
   onboarding3: require('../../assets/images/onboarding/onboarding3.png'),
   onboarding4: require('../../assets/images/onboarding/onboarding4.png'),
+  raiseticketIcon: require('../../assets/images/onboarding/raiseticketIcon.png'),
+  deactivateicon: require('../../assets/images/onboarding/deactivateicon.png'),
   toggle_Off: require('../../assets/images/Toggle/toggleoff.png'),
   toggle_On: require('../../assets/images/Toggle/toggleon.png'),
   Search_icon: require('../../assets/images/SearchIcon/search.png'),

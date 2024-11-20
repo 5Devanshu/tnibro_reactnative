@@ -2,17 +2,14 @@ import React, {useEffect, useState} from 'react';
 import {
   Text,
   View,
-  Pressable,
   StyleSheet,
   KeyboardAvoidingView,
-  Image,
   ScrollView,
   Platform,
   ActivityIndicator,
   TouchableOpacity,
   Dimensions,
 } from 'react-native';
-import IMAGES from '../../../Constants/enums/ImagesEnum';
 import {CONSTANT_TEXT} from '../../../Constants/enums/constantText';
 import {normalizeFont, scaleHeight, scaleWidth} from '../../../Constants/enums/Dimensions';
 import OTPInputView from '@twotalltotems/react-native-otp-input';
@@ -25,6 +22,11 @@ import {
 } from '../../../apis/Onboarding/DeactivateSlice';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Toast from 'react-native-toast-message';
+import MainContainer from '../../../Components/MainContainer';
+import {COLORS} from '../../../Constants/enums';
+import TitleWithBackBtnHeader from '../../../Components/BackButton/TitleWithBackBtnHeader';
+import {goBack} from '../../../Navigation/NavigationService';
+import FONTS from '../../../Constants/enums/Fonts';
 
 interface DeactiveOtpScreenProps {
   navigation: any;
@@ -106,151 +108,140 @@ const DeactiveOtpScreen: React.FC<DeactiveOtpScreenProps> = ({navigation, route}
       openModal();
     }
   };
+  const onPressBack = () => {
+    dispatch(resetDeactivatePhone());
+    goBack();
+  };
   return (
-    <KeyboardAvoidingView
-      style={styles.keyboardAvoidingView}
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-      enabled
-      keyboardVerticalOffset={Platform.OS === 'ios' ? (height * 1) / 100 : 30}>
-      <ScrollView
-        style={styles.flex}
-        keyboardShouldPersistTaps="handled"
-        showsVerticalScrollIndicator={false}>
-        <View style={styles.safeArea}>
-          <View style={styles.backButton_containe}>
-            <Pressable onPress={() => handleClose()} hitSlop={styles.hitslop}>
-              <Image source={IMAGES.Back_Icon} style={styles.backIcon} />
-            </Pressable>
-          </View>
+    <MainContainer bgColor={COLORS.PrimaryBackGround}>
+      <TitleWithBackBtnHeader centerTitle="Verify your account" onPressBackArrow={onPressBack} />
 
+      <KeyboardAvoidingView
+        style={styles.keyboardAvoidingView}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        enabled
+        keyboardVerticalOffset={Platform.OS === 'ios' ? (height * 1) / 100 : 30}>
+        <ScrollView
+          style={styles.flex}
+          keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}>
           <View style={styles.content}>
-            <Text allowFontScaling={false} style={styles.headline}>{CONSTANT_TEXT.VERIFY_YOUR_OTP}</Text>
-            <Text allowFontScaling={false} style={styles.title}>
-              A 6 digit OTP code has been sent to {phone} enter the code to continue.{' '}
+            <Text allowFontScaling={false} style={styles.headline}>
+              {CONSTANT_TEXT.VERIFY_YOUR_OTP}
             </Text>
-            <Text allowFontScaling={false} style={styles.label}>{CONSTANT_TEXT.ENTER_OTP}</Text>
+            <Text allowFontScaling={false} style={styles.title}>
+              An authentication code has been sent to {phone}
+            </Text>
             <View style={{alignItems: 'center'}}>
               <OTPInputView
                 style={styles.otpInput}
                 pinCount={6}
                 autoFocusOnLoad={false}
                 codeInputFieldStyle={styles.codeinputfield}
+                codeInputHighlightStyle={styles.underlineStyleHighLighted}
                 onCodeFilled={handleCodeFill}
               />
             </View>
-            <View>{errorMessage ? <Text allowFontScaling={false} style={styles.danger}>{errorMessage}</Text> : null}</View>
+            {errorMessage ? (
+              <View>
+                <Text allowFontScaling={false} style={styles.danger}>
+                  {errorMessage}
+                </Text>
+              </View>
+            ) : null}
 
-            <View style={{marginTop: 44, marginBottom: 58}}>
+            <View style={{}}>
               <TouchableOpacity style={styles.VerifyBtn} onPress={handleVerifyOtp}>
                 {isloader ? (
                   <ActivityIndicator size="small" color="#fff" />
                 ) : (
-                  <Text allowFontScaling={false} style={styles.VerifyBtnLbl}>{CONSTANT_TEXT.VERIFY}</Text>
+                  <Text allowFontScaling={false} style={styles.VerifyBtnLbl}>
+                    {CONSTANT_TEXT.VERIFY}
+                  </Text>
                 )}
               </TouchableOpacity>
             </View>
           </View>
-        </View>
-        <Toast
-          // config={toastConfig}
-          ref={ref => {
-            Toast.setRef(ref);
-          }}
-        />
-        {visibleModal ? (
-          <DeactivateModal
-            visible={visibleModal}
-            data={'Confirm Account Deactivation'}
-            description={CONSTANT_TEXT.DEACTIVATE_DES}
-            closeModal={closeMode}
-            handleOnprss={handleOnprss}
-            isshowconfirm={true}
-          />
-        ) : null}
-      </ScrollView>
-    </KeyboardAvoidingView>
+          {visibleModal ? (
+            <DeactivateModal
+              visible={visibleModal}
+              data={`Deactivate Account\nAre you sure?`}
+              description={CONSTANT_TEXT.DEACTIVATE_DES}
+              closeModal={closeMode}
+              handleOnprss={handleOnprss}
+              isshowconfirm={true}
+            />
+          ) : null}
+        </ScrollView>
+      </KeyboardAvoidingView>
+    </MainContainer>
   );
 };
 const styles = StyleSheet.create({
   keyboardAvoidingView: {
     flex: 1,
-    flexDirection: 'column',
-    backgroundColor: '#fff',
   },
   flex: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
-  },
-  safeArea: {
-    backgroundColor: '#E5FFED',
-    borderBottomLeftRadius: 50,
-    borderBottomRightRadius: 50,
-  },
-  backButton_containe: {
-    marginTop: Platform.OS === 'ios' ? 60 : 30,
-    marginHorizontal: 32,
-  },
-  hitslop: {
-    top: 20,
-    bottom: 20,
-    left: 50,
-    right: 50,
-  },
-  backIcon: {
-    height: scaleHeight(30),
-    width: 30,
   },
   content: {
     position: 'relative',
-    marginHorizontal: 28,
+    marginHorizontal: scaleWidth(20),
   },
   headline: {
-    marginTop: scaleHeight(28),
-    color: '#000',
-    fontSize: normalizeFont(24),
-    fontWeight: '700',
+    marginTop: scaleHeight(30),
+    color: COLORS.PrimaryBlack,
+    fontSize: normalizeFont(25),
+    alignSelf: 'center',
+    fontFamily: FONTS.RobotoBold,
   },
   title: {
-    color: '#5D6166',
-    fontSize: normalizeFont(14),
-    fontWeight: '400',
-    marginTop: scaleHeight(16),
-    marginBottom: 63,
-  },
-  label: {
-    color: '#5D6166',
-    fontSize: normalizeFont(14),
-    fontWeight: '400',
+    alignSelf: 'center',
+    textAlign: 'center',
+    color: COLORS.PrimaryBlack,
+    fontFamily: FONTS.RobotoRegular,
+    fontSize: normalizeFont(16),
+    marginTop: scaleHeight(13),
+    marginBottom: scaleHeight(18),
   },
   otpInput: {
-    height: scaleHeight(70),
     alignItems: 'center',
     justifyContent: 'center',
+    width: '100%',
+    height: scaleHeight(100),
   },
   codeinputfield: {
-    color: '#5D6166',
-    fontWeight: '400',
-    fontSize: normalizeFont(20),
-    backgroundColor: '#FFFFFF',
-    allowFontScaling: false,
+    color: '#242A37',
+    fontSize: normalizeFont(18),
+    backgroundColor: COLORS.PrimaryWhite,
+    borderRadius: scaleWidth(10),
+    width: scaleWidth(50),
+    height: scaleHeight(60),
+    fontFamily: FONTS.RobotoBold,
+  },
+  underlineStyleHighLighted: {
+    borderColor: '#03DAC6',
   },
   VerifyBtn: {
-    backgroundColor: '#339502',
-    borderRadius: 16,
+    backgroundColor: '#228B22',
+    borderRadius: scaleWidth(26),
     alignSelf: 'center',
-    paddingVertical: scaleHeight(20),
-    paddingHorizontal: scaleWidth(78),
+    paddingVertical: scaleHeight(15),
+    paddingHorizontal: scaleWidth(110),
   },
   VerifyBtnLbl: {
     textAlign: 'center',
     fontSize: normalizeFont(16),
-    color: '#fff',
+    lineHeight: 26,
+    color: COLORS.PrimaryWhite,
+    fontFamily: FONTS.RobotoMedium,
   },
   danger: {
     color: 'red',
     textAlign: 'center',
     textTransform: 'capitalize',
-    fontFamily: 'Montreal-Light',
+    fontSize: normalizeFont(15),
+    fontFamily: FONTS.RobotoRegular,
   },
 });
 

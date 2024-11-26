@@ -10,6 +10,9 @@ import {
   market_trends,
   market_trends_Success,
   market_trends_Failure,
+  market_trends_Loser,
+  market_trends_Loser_Success,
+  market_trends_Loser_Failure,
   advertisement_videos,
   advertisement_videos_Success,
   advertisement_videos_Failure,
@@ -43,6 +46,7 @@ function* home_stock_screenApi(action) {
     yield put(home_stock_screenFailure(error?.response));
   }
 }
+// All top gainer List
 function* market_trendsApi(action) {
   let type = action.payload?.type;
   try {
@@ -53,6 +57,19 @@ function* market_trendsApi(action) {
   } catch (error) {
     ToastHandler(false, error?.response?.data?.response);
     yield put(market_trends_Failure(error?.response));
+  }
+}
+// All top loser list
+function* market_trends_LoserApi(action) {
+  let type = action.payload?.type;
+  try {
+    const response = yield call(() =>
+      getRequestAuth(`home/market_trends?type=${type}`, action.payload),
+    );
+    yield put(market_trends_Loser_Success(response?.data));
+  } catch (error) {
+    ToastHandler(false, error?.response?.data?.response);
+    yield put(market_trends_Loser_Failure(error?.response));
   }
 }
 function* advertisement_videosApi(action) {
@@ -100,6 +117,7 @@ export default function* HomeScreenSaga() {
     takeLatest(getHomeScreen, getHomeScreenApi),
     takeLatest(home_stock_screen, home_stock_screenApi),
     takeLatest(market_trends, market_trendsApi),
+    takeLatest(market_trends_Loser, market_trends_LoserApi),
     takeLatest(advertisement_videos, advertisement_videosApi),
     takeLatest(advertisement_Banner, advertisement_BannerApi),
     takeLatest(OpenTrade, OpenTradeApi),

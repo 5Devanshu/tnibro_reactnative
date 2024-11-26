@@ -52,4 +52,5 @@ export enum COLORS {
   PrimaryBackGround = '#F4F5F7',
   PrimaryBlack = '#151716',
   SecondaryBlack = '#15294B',
+  BorderColor = '#4A4A4A',
 }

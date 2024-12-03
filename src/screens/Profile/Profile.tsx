@@ -1,13 +1,8 @@
-import AppLayout from '../../Components/AppLayout';
 import React, {useEffect, useState} from 'react';
 import {
-  StyleSheet,
   View,
   Text,
-  Image,
-  TouchableWithoutFeedback,
   ActivityIndicator,
-  TouchableOpacity,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
@@ -27,10 +22,11 @@ import {Formik} from 'formik';
 import FormInput from '../../Components/FormInput';
 import styles from './style';
 import {CONSTANT_TEXT} from '../../Constants/enums/constantText';
-import IMAGES from '../../Constants/enums/ImagesEnum';
-import {toggleDrawer} from '../../Navigation/NavigationService';
-import LocationBar from '../../Components/BackButton/LocationBar';
+import {goBack, toggleDrawer} from '../../Navigation/NavigationService';
 import MainContainer from '../../Components/MainContainer';
+import TitleWithBackBtnHeader from '../../Components/BackButton/TitleWithBackBtnHeader';
+import {COLORS} from '../../Constants/enums';
+import CommonButton from '../../Components/Button/CommonButton';
 
 const Profile: React.FC = (props: any) => {
   const {height} = Dimensions.get('window');
@@ -125,23 +121,8 @@ const Profile: React.FC = (props: any) => {
   }, [editProfileSuccess]);
 
   return (
-    // <AppLayout
-    //   title={CONSTANT_TEXT.PROFILE}
-    //   onBackPress={() => toggleDrawer()}
-    //   rightControl={() => (
-    //     <TouchableWithoutFeedback style={styles.rightContainer} onPress={handleEdit}>
-    //       <Image
-    //         alt=""
-    //         resizeMode="contain"
-    //         style={styles.rightIcon}
-    //         source={!editMode ? require('../../assets/edit.png') : IMAGES.Rejected}
-    //       />
-    //     </TouchableWithoutFeedback>
-    //   )}
-    //   isDashboard
-    //   threeLine>
-    <MainContainer bgColor="#fff">
-      <LocationBar showBackIcon />
+    <MainContainer bgColor={COLORS.PrimaryBackGround}>
+      <TitleWithBackBtnHeader centerTitle="My Profile" onPressBackArrow={() => goBack()} />
       <KeyboardAvoidingView
         style={styles.keyboardAvoidingView}
         behavior={Platform.OS === 'ios' ? 'padding' : ''}
@@ -158,19 +139,6 @@ const Profile: React.FC = (props: any) => {
             </View>
           ) : (
             <View style={styles.container}>
-              <View style={[styles.settingsHeader, {marginVertical: 10}]}>
-                <Text allowFontScaling={false} style={styles.settingsHeaderTitle}>
-                  {CONSTANT_TEXT.PROFILE}
-                </Text>
-                <TouchableWithoutFeedback style={styles.rightContainer} onPress={handleEdit}>
-                  <Image
-                    alt=""
-                    resizeMode="contain"
-                    style={styles.rightIcon}
-                    source={!editMode ? require('../../assets/edit.png') : IMAGES.Rejected}
-                  />
-                </TouchableWithoutFeedback>
-              </View>
               <>
                 {editMode ? (
                   <Formik
@@ -187,7 +155,7 @@ const Profile: React.FC = (props: any) => {
                           onChangeText={handleChange('username')}
                           placeholder="Name"
                           placeholderTextColor="#6b7280"
-                          style={styles.inputControl}
+                          // style={styles.inputControl}
                           value={values.username}
                         />
                         <Text allowFontScaling={false} style={{color: 'red'}}>
@@ -237,13 +205,12 @@ const Profile: React.FC = (props: any) => {
                             </View>
                           ) : (
                             <>
-                              <TouchableOpacity onPress={handleSubmit}>
-                                <View style={styles.btn}>
-                                  <Text allowFontScaling={false} style={styles.btnText}>
-                                    {CONSTANT_TEXT.SAVE}
-                                  </Text>
-                                </View>
-                              </TouchableOpacity>
+                              <CommonButton
+                                text={CONSTANT_TEXT.SAVE}
+                                paddingVertical={17}
+                                paddingHorizontal={100}
+                                onPress={handleSubmit}
+                              />
                               <Text
                                 allowFontScaling={false}
                                 style={{color: 'green', marginTop: 20, textAlign: 'center'}}>
@@ -274,6 +241,25 @@ const Profile: React.FC = (props: any) => {
                   </>
                 )}
               </>
+
+              {!editMode && (
+                <View style={[styles.settingsHeader]}>
+                  {/* <TouchableWithoutFeedback style={styles.rightContainer} onPress={handleEdit}>
+                  <Image
+                    alt=""
+                    resizeMode="contain"
+                    style={styles.rightIcon}
+                    source={!editMode ? require('../../assets/edit.png') : IMAGES.Rejected}
+                  />
+                </TouchableWithoutFeedback> */}
+                  <CommonButton
+                    text="Update"
+                    paddingVertical={17}
+                    paddingHorizontal={100}
+                    onPress={handleEdit}
+                  />
+                </View>
+              )}
             </View>
           )}
         </ScrollView>

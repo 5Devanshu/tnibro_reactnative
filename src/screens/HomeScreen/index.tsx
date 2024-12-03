@@ -3,7 +3,7 @@ import {View, Text, ScrollView, BackHandler, Alert, Linking, Platform, Image} fr
 import MainContainer from '../../Components/MainContainer';
 import Header from './Header';
 import LocationBar from '../../Components/BackButton/LocationBar';
-import {CONSTANT_TEXT, styleBase, TAB_BAR_NAME} from '../../Constants/enums';
+import {COLORS, CONSTANT_TEXT, scaleHeight, styleBase, TAB_BAR_NAME} from '../../Constants/enums';
 import CategoryList from './Categories';
 import IndicesList from './IndicesList';
 import BannerCarousel from './Banner';
@@ -26,6 +26,8 @@ import TinymceDataComp from './TinymceDataComp';
 import VersionCheck from 'react-native-version-check';
 import VideoModal from '../../Components/VideoModal';
 import AdvertismentComponent from './AdvertismentComponent/index';
+import AdsContainer from './AdsContainer';
+import IMAGES from '../../Constants/enums/ImagesEnum';
 
 const HomeScreen: React.FC = () => {
   const dispatch = useDispatch();
@@ -46,7 +48,7 @@ const HomeScreen: React.FC = () => {
   const [newsData, setNewsData] = useState([]);
   const [topGainers, setTopGainers] = useState([]);
   const [topLooser, setTopLooser] = useState([]);
-  const [IndicesData, setIndicesData] = useState([]);
+  const [IndicesData, setIndicesData] = useState([]); //no use
   const [bannerData, setBannerData] = useState([]);
   const [tinymcedata, setTinymceData] = React.useState([]);
   const [topTrending, setTopTrending] = React.useState([]);
@@ -185,24 +187,31 @@ const HomeScreen: React.FC = () => {
   };
 
   return (
-    <MainContainer bgColor="#fff">
+    <MainContainer bgColor={COLORS.PrimaryBackGround}>
       <View style={styles.Container}>
         <LocationBar showDrawer />
       </View>
-      <Header />
-      <View style={[styleBase.flex1, {}]}>
+      <View style={[styleBase.flex1]}>
         {isLoading && <Loader />}
         <ScrollView showsVerticalScrollIndicator={false}>
+          <Image
+            resizeMode="contain"
+            source={IMAGES.HOME_SCREEN_ICON.MARKER_BANNER}
+            style={{height: scaleHeight(75), width: '85%', alignSelf: 'center', marginTop: 30}}
+          />
+          <CategoryList />
+          {isPremiumUser ? null : bannerUrl && <AdvertismentComponent />}
           {bannerData?.[0] && <BannerCarousel bannerData={bannerData} />}
           {/* <IndicesList indicesData={IndicesData} /> */}
-          {isPremiumUser ? null : bannerUrl && <AdvertismentComponent />}
-          <CategoryList />
           {tinymcedata?.[0]?.symbol && (
             <TinymceDataComp text_content={tinymcedata && tinymcedata?.[0]?.symbol} />
           )}
+          <AdsContainer />
           {topTrending?.[0] && <TrendingStock topTrending={topTrending} />}
-          {topGainers?.[0] && <GainerListCard ishowGainer={'gain'} topperData={topGainers} />}
-          {topLooser?.[0] && <GainerListCard ishowGainer={'loss'} topperData={topLooser} />}
+          {topGainers?.[0] && (
+            <GainerListCard ishowGainer={'gain'} topperData={topGainers} topLooser={topLooser} />
+          )}
+          {/* {topLooser?.[0] && <GainerListCard ishowGainer={'loss'} topperData={topLooser} />} */}
           {newsData?.[0] && <NewsListCard newsData={newsData} />}
           {videoData?.[0] && <VideoPlayerHomeCpmp VideoData={videoData} />}
           {!isLoading && (

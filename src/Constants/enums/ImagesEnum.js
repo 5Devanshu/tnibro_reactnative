@@ -73,6 +73,7 @@ const IMAGES = {
   ArrowUP: require('../../assets/images/ArrowUP.png'),
   ArrowDown: require('../../assets/images/ArrowDown.png'),
   refercountimg: require('../../assets/images/refercountimg.png'),
+  ReferalImage: require('../../assets/images/ReferalImage.png'),
   ERROR_TOAST: require('../../assets/images/errorToast/errorToast.png'),
   SUCESS_TOAST: require('../../assets/images/sucessToast/sucessToast.png'),
   arrowforward: require('../../assets/images/arrowforward.png'),

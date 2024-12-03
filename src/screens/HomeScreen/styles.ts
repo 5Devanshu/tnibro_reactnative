@@ -6,14 +6,15 @@ const styles = StyleSheet.create({
   Container: {
     marginTop: Platform.OS === 'android' ? scaleHeight(10) : 0,
   },
-  sebitxt:{
+  sebitxt: {
     textAlign: 'center',
-    marginHorizontal: 25,
+    marginHorizontal: scaleWidth(20),
     color: COLORS.PrimaryBlack,
     fontFamily: FONTS.RobotoRegular,
-    marginBottom: 20,
+    marginBottom: scaleHeight(20),
     fontSize: normalizeFont(13),
     textTransform: 'uppercase',
-  }
+    marginTop: scaleHeight(20),
+  },
 });
 export default styles;

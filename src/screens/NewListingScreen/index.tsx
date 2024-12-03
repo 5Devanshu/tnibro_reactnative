@@ -1,6 +1,6 @@
 import React, {useEffect} from 'react';
 import {ActivityIndicator, Text, View} from 'react-native';
-import {scaleHeight, scaleWidth, styleBase} from '../../Constants/enums';
+import {COLORS, scaleHeight, scaleWidth, styleBase} from '../../Constants/enums';
 import {styles} from './styles';
 import moment from 'moment';
 import {useIsFocused} from '@react-navigation/native';
@@ -13,6 +13,8 @@ import {getNewListing} from '../../apis/Onboarding/NewListingApi/NewListingSlice
 import UserGuideModal from '../../Components/Modal/UserGuideModal';
 import {getTinymce} from '../../apis/Onboarding/TinymceApi/TinymceSlice';
 import {Loader} from '../../Components/Loader';
+import TitleWithBackBtnHeader from '../../Components/BackButton/TitleWithBackBtnHeader';
+import {goBack} from '../../Navigation/NavigationService';
 
 const NewListingScreen: React.FC = ({navigation}) => {
   const dispatch = useDispatch();
@@ -52,7 +54,7 @@ const NewListingScreen: React.FC = ({navigation}) => {
   }, [isnewListedSuccess]);
 
   const onPressBack = () => {
-    navigation.goBack();
+    goBack();
   };
 
   const getTinymceData = async () => {
@@ -86,9 +88,10 @@ const NewListingScreen: React.FC = ({navigation}) => {
     });
   };
   return (
-    <MainContainer bgColor="#DFFFE8">
+    <MainContainer bgColor={COLORS.PrimaryBackGround}>
+      <TitleWithBackBtnHeader centerTitle="New Listing" onPressBackArrow={onPressBack} />
+
       <View style={styles.mainContainer}>
-        <NewListingHeader onPressBackArrow={onPressBack} />
         <View style={{flex: 1, marginBottom: scaleHeight(10)}}>
           {isLoading ? (
             <Loader />

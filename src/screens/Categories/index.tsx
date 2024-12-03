@@ -1,6 +1,6 @@
 import React, {useEffect, useState} from 'react';
-import {View, StyleSheet, ActivityIndicator} from 'react-native';
-import {scaleHeight} from '../../Constants/enums';
+import {View, StyleSheet, ActivityIndicator, Text} from 'react-native';
+import {COLORS, scaleHeight} from '../../Constants/enums';
 import MainContainer from '../../Components/MainContainer';
 import SearchInputWithBackBtn from './SearchInputWithBackBtn';
 import SearchSectorList from '../../Components/FlatList/SearchSectorList';
@@ -9,6 +9,8 @@ import {getTinymce} from '../../apis/Onboarding/TinymceApi/TinymceSlice';
 import {useDispatch, useSelector} from 'react-redux';
 import {useIsFocused} from '@react-navigation/native';
 import {getScreenerData} from '../../apis/Onboarding/dashboardTabDataSlice';
+import {goBack} from '../..//Navigation/NavigationService';
+import TitleWithBackBtnHeader from '../../Components/BackButton/TitleWithBackBtnHeader';
 
 type DataType = {index: string; label: string; value: string};
 
@@ -117,7 +119,7 @@ const CategoriesScreen: React.FC = ({navigation, route}) => {
     setData(isScreenerDataSuccess?.response?.sector);
   };
   const onPressBack = () => {
-    navigation.goBack();
+    goBack();
   };
   const onSectorSelected = item => {
     navigation.navigate('SectorStocksScreen', {Sector: item});
@@ -150,7 +152,8 @@ const CategoriesScreen: React.FC = ({navigation, route}) => {
   };
 
   return (
-    <MainContainer bgColor="#DFFFE8">
+    <MainContainer bgColor={COLORS.PrimaryBackGround}>
+      <TitleWithBackBtnHeader centerTitle="Sector/Categories" onPressBackArrow={onPressBack} />
       <View style={styles.mainContainer}>
         {isloading ? (
           <View style={styles.ActivityIndicator}>
@@ -162,12 +165,12 @@ const CategoriesScreen: React.FC = ({navigation, route}) => {
               value={searchText}
               onChangeText={handleSearch}
               onPressCross={clearSearchText}
-              onPressBackArrow={onPressBack}
               onSortPress={handleSort}
               ascendingOrder={ascendingOrder} // Pass the sorting order to the component
             />
-
-            <SearchSectorList data={data} onSectorSelected={onSectorSelected} />
+            <View style={{flex: 1}}>
+              <SearchSectorList data={data} onSectorSelected={onSectorSelected} />
+            </View>
           </>
         )}
       </View>
@@ -182,7 +185,6 @@ const CategoriesScreen: React.FC = ({navigation, route}) => {
 const styles = StyleSheet.create({
   mainContainer: {
     flex: 1,
-    paddingTop: scaleHeight(17),
   },
   ActivityIndicator: {
     marginTop: scaleHeight(26),

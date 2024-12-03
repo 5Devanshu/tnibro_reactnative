@@ -8,6 +8,7 @@ import {
   scaleWidth,
   styleBase,
 } from '../../../../Constants/enums';
+import FONTS from '../../../../Constants/enums/Fonts';
 
 interface VideoProps {
   video: {
@@ -40,21 +41,24 @@ const VideoComponent: React.FC<VideoProps> = ({video}) => {
               <Image source={{uri: video?.thumbnail_url}} style={styles.thumbnail} />
             </View>
           )}
-          <Text style={styles.title} numberOfLines={3}>
-            {video?.title}
-          </Text>
+          <View style={{flex: 1}}>
+            {isExpanded && (
+              <YouTube
+                videoId={videoId}
+                height={200}
+                play={false}
+                onReady={() => console.log('ready---')}
+                onChangeState={e => console.log('onchange', e)}
+                onError={e => console.log('error', e)}
+              />
+            )}
+            <Text style={styles.title} numberOfLines={3}>
+              {video?.title}
+            </Text>
+            {!isExpanded && <Text style={styles.title}>{video?.length}</Text>}
+          </View>
         </View>
       </TouchableOpacity>
-      {isExpanded && (
-        <YouTube
-          videoId={videoId}
-          height={200}
-          play={false}
-          onReady={() => console.log('ready---')}
-          onChangeState={e => console.log('onchange', e)}
-          onError={e => console.log('error', e)}
-        />
-      )}
     </View>
   );
 };
@@ -86,10 +90,10 @@ const styles = StyleSheet.create({
   title: {
     fontSize: normalizeFont(12),
     fontWeight: 'bold',
-    marginVertical: scaleHeight(10),
-    color: '#2C362C',
-    flex: 1,
+    marginVertical: scaleHeight(5),
+    color: COLORS.PrimaryBlack,
     marginLeft: scaleWidth(5),
+    fontFamily: FONTS.RobotoBold,
   },
 });
 

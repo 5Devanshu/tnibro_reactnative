@@ -70,15 +70,22 @@ const VideoPlayerHomeCpmp: React.FC<MyComponentProps> = props => {
   return (
     <View style={styles.container}>
       <View style={styles.inrows}>
-        <Text style={styles.headerText} allowFontScaling={false}>
-          Videos
-        </Text>
+        <View style={styleBase.inRow}>
+          <Image
+            source={IMAGES.HOME_SCREEN_ICON.EDUCATION_ICON}
+            style={{height: scaleWidth(25), width: scaleWidth(25)}}
+          />
+          <Text style={styles.headerText} allowFontScaling={false}>
+            Educational Video
+          </Text>
+        </View>
         <TouchableOpacity onPress={handlePress}>
           <Text style={styles.txtSeeall} allowFontScaling={false}>
             {CONSTANT_TEXT.SEE_ALL}
           </Text>
         </TouchableOpacity>
       </View>
+
       <View style={styles.docsScrollView}>
         <ScrollView horizontal style={styles.scrollView} showsHorizontalScrollIndicator={false}>
           {VideoData &&
@@ -93,38 +100,42 @@ const VideoPlayerHomeCpmp: React.FC<MyComponentProps> = props => {
 
 const styles = StyleSheet.create({
   container: {
-    marginTop: scaleHeight(30),
+    // marginTop: scaleHeight(30),
   },
   inrows: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginHorizontal: scaleWidth(25),
+    paddingHorizontal: scaleWidth(20),
+    paddingVertical: scaleHeight(24),
   },
   headerText: {
-    color: '#2C362C',
-    fontSize: normalizeFont(16),
+    color: '#010F07',
+    fontSize: normalizeFont(20),
     fontWeight: '600',
+    fontFamily: FONTS.RobotoBold,
+    marginLeft: scaleWidth(5),
   },
   txtSeeall: {
-    color: '#C2C2C2',
-    fontSize: normalizeFont(13),
+    color: '#22A45D',
+    fontSize: normalizeFont(14),
     fontWeight: '600',
+    fontFamily: FONTS.RobotoRegular,
   },
 
   docsScrollView: {
-    marginLeft: scaleWidth(10),
+    paddingLeft: scaleWidth(10),
   },
   scrollView: {
-    paddingVertical: scaleHeight(25),
-    backgroundColor: COLORS.PrimaryWhite,
+    // paddingVertical: scaleHeight(25),
+    // backgroundColor: COLORS.PrimaryWhite,
   },
   cardContainer: {
-    backgroundColor: '#F5F5F5',
+    backgroundColor: '#FFF',
     marginHorizontal: scaleWidth(20),
     borderWidth: 1,
-    borderColor: '#BEBEBE',
-    borderRadius: scaleWidth(6),
+    borderColor: '#DAE3E9',
+    borderRadius: scaleWidth(16),
     width: scaleWidth(260),
   },
   title: {

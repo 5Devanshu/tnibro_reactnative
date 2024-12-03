@@ -15,6 +15,7 @@ import {getNews} from '../../apis/Onboarding/News_ipo/News_ipoSlice';
 import MainContainer from '../../Components/MainContainer';
 import BackWithCenterIcons from '../../Components/BackButton/BackWithCenterIcons';
 import {
+  COLORS,
   CONSTANT_TEXT,
   ROUTE_NAME,
   normalizeFont,
@@ -98,7 +99,7 @@ const NewsScreen: React.FC<NewsScreenProps> = ({route}) => {
   const getItem = (data: NewsItem[], index: number) => data[index];
 
   return (
-    <MainContainer>
+    <MainContainer bgColor={COLORS.PrimaryBackGround}>
       <TitleWithBackBtnHeader centerTitle="News" onPressBackArrow={() => goBack()} />
       {/* <View style={{flex: 1}}> */}
       {isLoading ? (
@@ -136,13 +137,11 @@ const NewsScreen: React.FC<NewsScreenProps> = ({route}) => {
 
 const styles = StyleSheet.create({
   newsItemContainer: {
-    // flex: 1,
-    backgroundColor: 'white',
-    borderRadius: 8,
+    backgroundColor: '#EEEEEE',
+    borderRadius: 10,
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: '#BFBFBF',
     margin: 10,
-    // overflow: 'hidden',
   },
   newsContent: {
     marginHorizontal: scaleWidth(20),
@@ -152,6 +151,8 @@ const styles = StyleSheet.create({
     width: '100%',
     height: scaleHeight(250),
     backgroundColor: 'gray',
+    borderTopRightRadius: 10,
+    borderTopLeftRadius: 10,
   },
   newsTitle: {
     fontSize: normalizeFont(20),
@@ -172,7 +173,7 @@ const styles = StyleSheet.create({
   hourAgo: {
     color: '#AAA',
     fontSize: normalizeFont(12),
-    marginBottom: scaleHeight(50),
+    marginBottom: scaleHeight(10),
   },
   loadingContainer: {
     flex: 1,

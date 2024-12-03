@@ -32,11 +32,8 @@ const DrawerNavigation = () => {
       screenOptions={{
         headerShown: false,
         drawerStyle: {
-          backgroundColor: COLORS.BackgroundGreen,
+          backgroundColor: COLORS.PrimaryBackGround,
           width: scaleWidth(320),
-        },
-        headerStyle: {
-          // backgroundColor: 'yellow',
         },
         headerTintColor: COLORS.Black,
         headerTitleStyle: {
@@ -64,11 +61,11 @@ const DrawerNavigation = () => {
         }}
       />
       <Drawer.Screen
-        name="Help"
+        name="How it work"
         component={HelpScreen}
         options={{
-          drawerLabel: 'Help',
-          title: 'Help',
+          drawerLabel: 'How it work',
+          title: 'How it work',
           headerShadowVisible: false,
           drawerIcon: () => (
             <Image source={IMAGES.DRAWER_TAB_ICON.HELP_ICON} style={{height: 30, width: 30}} />

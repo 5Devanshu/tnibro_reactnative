@@ -8,7 +8,7 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: scaleWidth(30),
+    paddingHorizontal: scaleWidth(20),
     paddingVertical: scaleHeight(20),
     justifyContent: 'space-between',
     width: SCREEN_WIDTH,

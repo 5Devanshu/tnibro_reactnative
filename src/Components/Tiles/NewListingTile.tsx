@@ -1,11 +1,11 @@
 import React from 'react';
-import {FlatList, Image, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
-import {dynamicSize, normalizeFont, scaleHeight, scaleWidth} from '../../Constants/enums';
+import {Image, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
+import {COLORS, dynamicSize, normalizeFont, scaleHeight, scaleWidth} from '../../Constants/enums';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import moment from 'moment';
+import FONTS from '../../Constants/enums/Fonts';
 
 const NewListingTile: React.FC = (props: any) => {
-  
   const {item, onSelectStock} = props;
 
   function formatDate(date: string): string {
@@ -15,9 +15,6 @@ const NewListingTile: React.FC = (props: any) => {
     <TouchableOpacity
       onPress={() => onSelectStock(item)}
       style={[styles.ListBox, {backgroundColor: '#FFF'}]}>
-      <View style={{}}>
-        <Image source={IMAGES.EllipseBlack} style={styles.imagestyle} />
-      </View>
       <View
         style={{
           marginLeft: dynamicSize(11),
@@ -48,22 +45,18 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   label: {
-    color: '#3D3D3D',
-    fontSize: normalizeFont(17),
-    fontWeight: '400',
-  },
-  imagestyle: {
-    height: scaleHeight(4),
-    width: scaleWidth(4),
+    color: COLORS.PrimaryBlack,
+    fontSize: normalizeFont(16),
+    fontFamily: FONTS.RobotoMedium,
   },
   arrorImage: {
     height: scaleHeight(32),
     width: scaleWidth(32),
   },
   timeframe: {
-    color: '#66717D',
-    fontSize: normalizeFont(14),
-    fontWeight: '400',
+    color: COLORS.PrimaryBlack,
+    fontSize: normalizeFont(16),
+    fontFamily: FONTS.RobotoRegular,
   },
 });
 export default React.memo(NewListingTile);

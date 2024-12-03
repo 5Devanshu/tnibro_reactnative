@@ -11,40 +11,28 @@ interface SearchSectorListProps {
 
 const SearchSectorList: React.FC<SearchSectorListProps> = ({data, onSectorSelected}) => {
   return (
-    <View style={styles.container}>
-      <View style={styles.ListBox}>
-        <FlatList
-          data={data}
-          style={styles.nameBox}
-          keyExtractor={item => item.index.toString()}
-          showsVerticalScrollIndicator={false}
-          ListEmptyComponent={() => <SearchSectorEmpty />}
-          renderItem={({item, index}) => (
-            <SearchSectorTile item={item} index={index} onSectorSelected={onSectorSelected} />
-          )}
-        />
-      </View>
+    <View style={styles.ListBox}>
+      <FlatList
+        data={data}
+        style={styles.nameBox}
+        keyExtractor={item => item.index.toString()}
+        showsVerticalScrollIndicator={false}
+        ListEmptyComponent={() => <SearchSectorEmpty />}
+        renderItem={({item, index}) => (
+          <SearchSectorTile item={item} index={index} onSectorSelected={onSectorSelected} />
+        )}
+      />
     </View>
   );
 };
 
 export const styles = StyleSheet.create({
-  container: {
-    height: '100%',
-    backgroundColor: '#fff',
-  },
   ListBox: {
     marginHorizontal: scaleWidth(20),
-    borderColor: '#E8E8E8',
-    borderWidth: 1,
-    height: '75%',
-    borderRadius: scaleWidth(20),
-    backgroundColor: '#fff',
+    marginTop: scaleHeight(30),
   },
   nameBox: {
-    backgroundColor: '#fff',
-    marginTop: scaleHeight(15),
-    marginBottom: scaleHeight(15),
+    marginBottom: scaleHeight(20),
   },
 });
 

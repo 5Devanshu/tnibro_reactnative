@@ -1,6 +1,7 @@
 import React from 'react';
 import {FlatList, Image, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import {
+  COLORS,
   dynamicSize,
   normalizeFont,
   scaleHeight,
@@ -43,7 +44,7 @@ const SectorStockList: React.FC<SectorStockListProps> = ({stockList, onSelectSto
             allowFontScaling={false}
             style={[
               styles.valuePct,
-              {color: parseFloat(item?.pChange) >= 0 ? '#339502' : '#FD3730'},
+              {color: parseFloat(item?.pChange) >= 0 ? '#228B22' : '#FF4D4F'},
             ]}>
             {item?.pChange}%
           </Text>
@@ -75,19 +76,17 @@ const styles = StyleSheet.create({
   ListBox: {
     paddingHorizontal: scaleWidth(10),
     paddingVertical: scaleHeight(10),
-    marginBottom: scaleHeight(23),
-    borderRadius: scaleWidth(8),
-    borderWidth: 0.5,
-    borderColor: '#9C9C9C',
-    backgroundColor: '#fff',
+    marginBottom: scaleHeight(15),
+    borderRadius: scaleWidth(10),
+    backgroundColor: COLORS.PrimaryWhite,
   },
   valuePct: {
-    fontSize: normalizeFont(12),
+    fontSize: normalizeFont(14),
     fontFamily: FONTS.RobotoRegular,
   },
   label: {
-    color: '#3D3D3D',
-    fontSize: normalizeFont(17),
+    color: COLORS.PrimaryBlack,
+    fontSize: normalizeFont(15),
     marginLeft: dynamicSize(11),
     fontFamily: FONTS.RobotoRegular,
   },
@@ -97,12 +96,12 @@ const styles = StyleSheet.create({
     marginLeft: scaleWidth(5),
   },
   currentPrice: {
-    color: '#2C362C',
-    fontSize: normalizeFont(22),
+    color: COLORS.SecondaryBlack,
+    fontSize: normalizeFont(15),
     fontFamily: FONTS.RobotoMedium,
   },
   Companyname: {
-    color: '#818181',
+    color: COLORS.PrimaryBlack,
     fontSize: normalizeFont(11),
     fontWeight: '400',
     marginLeft: dynamicSize(11),

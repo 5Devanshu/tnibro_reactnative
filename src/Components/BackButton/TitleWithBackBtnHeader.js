@@ -1,7 +1,8 @@
 import React from 'react';
-import {Image, StyleSheet, TouchableOpacity, Platform, Text, View} from 'react-native';
+import {Image, StyleSheet, TouchableOpacity, Text, View} from 'react-native';
 import {scaleWidth, scaleHeight, normalizeFont, COLORS} from '../../Constants/enums';
 import IMAGES from '../../Constants/enums/ImagesEnum';
+import FONTS from '../../Constants/enums/Fonts';
 
 const styles = StyleSheet.create({
   container: {
@@ -12,9 +13,9 @@ const styles = StyleSheet.create({
   },
   centerText: {
     left: scaleWidth(-30),
-    color: COLORS.Black,
+    color: COLORS.PrimaryBlack,
     fontSize: normalizeFont(20),
-    fontWeight: 'bold',
+    fontFamily: FONTS.RobotoBold,
   },
   sideView: {
     width: scaleWidth(10),

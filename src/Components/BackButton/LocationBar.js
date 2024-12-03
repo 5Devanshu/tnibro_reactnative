@@ -12,6 +12,7 @@ import {
   scaleWidth,
 } from '../../Constants/enums';
 import {navigation, toggleDrawer, goBack} from '../../Navigation/NavigationService';
+import Header from '../../screens/HomeScreen/Header';
 
 const styles = StyleSheet.create({
   inRow: {
@@ -19,22 +20,17 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   container: {
-    backgroundColor: COLORS.PrimaryWhite,
     justifyContent: 'space-between',
-    shadowColor: COLORS.Black,
-    shadowOffset: {width: 0, height: 1},
-    shadowOpacity: 0.1,
-    shadowRadius: 1,
-    elevation: 5,
+    alignItems: 'center',
   },
   logoView: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginLeft: scaleWidth(25),
+    // alignItems: 'center',
+    // justifyContent: 'center',
+    // marginLeft: scaleWidth(25),
   },
   iconView: {
     justifyContent: 'space-between',
-    marginRight: scaleWidth(25),
+    flexDirection: 'row',
   },
   YoutubeIcon: {
     width: scaleWidth(36),
@@ -81,7 +77,7 @@ const LocationBar = ({
     }
   };
   return (
-    <View style={{overflow: 'hidden', backgroundColor: 'red'}}>
+    <View style={{overflow: 'hidden', marginHorizontal: scaleWidth(20)}}>
       <View style={[styles.container, styles.inRow]}>
         <View style={[styles.logoView]}>
           {showDrawer && (
@@ -99,7 +95,9 @@ const LocationBar = ({
             </TouchableOpacity>
           )}
         </View>
-        <View style={[styles.inRow, styles.iconView]}>
+        <Header />
+        <View></View>
+        <View style={[styles.iconView]}>
           <TouchableOpacity
             activeOpacity={1}
             onPress={() => {
@@ -107,7 +105,10 @@ const LocationBar = ({
             }}>
             <Image source={IMAGES.BOTTOM_TAB_ICON.YoutubeIcon} style={styles.YoutubeIcon} />
           </TouchableOpacity>
-          <TouchableOpacity activeOpacity={1} onPress={onPressAlert} style={{marginLeft: 10}}>
+          <TouchableOpacity
+            activeOpacity={1}
+            onPress={onPressAlert}
+            style={{marginLeft: scaleWidth(10)}}>
             <Image source={IMAGES.BOTTOM_TAB_ICON.AlertIcon} style={styles.notificationIcon} />
           </TouchableOpacity>
         </View>

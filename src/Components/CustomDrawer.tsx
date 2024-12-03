@@ -24,6 +24,7 @@ import {
   styleBase,
 } from '../Constants/enums';
 import DeviceInfo from 'react-native-device-info';
+import FONTS from '../Constants/enums/Fonts';
 
 const {height} = Dimensions.get('window');
 const CustomDrawerContent = (props: any) => {
@@ -82,8 +83,7 @@ const CustomDrawerContent = (props: any) => {
     switch (tabName) {
       case 'Home':
         return IMAGES.DRAWER_TAB_ICON.MY_PROFILE_ICON;
-
-      case 'Help':
+      case 'How it work':
         return IMAGES.DRAWER_TAB_ICON.HELP_ICON;
       case 'Refund':
         return IMAGES.DRAWER_TAB_ICON.REFUND_ICON;
@@ -98,12 +98,9 @@ const CustomDrawerContent = (props: any) => {
     <View style={{flex: 1}}>
       <View
         style={{
-          // height: scaleHeight(200),
           width: '100%',
-          justifyContent: 'center',
-          alignItems: 'center',
-          backgroundColor: COLORS.BackgroundGreen,
-          marginTop: scaleHeight(20),
+          marginTop: scaleHeight(50),
+          marginLeft: scaleWidth(20),
         }}>
         <TouchableOpacity onPress={() => props.navigation.navigate('Profile')}>
           <Image
@@ -116,22 +113,23 @@ const CustomDrawerContent = (props: any) => {
         </TouchableOpacity>
         <Text
           style={{
-            fontSize: normalizeFont(18),
+            fontSize: normalizeFont(24),
             fontWeight: 'bold',
-            color: COLORS.Black,
+            color: COLORS.PrimaryBlack,
             marginBottom: scaleHeight(6),
+            marginTop: scaleHeight(30),
           }}>
-          Hello {getProfileSuccess?.username ?? 'user_00'}
+          Hello, {getProfileSuccess?.username ?? 'user_00'}
         </Text>
         <Text
           style={{
             fontSize: normalizeFont(15),
-            color: COLORS.Black,
+            color: COLORS.BorderColor,
           }}>
           Manage your account & Preferences
         </Text>
       </View>
-      <ScrollView style={{}}>
+      <ScrollView>
         {state?.routes.map((item: any, index: number) => {
           const isFocused = state.index === index;
           return (
@@ -176,13 +174,14 @@ const CustomDrawerContent = (props: any) => {
           : bannerUrl && (
               <Image
                 source={{uri: bannerUrl}}
-                style={{height: 95, width: '70%', marginTop: 8, alignSelf: 'center'}}
+                style={{height: scaleHeight(95), width: '70%', marginTop: scaleHeight(8), alignSelf: 'center'}}
                 resizeMode="cover"
               />
             )}
         <View style={styles.version}>
           <Text style={styles.infoText}>App Version {'V' + DeviceInfo.getVersion()}</Text>
           <View style={styleBase.inRow}>
+            {/* Support email */}
             <TouchableOpacity
               activeOpacity={1}
               onPress={() =>
@@ -204,6 +203,7 @@ const CustomDrawerContent = (props: any) => {
               }>
               <Text style={styles.infoText}>support@stockyaari.com</Text>
             </TouchableOpacity>
+            {/* Whatsapp icon */}
             <TouchableOpacity
               onPress={() => {
                 Linking.canOpenURL(URL)
@@ -236,36 +236,33 @@ const styles = StyleSheet.create({
     fontSize: normalizeFont(14),
     fontWeight: '400',
     textAlign: 'center',
-    marginLeft: scaleWidth(22),
+    marginLeft: scaleWidth(12),
+    color: COLORS.PrimaryBlack,
+    fontFamily: FONTS.RobotoRegular,
   },
   optionContainer: {
     justifyContent: 'flex-start',
     alignItems: 'center',
     backgroundColor: COLORS.white,
     flexDirection: 'row',
-    alignSelf: 'center',
-    paddingVertical: 13,
+    paddingVertical: scaleHeight(8),
     width: '70%',
-    borderBottomColor: 'rgba(0, 0, 0, 0.12)',
-    borderBottomWidth: 0.5,
-    borderRadius: 15,
-    marginTop: 26,
+    borderRadius: scaleWidth(15),
+    marginTop: scaleHeight(15),
+    marginLeft: scaleWidth(20),
   },
   tabItem: {
     height: scaleHeight(44),
     width: scaleWidth(44),
-    // marginTop: dynamicSize(5),
     marginLeft: scaleWidth(12),
   },
   version: {
-    justifyContent: 'center',
-    alignItems: 'center',
+    marginLeft: scaleWidth(20),
   },
   infoText: {
     color: COLORS.Black,
     fontSize: normalizeFont(12),
     lineHeight: 17,
-    textAlign: 'center',
   },
 });
 

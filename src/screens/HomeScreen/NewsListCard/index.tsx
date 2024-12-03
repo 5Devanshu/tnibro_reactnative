@@ -8,8 +8,10 @@ import {
   normalizeFont,
   scaleHeight,
   scaleWidth,
+  styleBase,
 } from '../../../Constants/enums';
 import {navigation} from '../../../Navigation/NavigationService';
+import FONTS from '../../../Constants/enums/Fonts';
 
 interface NewsItem {
   id: number;
@@ -27,14 +29,14 @@ interface IndexData {
 
 const NewsCard: React.FC<IndexData> = ({newsItem, index}) => {
   return (
-    <View key={newsItem?.id} style={styles.cardContainer}>
-      <TouchableOpacity
-        activeOpacity={1}
-        onPress={() => {
-          navigation(ROUTE_NAME.NEWS_SCREEN, {selectedIndex: index});
-        }}>
+    <TouchableOpacity
+      activeOpacity={1}
+      onPress={() => {
+        navigation(ROUTE_NAME.NEWS_SCREEN, {selectedIndex: index});
+      }}>
+      <View key={newsItem?.id} style={styles.cardContainer}>
         <Image source={{uri: newsItem?.image_url}} style={styles.image} resizeMode="cover" />
-        <View style={{position: 'absolute'}}>
+        <View style={{position: 'absolute', padding: 8}}>
           <Image source={IMAGES.HOME_SCREEN_ICON.NEWS_SHADOW} style={styles.image} />
         </View>
         <View style={styles.txtcontainer}>
@@ -42,17 +44,24 @@ const NewsCard: React.FC<IndexData> = ({newsItem, index}) => {
             {newsItem?.title}
           </Text>
         </View>
-      </TouchableOpacity>
-    </View>
+      </View>
+    </TouchableOpacity>
   );
 };
 const NewsListCard: React.FC<NewsCardProps> = ({newsData}) => {
   return (
     <View style={styles.Container}>
-      <View style={styles.inrow}>
-        <Text style={styles.headerText} allowFontScaling={false}>
-          News
-        </Text>
+      <View style={styles.inrows}>
+        <View style={styleBase.inRow}>
+          <Image
+            source={IMAGES.HOME_SCREEN_ICON.LATESE_NEWS_ICON}
+            style={{height: scaleWidth(25), width: scaleWidth(25)}}
+          />
+          <Text style={styles.headerText} allowFontScaling={false}>
+            Latest News
+          </Text>
+        </View>
+
         <TouchableOpacity
           onPress={() => {
             navigation(ROUTE_NAME.NEWS_SCREEN);
@@ -62,8 +71,12 @@ const NewsListCard: React.FC<NewsCardProps> = ({newsData}) => {
           </Text>
         </TouchableOpacity>
       </View>
+
       <View style={styles.docsScrollView}>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.scrollView}>
+        <ScrollView
+          horizontal={false}
+          showsHorizontalScrollIndicator={false}
+          style={styles.scrollView}>
           {newsData &&
             newsData.map((newsItem: any, index: number) => (
               <NewsCard key={index.toString()} newsItem={newsItem} index={index} />
@@ -76,7 +89,14 @@ const NewsListCard: React.FC<NewsCardProps> = ({newsData}) => {
 
 const styles = StyleSheet.create({
   Container: {
-    marginTop: scaleHeight(15),
+    marginTop: scaleHeight(11),
+  },
+  inrows: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: scaleWidth(20),
+    paddingVertical: scaleHeight(24),
   },
   inrow: {
     flexDirection: 'row',
@@ -85,47 +105,47 @@ const styles = StyleSheet.create({
     marginHorizontal: scaleWidth(25),
   },
   docsScrollView: {
-    marginLeft: scaleWidth(5),
+    // marginLeft: scaleWidth(5),
+    // flex:1
+    // backgroundColor: COLORS.blue,
   },
   scrollView: {
-    paddingTop: scaleHeight(12),
-    backgroundColor: COLORS.PrimaryWhite,
+    // paddingTop: scaleHeight(12),
   },
   headerText: {
-    color: '#1D1D21',
-    fontSize: normalizeFont(16),
+    color: '#010F07',
+    fontSize: normalizeFont(20),
     fontWeight: '600',
+    fontFamily: FONTS.RobotoBold,
+    marginLeft: scaleWidth(5),
   },
   txtSeeall: {
-    color: '#C2C2C2',
-    fontSize: normalizeFont(13),
+    color: '#22A45D',
+    fontSize: normalizeFont(14),
     fontWeight: '600',
+    fontFamily: FONTS.RobotoRegular,
   },
   cardContainer: {
-    backgroundColor: '#fff',
-    marginHorizontal: scaleWidth(8),
-    borderRadius: scaleWidth(16),
-    overflow: 'hidden',
-    shadowColor: '#000',
-    shadowOffset: {width: 0, height: 2},
-    shadowOpacity: 0.8,
-    shadowRadius: 2,
-    elevation: 5,
-    marginLeft: scaleWidth(15),
+    backgroundColor: COLORS.PrimaryWhite,
+    marginHorizontal: scaleWidth(20),
+    borderRadius: scaleWidth(8),
+    marginBottom: scaleHeight(17),
+    padding: 8,
+    flexDirection: 'row',
   },
   image: {
-    height: scaleWidth(180),
-    width: scaleWidth(180),
-    borderRadius: scaleWidth(16),
+    height: scaleWidth(96),
+    width: scaleWidth(96),
+    borderRadius: scaleWidth(8),
   },
   txtcontainer: {
-    position: 'absolute',
-    bottom: 0,
-    marginHorizontal: scaleWidth(10),
-    marginBottom: scaleHeight(10),
+    flex: 1,
+    marginLeft: scaleWidth(15),
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   newsTxt: {
-    color: COLORS.PrimaryWhite,
+    color: COLORS.PrimaryBlack,
     fontSize: normalizeFont(12),
     fontWeight: '700',
   },

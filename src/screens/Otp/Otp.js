@@ -2,16 +2,14 @@ import React, {useEffect, useState} from 'react';
 import {
   Text,
   View,
-  Pressable,
   KeyboardAvoidingView,
   ScrollView,
   Image,
   Platform,
-  ImageBackground,
   ActivityIndicator,
   TouchableOpacity,
+  Dimensions,
 } from 'react-native';
-
 import OTPInputView from '@twotalltotems/react-native-otp-input';
 import {useDispatch, useSelector} from 'react-redux';
 import {
@@ -26,8 +24,9 @@ import {CONSTANT_TEXT} from '../../Constants/enums/constantText';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import DeviceInfo from 'react-native-device-info';
 import {ActivationVerify, loginActivation} from '../../apis/Onboarding/ActivationSlice';
-import Toast from 'react-native-toast-message';
-import { scaleWidth } from '../../Constants/enums/Dimensions';
+import {scaleHeight} from '../../Constants/enums/Dimensions';
+import MainContainer from '../../Components/MainContainer';
+import TitleWithBackBtnHeader from '../../Components/BackButton/TitleWithBackBtnHeader';
 
 let timeout = null;
 export default function Otp({navigation, route}) {
@@ -58,6 +57,7 @@ export default function Otp({navigation, route}) {
   const [otpCode, setOtpCode] = useState('');
 
   const [errorMessage, setErrorMessage] = useState('');
+  const {width, height} = Dimensions.get('window');
 
   const handleVerifyOtp = () => {
     if (otpCode.length < 6) {
@@ -181,91 +181,64 @@ export default function Otp({navigation, route}) {
     }
   }, [isOtpVerifySuccess]);
   return (
-    <ScrollView style={{backgroundColor: '#fff'}}>
-      <KeyboardAvoidingView behavior="position" style={styles.mainCon}>
-        <View style={{padding: 20}}></View>
-        <ImageBackground
-          source={IMAGES.Tnibro_Back_Light}
-          resizeMode="stretch"
-          style={{
-            flex: 1,
-            paddingHorizontal: scaleWidth(30),
-            backgroundColor: '#fff',
-            marginTop: Platform.OS === 'ios' ? 40 : 0,
-          }}>
-          <View>
-            <Image source={IMAGES.Logotnibro_New} style={styles.image1} />
-          </View>
-          <View style={{bottom: 30}}>
-            <View style={styles.container}>
-              <Text allowFontScaling={false} style={styles.selectBtnTxt}>
-                {CONSTANT_TEXT.VERIFY_OTP}
+    <MainContainer bgColor="#F4F5F7">
+      <TitleWithBackBtnHeader centerTitle="OTP Verification" onPressBackArrow={onGoBack} />
+      <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
+        <KeyboardAvoidingView
+          behavior="position"
+          style={styles.mainCon}
+          //  behavior={Platform.OS === 'ios' ? 'padding' : ''}
+          enabled
+          keyboardVerticalOffset={Platform.OS === 'ios' ? (height * 1) / 100 : 30}>
+          <View style={styles.container1}>
+            <Image source={IMAGES.LOGIN_ICON.LogInLogo} style={styles.loginlogo} />
+
+            <View style={styles.input}>
+              <Text style={styles.maintitle} allowFontScaling={false}>
+                An authentication code has been send to{' '}
+                {isLoginWithPhoneSuccess?.phone || isSignupSuccess?.phone}
+                {isphoneno}
               </Text>
-              <View style={styles.forgotDes}>
-                <Text allowFontScaling={false} style={[styles.forgotDesLbl, {marginTop: 20}]}>
-                  {CONSTANT_TEXT.PLEASE_ENTER_CODE}
-                </Text>
-                <Text allowFontScaling={false} style={styles.forgotDesLbl}>
-                  {isLoginWithPhoneSuccess?.phone || isSignupSuccess?.phone}
-                  {isphoneno}
-                </Text>
-              </View>
-              <View style={styles.formCon}>
-                <OTPInputView
-                  style={{width: '100%', height: 200, paddingHorizontal: scaleWidth(30)}}
-                  pinCount={6}
-                  autoFocusOnLoad={false}
-                  codeInputFieldStyle={styles.underlineStyleBase}
-                  codeInputHighlightStyle={styles.underlineStyleHighLighted}
-                  onCodeFilled={handleCodeFill}
-                />
-                {errorMessage || isOtpVerifyError || isactivationVerifyError ? (
-                  <View style={{justifyContent: 'center'}}>
-                    <Text allowFontScaling={false} style={styles.danger}>
-                      {errorMessage || isOtpVerifyError || isactivationVerifyError?.data?.response}
-                    </Text>
-                  </View>
-                ) : null}
-                <TouchableOpacity onPress={handleVerifyOtp}>
-                  <View style={styles.btn}>
-                    {loader ? (
-                      <ActivityIndicator size="small" color="#fff" />
-                    ) : (
-                      <Text allowFontScaling={false} style={styles.btnText}>
-                        {CONSTANT_TEXT.VERIFY}
-                      </Text>
-                    )}
-                  </View>
-                </TouchableOpacity>
-                <View
-                  style={{
-                    flexDirection: 'row-reverse',
-                    gap: 100,
-                    marginTop: 10,
-                  }}>
-                  <Pressable onPress={handleResend}>
-                    <Text allowFontScaling={false} style={styles.registerLbl}>
-                      {CONSTANT_TEXT.RESEND_OTP}
-                    </Text>
-                  </Pressable>
-                  <Pressable onPress={onGoBack}>
-                    <Text allowFontScaling={false} style={styles.registerLbl}>
-                      {CONSTANT_TEXT.GO_BACK}
-                    </Text>
-                  </Pressable>
+              <OTPInputView
+                style={{
+                  width: '100%',
+                  height: scaleHeight(100),
+                }}
+                pinCount={6}
+                autoFocusOnLoad={false}
+                codeInputFieldStyle={styles.underlineStyleBase}
+                codeInputHighlightStyle={styles.underlineStyleHighLighted}
+                onCodeFilled={handleCodeFill}
+              />
+              {errorMessage || isOtpVerifyError || isactivationVerifyError ? (
+                <View style={{justifyContent: 'center'}}>
+                  <Text allowFontScaling={false} style={styles.danger}>
+                    {errorMessage || isOtpVerifyError || isactivationVerifyError?.data?.response}
+                  </Text>
                 </View>
-              </View>
+              ) : null}
+              <Text allowFontScaling={false} style={styles.registerLbl}>
+                I didn't receive code.{' '}
+                <Text onPress={handleResend} style={{fontWeight: '600', color: '#265B26'}}>
+                  {CONSTANT_TEXT.RESEND_OTP}
+                </Text>
+              </Text>
+
+              <TouchableOpacity onPress={handleVerifyOtp}>
+                <View style={styles.btn}>
+                  {loader ? (
+                    <ActivityIndicator size="small" color="#fff" />
+                  ) : (
+                    <Text allowFontScaling={false} style={styles.btnText}>
+                      {CONSTANT_TEXT.VERIFY}
+                    </Text>
+                  )}
+                </View>
+              </TouchableOpacity>
             </View>
           </View>
-          <Toast
-            // config={toastConfig}
-            ref={ref => {
-              Toast.setRef(ref);
-            }}
-          />
-        </ImageBackground>
-      </KeyboardAvoidingView>
-    </ScrollView>
+        </KeyboardAvoidingView>
+      </ScrollView>
+    </MainContainer>
   );
 }
-

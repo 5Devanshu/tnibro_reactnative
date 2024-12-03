@@ -1,5 +1,14 @@
-import React, {memo} from 'react';
-import {View, Text, TouchableOpacity, Image, ImageSourcePropType, Alert} from 'react-native';
+import React, {memo, useState} from 'react';
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  Image,
+  ImageSourcePropType,
+  Alert,
+  Animated,
+  Easing,
+} from 'react-native';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
 import styles from './styles';
 import {navigation, push} from '../../../Navigation/NavigationService';
@@ -58,11 +67,67 @@ const Category: React.FC<CategoryProps> = ({
 };
 
 const Categories: React.FC = () => {
+  const [expanded, setExpanded] = useState(false); // State to manage expand/collapse
+  const [heightAnim] = useState(new Animated.Value(0)); // Animates the height of the detail section
+  const [opacityAnim] = useState(new Animated.Value(0));
+
+  const toggleExpand = () => {
+    if (expanded) {
+      // Collapse the section
+      Animated.timing(heightAnim, {
+        toValue: 0,
+        duration: 300,
+        useNativeDriver: false,
+      }).start(() => setExpanded(false));
+    } else {
+      // Expand the section
+      setExpanded(true);
+      Animated.timing(heightAnim, {
+        toValue: 100, // Adjust the value according to the desired expanded height
+        duration: 300,
+        useNativeDriver: false,
+      }).start();
+    }
+  };
+  // const toggleExpand = () => {
+  //   if (expanded) {
+  //     // Collapse
+  //     Animated.parallel([
+  //       Animated.timing(heightAnim, {
+  //         toValue: 0,
+  //         duration: 300,
+  //         easing: Easing.inOut(Easing.ease),
+  //         useNativeDriver: false,
+  //       }),
+  //       Animated.timing(opacityAnim, {
+  //         toValue: 0,
+  //         duration: 300,
+  //         useNativeDriver: false,
+  //       }),
+  //     ]).start(() => setExpanded(false));
+  //   } else {
+  //     // Expand
+  //     setExpanded(true);
+  //     Animated.parallel([
+  //       Animated.timing(heightAnim, {
+  //         toValue: 150, // Adjust height as per the content
+  //         duration: 300,
+  //         easing: Easing.inOut(Easing.ease),
+  //         useNativeDriver: false,
+  //       }),
+  //       Animated.timing(opacityAnim, {
+  //         toValue: 1,
+  //         duration: 300,
+  //         useNativeDriver: false,
+  //       }),
+  //     ]).start();
+  //   }
+  // };
   return (
     <View style={styles.container}>
-      <Text style={styles.headerText} allowFontScaling={false}>
+      {/* <Text style={styles.headerText} allowFontScaling={false}>
         Categories
-      </Text>
+      </Text> */}
       <View style={styles.rows}>
         <Category
           category={`Screener\n`}
@@ -85,33 +150,54 @@ const Categories: React.FC = () => {
           screen={ROUTE_NAME.SECTORS_SCREEN}
         />
       </View>
-      <View style={styles.row2}>
-        <Category
-          category={`Nifty/Bank`}
-          categorytitle={`Nifty/FinNifty`}
-          imageSource={IMAGES.HOME_SCREEN_ICON.NIFTY_ICON}
-          screen={ROUTE_NAME.NIFTYBANKNIFTYSCREEN}
-        />
-        <Category
-          category={`IPO`}
-          // category={`Trades`}
-          // categorytitle={`By SEBI Reg.RA`}
-          imageSource={IMAGES.HOME_SCREEN_ICON.PRICE_ACTION_ICON}
-          screen={ROUTE_NAME.IPO_SCREEN}
-          // screen={ROUTE_NAME.ADVISORY_SCREEN}
-        />
-        <Category
-          category={`New Listing`}
-          imageSource={IMAGES.HOME_SCREEN_ICON.NEW_LISTING_ICON}
-          screen={ROUTE_NAME.NEW_LISTING}
-          requiresSubscription={true}
-        />
-        <Category
-          category={`News`}
-          imageSource={IMAGES.HOME_SCREEN_ICON.NEWS_ICON}
-          screen={ROUTE_NAME.NEWS_SCREEN}
-        />
-      </View>
+      <Animated.View
+        style={[
+          styles.detailContainer,
+          {
+            height: heightAnim,
+            //  opacity: opacityAnim
+          },
+        ]}>
+        {expanded && (
+          <View style={styles.row2}>
+            <Category
+              category={`Nifty/Bank`}
+              categorytitle={`Nifty/FinNifty`}
+              imageSource={IMAGES.HOME_SCREEN_ICON.NIFTY_ICON}
+              screen={ROUTE_NAME.NIFTYBANKNIFTYSCREEN}
+            />
+            <Category
+              // category={`IPO`}
+              category={`Trades`}
+              // categorytitle={`By SEBI Reg.RA`}
+              imageSource={IMAGES.HOME_SCREEN_ICON.PRICE_ACTION_ICON}
+              // screen={ROUTE_NAME.IPO_SCREEN}
+              screen={ROUTE_NAME.ADVISORY_SCREEN}
+            />
+            <Category
+              category={`New Listing`}
+              imageSource={IMAGES.HOME_SCREEN_ICON.NEW_LISTING_ICON}
+              screen={ROUTE_NAME.NEW_LISTING}
+              requiresSubscription={true}
+            />
+            <Category
+              category={`News`}
+              imageSource={IMAGES.HOME_SCREEN_ICON.NEWS_ICON}
+              screen={ROUTE_NAME.NEWS_SCREEN}
+            />
+          </View>
+        )}
+      </Animated.View>
+
+      <TouchableOpacity
+        style={{
+          position: 'absolute',
+          alignSelf: 'center',
+          bottom: -20,
+        }}
+        onPress={toggleExpand}>
+        <Image source={IMAGES.HOME_SCREEN_ICON.EXPAND_AROW} style={{height: 30, width: 30}} />
+      </TouchableOpacity>
     </View>
   );
 };

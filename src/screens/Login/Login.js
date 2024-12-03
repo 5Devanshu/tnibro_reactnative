@@ -1,6 +1,5 @@
 import React, {useEffect, useState} from 'react';
 import {
-  StyleSheet,
   View,
   Image,
   Text,
@@ -8,10 +7,8 @@ import {
   ScrollView,
   ActivityIndicator,
   Platform,
-  ImageBackground,
   Dimensions,
   KeyboardAvoidingView,
-  Pressable,
 } from 'react-native';
 import {Formik} from 'formik';
 import * as Yup from 'yup';
@@ -26,18 +23,13 @@ import DeviceInfo from 'react-native-device-info';
 import dynamicLinks from '@react-native-firebase/dynamic-links';
 import DeactivateModal from '../HelpScreen/DeactivateModal';
 import {AccountActivation} from '../../apis/Onboarding/ActivationSlice';
-import Toast from 'react-native-toast-message';
-import {normalizeFont, scaleHeight, scaleWidth} from '../../Constants/enums/Dimensions';
-import FONTS from '../../Constants/enums/Fonts';
-// import CountryPicker, {CountryCode} from 'react-native-country-picker-modal';
-// import {CountryCode} from 'react-native-country-picker-modal';
-import CountryPicker, {CountryCode} from 'react-native-country-picker-modal';
-
-import PhoneInput from 'react-native-phone-input';
+import CountryPicker from 'react-native-country-picker-modal';
+import MainContainer from '../../Components/MainContainer';
+import TitleWithBackBtnHeader from '../../Components/BackButton/TitleWithBackBtnHeader';
 
 const abroadUser = {
   email: '',
-  password: '',
+  password: '', // no need
 };
 
 const indianUser = {
@@ -59,19 +51,8 @@ export default function Login({navigation, route}) {
   const [isPasswordHidden, setPasswordHidden] = useState(true);
   const [isphoneno, setPhoneno] = useState('');
 
-  // //
-  // const [countryCode, setCountryCode] = useState<CountryCode>('US'); // Default to US
-  // const [countryCode, setCountryCode] = useState<string | undefined>('US');
-
-  const [phoneNumber, setPhoneNumber] = useState('');
-  const [callingCode, setCallingCode] = useState('');
-
-  const [countryCode, setCountryCode] = useState('US');
-  const [phoneCountryCode, setPhoneCountryCode] = useState('FR');
-
-  const [showPhoneCountryPicker, setShowPhoneCountryPicker] = useState(false);
-
-  // const phoneInput = React.useRef < PhoneInput > null;
+  const [countryCode, setCountryCode] = useState('IN'); // Default country code
+  const [callingCode, setCallingCode] = useState('91'); // Default calling code for India
 
   const authenticationData = useSelector(state => state.authentication);
   const {
@@ -88,7 +69,7 @@ export default function Login({navigation, route}) {
   const dispatch = useDispatch();
 
   useEffect(() => {
-    setCountryCode('US');
+    setCountryCode('IN');
   }, []);
 
   useEffect(() => {
@@ -171,7 +152,7 @@ export default function Login({navigation, route}) {
 
   const handleOptionClick = () => {
     setPasswordHidden(!isPasswordHidden);
-  };
+  }; // no need
 
   const getInitialValuesSet = () => {
     if (countrySelected === 'India') {
@@ -192,7 +173,7 @@ export default function Login({navigation, route}) {
     } else {
       let requestBody = {
         email: values.email,
-        password: values.password,
+        password: values.password, // no need
         country: countrySelected,
         referred_by: customData || referralCode,
       };
@@ -204,7 +185,7 @@ export default function Login({navigation, route}) {
     if (countrySelected !== 'India') {
       return Yup.object().shape({
         email: Yup.string().required('Email is Required'),
-        password: Yup.string().required('Password Required'),
+        password: Yup.string().required('Password Required'), /// no need
       });
     }
     return Yup.object().shape({
@@ -259,277 +240,120 @@ export default function Login({navigation, route}) {
     closeMode();
   };
 
-  const handleCountrySelect = (country: any) => {
-    setPhoneCountryCode(country.cca2);
-    const newPhoneNumber = `+${country.callingCode[0]}`;
-    setPhoneNumber(newPhoneNumber);
-    // if (phoneInput.current) {
-    //   phoneInput.current.selectCountry(country.cca2.toLowerCase());
-    //   phoneInput.current.setValue(newPhoneNumber);
-    // }
-    setShowPhoneCountryPicker(false);
-  };
   const onSelectCountry = country => {
-    const newPhoneNumber = `+${country.callingCode[0]}`;
-    setCallingCode(country.callingCode[0]);
-    setPhoneNumber(newPhoneNumber);
-
     setCountryCode(country.cca2);
-    setPhoneCountryCode(country.cca2);
+    setCallingCode(country.callingCode[0]);
   };
-
+  const onPressBack = () => {
+    navigation.goBack();
+  };
   return (
-    <KeyboardAvoidingView
-      style={styles.keyboardAvoidingView}
-      behavior={Platform.OS === 'ios' ? 'padding' : ''}
-      enabled
-      keyboardVerticalOffset={Platform.OS === 'ios' ? (height * 1) / 100 : 30}>
-      <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
-        <View
-          style={[
-            styles.container,
-            {
-              marginTop: Platform.OS === 'ios' ? 50 : 40,
-            },
-          ]}>
-          <HandleDeepLinking />
-          <Text
-            allowFontScaling={false}
-            style={{
-              alignSelf: 'center',
-              fontSize: normalizeFont(23.08),
-              color: '#15294B',
-              fontFamily: FONTS.RobotoBold,
-            }}>
-            Log in
-          </Text>
-          <Image
-            source={IMAGES.LOGIN_ICON.LogInLogo}
-            style={{
-              alignSelf: 'center',
-              height: scaleWidth(173.99),
-              width: scaleWidth(173.99),
-              marginTop: scaleHeight(60),
-            }}
-          />
+    <MainContainer bgColor="#F4F5F7">
+      <TitleWithBackBtnHeader centerTitle="Log in" onPressBackArrow={onPressBack} />
+      <KeyboardAvoidingView
+        style={styles.keyboardAvoidingView}
+        behavior={Platform.OS === 'ios' ? 'padding' : ''}
+        enabled
+        keyboardVerticalOffset={Platform.OS === 'ios' ? (height * 1) / 100 : 30}>
+        <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
+          <View style={styles.container}>
+            <HandleDeepLinking />
+            <Image source={IMAGES.LOGIN_ICON.LogInLogo} style={styles.loginlogo} />
 
-          {/* <View style={styles.container2}>
-            <CountryPicker
-              countryCode={countryCode}
-              withFlag
-              withCallingCode
-              withFilter
-              withCallingCodeButton
-              onSelect={onSelectCountry}
-              containerButtonStyle={styles.countryPicker}
-            />
-            <Text> Space </Text>
-            <PhoneInput
-              style={styles.phoneInput}
-              initialCountry={countryCode.toLowerCase()}
-              initialValue={`+${callingCode}`}
-              onChangePhoneNumber={number => setPhoneNumber(number)}
-              textProps={{
-                placeholder: 'Phone number',
-                keyboardType: 'phone-pad',
-              }}
-              autoFormatt
-            />
-          </View> */}
-
-          {/* <View style={styles.container2}>
-            <PhoneInput
-              // ref={phoneInput}
-              style={styles.input}
-              initialValue={phoneNumber}
-              initialCountry={phoneCountryCode.toLowerCase()}
-              onPressFlag={() => setShowPhoneCountryPicker(true)}
-              onChangePhoneNumber={text => {
-                setPhoneNumber(text);
-              }}
-            />
-            <Text>tuktuk</Text>
-            <CountryPicker
-              countryCode={phoneCountryCode}
-              visible={showPhoneCountryPicker}
-              onSelect={handleCountrySelect}
-              onClose={() => setShowPhoneCountryPicker(false)}
-              withFlagButton={false}
-              withFilter
-            />
-          </View> */}
-          <Formik
-            initialValues={getInitialValuesSet()}
-            onSubmit={handleLogin}
-            validationSchema={getValidationSchema()}>
-            {({handleChange, handleSubmit, values, errors, touched}) => (
-              <View style={styles.form}>
-                <View style={styles.input}>
-                  <>
-                    <Text
-                      style={{
-                        color: '#151716',
-                        fontSize: normalizeFont(22),
-                        fontFamily: FONTS.RobotoBold,
-                        marginBottom: scaleHeight(18),
-                      }}>
-                      Welcome to Stockyaari🥰
-                    </Text>
-                    <Text
-                      style={{
-                        color: '#4A4A4A',
-                        fontSize: normalizeFont(14),
-                        fontFamily: FONTS.RobotoRegular,
-                        marginBottom: scaleHeight(22),
-                      }}>
-                      Simply enter your phone number to login
-                    </Text>
-                    <Text allowFontScaling={false} style={styles.inputLabel}>
-                      {CONSTANT_TEXT.PHONE_NO}
-                    </Text>
-                    <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
-                      <View style={{borderWidth: 1}}>
-                        <Text>+00</Text>
-                        {/* import  CountryPicker, {CountryCode} from 'react-native-country-picker-modal'; */}
-                      </View>
-
-                      <FormInput
-                        autoCapitalize="none"
-                        autoCorrect={false}
-                        keyboardType="number-pad"
-                        maxLength={10}
-                        onChangeText={handleChange('phone')}
-                        placeholder="phone number"
-                        placeholderTextColor="#4A4A4A"
-                        style={styles.inputControl}
-                        value={values.phone}
-                        styling={{
-                          height: 50,
-                          width: '70%',
-                          flexDirection: 'row',
-                          justifyContent: 'space-between',
-                          alignItems: 'center',
-                          borderBottomWidth: 1,
-                          borderWidth: 1,
-                          borderColor: '#4BD874',
-                          borderRadius: 12,
-                          borderBottomColor: '#4BD874',
-                          // flex: 1,
-                          backgroundColor: '#F4F5F7',
-                          paddingHorizontal: 10,
-                        }}
-                        textInputstyling={{
-                          fontFamily: FONTS.RobotoRegular,
-                          fontSize: normalizeFont(14),
-                          marginLeft: scaleWidth(10),
-                        }}
-                        formIcon={IMAGES.LOGIN_ICON.Call_Icon}
-                      />
-                    </View>
-
-                    <Text allowFontScaling={false} style={{color: 'red'}}>
-                      {touched.phone && errors.phone}
-                    </Text>
-                    {isLoginError ? (
-                      <Text allowFontScaling={false} style={styles.danger}>
-                        {isLoginError}
-                      </Text>
-                    ) : null}
-                    <View style={styles.formAction}>
-                      {loader ? (
-                        <View style={styles.btn}>
-                          <ActivityIndicator size="small" color="#fff" />
-                        </View>
-                      ) : (
-                        <TouchableOpacity onPress={handleSubmit}>
-                          <View style={styles.btn}>
-                            <Text allowFontScaling={false} style={styles.btnText}>
-                              {CONSTANT_TEXT.SIGN_IN}
-                            </Text>
-                          </View>
-                        </TouchableOpacity>
-                      )}
-                    </View>
-                  </>
-                </View>
-                {/* password field */}
-                {/* {countrySelected !== 'India' && (
-                    <View style={styles.input}>
+            <Formik
+              initialValues={getInitialValuesSet()}
+              onSubmit={handleLogin}
+              validationSchema={getValidationSchema()}>
+              {({handleChange, handleSubmit, values, errors, touched}) => (
+                <View style={styles.form}>
+                  <View style={styles.input}>
+                    <>
+                      <Text style={styles.maintitle}>Welcome to Stockyaari🤗</Text>
+                      <Text style={styles.subtitle}>Simply enter your phone number to log in</Text>
                       <Text allowFontScaling={false} style={styles.inputLabel}>
-                        {CONSTANT_TEXT.PASSWORD}
+                        {CONSTANT_TEXT.PHONE_NO}
                       </Text>
-                      <FormInput
-                        autoCorrect={false}
-                        onChangeText={handleChange('password')}
-                        placeholder="Password"
-                        placeholderTextColor="#6b7280"
-                        style={styles.inputControl}
-                        secureTextEntry={isPasswordHidden}
-                        value={values.password}
-                        optionIcon={require('../../assets/eye.png')}
-                        onOptionClick={handleOptionClick}
-                      />
-                      <Text allowFontScaling={false} style={{color: 'red'}}>
-                        {touched.password && errors.password}
-                      </Text>
-                      <View>
-                        <Pressable
-                          onPress={() => {
-                            navigation.navigate('ForgotPasswordScreen');
-                          }}>
-                          <Text allowFontScaling={false} style={styles.forgotLbl}>
-                            Forgot Password?
-                          </Text>
-                        </Pressable>
+                      <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
+                        <View style={styles.numberContainer}>
+                          <CountryPicker
+                            countryCode={countryCode}
+                            withFlag
+                            withCallingCode
+                            withFilter
+                            withCallingCodeButton
+                            onSelect={onSelectCountry}
+                            containerButtonStyle={styles.countryPicker}
+                          />
+                        </View>
+                        <FormInput
+                          autoCapitalize="none"
+                          autoCorrect={false}
+                          keyboardType="number-pad"
+                          maxLength={15}
+                          onChangeText={handleChange('phone')}
+                          placeholder="phone number"
+                          placeholderTextColor="#4A4A4A"
+                          style={styles.inputControl} /// comment this no use
+                          value={values.phone}
+                          styling={styles.inputfiield}
+                          textInputstyling={styles.inputtxt}
+                          formIcon={IMAGES.LOGIN_ICON.Call_Icon}
+                        />
                       </View>
-                    </View>
-                  )} */}
 
-                <TouchableOpacity
-                  onPress={() => {
-                    navigation.navigate('Signup', {referred_by: customData || referralCode});
-                  }}
-                  style={{marginTop: 'auto'}}>
-                  <Text allowFontScaling={false} style={styles.formFooter}>
-                    {CONSTANT_TEXT.DONT_HAVE_ACCOUNT}
-                    <Text
-                      allowFontScaling={false}
-                      style={{textDecorationLine: 'underline', color: 'green'}}>
-                      {CONSTANT_TEXT.SIGN_UP_HERE}
+                      <Text allowFontScaling={false} style={styles.danger}>
+                        {touched.phone && errors.phone}
+                      </Text>
+                      {isLoginError ? (
+                        <Text allowFontScaling={false} style={styles.danger}>
+                          {isLoginError}
+                        </Text>
+                      ) : null}
+                      <View style={styles.formAction}>
+                        {loader ? (
+                          <View style={styles.btn}>
+                            <ActivityIndicator size="small" color="#fff" />
+                          </View>
+                        ) : (
+                          <TouchableOpacity onPress={handleSubmit}>
+                            <View style={styles.btn}>
+                              <Text allowFontScaling={false} style={styles.btnText}>
+                                {CONSTANT_TEXT.SIGN_IN}
+                              </Text>
+                            </View>
+                          </TouchableOpacity>
+                        )}
+                      </View>
+                    </>
+                  </View>
+                  <TouchableOpacity
+                    onPress={() => {
+                      navigation.navigate('Signup', {referred_by: customData || referralCode});
+                    }}
+                    style={{marginTop: 'auto'}}>
+                    <Text allowFontScaling={false} style={styles.formFooter}>
+                      {CONSTANT_TEXT.DONT_HAVE_ACCOUNT}
+                      <Text style={{textDecorationLine: 'underline', color: '#265B26'}}>
+                        {CONSTANT_TEXT.SIGN_UP_HERE}
+                      </Text>
                     </Text>
-                  </Text>
-                  <Text
-                    allowFontScaling={false}
-                    style={[
-                      styles.formFooter,
-                      {marginTop: 150, color: 'grey', textDecorationLine: 'underline'},
-                    ]}
-                    onPress={onGoBack}>
-                    {CONSTANT_TEXT.BACK}
-                  </Text>
-                </TouchableOpacity>
-              </View>
-            )}
-          </Formik>
-          <Toast
-            // config={toastConfig}
-            ref={ref => {
-              Toast.setRef(ref);
-            }}
-          />
-          {/* </ImageBackground> */}
-        </View>
-        {visibleModal ? (
-          <DeactivateModal
-            visible={visibleModal}
-            data={'Your Account is Deactivated please activate your account'}
-            closeModal={closeMode}
-            handleOnprss={handleOnpressActivate}
-            isshow={false}
-            showactivatebutton={true}
-          />
-        ) : null}
-      </ScrollView>
-    </KeyboardAvoidingView>
+                  </TouchableOpacity>
+                </View>
+              )}
+            </Formik>
+          </View>
+          {visibleModal ? (
+            <DeactivateModal
+              visible={visibleModal}
+              data={'Your Account is Deactivated please activate your account'}
+              closeModal={closeMode}
+              handleOnprss={handleOnpressActivate}
+              isshow={false}
+              showactivatebutton={true}
+            />
+          ) : null}
+        </ScrollView>
+      </KeyboardAvoidingView>
+    </MainContainer>
   );
 }

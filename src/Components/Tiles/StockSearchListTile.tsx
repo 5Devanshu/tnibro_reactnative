@@ -15,11 +15,9 @@ const StockSearchListTile: React.FC = (props: any) => {
           <Text allowFontScaling={false} style={styles.symbolName}>
             {item?.name.replace('%26', '&')}
           </Text>
-          {searchText && (
-            <Text style={styles.company_name} allowFontScaling={false}>
-              {item?.company_name.replace('%26', '&')}
-            </Text>
-          )}
+          <Text style={styles.company_name} allowFontScaling={false}>
+            {item?.company_name.replace('%26', '&')}
+          </Text>
         </View>
       </TouchableHighlight>
     </View>

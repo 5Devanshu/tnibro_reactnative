@@ -14,6 +14,7 @@ import {
   ScrollView,
   ImageBackground,
   KeyboardAvoidingView,
+  TextInput,
 } from 'react-native';
 import BouncyCheckbox from 'react-native-bouncy-checkbox';
 import {useSelector, useDispatch} from 'react-redux';
@@ -22,7 +23,12 @@ import {PASSWORD_REGEX} from '../../constants';
 import styles from './style';
 import {CONSTANT_TEXT} from '../../Constants/enums/constantText';
 import IMAGES from '../../Constants/enums/ImagesEnum';
-import { scaleWidth } from '../../Constants/enums/Dimensions';
+import {normalizeFont, scaleWidth} from '../../Constants/enums/Dimensions';
+import CountryPicker from 'react-native-country-picker-modal';
+import MainContainer from '../../Components/MainContainer';
+import TitleWithBackBtnHeader from '../../Components/BackButton/TitleWithBackBtnHeader';
+import {styleBase} from '../../Constants/enums';
+import FONTS from '../../Constants/enums/Fonts';
 
 const abroadUser = {
   email: '',
@@ -47,7 +53,14 @@ export default function Login({navigation, route}) {
   const [errorMessage, setErrorMessage] = useState('');
   const [isTncChecked, setIsTncChecked] = useState(false);
   const [isSendMsg, setIsSendMsg] = useState(false);
+  const [countryCode, setCountryCode] = useState('IN'); // Default country code
+  const [callingCode, setCallingCode] = useState('91'); // Default calling code for India
+  const [showInput, setShowInput] = useState(false);
+  const [referralCode, setReferralCode] = useState('');
 
+  useEffect(() => {
+    setCountryCode('IN');
+  }, []);
   const handleOptionClick = () => {
     setPasswordHidden(!isPasswordHidden);
   };
@@ -62,7 +75,7 @@ export default function Login({navigation, route}) {
   const getValidationSchema = () => {
     if (countrySelected === 'India') {
       return Yup.object().shape({
-        phoneno: Yup.string().required('Phone is required'),
+        phoneno: Yup.string().required('Phone number is required'),
       });
     } else {
       return Yup.object().shape({
@@ -142,147 +155,160 @@ export default function Login({navigation, route}) {
     dispatch(loginReset());
     navigation.navigate('Login');
   };
+  const onPressBack = () => {
+    dispatch(loginReset());
+    navigation.navigate('Login');
+  };
+  const onSelectCountry = country => {
+    setCountryCode(country.cca2);
+    setCallingCode(country.callingCode[0]);
+  };
+  const handleReferralPress = () => {
+    // Toggle visibility of the input field
+    setShowInput(!showInput);
+  };
 
   return (
-    <KeyboardAvoidingView
-      style={styles.keyboardAvoidingView}
-      behavior={Platform.OS === 'ios' ? 'padding' : ''}
-      enabled
-      keyboardVerticalOffset={Platform.OS === 'ios' ? (height * 1) / 100 : 30}>
-      <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
-        <View style={[styles.container, {marginTop: Platform.OS === 'ios' ? 40 : 0}]}>
-          <ImageBackground
-            source={IMAGES.Tnibro_Back_Light}
-            resizeMode="stretch"
-            style={{flex: 1, paddingHorizontal: scaleWidth(30), backgroundColor: '#fff'}}>
-            <View style={styles.header}>
-              <Image source={IMAGES.Logotnibro_New} style={styles.image1} />
-            </View>
-            <Text allowFontScaling={false} style={styles.selectBtnTxt}>
-              {CONSTANT_TEXT.REGISTER}
-            </Text>
+    <MainContainer bgColor="#F4F5F7">
+      <TitleWithBackBtnHeader centerTitle="Sign up" onPressBackArrow={onPressBack} />
+
+      <KeyboardAvoidingView
+        style={styles.keyboardAvoidingView}
+        behavior={Platform.OS === 'ios' ? 'padding' : ''}
+        enabled
+        keyboardVerticalOffset={Platform.OS === 'ios' ? (height * 1) / 100 : 30}>
+        <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
+          <View style={[styles.container]}>
+            <Image source={IMAGES.LOGIN_ICON.LogInLogo} style={styles.loginlogo} />
+
             <Formik
               initialValues={getInitialValuesSet()}
               onSubmit={handleSignup}
               validationSchema={getValidationSchema()}>
               {({handleChange, handleBlur, handleSubmit, values, errors, touched}) => (
                 <View style={styles.form}>
-                  {countrySelected === 'India' ? (
+                  <View style={styles.input}>
                     <>
-                      <FormInput
-                        autoCapitalize="none"
-                        autoCorrect={false}
-                        keyboardType="number-pad"
-                        maxLength={10} // Set the maximum length to 10 characters
-                        onChangeText={handleChange('phoneno')}
-                        placeholder="Mobile No."
-                        placeholderTextColor="#6b7280"
-                        style={styles.inputControl}
-                        value={values.phoneno}
-                      />
-                      <Text allowFontScaling={false} style={{color: 'red'}}>
+                      <Text style={styles.maintitle}>Welcome to Stockyaari🤗</Text>
+                      <Text style={styles.subtitle}>Simply enter your phone number to Sign up</Text>
+                      <Text allowFontScaling={false} style={styles.inputLabel}>
+                        {CONSTANT_TEXT.PHONE_NO}
+                      </Text>
+                      <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
+                        <View style={styles.numberContainer}>
+                          <CountryPicker
+                            countryCode={countryCode}
+                            withFlag
+                            withCallingCode
+                            withFilter
+                            withCallingCodeButton
+                            onSelect={onSelectCountry}
+                            containerButtonStyle={styles.countryPicker}
+                          />
+                        </View>
+                        <FormInput
+                          autoCapitalize="none"
+                          autoCorrect={false}
+                          keyboardType="number-pad"
+                          maxLength={15} // Set the maximum length to 10 characters
+                          onChangeText={handleChange('phoneno')}
+                          placeholder="phone number"
+                          placeholderTextColor="#4A4A4A"
+                          value={values.phoneno}
+                          style={styles.inputControl}
+                          styling={styles.inputfiield}
+                          textInputstyling={styles.inputtxt}
+                          formIcon={IMAGES.LOGIN_ICON.Call_Icon}
+                        />
+                      </View>
+                      <Text allowFontScaling={false} style={{color: 'red', alignSelf: 'flex-end'}}>
                         {touched.phoneno && errors.phoneno}
                       </Text>
-                    </>
-                  ) : (
-                    <>
-                      <Text allowFontScaling={false} style={styles.inputLabel}>
-                        {CONSTANT_TEXT.EMAIL_USERNAME}
-                      </Text>
-                      <FormInput
-                        autoCapitalize="none"
-                        autoCorrect={false}
-                        keyboardType="email-address"
-                        onChangeText={handleChange('email')}
-                        placeholder="Email"
-                        placeholderTextColor="#6b7280"
-                        style={styles.inputControl}
-                        value={values.email}
-                      />
-                      <Text allowFontScaling={false} style={{color: 'red'}}>
-                        {touched.email && errors.email}
-                      </Text>
-                    </>
-                  )}
-                  {countrySelected !== 'India' ? (
-                    <>
-                      <Text allowFontScaling={false} style={styles.inputLabel}>
-                        {CONSTANT_TEXT.PASSWORD}
-                      </Text>
-                      <FormInput
-                        autoCorrect={false}
-                        onChangeText={handleChange('password')}
-                        placeholder="Password"
-                        placeholderTextColor="#6b7280"
-                        style={styles.inputControl}
-                        value={values.password}
-                        secureTextEntry={isPasswordHidden}
-                        optionIcon={require('../../assets/eye.png')}
-                        onOptionClick={handleOptionClick}
-                      />
-                      <Text allowFontScaling={false} style={{color: 'red'}}>
-                        {touched.password && errors.password}
-                      </Text>
-                    </>
-                  ) : null}
-                  <View style={styles.tncWrapper}>
-                    <BouncyCheckbox
-                      size={25}
-                      fillColor="green"
-                      unfillColor="#FFFFFF"
-                      iconStyle={{borderColor: 'green'}}
-                      innerIconStyle={{borderWidth: 2}}
-                      onPress={isChecked => setIsTncChecked(isChecked)}
-                      disableText
-                    />
-                    <Text allowFontScaling={false} style={styles.tncTxtWrapper}>
-                      {' '}
-                      {CONSTANT_TEXT.I_ACCEPT_THE}{' '}
-                      <Text allowFontScaling={false} style={styles.tncLink} onPress={goToTerms}>
-                        {CONSTANT_TEXT.TERMS_AND_CONDITION}
-                      </Text>
-                    </Text>
-                  </View>
-                  {/* {countrySelected === 'India' ? (
-                    <View style={styles.tncWrapper}>
-                      <BouncyCheckbox
-                        size={25}
-                        fillColor="green"
-                        unfillColor="#FFFFFF"
-                        iconStyle={{borderColor: 'green'}}
-                        innerIconStyle={{borderWidth: 2}}
-                        onPress={isChecked => setIsSendMsg(isChecked)}
-                        disableText
-                      />
-                      <Text style={styles.tncTxtWrapper}>Send the notification on whatsapp</Text>
-                    </View>
-                  ) : null} */}
-                  {isSignupError || errorMessage ? (
-                    <Text allowFontScaling={false} style={styles.danger}>
-                      {isSignupError || errorMessage}
-                    </Text>
-                  ) : null}
-                  <View style={styles.formAction}>
-                    {loader ? (
-                      <View style={styles.btn}>
-                        <ActivityIndicator size="small" color="#fff" />
-                      </View>
-                    ) : (
-                      <TouchableOpacity onPress={handleSubmit}>
-                        <View style={styles.btn}>
-                          <Text allowFontScaling={false} style={styles.btnText}>
-                            {CONSTANT_TEXT.SIGN_UP}
-                          </Text>
+                      {!showInput && (
+                        <View
+                          style={{
+                            flex: 1,
+                            flexDirection: 'row',
+                            justifyContent: 'center',
+                            alignItems: 'center',
+                            paddingVertical: 10,
+                          }}>
+                          <View style={styles.separator} />
+                          <TouchableOpacity
+                            onPress={handleReferralPress}
+                            style={{
+                              color: '#4A4A4A',
+                              fontSize: normalizeFont(12),
+                              fontFamily: FONTS.RobotoRegular,
+                              marginHorizontal: 12,
+                            }}>
+                            <Text style={styles.referralText}>Referral Code</Text>
+                          </TouchableOpacity>
+                          <View style={styles.separator} />
                         </View>
-                      </TouchableOpacity>
-                    )}
+                      )}
+                      {showInput && (
+                        <>
+                          <Text style={styles.inputLabel} onPress={handleReferralPress}>
+                            Referral code
+                          </Text>
+                          <TextInput
+                            style={styles.referalcontainer}
+                            placeholder="Your referral code"
+                            value={referralCode}
+                            onChangeText={setReferralCode}
+                            place
+                            holderTextColor={'#4A4A4A'}
+                          />
+                        </>
+                      )}
+
+                      {/* Terms and condition */}
+                      <View style={styles.tncWrapper}>
+                        <BouncyCheckbox
+                          size={25}
+                          fillColor="green"
+                          unfillColor="#FFFFFF"
+                          iconStyle={{borderColor: 'green'}}
+                          innerIconStyle={{borderWidth: 2}}
+                          onPress={isChecked => setIsTncChecked(isChecked)}
+                          disableText
+                        />
+                        <Text allowFontScaling={false} style={styles.tncTxtWrapper}>
+                          {CONSTANT_TEXT.I_ACCEPT_THE}{' '}
+                          <Text allowFontScaling={false} style={styles.tncLink} onPress={goToTerms}>
+                            {CONSTANT_TEXT.TERMS_AND_CONDITION}
+                          </Text>
+                        </Text>
+                      </View>
+                      {isSignupError || errorMessage ? (
+                        <Text allowFontScaling={false} style={styles.danger}>
+                          {isSignupError || errorMessage}
+                        </Text>
+                      ) : null}
+                      {/* signup button */}
+                      <View style={styles.formAction}>
+                        {loader ? (
+                          <View style={styles.btn}>
+                            <ActivityIndicator size="small" color="#fff" />
+                          </View>
+                        ) : (
+                          <TouchableOpacity onPress={handleSubmit}>
+                            <View style={styles.btn}>
+                              <Text allowFontScaling={false} style={styles.btnText}>
+                                {CONSTANT_TEXT.SIGN_UP}
+                              </Text>
+                            </View>
+                          </TouchableOpacity>
+                        )}
+                      </View>
+                    </>
                   </View>
+
                   <TouchableOpacity onPress={goBack} style={{marginTop: 'auto'}}>
                     <Text allowFontScaling={false} style={styles.formFooter}>
                       {CONSTANT_TEXT.ALREADY_HAVE_ACCOUNT}
-                      <Text
-                        allowFontScaling={false}
-                        style={{textDecorationLine: 'underline', color: 'green'}}>
+                      <Text style={{textDecorationLine: 'underline', color: '#265B26'}}>
                         {CONSTANT_TEXT.SIGN_IN_HERE}
                       </Text>
                     </Text>
@@ -290,9 +316,9 @@ export default function Login({navigation, route}) {
                 </View>
               )}
             </Formik>
-          </ImageBackground>
-        </View>
-      </ScrollView>
-    </KeyboardAvoidingView>
+          </View>
+        </ScrollView>
+      </KeyboardAvoidingView>
+    </MainContainer>
   );
 }

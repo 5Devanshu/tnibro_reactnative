@@ -35,10 +35,10 @@ const BannerCarousel: React.FC<MyComponentProps> = props => {
   };
 
   return (
-    <View style={{flex: 1}}>
+    <View style={{flex: 1, marginTop: scaleHeight(29)}}>
       <Carousel
         width={width}
-        height={190}
+        height={170}
         data={bannerData}
         autoPlay={true}
         pagingEnabled={pagingEnabled}
@@ -62,8 +62,9 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     overflow: 'hidden',
-    marginHorizontal: scaleWidth(10),
+    marginHorizontal: scaleWidth(29),
     backgroundColor: COLORS.gray,
+    borderRadius: 12,
   },
   img: {
     width: '100%',

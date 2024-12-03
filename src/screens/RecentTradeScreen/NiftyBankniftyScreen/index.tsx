@@ -1,17 +1,17 @@
 import React, {useState, useEffect} from 'react';
-import {View, Text, TouchableOpacity} from 'react-native';
-import {FlatList, ScrollView} from 'react-native-gesture-handler';
+import {View, Text, TouchableOpacity, Image, FlatList} from 'react-native';
 import MainContainer from '../../../Components/MainContainer';
-import BackWithCenterIcons from '../../../Components/BackButton/BackWithCenterIcons';
 import styles from './styles';
 import {useDispatch, useSelector} from 'react-redux';
 import {getIndicesTrade} from '../../../apis/Onboarding/TradeApi/TradeSlice';
 import {useIsFocused} from '@react-navigation/native';
 import {Loader} from '../../../Components/Loader';
-import {ROUTE_NAME} from '../../../Constants/enums';
-import {navigation} from '../../../Navigation/NavigationService';
+import {COLORS, ROUTE_NAME, scaleHeight} from '../../../Constants/enums';
+import {goBack, navigation} from '../../../Navigation/NavigationService';
 import UserGuideModal from '../../../Components/Modal/UserGuideModal';
 import {getTinymce} from '../../../apis/Onboarding/TinymceApi/TinymceSlice';
+import TitleWithBackBtnHeader from '../../../Components/BackButton/TitleWithBackBtnHeader';
+import IMAGES from '../../../Constants/enums/ImagesEnum';
 
 interface Trace {
   id: number;
@@ -83,10 +83,16 @@ const NiftyBankniftyScreen: React.FC = () => {
 
   const Header = () => {
     return (
-      <View style={styles.headerContainer}>
-        <Text style={styles.title} allowFontScaling={false}>
-        NIfty / Bank Nifty / Fin Nifty
-        </Text>
+      <View style={{backgroundColor: COLORS.PrimaryWhite, paddingBottom: 20, marginTop: 10}}>
+        <Image
+          resizeMode="contain"
+          source={IMAGES.HOME_SCREEN_ICON.MARKER_BANNER}
+          style={{
+            height: scaleHeight(75),
+            width: '85%',
+            alignSelf: 'center',
+          }}
+        />
       </View>
     );
   };
@@ -104,9 +110,6 @@ const NiftyBankniftyScreen: React.FC = () => {
           <Text style={styles.SymbolName} allowFontScaling={false}>
             {item?.item?.symbol}
           </Text>
-          {/* <Text style={styles.cmp} allowFontScaling={false}>
-            {item?.item?.CMP}
-          </Text> */}
         </View>
         <View style={styles.intraView}>
           <TouchableOpacity
@@ -115,7 +118,7 @@ const NiftyBankniftyScreen: React.FC = () => {
               handleIntraday(item?.item);
             }}>
             <Text style={styles.TextIntraday} allowFontScaling={false}>
-              15 Mins Candle{'\n'}Carry Forward
+              15 Mins Candle Carry Forward
             </Text>
             <Text style={styles.timeframeText} allowFontScaling={false}>
               15-min
@@ -127,7 +130,7 @@ const NiftyBankniftyScreen: React.FC = () => {
               handleSwing(item?.item);
             }}>
             <Text style={styles.TextIntraday} allowFontScaling={false}>
-              Day Candle{'\n'}carry Forward
+              Day Candle carry Forward
             </Text>
             <Text style={styles.timeframeText} allowFontScaling={false}>
               Daily
@@ -138,21 +141,22 @@ const NiftyBankniftyScreen: React.FC = () => {
     );
   };
   return (
-    <MainContainer>
-      <BackWithCenterIcons />
+    <MainContainer bgColor={COLORS.PrimaryBackGround}>
+      <TitleWithBackBtnHeader
+        centerTitle="NIfty / Bank Nifty / Fin Nifty"
+        onPressBackArrow={() => goBack()}
+      />
       {isloading ? (
         <Loader />
       ) : (
-        <View style={styles.flexarea}>
-          <View style={styles.container}>
-            <FlatList
-              ListHeaderComponent={<Header />}
-              data={indicesTradeData}
-              showsVerticalScrollIndicator={false}
-              renderItem={({item, index}) => <RenderItem item={item} />}
-              keyExtractor={(item, index) => index.toString()}
-            />
-          </View>
+        <View style={styles.container}>
+          <FlatList
+            ListHeaderComponent={<Header />}
+            data={indicesTradeData}
+            showsVerticalScrollIndicator={false}
+            renderItem={({item, index}) => <RenderItem item={item} />}
+            keyExtractor={(item, index) => index.toString()}
+          />
         </View>
       )}
       <UserGuideModal

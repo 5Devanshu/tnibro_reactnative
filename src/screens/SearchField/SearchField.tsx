@@ -8,8 +8,6 @@ import {
   FlatList,
   ActivityIndicator,
   StatusBar,
-  SafeAreaView,
-  TouchableHighlight,
 } from 'react-native';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import {normalizeFont} from '../../Constants/enums/Dimensions';
@@ -20,6 +18,9 @@ import moment from 'moment';
 import styles from './style';
 import StockSearchListTile from '../../Components/Tiles/StockSearchListTile';
 import {navigation, goBack} from '../../Navigation/NavigationService';
+import MainContainer from '../../Components/MainContainer';
+import {COLORS} from '../../Constants/enums';
+import BackWithCenterIcons from '../../Components/BackButton/BackWithCenterIcons';
 
 interface SearchScreenProps {
   // navigation: any;
@@ -62,26 +63,20 @@ const SearchScreen: React.FC<SearchScreenProps> = () => {
     textInputRef.current.focus();
   };
   return (
-    <SafeAreaView style={styles.safeAreaContainer}>
+    <MainContainer bgColor={COLORS.PrimaryBackGround}>
+      <StatusBar backgroundColor="white" barStyle="dark-content" />
+      <BackWithCenterIcons />
       <View style={styles.mainView}>
-        <StatusBar backgroundColor="white" barStyle="dark-content" />
-        <TouchableOpacity //backbutton
-          onPress={() => goBack()}
-          hitSlop={styles.hitSlop}
-          style={styles.backButtonContainer}>
-          <Image source={IMAGES.Back_Icon} style={styles.backButton} />
-        </TouchableOpacity>
         <View style={styles.searchBox}>
           <Image alt="" resizeMode="contain" style={styles.searchIcon} source={IMAGES.SearchIcon} />
           <TextInput
             ref={textInputRef}
             allowFontScaling={false}
             style={[styles.input, {fontSize: searchText ? normalizeFont(16) : normalizeFont(12)}]}
-            // onChangeText={text => dispatch(setSearchText(text.toUpperCase()))}
             onChangeText={text => setSearchQuery(text)}
             value={searchText}
             placeholder={CONSTANT_TEXT.SEARCH_ANY_STOCKS}
-            placeholderTextColor="gray"
+            placeholderTextColor={COLORS.SecondaryBlack}
             keyboardType="default"
             autoCorrect={false}
           />
@@ -102,6 +97,7 @@ const SearchScreen: React.FC<SearchScreenProps> = () => {
           ) : searchResults?.response && searchResults?.response.length > 0 ? (
             <FlatList
               style={styles.FlatlistStyle}
+              showsVerticalScrollIndicator={false}
               data={searchResults?.response}
               keyExtractor={item => item?.id}
               renderItem={({item}) => (
@@ -121,7 +117,7 @@ const SearchScreen: React.FC<SearchScreenProps> = () => {
           )}
         </View>
       </View>
-    </SafeAreaView>
+    </MainContainer>
   );
 };
 

@@ -1,12 +1,9 @@
 import {StyleSheet} from 'react-native';
 import {normalizeFont, scaleHeight, scaleWidth} from '../../Constants/enums/Dimensions';
 import {Platform} from 'react-native';
+import {COLORS} from '../../Constants/enums';
 
 const styles = StyleSheet.create({
-  safeAreaContainer: {
-    flex: 1,
-    backgroundColor: '#E5FFED',
-  },
   container: {
     backgroundColor: '#FFFFFF',
     marginTop: 16,
@@ -14,8 +11,9 @@ const styles = StyleSheet.create({
     height: '85%',
   },
   mainView: {
-    marginHorizontal: 37,
+    marginHorizontal: scaleWidth(20),
     flex: 1,
+    // backgroundColor: 'red',
   },
   symbolName: {
     color: '#333333',
@@ -59,13 +57,10 @@ const styles = StyleSheet.create({
   searchBox: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FFFFFF',
-    borderRadius: 8,
+    backgroundColor: COLORS.PrimaryWhite,
+    borderRadius: scaleWidth(25),
     paddingHorizontal: scaleWidth(8),
-    marginTop: Platform.OS === 'ios' ? 22 : 26,
     paddingVertical: Platform.OS === 'ios' ? scaleHeight(12) : scaleHeight(0),
-    borderWidth: 1,
-    borderColor: '#E5E6ED',
   },
   touchableView: {
     marginVertical: 2,

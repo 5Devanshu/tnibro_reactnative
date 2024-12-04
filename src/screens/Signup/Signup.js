@@ -281,6 +281,9 @@ export default function Login({navigation, route}) {
                           </Text>
                         </Text>
                       </View>
+                      <Text style={styles.textDesc} allowFontScaling={false}>
+                        Register with your WhatsApp number to get more details and stay informed.
+                      </Text>
                       {isSignupError || errorMessage ? (
                         <Text allowFontScaling={false} style={styles.danger}>
                           {isSignupError || errorMessage}

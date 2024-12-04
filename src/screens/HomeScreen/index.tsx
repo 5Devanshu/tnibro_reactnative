@@ -211,7 +211,7 @@ const HomeScreen: React.FC = () => {
           {topGainers?.[0] && (
             <GainerListCard ishowGainer={'gain'} topperData={topGainers} topLooser={topLooser} />
           )}
-          {/* {topLooser?.[0] && <GainerListCard ishowGainer={'loss'} topperData={topLooser} />} */}
+          {topLooser?.[0] && <GainerListCard ishowGainer={'loss'} topperData={topLooser} />}
           {newsData?.[0] && <NewsListCard newsData={newsData} />}
           {videoData?.[0] && <VideoPlayerHomeCpmp VideoData={videoData} />}
           {!isLoading && (

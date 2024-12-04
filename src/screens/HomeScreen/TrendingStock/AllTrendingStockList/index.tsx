@@ -11,7 +11,13 @@ import {
 } from 'react-native';
 import {useIsFocused} from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import {COLORS, CONSTANT_TEXT, normalizeFont, styleBase} from '../../../../Constants/enums';
+import {
+  COLORS,
+  CONSTANT_TEXT,
+  normalizeFont,
+  scaleWidth,
+  styleBase,
+} from '../../../../Constants/enums';
 import {Loader} from '../../../../Components/Loader';
 import MainContainer from '../../../../Components/MainContainer';
 import LocationBar from '../../../../Components/BackButton/LocationBar';
@@ -21,6 +27,9 @@ import GainerLooserTile from '../../../../Components/Tiles/GainerLooserTile';
 import IMAGES from '../../../../Constants/enums/ImagesEnum';
 import styles from './styles';
 import TrendingStockTile from '../../../../Components/Tiles/TrendingStockTile';
+import HeaderBar from '../../../../Components/BackButton/HeaderBar';
+import TitleWithBackBtnHeader from '../../../../Components/BackButton/TitleWithBackBtnHeader';
+import {goBack} from '../../../../Navigation/NavigationService';
 
 interface MyComponentProps {
   route?: any;
@@ -84,41 +93,53 @@ const AllTrendingStockList: React.FC<MyComponentProps> = ({route}) => {
       </Text>
     );
   };
+  const onPressBack = () => {
+    goBack();
+  };
   return (
-    <MainContainer bgColor={COLORS.PrimaryWhite}>
+    <MainContainer bgColor={COLORS.PrimaryBackGround}>
       <View style={styles.Container}>
-        <LocationBar showBackIcon />
-        <View style={styles.searchBox}>
-          <Image
-            alt=""
-            resizeMode="contain"
-            style={styles.searchIcon}
-            source={IMAGES.BOTTOM_TAB_ICON.HomeSearch}
-          />
-          <TextInput
-            allowFontScaling={false}
-            style={[
-              styles.searchInput,
-              {fontSize: searchQuery ? normalizeFont(12) : normalizeFont(12)},
-            ]}
-            onChangeText={text => setSearchQuery(text)}
-            value={searchQuery}
-            placeholder={CONSTANT_TEXT.SEARCH_ANY_STOCKS}
-            placeholderTextColor="gray"
-            keyboardType="default"
-          />
-        </View>
+        {/* <LocationBar showBackIcon /> */}
+        <TitleWithBackBtnHeader centerTitle="Top Trending Stocks" onPressBackArrow={onPressBack} />
       </View>
       {isLoad ? (
         <Loader />
       ) : (
-        <View style={[styleBase.flex1, {backgroundColor: COLORS.PrimaryWhite}]}>
+        <View
+          style={[
+            styleBase.flex1,
+            {
+              backgroundColor: COLORS.PrimaryWhite,
+              borderTopRightRadius: scaleWidth(30),
+              borderTopLeftRadius: scaleWidth(30),
+            },
+          ]}>
+          <View style={styles.searchBox}>
+            <Image
+              alt=""
+              resizeMode="contain"
+              style={styles.searchIcon}
+              source={IMAGES.BOTTOM_TAB_ICON.HomeSearch}
+            />
+            <TextInput
+              allowFontScaling={false}
+              style={[
+                styles.searchInput,
+                {fontSize: searchQuery ? normalizeFont(12) : normalizeFont(12)},
+              ]}
+              onChangeText={text => setSearchQuery(text)}
+              value={searchQuery}
+              placeholder={'Search any stocks'}
+              placeholderTextColor="#4A4A4A"
+              keyboardType="default"
+            />
+          </View>
           <FlatList
             showsVerticalScrollIndicator={false}
             data={marketData}
             renderItem={({item, index}) => <TrendingStockTile item={item} index={index} />}
             keyExtractor={(item, index) => index.toString()}
-            ListHeaderComponent={ListHeader}
+            // ListHeaderComponent={ListHeader}
             contentContainerStyle={styles.cardContainer}
             refreshControl={
               <RefreshControl

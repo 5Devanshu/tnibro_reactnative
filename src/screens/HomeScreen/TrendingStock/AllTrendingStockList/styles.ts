@@ -1,5 +1,11 @@
 import {Platform, StyleSheet} from 'react-native';
-import {COLORS, FixedValue, normalizeFont, scaleHeight, scaleWidth} from '../../../../Constants/enums';
+import {
+  COLORS,
+  FixedValue,
+  normalizeFont,
+  scaleHeight,
+  scaleWidth,
+} from '../../../../Constants/enums';
 import FONTS from '../../../../Constants/enums/Fonts';
 
 const styles = StyleSheet.create({
@@ -7,26 +13,26 @@ const styles = StyleSheet.create({
     marginTop: Platform.OS === 'android' ? scaleHeight(10) : 0,
   },
   header: {
-    marginTop: scaleHeight(2),
-    marginBottom: scaleHeight(20),
-    marginLeft: scaleWidth(25),
-    color: '#2C362C',
-    fontSize: normalizeFont(17),
-    fontFamily: FONTS.RobotoBold,
+    // marginTop: scaleHeight(2),
+    // marginBottom: scaleHeight(20),
+    // marginLeft: scaleWidth(25),
+    // color: '#2C362C',
+    // fontSize: normalizeFont(17),
+    // fontFamily: FONTS.RobotoBold,
   },
 
   searchBox: {
-    backgroundColor: '#fff',
+    backgroundColor: '#F4F5F7',
     flexDirection: 'row',
     alignItems: 'center',
     marginHorizontal: scaleWidth(25),
     paddingHorizontal: scaleWidth(8),
-    marginTop: scaleHeight(20),
-    marginBottom: scaleHeight(20),
+    marginTop: scaleHeight(28),
+    marginBottom: scaleHeight(19),
     padding: Platform.OS === 'ios' ? scaleHeight(12) : scaleHeight(0),
     borderWidth: scaleWidth(1),
     borderColor: '#D6D6D6',
-    borderRadius: scaleWidth(30),
+    borderRadius: scaleWidth(13),
     ...Platform.select({
       ios: {},
       android: {
@@ -35,10 +41,11 @@ const styles = StyleSheet.create({
     }),
   },
   searchIcon: {
-    height: scaleHeight(15),
+    height: scaleWidth(15),
     width: scaleWidth(15),
     marginRight: scaleWidth(10),
     tintColor: '#878787',
+    // backgroundColor:'#fff'
   },
   searchInput: {
     flex: 1,
@@ -48,7 +55,7 @@ const styles = StyleSheet.create({
   },
   cardContainer: {
     // marginTop: scaleHeight(FixedValue.CONSTANT_VALUE_35),
-    paddingBottom:scaleHeight(FixedValue.CONSTANT_VALUE_70),
+    paddingBottom: scaleHeight(FixedValue.CONSTANT_VALUE_70),
   },
 });
 

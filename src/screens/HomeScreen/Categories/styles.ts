@@ -1,16 +1,20 @@
 import {StyleSheet} from 'react-native';
-import {normalizeFont, scaleHeight, scaleWidth} from '../../../Constants/enums';
+import {COLORS, normalizeFont, scaleHeight, scaleWidth} from '../../../Constants/enums';
 import FONTS from '../../../Constants/enums/Fonts';
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: '#F3FFF6',
-    paddingVertical: scaleWidth(25),
+    backgroundColor: COLORS.PrimaryWhite,
+    paddingVertical: scaleWidth(17),
+    paddingHorizontal: scaleWidth(12),
+    marginHorizontal: scaleWidth(20),
+    borderBottomLeftRadius: scaleWidth(17),
+    borderBottomRightRadius: scaleWidth(17),
+    marginTop: scaleHeight(24),
   },
   headerText: {
     color: '#2C362C',
     fontSize: normalizeFont(16),
-    // fontWeight: '600',
     marginHorizontal: scaleWidth(25),
     marginBottom: scaleHeight(15),
     fontFamily: FONTS.RobotoBold,
@@ -18,23 +22,24 @@ const styles = StyleSheet.create({
   rows: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginHorizontal: scaleWidth(25),
     justifyContent: 'space-between',
   },
   row2: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginHorizontal: scaleWidth(25),
     justifyContent: 'space-between',
-    marginTop: scaleHeight(15),
+    paddingTop: scaleHeight(15),
+  },
+  detailContainer: {
+    overflow: 'hidden', // Ensures content doesn't spill over during animation
   },
   categoryContainer: {
     justifyContent: 'center',
     alignItems: 'center',
   },
   image: {
-    height: scaleWidth(60),
-    width: scaleWidth(60),
+    height: scaleWidth(43),
+    width: scaleWidth(43),
   },
   categoryText: {
     textAlign: 'center',

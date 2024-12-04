@@ -116,13 +116,14 @@ const styles = StyleSheet.create({
     marginTop: scaleHeight(40),
   },
   descText: {
-    color: '#4A4A4A',
+    color: COLORS.BorderColor,
     textAlign: 'center',
     fontFamily: FONTS.RobotoRegular,
     fontSize: normalizeFont(16),
     lineHeight: scaleHeight(24),
     marginTop: scaleHeight(27),
     marginBottom: scaleHeight(37),
+    paddingHorizontal: 20,
   },
   rightTextWrapper: {
     marginRight: scaleWidth(20),
@@ -133,6 +134,8 @@ const styles = StyleSheet.create({
   },
   rightText: {
     fontSize: normalizeFont(16),
+    color: COLORS.PrimaryBlack,
+    fontFamily: FONTS.RobotoMedium,
   },
   leftTextWrapper: {
     marginLeft: scaleWidth(20),
@@ -144,6 +147,8 @@ const styles = StyleSheet.create({
   leftText: {
     fontSize: normalizeFont(16),
     lineHeight: scaleHeight(24),
+    color: COLORS.PrimaryBlack,
+    fontFamily: FONTS.RobotoMedium,
   },
   doneButtonText: {
     color: COLORS.PrimaryWhite,
@@ -155,7 +160,7 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#228B22',
     borderRadius: scaleWidth(26),
-    bottom: scaleHeight(72),
+    bottom: scaleHeight(55),
     paddingVertical: scaleHeight(15),
     marginHorizontal: scaleWidth(65),
   },

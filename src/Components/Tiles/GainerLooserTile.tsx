@@ -1,15 +1,20 @@
 import React from 'react';
 import {Image, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
-import {normalizeFont, scaleHeight, scaleWidth, styleBase} from '../../Constants/enums';
+import {COLORS, normalizeFont, scaleHeight, scaleWidth, styleBase} from '../../Constants/enums';
 import FONTS from '../../Constants/enums/Fonts';
 import {navigation} from '../..//Navigation/NavigationService';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 
 const GainerLooserTile: React.FC = (props: any) => {
-  const {item, ishowGainer} = props;
-
+  const {item, ishowGainer, index} = props;
   return (
-    <View style={styles.viewContainer}>
+    <View
+      style={[
+        styles.viewContainer,
+        {
+          backgroundColor: index % 2 === 0 ? '#fff' : COLORS.PrimaryBackGround,
+        },
+      ]}>
       <TouchableOpacity
         onPress={() => {
           navigation('SearchDetailScreen', {
@@ -19,22 +24,24 @@ const GainerLooserTile: React.FC = (props: any) => {
         }}
         activeOpacity={1}>
         <View style={[styleBase.inRow, styleBase.spaceBetween]}>
-          <View style={styleBase.inRow}>
+          <View style={{flexDirection: 'row'}}>
             <Text style={styles.Symbolname} allowFontScaling={false}>
               {item.symbol}
             </Text>
             {item?.isStar === true && <Image source={IMAGES.STAR_ICON} style={styles.starStyle} />}
           </View>
-          <Text style={styles.currentPrice} allowFontScaling={false}>
-            ₹{item.close}
-          </Text>
+          <View style={{flexDirection: 'row', alignItems: 'center'}}>
+            <Text style={styles.currentPrice} allowFontScaling={false}>
+              ₹{item.close}
+            </Text>
+          </View>
         </View>
         <View style={[styleBase.inRow, styleBase.spaceBetween]}>
           <Text style={styles.companyname} allowFontScaling={false}>
             {item?.company_name}
           </Text>
           <Text
-            style={[styles.valuePct, {color: ishowGainer === 'gain' ? '#339502' : '#FD3730'}]}
+            style={[styles.valuePct, {color: ishowGainer === 'gain' ? '#228B22' : '#FD3730'}]}
             allowFontScaling={false}>
             {item.valueChange}
             {' '}
@@ -51,7 +58,7 @@ const GainerLooserTile: React.FC = (props: any) => {
 const styles = StyleSheet.create({
   viewContainer: {
     borderWidth: 1,
-    marginBottom: 22,
+    // marginBottom: 22,
     borderColor: '#D6D6D6',
     paddingHorizontal: scaleWidth(25),
     paddingVertical: scaleHeight(13),
@@ -74,6 +81,7 @@ const styles = StyleSheet.create({
   valuePct: {
     fontSize: normalizeFont(12),
     fontFamily: FONTS.RobotoRegular,
+    alignSelf: 'flex-end',
   },
   companyname: {
     fontSize: normalizeFont(10),

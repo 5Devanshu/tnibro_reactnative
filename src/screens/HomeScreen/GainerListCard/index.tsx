@@ -1,6 +1,6 @@
 import React, {memo} from 'react';
 import {View, Text, Image, ScrollView, TouchableOpacity} from 'react-native';
-import {COLORS, CONSTANT_TEXT, ROUTE_NAME, styleBase} from '../../../Constants/enums';
+import {COLORS, CONSTANT_TEXT, ROUTE_NAME, scaleWidth, styleBase} from '../../../Constants/enums';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
 import styles from './styles';
 import {navigation} from '../../..//Navigation/NavigationService';
@@ -12,6 +12,7 @@ interface IndexData {
 interface MyComponentProps {
   ishowGainer?: string;
   topperData: any;
+  topLooser?: any;
 }
 const GainerListCard: React.FC<MyComponentProps> = props => {
   const {ishowGainer = false, topperData} = props;
@@ -32,7 +33,6 @@ const GainerListCard: React.FC<MyComponentProps> = props => {
           }}
           activeOpacity={1}>
           <View style={styles.inrow}>
-            {/* <View style={styles.imageContainer}></View> */}
             <View style={styleBase.inRow}>
               <Text style={styles.headerTxt} allowFontScaling={false}>
                 {item?.symbol}
@@ -71,9 +71,15 @@ const GainerListCard: React.FC<MyComponentProps> = props => {
   return (
     <View style={styles.container}>
       <View style={styles.inrows}>
-        <Text style={styles.headerText} allowFontScaling={false}>
-          {ishowGainer === 'gain' ? 'Gainers' : 'Losers'}
-        </Text>
+        <View style={styleBase.inRow}>
+          <Image
+            source={IMAGES.HOME_SCREEN_ICON.TOP_GAINER_LOSER_ICON}
+            style={{height: scaleWidth(25), width: scaleWidth(25)}}
+          />
+          <Text style={styles.headerText} allowFontScaling={false}>
+            {ishowGainer === 'gain' ? 'Gainers' : 'Losers'}
+          </Text>
+        </View>
         <TouchableOpacity onPress={handlePress}>
           <Text style={styles.txtSeeall} allowFontScaling={false}>
             {CONSTANT_TEXT.SEE_ALL}

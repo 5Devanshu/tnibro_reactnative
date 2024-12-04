@@ -1,10 +1,19 @@
 import {Platform, StyleSheet} from 'react-native';
-import {COLORS, normalizeFont, scaleHeight, scaleWidth} from '../../../../Constants/enums';
+import {
+  COLORS,
+  dynamicSize,
+  normalizeFont,
+  scaleHeight,
+  scaleWidth,
+} from '../../../../Constants/enums';
 import FONTS from '../../../../Constants/enums/Fonts';
 
 const styles = StyleSheet.create({
   Container: {
     marginTop: Platform.OS === 'android' ? scaleHeight(10) : 0,
+    flexDirection: 'row',
+    marginBottom: scaleHeight(20),
+    marginHorizontal: scaleWidth(20),
   },
   header: {
     marginTop: scaleHeight(2),
@@ -14,19 +23,41 @@ const styles = StyleSheet.create({
     fontSize: normalizeFont(17),
     fontFamily: FONTS.RobotoBold,
   },
+  ActiveGainerTab: {
+    paddingVertical: 5,
+    paddingHorizontal: 15,
+    backgroundColor: '#228B22',
+    borderRadius: 15,
+    color: 'white',
+    overflow: 'hidden',
+    textAlign: 'center',
+    fontSize: normalizeFont(15.624),
+    fontFamily: FONTS.RobotoRegular,
+  },
+  inActiveTab: {
+    fontSize: 15.624,
+    fontFamily: FONTS.RobotoRegular,
+    color: COLORS.Black,
+    fontWeight: '400',
+    textAlign: 'center',
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingVertical: 5,
+    paddingHorizontal: 15,
+  },
 
   searchBox: {
+    flex: 1,
     backgroundColor: '#fff',
     flexDirection: 'row',
     alignItems: 'center',
-    marginHorizontal: scaleWidth(25),
     paddingHorizontal: scaleWidth(8),
-    marginTop: scaleHeight(20),
-    marginBottom: scaleHeight(20),
+    // marginTop: scaleHeight(28),
+
     padding: Platform.OS === 'ios' ? scaleHeight(12) : scaleHeight(0),
     borderWidth: 1,
     borderColor: '#D6D6D6',
-    borderRadius: 30,
+    borderRadius: scaleWidth(14),
     ...Platform.select({
       ios: {},
       android: {
@@ -45,6 +76,27 @@ const styles = StyleSheet.create({
     fontSize: normalizeFont(12),
     color: '#878787',
     fontWeight: '400',
+  },
+  inRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  iconView: {
+    justifyContent: 'space-between',
+    marginLeft: scaleWidth(10),
+  },
+  YoutubeIcon: {
+    width: scaleWidth(36),
+    height: scaleWidth(36),
+    marginRight: dynamicSize(6),
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  notificationIcon: {
+    width: scaleWidth(36),
+    height: scaleWidth(36),
+    alignItems: 'center',
+    justifyContent: 'center',
   },
 });
 

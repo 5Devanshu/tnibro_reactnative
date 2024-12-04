@@ -1,7 +1,7 @@
 import React, {useEffect, useState} from 'react';
 import {View, StyleSheet, ActivityIndicator} from 'react-native';
 import moment from 'moment';
-import {scaleHeight, scaleWidth} from '../../../Constants/enums';
+import {COLORS, scaleHeight, scaleWidth} from '../../../Constants/enums';
 import {useIsFocused} from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import MainContainer from '../../../Components/MainContainer';
@@ -57,7 +57,7 @@ const SectorStocksScreen: React.FC = ({route}) => {
     setAscendingOrder(!ascendingOrder); // Toggle the order for the next click
   };
   return (
-    <MainContainer bgColor="#fff">
+    <MainContainer bgColor={COLORS.PrimaryBackGround}>
       <View style={styles.mainContainer}>
         {isLoading ? (
           <View style={styles.ActivityIndicator}>

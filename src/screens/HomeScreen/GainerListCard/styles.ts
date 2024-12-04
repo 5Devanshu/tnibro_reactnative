@@ -4,30 +4,35 @@ import FONTS from '../../../Constants/enums/Fonts';
 
 const styles = StyleSheet.create({
   container: {
-    marginTop: scaleHeight(15),
+    // marginTop: scaleHeight(15),
+    backgroundColor: COLORS.PrimaryWhite,
   },
   inrows: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginHorizontal: scaleWidth(25),
+    paddingHorizontal: scaleWidth(20),
+    backgroundColor: '#fff',
+    paddingVertical: scaleHeight(24),
   },
   headerText: {
-    color: '#1D1D21',
-    fontSize: normalizeFont(16),
-    // fontWeight: '600',
+    color: '#010F07',
+    fontSize: normalizeFont(20),
+    fontWeight: '600',
     fontFamily: FONTS.RobotoBold,
+    marginLeft: scaleWidth(5),
   },
   txtSeeall: {
-    color: '#C2C2C2',
-    fontSize: normalizeFont(13),
+    color: '#22A45D',
+    fontSize: normalizeFont(14),
     fontWeight: '600',
+    fontFamily: FONTS.RobotoRegular,
   },
   docsScrollView: {
     marginLeft: scaleWidth(10),
   },
   scrollView: {
-    paddingTop: scaleHeight(18),
+    // paddingTop: scaleHeight(18),
     // backgroundColor: COLORS.PrimaryWhite,
   },
   cardContainer: {
@@ -35,17 +40,9 @@ const styles = StyleSheet.create({
     marginHorizontal: scaleWidth(8),
     paddingVertical: scaleHeight(12),
     paddingHorizontal: scaleWidth(12),
-    borderWidth: 1,
-    borderColor: '#C6C6C6',
+    borderWidth: 0.3,
+    borderColor: COLORS.BorderColor,
     borderRadius: scaleWidth(16),
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.23,
-    shadowRadius: 2.62,
-    elevation: 4,
   },
   inrow: {
     flexDirection: 'row',
@@ -63,7 +60,7 @@ const styles = StyleSheet.create({
     fontSize: normalizeFont(14),
     fontWeight: '600',
   },
-  starStyle:{
+  starStyle: {
     height: scaleHeight(18),
     width: scaleWidth(18),
     marginLeft: scaleWidth(5),

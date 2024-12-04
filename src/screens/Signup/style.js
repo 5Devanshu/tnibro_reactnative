@@ -67,7 +67,7 @@ const styles = StyleSheet.create({
     marginBottom: scaleHeight(18),
   },
   subtitle: {
-    color: '#4A4A4A',
+    color: COLORS.BorderColor,
     fontSize: normalizeFont(14),
     fontFamily: FONTS.RobotoRegular,
     marginBottom: scaleHeight(22),
@@ -121,13 +121,13 @@ const styles = StyleSheet.create({
     borderBottomColor: '#4BD874',
     backgroundColor: '#F4F5F7',
     paddingHorizontal: scaleWidth(16),
-    color: '#4A4A4A',
+    color: COLORS.BorderColor,
   },
   inputtxt: {
     fontFamily: FONTS.RobotoRegular,
     fontSize: normalizeFont(14),
     marginLeft: scaleWidth(10),
-    color: '#4A4A4A',
+    color: COLORS.BorderColor,
   },
   formAction: {
     marginTop: 10,
@@ -135,7 +135,7 @@ const styles = StyleSheet.create({
   formFooter: {
     fontSize: normalizeFont(16),
     fontWeight: '500',
-    color: '#4A4A4A',
+    color: COLORS.BorderColor,
     textAlign: 'center',
     letterSpacing: 0.15,
     fontFamily: FONTS.RobotoRegular,
@@ -143,12 +143,12 @@ const styles = StyleSheet.create({
   separator: {
     width: '30%', // Width of the separator (80% of the screen width)
     height: 1, // Thickness of the separator
-    borderColor: '#4A4A4A',
+    borderColor: COLORS.BorderColor,
     borderWidth: 0.5,
   },
   referralText: {
     fontSize: normalizeFont(12),
-    color: '#4A4A4A',
+    color: COLORS.BorderColor,
     fontFamily: FONTS.RobotoRegular,
   },
   //   inputLabel: {
@@ -212,7 +212,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   tncTxtWrapper: {
-    color: '#4A4A4A',
+    color: COLORS.BorderColor,
     marginLeft: 10,
     fontSize: normalizeFont(14),
     fontFamily: FONTS.RobotoRegular,
@@ -221,6 +221,13 @@ const styles = StyleSheet.create({
   tncLink: {
     color: 'blue',
     textDecorationLine: 'underline',
+  },
+  textDesc: {
+    color: COLORS.BorderColor,
+    fontSize: normalizeFont(14),
+    fontFamily: FONTS.RobotoRegular,
+    marginVertical: scaleHeight(10),
+    textAlign: 'center',
   },
   image1: {
     width: '100%',

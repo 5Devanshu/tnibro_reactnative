@@ -20,36 +20,54 @@ const TrendingStockTile: React.FC<IndexData> = props => {
           });
         }}
         activeOpacity={1}>
-        <View style={{}}>
-          <View style={[styleBase.inrowspaceBetween, {paddingLeft: scaleWidth(18)}]}>
-            <View style={styleBase.inRow}>
-              <Text style={styles.stockname} allowFontScaling={false}>
-                {item?.symbol}
-              </Text>
-              {item?.isStar === true && (
-                <Image source={IMAGES.STAR_ICON} style={styles.starStyle} />
-              )}
-            </View>
+        <View
+          style={{
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+          }}>
+          {/* left side */}
+          <View style={styleBase.inRow}>
             <Image
               source={
                 item?.recommendation === 'Buy'
                   ? IMAGES.HOME_SCREEN_ICON.GREEN_FLAG
                   : IMAGES.HOME_SCREEN_ICON.RED_FLAG
               }
-              style={{height: scaleHeight(24.69), width: scaleWidth(54)}}
+              style={{
+                height: scaleWidth(33),
+                width: scaleWidth(33),
+              }}
             />
+            <View>
+              <View style={styleBase.inRow}>
+                <Text style={styles.stockname} allowFontScaling={false}>
+                  {item?.symbol}
+                </Text>
+                {item?.isStar === true && (
+                  <Image source={IMAGES.STAR_ICON} style={styles.starStyle} />
+                )}
+              </View>
+              <Text
+                style={[
+                  styles.stocksignal,
+                  {color: item?.recommendation === 'Buy' ? '#228B22' : '#FF4D4F'},
+                ]}>
+                {item?.recommendation === 'Buy' ? 'GREEN SIGNAL' : 'RED ALERT'}
+              </Text>
+            </View>
           </View>
-          <View style={{paddingHorizontal: scaleWidth(18)}}>
+          {/* right side */}
+          <View>
             <Text
               style={[
                 styles.closePrice,
                 {color: item?.pChange >= 0 ? COLORS.PrimaryGreen : COLORS.Binance_red},
               ]}
               allowFontScaling={false}>
-              ₹{item?.close}
-              {' '}
+              ₹{item?.close}{' '}
               <Text
-                style={{fontSize: normalizeFont(10), fontFamily: FONTS.RobotoBlack}}
+                style={{fontSize: normalizeFont(12), fontFamily: FONTS.RobotoRegular}}
                 allowFontScaling={false}>
                 ({item?.pChange}%)
               </Text>
@@ -59,22 +77,27 @@ const TrendingStockTile: React.FC<IndexData> = props => {
             </Text>
           </View>
         </View>
-        <View style={styles.straightline} />
-        <View style={styles.volumecontainer}>
-          <Text style={styles.Txtvolume} allowFontScaling={false}>
-            Volume
-          </Text>
-          <Text style={styles.volumeValue} allowFontScaling={false}>
-            {item?.volumne}
-          </Text>
-        </View>
-        <View style={styles.weekcontainer}>
-          <Text style={styles.Txtvolume} allowFontScaling={false}>
-            52 Week High
-          </Text>
-          <Text style={styles.volumeValue} allowFontScaling={false}>
-            {item?.year_high}
-          </Text>
+        <View
+          style={{
+            marginTop: scaleHeight(15),
+            paddingHorizontal: 20,
+          }}>
+          <View style={styleBase.inrowspaceBetween}>
+            <Text style={styles.Txtvolume} allowFontScaling={false}>
+              VOLUME
+            </Text>
+            <Text style={styles.volumeValue} allowFontScaling={false}>
+              {item?.volumne}
+            </Text>
+          </View>
+          <View style={styleBase.inrowspaceBetween}>
+            <Text style={styles.Txtvolume} allowFontScaling={false}>
+              52W HIGH
+            </Text>
+            <Text style={styles.volumeValue} allowFontScaling={false}>
+              {item?.year_high}
+            </Text>
+          </View>
         </View>
       </TouchableOpacity>
     </View>
@@ -82,15 +105,16 @@ const TrendingStockTile: React.FC<IndexData> = props => {
 };
 const styles = StyleSheet.create({
   cardContainer: {
-    backgroundColor: COLORS.PrimaryWhite,
-    paddingVertical: scaleHeight(13),
-    borderWidth: 1,
-    borderColor: '#BEBEBE',
-    borderRadius: scaleWidth(6),
-    flex: 1,
-    justifyContent: 'center',
-    marginBottom: scaleHeight(24),
-    marginHorizontal: scaleWidth(42),
+    backgroundColor: COLORS.PrimaryBackGround,
+    paddingVertical: scaleHeight(20),
+    paddingHorizontal: scaleWidth(10),
+    borderWidth: 0.2,
+    borderColor: COLORS.BorderColor,
+    // flex: 1,
+    // justifyContent: 'center',
+    marginBottom: scaleHeight(20),
+    marginHorizontal: scaleWidth(20),
+    borderRadius: scaleWidth(12),
   },
   straightline: {
     borderWidth: 0.5,
@@ -115,9 +139,15 @@ const styles = StyleSheet.create({
     paddingVertical: scaleHeight(10),
   },
   stockname: {
-    color: '#2C362C',
-    fontSize: normalizeFont(14),
+    color: COLORS.PrimaryBlack,
+    fontSize: normalizeFont(18),
     fontFamily: FONTS.RobotoBold,
+    marginLeft: scaleWidth(8),
+  },
+  stocksignal: {
+    fontSize: normalizeFont(10),
+    fontFamily: FONTS.RobotoRegular,
+    marginLeft: scaleWidth(8),
   },
   starStyle: {
     height: scaleHeight(18),
@@ -125,25 +155,28 @@ const styles = StyleSheet.create({
     marginLeft: scaleWidth(5),
   },
   closePrice: {
-    // color: '#339502',
-    fontSize: normalizeFont(20),
-    fontFamily: FONTS.RobotoRegular,
-    marginVertical: scaleHeight(4),
+    fontSize: normalizeFont(18),
+    fontFamily: FONTS.RobotoMedium,
   },
   txtCMP: {
-    color: '#777',
-    fontSize: normalizeFont(9),
-    fontFamily: FONTS.RobotoMedium,
-  },
-  Txtvolume: {
-    color: '#2C362C',
+    color: COLORS.BorderColor,
     fontSize: normalizeFont(10),
     fontFamily: FONTS.RobotoRegular,
+    textAlign: 'right',
+  },
+  Txtvolume: {
+    color: COLORS.BorderColor,
+    fontSize: normalizeFont(12),
+    fontFamily: FONTS.RobotoRegular,
+    textAlign: 'right',
   },
   volumeValue: {
-    color: '#2C362C',
-    fontSize: normalizeFont(10),
+    color: COLORS.PrimaryBlack,
+    fontSize: normalizeFont(14),
     fontFamily: FONTS.RobotoMedium,
+    textAlign: 'right',
+    letterSpacing: 0.042,
+    marginTop: scaleHeight(2),
   },
 });
 export default React.memo(TrendingStockTile);

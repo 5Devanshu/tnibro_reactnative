@@ -9,14 +9,14 @@ import FlashMessage from 'react-native-flash-message';
 import IMAGES from './src/Constants/enums/ImagesEnum';
 import {Image, Platform, StatusBar} from 'react-native';
 import AppNavigator from './src/Navigation/AppNavigator';
-import {scaleWidth, styleBase} from './src/Constants/enums';
+import {COLORS, scaleWidth, styleBase} from './src/Constants/enums';
 import {GestureHandlerRootView} from 'react-native-gesture-handler';
 import NoInternetModal from './src/Components/Modal/NoInternetModal';
 import OneSignalConfig from './src/Services/PushNotification';
 import CodePush from 'react-native-code-push';
 
 // export default
-let codePushOptions = { checkFrequency: CodePush.CheckFrequency.ON_APP_START };
+let codePushOptions = {checkFrequency: CodePush.CheckFrequency.ON_APP_START};
 
 function App() {
   const [initialRouteName, setInitialRouteName] = React.useState<string | undefined>();
@@ -34,7 +34,11 @@ function App() {
   // />
   return (
     <GestureHandlerRootView style={styleBase.flex1}>
-      <StatusBar barStyle={Platform.OS === 'android' ? 'light-content' : 'dark-content'} />
+      <StatusBar
+        barStyle={Platform.OS === 'android' ? 'dark-content' : 'dark-content'}
+        backgroundColor={COLORS.PrimaryBackGround}
+        translucent={false}
+      />
       <ReduxProvider store={store}>
         <AppNavigator />
         <FlashMessage position="top" renderFlashMessageIcon={renderFlashMessageIcon} />

@@ -12,9 +12,14 @@ const styles = StyleSheet.create({
     paddingVertical: scaleHeight(20),
   },
   referalImage: {
-    height: scaleHeight(184),
-    width: scaleWidth(357),
+    height: scaleHeight(184.88),
+    width: scaleWidth(358),
     alignSelf: 'center',
+    marginTop: scaleHeight(10),
+  },
+  copyIconstyle: {
+    height: scaleHeight(20),
+    width: scaleWidth(20),
   },
   textShare: {
     color: COLORS.PrimaryBlack,
@@ -71,33 +76,24 @@ const styles = StyleSheet.create({
   socialmediaContainer: {
     flexDirection: 'row',
     marginTop: scaleHeight(16),
-    justifyContent: 'space-between',
-    marginHorizontal: scaleWidth(30),
+    alignSelf: 'center',
   },
 
   telegramContainer: {
-    // flexDirection: 'row',
-    // alignItems: 'center',
-    // backgroundColor: '#13A6DD',
-    // borderRadius: 48,
-    // paddingVertical: scaleHeight(6),
-    // paddingHorizontal: scaleWidth(6),
-    // height:34,
-    // width:23
+    marginHorizontal: scaleWidth(10),
   },
   socialmediaIcon: {
     height: scaleWidth(35),
     width: scaleWidth(35),
-    marginRight: scaleWidth(6),
   },
   Countcontainer: {
     backgroundColor: COLORS.PrimaryWhite,
     marginTop: scaleHeight(30),
-    borderWidth: 1,
-    borderColor: '#DBDBDB',
-    borderRadius: scaleWidth(12),
+    borderWidth: 0.5,
+    borderColor: COLORS.BorderColor,
+    borderRadius: scaleWidth(4),
     marginBottom: scaleHeight(50),
-    marginHorizontal: scaleWidth(30),
+    marginHorizontal: scaleWidth(20),
   },
   ReferCount: {
     marginTop: scaleHeight(29),
@@ -118,7 +114,6 @@ const styles = StyleSheet.create({
   referImage: {
     height: scaleHeight(160),
     width: scaleWidth(230),
-    top: 0,
     right: scaleWidth(50),
   },
 });

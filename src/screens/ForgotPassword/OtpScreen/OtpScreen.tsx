@@ -22,7 +22,6 @@ interface ForgotOTPProps {
 }
 
 const ForgotOtpScreen: React.FC<ForgotOTPProps> = ({navigation, route}) => {
-  
   let timeout = null;
   const {email} = route.params;
   const [errorMessage, setErrorMessage] = useState('');
@@ -70,11 +69,15 @@ const ForgotOtpScreen: React.FC<ForgotOTPProps> = ({navigation, route}) => {
         </View>
 
         <View style={styles.content}>
-          <Text allowFontScaling={false} style={styles.headline}>{CONSTANT_TEXT.VERIFY_YOUR_OTP}</Text>
+          <Text allowFontScaling={false} style={styles.headline}>
+            {CONSTANT_TEXT.VERIFY_YOUR_OTP}
+          </Text>
           <Text allowFontScaling={false} style={styles.title}>
             A 6 digit OTP code has been sent to {email} enter the code to continue.{' '}
           </Text>
-          <Text allowFontScaling={false} style={styles.label}>{CONSTANT_TEXT.ENTER_OTP}</Text>
+          <Text allowFontScaling={false} style={styles.label}>
+            {CONSTANT_TEXT.ENTER_OTP}
+          </Text>
           <View style={{alignItems: 'center'}}>
             <OTPInputView
               style={styles.otpInput}
@@ -87,13 +90,17 @@ const ForgotOtpScreen: React.FC<ForgotOTPProps> = ({navigation, route}) => {
           {/* show error */}
           <View>
             {ispostVerifyOtpError ? (
-              <Text allowFontScaling={false} style={styles.danger}>{ispostVerifyOtpError?.response}</Text>
+              <Text allowFontScaling={false} style={styles.danger}>
+                {ispostVerifyOtpError?.response}
+              </Text>
             ) : null}
           </View>
 
           <View style={{marginTop: 44}}>
             <Pressable style={styles.VerifyBtn} onPress={handleVerifyOtp}>
-              <Text allowFontScaling={false} style={styles.VerifyBtnLbl}>{CONSTANT_TEXT.VERIFY}</Text>
+              <Text allowFontScaling={false} style={styles.VerifyBtnLbl}>
+                {CONSTANT_TEXT.VERIFY}
+              </Text>
             </Pressable>
           </View>
         </View>
@@ -110,7 +117,7 @@ const styles = StyleSheet.create({
   mainCon: {
     backgroundColor: '#E5FFED',
     flex: 1,
-    marginBottom: 200,
+    marginBottom: scaleHeight(200),
   },
   backButton_containe: {
     marginTop: Platform.OS === 'ios' ? 60 : 30,
@@ -123,8 +130,8 @@ const styles = StyleSheet.create({
     right: 50,
   },
   backIcon: {
-    height: scaleHeight(30),
-    width: 30,
+    height: scaleHeight(42),
+    width: scaleWidth(42),
   },
   content: {
     position: 'relative',

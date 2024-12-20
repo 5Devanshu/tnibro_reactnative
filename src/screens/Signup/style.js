@@ -90,6 +90,7 @@ const styles = StyleSheet.create({
   countryPicker: {
     marginRight: 8,
     alignItems: 'center',
+    paddingHorizontal: scaleWidth(8),
   },
   inputControl: {
     height: scaleHeight(44),
@@ -145,6 +146,7 @@ const styles = StyleSheet.create({
     height: 1, // Thickness of the separator
     borderColor: COLORS.BorderColor,
     borderWidth: 0.5,
+    backgroundColor:COLORS.BorderColor
   },
   referralText: {
     fontSize: normalizeFont(12),

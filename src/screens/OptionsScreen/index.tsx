@@ -95,7 +95,7 @@ const OptionScreen = ({navigation}) => {
       <View style={{}}>
         <View>
           <TouchableOpacity onPress={() => navigation.goBack()}>
-            <Image source={IMAGES.Back_Icon} style={{height: 30, width: 30}} />
+            <Image source={IMAGES.Back_Icon} style={{height: 42, width: 42}} />
           </TouchableOpacity>
         </View>
         <Text

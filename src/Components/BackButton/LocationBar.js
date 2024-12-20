@@ -46,8 +46,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   backIcon: {
-    height: scaleHeight(30),
-    width: scaleWidth(30),
+    height: scaleHeight(42),
+    width: scaleWidth(42),
   },
   profileLogo: {
     resizeMode: 'contain',

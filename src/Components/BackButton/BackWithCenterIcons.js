@@ -1,7 +1,7 @@
 import React from 'react';
 import {Image, StyleSheet, TouchableOpacity, Platform, View} from 'react-native';
 import {scaleWidth, scaleHeight, SCREEN_WIDTH} from '../../Constants/enums';
-import {goBack, popToBack, popToTop} from '../../Navigation/NavigationService';
+import {goBack,} from '../../Navigation/NavigationService';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 
 const styles = StyleSheet.create({
@@ -23,8 +23,8 @@ const styles = StyleSheet.create({
     resizeMode: 'contain',
   },
   backIcon: {
-    height: scaleHeight(30),
-    width: scaleWidth(30),
+    height: scaleHeight(42),
+    width: scaleWidth(42),
   },
 });
 

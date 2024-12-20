@@ -24,8 +24,8 @@ const styles = StyleSheet.create({
     right: 50,
   },
   backButton: {
-    height: 30,
-    width: 30,
+    height: scaleHeight(42),
+    width: scaleWidth(42),
   },
   forgotPasswordContainer: {
     position: 'relative',

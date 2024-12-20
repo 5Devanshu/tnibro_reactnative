@@ -251,7 +251,7 @@ const OptionDetailScreen: React.FC<OptionListProps> = ({navigation, route}) => {
         <View>
           <View style={{marginHorizontal: 30}}>
             <TouchableOpacity onPress={() => navigation.goBack()}>
-              <Image source={IMAGES.Back_Icon} style={{height: 30, width: 30}} />
+              <Image source={IMAGES.Back_Icon} style={{height: 42, width: 42}} />
             </TouchableOpacity>
             <Text allowFontScaling={false}
               style={{

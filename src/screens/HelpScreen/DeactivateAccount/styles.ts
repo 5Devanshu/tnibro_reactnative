@@ -102,7 +102,7 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     marginTop: scaleHeight(22),
     paddingVertical: scaleHeight(16),
-    paddingHorizontal: scaleWidth(120),
+    paddingHorizontal: scaleWidth(50),
   },
   loginBtnLbl: {
     textAlign: 'center',
@@ -122,6 +122,7 @@ const styles = StyleSheet.create({
     marginTop: scaleHeight(22),
     marginBottom: scaleHeight(10),
     fontFamily: FONTS.RobotoRegular,
+    textAlign: 'center',
   },
   errorMsg: {
     color: 'red',

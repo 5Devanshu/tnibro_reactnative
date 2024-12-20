@@ -249,7 +249,7 @@ const ReferScreen: FC<ReferScreenProps> = ({navigation}) => {
         Refer & Earn
       </Text>
       <ScrollView showsHorizontalScrollIndicator={false}>
-        <Image source={IMAGES.ReferalImage} style={styles.referalImage} />
+        <Image source={IMAGES.ReferalImage} style={styles.referalImage} resizeMode="center" />
         <Text style={styles.textShare}>Refer your friend</Text>
         <Text style={styles.textdesc}>
           Share this code with your friend{'\n'}Your friend gets 100 timespoint on sing up and you
@@ -260,6 +260,10 @@ const ReferScreen: FC<ReferScreenProps> = ({navigation}) => {
             {referralCode}
           </Text>
           <View style={styles.borderline} />
+          <TouchableOpacity onPress={copyToClipboard}>
+            <Image source={IMAGES.copyIcon} style={styles.copyIconstyle} resizeMode="center" />
+          </TouchableOpacity>
+
           <Text style={{color: '#01D4E8'}} onPress={copyToClipboard}>
             Copy Code
           </Text>
@@ -276,11 +280,11 @@ const ReferScreen: FC<ReferScreenProps> = ({navigation}) => {
             onPress={shareToFacebook}>
             <Image source={IMAGES.facebook} style={styles.socialmediaIcon} />
           </TouchableOpacity>
-          <TouchableOpacity //twitter
+          {/* <TouchableOpacity //twitter
             onPress={shareToTwitter}
             style={[styles.telegramContainer]}>
             <Image source={IMAGES.twitter} style={styles.socialmediaIcon} />
-          </TouchableOpacity>
+          </TouchableOpacity> */}
           <TouchableOpacity //linkedin
             onPress={shareToLinkedin}
             style={[styles.telegramContainer]}>
@@ -302,7 +306,7 @@ const ReferScreen: FC<ReferScreenProps> = ({navigation}) => {
             <Image source={IMAGES.whatsapp} style={styles.socialmediaIcon} />
           </TouchableOpacity>
         </View>
-        <View style={styles.Countcontainer}>
+        <View style={[styles.Countcontainer, {paddingTop: scaleHeight(10)}]}>
           <View style={styleBase.inrowspaceBetween}>
             <View style={styles.ReferCount}>
               <Text style={styles.txtCount}>Total referal count</Text>
@@ -315,7 +319,7 @@ const ReferScreen: FC<ReferScreenProps> = ({navigation}) => {
               </Text>
             </View>
             <View style={{position: 'relative'}}>
-              <Image source={IMAGES.refercountimg} style={styles.referImage} />
+              <Image source={IMAGES.refercountimg} style={styles.referImage} resizeMode="contain" />
             </View>
           </View>
         </View>

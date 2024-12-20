@@ -13,7 +13,7 @@ import messaging from '@react-native-firebase/messaging';
 import {useDispatch, useSelector} from 'react-redux';
 import {setNotification, storeFcmToken} from './src/apis/Onboarding/authenticationSlice';
 import {NavigationContainer} from '@react-navigation/native';
-import VerificationScreen from './src/screens/VerificationLink/VerificationLinkScreen';
+// import VerificationScreen from './src/screens/VerificationLink/VerificationLinkScreen';
 import ForgotPasswordScreen from './src/screens/ForgotPassword/ForgotPassword';
 import ForgotOtpScreen from './src/screens/ForgotPassword/OtpScreen/OtpScreen';
 import ResetPasswordScreen from './src/screens/ForgotPassword/ResetPassword/ResetPasswordScreen';
@@ -80,7 +80,7 @@ export default function Routes() {
   // getid();
   //add userID
 
-  StatusBar.setBarStyle('dark-content'); // Dark text color
+  // StatusBar.setBarStyle('dark-content'); // Dark text color
   // useEffect(() => {
   //   const unsubscribe = NetInfo.addEventListener(state => {
   //     if (!state.isConnected) {
@@ -181,22 +181,28 @@ export default function Routes() {
         component={OnBoardingScreen}
         options={{headerShown: false}}
       />
-      <Stack.Screen name="SelectCountry" component={SelectCountry} options={{headerShown: false}} />
       <Stack.Screen
-        name="Login"
-        component={Login}
-        initialParams={{customData: referralCode, name: 'bala'}}
+        name="SelectCountry"
+        component={SelectCountry}
+        options={{headerShown: false}}
+        initialParams={{customData: referralCode}}
       />
-      <Stack.Screen name="Signup" component={Signup} options={{headerShown: false}} />
+      <Stack.Screen name="Login" component={Login} initialParams={{customData: referralCode}} />
+      <Stack.Screen
+        name="Signup"
+        component={Signup}
+        options={{headerShown: false}}
+        // initialParams={{customData: referralCode}}
+      />
       <Stack.Screen name="DrawerNavigation" component={DrawerNavigation} />
       {/* <Stack.Screen name="BottomTabNavigator" component={BottomTabNavigator} /> */}
       <Stack.Screen name="OtpVerify" component={Otp} options={{headerShown: false}} />
       <Stack.Screen name="Tnc" component={TermsConditions} options={{headerShown: false}} />
-      <Stack.Screen
+      {/* <Stack.Screen
         name="VerificationScreen"
         component={VerificationScreen}
         options={{headerShown: false}}
-      />
+      /> */}
       <Stack.Screen
         name="ForgotPasswordScreen"
         component={ForgotPasswordScreen}

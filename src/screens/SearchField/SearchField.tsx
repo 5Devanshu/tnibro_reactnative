@@ -64,7 +64,7 @@ const SearchScreen: React.FC<SearchScreenProps> = () => {
   };
   return (
     <MainContainer bgColor={COLORS.PrimaryBackGround}>
-      <StatusBar backgroundColor="white" barStyle="dark-content" />
+      {/* <StatusBar backgroundColor="white" barStyle="dark-content" /> */}
       <BackWithCenterIcons />
       <View style={styles.mainView}>
         <View style={styles.searchBox}>

@@ -521,7 +521,7 @@ const Dashboard: React.FC<any> = (props: any) => {
 
   return (
     <MainContainer>
-      <StatusBar backgroundColor="#DFFFE8" barStyle="dark-content" />
+      {/* <StatusBar backgroundColor="#DFFFE8" barStyle="dark-content" /> */}
       <HeaderBar />
       <View style={{backgroundColor: '#DFFFE8', marginTop: 30, flex: 1}}>
         <View

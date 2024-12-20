@@ -4,6 +4,7 @@ import {createSlice} from '@reduxjs/toolkit';
 const initialState = {
   isloader: false,
   isWatchlistSuccess: '',
+  iswatchlistlength: '',
   isWatchlistError: '',
   isdeleteWatchlistLoading: false,
   isdeleteWatchlistSuccess: '',
@@ -52,6 +53,7 @@ const totalWatchlistSlice = createSlice({
     getWatchlistSuccess(state, action) {
       state.isloader = false;
       state.isWatchlistSuccess = action?.payload;
+      state.iswatchlistlength = action?.payload?.response?.length;
       state.isWatchlistError = '';
     },
     getWatchlistFailure(state, action) {

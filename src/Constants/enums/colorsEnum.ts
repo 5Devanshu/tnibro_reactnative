@@ -35,7 +35,7 @@ export enum COLORS {
   infoGray = '#747474', // rgb 116 116 116
   white = '#ffffff',
   LIGHT_BLACK = 'rgba(0, 0, 0, 0.58)',
-  TAB_GREEN = '#0BDA51',
+  TAB_GREEN = '#228B22',
   TAB_INACTIVE = '#585858',
   // PrimaryBlack = '#494949',
   LOADER_COLOR = '#339502',

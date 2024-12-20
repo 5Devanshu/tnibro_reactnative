@@ -60,6 +60,7 @@ const styles = StyleSheet.create({
   countryPicker: {
     marginRight: scaleWidth(8),
     alignItems: 'center',
+    paddingHorizontal: scaleWidth(8),
   },
   inputControl: {
     height: scaleHeight(44),
@@ -92,8 +93,8 @@ const styles = StyleSheet.create({
     color: 'red',
     textAlign: 'center',
     textTransform: 'capitalize',
-    fontSize:normalizeFont(15),
-    fontFamily:FONTS.RobotoRegular
+    fontSize: normalizeFont(15),
+    fontFamily: FONTS.RobotoRegular,
   },
   formAction: {
     marginVertical: scaleHeight(24),

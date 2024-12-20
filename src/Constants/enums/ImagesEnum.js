@@ -74,6 +74,7 @@ const IMAGES = {
   ArrowDown: require('../../assets/images/ArrowDown.png'),
   refercountimg: require('../../assets/images/refercountimg.png'),
   ReferalImage: require('../../assets/images/ReferalImage.png'),
+  copyIcon: require('../../assets/images/copyIcon.png'),
   ERROR_TOAST: require('../../assets/images/errorToast/errorToast.png'),
   SUCESS_TOAST: require('../../assets/images/sucessToast/sucessToast.png'),
   arrowforward: require('../../assets/images/arrowforward.png'),
@@ -137,6 +138,7 @@ const IMAGES = {
     Call_Icon: require('../../assets/images/LoginSignIcon/Call_Icon.png'),
   },
   Hold_Icon: require('../../assets/images/HoldImage/HoldIcon.png'),
+  Empty_watchList: require('../../assets/images/HoldImage/EmptywatchList.png'),
   jetImage: require('../../assets/images/SubscriptionImage/jetImage.png'),
   Aeroplane_Image: require('../../assets/images/SubscriptionImage/AeroplaneImage.png'),
   tickicon_Image: require('../../assets/images/SubscriptionImage/tickiconSubs.png'),
@@ -183,6 +185,7 @@ const IMAGES = {
     BlueBackground: require('../../assets/images/BuySubscriptionImage/BlueBackground.png'),
   },
   App_Logo: require('../../assets/images/APPLOGO/appstore.png'),
+  LOGO_APP: require('../../assets/images/APPLOGO/logoapp.png'),
   REFUND_SCREEN: {
     Refundcancel: require('../../assets/images/RefundFolder/Refundcancel.png'),
     RefundExpire: require('../../assets/images/RefundFolder/RefundExpire.png'),

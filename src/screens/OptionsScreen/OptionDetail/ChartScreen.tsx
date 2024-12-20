@@ -14,7 +14,7 @@ const ChartScreen: React.FC<OptionListProps> = ({navigation, route}) => {
     <SafeAreaView style={{flex: 1, backgroundColor: COLORS.PrimaryWhite}}>
       <View style={{marginHorizontal: 30}}>
         <TouchableOpacity onPress={() => navigation.goBack()}>
-          <Image source={IMAGES.Back_Icon} style={{height: 30, width: 30}} />
+          <Image source={IMAGES.Back_Icon} style={{height: 42, width: 42}} />
         </TouchableOpacity>
       </View>
       <WebView

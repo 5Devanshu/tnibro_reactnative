@@ -143,7 +143,7 @@ const NiftyBankniftyScreen: React.FC = () => {
   return (
     <MainContainer bgColor={COLORS.PrimaryBackGround}>
       <TitleWithBackBtnHeader
-        centerTitle="NIfty / Bank Nifty / Fin Nifty"
+        centerTitle="NIfty/BankNifty/FinNifty"
         onPressBackArrow={() => goBack()}
       />
       {isloading ? (

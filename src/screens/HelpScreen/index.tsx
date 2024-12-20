@@ -155,7 +155,7 @@ e. Note that deactivating your account will result in the loss of access to Stoc
   return (
     <MainComponent bgColor={COLORS.PrimaryBackGround}>
       <TitleWithBackBtnHeader centerTitle={CONSTANT_TEXT.HOW_IT_WORK} onPressBackArrow={onGoBack} />
-      <ScrollView style={styles.flex}>
+      <ScrollView style={styles.flex} showsVerticalScrollIndicator={false}>
         <View style={styles.backbtnView}>
           <HeaderLine />
         </View>
@@ -164,6 +164,7 @@ e. Note that deactivating your account will result in the loss of access to Stoc
             data={faqs}
             keyExtractor={(item, index) => index.toString()}
             renderItem={renderFAQItem}
+            showsVerticalScrollIndicator={false}
           />
         </View>
         <View style={styles.DisclaimerView}>

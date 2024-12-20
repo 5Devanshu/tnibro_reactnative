@@ -1,5 +1,6 @@
 import React, {ReactNode} from 'react';
 import {StyleSheet, View} from 'react-native';
+import {COLORS} from '../Constants/enums';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 
 interface MainContainerProps {
@@ -10,7 +11,7 @@ interface MainContainerProps {
 const styles = StyleSheet.create({
   mainContainer: (bgColor: string | undefined, paddingTop: number) => ({
     flex: 1,
-    backgroundColor: bgColor || '#DFFFE8',
+    backgroundColor: bgColor || COLORS.PrimaryBackGround,
     paddingTop,
   }),
 });

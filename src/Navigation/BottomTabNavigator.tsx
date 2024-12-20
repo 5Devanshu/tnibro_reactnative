@@ -21,6 +21,15 @@ import ReferScreen from '../screens/ReferScreen';
 import WhatsappScreen from '../screens/Whatsapp';
 import StockView from '../screens/Dashboard/Dashboard';
 import UserPlanDetailScreen from '../screens/SubscriptionScreen/UserPlanDetail';
+import ActiveHome from '../assets/svg/BottomTabIcon/ActiveHome';
+import InactiveHome from '../assets/svg/BottomTabIcon/InactiveHome';
+import InactiveStocks from '../assets/svg/BottomTabIcon/InactiveStocks';
+import ActiveStocks from '../assets/svg/BottomTabIcon/ActiveStocks';
+import ActiveSubscription from '../assets/svg/BottomTabIcon/ActiveSubscription';
+import InactiveSubscription from '../assets/svg/BottomTabIcon/InactiveSubscription';
+import ActiveWhatsapp from '../assets/svg/BottomTabIcon/ActiveWhatsapp';
+import InactiveRefer from '../assets/svg/BottomTabIcon/InactiveRefer';
+import ActiveRefer from '../assets/svg/BottomTabIcon/ActiveRefer';
 
 const Tab = createBottomTabNavigator();
 interface RenderIconsProps {
@@ -59,25 +68,28 @@ const BottomTabNavigator: React.FC = () => {
   const RenderIcons = (tabName: string, focused: boolean) => {
     switch (tabName) {
       case 'Home':
-        return focused ? IMAGES.BOTTOM_TAB_ICON.ActiveHome : IMAGES.BOTTOM_TAB_ICON.InactiveHome;
+        return focused ? <ActiveHome /> : <InactiveHome />;
+      //  focused ? IMAGES.BOTTOM_TAB_ICON.ActiveHome : IMAGES.BOTTOM_TAB_ICON.InactiveHome;
 
       case 'Stocks':
-        return focused
-          ? IMAGES.BOTTOM_TAB_ICON.ActiveStocks
-          : IMAGES.BOTTOM_TAB_ICON.InactiveStocks;
+        return focused ? <ActiveStocks /> : <InactiveStocks />;
+
+      // ? IMAGES.BOTTOM_TAB_ICON.ActiveStocks
+      // : IMAGES.BOTTOM_TAB_ICON.InactiveStocks;
 
       case 'Subscription':
-        return focused
-          ? IMAGES.BOTTOM_TAB_ICON.ActiveSubscription
-          : IMAGES.BOTTOM_TAB_ICON.InactiveSubscription;
+        return focused ? <ActiveSubscription /> : <InactiveSubscription />;
+      // ? IMAGES.BOTTOM_TAB_ICON.ActiveSubscription
+      // : IMAGES.BOTTOM_TAB_ICON.InactiveSubscription;
 
       case 'Refer':
-        return focused ? IMAGES.BOTTOM_TAB_ICON.ActiveRefer : IMAGES.BOTTOM_TAB_ICON.InactiveRefer;
+        return focused ? <ActiveRefer /> : <InactiveRefer />;
+      // ? IMAGES.BOTTOM_TAB_ICON.ActiveRefer : IMAGES.BOTTOM_TAB_ICON.InactiveRefer;
 
       case 'Whatsapp':
-        return focused
-          ? IMAGES.BOTTOM_TAB_ICON.ActiveWhatsapp
-          : IMAGES.BOTTOM_TAB_ICON.InactiveWhatsapp;
+        return focused ? <ActiveWhatsapp /> : <ActiveWhatsapp />;
+      // ? IMAGES.BOTTOM_TAB_ICON.ActiveWhatsapp
+      // : IMAGES.BOTTOM_TAB_ICON.InactiveWhatsapp;
 
       default:
         return null;
@@ -132,14 +144,17 @@ const BottomTabNavigator: React.FC = () => {
                 onPress={onPress}
                 activeOpacity={1}
                 style={styles.singleTabView}>
-                <Image
+                {RenderIcons(label, isFocused)}
+                {/* <Image
                   resizeMode={'contain'}
                   source={RenderIcons(label, isFocused)}
                   style={styles.tabItem}
-                />
-                <Text style={styles.labelText(isFocused)} allowFontScaling={false}>
-                  {label}
-                </Text>
+                /> */}
+                {label !== 'Subscription' && (
+                  <Text style={styles.labelText(isFocused)} allowFontScaling={false}>
+                    {label}
+                  </Text>
+                )}
               </TouchableOpacity>
             </>
           );
@@ -188,35 +203,27 @@ const styles = StyleSheet.create({
     marginTop: dynamicSize(5),
   },
   labelText: isFocused => ({
-    color: isFocused ? COLORS.TAB_GREEN : COLORS.TAB_INACTIVE,
-    fontSize: normalizeFont(10),
-    fontFamily: isFocused ? FONTS.RobotoMedium : FONTS.RobotoMedium,
+    color: isFocused ? COLORS.TAB_GREEN : COLORS.BorderColor,
+    fontSize: normalizeFont(12),
+    fontFamily: isFocused ? FONTS.RobotoMedium : FONTS.RobotoRegular,
     marginTop: scaleHeight(5),
     paddingBottom: scaleHeight(5),
   }),
 
   tabBarCustomStyle: {
     flexDirection: 'row',
-    shadowOffset: {
-      width: 0,
-      height: 12,
-    },
-    shadowOpacity: 0.58,
-    shadowRadius: 16.0,
-    elevation: 24,
+    backgroundColor: COLORS.PrimaryBackGround,
   },
   singleTabView: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: COLORS.SecondaryGreen,
+    backgroundColor: COLORS.PrimaryWhite,
     paddingVertical: scaleHeight(20),
-    borderTopColor: 'rgba(0, 0, 0, 0.12)',
-    borderTopWidth: 0.5,
+    marginTop: scaleHeight(20),
   },
 });
 export default React.memo(BottomTabNavigator);
-
 
 // if (label === 'Whatsapp') {
 //   Linking.canOpenURL(URL)

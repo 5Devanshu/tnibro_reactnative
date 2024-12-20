@@ -243,13 +243,6 @@ const RecentTradeScreen: React.FC = ({route}) => {
                   allowFontScaling={false}
                   style={[
                     styles.Datetext,
-                    // {
-                    //   color:
-                    //     tradeData?.[0]?.current_trade?.points > 0
-                    //       ? COLORS.Binance_green
-                    //       : COLORS.Binance_red,
-                    //   fontWeight: '700',
-                    // },
                   ]}>
                   Points
                 </Text>

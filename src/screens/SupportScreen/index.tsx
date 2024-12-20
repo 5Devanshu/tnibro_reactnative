@@ -91,7 +91,7 @@ const SupportScreen: FC<SubscriptionScreenProps> = ({navigation}) => {
           <ActivityIndicator color={COLORS.LOADER_COLOR} size={'large'} />
         </View>
       ) : (
-        <View style={{flex: 1, backgroundColor: COLORS.PrimaryBackGround}}>
+        <View style={{flex: 1}}>
           <ScrollView
             style={{paddingHorizontal: scaleWidth(30)}}
             keyboardShouldPersistTaps="handled"

@@ -9,6 +9,7 @@ import {goBack} from '../../Navigation/NavigationService';
 import TabBarComponent from './TabBarComponent';
 import GreenSignalTrade from './GreenSignalTrade';
 import RedAlertTrade from './RedAlertTrade';
+import {COLORS} from '../../Constants/enums';
 
 const OpenTradeScreen: React.FC = () => {
   const dispatch = useDispatch();
@@ -26,7 +27,7 @@ const OpenTradeScreen: React.FC = () => {
   }, [isFocused]);
 
   return (
-    <MainContainer bgColor="#FFF">
+    <MainContainer bgColor={COLORS.PrimaryBackGround}>
       <TitleWithBackBtnHeader
         centerTitle="Trades Till Yesterday"
         onPressBackArrow={() => goBack()}

@@ -12,7 +12,7 @@ export enum COLORS {
   B2 = 'rgb(57,195,79)',
   B3 = 'rgb(216,48,37)',
   B4 = 'rgb(218,244,222)',
-  PrimaryGreen = '#339502',
+  PrimaryGreen = '#228B22',
   SecondaryGreen = '#DFFFE8',
   BackgroundGreen = '#E5FFED',
   PrimaryWhite = '#FFFFFF',
@@ -29,7 +29,7 @@ export enum COLORS {
   RGB_173_173_173 = 'rgb(173,173,173)',
   LIGHT_GRAY = 'rgba(0, 0, 0, 0.1)',
   inActiveColor = '#747474',
-  primaryGreen = '#00f83e', // rgb 0, 248, 62//
+  // primaryGreen = '#00f83e', // rgb 0, 248, 62//
   borderGray = '#363636', // rgb 54 54 54
   primaryBG = '#141414', // rgb 20 20 20
   infoGray = '#747474', // rgb 116 116 116

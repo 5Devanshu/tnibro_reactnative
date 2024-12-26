@@ -8,13 +8,16 @@ const initialState = {
   countrySelected: '',
   tabClickData: [],
   tabsData: [],
+  signuploader: false,
+  isSignupError: '',
+  isSignupSuccess: '',
   isAccessToken: '',
-  // signupData:null,
   isOtpVerifyError: '',
   isOtpVerifySuccess: '',
-  // loginData: null,
+  isloader: false,
+  isactivationVerifySuccess: '',
+  isactivationVerifyError: '',
   isLoginWithPhoneSuccess: null,
-  isLoginWithEmail: null,
   isTableDataFailure: '',
   fcmToken: '',
   userData: null,
@@ -67,74 +70,40 @@ const authenticationSlice = createSlice({
   name: 'authentication',
   initialState,
   reducers: {
-    login(state, action) {
-      state.loader = true;
-      state.isLoginError = '';
-    },
     storeFcmToken(state, action) {
       state.fcmToken = action.payload;
-    },
-    loginSuccess(state, action) {
-      const {payload} = action;
-      // const resp = parseJwt(payload.access_token)
-      const resp = payload.response;
-      AsyncStorage.setItem('userId', resp?.id.toString());
-      AsyncStorage.setItem('emailVerified', resp?.email_verified.toString());
-      AsyncStorage.setItem('selectedCountry', resp?.country.toString());
-      state.isAccessToken = payload.access_token;
-      state.loader = false;
-      state.isLoginWithEmail = action.payload;
-      if (action.payload.status === 'failed') {
-        state.isLoginError = action.payload.response;
-      } else {
-        state.isLoginError = '';
-      }
-    },
-    loginFailure(state, action) {
-      const {payload} = action;
-      state.loader = false;
-      state.isLoginError = action.payload.data.response || action.payload.statusText;
     },
     loginWithPhone(state, action) {
       state.loader = true;
       state.isLoginError = '';
-      // state.loginData = action.payload
+      state.isLoginWithPhoneSuccess = '';
     },
     loginWithPhoneSuccess(state, action) {
       state.loader = false;
       state.isLoginWithPhoneSuccess = action.payload;
+      state.isLoginError = '';
     },
     loginWithPhoneFailure(state, action) {
       state.loader = false;
       state.isLoginError = action.payload.data.response;
+      state.isLoginWithPhoneSuccess = '';
     },
-
     setInternalToken(state, action) {
       state.isAccessToken = action.payload;
     },
     signUp(state, action) {
-      state.loader = true;
-      // state.signupData = action.payload
+      state.signuploader = true;
       state.isSignupError = '';
       state.isSignupSuccess = '';
-      if (action?.payload?.phoneno) {
-        state.usedPhone = action?.payload?.phoneno;
-      }
     },
     signUpSuccess(state, action) {
-      state.loader = false;
-      state.isSignupSuccess = action.payload.data;
-      state.isAccessToken = action.payload?.data?.access_token;
-      AsyncStorage.setItem('userId', action.payload?.data?.response?.id.toString());
-      AsyncStorage.setItem(
-        'emailVerified',
-        action.payload?.data?.response?.email_verified.toString(),
-      );
+      state.signuploader = false;
+      state.isSignupSuccess = action?.payload?.data;
       state.isSignupError = '';
     },
     signUpFailure(state, action) {
       const {payload} = action;
-      state.loader = false;
+      state.signuploader = false;
       state.isSignupSuccess = '';
       state.isSignupError = action.payload.data.response;
       state.usedPhone = '';
@@ -145,12 +114,15 @@ const authenticationSlice = createSlice({
       state.isAccessToken = '';
       state.isLoginWithPhoneSuccess = '';
       state.isSignupError = '';
-      state.isLoginWithEmail = '';
+      state.signuploader = false;
       state.isSignupSuccess = '';
       state.isOtpVerifyError = '';
       state.usedPhone = '';
       state.isOtpVerifySuccess = '';
       state.userData = '';
+      state.isloader = false;
+      state.isactivationVerifySuccess = '';
+      state.isactivationVerifyError = '';
     },
     verifyOtp(state, action) {
       state.loader = true;
@@ -162,7 +134,7 @@ const authenticationSlice = createSlice({
       state.loader = false;
       state.isOtpVerifyError = '';
       state.isOtpVerifySuccess = payload?.data;
-      state.isAccessToken = payload?.data.access_token;
+      state.isAccessToken = payload?.data?.access_token;
       state.userData = payload?.data.response;
       AsyncStorage.setItem('userId', payload?.data?.response?.id.toString());
       AsyncStorage.setItem('selectedCountry', payload?.data?.response?.country);
@@ -173,6 +145,28 @@ const authenticationSlice = createSlice({
       state.loader = false;
       state.isOtpVerifySuccess = '';
       state.isOtpVerifyError = action.payload.data.response;
+    },
+    ActivationVerify(state) {
+      state.isloader = true;
+      state.isactivationVerifySuccess = '';
+      state.isactivationVerifyError = '';
+    },
+    ActivationVerifySuccess(state, action) {
+      const {payload} = action;
+      state.isloader = false;
+      state.isactivationVerifySuccess = action.payload;
+      state.isAccessToken = action?.payload?.access_token;
+      state.userData = payload?.response;
+      AsyncStorage.setItem('userId', payload?.response?.id.toString());
+      AsyncStorage.setItem('selectedCountry', payload?.response?.country);
+      AsyncStorage.setItem('referralcode', payload?.response?.referralcode);
+
+      state.isactivationVerifyError = '';
+    },
+    ActivationVerifyFailure(state, action) {
+      state.isloader = false;
+      state.isactivationVerifySuccess = '';
+      state.isactivationVerifyError = action.payload;
     },
     getCountries(state, action) {
       state.loader = true;
@@ -193,41 +187,6 @@ const authenticationSlice = createSlice({
       const {payload} = action;
       state.countrySelected = action.payload;
     },
-    // getTabsData(state) {
-    //   state.loader = true;
-    //   state.isLoginError = '';
-    // },
-    // getTabsDataSuccess(state, action) {
-    //   const {payload} = action;
-    //   state.loader = false;
-    //   state.tabsData = payload.response || [];
-    //   state.isLoginError = '';
-    // },
-    // getTabsDataFailure(state, action) {
-    //   const {payload} = action;
-    //   state.loader = false;
-    //   state.isLoginError = '';
-    // },
-    // getTabClickData(state, action) {
-    //   state.loader = true;
-    //   state.isLoginError = '';
-    //   state.tabClickData = []
-    //   state.noTabClickData = false
-    // },
-    // getTabClickDataSuccess(state, action) {
-    //   const {payload} = action;
-    //   state.loader = false;
-    //   state.tabClickData = payload.response;
-    //   if (payload.response.length == 0) {
-    //     state.noTabClickData = true
-    //   }
-    //   state.isLoginError = '';
-    // },
-    // getTabClickFailure(state, action) {
-    //   const {payload} = action;
-    //   state.loader = false;
-    //   state.isTableDataFailure = payload.statusText;
-    // },
     uploadFcmToken(state, action) {
       state.isLoadingFcmToken = true;
     },
@@ -353,9 +312,6 @@ const authenticationSlice = createSlice({
 });
 
 export const {
-  login,
-  loginSuccess,
-  loginFailure,
   loginReset,
   signUp,
   signUpSuccess,
@@ -364,17 +320,13 @@ export const {
   getCountriesSuccess,
   getCountriesFailure,
   saveGlobalData,
-  // getTabsData,
-  // getTabsDataSuccess,
-  // getTabsDataFailure,
-  // getTabClickData,
-  // getTabClickDataSuccess,
-  // getTabClickFailure,
-  // sortData,
   setInternalToken,
   verifyOtp,
   verifyOtpSuccess,
   verifyOtpFailure,
+  ActivationVerify,
+  ActivationVerifySuccess,
+  ActivationVerifyFailure,
   loginWithPhone,
   loginWithPhoneSuccess,
   loginWithPhoneFailure,

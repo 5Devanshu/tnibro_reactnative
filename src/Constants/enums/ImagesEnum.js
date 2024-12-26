@@ -19,7 +19,7 @@ const IMAGES = {
   Tick: require('../../assets/images/tick.png'), //not in use
   Tni_Back: require('../../assets/images/tni_back.jpeg'), //done
   Tnibro_Back_Light: require('../../assets/images/tnibro-back-light.jpeg'), //
-  Up_Arrow: require('../../assets/images/up-arrow.png'),
+  Up_Arrow: require('../../assets/images/upARrrow.png'),
   Logout: require('../../assets/images/logout.png'),
   Splash_About: require('../../assets/images/splash-about.png'),
   User: require('../../assets/images/user.png'),

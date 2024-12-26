@@ -22,13 +22,13 @@ const Splash = ({navigation}) => {
 
   const handleAutoNavigate = async () => {
     var token = await AsyncStorage.getItem('accessToken');
-    var emailVerified = await AsyncStorage.getItem('emailVerified');
-    var selectedCountry = await AsyncStorage.getItem('selectedCountry');
+    // var emailVerified = await AsyncStorage.getItem('emailVerified');
+    // var selectedCountry = await AsyncStorage.getItem('selectedCountry');
     setTimeout(() => {
       try {
         if (!token) {
           navigation.navigate('OnBoardingScreen');
-        } else if (selectedCountry === 'India' || emailVerified === 'true') {
+        } else if (token) {
           dispatch(setInternalToken(token));
           // navigation.navigate('Home');//BottomTabNavigator
           navigation.navigate('DrawerNavigation'); //BottomTabNavigator

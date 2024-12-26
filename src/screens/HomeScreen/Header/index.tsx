@@ -31,7 +31,7 @@ const styles = StyleSheet.create({
   searchBar: {
     flexDirection: 'row',
     padding: scaleHeight(10),
-    backgroundColor: '#F4F5F7',
+    backgroundColor: COLORS.PrimaryBackGround,
     borderColor: '#D6D6D6',
     borderRadius: scaleWidth(14),
     borderWidth: 1,

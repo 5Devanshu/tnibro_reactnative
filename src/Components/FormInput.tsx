@@ -1,7 +1,7 @@
 import React from 'react';
 import {StyleSheet, TextInput, Image, View, TouchableOpacity} from 'react-native';
 import FONTS from '../Constants/enums/Fonts';
-import {scaleWidth} from '../Constants/enums';
+import {COLORS, scaleWidth} from '../Constants/enums';
 
 const InputBox: React.FC = (props: any) => {
   const {
@@ -43,8 +43,8 @@ const styles = StyleSheet.create({
     width: '100%',
     flexDirection: 'row',
     alignItems: 'center',
-    borderBottomColor: 'green',
-    borderBottomWidth: 2,
+    borderBottomColor: COLORS.PrimaryGreen,
+    borderBottomWidth: 1,
   },
   textInput: {
     width: '90%',
@@ -55,7 +55,6 @@ const styles = StyleSheet.create({
   settingIcon: {
     width: scaleWidth(20),
     height: scaleWidth(20),
-    tintColor: '#000',
   },
 });
 

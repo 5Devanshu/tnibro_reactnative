@@ -50,7 +50,7 @@ const styles = StyleSheet.create({
     borderWidth: scaleWidth(1),
     borderColor: '#4BD874',
     borderRadius: scaleWidth(12),
-    backgroundColor: '#F4F5F7',
+    backgroundColor: COLORS.PrimaryBackGround,
     justifyContent: 'center',
     alignItems: 'center',
     paddingHorizontal: scaleWidth(10),
@@ -93,7 +93,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#4BD874',
     borderRadius: scaleWidth(12),
-    backgroundColor: '#F4F5F7',
+    backgroundColor: COLORS.PrimaryBackGround,
     paddingHorizontal: scaleWidth(10),
   },
   LoginBtn: {
@@ -111,7 +111,7 @@ const styles = StyleSheet.create({
     fontFamily: FONTS.RobotoRegular,
   },
   Checkboxcontainer: {
-    backgroundColor: '#F4F5F7',
+    backgroundColor: COLORS.PrimaryBackGround,
     marginTop: scaleHeight(22),
     paddingTop: scaleHeight(15),
     borderRadius: scaleWidth(12),

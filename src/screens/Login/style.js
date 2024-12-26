@@ -6,7 +6,7 @@ import FONTS from '../../Constants/enums/Fonts';
 const styles = StyleSheet.create({
   keyboardAvoidingView: {
     flex: 1,
-    backgroundColor: '#F4F5F7',
+    backgroundColor: COLORS.PrimaryBackGround,
   },
   container: {
     flex: 1,
@@ -50,10 +50,9 @@ const styles = StyleSheet.create({
   },
   numberContainer: {
     borderWidth: scaleWidth(1),
-    borderColor: '#4BD874',
+    borderColor: COLORS.PrimaryGreen,
     borderRadius: 12,
-    borderBottomColor: '#4BD874',
-    backgroundColor: '#F4F5F7',
+    backgroundColor: COLORS.PrimaryBackGround,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -66,8 +65,8 @@ const styles = StyleSheet.create({
     height: scaleHeight(44),
     borderRadius: scaleWidth(12),
     fontSize: normalizeFont(15),
-    fontWeight: '500',
     color: '#222',
+    fontFamily: FONTS.RobotoRegular,
   },
   inputfiield: {
     height: scaleHeight(50),
@@ -77,10 +76,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     borderBottomWidth: 1,
     borderWidth: 1,
-    borderColor: '#4BD874',
+    borderColor: COLORS.PrimaryGreen,
     borderRadius: scaleWidth(12),
-    borderBottomColor: '#4BD874',
-    backgroundColor: '#F4F5F7',
+    borderBottomColor: COLORS.PrimaryGreen,
+    backgroundColor: COLORS.PrimaryBackGround,
     paddingHorizontal: scaleWidth(10),
   },
   inputtxt: {
@@ -107,14 +106,24 @@ const styles = StyleSheet.create({
     paddingVertical: scaleHeight(10),
     paddingHorizontal: scaleWidth(20),
     borderWidth: 1,
-    backgroundColor: 'green',
-    borderColor: 'green',
+    backgroundColor: COLORS.PrimaryGreen,
+    borderColor: COLORS.PrimaryGreen,
+  },
+  disablebtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: scaleWidth(25),
+    paddingVertical: scaleHeight(10),
+    paddingHorizontal: scaleWidth(20),
+    borderWidth: 1,
+    backgroundColor: COLORS.PrimaryBackGround,
+    borderColor: COLORS.PrimaryBackGround,
   },
   btnText: {
     fontSize: normalizeFont(16),
     lineHeight: 26,
     fontWeight: '600',
-    color: COLORS.PrimaryWhite,
     fontFamily: FONTS.RobotoRegular,
   },
   formFooter: {

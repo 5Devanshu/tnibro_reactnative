@@ -95,7 +95,7 @@ const styles = StyleSheet.create({
   },
   maincontainer: {
     borderRadius: scaleWidth(16),
-    backgroundColor: '#F4F5F7',
+    backgroundColor: COLORS.PrimaryBackGround,
     marginHorizontal: 41,
     shadowColor: '#000',
     shadowOffset: {

@@ -22,7 +22,7 @@ const styles = StyleSheet.create({
   },
 
   searchBox: {
-    backgroundColor: '#F4F5F7',
+    backgroundColor: COLORS.PrimaryBackGround,
     flexDirection: 'row',
     alignItems: 'center',
     marginHorizontal: scaleWidth(25),

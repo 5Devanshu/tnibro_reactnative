@@ -24,14 +24,14 @@ const data = [
     image: <OnboardingImage2 />,
   },
   {
-    title: 'Start Growing',
-    text: 'Embark on a journey of growth with StockYaari. Start building and growing your investment portfolio strategically. Your financial future begins here.',
-    image: <OnboardingImage3 />,
-  },
-  {
     title: 'Watch Our Tutorial',
     text: 'Explore and enhance your experience by watching our tutorial – your gateway to discovering all the features at your fingertips',
     image: <OnboardingImage4 />,
+  },
+  {
+    title: 'Start Growing',
+    text: 'Embark on a journey of growth with StockYaari. Start building and growing your investment portfolio strategically. Your financial future begins here.',
+    image: <OnboardingImage3 />,
   },
 ];
 const OnBoardingScreen = ({navigation}) => {

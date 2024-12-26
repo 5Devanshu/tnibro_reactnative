@@ -72,7 +72,7 @@ const styles = StyleSheet.create({
   card: {
     flex: 1,
     marginTop: scaleHeight(28),
-    marginHorizontal: scaleHeight(30),
+    marginHorizontal: scaleHeight(20),
   },
   selectedValueContainer: {
     marginTop: scaleHeight(12),

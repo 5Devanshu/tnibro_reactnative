@@ -7,7 +7,7 @@ const styles = StyleSheet.create({
   mainCon: {
     flex: 1,
     marginBottom: scaleHeight(250),
-    backgroundColor: '#F4F5F7',
+    backgroundColor: COLORS.PrimaryBackGround,
   },
   loginlogo: {
     alignSelf: 'center',
@@ -42,10 +42,9 @@ const styles = StyleSheet.create({
     height: scaleHeight(45),
     color: '#228B22',
     fontFamily: FONTS.RobotoBold,
-    backgroundColor: '#F4F5F7',
+    backgroundColor: COLORS.PrimaryBackGround,
     borderRadius: scaleWidth(40),
     fontSize: normalizeFont(18),
-
   },
   underlineStyleHighLighted: {
     borderColor: '#03DAC6',

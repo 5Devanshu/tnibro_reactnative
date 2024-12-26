@@ -1,6 +1,5 @@
 import React, {useEffect, useRef, useState} from 'react';
-import {Image, Text, View} from 'react-native';
-import {ScrollView, TouchableWithoutFeedback} from 'react-native-gesture-handler';
+import {Image, Text, View,ScrollView, TouchableWithoutFeedback} from 'react-native';
 import {useDispatch, useSelector} from 'react-redux';
 import styles from './styles';
 import {COLORS, CONSTANT_TEXT} from '../../../Constants/enums';

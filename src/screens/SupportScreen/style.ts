@@ -40,7 +40,7 @@ const styles = StyleSheet.create({
     marginVertical: scaleHeight(12),
   },
   view_currentStatue: {
-    backgroundColor: '#F4F5F7',
+    backgroundColor: COLORS.PrimaryBackGround,
     borderRadius: scaleWidth(6),
     alignSelf: 'flex-start',
   },

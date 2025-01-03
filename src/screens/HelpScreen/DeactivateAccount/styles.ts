@@ -27,10 +27,10 @@ const styles = StyleSheet.create({
     fontFamily: FONTS.RobotoRegular,
   },
   deactivateIcon: {
-    height: scaleWidth(147),
-    width: scaleWidth(147),
+    height: scaleWidth(228),
+    width: scaleWidth(342),
     alignSelf: 'center',
-    marginTop: scaleHeight(30),
+    marginTop: scaleHeight(10),
   },
   mainContainer: {
     backgroundColor: COLORS.PrimaryWhite,
@@ -38,7 +38,7 @@ const styles = StyleSheet.create({
     marginHorizontal: scaleWidth(13),
     paddingHorizontal: scaleWidth(14),
     paddingVertical: scaleHeight(22),
-    marginTop: scaleHeight(50),
+    marginTop: scaleHeight(20),
     marginBottom: scaleHeight(200),
   },
   checkboxContainer: {

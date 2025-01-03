@@ -12,7 +12,7 @@ import {
 import IMAGES from '../../../Constants/enums/ImagesEnum';
 import styles from './styles';
 import {navigation, push} from '../../../Navigation/NavigationService';
-import {ROUTE_NAME, TAB_BAR_NAME} from '../../../Constants/enums';
+import {ROUTE_NAME, scaleHeight, scaleWidth, TAB_BAR_NAME} from '../../../Constants/enums';
 import {useSelector} from 'react-redux';
 
 interface CategoryProps {
@@ -130,9 +130,11 @@ const Categories: React.FC = () => {
       </Text> */}
       <View style={styles.rows}>
         <Category
-          category={`Screener\n`}
+          // category={`Screener\n`}
+          category={`Trading\nCalls`}
           imageSource={IMAGES.HOME_SCREEN_ICON.SCREENER_ICON}
-          screen={TAB_BAR_NAME.STOCKS}
+          // screen={TAB_BAR_NAME.STOCKS}
+          screen={ROUTE_NAME.TRADING_CALLS}
         />
         <Category
           category={`Watchlist\n`}
@@ -196,7 +198,10 @@ const Categories: React.FC = () => {
           bottom: -20,
         }}
         onPress={toggleExpand}>
-        <Image source={IMAGES.HOME_SCREEN_ICON.EXPAND_AROW} style={{height: 30, width: 30}} />
+        <Image
+          source={IMAGES.HOME_SCREEN_ICON.EXPAND_AROW}
+          style={{height: scaleHeight(30), width: scaleWidth(30)}}
+        />
       </TouchableOpacity>
     </View>
   );

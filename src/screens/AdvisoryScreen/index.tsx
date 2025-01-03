@@ -12,6 +12,7 @@ import {
   AdvisoryOpenTrade,
 } from '../../apis/Onboarding/AdvisoryTradeApi/AdvisoryTradeSlice';
 import CloseTradesAdvisory from './CloseTradesAdvisory';
+import {COLORS, scaleHeight, scaleWidth} from '../../Constants/enums';
 
 const AdvisoryScreen: React.FC = () => {
   const dispatch = useDispatch();
@@ -30,12 +31,14 @@ const AdvisoryScreen: React.FC = () => {
   }, [isFocused]);
 
   return (
-    <MainContainer bgColor="#FFF">
+    <MainContainer bgColor={COLORS.PrimaryBackGround}>
       <TitleWithBackBtnHeader centerTitle="Trades/Investment" onPressBackArrow={() => goBack()} />
-      <TabBarCompo activeTab={activeTab} setActiveTab={setActiveTab} />
+      <View style={styles.container}>
+        <TabBarCompo activeTab={activeTab} setActiveTab={setActiveTab} />
 
-      <View style={styles.content}>
-        {activeTab === 'OPEN_TRADE' ? <OpenTradeAdvisory /> : <CloseTradesAdvisory />}
+        <View style={styles.content}>
+          {activeTab === 'OPEN_TRADE' ? <OpenTradeAdvisory /> : <CloseTradesAdvisory />}
+        </View>
       </View>
     </MainContainer>
   );
@@ -44,6 +47,13 @@ const AdvisoryScreen: React.FC = () => {
 const styles = StyleSheet.create({
   content: {
     flex: 1,
+  },
+  container: {
+    backgroundColor: COLORS.PrimaryWhite,
+    flex: 1,
+    paddingTop: scaleHeight(14),
+    borderTopLeftRadius: scaleWidth(30),
+    borderTopRightRadius: scaleWidth(30),
   },
 });
 

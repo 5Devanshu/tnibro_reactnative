@@ -36,11 +36,11 @@ const styles = StyleSheet.create({
     borderRadius: scaleWidth(14),
     borderWidth: 1,
     marginHorizontal: scaleWidth(8),
+    alignItems: 'center',
   },
   imageStyle: {
-    height: scaleHeight(15),
-    width: scaleWidth(15),
-    tintColor: '#878787',
+    height: scaleHeight(24),
+    width: scaleWidth(24),
   },
   searchText: {
     fontSize: normalizeFont(12),

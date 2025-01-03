@@ -27,7 +27,6 @@ import GainerLooserTile from '../../../../Components/Tiles/GainerLooserTile';
 import IMAGES from '../../../../Constants/enums/ImagesEnum';
 import styles from './styles';
 import TrendingStockTile from '../../../../Components/Tiles/TrendingStockTile';
-import HeaderBar from '../../../../Components/BackButton/HeaderBar';
 import TitleWithBackBtnHeader from '../../../../Components/BackButton/TitleWithBackBtnHeader';
 import {goBack} from '../../../../Navigation/NavigationService';
 

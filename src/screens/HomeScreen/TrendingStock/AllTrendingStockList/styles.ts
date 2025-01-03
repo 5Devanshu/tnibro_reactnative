@@ -41,11 +41,9 @@ const styles = StyleSheet.create({
     }),
   },
   searchIcon: {
-    height: scaleWidth(15),
-    width: scaleWidth(15),
+    height: scaleWidth(24),
+    width: scaleWidth(24),
     marginRight: scaleWidth(10),
-    tintColor: '#878787',
-    // backgroundColor:'#fff'
   },
   searchInput: {
     flex: 1,

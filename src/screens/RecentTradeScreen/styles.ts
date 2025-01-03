@@ -63,13 +63,18 @@ const styles = StyleSheet.create({
     width: '100%',
   },
   icondetail: {
-    height: scaleHeight(15),
-    width: scaleWidth(15),
+    height: scaleHeight(18),
+    width: scaleWidth(19.57),
+    marginRight: scaleWidth(10),
+  },
+  icondetail2: {
+    height: scaleHeight(18),
+    width: scaleWidth(18),
     marginRight: scaleWidth(10),
   },
   Profit_LossIcon: {
-    height: scaleHeight(17.58),
-    width: scaleWidth(17),
+    height: scaleHeight(18),
+    width: scaleWidth(18),
     marginRight: scaleWidth(10),
   },
   Datetext: {

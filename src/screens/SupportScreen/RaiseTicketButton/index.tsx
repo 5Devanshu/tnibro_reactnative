@@ -9,6 +9,7 @@ import {
   scaleWidth,
 } from '../../../Constants/enums';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
+import RaiseticketImages from '../../../assets/svg/SupportImages/RaiseticketImages';
 
 interface FloatingButtonProps {
   onPress: () => void;
@@ -20,7 +21,7 @@ const FloatingButton: React.FC<FloatingButtonProps> = ({onPress, isChecked}) => 
     <View style={styles.container}>
       {!isChecked && (
         <View>
-          <Image source={IMAGES.raiseticketIcon} style={styles.raiseticketicon} />
+          <RaiseticketImages />
           <Text style={styles.headerTxt} allowFontScaling={false}>
             How Can I Help You?
           </Text>
@@ -58,6 +59,7 @@ const styles = StyleSheet.create({
     fontFamily: FONTS.RobotoBold,
     letterSpacing: 1,
     textAlign: 'center',
+    marginTop: scaleHeight(100),
   },
   description: {
     color: '#4A4A4A',

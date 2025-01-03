@@ -194,11 +194,11 @@ const HomeScreen: React.FC = () => {
       <View style={[styleBase.flex1]}>
         {isLoading && <Loader />}
         <ScrollView showsVerticalScrollIndicator={false}>
-          <Image
+          {/* <Image
             resizeMode="contain"
             source={IMAGES.HOME_SCREEN_ICON.MARKER_BANNER}
             style={{height: scaleHeight(75), width: '85%', alignSelf: 'center', marginTop: 30}}
-          />
+          /> */}
           <CategoryList />
           {isPremiumUser ? null : bannerUrl && <AdvertismentComponent />}
           {bannerData?.[0] && <BannerCarousel bannerData={bannerData} />}

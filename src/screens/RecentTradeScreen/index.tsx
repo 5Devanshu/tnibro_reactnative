@@ -138,7 +138,6 @@ const RecentTradeScreen: React.FC = ({route}) => {
         </Text>
         <View style={styles.tradeDetailcontainer}>
           <View style={{width: '70%'}}>
-            {/* <View style={{backgroundColor: 'lightblue'}}> */}
             {/* Date */}
             <View style={styles.Datecontainer}>
               <View style={styles.flexDire}>
@@ -168,7 +167,7 @@ const RecentTradeScreen: React.FC = ({route}) => {
             ) : (
               <View style={styles.Datecontainer}>
                 <View style={styles.flexDire}>
-                  <Image source={IMAGES.Timeicon} style={styles.icondetail} />
+                  <Image source={IMAGES.Timeicon} style={styles.icondetail2} />
                   <Text style={styles.Datetext} allowFontScaling={false}>
                     Time
                   </Text>
@@ -197,7 +196,14 @@ const RecentTradeScreen: React.FC = ({route}) => {
               ) : (
                 <View style={styles.Datecontainer}>
                   <View style={styles.flexDire}>
-                    <Image source={IMAGES.Tradeicon} style={styles.icondetail} />
+                    <Image
+                      source={
+                        tradeData?.[0]?.current_trade?.recommendation === 'Buy'
+                          ? IMAGES.Tradeicon
+                          : IMAGES.tradeiconRed
+                      }
+                      style={styles.icondetail2}
+                    />
                     <Text
                       style={[
                         styles.Datetext,
@@ -239,11 +245,7 @@ const RecentTradeScreen: React.FC = ({route}) => {
                   }
                   style={styles.Profit_LossIcon}
                 />
-                <Text
-                  allowFontScaling={false}
-                  style={[
-                    styles.Datetext,
-                  ]}>
+                <Text allowFontScaling={false} style={[styles.Datetext]}>
                   Points
                 </Text>
               </View>
@@ -264,12 +266,7 @@ const RecentTradeScreen: React.FC = ({route}) => {
             {/* ////Profit INR */}
             <View style={styles.Datecontainer}>
               <View style={styles.flexDirJustCon}>
-                <Image
-                  source={
-                    tradeData?.[0]?.current_trade?.points > 0 ? IMAGES.ProfitIcon : IMAGES.LossIcon
-                  }
-                  style={styles.Profit_LossIcon}
-                />
+                <Image source={IMAGES.RupeesIcon} style={styles.Profit_LossIcon} />
                 <Text
                   style={[
                     styles.Datetext,
@@ -399,33 +396,6 @@ const RecentTradeScreen: React.FC = ({route}) => {
 
     return (
       <View style={styles.PrevTradecontainer}>
-        {/* <View
-          style={[
-            styles.profit_lossContainer,
-            {
-              borderColor: Points(item) === 'Profit' ? COLORS.PrimaryGreen : COLORS.Binance_red,
-            },
-          ]}>
-          <Text style={[styles.txt_point]} allowFontScaling={false}>
-            <Text
-              style={[
-                {
-                  color: Points(item) === 'Profit' ? COLORS.PrimaryGreen : COLORS.Binance_red,
-                },
-              ]}>
-              {Points(item)}
-            </Text>
-             
-            {Points(item) === 'Loss'
-              ? `-${item?.item[2]?.['profit/loss']} Points ₹-${(
-                  item?.item[2]?.['profit/loss'] * isTradeDataSuccess?.price
-                ).toFixed(2)}`
-              : `${item?.item[2]?.['profit/loss']} Points ₹${(
-                  item?.item[2]?.['profit/loss'] * isTradeDataSuccess?.price
-                ).toFixed(2)}`}
-            {' '}
-          </Text>
-        </View> */}
         <View
           style={{
             flexDirection: 'row',

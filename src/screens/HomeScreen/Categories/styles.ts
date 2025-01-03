@@ -29,6 +29,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingTop: scaleHeight(15),
+    paddingBottom: 10,
   },
   detailContainer: {
     overflow: 'hidden', // Ensures content doesn't spill over during animation

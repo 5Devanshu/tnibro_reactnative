@@ -16,7 +16,7 @@ const DropdownData = [
 const OpenTradeAdvisory = () => {
   const dispatch = useDispatch();
 
-  const [listOpnedata, setListOpenData] = useState(['']); //main data listing
+  const [listOpendata, setListOpenData] = useState(['']); //main data listing
   const [selectedItems, setSelectedItems] = useState('m');
 
   const AdvisoryTradeData = useSelector((state: any) => state.AdvisoryTradeSlice);
@@ -56,7 +56,7 @@ const OpenTradeAdvisory = () => {
       />
       <View style={styles.selectedValueContainer}>
         <FlatList
-          data={listOpnedata}
+          data={listOpendata}
           showsVerticalScrollIndicator={false}
           renderItem={({item}) => <CardList item={item} />}
           keyExtractor={(item, index) => index.toString()}

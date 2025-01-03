@@ -11,6 +11,7 @@ import {
   scaleWidth,
 } from '../../Constants/enums';
 import {navigation} from '../../Navigation/NavigationService';
+import FONTS from '../../Constants/enums/Fonts';
 
 const styles = StyleSheet.create({
   inRow: {
@@ -39,23 +40,19 @@ const styles = StyleSheet.create({
   },
   searchBar: {
     padding: scaleHeight(10),
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 1,
-    borderColor: '#D6D6D6',
-    borderRadius: scaleWidth(41),
-    backgroundColor: COLORS.PrimaryWhite,
+    borderRadius: scaleWidth(14),
+    backgroundColor: COLORS.PrimaryBackGround,
+    flex: 1,
+    marginRight: 20,
   },
   imageStyle: {
-    height: scaleHeight(15),
-    width: scaleWidth(15),
-    tintColor: '#878787',
+    height: scaleHeight(24),
+    width: scaleWidth(24),
   },
   searchText: {
-    fontSize: normalizeFont(10),
-    color: '#878787',
-    fontWeight: '400',
+    fontSize: normalizeFont(12),
+    color: COLORS.BorderColor,
+    fontFamily: FONTS.RobotoMedium,
     left: scaleWidth(10),
   },
 });
@@ -69,14 +66,15 @@ const HeaderBar = () => {
   };
   return (
     <View style={[styles.container, styles.inRow]}>
-      <View style={styles.searchBar}>
-        <TouchableOpacity style={styles.inRow} activeOpacity={1} onPress={onPress}>
-          <Image style={styles.imageStyle} source={IMAGES.BOTTOM_TAB_ICON.HomeSearch} />
-          <Text style={styles.searchText} allowFontScaling={false}>
-            {CONSTANT_TEXT.SEARCH_ANY_STOCKS}
-          </Text>
-        </TouchableOpacity>
-      </View>
+      <TouchableOpacity
+        style={[styles.inRow, styles.searchBar]}
+        activeOpacity={1}
+        onPress={onPress}>
+        <Image style={styles.imageStyle} source={IMAGES.BOTTOM_TAB_ICON.HomeSearch} />
+        <Text style={styles.searchText} allowFontScaling={false}>
+          {CONSTANT_TEXT.SEARCH_ANY_STOCKS}
+        </Text>
+      </TouchableOpacity>
       <View style={[styles.inRow, styles.iconView]}>
         <TouchableOpacity
           activeOpacity={1}

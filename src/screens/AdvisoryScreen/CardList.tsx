@@ -11,12 +11,11 @@ import {
 } from 'react-native';
 import FONTS from '../../Constants/enums/Fonts';
 import IMAGES from '../../Constants/enums/ImagesEnum';
-import {normalizeFont, scaleHeight, scaleWidth, styleBase} from '../../Constants/enums';
+import {COLORS, normalizeFont, scaleHeight, scaleWidth, styleBase} from '../../Constants/enums';
 import {formatDate} from '../Dashboard/TableComponent/utils';
 import RNFetchBlob from 'rn-fetch-blob';
-import DeviceInfo from 'react-native-device-info';
 
-const CardList = ({item}) => {
+const CardList = ({item, closeTrade = false}) => {
   //
   const requestStoragePermission = async url => {
     try {
@@ -93,74 +92,120 @@ const CardList = ({item}) => {
         </View>
         {/* closed Trade  */}
         {item?.adviosry_status === 'CLOSED' && (
-          <View style={[styles.header, {marginTop: scaleHeight(10)}]}>
+          <View style={[styles.header2, {marginTop: scaleHeight(10)}]}>
             <Image source={IMAGES.closedIcon} style={styles.calenderImage} />
-            <Text style={styles.postedDate} allowFontScaling={false}>
-              Closed trade on {formatDate(item?.advisoury_end_date) || '-'}
+            <Text style={styles.txtCloseTrade} allowFontScaling={false}>
+              Trade Closed on {formatDate(item?.advisoury_end_date) || '-'}
             </Text>
           </View>
         )}
-        {/* { Target Hit } */}
-        {item?.adviosry_status === 'CLOSED' && item?.is_target_hit === true && (
-          <View
-            style={{
-              backgroundColor: item?.is_target_hit === true ? '#CCFFAD' : '',
-              marginTop: scaleHeight(12),
-            }}>
-            <Text
-              style={[styles.targetHitTxt, {color: item?.is_target_hit === true ? '#005019' : ''}]}
-              allowFontScaling={false}>
-              {item?.is_target_hit === true ? 'TARGET HIT' : ''}
-            </Text>
-          </View>
-        )}
-
         {/* Stock Info */}
         <View style={styles.stockInfoContainer}>
           <View style={styles.stockHeader}>
+            {/* stock Name */}
             <View style={styleBase.inRow}>
               <Text style={styles.stockName} allowFontScaling={false}>
                 {item?.symbol_name || '-'}
               </Text>
               {item?.is_star ?? <Image source={IMAGES.STAR_ICON} style={styleBase.starStyle} />}
             </View>
-            <View style={styles.netGainContainer}>
-              <Text style={styles.netGainLabel} allowFontScaling={false}>
-                Net gain:{' '}
-              </Text>
-              <View style={styles.netGainBox}>
-                <Image source={IMAGES.WhiteUpicon} style={styles.gainIcon} />
-                <Text style={styles.netGainValue} allowFontScaling={false}>
-                  N/A%
+            {/* Net Gain */}
+            {item?.adviosry_status === 'CLOSED' && (
+              <View style={styles.netGainContainer}>
+                <Text style={styles.netGainLabel} allowFontScaling={false}>
+                  Net gain:{' '}
                 </Text>
+                {item?.profit_loss ? (
+                  <View
+                    style={[
+                      styles.netGainBox,
+                      {
+                        backgroundColor:
+                          item?.profit_loss && parseFloat(item?.profit_loss) > 0
+                            ? COLORS.PrimaryGreen
+                            : '#FF4D4F',
+                      },
+                    ]}>
+                    <Image
+                      source={
+                        item?.profit_loss && parseFloat(item?.profit_loss) > 0
+                          ? IMAGES.WhiteUpicon
+                          : IMAGES.GreenDownIcon
+                      }
+                      style={styles.gainIcon}
+                    />
+                    <Text style={styles.netGainValue} allowFontScaling={false}>
+                      {item?.profit_loss || '-'}
+                    </Text>
+                  </View>
+                ) : (
+                  <Text>-</Text>
+                )}
               </View>
-            </View>
+            )}
           </View>
-          {item?.adviosry_status === 'OPEN' && (
-            <View style={styles.priceInfo}>
-              <Text style={styles.price} allowFontScaling={false}>
-                ₹N/A
-              </Text>
-              <Text style={styles.priceChange} allowFontScaling={false}>
-                <Image source={IMAGES.GreenDownIcon} style={styles.changeIcon} />
-                {'  '}
-                N/A (N/A%)
-              </Text>
-            </View>
-          )}
         </View>
+        {/* Deccription */}
+        {item?.description && (
+          <Text
+            style={{
+              color: COLORS.PrimaryBlack,
+              fontSize: normalizeFont(10),
+              fontFamily: FONTS.RobotoRegular,
+              marginTop: scaleHeight(6),
+            }}>
+            {item?.description}
+          </Text>
+        )}
 
+        {/* { Target Hit - Miss } */}
+        {item?.adviosry_status === 'CLOSED' && !item?.exit_price && !item?.exit_price_date && (
+          <View
+            style={{
+              backgroundColor: item?.is_target_hit === true ? COLORS.PrimaryGreen : '#FF4D4F',
+              marginTop: scaleHeight(12),
+            }}>
+            <Text style={styles.targetHitTxt} allowFontScaling={false}>
+              {item?.is_target_hit === true ? 'TARGET HIT' : 'TARGET MISS'}
+            </Text>
+          </View>
+        )}
+        {/* Early Exit */}
+        {item?.adviosry_status === 'CLOSED' && item?.exit_price && item?.exit_price_date && (
+          <View
+            style={{
+              backgroundColor: '#4A4A4A',
+              marginTop: scaleHeight(12),
+            }}>
+            <Text style={styles.targetHitTxt} allowFontScaling={false}>
+              {'EARLY EXIT'}
+            </Text>
+          </View>
+        )}
         {/* Suggested Entry */}
-        <View style={styles.suggestedEntryContainer}>
+        <View style={styles.suggestedView}>
           <Text style={styles.suggestedEntryText} allowFontScaling={false}>
-            Suggested entry at Price ₹{item?.entry_price || '-'}
-          </Text>
-          <View style={styles.divider} />
-          <Text style={styles.suggestedEntryText} allowFontScaling={false}>
-            entry range: {item?.price_range || '-'}
+            Suggested Entry At {item?.entry_price || '-'}
           </Text>
         </View>
 
+        {/* Exite Price */}
+        {item?.adviosry_status === 'CLOSED' && item?.exit_price && item?.exit_price_date && (
+          <View style={styles.entry_rangeContainer}>
+            <Text style={styles.suggestedEntryText2} allowFontScaling={false}>
+              EXIT PRICE {item?.exit_price || '-'}
+            </Text>
+          </View>
+        )}
+        {/* Entry Range */}
+        {item?.adviosry_status === 'OPEN' && (
+          <View style={styles.entry_rangeContainer}>
+            <Text style={styles.suggestedEntryText2} allowFontScaling={false}>
+              ENTRY RANGE {item?.price_range || '-'}
+            </Text>
+          </View>
+        )}
+        {/* </View> */}
         {/* Details: Stoploss, Target, Duration */}
         <View style={styles.detailsContainer}>
           <View style={styles.detailItem}>
@@ -168,7 +213,7 @@ const CardList = ({item}) => {
               Stoploss
             </Text>
             <Text style={styles.detailValue} allowFontScaling={false}>
-              ₹{item?.stoploss_price || '-'}
+              {item?.stoploss_price ? '₹' : ''} {item?.stoploss_price || '-'}
             </Text>
           </View>
           <View style={styles.detailItem}>
@@ -181,7 +226,7 @@ const CardList = ({item}) => {
           </View>
           <View style={styles.detailItem}>
             <Text style={styles.detailLabel} allowFontScaling={false}>
-              Hold duration
+              Hold
             </Text>
             <Text style={styles.detailValue} allowFontScaling={false}>
               {item?.adviosry_duration || '-'}
@@ -215,18 +260,6 @@ const CardList = ({item}) => {
             <Image source={IMAGES.DownloadIcon} style={styles.shareIcon} />
           </TouchableOpacity>
         </View>
-
-        {/* Potential Left */}
-        {item?.adviosry_status === 'OPEN' && (
-          <View style={styles.potentialLeftContainer}>
-            <Text style={styles.potentialLeftLabel} allowFontScaling={false}>
-              Potential left:
-            </Text>
-            <Text style={styles.potentialLeftValue} allowFontScaling={false}>
-              N/A%
-            </Text>
-          </View>
-        )}
       </View>
     </View>
   );
@@ -234,7 +267,7 @@ const CardList = ({item}) => {
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: '#EDFFE8',
+    backgroundColor: '#F4F5F7',
     borderRadius: scaleWidth(18),
     borderColor: '#B8B8B8',
     paddingHorizontal: scaleWidth(10),
@@ -242,10 +275,10 @@ const styles = StyleSheet.create({
     marginBottom: scaleHeight(16),
   },
   cardContent: {
-    backgroundColor: '#fff',
-    borderColor: '#000',
-    borderWidth: 1,
-    borderRadius: scaleWidth(6),
+    backgroundColor: COLORS.PrimaryWhite,
+    borderColor: '#4BD874',
+    borderWidth: 0.5,
+    borderRadius: scaleWidth(31),
     paddingHorizontal: scaleWidth(15),
     paddingTop: scaleHeight(15),
     paddingBottom: scaleHeight(10),
@@ -253,13 +286,29 @@ const styles = StyleSheet.create({
   header: {
     flexDirection: 'row',
     alignItems: 'center',
+    backgroundColor: COLORS.PrimaryGreen,
+    position: 'absolute',
+    alignSelf: 'center',
+    marginTop: -15,
+    padding: 7,
+    borderRadius: 17,
   },
   calenderImage: {
-    height: scaleHeight(25),
-    width: scaleWidth(25),
+    height: scaleHeight(20),
+    width: scaleWidth(20),
+  },
+  header2: {
+    flexDirection: 'row',
+    alignItems: 'center',
   },
   postedDate: {
-    color: '#000',
+    color: COLORS.PrimaryWhite,
+    fontSize: normalizeFont(12),
+    fontFamily: FONTS.RobotoMedium,
+    marginLeft: scaleWidth(5),
+  },
+  txtCloseTrade: {
+    color: COLORS.PrimaryBlack,
     fontSize: normalizeFont(14),
     fontFamily: FONTS.RobotoRegular,
     marginLeft: scaleWidth(5),
@@ -269,6 +318,7 @@ const styles = StyleSheet.create({
     fontSize: normalizeFont(12),
     fontFamily: FONTS.RobotoMedium,
     paddingVertical: scaleHeight(6),
+    color: COLORS.PrimaryWhite,
   },
   stockInfoContainer: {
     marginTop: scaleHeight(13),
@@ -278,8 +328,8 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   stockName: {
-    fontSize: normalizeFont(16),
-    color: '#000',
+    fontSize: normalizeFont(20),
+    color: COLORS.PrimaryBlack,
     fontFamily: FONTS.RobotoBold,
     letterSpacing: 1,
   },
@@ -289,8 +339,8 @@ const styles = StyleSheet.create({
   },
   netGainLabel: {
     fontSize: normalizeFont(12),
-    color: '#000',
-    fontFamily: FONTS.RobotoMedium,
+    color: COLORS.PrimaryBlack,
+    fontFamily: FONTS.RobotoRegular,
     letterSpacing: 0.4,
   },
   netGainBox: {
@@ -302,73 +352,64 @@ const styles = StyleSheet.create({
     borderRadius: scaleWidth(3),
   },
   gainIcon: {
-    height: scaleHeight(9),
+    height: scaleHeight(10),
     width: scaleWidth(12),
   },
   netGainValue: {
     fontSize: normalizeFont(12),
-    color: '#FFF',
+    color: COLORS.PrimaryWhite,
     fontFamily: FONTS.RobotoRegular,
-    backgroundColor: '#007424',
     marginLeft: scaleWidth(5),
   },
-  priceInfo: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginTop: scaleHeight(10),
-  },
-  price: {
-    fontSize: normalizeFont(11),
-    color: '#18171F',
-    fontFamily: FONTS.RobotoRegular,
-  },
-  priceChange: {
-    fontSize: normalizeFont(11),
-    color: '#18171F',
-    fontFamily: FONTS.RobotoRegular,
-    marginLeft: scaleWidth(10),
-  },
-  changeIcon: {
-    height: scaleHeight(9),
-    width: scaleWidth(12),
-  },
-  suggestedEntryContainer: {
+  suggestedView: {
     borderRadius: scaleWidth(10),
-    paddingHorizontal: scaleWidth(20),
-    paddingVertical: scaleHeight(10),
-    borderColor: '#5B4F65',
+    paddingVertical: scaleHeight(9),
+    backgroundColor: '#265B26',
+    marginTop: scaleHeight(12),
+  },
+  entry_rangeContainer: {
+    borderRadius: scaleWidth(10),
+    borderColor: COLORS.PrimaryGreen,
     borderWidth: 1,
-    marginVertical: scaleHeight(20),
+    paddingVertical: scaleHeight(10),
+    marginTop: scaleHeight(9),
   },
   suggestedEntryText: {
     textAlign: 'center',
     fontFamily: FONTS.RobotoMedium,
-    fontSize: normalizeFont(12),
-    color: '#2A401D',
+    fontSize: normalizeFont(14),
+    color: COLORS.PrimaryWhite,
   },
-  divider: {
-    borderWidth: 0.5,
-    borderColor: '#5B4F65',
-    marginVertical: scaleHeight(8),
-    backgroundColor: '#5B4F65',
+  suggestedEntryText2: {
+    textAlign: 'center',
+    fontFamily: FONTS.RobotoMedium,
+    fontSize: normalizeFont(13),
+    color: COLORS.PrimaryBlack,
   },
   detailsContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     marginBottom: scaleHeight(18),
+    marginTop: scaleHeight(15),
   },
   detailItem: {
     alignItems: 'center',
+    borderWidth: 1,
+    borderColor: COLORS.PrimaryGreen,
+    paddingVertical: scaleHeight(13),
+    paddingHorizontal: scaleWidth(10),
+    borderRadius: 8,
   },
   detailLabel: {
-    fontSize: normalizeFont(11),
-    color: '#18171F',
+    fontSize: normalizeFont(14),
+    color: COLORS.BorderColor,
     fontFamily: FONTS.RobotoMedium,
   },
   detailValue: {
-    fontSize: normalizeFont(11),
+    fontSize: normalizeFont(12),
     fontFamily: FONTS.RobotoRegular,
-    color: '#18171F',
+    color: COLORS.PrimaryBlack,
+    marginTop: scaleHeight(7),
   },
   pdfContainer: {
     flexDirection: 'row',
@@ -403,23 +444,6 @@ const styles = StyleSheet.create({
     height: scaleHeight(16.127),
     resizeMode: 'contain',
   },
-  potentialLeftContainer: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-  },
-  potentialLeftLabel: {
-    fontSize: normalizeFont(14),
-    color: '#18171F',
-    fontFamily: FONTS.RobotoBold,
-  },
-  potentialLeftValue: {
-    fontSize: normalizeFont(14),
-    fontFamily: FONTS.RobotoBold,
-    color: '#007424',
-  },
 });
 
 export default React.memo(CardList);
-
-// /investment
-//long term

@@ -66,10 +66,9 @@ const styles = StyleSheet.create({
     }),
   },
   searchIcon: {
-    height: scaleHeight(15),
-    width: scaleWidth(15),
+    height: scaleHeight(24),
+    width: scaleWidth(24),
     marginRight: 10,
-    tintColor: '#878787',
   },
   searchInput: {
     flex: 1,

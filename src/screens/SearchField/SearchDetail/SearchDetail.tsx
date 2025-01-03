@@ -34,6 +34,8 @@ import {ROUTE_NAME, styleBase} from '../../../Constants/enums';
 import LinearGradient from 'react-native-linear-gradient';
 import {showSubscriptionAlert} from '../../../utils/showSubscriptionAlert';
 import FONTS from '../../../Constants/enums/Fonts';
+import MainContainer from '../../../Components/MainContainer';
+import TitleWithBackBtnHeader from '../../../Components/BackButton/TitleWithBackBtnHeader';
 
 interface SearchDetailProps {
   // navigation: any;
@@ -71,11 +73,14 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
 
   const [startedDate, setStartedDate] = useState(today); //startDate// use to show current date and
 
+  // useEffect(() => {
+  //   if (isFocused) {
+  //     handleSearchData();
+  //   }
+  // }, [isFocused]);
   useEffect(() => {
-    if (isFocused) {
-      handleSearchData();
-    }
-  }, [isFocused]);
+    handleSearchData();
+  }, []);
 
   const handleSearchData = () => {
     dispatch(postSearchDetail({symbol: symbol, segment: segment, timeframe: formattedDate}));
@@ -173,12 +178,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
     return moment(date, 'YYYY/MM/DD').format('dddd, MMM D, YYYY');
   }
   const HeaderCard = ({item}) => {
-    const Tag = ({text}) => (
-      <View style={styles.tag}>
-        <Text style={styles.tagText}>{text}</Text>
-      </View>
-    );
-    const New_Array = item => {
+    const CategoryCard = item => {
       return (
         <View
           style={{
@@ -188,8 +188,12 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
           }}>
           {item?.item?.category_indices
             ?.filter(cat => cat != 'all')
-            ?.map((category, index) => (
-              <Tag key={index} text={category} />
+            ?.map(category => (
+              <View style={styles.tag}>
+                <Text style={styles.tagText} allowFontScaling={false}>
+                  {category}
+                </Text>
+              </View>
             ))}
         </View>
       );
@@ -199,11 +203,13 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
       <View>
         <View
           style={{
-            flexDirection: 'row',
-            flex: 1,
-            justifyContent: 'space-between',
-            alignItems: 'center',
+            backgroundColor: COLORS.PrimaryWhite,
+            marginHorizontal: scaleWidth(20),
+            borderRadius: 16,
+            paddingVertical: scaleHeight(15),
+            paddingHorizontal: scaleWidth(13),
           }}>
+          {/* Symbol Name */}
           <View style={styleBase.inRow}>
             <Text allowFontScaling={false} style={styles.SymbolName}>
               {item?.symbol.replace('%26', '&')}
@@ -215,22 +221,120 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
               />
             )}
           </View>
-          <Image
-            style={{resizeMode: 'contain', width: scaleWidth(120)}}
-            source={IMAGES.Logotnibro}
-          />
-        </View>
-        <Text
-          style={{
-            marginTop: scaleHeight(5),
-            fontSize: normalizeFont(15),
-            color: COLORS.Black,
-            fontFamily: FONTS.RobotoRegular,
-          }}>
-          {item?.company_name}
-        </Text>
-        <View style={styles.BuysignalView}>
-          <View style={{width: '65%'}}>
+          {/* Company Name */}
+          <Text
+            style={{
+              marginTop: scaleHeight(5),
+              fontSize: normalizeFont(13),
+              color: COLORS.BorderColor,
+              fontFamily: FONTS.RobotoRegular,
+            }}
+            allowFontScaling={false}>
+            {item?.company_name}
+          </Text>
+          {/* Recent Performance */}
+          <LinearGradient colors={['#4BD874', '#2E8447']} style={styles.lineaGradient}>
+            <TouchableOpacity
+              style={styles.PerformanceContainer}
+              onPress={() =>
+                navigation(ROUTE_NAME.STOCK_PREDICTIONS, {
+                  symbol_id: isSearchDetailSuccess?.response?.data?.symbol_id,
+                  symbol: symbol,
+                })
+              }>
+              <Image source={IMAGES.RecentperIcon} style={styles.performanceIcon} />
+              <Text style={styles.TextRecent} allowFontScaling={false}>
+                Recent Performance Of Green Signal
+              </Text>
+            </TouchableOpacity>
+          </LinearGradient>
+
+          {/* Sectors */}
+          <View style={styles.HoldView}>
+            <View style={{width: item?.recommended?.hold === 'true' ? '80%' : '100%'}}>
+              <CategoryCard item={item} />
+            </View>
+            {item?.recommended?.hold === 'true' && (
+              <View>
+                <Image resizeMode="contain" style={styles.HoldImage} source={IMAGES.Hold_Icon} />
+              </View>
+            )}
+          </View>
+          {/* Gray Area */}
+          {!isSearchDetailSuccess?.response?.is_grey === true && (
+            <View style={styles.greyContainer}>
+              <Text style={styles.txtgreyarea} allowFontScaling={false}>
+                Gray Signal : {isSearchDetailSuccess?.response?.gray_text}
+              </Text>
+            </View>
+          )}
+          {/* Alert Chat Icon */}
+          <View
+            style={{
+              marginTop: scaleHeight(20),
+              flexDirection: 'row',
+              justifyContent: showAlertIcon ? 'space-between' : 'flex-start',
+            }}>
+            <TouchableOpacity
+              onPress={() => handleWebViewLink(stockDetail?.symbol)}
+              style={{justifyContent: 'center', alignItems: 'center'}}>
+              <Image
+                alt=""
+                resizeMode="contain"
+                style={styles.ChartIcon}
+                source={IMAGES.Chart_icon}
+              />
+              <Text style={styles.txtTitle} allowFontScaling={false}>
+                Chart
+              </Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={{justifyContent: 'center', alignItems: 'center'}}
+              onPress={() => handleAlertSubscribe(stockDetail?.symbol, stockDetail?.symbol_id)}>
+              <Image
+                alt=""
+                resizeMode="contain"
+                style={[{width: scaleWidth(44), height: scaleHeight(44)}]}
+                source={IMAGES.Addalert}
+              />
+              <Text style={styles.txtTitle} allowFontScaling={false}>
+                Add Alerts
+              </Text>
+            </TouchableOpacity>
+            {showAlertIcon && (
+              <TouchableOpacity // bell icon of alert no use
+                onPress={() => handleAlertEdit()}
+                style={{justifyContent: 'center', alignItems: 'center'}}>
+                <Image
+                  alt=""
+                  resizeMode="contain"
+                  style={[{width: 44, height: 44}]}
+                  source={IMAGES.Edit_Notification}
+                />
+                <Text style={styles.txtTitle} allowFontScaling={false}>
+                  Edit Alerts
+                </Text>
+              </TouchableOpacity>
+            )}
+            {showAlertIcon && (
+              <TouchableOpacity
+                onPress={() => handleDeleteAlert()}
+                style={{justifyContent: 'center', alignItems: 'center'}}>
+                <Image
+                  alt=""
+                  resizeMode="contain"
+                  style={[{width: 44, height: 44}]}
+                  source={IMAGES.Kill_Notification}
+                />
+                <Text style={styles.txtTitle} allowFontScaling={false}>
+                  Delete
+                </Text>
+              </TouchableOpacity>
+            )}
+          </View>
+          {/* Recommendation */}
+
+          {/* <View style={styles.BuysignalView}>
             <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
               <View>
                 <Text
@@ -254,6 +358,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
                 <Text allowFontScaling={false} style={styles.signalDate}>
                   on {formatdDate(item?.recommended?.date)} at
                 </Text>
+
                 <Text allowFontScaling={false} style={styles.HighLowText}>
                   {item?.recommended?.recommendation_signal === 'Buy' ? 'High' : 'Low'}
                   {' '}made after{'\n'}our{' '}
@@ -326,194 +431,204 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
                 </Text>
               </View>
             </View>
-          </View>
-
-          {/* this is for Alert box */}
-          <View style={{width: '30%', alignItems: 'flex-end'}}>
-            <View style={{flexDirection: 'row'}}>
-              <TouchableWithoutFeedback
-                style={{}}
-                onPress={() => handleWebViewLink(stockDetail?.symbol)}>
-                <Image ///chart Icon
-                  alt=""
-                  resizeMode="contain"
-                  style={styles.ChartIcon}
-                  source={IMAGES.Chart_icon}
-                />
-              </TouchableWithoutFeedback>
-              <TouchableOpacity //add alert text
-                onPress={() => handleAlertSubscribe(stockDetail?.symbol, stockDetail?.symbol_id)}
-                style={{}}>
-                <Image
-                  alt=""
-                  resizeMode="contain"
-                  style={[
-                    {width: scaleWidth(34), height: scaleHeight(34), marginLeft: scaleWidth(10)},
-                  ]}
-                  source={IMAGES.Addalert}
-                />
-              </TouchableOpacity>
+          </View> */}
+        </View>
+        {/* 
+          {
+            color:
+              item?.recommended?.recommendation_signal === 'Buy'
+               ? COLORS.Binance_green
+                : COLORS.Binance_red,
+           }, */}
+        <View
+          style={{
+            marginTop: 43,
+            backgroundColor: COLORS.PrimaryWhite,
+            paddingHorizontal: scaleWidth(20),
+            paddingVertical: scaleHeight(14),
+          }}>
+          {/* Red Alert Given ON */}
+          <View
+            style={{
+              backgroundColor: COLORS.PrimaryBackGround,
+              padding: 11,
+              flexDirection: 'row',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              marginBottom: 14,
+              borderRadius: 8,
+            }}>
+            <Text allowFontScaling={false} style={styles.signalText}>
+              {item?.recommended?.recommendation_signal === 'Buy' ? 'Green Signal ' : 'Red Alert '}
+              given on {formatdDate(item?.recommended?.date)} at{' '}
+            </Text>
+            <View
+              style={{
+                backgroundColor: COLORS.PrimaryWhite,
+                borderRadius: 6,
+                paddingVertical: scaleHeight(11),
+                paddingHorizontal: scaleWidth(15),
+              }}>
+              <Text
+                style={[
+                  styles.txtPrice,
+                  {
+                    color:
+                      item?.recommended?.recommendation_signal === 'Buy'
+                        ? COLORS.Binance_green
+                        : COLORS.Binance_red,
+                  },
+                ]}>
+                {item?.recommended?.buyprice || item?.recommended?.sellprice || '--'}
+              </Text>
             </View>
-            {showAlertIcon && (
-              <View style={{flexDirection: 'row', marginTop: 5}}>
-                <TouchableOpacity // bell icon of alert no use
-                  onPress={() => handleAlertEdit()}>
-                  <Image
-                    alt=""
-                    resizeMode="contain"
-                    style={[{width: 34, height: 34}]}
-                    source={IMAGES.Edit_Notification}
-                  />
-                </TouchableOpacity>
-                <TouchableOpacity onPress={() => handleDeleteAlert()}>
-                  <Image
-                    alt=""
-                    resizeMode="contain"
-                    style={[{width: 34, height: 34, marginLeft: 10}]}
-                    source={IMAGES.Kill_Notification}
-                  />
-                </TouchableOpacity>
-              </View>
-            )}
+          </View>
+          {/*  Hign / Low Made after */}
+          <View
+            style={{
+              backgroundColor: COLORS.PrimaryBackGround,
+              padding: 11,
+              flexDirection: 'row',
+              marginBottom: 14,
+              borderRadius: 8,
+              justifyContent: 'space-between',
+              alignItems: 'center',
+            }}>
+            <Text allowFontScaling={false} style={styles.HighLowText}>
+              {item?.recommended?.recommendation_signal === 'Buy' ? 'High ' : 'Low '}
+              made after our
+              {item?.recommended?.recommendation_signal === 'Buy' ? ' Green Signal ' : ' Red Alert'}
+            </Text>
+            <View
+              style={{
+                backgroundColor: COLORS.PrimaryWhite,
+                borderRadius: 6,
+                paddingVertical: scaleHeight(11),
+                paddingHorizontal: scaleWidth(15),
+              }}>
+              <Text allowFontScaling={false} style={styles.HighLowPrice}>
+                {item?.recommended?.low || item?.recommended?.high || '--'}
+              </Text>
+            </View>
+          </View>
+          {/* Gain / Save */}
+          <View style={styles.HighLowView}>
+            <Text allowFontScaling={false} style={styles.GainSaveText}>
+              GAIN / SAVE{' '}
+            </Text>
+            <View style={styles.pctView}>
+              <Image //UP down arrow
+                source={item?.recommended?.color === 'red' ? IMAGES.Down_Arrow : IMAGES.Up_Arrow}
+                style={{
+                  width: 10,
+                  height: 10,
+                  tintColor: item?.recommended?.color,
+                }}
+              />
+
+              <Text allowFontScaling={false} style={styles.Percentage}>
+                {item?.recommended?.pct || '--'}
+              </Text>
+            </View>
           </View>
         </View>
-        <View style={styles.HoldView}>
-          <View style={{width: '80%'}}>
-            <New_Array item={item} />
+        {/* Back Testing */}
+        <View style={{marginHorizontal: scaleWidth(35)}}>
+          <Text allowFontScaling={false} style={styles.backtesting}>
+            Back Testing
+          </Text>
+          <View style={styles.backtestingcontainer}>
+            <TouchableWithoutFeedback onPress={handleOnPressStartDate}>
+              <Image
+                alt=""
+                resizeMode="contain"
+                style={styles.calendarIcon}
+                source={IMAGES.calendar}
+              />
+            </TouchableWithoutFeedback>
+            <Text allowFontScaling={false} style={styles.backtesingDes}>
+              {CONSTANT_TEXT.BACK_TESING_DEC}
+            </Text>
           </View>
-          {item?.recommended?.hold === 'true' && (
-            <View>
-              <Image resizeMode="contain" style={styles.HoldImage} source={IMAGES.Hold_Icon} />
+          {showbackTesting && (
+            <View
+              style={{
+                marginTop: scaleHeight(20),
+              }}>
+              <View style={styles.Reccom_View}>
+                <Text allowFontScaling={false} style={styles.txt_SignalSince}>
+                  Our Signal On{' '}
+                </Text>
+                <Text allowFontScaling={false} style={styles.recommendationDate}>
+                  {formatDate(selectedStartDate)}
+                </Text>
+              </View>
+              <View style={styles.Reccom_View}>
+                <Text
+                  allowFontScaling={false}
+                  style={[
+                    styles.Txtrecommendation_Signal,
+                    {
+                      color:
+                        isSearchDetailSuccess?.response?.recommendation?.recommendation_signal ===
+                        'Buy'
+                          ? '#339502'
+                          : COLORS.Binance_red,
+                    },
+                  ]}>
+                  {'  '}
+                  {isSearchDetailSuccess?.response?.recommendation?.recommendation_signal === 'Buy'
+                    ? 'Green Signal'
+                    : 'Red Alert'}
+                </Text>
+                <Text> {'  '}</Text>
+              </View>
+            </View>
+          )}
+          {showbackTesting && (
+            <View style={{marginTop: scaleHeight(8), marginBottom: scaleHeight(10)}}>
+              <Text allowFontScaling={false} style={styles.txt_SignalSince}>
+                We're giving{' '}
+                <Text
+                  allowFontScaling={false}
+                  style={[
+                    styles.Txtrecommendation_Signal,
+                    {
+                      color:
+                        isSearchDetailSuccess?.response?.recommendation?.recommendation_signal ===
+                        'Buy'
+                          ? '#339502'
+                          : COLORS.Binance_red,
+                    },
+                  ]}>
+                  {isSearchDetailSuccess?.response?.recommendation?.recommendation_signal === 'Buy'
+                    ? 'Green Signal'
+                    : 'Red Alert'}
+                </Text>
+              </Text>
+              <View style={styles.Reccom_View}>
+                <Text allowFontScaling={false} style={styles.txt_SignalSince}>
+                  since:
+                </Text>
+                {isSearchDetailError ? (
+                  <Text style={[styles.TxtNoResult2]}>Date is out of range</Text>
+                ) : (
+                  <View style={styles.Reccom_View}>
+                    <Text allowFontScaling={false} style={styles.recommendationDate}>
+                      {' '}
+                      {formatDate(isSearchDetailSuccess?.response?.recommendation?.date)}
+                    </Text>
+                    <Text style={styles.txt_SignalSince}>
+                      {'  '}at{' '}
+                      {isSearchDetailSuccess?.response?.recommendation?.buyprice ||
+                        isSearchDetailSuccess?.response?.recommendation?.sellprice}
+                    </Text>
+                  </View>
+                )}
+              </View>
             </View>
           )}
         </View>
-        {isSearchDetailSuccess?.response?.is_grey === true && (
-          <View style={styles.greyareaContainer}>
-            <View style={styles.greyContainer}>
-              <Text style={styles.txtgreyarea}>
-                Gray Signal : <Text> {isSearchDetailSuccess?.response?.gray_text} </Text>
-              </Text>
-            </View>
-            {/* <Text style={styles.greyareaDesc}>{isSearchDetailSuccess?.response?.gray_text} </Text> */}
-          </View>
-        )}
-
-        {/* backend testing */}
-        <LinearGradient colors={['#4BD874', '#2E8447']} style={styles.lineaGradient}>
-          <TouchableOpacity
-            style={styles.PerformanceContainer}
-            onPress={() =>
-              navigation(ROUTE_NAME.STOCK_PREDICTIONS, {
-                symbol_id: isSearchDetailSuccess?.response?.data?.symbol_id,
-                symbol: symbol,
-              })
-            }>
-            <Image source={IMAGES.RecentperIcon} style={styles.performanceIcon} />
-            <Text style={styles.TextRecent} allowFontScaling={false}>
-              Recent performance of green signal
-            </Text>
-          </TouchableOpacity>
-        </LinearGradient>
-
-        <Text allowFontScaling={false} style={styles.backtesting}>
-          Back Testing
-        </Text>
-        <View style={styles.backtestingcontainer}>
-          <TouchableWithoutFeedback onPress={handleOnPressStartDate}>
-            <Image //calendar
-              alt=""
-              resizeMode="contain"
-              style={styles.calendarIcon}
-              source={IMAGES.calendar}
-            />
-          </TouchableWithoutFeedback>
-          <Text allowFontScaling={false} style={styles.backtesingDes}>
-            {CONSTANT_TEXT.BACK_TESING_DEC}
-          </Text>
-        </View>
-        {/* Our Recommendation On or Before */}
-        {showbackTesting && (
-          <View
-            style={{
-              marginTop: scaleHeight(20),
-            }}>
-            <View style={styles.Reccom_View}>
-              <Text allowFontScaling={false} style={styles.txt_SignalSince}>
-                Our Signal On{' '}
-              </Text>
-              <Text allowFontScaling={false} style={styles.recommendationDate}>
-                {formatDate(selectedStartDate)}
-              </Text>
-            </View>
-            <View style={styles.Reccom_View}>
-              {/* <Text allowFontScaling={false} style={styles.recommendationDate}>
-              {formatDate(selectedStartDate)} 
-            </Text> */}
-              <Text
-                allowFontScaling={false}
-                style={[
-                  styles.Txtrecommendation_Signal,
-                  {
-                    color:
-                      isSearchDetailSuccess?.response?.recommendation?.recommendation_signal ===
-                      'Buy'
-                        ? '#339502'
-                        : COLORS.Binance_red,
-                  },
-                ]}>
-                {'  '}
-                {isSearchDetailSuccess?.response?.recommendation?.recommendation_signal === 'Buy'
-                  ? 'Green Signal'
-                  : 'Red Alert'}
-              </Text>
-              <Text> {'  '}</Text>
-            </View>
-          </View>
-        )}
-        {/* We're recommending */}
-        {showbackTesting && (
-          <View style={{marginTop: scaleHeight(8), marginBottom: scaleHeight(10)}}>
-            <Text allowFontScaling={false} style={styles.txt_SignalSince}>
-              We're giving{' '}
-              <Text
-                allowFontScaling={false}
-                style={[
-                  styles.Txtrecommendation_Signal,
-                  {
-                    color:
-                      isSearchDetailSuccess?.response?.recommendation?.recommendation_signal ===
-                      'Buy'
-                        ? '#339502'
-                        : COLORS.Binance_red,
-                  },
-                ]}>
-                {isSearchDetailSuccess?.response?.recommendation?.recommendation_signal === 'Buy'
-                  ? 'Green Signal'
-                  : 'Red Alert'}
-              </Text>
-            </Text>
-            <View style={styles.Reccom_View}>
-              <Text allowFontScaling={false} style={styles.txt_SignalSince}>
-                since:
-              </Text>
-              {isSearchDetailError ? (
-                <Text style={[styles.TxtNoResult2]}>Date is out of range</Text>
-              ) : (
-                <View style={styles.Reccom_View}>
-                  <Text allowFontScaling={false} style={styles.recommendationDate}>
-                    {' '}
-                    {formatDate(isSearchDetailSuccess?.response?.recommendation?.date)}
-                  </Text>
-                  <Text style={styles.txt_SignalSince}>
-                    {'  '}at{' '}
-                    {isSearchDetailSuccess?.response?.recommendation?.buyprice ||
-                      isSearchDetailSuccess?.response?.recommendation?.sellprice}
-                  </Text>
-                </View>
-              )}
-            </View>
-          </View>
-        )}
       </View>
     );
   };
@@ -608,24 +723,9 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
     goBack();
   };
   return (
-    <ScrollView
-      style={styles.scrollContainer}
-      refreshControl={
-        <RefreshControl
-          refreshing={refreshing}
-          onRefresh={onRefresh}
-          tintColor="#000"
-          colors={['#000']}
-        />
-      }>
-      <View style={styles.backIconContainer}>
-        <Pressable onPress={GoBack} hitSlop={styles.hitSlop}>
-          <Image source={IMAGES.Back_Icon} style={styles.backIcon} />
-        </Pressable>
-        <Text allowFontScaling={false} style={styles.heardertext}>
-          Details
-        </Text>
-      </View>
+    <MainContainer bgColor={COLORS.PrimaryBackGround}>
+      <TitleWithBackBtnHeader centerTitle="Details" onPressBackArrow={GoBack} />
+
       {isloader ? (
         <View style={styles.ActivityIndicator}>
           <ActivityIndicator size={CONSTANT_TEXT.LARGE} color="blue" />
@@ -633,106 +733,117 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
       ) : isSearchDetailError ? (
         <View style={styles.loaderContainer}>
           <Text allowFontScaling={false} style={styles.danger}>
-            Data not Available, try after sometime.
+            No results found
           </Text>
         </View>
       ) : (
-        <View style={styles.container}>
-          <View style={styles.headerView}>
+        <ScrollView
+          style={styles.scrollContainer}
+          refreshControl={
+            <RefreshControl
+              refreshing={refreshing}
+              onRefresh={onRefresh}
+              tintColor="#000"
+              colors={['#000']}
+            />
+          }>
+          <View style={styles.container}>
             <HeaderCard item={stockDetail} />
+            <View style={styles.stockDetailContainer}>
+              <Text allowFontScaling={false} style={styles.txtStockDetail}>
+                Stock Details
+              </Text>
+              {/* <ContentDetail Detail={'CURRENT PRICE'} Value={stockDetail?.CMP} /> */}
+              <ContentDetail
+                Detail={'% CHANGE'}
+                check={true}
+                percent={stockDetail?.pChange}
+                colors={stockDetail?.pChange >= 0 ? COLORS.Binance_green : COLORS.Binance_red}
+              />
+              <ContentDetail
+                Detail={'VOL %'}
+                Value={[stockDetail?.volume]}
+                check={true}
+                percent={stockDetail?.pvolumeChange}
+                colors={stockDetail?.pvolumeChange >= 0 ? COLORS.Binance_green : COLORS.Binance_red}
+              />
+              <ContentDetail
+                Detail={' 7 DAYS AVG VOL %'}
+                Value={[parsedObject1?.volume]}
+                check={true}
+                percent={parsedObject1?.volume_pcnt}
+                colors={parsedObject1?.volume_pcnt >= 0 ? COLORS.Binance_green : COLORS.Binance_red}
+              />
+              <ContentDetail
+                Detail={'10 DAYS AVG\nVOL %'}
+                Value={[stockDetail?.ten_days_avgVolume]}
+                check={true}
+                percent={stockDetail?.ten_days_avg_pChange}
+                colors={
+                  stockDetail?.ten_days_avg_pChange >= 0 ? COLORS.Binance_green : COLORS.Binance_red
+                }
+              />
+              <ContentDetail
+                Detail={'VOL GREATEST'}
+                Value={[
+                  stockDetail?.volume_greatest,
+                  stockDetail?.volume_greatest > 0 ? CONSTANT_TEXT.DAYS_AGO : CONSTANT_TEXT.DAY_AGO,
+                ]}
+              />
+              <ContentDetail
+                Detail={'PREVIOUS DAY\nCANDLESTICK PATTERN'}
+                Value={[stockDetail?.previous_pattern]}
+              />
+              <ContentDetail
+                Detail={'CURRENT CANDLESTICK\nPATTERN'}
+                Value={[stockDetail?.pattern]}
+              />
+              <ContentDetail Detail={'OPEN'} Value={[stockDetail?.open]} />
+              <ContentDetail Detail={'HIGH'} Value={[stockDetail?.high]} />
+              <ContentDetail Detail={'LOW'} Value={[stockDetail?.low]} />
+              <ContentDetail Detail={'PREV CLOSE'} Value={[stockDetail?.previous_close]} />
+              <ContentDetail
+                Detail={`52 Weeks High\nmade ${parsedObject3?.year_high_day_ago} days ago.`}
+                Value={[parsedObject3?.year_high || CONSTANT_TEXT.BLANK_FIELD]}
+                check="high"
+              />
+              <ContentDetail
+                Detail={`52 Weeks Low\nmade ${parsedObject?.year_low_day_ago} days ago.`}
+                Value={[parsedObject?.year_low || '---']}
+                check="low"
+              />
+            </View>
+            {showPriceDialog ? ( // open modal when we click on bell icon
+              <PriceAlertPopup
+                isVisible={showPriceDialog} //// show modal
+                onCancel={onCancelAlert}
+                symbol={activeSymbol} //send symbol
+                defaultPrice={activePrice} //send cmp current market price
+                defaultData={defaultData}
+                symbolId={symbolId} // send symbol id
+                ischeck={true}
+              />
+            ) : null}
+            <DatePicker
+              mode="date"
+              modal
+              open={open}
+              maximumDate={new Date()}
+              date={startedDate}
+              onConfirm={date => {
+                setOpen(false);
+                setSelectedStartDate(date);
+                handleCloseModal(date);
+                setShowBackTesting(true);
+              }}
+              onCancel={() => {
+                setOpen(false);
+              }}
+            />
           </View>
-          <View style={styles.stockDetailContainer}>
-            <Text allowFontScaling={false} style={styles.txtStockDetail}>
-              Stock Data
-            </Text>
-            {/* <ContentDetail Detail={'CURRENT PRICE'} Value={stockDetail?.CMP} /> */}
-            <ContentDetail
-              Detail={'% CHANGE'}
-              check={true}
-              percent={stockDetail?.pChange}
-              colors={stockDetail?.pChange >= 0 ? COLORS.Binance_green : COLORS.Binance_red}
-            />
-            <ContentDetail
-              Detail={'VOL %'}
-              Value={[stockDetail?.volume]}
-              check={true}
-              percent={stockDetail?.pvolumeChange}
-              colors={stockDetail?.pvolumeChange >= 0 ? COLORS.Binance_green : COLORS.Binance_red}
-            />
-            <ContentDetail
-              Detail={' 7 DAYS AVG VOL %'}
-              Value={[parsedObject1?.volume]}
-              check={true}
-              percent={parsedObject1?.volume_pcnt}
-              colors={parsedObject1?.volume_pcnt >= 0 ? COLORS.Binance_green : COLORS.Binance_red}
-            />
-            <ContentDetail
-              Detail={'10 DAYS AVG\nVOL %'}
-              Value={[stockDetail?.ten_days_avgVolume]}
-              check={true}
-              percent={stockDetail?.ten_days_avg_pChange}
-              colors={
-                stockDetail?.ten_days_avg_pChange >= 0 ? COLORS.Binance_green : COLORS.Binance_red
-              }
-            />
-            <ContentDetail
-              Detail={'VOL GREATEST'}
-              Value={[
-                stockDetail?.volume_greatest,
-                stockDetail?.volume_greatest > 0 ? CONSTANT_TEXT.DAYS_AGO : CONSTANT_TEXT.DAY_AGO,
-              ]}
-            />
-            <ContentDetail
-              Detail={'PREVIOUS DAY\nCANDLESTICK PATTERN'}
-              Value={[stockDetail?.previous_pattern]}
-            />
-            <ContentDetail Detail={'CURRENT CANDLESTICK\nPATTERN'} Value={[stockDetail?.pattern]} />
-            <ContentDetail Detail={'OPEN'} Value={[stockDetail?.open]} />
-            <ContentDetail Detail={'HIGH'} Value={[stockDetail?.high]} />
-            <ContentDetail Detail={'LOW'} Value={[stockDetail?.low]} />
-            <ContentDetail Detail={'PREV CLOSE'} Value={[stockDetail?.previous_close]} />
-            <ContentDetail
-              Detail={`52 Weeks High\nmade ${parsedObject3?.year_high_day_ago} days ago.`}
-              Value={[parsedObject3?.year_high || CONSTANT_TEXT.BLANK_FIELD]}
-              check="high"
-            />
-            <ContentDetail
-              Detail={`52 Weeks Low\nmade ${parsedObject?.year_low_day_ago} days ago.`}
-              Value={[parsedObject?.year_low || '---']}
-              check="low"
-            />
-          </View>
-          {showPriceDialog ? ( // open modal when we click on bell icon
-            <PriceAlertPopup
-              isVisible={showPriceDialog} //// show modal
-              onCancel={onCancelAlert}
-              symbol={activeSymbol} //send symbol
-              defaultPrice={activePrice} //send cmp current market price
-              defaultData={defaultData}
-              symbolId={symbolId} // send symbol id
-              ischeck={true}
-            />
-          ) : null}
-          <DatePicker
-            mode="date"
-            modal
-            open={open}
-            maximumDate={new Date()}
-            // minimumDate={new Date('2021-01-01')}
-            date={startedDate}
-            onConfirm={date => {
-              setOpen(false);
-              setSelectedStartDate(date);
-              handleCloseModal(date);
-              setShowBackTesting(true);
-            }}
-            onCancel={() => {
-              setOpen(false);
-            }}
-          />
-        </View>
+        </ScrollView>
       )}
-    </ScrollView>
+    </MainContainer>
   );
 };
 

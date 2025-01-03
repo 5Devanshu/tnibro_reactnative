@@ -1,6 +1,7 @@
+import {StyleSheet, Platform} from 'react-native';
 import {scaleHeight, scaleWidth, normalizeFont} from '../../../Constants/enums/Dimensions';
 import {COLORS} from '../../../Constants/enums/colorsEnum';
-import {StyleSheet, Platform} from 'react-native';
+import FONTS from '../../../Constants/enums/Fonts';
 
 const styles = StyleSheet.create({
   scrollView: {
@@ -9,8 +10,9 @@ const styles = StyleSheet.create({
   },
   keyboardAvoidingView: {
     marginHorizontal: scaleWidth(20),
-    marginTop: Platform.OS === 'ios' ? 0 : scaleHeight(10),
+    // marginTop: Platform.OS === 'ios' ? 0 : scaleHeight(10),
     flex: 1,
+    // backgroundColor: 'lightblue',
   },
   button: {
     backgroundColor: '#0079FE',
@@ -32,21 +34,11 @@ const styles = StyleSheet.create({
     fontWeight: '500',
   },
   container: {
-    backgroundColor: COLORS.White,
-    // padding: 10,
-    padding: scaleWidth(23),
-    borderRadius: scaleWidth(6),
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: scaleHeight(1),
-    },
-    shadowOpacity: 0.22,
-    shadowRadius: 2.22,
-
-    elevation: 3,
-
-    marginBottom: scaleHeight(20),
+    backgroundColor: COLORS.PrimaryWhite,
+    borderRadius: scaleWidth(4),
+    marginBottom: scaleHeight(21),
+    paddingVertical: scaleHeight(12),
+    paddingHorizontal: scaleWidth(25),
   },
   header: {
     flexDirection: 'row',
@@ -54,10 +46,9 @@ const styles = StyleSheet.create({
   },
   watchListName: {
     width: '80%',
-    fontWeight: '600',
     fontSize: normalizeFont(18),
-    color: '#181818',
-    lineHeight: 27,
+    color: COLORS.PrimaryBlack,
+    fontFamily: FONTS.RobotoBold,
   },
   count: {
     fontSize: normalizeFont(20),

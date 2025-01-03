@@ -23,12 +23,14 @@ import {PASSWORD_REGEX} from '../../constants';
 import styles from './style';
 import {CONSTANT_TEXT} from '../../Constants/enums/constantText';
 import IMAGES from '../../Constants/enums/ImagesEnum';
-import {normalizeFont, scaleWidth} from '../../Constants/enums/Dimensions';
+import {normalizeFont, scaleHeight, scaleWidth} from '../../Constants/enums/Dimensions';
 import CountryPicker from 'react-native-country-picker-modal';
 import MainContainer from '../../Components/MainContainer';
 import TitleWithBackBtnHeader from '../../Components/BackButton/TitleWithBackBtnHeader';
-import {styleBase} from '../../Constants/enums';
+import {COLORS, ROUTE_NAME, styleBase} from '../../Constants/enums';
 import FONTS from '../../Constants/enums/Fonts';
+import {goBack} from '../../Navigation/NavigationService';
+import {WebPagesUrl} from '../../Constants/WebPageUrl';
 
 const abroadUser = {
   email: '',
@@ -41,12 +43,12 @@ const indianUser = {
 
 let signupTimeout = null;
 
-export default function Login({navigation, route}) {
+export default function Signup({navigation, route}) {
   const {height} = Dimensions.get('window');
   const {referred_by} = route?.params;
 
   const authenticationData = useSelector(state => state.authentication);
-  const {countrySelected, isSignupSuccess, loader, isSignupError, isAccessToken} =
+  const {countrySelected, isSignupSuccess, signuploader, isSignupError, isAccessToken} =
     authenticationData;
   const dispatch = useDispatch();
   const [isPasswordHidden, setPasswordHidden] = useState(true);
@@ -66,29 +68,29 @@ export default function Login({navigation, route}) {
   };
 
   const getInitialValuesSet = () => {
-    if (countrySelected === 'India') {
-      return indianUser;
-    }
-    return abroadUser;
+    // if (countrySelected === 'India') {
+    return indianUser;
+    // }
+    // return abroadUser;
   };
 
   const getValidationSchema = () => {
-    if (countrySelected === 'India') {
-      return Yup.object().shape({
-        phoneno: Yup.string().required('Phone number is required'),
-      });
-    } else {
-      return Yup.object().shape({
-        email: Yup.string().email('Invalid email').required('Email is required'),
-        password: Yup.string()
-          .required('Password Required')
-          .min(8, 'Password is too short - should be 8 chars minimum')
-          .matches(
-            PASSWORD_REGEX,
-            'must Contain 8 Characters, One Uppercase, One Lowercase, One Number and one special case Character',
-          ),
-      });
-    }
+    // if (countrySelected === 'India') {
+    return Yup.object().shape({
+      phoneno: Yup.string().required('Phone number is required'),
+    });
+    // } else {
+    //   return Yup.object().shape({
+    //     email: Yup.string().email('Invalid email').required('Email is required'),
+    //     password: Yup.string()
+    //       .required('Password Required')
+    //       .min(8, 'Password is too short - should be 8 chars minimum')
+    //       .matches(
+    //         PASSWORD_REGEX,
+    //         'must Contain 8 Characters, One Uppercase, One Lowercase, One Number and one special case Character',
+    //       ),
+    //   });
+    // }
   };
 
   // const handleSession = async () => {
@@ -106,16 +108,16 @@ export default function Login({navigation, route}) {
 
   useEffect(() => {
     if (isSignupSuccess) {
-      if (countrySelected === 'India') {
-        navigation.navigate('OtpVerify', {referred_by: referred_by});
-      } else if (countrySelected !== 'India') {
-        if (isSignupSuccess?.response?.email_verified === true) {
-          // navigation.navigate('Home');
-          navigation.navigate('DrawerNavigation');
-        } else if (isSignupSuccess?.response?.email_verified === false) {
-          navigation.navigate('VerificationScreen', {referred_by: referred_by});
-        }
-      }
+      // if (countrySelected === 'India') {
+      navigation.navigate('OtpVerify', {referred_by: referred_by});
+      //   } else if (countrySelected !== 'India') {
+      //     if (isSignupSuccess?.response?.email_verified === true) {
+      //       // navigation.navigate('Home');
+      //       navigation.navigate('DrawerNavigation');
+      //     } else if (isSignupSuccess?.response?.email_verified === false) {
+      //       navigation.navigate('VerificationScreen', {referred_by: referred_by});
+      //     }
+      //   }
     }
   }, [isSignupSuccess]);
 
@@ -126,38 +128,31 @@ export default function Login({navigation, route}) {
   // }, [isAccessToken])
 
   const goToTerms = () => {
-    navigation.navigate('Tnc');
+    // navigation.navigate('Tnc');
+    navigation.navigate(ROUTE_NAME.WEB_VIEW_PAGE, {
+      uri: WebPagesUrl.TERMS_OF_USE,
+    });
   };
 
   const handleSignup = values => {
     if (isTncChecked) {
-      let requestBody = null;
-      if (countrySelected === 'India') {
-        requestBody = {
-          phoneno: `91${values.phoneno}`,
-          country: countrySelected,
-          // signup referal code
-        };
-      } else {
-        requestBody = {
-          email: values.email,
-          password: values.password,
-          country: countrySelected,
-          //signup referal code
-        };
-      }
+      let requestBody = {
+        phoneno: `${values.phoneno}`,
+        country: callingCode,
+        // signup referal code
+      };
       dispatch(signUp(requestBody));
     } else {
       setErrorMessage('Please accept the terms & conditions');
     }
   };
-  const goBack = () => {
+  const goBackLogin = () => {
     dispatch(loginReset());
     navigation.navigate('Login');
   };
   const onPressBack = () => {
     dispatch(loginReset());
-    navigation.navigate('Login');
+    goBack();
   };
   const onSelectCountry = country => {
     setCountryCode(country.cca2);
@@ -169,7 +164,7 @@ export default function Login({navigation, route}) {
   };
 
   return (
-    <MainContainer bgColor="#F4F5F7">
+    <MainContainer bgColor={COLORS.PrimaryBackGround}>
       <TitleWithBackBtnHeader centerTitle="Sign up" onPressBackArrow={onPressBack} />
 
       <KeyboardAvoidingView
@@ -190,7 +185,7 @@ export default function Login({navigation, route}) {
                   <View style={styles.input}>
                     <>
                       <Text style={styles.maintitle}>Welcome to Stockyaari🤗</Text>
-                      <Text style={styles.subtitle}>Simply enter your phone number to Sign up</Text>
+                      {/* <Text style={styles.subtitle}>Simply enter your phone number to Sign up</Text> */}
                       <Text allowFontScaling={false} style={styles.inputLabel}>
                         {CONSTANT_TEXT.PHONE_NO}
                       </Text>
@@ -231,7 +226,6 @@ export default function Login({navigation, route}) {
                             flexDirection: 'row',
                             justifyContent: 'center',
                             alignItems: 'center',
-                            paddingVertical: 10,
                           }}>
                           <View style={styles.separator} />
                           <TouchableOpacity
@@ -240,10 +234,18 @@ export default function Login({navigation, route}) {
                               color: '#4A4A4A',
                               fontSize: normalizeFont(12),
                               fontFamily: FONTS.RobotoRegular,
-                              marginHorizontal: 12,
+                              marginLeft: scaleWidth(12),
                             }}>
-                            <Text style={styles.referralText}>Referral Code</Text>
+                            <Text style={styles.referralText}>Referral Code </Text>
                           </TouchableOpacity>
+                          <Image
+                            source={IMAGES.ArrowDown}
+                            style={{
+                              height: scaleHeight(14),
+                              width: scaleWidth(14),
+                              marginRight: scaleWidth(12),
+                            }}
+                          />
                           <View style={styles.separator} />
                         </View>
                       )}
@@ -264,12 +266,41 @@ export default function Login({navigation, route}) {
                       )}
 
                       {/* Terms and condition */}
+
+                      {isSignupError || errorMessage ? (
+                        <Text allowFontScaling={false} style={styles.danger}>
+                          {isSignupError || errorMessage}
+                        </Text>
+                      ) : null}
+                      {/* signup button */}
+                      <View style={styles.formAction}>
+                        {signuploader ? (
+                          <View style={styles.btn}>
+                            <ActivityIndicator size="small" color="#fff" />
+                          </View>
+                        ) : (
+                          <TouchableOpacity
+                            onPress={handleSubmit}
+                            disabled={!values.phoneno}
+                            style={values.phoneno ? styles.btn : styles.disablebtn}>
+                            <Text
+                              allowFontScaling={false}
+                              style={[
+                                styles.btnText,
+                                {color: values.phoneno ? COLORS.PrimaryWhite : COLORS.PrimaryBlack},
+                              ]}>
+                              {CONSTANT_TEXT.SIGN_UP}
+                            </Text>
+                          </TouchableOpacity>
+                        )}
+                      </View>
+
                       <View style={styles.tncWrapper}>
                         <BouncyCheckbox
                           size={25}
-                          fillColor="green"
-                          unfillColor="#FFFFFF"
-                          iconStyle={{borderColor: 'green'}}
+                          fillColor={COLORS.PrimaryGreen}
+                          unfillColor={COLORS.PrimaryWhite}
+                          iconStyle={{borderColor: COLORS.PrimaryGreen}}
                           innerIconStyle={{borderWidth: 2}}
                           onPress={isChecked => setIsTncChecked(isChecked)}
                           disableText
@@ -284,31 +315,10 @@ export default function Login({navigation, route}) {
                       <Text style={styles.textDesc} allowFontScaling={false}>
                         Register with your WhatsApp number to get more details and stay informed.
                       </Text>
-                      {isSignupError || errorMessage ? (
-                        <Text allowFontScaling={false} style={styles.danger}>
-                          {isSignupError || errorMessage}
-                        </Text>
-                      ) : null}
-                      {/* signup button */}
-                      <View style={styles.formAction}>
-                        {loader ? (
-                          <View style={styles.btn}>
-                            <ActivityIndicator size="small" color="#fff" />
-                          </View>
-                        ) : (
-                          <TouchableOpacity onPress={handleSubmit}>
-                            <View style={styles.btn}>
-                              <Text allowFontScaling={false} style={styles.btnText}>
-                                {CONSTANT_TEXT.SIGN_UP}
-                              </Text>
-                            </View>
-                          </TouchableOpacity>
-                        )}
-                      </View>
                     </>
                   </View>
 
-                  <TouchableOpacity onPress={goBack} style={{marginTop: 'auto'}}>
+                  <TouchableOpacity onPress={goBackLogin} style={{marginTop: 'auto'}}>
                     <Text allowFontScaling={false} style={styles.formFooter}>
                       {CONSTANT_TEXT.ALREADY_HAVE_ACCOUNT}
                       <Text style={{textDecorationLine: 'underline', color: '#265B26'}}>

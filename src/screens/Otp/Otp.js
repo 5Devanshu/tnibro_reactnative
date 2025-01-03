@@ -13,9 +13,10 @@ import {
 import OTPInputView from '@twotalltotems/react-native-otp-input';
 import {useDispatch, useSelector} from 'react-redux';
 import {
+  ActivationVerify,
   loginReset,
   loginWithPhone,
-  uploadFcmToken,
+  // uploadFcmToken,
   verifyOtp,
 } from '../../apis/Onboarding/authenticationSlice';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -23,10 +24,11 @@ import styles from './style';
 import {CONSTANT_TEXT} from '../../Constants/enums/constantText';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import DeviceInfo from 'react-native-device-info';
-import {ActivationVerify, loginActivation} from '../../apis/Onboarding/ActivationSlice';
 import {scaleHeight} from '../../Constants/enums/Dimensions';
 import MainContainer from '../../Components/MainContainer';
 import TitleWithBackBtnHeader from '../../Components/BackButton/TitleWithBackBtnHeader';
+import DeactivateModal from '../HelpScreen/DeactivateModal';
+import { COLORS } from '../../Constants/enums';
 
 let timeout = null;
 export default function Otp({navigation, route}) {
@@ -41,55 +43,63 @@ export default function Otp({navigation, route}) {
     loader,
     usedPhone,
     isLoginWithPhoneSuccess,
+    userData,
     countrySelected,
     isOtpVerifySuccess,
+    isactivationVerifySuccess,
+    isactivationVerifyError,
   } = authenticationData;
-
-  const activationIdData = useSelector(state => state.activationId);
-  const {isaccountActivateSuccess, isactivationVerifySuccess, isactivationVerifyError} =
-    activationIdData;
-
   const [deviceDetail, setDeviceDetail] = useState({
     getUniqueId: '',
     getDeviceName: '',
     getDeviceType: '',
   });
   const [otpCode, setOtpCode] = useState('');
+  const [visibleModal, setVisibleModal] = useState(false);
 
   const [errorMessage, setErrorMessage] = useState('');
-  const {width, height} = Dimensions.get('window');
+  const {height} = Dimensions.get('window');
+
+  useEffect(() => {
+    //User is deactivated
+    if (isOtpVerifyError) {
+      setVisibleModal(true);
+    }
+  }, [isOtpVerifyError]);
 
   const handleVerifyOtp = () => {
     if (otpCode.length < 6) {
       setErrorMessage('OTP invalid');
     } else {
-      if (isLoginWithPhoneSuccess?.Details) {
+      if (isOtpVerifyError) {
         dispatch(
-          verifyOtp({
-            session_id: isLoginWithPhoneSuccess?.Details,
+          ActivationVerify({
             otp: otpCode,
-            phoneno: `${isLoginWithPhoneSuccess?.phone}`,
-            country: countrySelected,
-            referred_by: referred_by,
-          }),
-        );
-      } else if (isSignupSuccess?.Details) {
-        dispatch(
-          verifyOtp({
-            session_id: isSignupSuccess?.Details,
-            otp: otpCode,
-            phoneno: `${isSignupSuccess?.phone}`,
-            country: countrySelected,
-            referred_by: referred_by,
+            phoneno: `${
+              isSignupSuccess?.response?.phoneno || isLoginWithPhoneSuccess?.response?.phoneno
+            }`,
+            country: `${
+              isSignupSuccess?.response?.country || isLoginWithPhoneSuccess?.response?.country
+            }`,
+            device_name: deviceDetail.getDeviceName,
+            device_type: deviceDetail.getDeviceType,
+            device_id: deviceDetail.getUniqueId,
           }),
         );
       } else {
         dispatch(
-          ActivationVerify({
-            session_id: isaccountActivateSuccess?.Details,
+          verifyOtp({
             otp: otpCode,
-            phone: `91${isphoneno}`,
-            action: 'activate',
+            phoneno: `${
+              isSignupSuccess?.response?.phoneno || isLoginWithPhoneSuccess?.response?.phoneno
+            }`,
+            country: `${
+              isSignupSuccess?.response?.country || isLoginWithPhoneSuccess?.response?.country
+            }`,
+            referred_by: referred_by,
+            device_name: deviceDetail.getDeviceName,
+            device_type: deviceDetail.getDeviceType,
+            device_id: deviceDetail.getUniqueId,
           }),
         );
       }
@@ -105,24 +115,15 @@ export default function Otp({navigation, route}) {
     }
   }, [isAccessToken]);
 
-  const removeLocalStorage = () => {
-    AsyncStorage.removeItem('selectedCountry');
-  };
-  const handleLogout = async () => {
-    await removeLocalStorage();
-    dispatch(loginActivation());
-    dispatch(loginReset());
-    navigation.push('Splash', {navigation: navigation}); //Splash  SelectCountry
-  };
-
-  useEffect(() => {
-    if (isactivationVerifySuccess) {
-      clearTimeout(timeout);
-      timeout = setTimeout(() => {
-        handleLogout();
-      }, 1000);
-    }
-  }, [isactivationVerifySuccess]);
+  // const removeLocalStorage = () => {
+  //   AsyncStorage.removeItem('selectedCountry');
+  // };
+  // const handleLogout = async () => {
+  //   await removeLocalStorage();
+  //   dispatch(loginActivation());
+  //   dispatch(loginReset());
+  //   navigation.push('Splash', {navigation: navigation}); //Splash  SelectCountry
+  // };
 
   const handleCodeFill = code => {
     setOtpCode(code.toString());
@@ -134,9 +135,12 @@ export default function Otp({navigation, route}) {
   const handleSession = async () => {
     try {
       await AsyncStorage.setItem('accessToken', isAccessToken);
+      await AsyncStorage.setItem('user_Data', JSON.stringify(userData));
       // navigation.push('Home');
       navigation.push('DrawerNavigation');
-    } catch (error) {}
+    } catch (error) {
+      console.error('Error saving data:', error);
+    }
   };
 
   const onGoBack = () => {
@@ -146,8 +150,8 @@ export default function Otp({navigation, route}) {
 
   const handleResend = values => {
     let requestBody = {
-      phoneno: isLoginWithPhoneSuccess?.phone || usedPhone,
-      country: countrySelected,
+      phoneno: isLoginWithPhoneSuccess?.response?.phoneno,
+      country: `${isLoginWithPhoneSuccess?.response?.country}`,
       referred_by: referred_by,
     };
     dispatch(loginWithPhone(requestBody));
@@ -165,23 +169,25 @@ export default function Otp({navigation, route}) {
   useEffect(() => {
     getDeviceInfo();
   }, []);
-  useEffect(() => {
-    if (isOtpVerifySuccess) {
-      AsyncStorage.getItem('oneSignal_userId').then(oneSignal_userId => {
-        dispatch(
-          uploadFcmToken({
-            userid: isOtpVerifySuccess?.response?.id,
-            notify_token: oneSignal_userId,
-            device_name: deviceDetail.getDeviceName,
-            device_type: deviceDetail.getDeviceType,
-            device_id: deviceDetail.getUniqueId,
-          }),
-        );
-      });
-    }
-  }, [isOtpVerifySuccess]);
+
+  const closeMode = () => {
+    setVisibleModal(false);
+  };
+
+  const handleOnpressActivate = () => {
+    let requestBody = {
+      phoneno: isLoginWithPhoneSuccess?.response?.phoneno,
+      country: `${isLoginWithPhoneSuccess?.response?.country}`,
+      referred_by: null,
+    };
+    dispatch(loginWithPhone(requestBody));
+    setOtpCode('');
+
+    closeMode();
+  };
+
   return (
-    <MainContainer bgColor="#F4F5F7">
+    <MainContainer bgColor={COLORS.PrimaryBackGround}>
       <TitleWithBackBtnHeader centerTitle="OTP Verification" onPressBackArrow={onGoBack} />
       <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
         <KeyboardAvoidingView
@@ -196,8 +202,7 @@ export default function Otp({navigation, route}) {
             <View style={styles.input}>
               <Text style={styles.maintitle} allowFontScaling={false}>
                 An authentication code has been send to{' '}
-                {isLoginWithPhoneSuccess?.phone || isSignupSuccess?.phone}
-                {isphoneno}
+                {isLoginWithPhoneSuccess?.response?.phoneno || isSignupSuccess?.response?.phoneno}
               </Text>
               <OTPInputView
                 style={{
@@ -238,6 +243,16 @@ export default function Otp({navigation, route}) {
             </View>
           </View>
         </KeyboardAvoidingView>
+        {visibleModal ? (
+          <DeactivateModal
+            visible={visibleModal}
+            data={'Your Account is Deactivated please activate your account'}
+            closeModal={closeMode}
+            handleOnprss={handleOnpressActivate}
+            isshow={false}
+            showactivatebutton={true}
+          />
+        ) : null}
       </ScrollView>
     </MainContainer>
   );

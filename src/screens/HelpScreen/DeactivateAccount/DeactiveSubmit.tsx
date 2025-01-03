@@ -63,10 +63,10 @@ const DeactiveSubmit: React.FC<DeactiveSubmitProps> = ({navigation, route}) => {
             <Image
               source={IMAGES.deactivateicon}
               style={{
-                height: scaleWidth(147),
-                width: scaleWidth(147),
+                height: scaleWidth(228),
+                width: scaleWidth(342),
                 alignSelf: 'center',
-                marginTop: scaleHeight(30),
+                marginTop: scaleHeight(10),
               }}
             />
             <Text allowFontScaling={false} style={styles.headline}>
@@ -104,9 +104,9 @@ const styles = StyleSheet.create({
   },
   headline: {
     marginTop: scaleHeight(28),
-    color: '#000',
+    color: COLORS.PrimaryBlack,
     fontSize: normalizeFont(24),
-    fontWeight: '700',
+    fontFamily: FONTS.RobotoBold,
   },
   title: {
     color: '#5D6166',

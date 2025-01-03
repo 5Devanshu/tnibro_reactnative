@@ -65,6 +65,7 @@ import StarTriggeredAlertScreen from './src/screens/AlertScreen/StarTriggeredAle
 import UserTriggeredAlertScreen from './src/screens/AlertScreen/UserTriggeredAlertScreen';
 import OpenTradeScreen from './src/screens/OpenTrade';
 import AdvisoryScreen from './src/screens/AdvisoryScreen';
+import TradingCallsScreen from './src/screens/TradingCalls';
 
 const Stack = createNativeStackNavigator();
 
@@ -396,6 +397,11 @@ export default function Routes() {
       <Stack.Screen
         name={ROUTE_NAME.ADVISORY_SCREEN}
         component={AdvisoryScreen}
+        options={{headerShown: false}}
+      />
+      <Stack.Screen
+        name={ROUTE_NAME.TRADING_CALLS}
+        component={TradingCallsScreen}
         options={{headerShown: false}}
       />
     </Stack.Navigator>

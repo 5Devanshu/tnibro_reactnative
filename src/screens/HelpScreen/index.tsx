@@ -8,7 +8,7 @@ import MainComponent from '../../Components/MainContainer';
 import {useDispatch, useSelector} from 'react-redux';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {AccountDelete} from '../../apis/Onboarding/DeactivateSlice';
-import {COLORS, ROUTE_NAME, normalizeFont} from '../../Constants/enums';
+import {COLORS, ROUTE_NAME, normalizeFont, scaleHeight, scaleWidth} from '../../Constants/enums';
 import {WebPagesUrl} from '../../Constants/WebPageUrl';
 import TitleWithBackBtnHeader from '../../Components/BackButton/TitleWithBackBtnHeader';
 import {goBack} from '../../Navigation/NavigationService';
@@ -125,7 +125,14 @@ e. Note that deactivating your account will result in the loss of access to Stoc
           <Text allowFontScaling={false} style={styles.txtquestion}>
             {item.question}
           </Text>
-          <Image source={item.expanded ? IMAGES.ArrowUP : IMAGES.ArrowDown} />
+          <Image
+            source={item.expanded ? IMAGES.ArrowUP : IMAGES.DownArrowIcon}
+            style={{
+              height: scaleHeight(24),
+              width: scaleWidth(24),
+              marginRight: scaleWidth(12),
+            }}
+          />
         </View>
       </TouchableOpacity>
       {item.expanded && (

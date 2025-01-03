@@ -49,6 +49,7 @@ const styles = StyleSheet.create({
     fontSize: normalizeFont(16),
     letterSpacing: -0.297,
     fontFamily: FONTS.RobotoMedium,
+    flex: 1,
   },
   txtHelp: {
     color: COLORS.PrimaryBlack,

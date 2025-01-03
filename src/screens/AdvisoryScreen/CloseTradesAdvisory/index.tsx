@@ -59,7 +59,7 @@ const CloseTradesAdvisory = () => {
         <FlatList
           data={listOpnedata}
           showsVerticalScrollIndicator={false}
-          renderItem={({item}) => <CardList item={item} />}
+          renderItem={({item}) => <CardList item={item} closeTrade={true} />}
           keyExtractor={(item, index) => index.toString()}
           ListEmptyComponent={renderEmpty}
         />

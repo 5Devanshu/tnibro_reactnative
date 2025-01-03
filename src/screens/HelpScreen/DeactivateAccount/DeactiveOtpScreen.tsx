@@ -46,7 +46,7 @@ const DeactiveOtpScreen: React.FC<DeactiveOtpScreenProps> = ({navigation, route}
   const {isdeactivateIdSuccess, isloader, isdeactivateotpError, isdeactivateotpSuccess} =
     deactivateIdData;
 
-  const openModal = () => {
+    const openModal = () => {
     setVisibleModal(true);
   };
   const closeMode = () => {
@@ -55,14 +55,12 @@ const DeactiveOtpScreen: React.FC<DeactiveOtpScreenProps> = ({navigation, route}
   const handleOnprss = async () => {
     /// confirmation box
     const userid = await AsyncStorage.getItem('userId');
-    if (isdeactivateIdSuccess?.Details) {
+    if (isdeactivateIdSuccess?.response) {
       dispatch(
         DeactivateVerify({
-          phone: `91${phone}`,
-          session_id: isdeactivateIdSuccess?.Details,
+          phoneno: isdeactivateIdSuccess?.response?.phoneno,
+          country: isdeactivateIdSuccess?.response?.country,
           otp: otpCode,
-          userid: userid,
-          action: 'deactivate',
         }),
       );
       closeMode();
@@ -70,12 +68,6 @@ const DeactiveOtpScreen: React.FC<DeactiveOtpScreenProps> = ({navigation, route}
   };
   useEffect(() => {
     if (isdeactivateotpSuccess) {
-      Toast.show({
-        type: 'success',
-        text1: isdeactivateotpSuccess?.response,
-        autoHide: true,
-        visibilityTime: 4000,
-      });
       AsyncStorage.getItem('userId').then(userId => {
         dispatch(
           DeactivateFeedback({

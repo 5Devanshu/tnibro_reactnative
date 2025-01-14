@@ -130,6 +130,13 @@ const Categories: React.FC = () => {
       </Text> */}
       <View style={styles.rows}>
         <Category
+          category={`Screener\n`}
+          // category={`Trading\nCalls`}
+          imageSource={IMAGES.HOME_SCREEN_ICON.SCREENER_ICON}
+          screen={TAB_BAR_NAME.STOCKS}
+          // screen={ROUTE_NAME.TRADING_CALLS}
+        />
+        <Category
           // category={`Screener\n`}
           category={`Trading\nCalls`}
           imageSource={IMAGES.HOME_SCREEN_ICON.SCREENER_ICON}
@@ -137,19 +144,18 @@ const Categories: React.FC = () => {
           screen={ROUTE_NAME.TRADING_CALLS}
         />
         <Category
-          category={`Watchlist\n`}
-          imageSource={IMAGES.HOME_SCREEN_ICON.WATCHLIST_ICON}
-          screen={ROUTE_NAME.WATCHLIST_SCREEN}
+          // category={`IPO`}
+          category={`Trades\n`}
+          // categorytitle={`By SEBI Reg.RA`}
+          imageSource={IMAGES.HOME_SCREEN_ICON.PRICE_ACTION_ICON}
+          // screen={ROUTE_NAME.IPO_SCREEN}
+          screen={ROUTE_NAME.ADVISORY_SCREEN}
         />
         <Category
-          category={`Trade\nPerformances`}
-          imageSource={IMAGES.HOME_SCREEN_ICON.ALERT_ICON}
-          screen={ROUTE_NAME.OPEN_TRADE}
-        />
-        <Category
-          category={`Sectors\n`}
-          imageSource={IMAGES.HOME_SCREEN_ICON.SECTOR_ICON}
-          screen={ROUTE_NAME.SECTORS_SCREEN}
+          category={`Nifty/Bank`}
+          categorytitle={`Nifty/FinNifty\n`}
+          imageSource={IMAGES.HOME_SCREEN_ICON.NIFTY_ICON}
+          screen={ROUTE_NAME.NIFTYBANKNIFTYSCREEN}
         />
       </View>
       <Animated.View
@@ -157,36 +163,36 @@ const Categories: React.FC = () => {
           styles.detailContainer,
           {
             height: heightAnim,
-            //  opacity: opacityAnim
           },
         ]}>
         {expanded && (
           <View style={styles.row2}>
             <Category
-              category={`Nifty/Bank`}
-              categorytitle={`Nifty/FinNifty`}
-              imageSource={IMAGES.HOME_SCREEN_ICON.NIFTY_ICON}
-              screen={ROUTE_NAME.NIFTYBANKNIFTYSCREEN}
+              category={`Trade\nPerformance`}
+              imageSource={IMAGES.HOME_SCREEN_ICON.ALERT_ICON}
+              screen={ROUTE_NAME.OPEN_TRADE}
             />
             <Category
-              // category={`IPO`}
-              category={`Trades`}
-              // categorytitle={`By SEBI Reg.RA`}
-              imageSource={IMAGES.HOME_SCREEN_ICON.PRICE_ACTION_ICON}
-              // screen={ROUTE_NAME.IPO_SCREEN}
-              screen={ROUTE_NAME.ADVISORY_SCREEN}
+              category={`Watchlist\n`}
+              imageSource={IMAGES.HOME_SCREEN_ICON.WATCHLIST_ICON}
+              screen={ROUTE_NAME.WATCHLIST_SCREEN}
             />
             <Category
-              category={`New Listing`}
+              category={`Sectors\n`}
+              imageSource={IMAGES.HOME_SCREEN_ICON.SECTOR_ICON}
+              screen={ROUTE_NAME.SECTORS_SCREEN}
+            />
+            <Category
+              category={`New Listing\n`}
               imageSource={IMAGES.HOME_SCREEN_ICON.NEW_LISTING_ICON}
               screen={ROUTE_NAME.NEW_LISTING}
               requiresSubscription={true}
             />
-            <Category
+            {/* <Category
               category={`News`}
               imageSource={IMAGES.HOME_SCREEN_ICON.NEWS_ICON}
               screen={ROUTE_NAME.NEWS_SCREEN}
-            />
+            /> */}
           </View>
         )}
       </Animated.View>

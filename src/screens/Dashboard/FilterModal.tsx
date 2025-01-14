@@ -1,76 +1,52 @@
 import React, {useState, useEffect, memo} from 'react';
-import {View, Text, StyleSheet, TouchableOpacity, Keyboard, FlatList} from 'react-native';
-import {useIsFocused} from '@react-navigation/native';
+import {View, Text, StyleSheet, TouchableOpacity, Keyboard, FlatList, Image} from 'react-native';
 import {normalizeFont, scaleHeight, scaleWidth} from '../../Constants/enums/Dimensions';
 import {COLORS} from '../../Constants/enums';
 import Modal from 'react-native-modal';
-// import { scaleWidth } from '../../Constants/enums';
 import FONTS from '../../Constants/enums/Fonts';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
   getDashboardTabData,
   resetDashboardTabData,
 } from '../../apis/Onboarding/dashboardTabDataSlice';
-import {useDispatch, useSelector} from 'react-redux';
+import {useDispatch} from 'react-redux';
+import IMAGES from '../../Constants/enums/ImagesEnum';
 
 const FilterModal = (props: any) => {
-  const {isVisible, onClose, onSave, isScreenerDataSuccess, handleSelectedItem} = props;
-  const isFocused = useIsFocused();
+  const {isVisible, onClose, onSave, isScreenerDataSuccess, toggleSelection, selectedItems} = props;
   const dispatch = useDispatch();
 
-  console.log('isScreenerDataSuccess-------', isScreenerDataSuccess);
   const categories = [
     {index: '1', label: 'Segment', value: 'segment'},
     {index: '2', label: 'Sector', value: 'sector'},
-    {index: '3', label: 'Screener', value: 'recommended'},
+    {index: '3', label: 'Screener', value: 'recommend_type'},
     {index: '4', label: 'Days', value: 'timeframe'},
     {index: '5', label: 'Screen Refresh', value: 'refresh'},
   ];
 
   const [selectedCategory, setSelectedCategory] = useState('segment');
-  const [selectedItems, setSelectedItems] = useState({
-    segment: 'nifty500',
-    recommended: 'Buy',
-    timeframe: 'latest',
-    sector: 'all',
-  });
-  const paymentData = useSelector((state: any) => state.CreateSubscSlice);
 
-  const {isSubscribed, isPremiumUser} = paymentData;
+  // const handleonClose = async () => {
+  //   dispatch(resetDashboardTabData());
 
-  console.log('selectedCategory---', selectedCategory);
-  console.log('selectedItems---', selectedItems);
-
-  const toggleSelection = (category, item) => {
-    console.log('category', category);
-    console.log('-item-', item);
-
-    setSelectedItems(currentState => {
-      return {...currentState, [category]: item.value};
-    });
-  };
-
-  const handleonClose = async () => {
-    dispatch(resetDashboardTabData());
-
-    AsyncStorage.getItem('userId').then(userid => {
-      let payload = {
-        userid: userid,
-        segment: selectedItems?.segment,
-        recommend_type: selectedItems?.recommended,
-        timeframe: selectedItems?.timeframe,
-        sector: selectedItems.sector,
-      };
-      dispatch(getDashboardTabData(payload));
-    });
-    onClose();
-  };
+  //   AsyncStorage.getItem('userId').then(userid => {
+  //     let payload = {
+  //       userid: userid,
+  //       segment: selectedItems?.segment,
+  //       recommend_type: selectedItems?.recommend_type,
+  //       timeframe: selectedItems?.timeframe,
+  //       sector: selectedItems.sector,
+  //     };
+  //     dispatch(getDashboardTabData(payload));
+  //   });
+  //   onClose();
+  // };
 
   return (
     <Modal
       style={styles.bottomModal}
-      onBackButtonPress={handleonClose}
-      onSwipeComplete={handleonClose}
+      onBackButtonPress={onClose}
+      onSwipeComplete={onClose}
       //   swipeDirection="down"
       ///
       swipeThreshold={100} // Reduce sensitivity
@@ -80,7 +56,7 @@ const FilterModal = (props: any) => {
       ///
       //   animationInTiming={400}
       //   animationOutTiming={400}
-      onBackdropPress={handleonClose}
+      onBackdropPress={onClose}
       isVisible={isVisible}
       animationIn="slideInUp"
       //   animationOut="slideOutDown"
@@ -90,7 +66,7 @@ const FilterModal = (props: any) => {
           hitSlop={{bottom: 20}}
           onPress={() => {
             Keyboard.dismiss();
-            handleonClose();
+            onClose();
           }}
           style={styles.modalClose}
         />
@@ -132,15 +108,14 @@ const FilterModal = (props: any) => {
                     onPress={() => toggleSelection(selectedCategory, item)}
                     style={[
                       styles.itemContainer,
-                      selectedItems[selectedCategory] === item.value && styles.selectedItem,
+                      selectedItems[selectedCategory] === item?.value && styles.selectedItem,
                     ]}>
-                    <View
-                      style={[
-                        styles.checkbox,
-                        selectedItems[selectedCategory] === item.value && styles.checkedCheckbox,
-                      ]}
-                    />
-                    <Text style={styles.itemText}>{item.label}</Text>
+                    {selectedItems[selectedCategory] === item?.value ? (
+                      <Image style={styles.icon} source={IMAGES.ActiveCheck} />
+                    ) : (
+                      <Image style={styles.icon} source={IMAGES.InActiveCheck} />
+                    )}
+                    <Text style={styles.itemText}>{item?.label}</Text>
                   </TouchableOpacity>
                 )}
               />
@@ -148,10 +123,11 @@ const FilterModal = (props: any) => {
           </View>
           {/* Footer Buttons */}
           <View style={styles.footer}>
-            <TouchableOpacity style={styles.resetButton} onPress={() => {}}>
+            <TouchableOpacity style={styles.resetButton} onPress={onClose}>
               <Text style={styles.resetText}>Reset All</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={styles.applyButton} onPress={handleonClose}>
+            {/* <TouchableOpacity style={styles.applyButton} onPress={handleonClose}> */}
+            <TouchableOpacity style={styles.applyButton} onPress={onSave}>
               <Text style={styles.applyText}>Apply</Text>
             </TouchableOpacity>
           </View>
@@ -190,7 +166,6 @@ const styles = StyleSheet.create({
   modalContent: {
     flex: 1,
   }, ///
-
   container: {
     flex: 1,
     flexDirection: 'row',
@@ -231,18 +206,23 @@ const styles = StyleSheet.create({
   selectedItem: {
     borderColor: '#4CAF50',
   },
-  checkbox: {
-    width: scaleWidth(20),
+  // checkbox: {
+  //   width: scaleWidth(20),
+  //   height: scaleHeight(20),
+  //   borderRadius: 5,
+  //   borderWidth: 1,
+  //   borderColor: '#4CAF50',
+  //   backgroundColor: 'transparent',
+  //   marginRight: scaleWidth(12),
+  // },
+  icon: {
     height: scaleHeight(20),
-    borderRadius: 5,
-    borderWidth: 1,
-    borderColor: '#4CAF50',
-    backgroundColor: 'transparent',
+    width: scaleWidth(20),
     marginRight: scaleWidth(12),
   },
-  checkedCheckbox: {
-    backgroundColor: '#228B22',
-  },
+  // checkedCheckbox: {
+  //   backgroundColor: '#228B22',
+  // },
   itemText: {
     fontSize: normalizeFont(14),
     color: COLORS.BorderColor,

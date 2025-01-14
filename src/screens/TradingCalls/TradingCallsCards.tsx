@@ -172,11 +172,9 @@ const TradingCallsCards = ({item, isExpanded, onToggle, CloseTrade = false}) => 
           </View>
         )}
         {/* Target Price */}
-        {!CloseTrade && (
-          <View style={styles.targetPriceContainer}>
-            <Text style={styles.targetPriceText}>Target Price ₹{item?.target_price || '-'}</Text>
-          </View>
-        )}
+        <View style={styles.targetPriceContainer}>
+          <Text style={styles.targetPriceText}>Target Price ₹{item?.target_price || '-'}</Text>
+        </View>
         {isExpanded && (
           <>
             {/* Stop loss */}

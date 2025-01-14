@@ -114,7 +114,7 @@ const Dashboard: React.FC<any> = (props: any) => {
   } = dashboardTabData;
   const {isWatchlistSuccess, isWatchlistError} = watchListData;
   const TinymceData = useSelector((state: any) => state.TinymceSlice);
-  const {isTinymceSuccess, isTinymceFail, isLoading} = TinymceData;
+  const {isTinymceSuccess} = TinymceData;
 
   const [TableData, setTableData] = React.useState<any[]>([]);
   const [tinymcedata, setTinymceData] = React.useState([]);
@@ -123,7 +123,7 @@ const Dashboard: React.FC<any> = (props: any) => {
 
   const getTinymceData = async () => {
     dispatch(getScreenerData());
-    dispatch(getTinymce({screen_name: 'dashboard'}));
+    dispatch(getTinymce({screen_name: 'Dashboard'}));
   };
   React.useEffect(() => {
     if (isFocused) getTinymceData();
@@ -506,7 +506,8 @@ const Dashboard: React.FC<any> = (props: any) => {
       };
       dispatch(getDashboardTabData(payload));
     });
-  }, [selectData]);
+    // }, [selectData]);
+  }, []);
   useEffect(() => {
     AsyncStorage.getItem('userId').then(userid => {
       let payload = {
@@ -518,9 +519,31 @@ const Dashboard: React.FC<any> = (props: any) => {
   const handleCloseFilter = () => {
     setFilterModalVisible(false);
   };
-  const handleSaveFilter = async press => {
-    console.log('hello world');
-    const userid = await AsyncStorage.getItem('userId');
+  const handleSaveFilter = async () => {
+    dispatch(resetDashboardTabData());
+    AsyncStorage.getItem('userId').then(userid => {
+      let payload = {
+        userid: userid,
+        segment: selectData?.segment,
+        recommend_type: selectData?.recommend_type,
+        timeframe: selectData?.timeframe,
+        sector: selectData.sector,
+      };
+      dispatch(getDashboardTabData(payload));
+    });
+    setrefreshTime({refreshtime: selectData?.refresh});
+    storeClickData();
+    setFilterModalVisible(false);
+  };
+
+  //////new changes
+
+  const toggleSelection = (category, item) => {
+    console.log('category', category);
+    console.log('item', item);
+    setSelectData(currentState => {
+      return {...currentState, [category]: item.value};
+    });
   };
   return (
     <MainContainer bgColor="#FFF">
@@ -587,7 +610,7 @@ const Dashboard: React.FC<any> = (props: any) => {
         <View
           style={{
             flexDirection: 'row',
-            marginTop: scaleHeight(30),
+            marginVertical: scaleHeight(15),
             alignItems: 'center',
           }}>
           {/* <DropdownComnComponent
@@ -626,29 +649,9 @@ const Dashboard: React.FC<any> = (props: any) => {
             onPress={() => {
               setFilterModalVisible(true);
             }}
-            style={{
-              borderColor: COLORS.PrimaryBlack,
-              backgroundColor: COLORS.PrimaryBackGround,
-              borderRadius: 43,
-              alignSelf: 'flex-start',
-              paddingHorizontal: 11,
-              paddingVertical: 12,
-              borderWidth: 1,
-              flexDirection: 'row',
-              alignItems: 'center',
-            }}>
-            <Image
-              source={IMAGES.BOTTOM_TAB_ICON.FilterIcon}
-              style={{height: scaleHeight(29), width: scaleWidth(29), marginRight: scaleWidth(10)}}
-            />
-            <Text
-              style={{
-                color: COLORS.PrimaryBlack,
-                fontSize: normalizeFont(12),
-                fontFamily: FONTS.RobotoMedium,
-              }}>
-              FILTER OPTION
-            </Text>
+            style={styles.filterContainer}>
+            <Image source={IMAGES.BOTTOM_TAB_ICON.FilterIcon} style={styles.filterIcon} />
+            <Text style={styles.txtFilter}>FILTER OPTION</Text>
           </TouchableOpacity>
         </View>
 
@@ -670,13 +673,7 @@ const Dashboard: React.FC<any> = (props: any) => {
             )}
         {istickerSuccess[0] && <AnnouncementBanner istickerSuccess={istickerSuccess} />}
 
-        <View
-          style={[
-            styles.tableBox,
-            {
-              paddingLeft: scaleWidth(10),
-            },
-          ]}>
+        <View style={styles.tableBox}>
           {isloader ? (
             <View style={styles.loaderContainer}>
               <ActivityIndicator size={CONSTANT_TEXT.LARGE} color={COLORS.LOADER_COLOR} />
@@ -710,7 +707,7 @@ const Dashboard: React.FC<any> = (props: any) => {
         </View>
       </View>
 
-      <UserGuideModal
+      <UserGuideModal // popUP tynemce
         visible={modalVisible}
         onClose={userGuidCloseModal}
         text_content={tinymcedata && tinymcedata[0]?.screen_content}
@@ -721,7 +718,8 @@ const Dashboard: React.FC<any> = (props: any) => {
         onClose={handleCloseFilter}
         onSave={handleSaveFilter}
         isScreenerDataSuccess={filterListData}
-        handleSelectedItem={handleSelectedItem}
+        toggleSelection={toggleSelection}
+        selectedItems={selectData}
       />
     </MainContainer>
   );

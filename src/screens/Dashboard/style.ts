@@ -1,6 +1,7 @@
 import {COLORS} from '../../Constants/enums/colorsEnum';
 import {StyleSheet} from 'react-native';
 import {normalizeFont, scaleHeight, scaleWidth} from '../../Constants/enums';
+import FONTS from '../../Constants/enums/Fonts';
 
 const styles = StyleSheet.create({
   container: {
@@ -38,7 +39,7 @@ const styles = StyleSheet.create({
   tabLabel: {
     color: '#000',
     textTransform: 'capitalize',
-    fontFamily: 'Montreal-Light',
+    fontFamily: FONTS.RobotoRegular,
   },
   tabItem: {
     marginTop: 5,
@@ -88,18 +89,38 @@ const styles = StyleSheet.create({
   },
   noDataLabel: {
     color: 'black',
-    fontFamily: 'Montreal-Light',
+    fontFamily: FONTS.RobotoRegular,
     fontSize: normalizeFont(26),
     textAlign: 'center',
     marginHorizontal: scaleWidth(20),
+  },
+  filterContainer: {
+    borderColor: COLORS.PrimaryBlack,
+    backgroundColor: COLORS.PrimaryBackGround,
+    borderRadius: scaleWidth(43),
+    alignSelf: 'flex-start',
+    paddingHorizontal: 11,
+    paddingVertical: 12,
+    borderWidth: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  filterIcon: {
+    height: scaleHeight(29),
+    width: scaleWidth(29),
+    marginRight: scaleWidth(10),
+  },
+  txtFilter: {
+    color: COLORS.PrimaryBlack,
+    fontSize: normalizeFont(12),
+    fontFamily: FONTS.RobotoMedium,
   },
   tableBox: {
     borderWidth: 1,
     borderColor: '#f5f5f5',
     backgroundColor: '#f5f5f5',
     elevation: 5,
-    // marginTop: 10,
-    // borderRadius: 10,
+    paddingLeft: scaleWidth(10),
     flex: 1,
   },
   rightIcon2: {

@@ -129,6 +129,7 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     marginLeft: scaleWidth(14),
     width: '85%',
+    paddingBottom: scaleHeight(10),
   },
   BuysignalView: {
     // flexDirection: 'row',

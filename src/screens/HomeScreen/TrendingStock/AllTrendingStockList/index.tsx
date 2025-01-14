@@ -29,6 +29,8 @@ import styles from './styles';
 import TrendingStockTile from '../../../../Components/Tiles/TrendingStockTile';
 import TitleWithBackBtnHeader from '../../../../Components/BackButton/TitleWithBackBtnHeader';
 import {goBack} from '../../../../Navigation/NavigationService';
+import UserGuideModal from '../../../../Components/Modal/UserGuideModal';
+import {getTinymce} from '../../../../apis/Onboarding/TinymceApi/TinymceSlice';
 
 interface MyComponentProps {
   route?: any;
@@ -39,11 +41,16 @@ const AllTrendingStockList: React.FC<MyComponentProps> = ({route}) => {
   const isFocused = useIsFocused();
   const HomeScreeneData = useSelector((state: any) => state.HomeScreenSlice);
   const {isLoad, ismarket_trendsSuccess} = HomeScreeneData;
+  const TinymceData = useSelector((state: any) => state.TinymceSlice);
+  const {isTinymceSuccess} = TinymceData;
 
   const [originalData, setOriginalData] = useState([]);
   const [marketData, setMarketData] = useState([]);
   const [searchQuery, setSearchQuery] = useState('');
   const [isRefreshing, setRefreshing] = React.useState(false);
+  const [userGuideModaVisible, setUserGuideModalVisible] = React.useState(false);
+  const [tinymcePopUpdata, setTinymcePopUpData] = React.useState([]);
+  const [isclick, setIsClick] = React.useState(true);
 
   const getScreenData = async () => {
     let userid = await AsyncStorage.getItem('userId');
@@ -56,6 +63,31 @@ const AllTrendingStockList: React.FC<MyComponentProps> = ({route}) => {
       getScreenData();
     }
   }, [isFocused]);
+
+  const getTinymceData = async () => {
+    dispatch(getTinymce({screen_name: 'toptrendingscreen'}));
+  };
+  useEffect(() => {
+    getTinymceData(); //Pop up message in modal
+  }, []);
+  useEffect(() => {
+    if (isTinymceSuccess) {
+      setTinymcePopUpData(isTinymceSuccess?.response);
+    }
+  }, [isTinymceSuccess]);
+  useEffect(() => {
+    if (isTinymceSuccess && isclick) {
+      const timer = setTimeout(() => {
+        setUserGuideModalVisible(true);
+      }, 1000);
+      return () => clearTimeout(timer);
+    }
+  }, [isTinymceSuccess]);
+
+  const userGuidCloseModal = () => {
+    setUserGuideModalVisible(false);
+    setIsClick(false);
+  };
 
   useEffect(() => {
     if (ismarket_trendsSuccess?.response) {
@@ -85,13 +117,6 @@ const AllTrendingStockList: React.FC<MyComponentProps> = ({route}) => {
     fetchAllData();
   }, []);
 
-  const ListHeader = () => {
-    return (
-      <Text style={styles.header} allowFontScaling={false}>
-        Trending Stock
-      </Text>
-    );
-  };
   const onPressBack = () => {
     goBack();
   };
@@ -148,6 +173,11 @@ const AllTrendingStockList: React.FC<MyComponentProps> = ({route}) => {
                 progressViewOffset={50}
               />
             }
+          />
+          <UserGuideModal
+            visible={userGuideModaVisible}
+            onClose={userGuidCloseModal}
+            text_content={tinymcePopUpdata && tinymcePopUpdata[0]?.screen_content}
           />
         </View>
       )}

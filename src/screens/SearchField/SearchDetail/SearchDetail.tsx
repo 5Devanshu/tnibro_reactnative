@@ -36,6 +36,8 @@ import {showSubscriptionAlert} from '../../../utils/showSubscriptionAlert';
 import FONTS from '../../../Constants/enums/Fonts';
 import MainContainer from '../../../Components/MainContainer';
 import TitleWithBackBtnHeader from '../../../Components/BackButton/TitleWithBackBtnHeader';
+import UserGuideModal from '../../../Components/Modal/UserGuideModal';
+import {getTinymce} from '../../../apis/Onboarding/TinymceApi/TinymceSlice';
 
 interface SearchDetailProps {
   // navigation: any;
@@ -68,22 +70,45 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
   const [open, setOpen] = useState(false);
   const [showbackTesting, setShowBackTesting] = useState(false);
   const today = new Date();
-  // const startDate = getFormatedDate(today.setDate(today.getDate()), 'YYYY/MM/DD');
   const [selectedStartDate, setSelectedStartDate] = useState(today); /// use for selected date
-
   const [startedDate, setStartedDate] = useState(today); //startDate// use to show current date and
+  const TinymceData = useSelector((state: any) => state.TinymceSlice);
+  const {isTinymceSuccess} = TinymceData;
+  const [userGuideModaVisible, setUserGuideModalVisible] = React.useState(false);
+  const [tinymcePopUpdata, setTinymcePopUpData] = React.useState([]);
+  const [isclick, setIsClick] = React.useState(true);
 
-  // useEffect(() => {
-  //   if (isFocused) {
-  //     handleSearchData();
-  //   }
-  // }, [isFocused]);
   useEffect(() => {
     handleSearchData();
   }, []);
 
   const handleSearchData = () => {
     dispatch(postSearchDetail({symbol: symbol, segment: segment, timeframe: formattedDate}));
+  };
+
+  const getTinymceData = async () => {
+    dispatch(getTinymce({screen_name: 'detailpage'}));
+  };
+  useEffect(() => {
+    getTinymceData(); //Pop up message in modal
+  }, []);
+  useEffect(() => {
+    if (isTinymceSuccess) {
+      setTinymcePopUpData(isTinymceSuccess?.response);
+    }
+  }, [isTinymceSuccess]);
+  useEffect(() => {
+    if (isTinymceSuccess && isclick) {
+      const timer = setTimeout(() => {
+        setUserGuideModalVisible(true);
+      }, 1000);
+      return () => clearTimeout(timer);
+    }
+  }, [isTinymceSuccess]);
+
+  const userGuidCloseModal = () => {
+    setUserGuideModalVisible(false);
+    setIsClick(false);
   };
 
   const handleOnPressStartDate = () => {
@@ -447,6 +472,17 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
             paddingHorizontal: scaleWidth(20),
             paddingVertical: scaleHeight(14),
           }}>
+          <View style={[styleBase.inRow, {marginBottom: scaleHeight(14), marginLeft: 10}]}>
+            <Text allowFontScaling={false} style={styles.SymbolName}>
+              {item?.symbol.replace('%26', '&')}
+            </Text>
+            {isSearchDetailSuccess?.response?.isStar === true && (
+              <Image
+                source={IMAGES.STAR_ICON}
+                style={{height: scaleHeight(18), width: scaleWidth(18), marginLeft: scaleWidth(5)}}
+              />
+            )}
+          </View>
           {/* Red Alert Given ON */}
           <View
             style={{
@@ -843,6 +879,11 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
           </View>
         </ScrollView>
       )}
+      <UserGuideModal
+        visible={userGuideModaVisible}
+        onClose={userGuidCloseModal}
+        text_content={tinymcePopUpdata && tinymcePopUpdata[0]?.screen_content}
+      />
     </MainContainer>
   );
 };

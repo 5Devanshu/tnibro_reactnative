@@ -17,13 +17,20 @@ import {
   TradingCallsOpenCash,
   TradingCallsOpenFutures,
 } from '../../apis/Onboarding/AdvisoryTradeApi/AdvisoryTradeSlice';
-import {useDispatch} from 'react-redux';
+import {useDispatch, useSelector} from 'react-redux';
+import UserGuideModal from '../../Components/Modal/UserGuideModal';
+import {getTinymce} from '../../apis/Onboarding/TinymceApi/TinymceSlice';
 
 const TradingCallsScreen: React.FC = () => {
   const dispatch = useDispatch();
-
+  const TinymceData = useSelector((state: any) => state.TinymceSlice);
+  const {isTinymceSuccess} = TinymceData;
   const [activeTab, setActiveTab] = React.useState('OPEN_TRADE');
   const [activeCash, setActiveCash] = React.useState('CASH');
+  const [userGuideModaVisible, setUserGuideModalVisible] = React.useState(false);
+  const [tinymcePopUpdata, setTinymcePopUpData] = React.useState([]);
+  const [isclick, setIsClick] = React.useState(true);
+
   const onPressBack = () => {
     goBack();
   };
@@ -34,6 +41,30 @@ const TradingCallsScreen: React.FC = () => {
     dispatch(TradingCallsCloseCash());
     dispatch(TradingCallsCloseFutures());
   }, []);
+  const getTinymceData = async () => {
+    dispatch(getTinymce({screen_name: 'tradecalls'}));
+  };
+  useEffect(() => {
+    getTinymceData(); //Pop up message in modal
+  }, []);
+  useEffect(() => {
+    if (isTinymceSuccess) {
+      setTinymcePopUpData(isTinymceSuccess?.response);
+    }
+  }, [isTinymceSuccess]);
+  useEffect(() => {
+    if (isTinymceSuccess && isclick) {
+      const timer = setTimeout(() => {
+        setUserGuideModalVisible(true);
+      }, 1000);
+      return () => clearTimeout(timer);
+    }
+  }, [isTinymceSuccess]);
+
+  const userGuidCloseModal = () => {
+    setUserGuideModalVisible(false);
+    setIsClick(false);
+  };
   return (
     <MainContainer bgColor={COLORS.PrimaryBackGround}>
       <TitleWithBackBtnHeader
@@ -80,6 +111,11 @@ const TradingCallsScreen: React.FC = () => {
           <CloseTradesCalls activeOption={activeCash} />
         )}
       </View>
+      <UserGuideModal
+        visible={userGuideModaVisible}
+        onClose={userGuidCloseModal}
+        text_content={tinymcePopUpdata && tinymcePopUpdata[0]?.screen_content}
+      />
     </MainContainer>
   );
 };

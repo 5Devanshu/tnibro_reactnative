@@ -21,6 +21,7 @@ const styles = StyleSheet.create({
   container: {
     justifyContent: 'space-between',
     marginHorizontal: scaleWidth(25),
+    marginTop: scaleHeight(10),
   },
   iconView: {
     justifyContent: 'space-between',

@@ -55,7 +55,7 @@ const NiftyBankniftyScreen: React.FC = () => {
   }, [isindicesTradeSuccess]);
 
   const getTinymceData = async () => {
-    dispatch(getTinymce({screen_name: 'NiftyBanknifty'}));
+    dispatch(getTinymce({screen_name: 'niftyfiftyscreen'}));
   };
 
   React.useEffect(() => {

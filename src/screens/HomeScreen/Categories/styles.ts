@@ -8,8 +8,7 @@ const styles = StyleSheet.create({
     paddingVertical: scaleWidth(17),
     paddingHorizontal: scaleWidth(12),
     marginHorizontal: scaleWidth(20),
-    borderBottomLeftRadius: scaleWidth(17),
-    borderBottomRightRadius: scaleWidth(17),
+    borderRadius: 17,
     marginTop: scaleHeight(24),
   },
   headerText: {

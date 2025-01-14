@@ -1,7 +1,7 @@
 import React from 'react';
 import {StyleSheet, View} from 'react-native';
 import {useIsFocused} from '@react-navigation/native';
-import {useDispatch} from 'react-redux';
+import {useDispatch, useSelector} from 'react-redux';
 import MainContainer from '../../Components/MainContainer';
 import {OpenTrade, OpenTradeRedAlert} from '../../apis/Onboarding/HomeScreenApi/HomeScreenSlice';
 import TitleWithBackBtnHeader from '../../Components/BackButton/TitleWithBackBtnHeader';
@@ -10,11 +10,18 @@ import TabBarComponent from './TabBarComponent';
 import GreenSignalTrade from './GreenSignalTrade';
 import RedAlertTrade from './RedAlertTrade';
 import {COLORS} from '../../Constants/enums';
+import UserGuideModal from '../../Components/Modal/UserGuideModal';
+import {getTinymce} from '../../apis/Onboarding/TinymceApi/TinymceSlice';
 
 const OpenTradeScreen: React.FC = () => {
   const dispatch = useDispatch();
   const isFocused = useIsFocused();
+  const TinymceData = useSelector((state: any) => state.TinymceSlice);
+  const {isTinymceSuccess} = TinymceData;
   const [activeTab, setActiveTab] = React.useState('GREEN_SIGNAL');
+  const [userGuideModaVisible, setUserGuideModalVisible] = React.useState(false);
+  const [tinymcePopUpdata, setTinymcePopUpData] = React.useState([]);
+  const [isclick, setIsClick] = React.useState(true);
 
   const getOpenTradeLData = async () => {
     await dispatch(OpenTrade());
@@ -25,6 +32,30 @@ const OpenTradeScreen: React.FC = () => {
       getOpenTradeLData();
     }
   }, [isFocused]);
+  const getTinymceData = async () => {
+    dispatch(getTinymce({screen_name: 'tradeperformancescreen'}));
+  };
+  React.useEffect(() => {
+    getTinymceData(); //Pop up message in modal
+  }, []);
+  React.useEffect(() => {
+    if (isTinymceSuccess) {
+      setTinymcePopUpData(isTinymceSuccess?.response);
+    }
+  }, [isTinymceSuccess]);
+  React.useEffect(() => {
+    if (isTinymceSuccess && isclick) {
+      const timer = setTimeout(() => {
+        setUserGuideModalVisible(true);
+      }, 5000);
+      return () => clearTimeout(timer);
+    }
+  }, [isTinymceSuccess]);
+
+  const userGuidCloseModal = () => {
+    setUserGuideModalVisible(false);
+    setIsClick(false);
+  };
 
   return (
     <MainContainer bgColor={COLORS.PrimaryBackGround}>
@@ -36,6 +67,11 @@ const OpenTradeScreen: React.FC = () => {
       <View style={styles.content}>
         {activeTab === 'GREEN_SIGNAL' ? <GreenSignalTrade /> : <RedAlertTrade />}
       </View>
+      <UserGuideModal
+        visible={userGuideModaVisible}
+        onClose={userGuidCloseModal}
+        text_content={tinymcePopUpdata && tinymcePopUpdata[0]?.screen_content}
+      />
     </MainContainer>
   );
 };

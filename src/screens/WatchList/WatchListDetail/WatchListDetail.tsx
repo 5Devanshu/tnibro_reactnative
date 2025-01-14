@@ -133,7 +133,7 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
   };
 
   const getTinymceData = async () => {
-    dispatch(getTinymce({screen_name: 'watchlist'}));
+    dispatch(getTinymce({screen_name: 'watchlistscreen'}));
   };
   React.useEffect(() => {
     if (isFocused) getTinymceData();

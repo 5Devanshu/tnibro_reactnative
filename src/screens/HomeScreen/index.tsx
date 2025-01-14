@@ -28,6 +28,8 @@ import VideoModal from '../../Components/VideoModal';
 import AdvertismentComponent from './AdvertismentComponent/index';
 import AdsContainer from './AdsContainer';
 import IMAGES from '../../Constants/enums/ImagesEnum';
+import UserGuideModal from '../../Components/Modal/UserGuideModal';
+import {getTinymce} from '../../apis/Onboarding/TinymceApi/TinymceSlice';
 
 const HomeScreen: React.FC = () => {
   const dispatch = useDispatch();
@@ -44,6 +46,8 @@ const HomeScreen: React.FC = () => {
   } = HomeScreeneData;
   const paymentData = useSelector((state: any) => state.CreateSubscSlice);
   const {isSubscribed, isPremiumUser} = paymentData;
+  const TinymceData = useSelector((state: any) => state.TinymceSlice);
+  const {isTinymceSuccess} = TinymceData;
 
   const [newsData, setNewsData] = useState([]);
   const [topGainers, setTopGainers] = useState([]);
@@ -57,6 +61,9 @@ const HomeScreen: React.FC = () => {
   const [VideoLink, setVideoLink] = React.useState();
   const [bannerUrl, setBannerUrl] = useState(null);
 
+  const [userGuideModaVisible, setUserGuideModalVisible] = React.useState(false);
+  const [tinymcePopUpdata, setTinymcePopUpData] = React.useState([]);
+  const [isclick, setIsClick] = React.useState(true);
   const currentScreen = 'home_advertisment';
 
   const getHomeScreenData = async () => {
@@ -180,6 +187,32 @@ const HomeScreen: React.FC = () => {
     const backHandler = BackHandler.addEventListener('hardwareBackPress', backAction);
     return () => backHandler.remove();
   }, [navigation]);
+  /// user guide popup
+  const getTinymceData = async () => {
+    dispatch(getTinymce({screen_name: 'homescreen'}));
+  };
+  useEffect(() => {
+    getTinymceData(); //Pop up message in modal
+  }, []);
+  useEffect(() => {
+    if (isTinymceSuccess) {
+      setTinymcePopUpData(isTinymceSuccess?.response);
+    }
+  }, [isTinymceSuccess]);
+  useEffect(() => {
+    if (isTinymceSuccess && isclick) {
+      const timer = setTimeout(() => {
+        setUserGuideModalVisible(true);
+      }, 5000);
+      return () => clearTimeout(timer);
+    }
+  }, [isTinymceSuccess]);
+
+  const userGuidCloseModal = () => {
+    setUserGuideModalVisible(false);
+    setIsClick(false);
+  };
+  ///|
 
   const onPressPayment = () => {
     setShowVideoModal(false);
@@ -200,13 +233,14 @@ const HomeScreen: React.FC = () => {
             style={{height: scaleHeight(75), width: '85%', alignSelf: 'center', marginTop: 30}}
           /> */}
           <CategoryList />
-          {isPremiumUser ? null : bannerUrl && <AdvertismentComponent />}
+          {/* {isPremiumUser ? null : bannerUrl && <AdvertismentComponent />} */}
           {bannerData?.[0] && <BannerCarousel bannerData={bannerData} />}
           {/* <IndicesList indicesData={IndicesData} /> */}
           {tinymcedata?.[0]?.symbol && (
             <TinymceDataComp text_content={tinymcedata && tinymcedata?.[0]?.symbol} />
           )}
-          <AdsContainer />
+          {bannerUrl && <AdvertismentComponent bannerUrl={bannerUrl} />}
+          {/* <AdsContainer /> */}
           {topTrending?.[0] && <TrendingStock topTrending={topTrending} />}
           {topGainers?.[0] && (
             <GainerListCard ishowGainer={'gain'} topperData={topGainers} topLooser={topLooser} />
@@ -225,6 +259,11 @@ const HomeScreen: React.FC = () => {
         onClose={onPressPayment}
         seeAllModal={showVideomodal}
         video={VideoLink && VideoLink}
+      />
+      <UserGuideModal
+        visible={userGuideModaVisible}
+        onClose={userGuidCloseModal}
+        text_content={tinymcePopUpdata && tinymcePopUpdata[0]?.screen_content}
       />
     </MainContainer>
   );

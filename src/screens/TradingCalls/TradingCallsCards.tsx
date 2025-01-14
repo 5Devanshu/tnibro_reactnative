@@ -97,7 +97,8 @@ const TradingCallsCards = ({item, isExpanded, onToggle, CloseTrade = false}) => 
           <View style={[styles.header2]}>
             <Image source={IMAGES.closedIcon} style={styles.calenderImage} />
             <Text style={styles.txtCloseTrade} allowFontScaling={false}>
-              Closed Trade on {formatDate(item?.modified_at) || '-'}
+              Trade Closed{' '}
+              {item?.segment === 'INTRADAY' ? null : `${formatDate(item?.modified_at) || '-'}`}
             </Text>
           </View>
         )}

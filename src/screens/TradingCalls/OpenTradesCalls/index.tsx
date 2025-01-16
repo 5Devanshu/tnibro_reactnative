@@ -9,19 +9,19 @@ const OpenTradesCalls = props => {
   const {activeOption} = props;
 
   const [expandedPlan, setExpandedPlan] = useState(null);
-  const [opneCashData, setOpneCashData] = useState(['']); //main data listing
-  const [opneFuturesData, setFuturesData] = useState(['']); //main data listing
+  const [opneCashData, setOpneCashData] = useState([]); //main data listing
+  const [opneFuturesData, setFuturesData] = useState([]); //main data listing
 
   const AdvisoryTradeData = useSelector((state: any) => state.AdvisoryTradeSlice);
   const {isTradingCallsOpenCashSuccess, isloading, isTradingCallsOpenFuturesSuccess} =
     AdvisoryTradeData;
 
   useEffect(() => {
-    setOpneCashData(isTradingCallsOpenCashSuccess?.response?.data);
+    setOpneCashData(isTradingCallsOpenCashSuccess?.response?.data || []);
   }, [isTradingCallsOpenCashSuccess]);
-  
+
   useEffect(() => {
-    setFuturesData(isTradingCallsOpenFuturesSuccess?.response?.data);
+    setFuturesData(isTradingCallsOpenFuturesSuccess?.response?.data || []);
   }, [isTradingCallsOpenFuturesSuccess]);
 
   const toggleExpand = index => {
@@ -47,7 +47,9 @@ const OpenTradesCalls = props => {
         {activeOption === 'CASH' ? (
           <FlatList
             data={opneCashData}
-            keyExtractor={item => item.id}
+            // keyExtractor={item => item.id}
+            keyExtractor={(item, index) => item?.id?.toString() || index.toString()}
+
             renderItem={({item, index}) => (
               <TradingCallsCards
                 item={item}

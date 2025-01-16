@@ -12,6 +12,7 @@ import RedAlertTrade from './RedAlertTrade';
 import {COLORS} from '../../Constants/enums';
 import UserGuideModal from '../../Components/Modal/UserGuideModal';
 import {getTinymce} from '../../apis/Onboarding/TinymceApi/TinymceSlice';
+import AdvertismentComponent from '../HomeScreen/AdvertismentComponent';
 
 const OpenTradeScreen: React.FC = () => {
   const dispatch = useDispatch();
@@ -22,6 +23,10 @@ const OpenTradeScreen: React.FC = () => {
   const [userGuideModaVisible, setUserGuideModalVisible] = React.useState(false);
   const [tinymcePopUpdata, setTinymcePopUpData] = React.useState([]);
   const [isclick, setIsClick] = React.useState(true);
+  const HomeScreeneData = useSelector((state: any) => state.HomeScreenSlice);
+  const {isAdvertisementBannerSuccess} = HomeScreeneData;
+  const [topBannerUrl, setTopBannerUrl] = React.useState(null);
+  const BannerScreenName = 'tradeperformancescreen';
 
   const getOpenTradeLData = async () => {
     await dispatch(OpenTrade());
@@ -56,6 +61,15 @@ const OpenTradeScreen: React.FC = () => {
     setUserGuideModalVisible(false);
     setIsClick(false);
   };
+  React.useEffect(() => {
+    // Filter the banner based on the current screen name
+    const banner = isAdvertisementBannerSuccess?.response?.data.find(
+      b => b.screen_name === BannerScreenName,
+    );
+    if (banner) {
+      setTopBannerUrl(banner);
+    }
+  }, [isAdvertisementBannerSuccess]);
 
   return (
     <MainContainer bgColor={COLORS.PrimaryBackGround}>
@@ -63,6 +77,7 @@ const OpenTradeScreen: React.FC = () => {
         centerTitle="Trades Till Yesterday"
         onPressBackArrow={() => goBack()}
       />
+      {topBannerUrl && <AdvertismentComponent bannerUrl={topBannerUrl} />}
       <TabBarComponent activeTab={activeTab} setActiveTab={setActiveTab} />
       <View style={styles.content}>
         {activeTab === 'GREEN_SIGNAL' ? <GreenSignalTrade /> : <RedAlertTrade />}

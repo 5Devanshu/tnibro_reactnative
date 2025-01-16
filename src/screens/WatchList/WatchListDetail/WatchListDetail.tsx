@@ -29,6 +29,7 @@ import CommonButton from '../../../Components/Button/CommonButton';
 import FONTS from '../../../Constants/enums/Fonts';
 import BottomSheet from '../../../Components/BottomSheet';
 import MenuButton from '../../../Components/MenuButton/MenuButton';
+import AdvertismentComponent from '../../../screens/HomeScreen/AdvertismentComponent';
 
 interface WatchListProps {
   navigation: any;
@@ -70,6 +71,11 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
 
   const [tinymcedata, setTinymceData] = React.useState([]);
   const [isclick, setIsClick] = React.useState(true);
+
+  const HomeScreeneData = useSelector((state: any) => state.HomeScreenSlice);
+  const {isAdvertisementBannerSuccess} = HomeScreeneData;
+  const [topBannerUrl, setTopBannerUrl] = React.useState(null);
+  const BannerScreenName = 'watchlistscreen';
 
   const isFocused = useIsFocused();
   React.useEffect(() => {
@@ -184,6 +190,15 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
     setWatchListId(id);
     setEditModalVisible(true);
   };
+  React.useEffect(() => {
+    // Filter the banner based on the current screen name
+    const banner = isAdvertisementBannerSuccess?.response?.data.find(
+      b => b.screen_name === BannerScreenName,
+    );
+    if (banner) {
+      setTopBannerUrl(banner);
+    }
+  }, [isAdvertisementBannerSuccess]);
   const handleEditWatchList = (title: string, Description: string) => {
     if (title === '') {
       dispatch(
@@ -365,6 +380,8 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
         }}
       /> */}
       {/* <View style={styles.scrollView}> */}
+      {topBannerUrl && <AdvertismentComponent bannerUrl={topBannerUrl} />}
+
       {isloader ? (
         <View style={{flex: 1, alignItems: 'center', justifyContent: 'center'}}>
           <ActivityIndicator size={CONSTANT_TEXT.LARGE} color="blue" />

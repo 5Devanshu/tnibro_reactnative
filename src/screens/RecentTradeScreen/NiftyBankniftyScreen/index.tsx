@@ -12,6 +12,7 @@ import UserGuideModal from '../../../Components/Modal/UserGuideModal';
 import {getTinymce} from '../../../apis/Onboarding/TinymceApi/TinymceSlice';
 import TitleWithBackBtnHeader from '../../../Components/BackButton/TitleWithBackBtnHeader';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
+import AdvertismentComponent from '../../../screens/HomeScreen/AdvertismentComponent';
 
 interface Trace {
   id: number;
@@ -38,6 +39,11 @@ const NiftyBankniftyScreen: React.FC = () => {
   const [isclick, setIsClick] = React.useState(true);
 
   const [indicesTradeData, setIndicesTradeData] = React.useState([]);
+
+  const HomeScreeneData = useSelector((state: any) => state.HomeScreenSlice);
+  const {isAdvertisementBannerSuccess} = HomeScreeneData;
+  const [topBannerUrl, setTopBannerUrl] = React.useState(null);
+  const BannerScreenName = 'niftyfiftyscreen';
 
   const gettotaltradeData = () => {
     dispatch(getIndicesTrade());
@@ -80,21 +86,18 @@ const NiftyBankniftyScreen: React.FC = () => {
     setuserGuideModalVisible(false);
     setIsClick(false);
   };
+  React.useEffect(() => {
+    // Filter the banner based on the current screen name
+    const banner = isAdvertisementBannerSuccess?.response?.data.find(
+      b => b.screen_name === BannerScreenName,
+    );
+    if (banner) {
+      setTopBannerUrl(banner);
+    }
+  }, [isAdvertisementBannerSuccess]);
 
   const Header = () => {
-    return (
-      <View style={{backgroundColor: COLORS.PrimaryWhite, paddingBottom: 20, marginTop: 10}}>
-        <Image
-          resizeMode="contain"
-          source={IMAGES.HOME_SCREEN_ICON.MARKER_BANNER}
-          style={{
-            height: scaleHeight(75),
-            width: '85%',
-            alignSelf: 'center',
-          }}
-        />
-      </View>
-    );
+    return <>{topBannerUrl && <AdvertismentComponent bannerUrl={topBannerUrl} />}</>;
   };
   const handleSwing = (symbol: string | number) => {
     navigation(ROUTE_NAME.RECENT_TRADE, {symbol: symbol, trade_timeframe: 'swing'});

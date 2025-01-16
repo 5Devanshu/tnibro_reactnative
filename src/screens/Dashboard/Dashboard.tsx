@@ -44,10 +44,10 @@ import {StoreDataLocally, getDataFomLocalStore} from '../../Helper/DataStorage';
 import MainContainer from '../../Components/MainContainer';
 import {active_topup, getSubscriptionPlan} from '../../apis/Onboarding/PaymentApi/CreateSubscSlice';
 import HeaderBar from '../../Components/BackButton/HeaderBar';
-import {advertisement_Banner} from '../../apis/Onboarding/HomeScreenApi/HomeScreenSlice';
 import SwitchToggle from 'react-native-switch-toggle';
 import FilterModal from './FilterModal';
 import FONTS from '../../Constants/enums/Fonts';
+import AdvertismentComponent from '../HomeScreen/AdvertismentComponent';
 
 interface SelectedDataProps {
   segment?: string;
@@ -73,9 +73,8 @@ const Dashboard: React.FC<any> = (props: any) => {
   const {isSubscribed, isPremiumUser} = paymentData;
   const HomeScreeneData = useSelector((state: any) => state.HomeScreenSlice);
   const {isAdvertisementBannerSuccess} = HomeScreeneData;
-  const currentScreen = 'Dashboard'; // Get the current screen name
 
-  const [bannerUrl, setBannerUrl] = useState('');
+  const BannerScreenName = 'Dashboard';
 
   const isFocused = useIsFocused();
   // const navigation = useNavigation();
@@ -99,6 +98,7 @@ const Dashboard: React.FC<any> = (props: any) => {
   const [isAutoRefreshEnabled, setAutoRefreshEnabled] = useState(true); ///use for autorefreshing
   const [modalVisible, setModalVisible] = React.useState(false);
   const [filterModalVisible, setFilterModalVisible] = useState(false);
+  const [topBannerUrl, setTopBannerUrl] = useState(null);
 
   const {istickerSuccess} = tickData;
   const {isFcmUploadError} = authenticationData;
@@ -160,10 +160,10 @@ const Dashboard: React.FC<any> = (props: any) => {
   useEffect(() => {
     // Filter the banner based on the current screen name
     const banner = isAdvertisementBannerSuccess?.response?.data.find(
-      b => b.screen_name === currentScreen,
+      b => b.screen_name === BannerScreenName,
     );
     if (banner) {
-      setBannerUrl(banner.screen_url);
+      setTopBannerUrl(banner);
     }
   }, [isAdvertisementBannerSuccess]);
 
@@ -607,10 +607,12 @@ const Dashboard: React.FC<any> = (props: any) => {
           />
         </View> */}
         {/* Screen Refresh toggle */}
+        {topBannerUrl && <AdvertismentComponent bannerUrl={topBannerUrl} />}
+
         <View
           style={{
             flexDirection: 'row',
-            marginVertical: scaleHeight(15),
+            marginVertical: scaleHeight(10),
             alignItems: 'center',
           }}>
           {/* <DropdownComnComponent
@@ -655,22 +657,6 @@ const Dashboard: React.FC<any> = (props: any) => {
           </TouchableOpacity>
         </View>
 
-        {isPremiumUser
-          ? null
-          : bannerUrl && (
-              <View style={{paddingVertical: 5, marginTop: scaleHeight(8)}}>
-                <Image
-                  source={{uri: bannerUrl}}
-                  style={{
-                    height: scaleHeight(95),
-                    width: '95%',
-                    alignSelf: 'center',
-                    backgroundColor: COLORS.PrimaryBackGround,
-                  }}
-                  resizeMode="contain"
-                />
-              </View>
-            )}
         {istickerSuccess[0] && <AnnouncementBanner istickerSuccess={istickerSuccess} />}
 
         <View style={styles.tableBox}>

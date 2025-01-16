@@ -60,11 +60,13 @@ const HomeScreen: React.FC = () => {
   const [showVideomodal, setShowVideoModal] = React.useState(false);
   const [VideoLink, setVideoLink] = React.useState();
   const [bannerUrl, setBannerUrl] = useState(null);
+  const [topBanner, setTopBannerUrl] = useState(null);
 
   const [userGuideModaVisible, setUserGuideModalVisible] = React.useState(false);
   const [tinymcePopUpdata, setTinymcePopUpData] = React.useState([]);
   const [isclick, setIsClick] = React.useState(true);
   const currentScreen = 'home_advertisment';
+  const HomeScreenBanner = 'homescreen';
 
   const getHomeScreenData = async () => {
     let userid = await AsyncStorage.getItem('userId');
@@ -104,8 +106,14 @@ const HomeScreen: React.FC = () => {
     const banner = isAdvertisementBannerSuccess?.response?.data.find(
       b => b.screen_name === currentScreen,
     );
+    const banner2 = isAdvertisementBannerSuccess?.response?.data.find(
+      b => b.screen_name === HomeScreenBanner,
+    );
     if (banner) {
-      setBannerUrl(banner.screen_url);
+      setBannerUrl(banner);
+    }
+    if (banner2) {
+      setTopBannerUrl(banner2);
     }
   }, [isAdvertisementBannerSuccess]);
 
@@ -232,6 +240,8 @@ const HomeScreen: React.FC = () => {
             source={IMAGES.HOME_SCREEN_ICON.MARKER_BANNER}
             style={{height: scaleHeight(75), width: '85%', alignSelf: 'center', marginTop: 30}}
           /> */}
+          {topBanner && <AdvertismentComponent bannerUrl={topBanner} />}
+
           <CategoryList />
           {/* {isPremiumUser ? null : bannerUrl && <AdvertismentComponent />} */}
           {bannerData?.[0] && <BannerCarousel bannerData={bannerData} />}

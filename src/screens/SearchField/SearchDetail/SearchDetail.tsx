@@ -38,6 +38,7 @@ import MainContainer from '../../../Components/MainContainer';
 import TitleWithBackBtnHeader from '../../../Components/BackButton/TitleWithBackBtnHeader';
 import UserGuideModal from '../../../Components/Modal/UserGuideModal';
 import {getTinymce} from '../../../apis/Onboarding/TinymceApi/TinymceSlice';
+import AdvertismentComponent from '../../../screens/HomeScreen/AdvertismentComponent';
 
 interface SearchDetailProps {
   // navigation: any;
@@ -77,6 +78,10 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
   const [userGuideModaVisible, setUserGuideModalVisible] = React.useState(false);
   const [tinymcePopUpdata, setTinymcePopUpData] = React.useState([]);
   const [isclick, setIsClick] = React.useState(true);
+  const HomeScreeneData = useSelector((state: any) => state.HomeScreenSlice);
+  const {isAdvertisementBannerSuccess} = HomeScreeneData;
+  const [topBannerUrl, setTopBannerUrl] = React.useState(null);
+  const BannerScreenName = 'detailpage';
 
   useEffect(() => {
     handleSearchData();
@@ -105,11 +110,20 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
       return () => clearTimeout(timer);
     }
   }, [isTinymceSuccess]);
-
+  
   const userGuidCloseModal = () => {
     setUserGuideModalVisible(false);
     setIsClick(false);
   };
+  React.useEffect(() => {
+    // Filter the banner based on the current screen name
+    const banner = isAdvertisementBannerSuccess?.response?.data.find(
+      b => b.screen_name === BannerScreenName,
+    );
+    if (banner) {
+      setTopBannerUrl(banner);
+    }
+  }, [isAdvertisementBannerSuccess]);
 
   const handleOnPressStartDate = () => {
     ///open the calender
@@ -784,6 +798,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
             />
           }>
           <View style={styles.container}>
+            {topBannerUrl && <AdvertismentComponent bannerUrl={topBannerUrl} />}
             <HeaderCard item={stockDetail} />
             <View style={styles.stockDetailContainer}>
               <Text allowFontScaling={false} style={styles.txtStockDetail}>

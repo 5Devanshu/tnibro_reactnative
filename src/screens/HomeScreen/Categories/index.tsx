@@ -131,25 +131,22 @@ const Categories: React.FC = () => {
       <View style={styles.rows}>
         <Category
           category={`Screener\n`}
-          // category={`Trading\nCalls`}
           imageSource={IMAGES.HOME_SCREEN_ICON.SCREENER_ICON}
           screen={TAB_BAR_NAME.STOCKS}
-          // screen={ROUTE_NAME.TRADING_CALLS}
         />
         <Category
-          // category={`Screener\n`}
           category={`Trading\nCalls`}
-          imageSource={IMAGES.HOME_SCREEN_ICON.SCREENER_ICON}
-          // screen={TAB_BAR_NAME.STOCKS}
+          imageSource={IMAGES.HOME_SCREEN_ICON.NEWS_ICON}
           screen={ROUTE_NAME.TRADING_CALLS}
+          requiresSubscription={true}
         />
         <Category
           // category={`IPO`}
           category={`Trades\n`}
-          // categorytitle={`By SEBI Reg.RA`}
           imageSource={IMAGES.HOME_SCREEN_ICON.PRICE_ACTION_ICON}
           // screen={ROUTE_NAME.IPO_SCREEN}
           screen={ROUTE_NAME.ADVISORY_SCREEN}
+          requiresSubscription={true}
         />
         <Category
           category={`Nifty/Bank`}

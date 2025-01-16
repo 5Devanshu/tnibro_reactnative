@@ -50,11 +50,6 @@ const styles = StyleSheet.create({
   },
   container: {
     flex: 1,
-    // backgroundColor: '#F4F9F5', //
-    // backgroundColor: 'red', //
-    // borderTopLeftRadius: scaleWidth(30),
-    // borderTopRightRadius: scaleWidth(30),
-    // marginTop: scaleHeight(30),
   },
   headerView: {
     // marginHorizontal: scaleWidth(32),

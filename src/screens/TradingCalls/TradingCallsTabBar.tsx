@@ -48,7 +48,7 @@ const styles = StyleSheet.create({
   },
   tabButton: {
     flex: 1,
-    paddingVertical: scaleHeight(22),
+    paddingBottom: scaleHeight(22),
     alignItems: 'center',
   },
   activeTab: {

@@ -31,6 +31,7 @@ import TitleWithBackBtnHeader from '../../../../Components/BackButton/TitleWithB
 import {goBack} from '../../../../Navigation/NavigationService';
 import UserGuideModal from '../../../../Components/Modal/UserGuideModal';
 import {getTinymce} from '../../../../apis/Onboarding/TinymceApi/TinymceSlice';
+import AdvertismentComponent from '../../AdvertismentComponent';
 
 interface MyComponentProps {
   route?: any;
@@ -40,7 +41,7 @@ const AllTrendingStockList: React.FC<MyComponentProps> = ({route}) => {
   const dispatch = useDispatch();
   const isFocused = useIsFocused();
   const HomeScreeneData = useSelector((state: any) => state.HomeScreenSlice);
-  const {isLoad, ismarket_trendsSuccess} = HomeScreeneData;
+  const {isLoad, ismarket_trendsSuccess, isAdvertisementBannerSuccess} = HomeScreeneData;
   const TinymceData = useSelector((state: any) => state.TinymceSlice);
   const {isTinymceSuccess} = TinymceData;
 
@@ -52,6 +53,8 @@ const AllTrendingStockList: React.FC<MyComponentProps> = ({route}) => {
   const [tinymcePopUpdata, setTinymcePopUpData] = React.useState([]);
   const [isclick, setIsClick] = React.useState(true);
 
+  const [topBannerUrl, setTopBannerUrl] = React.useState(null);
+  const BannerScreenName = 'toptrendingscreen';
   const getScreenData = async () => {
     let userid = await AsyncStorage.getItem('userId');
     if (userid) {
@@ -120,6 +123,15 @@ const AllTrendingStockList: React.FC<MyComponentProps> = ({route}) => {
   const onPressBack = () => {
     goBack();
   };
+  React.useEffect(() => {
+    // Filter the banner based on the current screen name
+    const banner = isAdvertisementBannerSuccess?.response?.data.find(
+      b => b.screen_name === BannerScreenName,
+    );
+    if (banner) {
+      setTopBannerUrl(banner);
+    }
+  }, [isAdvertisementBannerSuccess]);
   return (
     <MainContainer bgColor={COLORS.PrimaryBackGround}>
       <View style={styles.Container}>
@@ -138,6 +150,8 @@ const AllTrendingStockList: React.FC<MyComponentProps> = ({route}) => {
               borderTopLeftRadius: scaleWidth(30),
             },
           ]}>
+          {topBannerUrl && <AdvertismentComponent bannerUrl={topBannerUrl} />}
+
           <View style={styles.searchBox}>
             <Image
               alt=""

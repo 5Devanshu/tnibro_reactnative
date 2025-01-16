@@ -12,6 +12,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.PrimaryWhite,
     borderTopLeftRadius: scaleWidth(30),
     borderTopRightRadius: scaleWidth(30),
+    paddingTop: 10,
   },
   headerContainer: {
     // marginHorizontal: scaleWidth(30),

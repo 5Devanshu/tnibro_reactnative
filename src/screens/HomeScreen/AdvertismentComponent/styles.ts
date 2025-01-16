@@ -3,10 +3,10 @@ import {COLORS, scaleHeight, scaleWidth} from '../../../Constants/enums';
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: COLORS.PrimaryWhite,
+    // backgroundColor: COLORS.PrimaryWhite,
     paddingHorizontal: scaleWidth(5),
-    paddingVertical: 8,
-    marginVertical: scaleWidth(24),
+    paddingVertical: scaleHeight(5),
+    marginVertical: scaleWidth(10),
   },
   imagestyle: {
     height: scaleHeight(223),

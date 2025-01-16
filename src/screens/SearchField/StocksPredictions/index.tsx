@@ -1,5 +1,5 @@
 import React, {useEffect, useRef, useState} from 'react';
-import {Image, Text, View,ScrollView, TouchableWithoutFeedback} from 'react-native';
+import {Image, Text, View, ScrollView, TouchableWithoutFeedback} from 'react-native';
 import {useDispatch, useSelector} from 'react-redux';
 import styles from './styles';
 import {COLORS, CONSTANT_TEXT} from '../../../Constants/enums';
@@ -13,13 +13,16 @@ import {Table} from 'react-native-table-component';
 import {useIsFocused} from '@react-navigation/native';
 import TitleWithBackBtnHeader from '../../../Components/BackButton/TitleWithBackBtnHeader';
 import {goBack} from '../../../Navigation/NavigationService';
+import AdvertismentComponent from '../../../screens/HomeScreen/AdvertismentComponent';
+import {getTinymce} from '../../../apis/Onboarding/TinymceApi/TinymceSlice';
+import UserGuideModal from '../../../Components/Modal/UserGuideModal';
 
 const StocksPredictions: React.FC = ({route}) => {
   const {symbol_id, symbol} = route.params;
   const dispatch = useDispatch();
   const isFocused = useIsFocused(); // Get the focused state
 
-  const [bannerUrl, setBannerUrl] = useState(null);
+  const [topBannerUrl, setTopBannerUrl] = useState(null);
 
   const SectorStockData = useSelector((state: any) => state.SectorStockSlice);
   const {getPredictStockFail, getPredictStockSuccess, isloading, noDataFound} = SectorStockData;
@@ -27,8 +30,12 @@ const StocksPredictions: React.FC = ({route}) => {
   const {isAdvertisementBannerSuccess} = HomeScreeneData;
   const paymentData = useSelector((state: any) => state.CreateSubscSlice);
   const {isPremiumUser} = paymentData;
-
-  const currentScreen = 'StocksPredictions'; // Get the current screen name
+  const TinymceData = useSelector((state: any) => state.TinymceSlice);
+  const {isTinymceSuccess} = TinymceData;
+  const [userGuideModaVisible, setUserGuideModalVisible] = React.useState(false);
+  const [tinymcePopUpdata, setTinymcePopUpData] = React.useState([]);
+  const [isclick, setIsClick] = React.useState(true);
+  const BannerScreenName = 'StocksPredictions';
 
   const [tableData, setTableData] = useState([]);
   const rightRef = useRef<ScrollView>(null);
@@ -49,10 +56,10 @@ const StocksPredictions: React.FC = ({route}) => {
   }, [getPredictStockSuccess]);
   useEffect(() => {
     const banner = isAdvertisementBannerSuccess?.response?.data.find(
-      b => b.screen_name === currentScreen,
+      b => b.screen_name === BannerScreenName,
     );
     if (banner) {
-      setBannerUrl(banner.screen_url);
+      setTopBannerUrl(banner);
     }
   }, [isAdvertisementBannerSuccess]);
   const tableDataSample = {
@@ -71,7 +78,29 @@ const StocksPredictions: React.FC = ({route}) => {
   filteredTableFeed = getPredictStockSuccess && getPredictStockSuccess?.response?.data;
   useEffect(() => {}, [getPredictStockSuccess]);
   const tableHeaders = ['Sno', 'recommendation_date', 'max_high', 'min_low', 'profit/loss'];
-
+  const getTinymceData = async () => {
+    dispatch(getTinymce({screen_name: 'StocksPredictions'}));
+  };
+  useEffect(() => {
+    getTinymceData(); //Pop up message in modal
+  }, []);
+  useEffect(() => {
+    if (isTinymceSuccess) {
+      setTinymcePopUpData(isTinymceSuccess?.response);
+    }
+  }, [isTinymceSuccess]);
+  useEffect(() => {
+    if (isTinymceSuccess && isclick) {
+      const timer = setTimeout(() => {
+        setUserGuideModalVisible(true);
+      }, 1000);
+      return () => clearTimeout(timer);
+    }
+  }, [isTinymceSuccess]);
+  const userGuidCloseModal = () => {
+    setUserGuideModalVisible(false);
+    setIsClick(false);
+  };
   const getCellContent = (rowIndex: number, rowData: any, item: string, index: number) => {
     {
       if (rowIndex === 0) {
@@ -196,15 +225,8 @@ const StocksPredictions: React.FC = ({route}) => {
           <Text style={styles.totalproft}>Based on Below Table</Text>
         </View> */}
       </View>
-      {isPremiumUser
-        ? null
-        : bannerUrl && (
-            <Image
-              source={{uri: bannerUrl}}
-              style={{height: 95, width: '100%', marginTop: 8}}
-              resizeMode="cover"
-            />
-          )}
+      {topBannerUrl && <AdvertismentComponent bannerUrl={topBannerUrl} />}
+
       {/* Right Column */}
       {isloading ? (
         <Loader />
@@ -278,6 +300,11 @@ const StocksPredictions: React.FC = ({route}) => {
           </View>
         </View>
       )}
+      <UserGuideModal
+        visible={userGuideModaVisible}
+        onClose={userGuidCloseModal}
+        text_content={tinymcePopUpdata && tinymcePopUpdata[0]?.screen_content}
+      />
     </MainContainer>
   );
 };

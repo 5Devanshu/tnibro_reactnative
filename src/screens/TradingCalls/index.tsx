@@ -1,14 +1,12 @@
 import React, {useEffect} from 'react';
-import {StyleSheet, View, Text, SafeAreaView, ScrollView} from 'react-native';
-import {Image, Pressable, TouchableOpacity} from 'react-native';
-import IMAGES from '../../Constants/enums/ImagesEnum';
+import {View, Text, TouchableOpacity} from 'react-native';
+// import IMAGES from '../../Constants/enums/ImagesEnum';
 import MainContainer from '../../Components/MainContainer';
-import {COLORS, HEADER_TITLE, normalizeFont, scaleHeight, scaleWidth} from '../../Constants/enums';
+import {COLORS, HEADER_TITLE} from '../../Constants/enums';
 import TitleWithBackBtnHeader from '../../Components/BackButton/TitleWithBackBtnHeader';
 import {goBack} from '../../Navigation/NavigationService';
 import TradingCallsTabBar from './TradingCallsTabBar';
 import styles from './styles';
-import FONTS from '../../Constants/enums/Fonts';
 import OpenTradesCalls from './OpenTradesCalls';
 import CloseTradesCalls from './CloseTradesCalls';
 import {
@@ -20,6 +18,7 @@ import {
 import {useDispatch, useSelector} from 'react-redux';
 import UserGuideModal from '../../Components/Modal/UserGuideModal';
 import {getTinymce} from '../../apis/Onboarding/TinymceApi/TinymceSlice';
+import AdvertismentComponent from '../HomeScreen/AdvertismentComponent';
 
 const TradingCallsScreen: React.FC = () => {
   const dispatch = useDispatch();
@@ -30,6 +29,10 @@ const TradingCallsScreen: React.FC = () => {
   const [userGuideModaVisible, setUserGuideModalVisible] = React.useState(false);
   const [tinymcePopUpdata, setTinymcePopUpData] = React.useState([]);
   const [isclick, setIsClick] = React.useState(true);
+  const HomeScreeneData = useSelector((state: any) => state.HomeScreenSlice);
+  const {isAdvertisementBannerSuccess} = HomeScreeneData;
+  const [topBannerUrl, setTopBannerUrl] = React.useState(null);
+  const BannerScreenName = 'tradecalls';
 
   const onPressBack = () => {
     goBack();
@@ -65,6 +68,15 @@ const TradingCallsScreen: React.FC = () => {
     setUserGuideModalVisible(false);
     setIsClick(false);
   };
+    React.useEffect(() => {
+      // Filter the banner based on the current screen name
+      const banner = isAdvertisementBannerSuccess?.response?.data.find(
+        b => b.screen_name === BannerScreenName,
+      );
+      if (banner) {
+        setTopBannerUrl(banner);
+      }
+    }, [isAdvertisementBannerSuccess]);
   return (
     <MainContainer bgColor={COLORS.PrimaryBackGround}>
       <TitleWithBackBtnHeader
@@ -72,6 +84,8 @@ const TradingCallsScreen: React.FC = () => {
         onPressBackArrow={onPressBack}
       />
       <TradingCallsTabBar activeTab={activeTab} setActiveTab={setActiveTab} />
+        {topBannerUrl && <AdvertismentComponent bannerUrl={topBannerUrl} />}
+      
       <View style={styles.content}>
         <View style={styles.container}>
           <TouchableOpacity

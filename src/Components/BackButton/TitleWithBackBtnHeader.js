@@ -23,10 +23,11 @@ const styles = StyleSheet.create({
   },
   backBtnIcon: {
     paddingHorizontal: scaleWidth(30),
-    paddingVertical: scaleHeight(20),
+    paddingTop: scaleHeight(5),
+    paddingBottom: scaleHeight(10),
   },
   backIcon: {
-    height: scaleHeight(42),
+    height: scaleWidth(42),
     width: scaleWidth(42),
   },
 });
@@ -35,7 +36,7 @@ export default function TitleWithBackBtnHeader({centerTitle, onPressBackArrow}) 
   return (
     <View style={styles.container}>
       <TouchableOpacity style={styles.backBtnIcon} onPress={onPressBackArrow}>
-        <Image source={IMAGES.Back_Icon} style={styles.backIcon} />
+        <Image source={IMAGES.Back_Icon} style={styles.backIcon} resizeMode="contain" />
       </TouchableOpacity>
       <Text style={styles.centerText} allowFontScaling={false}>
         {centerTitle}

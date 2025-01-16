@@ -98,10 +98,10 @@ const RedAlertTrade = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    marginTop: scaleHeight(22),
+    marginTop: scaleHeight(10),
   },
   selectedValueContainer: {
-    marginTop: scaleHeight(19),
+    // marginTop: scaleHeight(19),
     flex: 1,
   },
   emptytexthead: {

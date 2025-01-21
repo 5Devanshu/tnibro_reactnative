@@ -2,6 +2,7 @@ import React, {useRef, useState} from 'react';
 import {FlatList, StyleSheet, Text, TouchableOpacity, Modal, View, Dimensions} from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import Flag from 'react-native-flags';
+import {scaleHeight, scaleWidth} from '../Constants/enums';
 
 const Dropdown = ({data, onSelect}) => {
   const DropdownButton = useRef();
@@ -31,15 +32,20 @@ const Dropdown = ({data, onSelect}) => {
         styles.item,
         {
           borderBottomWidth: index === 1 ? 1 : 0,
-          paddingBottom: index === 1 ? 20 : 10,
-          paddingTop: index === 2 ? 20 : 10,
+          paddingBottom: index === 1 ? scaleHeight(20) : scaleHeight(10),
+          paddingTop: index === 2 ? scaleHeight(20) : 10,
         },
       ]}
       onPress={() => onItemPress(item)}>
       <View style={styles.listItemContainer}>
-        <Text style={styles.country}>{item.country}</Text>
+        <Text allowFontScaling={false} style={styles.country}>
+          {item.country}
+        </Text>
         <Flag code={item?.iso} size={32} />
       </View>
+      <Text allowFontScaling={false} style={[styles.country, {marginTop: 10}]}>
+        More to come
+      </Text>
     </TouchableOpacity>
   );
 
@@ -66,9 +72,13 @@ const Dropdown = ({data, onSelect}) => {
         {renderDropdown()}
         <View style={styles.selectBtn}>
           {selectedCountry ? (
-            <Text style={styles.selectBtnTxt}>{selectedCountry?.country}</Text>
+            <Text allowFontScaling={false} style={styles.selectBtnTxt}>
+              {selectedCountry?.country}
+            </Text>
           ) : (
-            <Text style={styles.selectBtnTxt}>Select your Country</Text>
+            <Text allowFontScaling={false} style={styles.selectBtnTxt}>
+              Select your Country
+            </Text>
           )}
         </View>
       </LinearGradient>
@@ -95,8 +105,9 @@ const styles = StyleSheet.create({
     position: 'absolute',
     backgroundColor: '#fff',
     width: Dimensions.get('window').width - 40,
-    height: '55%',
-    marginHorizontal: 20,
+    // height: '55%',
+    height: '10%',
+    marginHorizontal: scaleWidth(20),
     shadowColor: '#000000',
     shadowRadius: 4,
     shadowOffset: {height: 4, width: 0},
@@ -113,8 +124,8 @@ const styles = StyleSheet.create({
     height: '100%',
   },
   item: {
-    paddingHorizontal: 10,
-    paddingVertical: 10,
+    paddingHorizontal: scaleWidth(10),
+    paddingVertical: scaleHeight(10),
     borderBottomColor: '#f5f5f5',
   },
   countrySelectWrapper: {

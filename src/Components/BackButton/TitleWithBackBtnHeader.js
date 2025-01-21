@@ -1,0 +1,58 @@
+import React from 'react';
+import {Image, StyleSheet, TouchableOpacity, Platform, Text, View} from 'react-native';
+import {scaleWidth, scaleHeight, normalizeFont, COLORS} from '../../Constants/enums';
+import IMAGES from '../../Constants/enums/ImagesEnum';
+
+const styles = StyleSheet.create({
+  container: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingRight: scaleWidth(20),
+  },
+  centerText: {
+    left: scaleWidth(-30),
+    color: COLORS.Black,
+    fontSize: normalizeFont(20),
+    fontWeight: 'bold',
+  },
+  sideView: {
+    width: scaleWidth(10),
+    height: scaleWidth(5),
+  },
+  backBtnIcon: {
+    paddingHorizontal: scaleWidth(30),
+    paddingVertical: scaleHeight(20),
+  },
+  backIcon: {
+    height: scaleHeight(30),
+    width: scaleWidth(30),
+  },
+});
+
+export default function TitleWithBackBtnHeader({centerTitle, onPressBackArrow}) {
+  return (
+    <View style={styles.container}>
+      <TouchableOpacity style={styles.backBtnIcon} onPress={onPressBackArrow}>
+        <Image source={IMAGES.Back_Icon} style={styles.backIcon} />
+      </TouchableOpacity>
+      <Text style={styles.centerText} allowFontScaling={false}>
+        {centerTitle}
+      </Text>
+      <View style={styles.sideView} />
+    </View>
+  );
+}
+
+{
+  /* <TitleWithBackBtnHeader
+centerTitle=""
+onPressBackArrow={() => goBack()}
+/> */
+}
+// const onPressBackArrow = () => goBack();
+
+// <TitleWithBackBtnHeader
+// onPressBackArrow={onPressBackArrow}
+// centerTitle="Prizes"
+// />

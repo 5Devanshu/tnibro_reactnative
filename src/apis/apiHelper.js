@@ -1,8 +1,5 @@
-import store from '../store/store';
-import {
-  logout,
-  resetWallet,
-} from '../apis/Onboarding/authenticationSlice';
+import {store} from '../store/store';
+import {logout, resetWallet} from '../apis/Onboarding/authenticationSlice';
 import toast from 'react-hot-toast';
 import {resetPlayerData} from './playerCoins/playerCoinsSlice';
 
@@ -15,7 +12,6 @@ const tokenPromise = new Promise((resolve, reject) => {
     } else if (access) {
       resolve(access);
     } else if (!refresh && !access) {
-      console.log('error')
     }
   } catch (err) {
     reject(err);

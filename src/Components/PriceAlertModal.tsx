@@ -15,15 +15,27 @@ import {Formik} from 'formik';
 import * as Yup from 'yup';
 import FormInput from './FormInput';
 import {useDispatch} from 'react-redux';
-import {editAlert, getAlert, resetAlert, setAlert} from '../apis/Onboarding/authenticationSlice';
+import {
+  editAlert,
+  getAlert,
+  resetAlert,
+  setAlert,
+  uploadFcmToken,
+} from '../apis/Onboarding/authenticationSlice';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {useSelector} from 'react-redux';
 import DropdownComponent from '../Components/DropDownPicker';
+import IMAGES from '../Constants/enums/ImagesEnum';
+import DeviceInfo from 'react-native-device-info';
+import moment from 'moment';
+import Toast from 'react-native-toast-message';
+import {COLORS} from '../Constants/enums/colorsEnum';
+import {scaleHeight, scaleWidth} from '../Constants/enums';
 
 const alertTypes = [
-  {label: 'Buy Alert', value: '1'},
-  {label: 'Sell Alert', value: '2'},
-  {label: 'Price Alert', value: '3'},
+  {label: 'Green signal', value: '1', value2: 'Buy Alert'},
+  {label: 'Red alert', value: '2', value2: 'Sell Alert'},
+  {label: 'Price Alert', value: '3', value2: 'Price Alert'},
 ];
 
 const PurchaseAlert = (props: any) => {
@@ -35,12 +47,13 @@ const PurchaseAlert = (props: any) => {
     onChangeAlertType,
     symbol,
     authenticationData,
+    isSetAlertError,
   } = props;
   const {isAlertLoading} = authenticationData;
 
   const getAlertType = () => {
     const alertTypeIndex = alertTypes.findIndex(
-      item => item.label === (selectedAlertType || defaultData?.alert_type),
+      item => item.value2 === (selectedAlertType || defaultData?.alert_type),
     );
 
     if (alertTypeIndex > -1) {
@@ -61,20 +74,23 @@ const PurchaseAlert = (props: any) => {
       initialValues={{
         price: defaultData?.price || defaultPrice,
         alert_type: defaultData || selectedAlertType ? getAlertType() : '',
-        time_frame: defaultData ? getIntervalType()?.value : '',
+        // time_frame: defaultData ? getIntervalType()?.value : '',
       }}
       onSubmit={handleSubmit}
       validationSchema={Yup.object().shape({
         alert_type: Yup.object().required('Alert type is Required').nullable(),
-        time_frame: Yup.string().required('This field is Required').nullable(),
+        // time_frame: Yup.string().required('This field is Required').nullable(),
       })}>
       {({handleSubmit, setFieldValue, values, errors, touched, isSubmitting}) => (
         <View>
           <View style={styles.input}>
-            <Text style={styles.tabLabel}>Set Price alert for {symbol[0]}</Text>
+            <Text allowFontScaling={false} style={styles.tabLabel}>
+              Set alert for {symbol}
+            </Text>
             <DropdownComponent
               title="Select Alert Type"
               data={alertTypes}
+              placeholder={'Select Alert'}
               defaultValue={values.alert_type}
               onSelect={(value: any) => {
                 setFieldValue('alert_type', value);
@@ -82,17 +98,20 @@ const PurchaseAlert = (props: any) => {
               }}
             />
           </View>
-          <View style={styles.input}>
+          {/* <View style={styles.input}>
             <DropdownComponent
               title="Select Interval"
               data={intervalTypes}
+              placeholder={'Select Interval'}
               defaultValue={values.time_frame}
               onSelect={(value: any) => {
                 setFieldValue('time_frame', value.value);
               }}
             />
-            <Text style={{color: 'red'}}>{errors.time_frame}</Text>
-          </View>
+            <Text allowFontScaling={false} style={{color: 'red'}}>
+              {errors.time_frame}
+            </Text>
+          </View> */}
           <View style={styles.formAction}>
             {isAlertLoading ? (
               <View style={styles.btn}>
@@ -101,9 +120,16 @@ const PurchaseAlert = (props: any) => {
             ) : (
               <TouchableOpacity onPress={handleSubmit}>
                 <View style={styles.btn}>
-                  <Text style={styles.btnText}>Set Alert</Text>
+                  <Text allowFontScaling={false} style={styles.btnText}>
+                    Set Alert
+                  </Text>
                 </View>
               </TouchableOpacity>
+            )}
+            {isSetAlertError && (
+              <Text style={{color: COLORS.red, marginTop: scaleHeight(5)}} allowFontScaling={false}>
+                {isSetAlertError?.response}
+              </Text>
             )}
           </View>
         </View>
@@ -121,12 +147,13 @@ const ValueAlert = (props: any) => {
     onChangeAlertType,
     symbol,
     authenticationData,
+    isSetAlertError,
   } = props;
   const {isAlertLoading} = authenticationData;
 
   const getAlertType = () => {
     const alertTypeIndex = alertTypes.findIndex(
-      item => item.label === (selectedAlertType || defaultData?.alert_type),
+      item => item.value2 === (selectedAlertType || defaultData?.alert_type),
     );
     if (alertTypeIndex > -1) {
       return alertTypes[alertTypeIndex];
@@ -146,10 +173,13 @@ const ValueAlert = (props: any) => {
       {({handleSubmit, setFieldValue, values, errors}) => (
         <View>
           <View style={styles.input}>
-            <Text style={styles.tabLabel}>Set Price alert for {symbol[0]}</Text>
+            <Text allowFontScaling={false} style={styles.tabLabel}>
+              Set alert for {symbol}
+            </Text>
             <DropdownComponent
               title="Select Alert Type"
               data={alertTypes}
+              placeholder={'Select Alert'}
               defaultValue={values.alert_type}
               onSelect={(value: any) => {
                 setFieldValue('alert_type', value);
@@ -159,7 +189,9 @@ const ValueAlert = (props: any) => {
           </View>
           {selectedAlertType === 'Price Alert' || defaultData?.alert_type === 'Price Alert' ? (
             <View style={styles.input}>
-              <Text style={styles.inputLabel}>Enter the price for which you want to set alert</Text>
+              <Text allowFontScaling={false} style={styles.inputLabel}>
+                Enter the price for which you want to set alert
+              </Text>
               <FormInput
                 autoCapitalize="none"
                 autoCorrect={false}
@@ -175,7 +207,9 @@ const ValueAlert = (props: any) => {
                 value={values.price}
                 maxLength={10}
               />
-              <Text style={{color: 'red'}}>{errors?.price}</Text>
+              <Text allowFontScaling={false} style={{color: 'red'}}>
+                {errors?.price}
+              </Text>
             </View>
           ) : null}
           <View style={styles.formAction}>
@@ -186,9 +220,16 @@ const ValueAlert = (props: any) => {
             ) : (
               <TouchableOpacity onPress={handleSubmit}>
                 <View style={styles.btn}>
-                  <Text style={styles.btnText}>Set Alert</Text>
+                  <Text allowFontScaling={false} style={styles.btnText}>
+                    Set Alert
+                  </Text>
                 </View>
               </TouchableOpacity>
+            )}
+            {isSetAlertError && (
+              <Text style={{color: COLORS.red, marginTop: scaleHeight(5)}}>
+                {isSetAlertError?.response}
+              </Text>
             )}
           </View>
         </View>
@@ -198,22 +239,54 @@ const ValueAlert = (props: any) => {
 };
 
 const intervalTypes = [
-  {id: 1, value: '1-min', label: '1-min'},
-  {id: 2, value: '5-min', label: '5-min'},
-  {id: 3, value: '15-min', label: '15-min'},
-  {id: 4, value: '30-min', label: '30-min'},
-  {id: 5, value: '45-min', label: '45-min'},
-  {id: 6, value: '60-min', label: '60-min'},
-  {id: 7, value: '1-d', label: '1-day'},
+  {id: 1, value: '1-d', label: '1-day'},
+  // {id: 1, value: '1-min', label: '1-min'},
+  // {id: 2, value: '5-min', label: '5-min'},
+  // {id: 3, value: '15-min', label: '15-min'},
+  // {id: 4, value: '30-min', label: '30-min'},
+  // {id: 5, value: '45-min', label: '45-min'},
+  // {id: 6, value: '60-min', label: '60-min'},
 ];
 
 const PriceAlert = (props: any) => {
-  const {isVisible, onCancel, symbol, defaultPrice = '0.0', defaultData = null} = props;
+  const {
+    isVisible,
+    onCancel,
+    symbol,
+    defaultPrice = '0.0',
+    defaultData = null,
+    symbolId,
+    setTableStockeData = {},
+    ischeck = false,
+  } = props;
   const dispatch = useDispatch();
   const [selectedAlertType, setSelectedAlertType] = useState('');
   const authenticationData = useSelector((state: any) => state.authentication);
   const {isAlertLoading, isSetAlertSuccess, isSetAlertError, isEditAlertSuccess} =
     authenticationData;
+  const paymentData = useSelector(state => state.CreateSubscSlice);
+  const {isactive_topupSuccess} = paymentData;
+
+  const [deviceDetail, setDeviceDetail] = useState({
+    getUniqueId: '',
+    getDeviceName: '',
+    getDeviceType: '',
+  });
+
+  const getDeviceInfo = async () => {
+    const UniqueId = await DeviceInfo.getUniqueId();
+    const deviceName = await DeviceInfo.getDeviceName();
+    const DeviceType = await DeviceInfo.getDeviceType();
+    setDeviceDetail({
+      getUniqueId: UniqueId,
+      getDeviceName: deviceName,
+      getDeviceType: DeviceType,
+    });
+  };
+  useEffect(() => {
+    getDeviceInfo();
+  }, []);
+  const currentDateTime = moment().format('DD/MM/YYYY HH:mm:ss');
 
   const handleSubmit = (values: any) => {
     AsyncStorage.setItem('activeSymbol', '');
@@ -221,9 +294,11 @@ const PriceAlert = (props: any) => {
       const reqParams = {
         userid: userId,
         price: values.price,
-        symbol: symbol[0],
-        alert_type: values?.alert_type?.label,
+        symbol_id: symbolId,
+        alert_type: values?.alert_type?.value2,
         timeframe: values?.time_frame || '1-d',
+        set_alert_time: currentDateTime,
+        user_topup_id: isactive_topupSuccess?.response?.active_topup_id,
       };
       if (defaultData) {
         dispatch(editAlert({id: defaultData?.id, reqParams}));
@@ -233,14 +308,39 @@ const PriceAlert = (props: any) => {
     });
   };
 
-  const updateAlerts = () => {
-    AsyncStorage.getItem('userId').then(userId => {
-      dispatch(getAlert({userId}));
-    });
+  const updateAlerts = async () => {
+    let userid = await AsyncStorage.getItem('userId');
+    let oneSignal_userId = await AsyncStorage.getItem('oneSignal_userId');
+
+    if (userid && oneSignal_userId) {
+      dispatch(
+        uploadFcmToken({
+          userid: userid,
+          notify_token: oneSignal_userId,
+          device_name: deviceDetail.getDeviceName,
+          device_type: deviceDetail.getDeviceType,
+          device_id: deviceDetail.getUniqueId,
+        }),
+      );
+      {
+        !ischeck &&
+          setTableStockeData(prevState => {
+            return prevState.map(sts => {
+              if (sts.stock_id_id === symbolId) {
+                return {
+                  ...sts,
+                  is_user_alert: true,
+                };
+              }
+              return sts;
+            });
+          });
+      }
+    }
   };
 
   const handleFinalizeAlert = async () => {
-    await AsyncStorage.setItem('activeSymbol', symbol[0]);
+    await AsyncStorage.setItem('activeSymbol', symbol);
     await updateAlerts();
     handleClose();
   };
@@ -276,11 +376,11 @@ const PriceAlert = (props: any) => {
                     alt=""
                     resizeMode="contain"
                     style={styles.sortIcon}
-                    source={require('../assets/rejected.png')}
+                    source={IMAGES.Rejected}
                   />
                 </TouchableOpacity>
               </View>
-              {['Buy Alert', 'Sell Alert'].includes(
+              {['Green signal', 'Red alert'].includes(
                 selectedAlertType || defaultData?.alert_type,
               ) ? (
                 <PurchaseAlert
@@ -289,10 +389,11 @@ const PriceAlert = (props: any) => {
                   defaultPrice={defaultPrice}
                   selectedAlertType={selectedAlertType}
                   onChangeAlertType={(value: any) => {
-                    setSelectedAlertType(value.label);
+                    setSelectedAlertType(value.value2);
                   }}
                   symbol={symbol}
                   authenticationData={authenticationData}
+                  isSetAlertError={isSetAlertError}
                 />
               ) : (
                 <ValueAlert
@@ -301,10 +402,11 @@ const PriceAlert = (props: any) => {
                   defaultPrice={defaultPrice}
                   selectedAlertType={selectedAlertType}
                   onChangeAlertType={(value: any) => {
-                    setSelectedAlertType(value.label);
+                    setSelectedAlertType(value.value2);
                   }}
                   symbol={symbol}
                   authenticationData={authenticationData}
+                  isSetAlertError={isSetAlertError}
                 />
               )}
             </View>
@@ -370,8 +472,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 25,
-    paddingVertical: 10,
-    paddingHorizontal: 20,
+    paddingVertical: scaleHeight(10),
+    paddingHorizontal: scaleWidth(20),
     borderWidth: 1,
     backgroundColor: 'green',
     borderColor: 'green',
@@ -398,7 +500,7 @@ const styles = StyleSheet.create({
     color: 'red',
     height: 44,
     backgroundColor: '#fff',
-    paddingHorizontal: 16,
+    paddingHorizontal: scaleWidth(16),
     borderRadius: 12,
     fontSize: 15,
     fontWeight: '500',
@@ -406,7 +508,6 @@ const styles = StyleSheet.create({
   sortIcon: {
     height: 30,
     width: 30,
-    tintColor: 'green',
   },
   closeContainer: {
     position: 'absolute',

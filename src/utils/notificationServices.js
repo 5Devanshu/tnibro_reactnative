@@ -22,9 +22,7 @@ const getFcmToken = async () => {
     if (fcmTokken) {
       AsyncStorage.setItem('fcmToken', fcmTokken);
     }
-  } catch (error) {
-    console.log('Error in getting fcmToken--', error);
-  }
+  } catch (error) {}
 };
 
 export const notificationListener = async () => {
@@ -35,15 +33,11 @@ export const notificationListener = async () => {
     );
   });
 
-  messaging().onMessage(async remoteMessage => {
-    console.log('FOREGROUMD_MESSAGE>>', remoteMessage);
-  });
+  messaging().onMessage(async remoteMessage => {});
 
   messaging()
     .getInitialNotification()
     .then(remoteMessage => {
-      if (remoteMessage) {
-        console.log('Notification caused app to open from quit state:', remoteMessage.notification);
-      }
+      if (remoteMessage) {}
     });
 };

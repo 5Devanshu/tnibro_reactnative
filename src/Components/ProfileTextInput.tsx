@@ -1,11 +1,13 @@
 import React from 'react';
 import {StyleSheet, TextInput} from 'react-native';
+import { scaleWidth } from '../Constants/enums';
 
 const Input: React.FC = (props: any) => {
   const {onChange, placeHolder, defaultValue} = props;
 
   return (
     <TextInput
+      allowFontScaling={false}
       autoCorrect={false}
       onChangeText={onChange}
       placeholder={placeHolder}
@@ -38,7 +40,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     borderRadius: 5,
     fontSize: 15,
-    paddingLeft: 10,
+    paddingLeft: scaleWidth(10),
     marginTop: 10,
     fontFamily: 'Montreal-Light',
   },

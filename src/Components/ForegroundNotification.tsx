@@ -1,6 +1,8 @@
 import React from 'react';
 import {Dimensions} from 'react-native';
 import {Modal, StyleSheet, Text, Image, View, TouchableOpacity} from 'react-native';
+import IMAGES from '../Constants/enums/ImagesEnum';
+import { scaleHeight, scaleWidth } from '../Constants/enums';
 
 const { width } = Dimensions.get('window');
 const NotificationBox = (props: any) => {
@@ -15,16 +17,16 @@ const NotificationBox = (props: any) => {
                 alt=""
                 resizeMode="contain"
                 style={styles.sortIcon}
-                source={require('../assets/rejected.png')}
+                source={IMAGES.Rejected}
               />
             </TouchableOpacity>
           </View>
-          <Text style={styles.title}>Price Alert</Text>
-          <Text style={styles.notificationBody}>{data}</Text>
+          <Text allowFontScaling={false} style={styles.title}>Price Alert</Text>
+          <Text allowFontScaling={false} style={styles.notificationBody}>{data}</Text>
           <View style={styles.btnContainer}>
             <TouchableOpacity onPress={onCancel}>
               <View style={styles.submitBtn}>
-                <Text style={styles.submitBtnTxt}>Got It</Text>
+                <Text allowFontScaling={false} style={styles.submitBtnTxt}>Got It</Text>
               </View>
             </TouchableOpacity>
           </View>
@@ -87,8 +89,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 25,
-    paddingVertical: 10,
-    paddingHorizontal: 20,
+    paddingVertical: scaleHeight(10),
+    paddingHorizontal: scaleWidth(20),
     borderWidth: 1,
     backgroundColor: 'green',
     borderColor: 'green',
@@ -114,7 +116,7 @@ const styles = StyleSheet.create({
   inputControl: {
     height: 44,
     backgroundColor: '#fff',
-    paddingHorizontal: 16,
+    paddingHorizontal: scaleWidth(16),
     borderRadius: 12,
     fontSize: 15,
     fontWeight: '500',
@@ -123,7 +125,7 @@ const styles = StyleSheet.create({
   sortIcon: {
     height: 30,
     width: 30,
-    tintColor: 'green',
+    // tintColor: 'green',
   },
   closeContainer: {
     position: 'absolute',

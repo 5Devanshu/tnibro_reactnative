@@ -1,9 +1,9 @@
 import React from 'react';
 import {StyleSheet, View, Text, Image, TouchableWithoutFeedback} from 'react-native';
 interface Props {
-  title: string
-  onClick: (value?: any) => void
-  onClose: (value?: any) => void
+  title?: string
+  onClick?: (value?: any) => void
+  onClose?: (value?: any) => void
   itemIcon?: string
   isStatic?: boolean
 }
@@ -18,17 +18,17 @@ const MenuItem: React.FC<Props> = ({
         {itemIcon ? (
           <Image alt="" resizeMode="contain" style={styles.settingIcon} source={itemIcon} />
         ) : null}
-        <Text style={styles.settingsItemText}>{title}</Text>
+        <Text allowFontScaling={false} style={styles.settingsItemText}>{title}</Text>
       </View>
     );
   }
   return (
     <TouchableWithoutFeedback onPress={onClick}>
       <View style={styles.settingsItem}>
-        {itemIcon ? (
+        {/* {itemIcon ? (
           <Image alt="" resizeMode="contain" style={styles.settingIcon} source={itemIcon} />
-        ) : null}
-        <Text style={styles.settingsItemText}>{title}</Text>
+        ) : null} */}
+        <Text allowFontScaling={false} style={styles.settingsItemText}>{title}</Text>
       </View>
     </TouchableWithoutFeedback>
   );

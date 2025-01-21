@@ -1,19 +1,24 @@
-import React, { useState } from 'react';
-import { StyleSheet, Text, View, Dimensions } from 'react-native';
-import { Dropdown } from 'react-native-element-dropdown';
+import React, {useState} from 'react';
+import {StyleSheet, Text, View, Dimensions} from 'react-native';
+import {Dropdown} from 'react-native-element-dropdown';
+import {COLORS} from '../Constants/enums/colorsEnum';
+import { scaleWidth } from '../Constants/enums/Dimensions';
 
-const DropdownComponent = (props) => {
-  const {title, data=[], onSelect, isDisabled=false, defaultValue='' } = props
-  const [value, setValue] = useState(defaultValue||'');
+const DropdownComponent = props => {
+  const {
+    title,
+    data = [],
+    onSelect,
+    isDisabled = false,
+    defaultValue = '',
+    placeholder = 'Select item',
+  } = props;
+  const [value, setValue] = useState(defaultValue || '');
   const [isFocus, setIsFocus] = useState(false);
 
   const renderLabel = () => {
     if (value || isFocus) {
-      return (
-        <Text style={[styles.label, isFocus && { color: 'blue' }]}>
-          {title}
-        </Text>
-      );
+      return <Text allowFontScaling={false} style={[styles.label, isFocus && {color: 'blue'}]}>{title}</Text>;
     }
     return null;
   };
@@ -22,18 +27,20 @@ const DropdownComponent = (props) => {
     <View style={styles.container}>
       {renderLabel()}
       <Dropdown
-        style={[styles.dropdown, isFocus && { borderColor: 'blue' }]}
+        style={[styles.dropdown, isFocus && {borderColor: 'blue'}]}
         placeholderStyle={styles.placeholderStyle}
         selectedTextStyle={styles.selectedTextStyle}
         inputSearchStyle={styles.inputSearchStyle}
         iconStyle={styles.iconStyle}
         itemTextStyle={styles.itemStyle}
+        iconColor={COLORS.PrimaryWhite}
         data={data}
         disable={isDisabled}
         maxHeight={300}
         labelField="label"
         valueField="value"
-        placeholder={!isFocus ? 'Select item' : '...'}
+        // placeholder={!isFocus ? 'Select item' : '...'}
+        placeholder={placeholder}
         searchPlaceholder="Search..."
         value={value}
         onFocus={() => setIsFocus(true)}
@@ -41,7 +48,7 @@ const DropdownComponent = (props) => {
         onChange={item => {
           setValue(item.value);
           setIsFocus(false);
-          onSelect(item)
+          onSelect(item);
         }}
       />
     </View>
@@ -61,7 +68,7 @@ const styles = StyleSheet.create({
     borderColor: 'gray',
     borderWidth: 0.5,
     borderRadius: 8,
-    paddingHorizontal: 8,
+    paddingHorizontal: scaleWidth(8),
   },
   icon: {
     marginRight: 5,
@@ -72,16 +79,17 @@ const styles = StyleSheet.create({
     left: 22,
     top: 8,
     zIndex: 999,
-    paddingHorizontal: 8,
+    paddingHorizontal: scaleWidth(8),
     fontSize: 14,
+    color: '#303030',
   },
   placeholderStyle: {
     fontSize: 16,
-    color: 'grey'
+    color: 'grey',
   },
   selectedTextStyle: {
     fontSize: 16,
-    color: '#000'
+    color: '#000',
   },
   iconStyle: {
     width: 20,
@@ -92,6 +100,6 @@ const styles = StyleSheet.create({
     fontSize: 16,
   },
   itemStyle: {
-    color: '#000'
-  }
+    color: '#000',
+  },
 });

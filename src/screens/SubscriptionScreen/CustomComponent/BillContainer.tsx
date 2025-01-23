@@ -14,6 +14,7 @@ import LinearGradient from 'react-native-linear-gradient';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
 import FONTS from '../../../Constants/enums/Fonts';
 import {COLORS} from '../../../Constants/enums/colorsEnum';
+import { addCommaToCurrency } from '../../../utils/digitCommaSeparator';
 const {height} = Dimensions.get('window');
 
 const BillContainer = ({selectedItem, couponcode, NET_PAYABLE_AMOUNT}) => {
@@ -51,7 +52,7 @@ const BillContainer = ({selectedItem, couponcode, NET_PAYABLE_AMOUNT}) => {
             fontFamily: FONTS.RobotoRegular,
           }}
           allowFontScaling={false}>
-          ₹{selectedItem?.price}
+          ₹ {addCommaToCurrency(selectedItem?.price)}
         </Text>
       </View>
       <View
@@ -78,8 +79,8 @@ const BillContainer = ({selectedItem, couponcode, NET_PAYABLE_AMOUNT}) => {
             fontFamily: FONTS.RobotoRegular,
           }}
           allowFontScaling={false}>
-          {couponcode?.final_report?.discount ? '- ₹' : ''}
-          {couponcode?.final_report?.discount ? couponcode?.final_report?.discount : '- - - - -'}
+          {couponcode?.final_report?.discount ? '- ₹' : ''} 
+          {couponcode?.final_report?.discount ? addCommaToCurrency(couponcode?.final_report?.discount) : '- - - - -'}
         </Text>
       </View>
       <Text
@@ -114,7 +115,8 @@ const BillContainer = ({selectedItem, couponcode, NET_PAYABLE_AMOUNT}) => {
             fontFamily: FONTS.RobotoBold,
           }}
           allowFontScaling={false}>
-          ₹{NET_PAYABLE_AMOUNT}
+            
+          ₹ {addCommaToCurrency(NET_PAYABLE_AMOUNT)}
         </Text>
       </View>
     </View>

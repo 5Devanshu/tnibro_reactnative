@@ -28,6 +28,7 @@ import {ToastHandler} from '../../../utils/utils';
 import {navigation, popToBack} from '../../../Navigation/NavigationService';
 import TitleWithBackBtnHeader from '../../../Components/BackButton/TitleWithBackBtnHeader';
 import {getProfileData} from '../../../apis/Onboarding/authenticationSlice';
+import { addCommaToCurrency } from '../../../utils/digitCommaSeparator';
 
 interface UpGradePlanScreenProps {
   //   navigation: any;
@@ -196,7 +197,7 @@ const UpGradePlanScreen: FC<UpGradePlanScreenProps> = () => {
                   ) : (
                     <TouchableOpacity onPress={onPressNext}>
                       <Text allowFontScaling={false} style={[styles.buttonText]}>
-                        Proceed with ₹{selectItem?.price}
+                        Proceed with ₹ {addCommaToCurrency(selectItem?.price)}
                       </Text>
                     </TouchableOpacity>
                   )}

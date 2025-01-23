@@ -1,167 +1,129 @@
-import React, {useEffect} from 'react';
-import {View, Text, Image, TouchableOpacity, StyleSheet, ScrollView} from 'react-native';
-import {normalizeFont, scaleHeight, scaleWidth} from '../../../Constants/enums';
-import IMAGES from '../../../Constants/enums/ImagesEnum';
-import {useDispatch, useSelector} from 'react-redux';
-import {useIsFocused} from '@react-navigation/native';
+import React, { useEffect, useState } from 'react';
+import { View, Text, Image, StyleSheet, ScrollView } from 'react-native';
+import { useDispatch, useSelector } from 'react-redux';
+import { useIsFocused } from '@react-navigation/native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
 import MainContainer from '../../../Components/MainContainer';
 import TitleWithBackBtnHeader from '../../../Components/BackButton/TitleWithBackBtnHeader';
+import { Loader } from '../../../Components/Loader';
+import { invoice_detail } from '../../../apis/Onboarding/PaymentApi/CreateSubscSlice';
+import { getProfileData } from '../../../apis/Onboarding/authenticationSlice';
+import { formatDate_InNum24 } from '../../../screens/Dashboard/TableComponent/utils';
 import { goBack } from '../../../Navigation/NavigationService';
-import FONTS from '../../../Constants/enums/Fonts';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import {invoice_detail} from '../../../apis/Onboarding/PaymentApi/CreateSubscSlice';
-import {formatDate_InNum24} from '../../../screens/Dashboard/TableComponent/utils';
-import {getProfileData} from '../../../apis/Onboarding/authenticationSlice';
-import {Loader} from '../../../Components/Loader';
 
-interface InvoiceScreenProps {
-  route: any;
-}
-const InvoiceScreen: React.FC<InvoiceScreenProps> = ({route}) => {
-  const {id} = route.params;
+import { normalizeFont, scaleHeight, scaleWidth } from '../../../Constants/enums';
+import IMAGES from '../../../Constants/enums/ImagesEnum';
+import FONTS from '../../../Constants/enums/Fonts';
+import Header from '../../../Components/Header';
+
+const InvoiceScreen = ({ route  }) => {
+  const { id } = route.params;
   const dispatch = useDispatch();
   const isFocused = useIsFocused();
 
-  const paymentData = useSelector((state: any) => state.CreateSubscSlice);
-  const {isinvoiceload, isinvoiceSuccess} = paymentData;
-  const authenticationData = useSelector((state: any) => state.authentication);
-  const {getProfileSuccess} = authenticationData;
-  const [userInvoice, setUserInvoice] = React.useState('');
-  const getProfileDetails = () => {
-    AsyncStorage.getItem('userId').then(userId => {
-      dispatch(
-        getProfileData({
-          userId: userId,
-        }),
-      );
-    });
-  };
+  const [userInvoice, setUserInvoice] = useState('');
+
+  const { isinvoiceload, isinvoiceSuccess } = useSelector((state) => state.CreateSubscSlice);
+  const { getProfileSuccess } = useSelector((state) => state.authentication);
+
   useEffect(() => {
+    const fetchProfileDetails = async () => {
+      const userId = await AsyncStorage.getItem('userId');
+      if (userId) {
+        dispatch(getProfileData({ userId }));
+      }
+    };
+
     if (isFocused) {
-      getProfileDetails();
+      fetchProfileDetails();
     }
-  }, [isFocused]);
-  const GetInvoice = async () => {
-    let userid = await AsyncStorage.getItem('userId');
-    if (userid) {
-      dispatch(invoice_detail({userid: userid, payment_id: id}));
-    }
-  };
+  }, [isFocused, dispatch]);
+
   useEffect(() => {
+    const fetchInvoiceDetails = async () => {
+      const userId = await AsyncStorage.getItem('userId');
+      if (userId) {
+        dispatch(invoice_detail({ userid: userId, payment_id: id }));
+      }
+    };
+
     if (isFocused) {
-      GetInvoice();
+      fetchInvoiceDetails();
     }
-  }, [isFocused]);
+  }, [isFocused, id, dispatch]);
 
   useEffect(() => {
     if (isinvoiceSuccess?.response) {
-      setUserInvoice(isinvoiceSuccess?.response);
+      setUserInvoice(isinvoiceSuccess.response);
     }
   }, [isinvoiceSuccess]);
 
-  const onPressBackArrow = () => goBack();
-
   return (
     <MainContainer bgColor="#fff">
-      <TitleWithBackBtnHeader onPressBackArrow={() => goBack()} centerTitle="Invoice" />
+      <TitleWithBackBtnHeader onPressBackArrow={goBack} centerTitle="Invoice" />
 
       {isinvoiceload ? (
         <Loader />
       ) : (
-        <View style={{marginHorizontal: scaleWidth(30), flex: 1}}>
-          <ScrollView style={{flex: 1}} showsVerticalScrollIndicator={false}>
-            <Image
-              source={IMAGES.Logotnibro_New}
-              style={{
-                marginTop: scaleHeight(20),
-                height: scaleHeight(71.39),
-                width: scaleWidth(120),
-              }}
-            />
-            <Text
-              style={{
-                color: '#000',
-                fontSize: normalizeFont(10),
-                fontFamily: FONTS.RobotoRegular,
-                marginTop: scaleHeight(30),
-              }}
-              allowFontScaling={false}>
-              STOCK YAARI TECHNOLOGIES pvt. ltd.{'\n'}2nd Floor, Plot No 756{'\n'}Udyog Vihar Phase
+        <View style={styles.container}>
+          <ScrollView style={styles.scrollView} showsVerticalScrollIndicator={false}>
+            <Image source={IMAGES.Logotnibro_New} style={styles.logo} />
+
+            <Text style={styles.companyInfo} allowFontScaling={false}>
+            STOCK YAARI TECHNOLOGIES pvt. ltd.{'\n'}2nd Floor, Plot No 756{'\n'}Udyog Vihar Phase
               5,
               {'\n'}Gurugram Haryana-122016.{'\n'}billing@stockyaari.com {'\n'}GSTIN:
               06ABMCS2604Q1ZV
             </Text>
-            <Text
-              style={{
-                marginTop: scaleHeight(30),
-                color: '#000',
-                fontFamily: FONTS.RobotoMedium,
-                fontSize: normalizeFont(12),
-              }}
-              allowFontScaling={false}>
+
+            <Text style={styles.emailText} allowFontScaling={false}>
               {getProfileSuccess?.email}
             </Text>
 
-            <Text
-              style={{
-                marginTop: scaleHeight(30),
-                color: '#000',
-                fontFamily: FONTS.RobotoRegular,
-                fontSize: normalizeFont(12),
-              }}
-              allowFontScaling={false}>
-              invoice No. {userInvoice?.payment_id}
+            <Text style={styles.invoiceText} allowFontScaling={false}>
+              Invoice No: {userInvoice?.payment_id}
             </Text>
 
-            <View style={{borderWidth: 0.5, marginVertical: scaleHeight(16)}} />
-            <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
-              <Text style={styles.TxtDate} allowFontScaling={false}>
-                Date
-              </Text>
-              <Text style={styles.TxtDate} allowFontScaling={false}>
+            <View style={styles.separator} />
+
+            <View style={styles.rowBetween}>
+              <Text style={styles.text} allowFontScaling={false}>Date</Text>
+              <Text style={styles.text} allowFontScaling={false}>
                 {formatDate_InNum24(userInvoice?.payment_date)}
               </Text>
             </View>
-            <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
-              <Text style={styles.TxtDate} allowFontScaling={false}>
-                description
-              </Text>
-              <Text style={styles.TxtDate} allowFontScaling={false}>
-                Stockyaari Premium
-              </Text>
+
+            <View style={styles.rowBetween}>
+              <Text style={styles.text} allowFontScaling={false}>Description</Text>
+              <Text style={styles.text} allowFontScaling={false}>Stockyaari Premium</Text>
             </View>
-            <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
-              <Text style={styles.TxtDate} allowFontScaling={false}>
-                Amount
-              </Text>
-              <Text style={styles.TxtDate} allowFontScaling={false}>
-                ₹{userInvoice?.amount}
-              </Text>
+
+            <View style={styles.rowBetween}>
+              <Text style={styles.text} allowFontScaling={false}>Amount</Text>
+              <Text style={styles.text} allowFontScaling={false}>₹{userInvoice?.amount}</Text>
             </View>
-            <View style={{borderWidth: 0.5, marginBottom: scaleHeight(13)}} />
-            <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
-              <Text style={[styles.TxtDate, styles.TxtBold]} allowFontScaling={false}>
-                TOTAL
-              </Text>
-              <Text style={[styles.TxtDate, styles.TxtBold]} allowFontScaling={false}>
-                ₹{userInvoice?.amount}
-              </Text>
+
+            <View style={styles.separator} />
+
+            <View style={styles.rowBetween}>
+              <Text style={[styles.text, styles.boldText]} allowFontScaling={false}>TOTAL</Text>
+              <Text style={[styles.text, styles.boldText]} allowFontScaling={false}>₹{userInvoice?.amount}</Text>
             </View>
-            <Text style={[styles.TxtDate, {marginTop: 20}]} allowFontScaling={false}>
-              Payment Method: online
+
+            <Text style={[styles.text, styles.marginTop]} allowFontScaling={false}>
+              Payment Method: Online
             </Text>
-            <Text style={styles.paymentate} allowFontScaling={false}>
+            <Text style={styles.text} allowFontScaling={false}>
               Payment Date: {formatDate_InNum24(userInvoice?.payment_date)}
             </Text>
-            <Text style={styles.TxtDate} allowFontScaling={false}>
+            <Text style={styles.text} allowFontScaling={false}>
               Reference ID: {userInvoice?.provider_order_id}
             </Text>
-            <Text style={styles.TxtDate} allowFontScaling={false}>
+            <Text style={styles.text} allowFontScaling={false}>
               Place of Supply: Haryana
             </Text>
-            <Text
-              style={[styles.TxtDate, {marginBottom: scaleHeight(20)}]}
-              allowFontScaling={false}>
+            <Text style={[styles.text, styles.marginBottom]} allowFontScaling={false}>
               SAC Code: 998319
             </Text>
           </ScrollView>
@@ -170,20 +132,62 @@ const InvoiceScreen: React.FC<InvoiceScreenProps> = ({route}) => {
     </MainContainer>
   );
 };
+
 const styles = StyleSheet.create({
-  TxtDate: {
+  container: {
+    marginHorizontal: scaleWidth(30),
+    flex: 1,
+  },
+  scrollView: {
+    flex: 1,
+  },
+  logo: {
+    height: 71,
+    width: 120,
+    resizeMode: 'contain',
+    paddingTop: 5,
+  },
+  companyInfo: {
+    color: '#000',
+    fontSize: normalizeFont(10),
+    fontFamily: FONTS.RobotoRegular,
+    marginTop: scaleHeight(10),
+  },
+  emailText: {
+    marginTop: scaleHeight(30),
+    color: '#000',
+    fontFamily: FONTS.RobotoMedium,
+    fontSize: normalizeFont(12),
+  },
+  invoiceText: {
+    marginTop: scaleHeight(30),
+    color: '#000',
+    fontFamily: FONTS.RobotoRegular,
+    fontSize: normalizeFont(12),
+  },
+  separator: {
+    borderWidth: 0.5,
+    marginVertical: scaleHeight(16),
+  },
+  rowBetween: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  text: {
     color: '#000',
     fontFamily: FONTS.RobotoRegular,
     fontSize: normalizeFont(13),
     marginBottom: scaleHeight(13),
   },
-  paymentate: {
-    color: '#000',
-    fontFamily: FONTS.RobotoRegular,
-    fontSize: normalizeFont(13),
-  },
-  TxtBold: {
+  boldText: {
     fontFamily: FONTS.RobotoBlack,
   },
+  marginTop: {
+    marginTop: 20,
+  },
+  marginBottom: {
+    marginBottom: scaleHeight(20),
+  },
 });
+
 export default React.memo(InvoiceScreen);

@@ -20,6 +20,7 @@ const styles = StyleSheet.create({
   },
   flatlistcontainer: {
     marginTop: scaleHeight(20),
+    paddingBottom:20
   },
   bottomContainer: {
     backgroundColor: '#fff',

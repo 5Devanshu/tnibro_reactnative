@@ -43,6 +43,7 @@ import SubscriptionPlanContainer from './CustomComponent/SubscriptionPlanContain
 import SubscriptionPrize from './CustomComponent/SubscriptionPrize';
 import FeaturesList from './CustomComponent/FeaturesList';
 import BillContainer from './CustomComponent/BillContainer';
+import { addCommaToCurrency } from '../../utils/digitCommaSeparator';
 
 interface SubscriptionScreenProps {
   //   navigation: any;
@@ -286,7 +287,7 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = isShowBack => {
           <View style={{flex: 1}}>
             <ScrollView showsVerticalScrollIndicator={false} style={styles.scrollviewDe}>
               {/* Header subscription and history icon */}
-              <View style={styleBase.inrowspaceBetween}>
+              <View  style={[styleBase.inrowspaceBetween,{paddingHorizontal:0}]}>
                 {isShowBack && (
                   <TouchableOpacity onPress={goBack}>
                     <Image source={IMAGES.Back_Icon} style={styles.backIcon} />
@@ -402,7 +403,7 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = isShowBack => {
                       <ActivityIndicator size="small" color="#fff" />
                     ) : (
                       <Text allowFontScaling={false} style={[styles.buttonText]}>
-                        Pay Now ₹{NET_PAYABLE_AMOUNT}
+                        Pay Now ₹ {addCommaToCurrency(NET_PAYABLE_AMOUNT)}
                       </Text>
                     )}
                   </View>

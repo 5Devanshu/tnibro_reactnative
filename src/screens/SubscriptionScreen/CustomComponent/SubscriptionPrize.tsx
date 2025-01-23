@@ -5,6 +5,7 @@ import LinearGradient from 'react-native-linear-gradient';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
 import FONTS from '../../../Constants/enums/Fonts';
 import {COLORS} from '../../../Constants/enums/colorsEnum';
+import { addCommaToCurrency } from '../../../utils/digitCommaSeparator';
 
 const {height} = Dimensions.get('window');
 
@@ -61,7 +62,7 @@ const SubscriptionPrize = props => {
                 fontFamily: FONTS.RobotoBold,
               }}
               allowFontScaling={false}>
-              {item?.price}
+              {addCommaToCurrency(item?.price)}
             </Text>
           </View>
         </LinearGradient>

@@ -17,7 +17,7 @@ const styles = StyleSheet.create({
     color: COLORS.Black,
     fontSize: normalizeFont(24),
     fontWeight: 'bold',
-    marginBottom: scaleHeight(46),
+    marginBottom: scaleHeight(20),
   },
   cardContainer: {
     backgroundColor: COLORS.PrimaryWhite,

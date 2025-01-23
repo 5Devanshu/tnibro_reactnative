@@ -1,16 +1,18 @@
 import React, {FC, useEffect} from 'react';
-import {View, Text, TouchableOpacity, ScrollView, FlatList} from 'react-native';
-import styles from './styles';
-import MainContainer from '../../../Components/MainContainer';
-import {COLORS, ROUTE_NAME, styleBase} from '../../../Constants/enums';
-import {navigation, popToBack} from '../../../Navigation/NavigationService';
+import {View, Text, TouchableOpacity, ScrollView, FlatList, StyleSheet} from 'react-native';
+import {useDispatch, useSelector} from 'react-redux';
+import {useIsFocused, useNavigation} from '@react-navigation/native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
+import {COLORS, styleBase} from '../../../Constants/enums';
+import {popToBack} from '../../../Navigation/NavigationService';
 import {Loader} from '../../../Components/Loader';
 import {payment_history} from '../../../apis/Onboarding/PaymentApi/CreateSubscSlice';
-import {useDispatch, useSelector} from 'react-redux';
-import {useIsFocused} from '@react-navigation/native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import TitleWithBackBtnHeader from '../../../Components/BackButton/TitleWithBackBtnHeader';
 import {formatDate_InNumber} from '../../../screens/Dashboard/TableComponent/utils';
+import MainContainer from '../../../Components/MainContainer';
+import { addCommaToCurrency } from '../../../utils/digitCommaSeparator';
+import styles from './styles';
 
 interface SubscriptionHistoryProps {
   //   navigation: any;
@@ -47,59 +49,72 @@ const SubscriptionHistory: FC<SubscriptionHistoryProps> = () => {
   const onPressBackArrow = () => {
     popToBack();
   };
-  const PlanContainer: React.FC<IndexData> = props => {
-    const {item, index} = props;
+  interface PlanContainerProps {
+    item: {
+      id: string;
+      product: string;
+      payment_id?: string;
+      amount: number;
+      payment_date: string;
+      payment_refund?: boolean;
+      payment_status?: boolean;
+    };
+  }
+
+  const PlanContainer: React.FC<PlanContainerProps> = ({ item }) => {
+    const navigation = useNavigation();
+  
+    const handlePress = () => {
+      navigation.navigate('InvoiceScreen', { id: item.id }); // Replace 'InvoiceScreen' with your route name
+    };
+  
+    const getStatusText = () => {
+      if (item.payment_refund) return 'Refunded';
+      return item.payment_status === false ? 'Failed' : 'Success';
+    };
+  
+    const getStatusColor = () => {
+      if (item.payment_refund) return COLORS.Binance_green;
+      return item.payment_status === false ? COLORS.Binance_red : COLORS.Binance_green;
+    };
+  
     return (
-      <View style={styles.cardContainer}>
-        <TouchableOpacity
-          onPress={() => {
-            navigation(ROUTE_NAME.INVOICE_SCREEN, {id: item?.id});
-          }}>
-          <View style={styleBase.inrowspaceBetween}>
+      <View style={style.cardContainer}>
+        <TouchableOpacity onPress={handlePress}>
+          <View style={style.inrowSpaceBetween}>
             <View>
-              <Text style={styles.txtHead} allowFontScaling={false}>
-                {item?.product}
+              <Text style={style.txtHead} allowFontScaling={false}>
+                {item.product}
               </Text>
-              {item?.payment_id && (
-                <Text style={styles.transationNo} allowFontScaling={false}>
-                  Transaction No :
-                </Text>
-              )}
-              {item?.payment_id && (
-                <Text style={styles.transationNo} allowFontScaling={false}>
-                  {item?.payment_id ?? item?.payment_id}
-                </Text>
+              {item.payment_id && (
+                <>
+                  <Text style={style.transactionNo} allowFontScaling={false}>
+                    Transaction No:
+                  </Text>
+                  <Text style={style.transactionNo} allowFontScaling={false}>
+                    {item.payment_id}
+                  </Text>
+                </>
               )}
             </View>
-            <Text style={styles.txtamount} allowFontScaling={false}>
-              ₹{item?.amount}
+            <Text style={style.txtAmount} allowFontScaling={false}>
+              ₹ {addCommaToCurrency(item.amount)}
             </Text>
           </View>
-          <Text style={styles.dateno} allowFontScaling={false}>
-            {formatDate_InNumber(item?.payment_date)}
+          <Text style={style.dateNo} allowFontScaling={false}>
+            {formatDate_InNumber(item.payment_date)}
           </Text>
           <Text
-            style={[
-              styles.txtActive,
-              {
-                color: item?.payment_refund
-                  ? COLORS.Binance_green
-                  : item?.payment_status === false
-                  ? COLORS.Binance_red
-                  : COLORS.Binance_green,
-              },
-            ]}
-            allowFontScaling={false}>
-            {item?.payment_refund
-              ? 'Refunded'
-              : item?.payment_status === false
-              ? 'Failed'
-              : 'Success'}
+            style={[styles.txtActive, { color: getStatusColor() }]}
+            allowFontScaling={false}
+          >
+            {getStatusText()}
           </Text>
         </TouchableOpacity>
       </View>
     );
   };
+
   const HistoryEmpty = () => {
     return (
       <View style={styles.noDataView}>
@@ -123,7 +138,7 @@ const SubscriptionHistory: FC<SubscriptionHistoryProps> = () => {
           </View>
           <FlatList
             data={userPayment}
-            renderItem={({item, index}) => <PlanContainer item={item} index={index} />}
+            renderItem={({item, index}) => <PlanContainer item={item} />}
             keyExtractor={(item, index) => index.toString()}
             ListEmptyComponent={() => <HistoryEmpty />}
             showsVerticalScrollIndicator={false}
@@ -133,4 +148,48 @@ const SubscriptionHistory: FC<SubscriptionHistoryProps> = () => {
     </MainContainer>
   );
 };
+const style = StyleSheet.create({
+  cardContainer: {
+    padding: 16,
+    marginVertical: 8,
+    backgroundColor: '#fff',
+    borderRadius: 8,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 3,
+  },
+  inrowSpaceBetween: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  txtHead: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: '#000',
+  },
+  transactionNo: {
+    fontSize: 12,
+    fontWeight: 'bold',
+    color: '#000',
+  },
+  txtAmount: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: '#000',
+  },
+  dateNo: {
+    fontSize: 14,
+    color: '#000',
+    marginVertical: 4,
+  },
+  txtActive: {
+    fontSize: 14,
+    fontWeight: 'bold',
+  },
+});
+
 export default React.memo(SubscriptionHistory);
+

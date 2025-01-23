@@ -228,54 +228,7 @@ const HomeScreen: React.FC = () => {
   };
 
   return (
-    <MainContainer bgColor={COLORS.PrimaryBackGround}>
-      <View style={styles.Container}>
-        <LocationBar showDrawer />
-      </View>
-      <View style={[styleBase.flex1]}>
-        {isLoading && <Loader />}
-        <ScrollView showsVerticalScrollIndicator={false}>
-          {/* <Image
-            resizeMode="contain"
-            source={IMAGES.HOME_SCREEN_ICON.MARKER_BANNER}
-            style={{height: scaleHeight(75), width: '85%', alignSelf: 'center', marginTop: 30}}
-          /> */}
-          {topBanner && <AdvertismentComponent bannerUrl={topBanner} />}
-
-          <CategoryList />
-          {/* {isPremiumUser ? null : bannerUrl && <AdvertismentComponent />} */}
-          {bannerData?.[0] && <BannerCarousel bannerData={bannerData} />}
-          {/* <IndicesList indicesData={IndicesData} /> */}
-          {tinymcedata?.[0]?.symbol && (
-            <TinymceDataComp text_content={tinymcedata && tinymcedata?.[0]?.symbol} />
-          )}
-          {bannerUrl && <AdvertismentComponent bannerUrl={bannerUrl} />}
-          {/* <AdsContainer /> */}
-          {topTrending?.[0] && <TrendingStock topTrending={topTrending} />}
-          {topGainers?.[0] && (
-            <GainerListCard ishowGainer={'gain'} topperData={topGainers} topLooser={topLooser} />
-          )}
-          {topLooser?.[0] && <GainerListCard ishowGainer={'loss'} topperData={topLooser} />}
-          {newsData?.[0] && <NewsListCard newsData={newsData} />}
-          {videoData?.[0] && <VideoPlayerHomeCpmp VideoData={videoData} />}
-          {!isLoading && (
-            <Text style={styles.sebitxt} allowFontScaling={false}>
-              Stockyaari Technologies Private Limited{'\n'}SEBI REGISTRATION NUMBER: INH000018188
-            </Text>
-          )}
-        </ScrollView>
-      </View>
-      <VideoModal
-        onClose={onPressPayment}
-        seeAllModal={showVideomodal}
-        video={VideoLink && VideoLink}
-      />
-      <UserGuideModal
-        visible={userGuideModaVisible}
-        onClose={userGuidCloseModal}
-        text_content={tinymcePopUpdata && tinymcePopUpdata[0]?.screen_content}
-      />
-    </MainContainer>
+   <></>
   );
 };
 

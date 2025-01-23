@@ -9,7 +9,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingRight: scaleWidth(20),
+    // paddingHorizontal: 10,
   },
   centerText: {
     left: scaleWidth(-30),
@@ -22,7 +22,7 @@ const styles = StyleSheet.create({
     height: scaleWidth(5),
   },
   backBtnIcon: {
-    paddingHorizontal: scaleWidth(30),
+    paddingHorizontal: scaleWidth(20),
     paddingTop: scaleHeight(5),
     paddingBottom: scaleHeight(10),
   },

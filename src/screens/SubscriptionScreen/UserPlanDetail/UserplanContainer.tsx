@@ -1,11 +1,12 @@
 import React from 'react';
-import {View, Text, StyleSheet, Image, TouchableOpacity, ScrollView} from 'react-native';
+import {View, Text, StyleSheet, Image} from 'react-native';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
 import {normalizeFont, scaleHeight, scaleWidth} from '../../../Constants/enums';
 import FONTS from '../../../Constants/enums/Fonts';
 import GradientButton from '../../../Components/Button/GradientButton';
 import Clipboard from '@react-native-clipboard/clipboard';
 import {ToastHandler} from '../../../utils/utils';
+import { addCommaToCurrency } from '../../../utils/digitCommaSeparator';
 
 export const UserplanContainer = ({item, isExpanded, onToggle}) => {
   return (
@@ -39,7 +40,7 @@ export const UserplanContainer = ({item, isExpanded, onToggle}) => {
 
           <View style={styles.planPriceContainer}>
             <Text style={styles.planPrice} allowFontScaling={false}>
-              ₹{item?.amount}
+              ₹ {addCommaToCurrency(item?.amount)}
             </Text>
             <Text style={styles.planBilling} allowFontScaling={false}>
               {item?.plan_name[0]?.interval}-{item?.plan_name[0]?.interval_unit}

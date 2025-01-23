@@ -21,7 +21,7 @@ import SearchScreen from './src/screens/SearchField/SearchField';
 import SearchDetailScreen from './src/screens/SearchField/SearchDetail/SearchDetail';
 import CreateWatchListScreen from './src/screens/WatchList/WatchListDetail/WatchListDetail';
 import WatchListTable from './src/screens/WatchList/WatchListTable/WatchListTable';
-import OnBoardingScreen from './src/screens/OnBoardingScreen';
+import OnBoardingScreen from './src/screens/onBoardingScreen';
 import AlertScreen from './src/screens/AlertScreen';
 import AlertTabsScreen from './src/screens/AlertScreen/AlertTabs/';
 import GainerLooserScreen from './src/screens/GainerLooserScreen';

@@ -285,9 +285,7 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = isShowBack => {
       ) : (
         <ImageBackground source={IMAGES.SubsBackground} resizeMode="cover" style={{flex: 1}}>
           <View style={{flex: 1}}>
-            <ScrollView showsVerticalScrollIndicator={false} style={styles.scrollviewDe}>
-              {/* Header subscription and history icon */}
-              <View  style={[styleBase.inrowspaceBetween,{paddingHorizontal:0}]}>
+          <View  style={[styleBase.inrowspaceBetween,{paddingHorizontal:20}]}>
                 {isShowBack && (
                   <TouchableOpacity onPress={goBack}>
                     <Image source={IMAGES.Back_Icon} style={styles.backIcon} />
@@ -296,7 +294,7 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = isShowBack => {
                 <Text allowFontScaling={false} style={styles.Header_Text}>
                   Subscription
                 </Text>
-                <View style={{position: 'absolute', right: 0, alignItems: 'center'}}>
+                <View style={{position: 'absolute', right: 25, alignItems: 'center'}}>
                   <TouchableOpacity
                     onPress={() => {
                       navigation(ROUTE_NAME.SUBSCRIPTION_HISTORY);
@@ -305,6 +303,8 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = isShowBack => {
                   </TouchableOpacity>
                 </View>
               </View>
+            <ScrollView showsVerticalScrollIndicator={false} style={styles.scrollviewDe}>
+              {/* Header subscription and history icon */}
               <View style={{marginTop: scaleHeight(20), marginBottom: scaleWidth(20)}}>
                 {/* //planDetail */}
                 <FlatList

@@ -166,8 +166,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: scaleWidth(20),
     backgroundColor: '#fff',
-    paddingVertical: scaleHeight(24),
-    borderBottomWidth: 1,
+    paddingVertical: scaleHeight(25),
   },
   headerText: {
     color: '#010F07',
@@ -186,7 +185,6 @@ const styles = StyleSheet.create({
   docsScrollView: {
     paddingLeft: scaleWidth(10),
     backgroundColor: COLORS.PrimaryWhite,
-    paddingVertical: scaleHeight(25),
   },
   scrollView: {
     // paddingTop: scaleHeight(25),

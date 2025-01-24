@@ -100,13 +100,13 @@ const TrendingStockCard: React.FC<IndexData> = props => {
               marginVertical: scaleHeight(10),
             },
           ]}>
-          <View style={[styleBase.inrowspaceBetween, {marginBottom: scaleHeight(10)}]}>
+          <View style={styleBase.inrowspaceBetween}>
             <Text style={styles.Txtvolume} allowFontScaling={false}>
               VOLUME
             </Text>
             <Text style={styles.volumeValue}>{item?.volumne}</Text>
           </View>
-          <View style={[styleBase.inrowspaceBetween]}>
+          <View style={styleBase.inrowspaceBetween}>
             <Text style={styles.Txtvolume} allowFontScaling={false}>
               52W High
             </Text>
@@ -129,12 +129,12 @@ const TrendingStock: React.FC<MyComponentProps> = props => {
     <View style={styles.container}>
       <View style={styles.inrows}>
         <View style={styleBase.inRow}>
-          <Image
+          {/* <Image
             source={IMAGES.HOME_SCREEN_ICON.TOP_TRENDING_ICON}
             style={{height: scaleWidth(25), width: scaleWidth(25)}}
-          />
+          /> */}
           <Text style={styles.headerText} allowFontScaling={false}>
-            Top Trending Stock
+           Top Trending
           </Text>
         </View>
         <TouchableOpacity onPress={handlePress}>

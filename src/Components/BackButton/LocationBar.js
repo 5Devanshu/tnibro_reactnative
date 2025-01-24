@@ -56,12 +56,7 @@ const styles = StyleSheet.create({
   },
 });
 
-const LocationBar = ({
-  showBackIcon = false,
-  showDrawer = false,
-  additionalAction = () => {},
-  onlyActionPerform = false,
-}) => {
+const LocationBar = ({showBackIcon = false, showDrawer = false, onlyActionPerform = false}) => {
   const dispatch = useDispatch();
   const route = useRoute();
   const isFocused = useIsFocused();
@@ -77,14 +72,23 @@ const LocationBar = ({
     }
   };
   return (
-    <View style={{overflow: 'hidden', marginHorizontal: scaleWidth(20)}}>
+    <View
+      style={{
+        overflow: 'hidden',
+        marginHorizontal: scaleWidth(20),
+        padding: 10,
+        paddingHorizontal: 0,
+      }}>
       <View style={[styles.container, styles.inRow]}>
         <View style={[styles.logoView]}>
           {showDrawer && (
             <TouchableOpacity
               onPress={() => toggleDrawer()}
-              hitSlop={{top: 50, bottom: 30, left: 50, right: 90}}>
-              <Image source={IMAGES.BOTTOM_TAB_ICON.profileLogo} style={[styles.profileLogo]} />
+              hitSlop={{top: 50, bottom: 30, left: 50, right: 90, borderWidth: 1}}>
+              <View style={style.circle}>
+                <Text style={style.firstLetter}>{'A'}</Text>
+                {/* <Image source={IMAGES.BOTTOM_TAB_ICON.profileLogo} style={[styles.profileLogo]} /> */}
+              </View>
             </TouchableOpacity>
           )}
           {showBackIcon && (
@@ -96,20 +100,29 @@ const LocationBar = ({
           )}
         </View>
         <Header />
-        <View></View>
         <View style={[styles.iconView]}>
           <TouchableOpacity
             activeOpacity={1}
             onPress={() => {
               navigation(ROUTE_NAME.VIDEO_PLAYER_SCREEN);
             }}>
-            <Image source={IMAGES.BOTTOM_TAB_ICON.YoutubeIcon} style={styles.YoutubeIcon} />
+            <View style={[style.circle, {backgroundColor: '#F4F5F7'}]}>
+              <Image
+                source={IMAGES.BOTTOM_TAB_ICON.YoutubeIcon}
+                style={{resizeMode: 'contain', height: 24, width: 24}}
+              />
+            </View>
           </TouchableOpacity>
           <TouchableOpacity
             activeOpacity={1}
             onPress={onPressAlert}
             style={{marginLeft: scaleWidth(10)}}>
-            <Image source={IMAGES.BOTTOM_TAB_ICON.AlertIcon} style={styles.notificationIcon} />
+            <View style={[style.circle, {backgroundColor: '#F4F5F7'}]}>
+              <Image
+                source={IMAGES.BOTTOM_TAB_ICON.AlertIcon}
+                style={{resizeMode: 'contain', height: 24, width: 22}}
+              />
+            </View>
           </TouchableOpacity>
         </View>
       </View>
@@ -117,3 +130,19 @@ const LocationBar = ({
   );
 };
 export default memo(LocationBar);
+
+const style = StyleSheet.create({
+  firstLetter: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#FFF',
+  },
+  circle: {
+    height: 37,
+    width: 37,
+    borderRadius: 18.5,
+    backgroundColor: '#228B22',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+});

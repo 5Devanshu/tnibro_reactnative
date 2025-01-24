@@ -27,17 +27,19 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   YoutubeIcon: {
-    width: scaleWidth(36),
-    height: scaleWidth(36),
+    width: scaleWidth(24),
+    height: scaleWidth(24),
     marginRight: dynamicSize(6),
     justifyContent: 'center',
     alignItems: 'center',
+    resizeMode: 'contain',
   },
   notificationIcon: {
-    width: scaleWidth(36),
-    height: scaleWidth(36),
+    width: scaleWidth(22),
+    height: scaleWidth(24),
     alignItems: 'center',
     justifyContent: 'center',
+    resizeMode: 'contain',
   },
   searchBar: {
     padding: scaleHeight(10),
@@ -82,13 +84,35 @@ const HeaderBar = () => {
           onPress={() => {
             navigation(ROUTE_NAME.VIDEO_PLAYER_SCREEN);
           }}>
-          <Image source={IMAGES.BOTTOM_TAB_ICON.YoutubeIcon} style={styles.YoutubeIcon} />
+          <View style={[style.circle, {backgroundColor: '#F4F5F7'}]}>
+            <Image
+              source={IMAGES.BOTTOM_TAB_ICON.YoutubeIcon}
+              style={{resizeMode: 'contain', height: 24, width: 24}}
+            />
+          </View>
         </TouchableOpacity>
         <TouchableOpacity activeOpacity={1} onPress={onPressAlert} style={{marginLeft: 10}}>
-          <Image source={IMAGES.BOTTOM_TAB_ICON.AlertIcon} style={styles.notificationIcon} />
+          <View style={[style.circle, {backgroundColor: '#F4F5F7'}]}>
+            <Image source={IMAGES.BOTTOM_TAB_ICON.AlertIcon} style={styles.notificationIcon} />
+          </View>
         </TouchableOpacity>
       </View>
     </View>
   );
 };
 export default memo(HeaderBar);
+const style = StyleSheet.create({
+  firstLetter: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#FFF',
+  },
+  circle: {
+    height: 37,
+    width: 37,
+    borderRadius: 18.5,
+    backgroundColor: '#228B22',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+});

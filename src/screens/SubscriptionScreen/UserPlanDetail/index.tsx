@@ -110,7 +110,7 @@ const UserPlanDetailScreen: FC<UserPlanDetailScreenProps> = () => {
       ) : (
         <ImageBackground source={IMAGES.SubsBackground} resizeMode="cover" style={{flex: 1}}>
           <View style={{flex: 1}}>
-          <View style={[styleBase.inrowspaceBetween]}>
+          <View style={styleBase.inrowspaceBetween}>
                 <Text allowFontScaling={false} style={styles.Header_Text}>
                   {CONSTANT_TEXT.YOUR_PLAN_DETAIL}
                 </Text>

@@ -72,12 +72,12 @@ const GainerListCard: React.FC<MyComponentProps> = props => {
     <View style={[styles.container,{paddingBottom:20}]}>
       <View style={styles.inrows}>
         <View style={styleBase.inRow}>
-          <Image
+          {/* <Image
             source={IMAGES.HOME_SCREEN_ICON.TOP_GAINER_LOSER_ICON}
             style={{height: scaleWidth(25), width: scaleWidth(25)}}
-          />
+          /> */}
           <Text style={styles.headerText} allowFontScaling={false}>
-            {ishowGainer === 'gain' ? 'Gainers' : 'Losers'}
+            {ishowGainer === 'gain' ? 'Top Gainers' : 'Top Losers'}
           </Text>
         </View>
         <TouchableOpacity onPress={handlePress}>

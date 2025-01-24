@@ -71,12 +71,9 @@ const VideoPlayerHomeCpmp: React.FC<MyComponentProps> = props => {
     <View style={styles.container}>
       <View style={styles.inrows}>
         <View style={styleBase.inRow}>
-          <Image
-            source={IMAGES.HOME_SCREEN_ICON.EDUCATION_ICON}
-            style={{height: scaleWidth(25), width: scaleWidth(25)}}
-          />
+          {/* s */}
           <Text style={styles.headerText} allowFontScaling={false}>
-            Educational Video
+            Videoes
           </Text>
         </View>
         <TouchableOpacity onPress={handlePress}>

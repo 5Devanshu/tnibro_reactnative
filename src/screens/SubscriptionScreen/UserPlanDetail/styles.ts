@@ -17,6 +17,7 @@ const styles = StyleSheet.create({
   historyicon: {
     height: scaleHeight(22),
     width: scaleWidth(22),
+    resizeMode:'contain'
   },
   flatlistcontainer: {
     marginTop: scaleHeight(20),

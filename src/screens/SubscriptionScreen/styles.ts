@@ -84,6 +84,7 @@ const styles = StyleSheet.create({
   iconTick: {
     height: scaleHeight(22),
     width: scaleWidth(22),
+    resizeMode:'contain'
   },
 });
 export default styles;

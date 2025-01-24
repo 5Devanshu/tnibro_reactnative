@@ -41,7 +41,7 @@ const NewsCard: React.FC<{newsItem: NewsItem; index: number; cardWidth: number}>
   <TouchableOpacity
     activeOpacity={0.9}
     onPress={() => navigation(ROUTE_NAME.NEWS_SCREEN, {selectedIndex: index})}
-    style={[styles.cardContainer, {width: cardWidth - 50}]} // Apply dynamic width here
+    style={[styles.cardContainer, {width: cardWidth - 50,backgroundColor:'#F4F5F6'}]} // Apply dynamic width here
   >
     <Image source={{uri: newsItem.image_url}} style={styles.image} resizeMode="cover" />
     <View style={styles.textOverlay}>
@@ -60,9 +60,9 @@ const NewsListCard: React.FC<NewsListCardProps> = ({newsData}) => (
     {/* Header */}
     <View style={styles.header}>
       <View style={styles.headerLeft}>
-        <Image source={IMAGES.HOME_SCREEN_ICON.LATESE_NEWS_ICON} style={styles.headerIcon} />
+        {/* <Image source={IMAGES.HOME_SCREEN_ICON.LATESE_NEWS_ICON} style={styles.headerIcon} /> */}
         <Text style={styles.headerText} allowFontScaling={false}>
-          Latest News
+          News
         </Text>
       </View>
       <TouchableOpacity onPress={() => navigation(ROUTE_NAME.NEWS_SCREEN)}>
@@ -111,7 +111,7 @@ const styles = StyleSheet.create({
     marginLeft: scaleWidth(5),
   },
   seeAllText: {
-    color: COLORS.SecondaryGreen,
+    color: '#22A45D',
     fontSize: normalizeFont(14),
     fontWeight: '600',
     fontFamily: FONTS.RobotoRegular,

@@ -1,5 +1,16 @@
 import React, {useEffect, useState} from 'react';
-import {View, Text, ScrollView, BackHandler, Alert, Linking, Platform, Image} from 'react-native';
+import {
+  View,
+  Text,
+  ScrollView,
+  BackHandler,
+  Alert,
+  Linking,
+  Platform,
+  Image,
+  StyleSheet,
+  SafeAreaView,
+} from 'react-native';
 import MainContainer from '../../Components/MainContainer';
 import Header from './Header';
 import LocationBar from '../../Components/BackButton/LocationBar';
@@ -21,15 +32,15 @@ import {
   home_stock_screen,
 } from '../../apis/Onboarding/HomeScreenApi/HomeScreenSlice';
 import {Loader} from '../../Components/Loader';
-// import {navigation} from '../../Navigation/NavigationService';
 import TinymceDataComp from './TinymceDataComp';
 import VersionCheck from 'react-native-version-check';
 import VideoModal from '../../Components/VideoModal';
 import AdvertismentComponent from './AdvertismentComponent/index';
-import AdsContainer from './AdsContainer';
-import IMAGES from '../../Constants/enums/ImagesEnum';
 import UserGuideModal from '../../Components/Modal/UserGuideModal';
 import {getTinymce} from '../../apis/Onboarding/TinymceApi/TinymceSlice';
+import AdsContainer from './AdsContainer';
+import IMAGES from '../../Constants/enums/ImagesEnum';
+// import {navigation} from '../../Navigation/NavigationService';
 
 const HomeScreen: React.FC = () => {
   const dispatch = useDispatch();
@@ -67,6 +78,9 @@ const HomeScreen: React.FC = () => {
   const [isclick, setIsClick] = React.useState(true);
   const currentScreen = 'home_advertisment';
   const HomeScreenBanner = 'homescreen';
+
+  const authenticationData = useSelector((store: any) => store?.authentication);
+  const {userData} = authenticationData;
 
   const getHomeScreenData = async () => {
     let userid = await AsyncStorage.getItem('userId');
@@ -228,53 +242,53 @@ const HomeScreen: React.FC = () => {
   };
 
   return (
-    <MainContainer bgColor={COLORS.PrimaryBackGround}>
-    <View style={styles.Container}>
-      <LocationBar showDrawer />
-    </View>
-    <View style={[styleBase.flex1]}>
-      {isLoading && <Loader />}
-      <ScrollView showsVerticalScrollIndicator={false}>
-        {/* <Image
+    <SafeAreaView style={{backgroundColor:'#fff',flex:1}}>
+      <View style={styles.Container}>
+        <LocationBar showDrawer />
+      </View>
+      <View style={[styleBase.flex1]}>
+        {isLoading && <Loader />}
+        <ScrollView showsVerticalScrollIndicator={false}>
+          {/* <Image
           resizeMode="contain"
           source={IMAGES.HOME_SCREEN_ICON.MARKER_BANNER}
           style={{height: scaleHeight(75), width: '85%', alignSelf: 'center', marginTop: 30}}
         /> */}
-        {topBanner && <AdvertismentComponent bannerUrl={topBanner} />}
-        <CategoryList />
-        {/* {isPremiumUser ? null : bannerUrl && <AdvertismentComponent />} */}
-        {bannerData?.[0] && <BannerCarousel bannerData={bannerData} />}
-        {/* <IndicesList indicesData={IndicesData} /> */}
-        {tinymcedata?.[0]?.symbol && (
-          <TinymceDataComp text_content={tinymcedata && tinymcedata?.[0]?.symbol} />
-        )}
-        {bannerUrl && <AdvertismentComponent bannerUrl={bannerUrl} />}
-        {/* <AdsContainer /> */}
-        {topTrending?.[0] && <TrendingStock topTrending={topTrending} />}
-        {topGainers?.[0] && (
-          <GainerListCard ishowGainer={'gain'} topperData={topGainers} topLooser={topLooser} />
-        )}
-        {topLooser?.[0] && <GainerListCard ishowGainer={'loss'} topperData={topLooser} />}
-        {newsData?.[0] && <NewsListCard newsData={newsData} />}
-        {videoData?.[0] && <VideoPlayerHomeCpmp VideoData={videoData} />}
-        {!isLoading && (
-          <Text style={styles.sebitxt} allowFontScaling={false}>
-            Stockyaari Technologies Private Limited{'\n'}SEBI REGISTRATION NUMBER: INH000018188
-          </Text>
-        )}
-      </ScrollView>
-    </View>
-    <VideoModal
-      onClose={onPressPayment}
-      seeAllModal={showVideomodal}
-      video={VideoLink && VideoLink}
-    />
-    <UserGuideModal
-      visible={userGuideModaVisible}
-      onClose={userGuidCloseModal}
-      text_content={tinymcePopUpdata && tinymcePopUpdata[0]?.screen_content}
-    />
-  </MainContainer>
+          {topBanner && <AdvertismentComponent bannerUrl={topBanner} />}
+          <CategoryList />
+          {/* {isPremiumUser ? null : bannerUrl && <AdvertismentComponent />} */}
+          {bannerData?.[0] && <BannerCarousel bannerData={bannerData} />}
+          {/* <IndicesList indicesData={IndicesData} /> */}
+          {tinymcedata?.[0]?.symbol && (
+            <TinymceDataComp text_content={tinymcedata && tinymcedata?.[0]?.symbol} />
+          )}
+          {bannerUrl && <AdvertismentComponent bannerUrl={bannerUrl} />}
+          {/* <AdsContainer /> */}
+          {topTrending?.[0] && <TrendingStock topTrending={topTrending} />}
+          {topGainers?.[0] && (
+            <GainerListCard ishowGainer={'gain'} topperData={topGainers} topLooser={topLooser} />
+          )}
+          {topLooser?.[0] && <GainerListCard ishowGainer={'loss'} topperData={topLooser} />}
+          {newsData?.[0] && <NewsListCard newsData={newsData} />}
+          {videoData?.[0] && <VideoPlayerHomeCpmp VideoData={videoData} />}
+          {!isLoading && (
+            <Text style={styles.sebitxt} allowFontScaling={false}>
+              Stockyaari Technologies Private Limited{'\n'}SEBI REGISTRATION NUMBER: INH000018188
+            </Text>
+          )}
+        </ScrollView>
+      </View>
+      <VideoModal
+        onClose={onPressPayment}
+        seeAllModal={showVideomodal}
+        video={VideoLink && VideoLink}
+      />
+      <UserGuideModal
+        visible={userGuideModaVisible}
+        onClose={userGuidCloseModal}
+        text_content={tinymcePopUpdata && tinymcePopUpdata[0]?.screen_content}
+      />
+    </SafeAreaView>
   );
 };
 

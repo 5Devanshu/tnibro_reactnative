@@ -219,6 +219,7 @@ const styles = StyleSheet.create({
     height: scaleHeight(20),
     width: scaleWidth(20),
     marginRight: scaleWidth(12),
+    resizeMode:'contain'
   },
   // checkedCheckbox: {
   //   backgroundColor: '#228B22',

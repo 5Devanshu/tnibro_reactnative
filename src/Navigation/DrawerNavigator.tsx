@@ -33,7 +33,7 @@ const DrawerNavigation = () => {
         headerShown: false,
         drawerStyle: {
           backgroundColor: COLORS.PrimaryBackGround,
-          width: scaleWidth(320),
+          width: scaleWidth(280),
         },
         headerTintColor: COLORS.Black,
         headerTitleStyle: {

@@ -9,6 +9,7 @@ import {
   Platform,
   Linking,
   TouchableOpacity,
+  StyleSheet,
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {useSelector, useDispatch} from 'react-redux';
@@ -634,17 +635,8 @@ const Dashboard: React.FC<any> = (props: any) => {
               circleColorOff="white"
               backgroundColorOn={COLORS.PrimaryGreen}
               backgroundColorOff="lightgray"
-              containerStyle={{
-                width: scaleWidth(47),
-                height: scaleHeight(23),
-                borderRadius: scaleWidth(25),
-                padding: 5,
-              }}
-              circleStyle={{
-                width: scaleWidth(16),
-                height: scaleHeight(16),
-                borderRadius: scaleWidth(10),
-              }}
+              containerStyle={style.container}
+              circleStyle={style.circle}
             />
           </View>
           <TouchableOpacity
@@ -710,5 +702,19 @@ const Dashboard: React.FC<any> = (props: any) => {
     </MainContainer>
   );
 };
+
+const style = StyleSheet.create({
+  container: {
+    width: scaleWidth(47),
+    height: scaleHeight(23),
+    borderRadius: scaleWidth(25),
+    padding: 5,
+  },
+  circle: {
+    width: scaleWidth(16),
+    height: scaleHeight(16),
+    borderRadius: scaleWidth(10),
+  },
+});
 
 export default Dashboard;

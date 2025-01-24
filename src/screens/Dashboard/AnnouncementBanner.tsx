@@ -32,6 +32,7 @@ const MarqueeComponent = ({istickerSuccess}) => {
           style={{
             backgroundColor: '#d2ebda',
             paddingVertical: scaleHeight(5),
+            marginBottom:10,
             width: '100%',
           }}>
           <Text style={{color: '#5d5d5d', fontWeight: 'bold'}}>

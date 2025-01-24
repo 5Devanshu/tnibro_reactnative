@@ -13,7 +13,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: scaleWidth(20),
     backgroundColor: '#fff',
-    paddingVertical: scaleHeight(24),
+    paddingVertical: scaleHeight(12),
   },
   headerText: {
     color: '#010F07',
@@ -30,6 +30,7 @@ const styles = StyleSheet.create({
   },
   docsScrollView: {
     marginLeft: scaleWidth(10),
+    paddingVertical:10,
   },
   scrollView: {
     // paddingTop: scaleHeight(18),
@@ -40,7 +41,7 @@ const styles = StyleSheet.create({
     marginHorizontal: scaleWidth(8),
     paddingVertical: scaleHeight(12),
     paddingHorizontal: scaleWidth(12),
-    borderWidth: 0.3,
+    borderWidth: 0.5,
     borderColor: COLORS.BorderColor,
     borderRadius: scaleWidth(16),
   },

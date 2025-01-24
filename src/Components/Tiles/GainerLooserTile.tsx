@@ -1,51 +1,46 @@
 import React from 'react';
-import {Image, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
-import {COLORS, normalizeFont, scaleHeight, scaleWidth, styleBase} from '../../Constants/enums';
+import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { COLORS, normalizeFont, scaleHeight, scaleWidth, styleBase } from '../../Constants/enums';
 import FONTS from '../../Constants/enums/Fonts';
-import {navigation} from '../..//Navigation/NavigationService';
+import { navigation } from '../../Navigation/NavigationService';
 import IMAGES from '../../Constants/enums/ImagesEnum';
+import { addCommaToCurrency } from '../../utils/digitCommaSeparator';
 
-const GainerLooserTile: React.FC = (props: any) => {
-  const {item, ishowGainer, index} = props;
+const GainerLooserTile: React.FC = ({ item, ishowGainer, index }: any) => {
+  const backgroundColor = index % 2 === 0 ? '#fff' : COLORS.PrimaryBackGround;
+  const valueColor = ishowGainer === 'gain' ? '#228B22' : '#FD3730';
+
+  const handlePress = () => {
+    navigation('SearchDetailScreen', {
+      symbol: item?.symbol,
+      segment: item?.segment,
+    });
+  };
+
   return (
-    <View
-      style={[
-        styles.viewContainer,
-        {
-          backgroundColor: index % 2 === 0 ? '#fff' : COLORS.PrimaryBackGround,
-        },
-      ]}>
-      <TouchableOpacity
-        onPress={() => {
-          navigation('SearchDetailScreen', {
-            symbol: item?.symbol,
-            segment: item?.segment,
-          });
-        }}
-        activeOpacity={1}>
+    <View style={[styles.viewContainer, { backgroundColor }]}>  
+      <TouchableOpacity onPress={handlePress} activeOpacity={1}>
         <View style={[styleBase.inRow, styleBase.spaceBetween]}>
-          <View style={{flexDirection: 'row'}}>
-            <Text style={styles.Symbolname} allowFontScaling={false}>
+          <View style={styles.rowStyle}>
+            <Text style={styles.symbolName} allowFontScaling={false}>
               {item.symbol}
             </Text>
-            {item?.isStar === true && <Image source={IMAGES.STAR_ICON} style={styles.starStyle} />}
+            {item?.isStar && (
+              <Image source={IMAGES.STAR_ICON} style={styles.starStyle} />
+            )}
           </View>
-          <View style={{flexDirection: 'row', alignItems: 'center'}}>
-            <Text style={styles.currentPrice} allowFontScaling={false}>
-              ₹{item.close}
-            </Text>
-          </View>
+          <Text style={styles.currentPrice} allowFontScaling={false}>
+            ₹{addCommaToCurrency(item.close)}
+          </Text>
         </View>
+
         <View style={[styleBase.inRow, styleBase.spaceBetween]}>
-          <Text style={styles.companyname} allowFontScaling={false}>
+          <Text style={styles.companyName} allowFontScaling={false}>
             {item?.company_name}
           </Text>
-          <Text
-            style={[styles.valuePct, {color: ishowGainer === 'gain' ? '#228B22' : '#FD3730'}]}
-            allowFontScaling={false}>
-            {item.valueChange}
-            {' '}
-            <Text style={{fontFamily: FONTS.RobotoBold}} allowFontScaling={false}>
+          <Text style={[styles.valuePct, { color: valueColor }]} allowFontScaling={false}>
+            {item.valueChange}{' '}
+            <Text style={styles.boldText} allowFontScaling={false}>
               ({item?.pChange})
             </Text>
           </Text>
@@ -58,12 +53,14 @@ const GainerLooserTile: React.FC = (props: any) => {
 const styles = StyleSheet.create({
   viewContainer: {
     borderWidth: 1,
-    // marginBottom: 22,
     borderColor: '#D6D6D6',
     paddingHorizontal: scaleWidth(25),
     paddingVertical: scaleHeight(13),
   },
-  Symbolname: {
+  rowStyle: {
+    flexDirection: 'row',
+  },
+  symbolName: {
     color: '#2C362C',
     fontSize: normalizeFont(18),
     fontFamily: FONTS.RobotoMedium,
@@ -83,10 +80,14 @@ const styles = StyleSheet.create({
     fontFamily: FONTS.RobotoRegular,
     alignSelf: 'flex-end',
   },
-  companyname: {
+  boldText: {
+    fontFamily: FONTS.RobotoBold,
+  },
+  companyName: {
     fontSize: normalizeFont(10),
     fontFamily: FONTS.RobotoRegular,
     color: '#878787',
   },
 });
+
 export default React.memo(GainerLooserTile);

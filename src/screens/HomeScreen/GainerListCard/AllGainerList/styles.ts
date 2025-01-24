@@ -85,17 +85,16 @@ const styles = StyleSheet.create({
     marginLeft: scaleWidth(10),
   },
   YoutubeIcon: {
-    width: scaleWidth(36),
-    height: scaleWidth(36),
-    marginRight: dynamicSize(6),
-    justifyContent: 'center',
-    alignItems: 'center',
+    width: scaleWidth(24),
+    height: scaleWidth(24),
+    resizeMode: 'contain',
   },
   notificationIcon: {
-    width: scaleWidth(36),
-    height: scaleWidth(36),
+    width: scaleWidth(20),
+    height: scaleWidth(24),
     alignItems: 'center',
     justifyContent: 'center',
+    resizeMode: 'contain',
   },
 });
 

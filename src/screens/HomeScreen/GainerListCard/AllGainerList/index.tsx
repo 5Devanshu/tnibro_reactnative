@@ -1,4 +1,4 @@
-import React, {memo, useEffect, useState} from 'react';
+import React, {memo, useEffect, useState, useCallback} from 'react';
 import {
   View,
   TextInput,
@@ -7,16 +7,14 @@ import {
   Text,
   FlatList,
   RefreshControl,
+  StyleSheet,
 } from 'react-native';
 import {useIsFocused} from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {COLORS, normalizeFont, ROUTE_NAME, styleBase} from '../../../../Constants/enums';
 import {Loader} from '../../../../Components/Loader';
 import MainContainer from '../../../../Components/MainContainer';
-import {
-  market_trends,
-  market_trends_Loser,
-} from '../../../../apis/Onboarding/HomeScreenApi/HomeScreenSlice';
+import {market_trends} from '../../../../apis/Onboarding/HomeScreenApi/HomeScreenSlice';
 import {useDispatch, useSelector} from 'react-redux';
 import GainerLooserTile from '../../../../Components/Tiles/GainerLooserTile';
 import IMAGES from '../../../../Constants/enums/ImagesEnum';
@@ -27,44 +25,38 @@ import {goBack, navigation} from '../../../../Navigation/NavigationService';
 interface MyComponentProps {
   route?: any;
 }
+
 const AllGainerList: React.FC<MyComponentProps> = ({route}) => {
   const {ishowGainer} = route.params;
 
   const dispatch = useDispatch();
   const isFocused = useIsFocused();
-  const HomeScreeneData = useSelector((state: any) => state.HomeScreenSlice);
-  const {isLoad, ismarket_trendsSuccess, ismarket_trendsLoserSuccess} = HomeScreeneData;
+  const {isLoad, ismarket_trendsSuccess} = useSelector((state: any) => state.HomeScreenSlice);
 
   const [originalData, setOriginalData] = useState([]);
   const [marketData, setMarketData] = useState([]);
   const [searchQuery, setSearchQuery] = useState('');
-  const [isRefreshing, setRefreshing] = React.useState(false);
+  const [isRefreshing, setRefreshing] = useState(false);
 
-  // api call
-  const getScreenData = async () => {
-    let userid = await AsyncStorage.getItem('userId');
-    if (userid) {
-      dispatch(market_trends({userid: userid, type: ishowGainer})); //old clanges added 2nd time
+  const fetchScreenData = useCallback(async () => {
+    const userId = await AsyncStorage.getItem('userId');
+    if (userId) {
+      dispatch(market_trends({userid: userId, type: ishowGainer}));
     }
-  };
-  React.useEffect(() => {
-    // if (isFocused) {
-    getScreenData();
-    // }
-  }, []);
+  }, [dispatch, ishowGainer]);
+
+  useEffect(() => {
+    fetchScreenData();
+  }, [fetchScreenData]);
 
   useEffect(() => {
     if (ismarket_trendsSuccess?.response) {
-      setMarketData(ismarket_trendsSuccess?.response?.[0]?.data);
-      setOriginalData(ismarket_trendsSuccess?.response?.[0]?.data);
+      const data = ismarket_trendsSuccess?.response?.[0]?.data || [];
+      setMarketData(data);
+      setOriginalData(data);
       setRefreshing(false);
     }
-  }, [ismarket_trendsSuccess?.response]);
-
-  const fetchAllData = React.useCallback(async () => {
-    let userid = await AsyncStorage.getItem('userId');
-    dispatch(market_trends({userid: userid, type: ishowGainer}));
-  }, []);
+  }, [ismarket_trendsSuccess]);
 
   useEffect(() => {
     if (searchQuery) {
@@ -76,62 +68,55 @@ const AllGainerList: React.FC<MyComponentProps> = ({route}) => {
       setMarketData(originalData);
     }
   }, [searchQuery, originalData]);
-  const onRefresh = React.useCallback(() => {
-    setRefreshing(true);
-    fetchAllData();
-  }, []);
 
-  const ListHeader = () => {
-    return (
-      <Text style={styles.header} allowFontScaling={false}>
-        {ishowGainer === 'gain' ? 'Gainers' : 'Losers'}
-      </Text>
-    );
-  };
+  const onRefresh = useCallback(() => {
+    setRefreshing(true);
+    fetchScreenData();
+  }, [fetchScreenData]);
+
   const onPressBack = () => {
     goBack();
   };
+
   return (
-    <MainContainer bgColor={COLORS.PrimaryBackGround}>
+    <MainContainer bgColor={'#fff'}>
       <TitleWithBackBtnHeader
-        centerTitle={ishowGainer === 'gain' ? 'Gainers' : 'Losers'}
+        centerTitle={ishowGainer === 'gain' ? 'Top Gainers' : 'Top Losers'}
         onPressBackArrow={onPressBack}
       />
       <View style={styles.Container}>
         <View style={styles.searchBox}>
           <Image
-            alt=""
+            alt="search"
             resizeMode="contain"
             style={styles.searchIcon}
             source={IMAGES.BOTTOM_TAB_ICON.HomeSearch}
           />
           <TextInput
             allowFontScaling={false}
-            style={[
-              styles.searchInput,
-              {fontSize: searchQuery ? normalizeFont(12) : normalizeFont(12)},
-            ]}
-            onChangeText={text => setSearchQuery(text)}
+            style={styles.searchInput}
+            onChangeText={setSearchQuery}
             value={searchQuery}
-            placeholder={'Search any stock'}
+            placeholder="Search any stock"
             placeholderTextColor="#4A4A4A"
-            keyboardType="default"
           />
         </View>
         <View style={[styles.inRow, styles.iconView]}>
-          <TouchableOpacity
-            activeOpacity={1}
-            onPress={() => {
-              navigation(ROUTE_NAME.VIDEO_PLAYER_SCREEN);
-            }}>
-            <Image source={IMAGES.BOTTOM_TAB_ICON.YoutubeIcon} style={styles.YoutubeIcon} />
-          </TouchableOpacity>
-          <TouchableOpacity
-            activeOpacity={1}
-            onPress={() => navigation(ROUTE_NAME.ALERT_SCREEN)}
-            style={{marginLeft: 10}}>
-            <Image source={IMAGES.BOTTOM_TAB_ICON.AlertIcon} style={styles.notificationIcon} />
-          </TouchableOpacity>
+          <View style={style.circle}>
+            <TouchableOpacity
+              activeOpacity={1}
+              onPress={() => navigation(ROUTE_NAME.VIDEO_PLAYER_SCREEN)}>
+              <Image source={IMAGES.BOTTOM_TAB_ICON.YoutubeIcon} style={[styles.YoutubeIcon]} />
+            </TouchableOpacity>
+          </View>
+          <View style={style.circle}>
+            <TouchableOpacity
+              activeOpacity={1}
+              onPress={() => navigation(ROUTE_NAME.ALERT_SCREEN)}
+              style={styles.alertIconContainer}>
+              <Image source={IMAGES.BOTTOM_TAB_ICON.AlertIcon} style={styles.notificationIcon} />
+            </TouchableOpacity>
+          </View>
         </View>
       </View>
       {isLoad ? (
@@ -161,3 +146,20 @@ const AllGainerList: React.FC<MyComponentProps> = ({route}) => {
 };
 
 export default memo(AllGainerList);
+
+const style = StyleSheet.create({
+  firstLetter: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#FFF',
+  },
+  circle: {
+    height: 37,
+    width: 37,
+    borderRadius: 18.5,
+    backgroundColor: '#F4F5F7',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight:10
+  },
+});

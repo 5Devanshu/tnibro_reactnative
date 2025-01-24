@@ -69,7 +69,7 @@ const GainerListCard: React.FC<MyComponentProps> = props => {
     );
   };
   return (
-    <View style={[styles.container,{paddingBottom:20}]}>
+    <View style={[styles.container,{paddingBottom:20,marginTop:10}]}>
       <View style={styles.inrows}>
         <View style={styleBase.inRow}>
           {/* <Image

@@ -73,7 +73,7 @@ const VideoPlayerHomeCpmp: React.FC<MyComponentProps> = props => {
         <View style={styleBase.inRow}>
           {/* s */}
           <Text style={styles.headerText} allowFontScaling={false}>
-            Videoes
+          Watch & Learn
           </Text>
         </View>
         <TouchableOpacity onPress={handlePress}>

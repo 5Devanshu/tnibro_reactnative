@@ -45,7 +45,7 @@ const VideoPlayerScreen: React.FC = () => {
 
   return (
     <MainContainer bgColor={COLORS.PrimaryBackGround}>
-      <TitleWithBackBtnHeader centerTitle="Videos" onPressBackArrow={() => goBack()} />
+      <TitleWithBackBtnHeader centerTitle="Watch & Learn" onPressBackArrow={() => goBack()} />
       {isVideoLoad ? (
         <Loader />
       ) : (

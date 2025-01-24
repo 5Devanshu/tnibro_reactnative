@@ -153,9 +153,10 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   newsText: {
-    color: COLORS.PrimaryBlack,
+    color: '#151716',
+    fontStyle:'roboto',
     fontSize: normalizeFont(12),
-    fontWeight: '700',
+    fontWeight: '400',
     flexWrap: 'wrap',
     textAlign: 'left',
     lineHeight: normalizeFont(16),

@@ -11,6 +11,7 @@ import {
 import IMAGES from '../../../Constants/enums/ImagesEnum';
 import FONTS from '../../../Constants/enums/Fonts';
 import {navigation} from '../../../Navigation/NavigationService';
+import { addCommaToCurrency } from '../../../utils/digitCommaSeparator';
 
 interface IndexData {
   item: any;
@@ -78,15 +79,15 @@ const TrendingStockCard: React.FC<IndexData> = props => {
                 {color: item?.pChange >= 0 ? COLORS.PrimaryGreen : COLORS.Binance_red},
               ]}
               allowFontScaling={false}>
-              ₹{item?.close}
+              ₹{addCommaToCurrency(item?.close)}
               {' '}
               <Text style={{fontSize: normalizeFont(10), fontFamily: FONTS.RobotoRegular}}>
                 ({item?.pChange}%)
               </Text>
             </Text>
-            <Text style={styles.txtCMP} allowFontScaling={false}>
+            {/* <Text style={styles.txtCMP} allowFontScaling={false}>
               Current Market Price
-            </Text>
+            </Text> */}
           </View>
         </View>
         {/* bottom row */}
@@ -193,7 +194,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.PrimaryWhite,
     marginHorizontal: scaleWidth(10),
     paddingTop: scaleHeight(15),
-    borderWidth: 0.3,
+    borderWidth: 0.5,
     borderColor: COLORS.BorderColor,
     borderRadius: scaleWidth(9),
   },

@@ -39,6 +39,7 @@ import TitleWithBackBtnHeader from '../../../Components/BackButton/TitleWithBack
 import UserGuideModal from '../../../Components/Modal/UserGuideModal';
 import {getTinymce} from '../../../apis/Onboarding/TinymceApi/TinymceSlice';
 import AdvertismentComponent from '../../../screens/HomeScreen/AdvertismentComponent';
+import { addCommaToCurrency } from '../../../utils/digitCommaSeparator';
 
 interface SearchDetailProps {
   // navigation: any;
@@ -529,7 +530,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
                         : COLORS.Binance_red,
                   },
                 ]}>
-                {item?.recommended?.buyprice || item?.recommended?.sellprice || '--'}
+                {addCommaToCurrency(item?.recommended?.buyprice)  || addCommaToCurrency(item?.recommended?.sellprice)  || '--'}
               </Text>
             </View>
           </View>
@@ -557,7 +558,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
                 paddingHorizontal: scaleWidth(15),
               }}>
               <Text allowFontScaling={false} style={styles.HighLowPrice}>
-                {item?.recommended?.low || item?.recommended?.high || '--'}
+                { addCommaToCurrency(item?.recommended?.low)  || addCommaToCurrency(item?.recommended?.high)  || '--'}
               </Text>
             </View>
           </View>
@@ -577,7 +578,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
               />
 
               <Text allowFontScaling={false} style={styles.Percentage}>
-                {item?.recommended?.pct || '--'}
+               {' '} {item?.recommended?.pct || '--'}
               </Text>
             </View>
           </View>
@@ -813,21 +814,21 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
               />
               <ContentDetail
                 Detail={'VOL %'}
-                Value={[stockDetail?.volume]}
+                Value={[addCommaToCurrency(stockDetail?.volume)]}
                 check={true}
                 percent={stockDetail?.pvolumeChange}
                 colors={stockDetail?.pvolumeChange >= 0 ? COLORS.Binance_green : COLORS.Binance_red}
               />
               <ContentDetail
                 Detail={' 7 DAYS AVG VOL %'}
-                Value={[parsedObject1?.volume]}
+                Value={[addCommaToCurrency(parsedObject1?.volume)]}
                 check={true}
                 percent={parsedObject1?.volume_pcnt}
                 colors={parsedObject1?.volume_pcnt >= 0 ? COLORS.Binance_green : COLORS.Binance_red}
               />
               <ContentDetail
                 Detail={'10 DAYS AVG\nVOL %'}
-                Value={[stockDetail?.ten_days_avgVolume]}
+                Value={[addCommaToCurrency(stockDetail?.ten_days_avgVolume)]}
                 check={true}
                 percent={stockDetail?.ten_days_avg_pChange}
                 colors={
@@ -849,18 +850,18 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
                 Detail={'CURRENT CANDLESTICK\nPATTERN'}
                 Value={[stockDetail?.pattern]}
               />
-              <ContentDetail Detail={'OPEN'} Value={[stockDetail?.open]} />
-              <ContentDetail Detail={'HIGH'} Value={[stockDetail?.high]} />
-              <ContentDetail Detail={'LOW'} Value={[stockDetail?.low]} />
-              <ContentDetail Detail={'PREV CLOSE'} Value={[stockDetail?.previous_close]} />
+              <ContentDetail Detail={'OPEN'} Value={[addCommaToCurrency(stockDetail?.open) ]} />
+              <ContentDetail Detail={'HIGH'} Value={[addCommaToCurrency(stockDetail?.high)  ]} />
+              <ContentDetail Detail={'LOW'} Value={[ addCommaToCurrency(stockDetail?.low) ]} />
+              <ContentDetail Detail={'PREV CLOSE'} Value={[addCommaToCurrency(stockDetail?.previous_close) ]} />
               <ContentDetail
                 Detail={`52 Weeks High\nmade ${parsedObject3?.year_high_day_ago} days ago.`}
-                Value={[parsedObject3?.year_high || CONSTANT_TEXT.BLANK_FIELD]}
+                Value={[addCommaToCurrency(parsedObject3?.year_high)  || CONSTANT_TEXT.BLANK_FIELD]}
                 check="high"
               />
               <ContentDetail
                 Detail={`52 Weeks Low\nmade ${parsedObject?.year_low_day_ago} days ago.`}
-                Value={[parsedObject?.year_low || '---']}
+                Value={[addCommaToCurrency(parsedObject?.year_low)  || '---']}
                 check="low"
               />
             </View>

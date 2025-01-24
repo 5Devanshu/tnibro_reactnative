@@ -6,6 +6,7 @@ import IMAGES from '../../Constants/enums/ImagesEnum';
 import {navigation} from '../../Navigation/NavigationService';
 import {Table} from 'react-native-table-component';
 import {stockTable, stockTableRedALert, tableHeaders} from './sortUtils';
+import { addCommaToCurrency } from '../../utils/digitCommaSeparator';
 
 const OpenTradeTable = ({
   symbolList = [],
@@ -21,7 +22,15 @@ const OpenTradeTable = ({
   const getCellContent = (rowIndex: number, rowData: any, item: string) => {
     if (rowIndex === 0) {
       return (
-        <>
+        <Text allowFontScaling={false} style={styles.profitLossText}>
+        {rowData?.profit_loss_as_per_high_price || rowData?.profit_loss_as_per_low_price}%
+      </Text>
+        
+      );
+    } 
+    else if (rowIndex === 1) {
+      return (
+       <>
           <Text
             allowFontScaling={false}
             style={[
@@ -31,37 +40,34 @@ const OpenTradeTable = ({
                   rowData?.recommendation === 'Buy' ? COLORS.Binance_green : COLORS.Binance_red,
               },
             ]}>
-            {rowData[item]}
+            {addCommaToCurrency(rowData?.recommendation_price)}
           </Text>
           <Text allowFontScaling={false} style={styles.recommendationDate}>
             {rowData?.recommendation_date}
           </Text>
         </>
       );
-    } else if (rowIndex === 1) {
+    } 
+    else if (rowIndex === 2) {
       return (
         <>
           <Text allowFontScaling={false} style={styles.recommendationDate}>
-            {rowData?.max_high_price || rowData?.min_low_price}
+            {addCommaToCurrency(rowData?.max_high_price)  || addCommaToCurrency(rowData?.min_low_price) }
           </Text>
           <Text allowFontScaling={false} style={styles.recommendationDate}>
             {rowData?.max_high_price_date || rowData?.min_low_price_date}
           </Text>
         </>
       );
-    } else if (rowIndex === 2) {
-      return (
-        <Text allowFontScaling={false} style={styles.profitLossText}>
-          {rowData?.profit_loss_as_per_high_price || rowData?.profit_loss_as_per_low_price}%
-        </Text>
-      );
-    } else if (rowIndex === 3) {
+    } 
+    else if (rowIndex === 3) {
       return (
         <Text allowFontScaling={false} style={styles.recommendationDate}>
           {rowData[item]} days ago
         </Text>
       );
-    } else {
+    } 
+    else {
       return (
         <Text allowFontScaling={false} style={styles.recommendationDate}>
           {rowData[item]}

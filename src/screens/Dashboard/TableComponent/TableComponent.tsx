@@ -35,6 +35,7 @@ import {normalizeFont, scaleHeight, scaleWidth} from '../../../Constants/enums/D
 import {showSubscriptionAlert} from '../../../utils/showSubscriptionAlert'; // Adjust the path based on your project structure
 import {styleBase} from '../../../Constants/enums';
 import FONTS from '../../../Constants/enums/Fonts';
+import {addCommaToCurrency} from '../../../utils/digitCommaSeparator';
 
 interface TableComponentProps {
   isdashboardScreenerSuccess: any;
@@ -815,7 +816,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                       fontWeight: 'bold',
                     },
                   ]}>
-                  {rowData[item]?.buyprice || '---'}
+                  {addCommaToCurrency(rowData[item]?.buyprice) || '---'}
                 </Text>
               </View>
               {selectData?.timeframe === 'latest' && (
@@ -824,7 +825,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                     Stop Loss
                   </Text>
                   <Text allowFontScaling={false} style={[styles.text]}>
-                    {rowData[item]?.stoploss}
+                    {addCommaToCurrency(rowData[item]?.stoploss)}
                   </Text>
                 </View>
               )}
@@ -842,7 +843,8 @@ const TableComponent: React.FC<TableComponentProps> = ({
                 </Text>
                 <Text style={[styles.text]} allowFontScaling={false}>
                   {' '}
-                  {rowData[item]?.high || rowData[item]?.low}
+                  {addCommaToCurrency(rowData[item]?.high) ||
+                    addCommaToCurrency(rowData[item]?.low)}
                 </Text>
               </View>
               <View style={styles.recView}>
@@ -1361,66 +1363,49 @@ const TableComponent: React.FC<TableComponentProps> = ({
 
                             <View style={styles.IconContainer}>
                               <TouchableOpacity
-                                activeOpacity={1}
-                                onPress={() => handleAlertSubscribe(symbol, symbol_id)}
-                                style={{
-                                  backgroundColor: '#F1F5F9',
-                                  borderRadius: scaleWidth(5),
-                                  marginBottom: scaleHeight(5),
-                                  paddingHorizontal: scaleWidth(10),
-                                  paddingVertical: scaleHeight(4),
-                                }}>
-                                <View style={styleBase.inrowspaceBetween}>
-                                  {is_user_alert ? (
-                                    <Image
-                                      alt=""
-                                      resizeMode="contain"
-                                      style={[styles.alertIcon]}
-                                      source={IMAGES.Bell_Ring}
-                                    />
-                                  ) : (
-                                    <Image
-                                      alt=""
-                                      resizeMode="contain"
-                                      style={[styles.alertIcon]}
-                                      source={IMAGES.Bell}
-                                    />
-                                  )}
-                                  <Text
-                                    style={{
-                                      fontSize: normalizeFont(11),
-                                      color: '#37383A',
-                                      fontFamily: FONTS.RobotoBold,
-                                      marginLeft: scaleWidth(6),
-                                    }}>
-                                    ADD ALERT
-                                  </Text>
-                                </View>
+                                style={{flexDirection: 'row', paddingRight: 10}}
+                                onPress={() => handleAlertSubscribe(symbol, symbol_id)}>
+                                {is_user_alert ? (
+                                  <Image
+                                    alt=""
+                                    resizeMode="contain"
+                                    style={[styles.alertIcon]}
+                                    source={IMAGES.Bell_Ring}
+                                  />
+                                ) : (
+                                  <Image
+                                    alt=""
+                                    resizeMode="contain"
+                                    style={[styles.alertIcon]}
+                                    source={IMAGES.Bell}
+                                  />
+                                )}
+                                <Text
+                                  style={{
+                                    fontSize: normalizeFont(11),
+                                    color: '#37383A',
+                                    fontFamily: FONTS.RobotoBold,
+                                    marginTop: 7,
+                                    marginLeft: scaleWidth(9),
+                                    alignItems: 'center',
+                                  }}>
+                                  ADD ALERT
+                                </Text>
                               </TouchableOpacity>
                               <TouchableOpacity
-                                activeOpacity={1}
                                 onPress={() => {
                                   handleWatchlistBox(symbol, symbol_id);
-                                }}
-                                style={{
-                                  backgroundColor: '#F1F5F9',
-                                  borderRadius: scaleWidth(5),
-                                  marginBottom: scaleHeight(5),
-                                  paddingHorizontal: scaleWidth(8),
-                                  paddingVertical: scaleHeight(4),
                                 }}>
                                 <View style={styleBase.inrowspaceBetween}>
                                   {is_watchlist ? (
                                     <Image //watchlist icon
                                       alt=""
-                                      resizeMode="contain"
                                       style={[styles.alertIcon]}
                                       source={IMAGES.Save_Icon}
                                     />
                                   ) : (
                                     <Image //watchlist icon
                                       alt=""
-                                      resizeMode="contain"
                                       style={[styles.alertIcon]}
                                       source={IMAGES.unsaveicon}
                                     />

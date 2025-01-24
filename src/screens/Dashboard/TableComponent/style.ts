@@ -172,8 +172,9 @@ const styles = StyleSheet.create({
     color: 'white',
   },
   alertIcon: {
-    width: scaleWidth(30),
-    height: scaleHeight(30),
+    width: scaleWidth(25),
+    height: scaleHeight(25),
+    resizeMode:'contain'
     // marginLeft:5
   },
   ArrowIcon: {

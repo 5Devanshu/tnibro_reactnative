@@ -136,7 +136,7 @@ const AllTrendingStockList: React.FC<MyComponentProps> = ({route}) => {
     <MainContainer bgColor={COLORS.PrimaryBackGround}>
       <View style={styles.Container}>
         {/* <LocationBar showBackIcon /> */}
-        <TitleWithBackBtnHeader centerTitle="Top Trending Stocks" onPressBackArrow={onPressBack} />
+        <TitleWithBackBtnHeader centerTitle="Top Trending" onPressBackArrow={onPressBack} />
       </View>
       {isLoad ? (
         <Loader />

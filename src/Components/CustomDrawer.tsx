@@ -33,6 +33,7 @@ const CustomDrawerContent = ({ state, navigation }) => {
   const { isPremiumUser } = paymentData;
   const HomeScreeneData = useSelector((state) => state.HomeScreenSlice);
   const { isAdvertisementBannerSuccess } = HomeScreeneData;
+  const market_status = useSelector((state: any) => state.HomeScreenSlice?.market_status);
 
   useEffect(() => {
     const banner = isAdvertisementBannerSuccess?.response?.data?.find(
@@ -148,9 +149,27 @@ const CustomDrawerContent = ({ state, navigation }) => {
         </TouchableOpacity>
         <Text style={styles.greetingText}>{greeting} !</Text>
         <Text style={styles.usernameText}>{getProfileSuccess?.username ?? 'user_00'}</Text>
-        <Text style={styles.marketStatus}>Market Status</Text>
-      </View>
+        <View style={{ flexDirection: 'row', alignItems: 'center',marginTop:6}}>
+          <Text style={styles.marketStatus}>Market Status</Text>
+          <Text
+            style={{
+              marginLeft:8,
+              marginTop:6,
+              fontSize: 14,
+              fontFamily: 'Open Sans',
+              fontWeight: '600',
+              color: '#fff',
+              backgroundColor: market_status === 'CLOSED' ? 'red' : 'green', // Dynamic background color
+              borderRadius: 10, // Rounded corners
+              paddingHorizontal: 8, // Add horizontal padding
+              paddingVertical: 4, // Add vertical padding
+            }}
+          >
+            {market_status}
+          </Text>
+        </View>
 
+      </View>
       {/* Drawer Items */}
       <ScrollView>
         {state?.routes.map((item: any, index: number) => {
@@ -167,7 +186,7 @@ const CustomDrawerContent = ({ state, navigation }) => {
                 />
                 <Text
                   allowFontScaling={false}
-                  style={[styles.selectBtnTxt, {color: index === state.index ? 'green' : '#000'}]}>
+                  style={styles.selectBtnTxt}>
                   {item?.name}
                 </Text>
               </View>
@@ -175,13 +194,13 @@ const CustomDrawerContent = ({ state, navigation }) => {
           );
         })}
         <TouchableOpacity onPress={() => handleLogout()}>
-          <View style={[styles.optionContainer, {marginBottom: 22}]}>
+          <View style={[styles.optionContainer, { marginBottom: 22 }]}>
             <Image
               resizeMode={'contain'}
               source={IMAGES.DRAWER_TAB_ICON.LOGOUT_ICON}
               style={[styles.tabItem]}
             />
-            <Text allowFontScaling={false} style={[styles.selectBtnTxt, , {color: '#000'}]}>
+            <Text allowFontScaling={false} style={[styles.selectBtnTxt, , { color: '#000' }]}>
               {CONSTANT_TEXT.LOGOUT}
             </Text>
           </View>
@@ -196,11 +215,11 @@ const CustomDrawerContent = ({ state, navigation }) => {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#fff' },
-  greetingContainer: { marginTop: scaleHeight(38), marginLeft: scaleWidth(22) },
+  greetingContainer: { marginTop: scaleHeight(38), marginLeft: scaleWidth(22), marginBottom: 12 },
   greetingIcon: { height: scaleHeight(100), width: scaleWidth(100), resizeMode: 'contain' },
   greetingText: { fontSize: normalizeFont(24), fontWeight: 'bold', color: COLORS.PrimaryBlack, marginTop: scaleHeight(15) },
   usernameText: { fontSize: normalizeFont(24), fontWeight: 'bold', color: COLORS.PrimaryBlack, maxWidth: 250 },
-  marketStatus: { fontSize: normalizeFont(14), color: COLORS.BorderColor, marginTop: 10 },
+  marketStatus: { fontSize: normalizeFont(14), color: COLORS.BorderColor, marginTop: 10 ,fontWeight:'400'},
   drawerItemContainer: { flexDirection: 'row', alignItems: 'center', paddingVertical: scaleHeight(8), marginLeft: scaleWidth(20), backgroundColor: '#F4F5F7', borderRadius: scaleWidth(15), marginTop: scaleHeight(15), paddingHorizontal: scaleWidth(12) },
   drawerIcon: { height: scaleHeight(44), width: scaleWidth(44) },
   drawerLabel: { marginLeft: scaleWidth(12), fontSize: normalizeFont(14), fontWeight: '400', color: COLORS.PrimaryBlack },

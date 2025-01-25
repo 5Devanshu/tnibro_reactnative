@@ -105,13 +105,16 @@ const IMAGES = {
   DRAWER_TAB_ICON: {
     HELP_ICON: require('../../assets/images/Tabs/HelpIcon.png'),
     LOGOUT_ICON: require('../../assets/images/Tabs/LogOut.png'),
-    PROFILE_ICON: require('../../assets/images/Tabs/Profile.png'),
     ABOUT_US_ICON: require('../../assets/images/Tabs/AboutUsIcon.png'),
     SETTING_ICON: require('../../assets/images/Tabs/SettingIcon.png'),
     ALL_ORDERS_ICON: require('../../assets/images/Tabs/AllOrdersIcon.png'),
     MY_PROFILE_ICON: require('../../assets/images/Tabs/MyProfileIcon.png'),
     REFUND_ICON: require('../../assets/images/Tabs/refund.png'),
     SUPPORT_ICON: require('../../assets/images/Tabs/Suppport.png'),
+    morningIcon: require('../../assets/images/Tabs/goodmorning.png'),
+    afternoonIcon: require('../../assets/images/Tabs/goodafternoon.png'),
+    eveningIcon: require('../../assets/images/Tabs/goodevening.png'),
+    nightIcon: require('../../assets/images/Tabs/goodnight.png'),
   },
   HOME_SCREEN_ICON: {
     SCREENER_ICON: require('../../assets/images/HomeScreenIcon/ScreenerIcon.png'),

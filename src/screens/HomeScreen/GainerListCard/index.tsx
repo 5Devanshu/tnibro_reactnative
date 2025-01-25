@@ -4,6 +4,7 @@ import {COLORS, CONSTANT_TEXT, ROUTE_NAME, scaleWidth, styleBase} from '../../..
 import IMAGES from '../../../Constants/enums/ImagesEnum';
 import styles from './styles';
 import {navigation} from '../../..//Navigation/NavigationService';
+import { addCommaToCurrency } from '../../../utils/digitCommaSeparator';
 
 interface IndexData {
   item: any;
@@ -52,7 +53,7 @@ const GainerListCard: React.FC<MyComponentProps> = props => {
           </View>
           <View style={styles.inrow2}>
             <Text style={styles.txtPrice} allowFontScaling={false}>
-              ₹{item?.close}
+              ₹{addCommaToCurrency(item?.close)}
             </Text>
             <Text
               style={[

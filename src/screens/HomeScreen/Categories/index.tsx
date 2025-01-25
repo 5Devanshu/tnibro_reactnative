@@ -124,7 +124,7 @@ const Categories: React.FC = () => {
   //   }
   // };
   return (
-    <View style={[styles.container,{backgroundColor:'#F4F5F7',borderRadius:10}]}>
+    <View style={[styles.container, {backgroundColor: '#F4F5F7', borderRadius: 10}]}>
       {/* <Text style={styles.headerText} allowFontScaling={false}>
         Categories
       </Text> */}
@@ -202,8 +202,8 @@ const Categories: React.FC = () => {
         }}
         onPress={toggleExpand}>
         <Image
-          source={IMAGES.HOME_SCREEN_ICON.EXPAND_AROW}
-          style={{height: scaleHeight(32), width: scaleWidth(30),resizeMode:'contain'}}
+          source={expanded ? IMAGES.ArrowUP : IMAGES.HOME_SCREEN_ICON.EXPAND_AROW}
+          style={{height: scaleHeight(32), width: scaleWidth(30), resizeMode: 'contain'}}
         />
       </TouchableOpacity>
     </View>

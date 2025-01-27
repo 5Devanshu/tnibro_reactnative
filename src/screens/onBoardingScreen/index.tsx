@@ -1,12 +1,12 @@
 import React from 'react';
-import {View, Text, StyleSheet, StatusBar, Image, TouchableOpacity} from 'react-native';
+import { View, Text, StyleSheet, StatusBar, Image, TouchableOpacity } from 'react-native';
 import AppIntroSlider from 'react-native-app-intro-slider';
 import IMAGES from '../../Constants/enums/ImagesEnum';
-import {scaleHeight, scaleWidth, normalizeFont} from '../../Constants/enums/Dimensions';
-import {COLORS} from '../../Constants/enums/colorsEnum';
+import { scaleHeight, scaleWidth, normalizeFont } from '../../Constants/enums/Dimensions';
+import { COLORS } from '../../Constants/enums/colorsEnum';
 import FONTS from '../../Constants/enums/Fonts';
 import MainContainer from '../../Components/MainContainer';
-import {styleBase} from '../../Constants/enums';
+import { styleBase } from '../../Constants/enums';
 import OnboardingImage1 from '../../assets/svg/LoginImages/OnboardingImage1';
 import OnboardingImage2 from '../../assets/svg/LoginImages/OnboardingImage2';
 import OnboardingImage3 from '../../assets/svg/LoginImages/OnboardingImage3';
@@ -34,8 +34,8 @@ const data = [
     image: <OnboardingImage3 />,
   },
 ];
-const OnBoardingScreen = ({navigation}) => {
-  const renderItem = ({item, index}) => {
+const OnBoardingScreen = ({ navigation }) => {
+  const renderItem = ({ item, index }) => {
     return (
       <View style={styles.itemContainer}>
         <View style={styles.indexContainer}>
@@ -70,7 +70,8 @@ const OnBoardingScreen = ({navigation}) => {
     return (
       <TouchableOpacity
         style={styles.donContinerr}
-        onPress={() => navigation.navigate('SelectCountry')}>
+        onPress={() => navigation.navigate('Login')}>
+        {/* SelectCountry */}
         <Text allowFontScaling={false} style={styles.doneButtonText}>
           Get Started
         </Text>
@@ -91,7 +92,7 @@ const OnBoardingScreen = ({navigation}) => {
   return (
     <MainContainer bgColor={COLORS.PrimaryBackGround}>
       {/* <StatusBar backgroundColor={'transparent'} translucent /> */}
-      <View style={{backgroundColor: COLORS.PrimaryBackGround, flex: 1}}>
+      <View style={{ backgroundColor: COLORS.PrimaryBackGround, flex: 1 }}>
         <AppIntroSlider
           keyExtractor={keyExtractor}
           renderItem={renderItem}

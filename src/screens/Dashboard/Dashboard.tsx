@@ -8,8 +8,7 @@ import {
   StatusBar,
   Platform,
   Linking,
-  TouchableOpacity,
-  StyleSheet,
+  SafeAreaView,
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {useSelector, useDispatch} from 'react-redux';
@@ -26,7 +25,7 @@ import {
 import {getWatchlist} from '../../apis/Onboarding/watchlistSlice';
 import {getTicker} from '../../apis/Onboarding/TickerSlice';
 import {setClearFilter} from '../../apis/Onboarding/selectedFiltersSlice';
-import {normalizeFont, scaleHeight, scaleWidth} from '../../Constants/enums/Dimensions';
+import {scaleHeight, scaleWidth} from '../../Constants/enums/Dimensions';
 import {CONSTANT_TEXT} from '../../Constants/enums/constantText';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import {COLORS, ROUTE_NAME, StoreConstants} from '../../Constants/enums';
@@ -45,10 +44,8 @@ import {StoreDataLocally, getDataFomLocalStore} from '../../Helper/DataStorage';
 import MainContainer from '../../Components/MainContainer';
 import {active_topup, getSubscriptionPlan} from '../../apis/Onboarding/PaymentApi/CreateSubscSlice';
 import HeaderBar from '../../Components/BackButton/HeaderBar';
+import {advertisement_Banner} from '../../apis/Onboarding/HomeScreenApi/HomeScreenSlice';
 import SwitchToggle from 'react-native-switch-toggle';
-import FilterModal from './FilterModal';
-import FONTS from '../../Constants/enums/Fonts';
-import AdvertismentComponent from '../HomeScreen/AdvertismentComponent';
 
 interface SelectedDataProps {
   segment?: string;
@@ -74,8 +71,9 @@ const Dashboard: React.FC<any> = (props: any) => {
   const {isSubscribed, isPremiumUser} = paymentData;
   const HomeScreeneData = useSelector((state: any) => state.HomeScreenSlice);
   const {isAdvertisementBannerSuccess} = HomeScreeneData;
+  const currentScreen = 'Dashboard'; // Get the current screen name
 
-  const BannerScreenName = 'Dashboard';
+  const [bannerUrl, setBannerUrl] = useState(null);
 
   const isFocused = useIsFocused();
   // const navigation = useNavigation();
@@ -87,7 +85,6 @@ const Dashboard: React.FC<any> = (props: any) => {
     timeframe: 'latest',
     sector: 'all',
   });
-
   const [deviceDetail, setDeviceDetail] = useState({
     getUniqueId: '',
     getDeviceName: '',
@@ -98,8 +95,6 @@ const Dashboard: React.FC<any> = (props: any) => {
   });
   const [isAutoRefreshEnabled, setAutoRefreshEnabled] = useState(true); ///use for autorefreshing
   const [modalVisible, setModalVisible] = React.useState(false);
-  const [filterModalVisible, setFilterModalVisible] = useState(false);
-  const [topBannerUrl, setTopBannerUrl] = useState(null);
 
   const {istickerSuccess} = tickData;
   const {isFcmUploadError} = authenticationData;
@@ -115,26 +110,19 @@ const Dashboard: React.FC<any> = (props: any) => {
   } = dashboardTabData;
   const {isWatchlistSuccess, isWatchlistError} = watchListData;
   const TinymceData = useSelector((state: any) => state.TinymceSlice);
-  const {isTinymceSuccess} = TinymceData;
+  const {isTinymceSuccess, isTinymceFail, isLoading} = TinymceData;
 
   const [TableData, setTableData] = React.useState<any[]>([]);
   const [tinymcedata, setTinymceData] = React.useState([]);
   const [isclick, setIsClick] = React.useState(true);
-  const [filterListData, SetFilterListData] = React.useState();
 
   const getTinymceData = async () => {
     dispatch(getScreenerData());
-    dispatch(getTinymce({screen_name: 'Dashboard'}));
+    dispatch(getTinymce({screen_name: 'dashboard'}));
   };
   React.useEffect(() => {
     if (isFocused) getTinymceData();
   }, [isFocused]);
-
-  React.useEffect(() => {
-    if (isScreenerDataSuccess) {
-      SetFilterListData(isScreenerDataSuccess);
-    }
-  }, [isScreenerDataSuccess]);
 
   useEffect(() => {
     if (isTinymceSuccess) {
@@ -161,10 +149,10 @@ const Dashboard: React.FC<any> = (props: any) => {
   useEffect(() => {
     // Filter the banner based on the current screen name
     const banner = isAdvertisementBannerSuccess?.response?.data.find(
-      b => b.screen_name === BannerScreenName,
+      b => b.screen_name === currentScreen,
     );
     if (banner) {
-      setTopBannerUrl(banner);
+      setBannerUrl(banner.screen_url);
     }
   }, [isAdvertisementBannerSuccess]);
 
@@ -172,6 +160,11 @@ const Dashboard: React.FC<any> = (props: any) => {
     setModalVisible(false);
     setIsClick(false);
   };
+
+  const Taabs: Tab[] = [
+    // {}
+    // {text: 'Options', onPress: handleButton3Press}, //
+  ];
 
   const getDeviceInfo = async () => {
     const UniqueId = await DeviceInfo.getUniqueId();
@@ -416,7 +409,20 @@ const Dashboard: React.FC<any> = (props: any) => {
     };
     fcmTokenSS();
   }, [userid, oneSignal_userId, deviceDetail]);
-
+  // React.useEffect(() => {
+  //   if (isDashboardTabDataSuccess?.status === 'success') {
+  //     const temp =
+  //       isDashboardTabDataSuccess?.response.length > 0 ? isDashboardTabDataSuccess?.response : [];
+  //     const temp22 =
+  //       isDashboardTabDataSuccess?.response &&
+  //       temp?.slice().sort((a, b) => {
+  //         const num1 = parseFloat(a.previous_recommendation?.pct);
+  //         const num2 = parseFloat(b.previous_recommendation?.pct);
+  //         return num2 - num1;
+  //       });
+  //     setTableData(temp22);
+  //   }
+  // }, [isDashboardTabDataSuccess?.response]);
   React.useEffect(() => {
     if (isDashboardTabDataSuccess?.status === 'success') {
       setTableData(isDashboardTabDataSuccess?.response);
@@ -424,9 +430,6 @@ const Dashboard: React.FC<any> = (props: any) => {
   }, [isDashboardTabDataSuccess?.response]);
 
   const handleSelectedItem = (type: keyof SelectedDataProps, value: string) => {
-    console.log('type', type);
-    console.log('value', value);
-
     dispatch(resetDashboardTabData());
     setSelectData(currentState => {
       return {...currentState, [type]: value};
@@ -507,8 +510,7 @@ const Dashboard: React.FC<any> = (props: any) => {
       };
       dispatch(getDashboardTabData(payload));
     });
-    // }, [selectData]);
-  }, []);
+  }, [selectData]);
   useEffect(() => {
     AsyncStorage.getItem('userId').then(userid => {
       let payload = {
@@ -517,44 +519,16 @@ const Dashboard: React.FC<any> = (props: any) => {
       dispatch(getTicker(payload));
     });
   }, []);
-  const handleCloseFilter = () => {
-    setFilterModalVisible(false);
-  };
-  const handleSaveFilter = async () => {
-    dispatch(resetDashboardTabData());
-    AsyncStorage.getItem('userId').then(userid => {
-      let payload = {
-        userid: userid,
-        segment: selectData?.segment,
-        recommend_type: selectData?.recommend_type,
-        timeframe: selectData?.timeframe,
-        sector: selectData.sector,
-      };
-      dispatch(getDashboardTabData(payload));
-    });
-    setrefreshTime({refreshtime: selectData?.refresh});
-    storeClickData();
-    setFilterModalVisible(false);
-  };
 
-  //////new changes
-
-  const toggleSelection = (category, item) => {
-    console.log('category', category);
-    console.log('item', item);
-    setSelectData(currentState => {
-      return {...currentState, [category]: item.value};
-    });
-  };
   return (
-    <MainContainer bgColor="#FFF">
+    <SafeAreaView style={{flex:1,backgroundColor:'#FFF'}} >
       <HeaderBar />
-      <View style={{flex: 1}}>
-        {/* Segments and Sector/Category */}
-        {/* <View
+      <View style={{backgroundColor: '#FFF', marginTop: 30, flex: 1}}>
+        <View
           style={{
             flexDirection: 'row',
             justifyContent: 'space-between',
+            backgroundColor: '#FFF',
             paddingHorizontal: scaleWidth(30),
           }}>
           <DropdownComnComponent
@@ -577,12 +551,12 @@ const Dashboard: React.FC<any> = (props: any) => {
               handleSelectedItem('sector', sector?.value);
             }}
           />
-        </View> */}
-        {/* Screener and Day */}
-        {/* <View
+        </View>
+        <View
           style={{
             flexDirection: 'row',
             justifyContent: 'space-between',
+            backgroundColor: '#FFF',
             paddingHorizontal: scaleWidth(30),
             marginTop: 22,
           }}>
@@ -606,17 +580,17 @@ const Dashboard: React.FC<any> = (props: any) => {
               handleSelectedItem('timeframe', timeframe?.value);
             }}
           />
-        </View> */}
-        {/* Screen Refresh toggle */}
-        {topBannerUrl && <AdvertismentComponent bannerUrl={topBannerUrl} />}
-
+        </View>
         <View
           style={{
             flexDirection: 'row',
-            marginVertical: scaleHeight(10),
+            backgroundColor: '#FFF',
+            paddingHorizontal: scaleWidth(30),
+            marginTop: 22,
             alignItems: 'center',
+            justifyContent: 'space-between',
           }}>
-          {/* <DropdownComnComponent
+          <DropdownComnComponent
             title="Screen Refresh"
             height={550}
             disable={isAutoRefreshEnabled === true ? false : true}
@@ -626,8 +600,8 @@ const Dashboard: React.FC<any> = (props: any) => {
             onSelect={(Recommended: DropdownItem) => {
               handleRefresh('refreshtime', Recommended);
             }}
-          /> */}
-          <View style={{marginLeft: 15, marginRight: 10}}>
+          />
+          <View style={{marginLeft: 15}}>
             <SwitchToggle
               switchOn={isAutoRefreshEnabled}
               onPress={handleToggle}
@@ -635,23 +609,55 @@ const Dashboard: React.FC<any> = (props: any) => {
               circleColorOff="white"
               backgroundColorOn={COLORS.PrimaryGreen}
               backgroundColorOff="lightgray"
-              containerStyle={style.container}
-              circleStyle={style.circle}
+              containerStyle={{
+                width: scaleWidth(47),
+                height: scaleHeight(23),
+                borderRadius: scaleWidth(25),
+                padding: 5,
+              }}
+              circleStyle={{
+                width: scaleWidth(16),
+                height: scaleHeight(16),
+                borderRadius: scaleWidth(10),
+              }}
             />
           </View>
-          <TouchableOpacity
-            onPress={() => {
-              setFilterModalVisible(true);
-            }}
-            style={styles.filterContainer}>
-            <Image source={IMAGES.BOTTOM_TAB_ICON.FilterIcon} style={styles.filterIcon} />
-            <Text style={styles.txtFilter}>FILTER OPTION</Text>
-          </TouchableOpacity>
         </View>
-
+        {/* <View
+          style={{
+            flexDirection: 'row',
+            justifyContent: 'center',
+            backgroundColor: '#DFFFE8',
+            paddingHorizontal: scaleWidth(5),
+            marginTop: scaleHeight(10),
+          }}>
+          <HorizontalButtonGroup
+            Taabs={Taabs}
+            isAutoRefreshEnabled={isAutoRefreshEnabled}
+            handleToggle={handleToggle}
+            handleRefresh={handleRefresh}
+            isrefreshTime={isrefreshTime?.refreshtime}
+          />
+        </View> */}
+        {isPremiumUser
+          ? null
+          : bannerUrl && (
+              <Image
+                source={{uri: bannerUrl}}
+                style={{height: 95, width: '100%', marginTop: 8}}
+                resizeMode="cover"
+              />
+            )}
         {istickerSuccess[0] && <AnnouncementBanner istickerSuccess={istickerSuccess} />}
 
-        <View style={styles.tableBox}>
+        <View
+          style={[
+            styles.tableBox,
+            {
+              marginTop: scaleHeight(10),
+              paddingLeft: scaleWidth(10),
+            },
+          ]}>
           {isloader ? (
             <View style={styles.loaderContainer}>
               <ActivityIndicator size={CONSTANT_TEXT.LARGE} color={COLORS.LOADER_COLOR} />
@@ -685,36 +691,13 @@ const Dashboard: React.FC<any> = (props: any) => {
         </View>
       </View>
 
-      <UserGuideModal // popUP tynemce
+      <UserGuideModal
         visible={modalVisible}
         onClose={userGuidCloseModal}
         text_content={tinymcedata && tinymcedata[0]?.screen_content}
       />
-
-      <FilterModal //creat filterModalVisible
-        isVisible={filterModalVisible}
-        onClose={handleCloseFilter}
-        onSave={handleSaveFilter}
-        isScreenerDataSuccess={filterListData}
-        toggleSelection={toggleSelection}
-        selectedItems={selectData}
-      />
-    </MainContainer>
+    </SafeAreaView>
   );
 };
-
-const style = StyleSheet.create({
-  container: {
-    width: scaleWidth(47),
-    height: scaleHeight(23),
-    borderRadius: scaleWidth(25),
-    padding: 5,
-  },
-  circle: {
-    width: scaleWidth(16),
-    height: scaleHeight(16),
-    borderRadius: scaleWidth(10),
-  },
-});
 
 export default Dashboard;

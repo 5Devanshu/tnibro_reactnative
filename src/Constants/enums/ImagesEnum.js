@@ -111,6 +111,7 @@ const IMAGES = {
     MY_PROFILE_ICON: require('../../assets/images/Tabs/MyProfileIcon.png'),
     REFUND_ICON: require('../../assets/images/Tabs/refund.png'),
     SUPPORT_ICON: require('../../assets/images/Tabs/Suppport.png'),
+    ABOUT_US_ICON: require('../../assets/images/Tabs/AboutUs.png'),
     morningIcon: require('../../assets/images/Tabs/goodmorning.png'),
     afternoonIcon: require('../../assets/images/Tabs/goodafternoon.png'),
     eveningIcon: require('../../assets/images/Tabs/goodevening.png'),

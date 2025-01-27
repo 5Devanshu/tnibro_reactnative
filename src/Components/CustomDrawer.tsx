@@ -98,9 +98,11 @@ const CustomDrawerContent = ({ state, navigation }) => {
 
   const RenderIcons = (tabName: string, focused: boolean) => {
     switch (tabName) {
-      case 'Home':
+      case 'My Profile':
         return IMAGES.DRAWER_TAB_ICON.MY_PROFILE_ICON;
-      case 'How it work':
+      case 'About Us':
+        return IMAGES.DRAWER_TAB_ICON.ABOUT_US_ICON;
+      case 'How it works':
         return IMAGES.DRAWER_TAB_ICON.HELP_ICON;
       case 'Refund':
         return IMAGES.DRAWER_TAB_ICON.REFUND_ICON;
@@ -112,54 +114,102 @@ const CustomDrawerContent = ({ state, navigation }) => {
     }
   };
 
-  const Footer = () => (
-    <View style={styles.footerContainer}>
-      {!isPremiumUser && bannerUrl && (
-        <Image source={{ uri: bannerUrl }} style={styles.bannerImage} resizeMode="cover" />
-      )}
-      <SocialMediaContainer />
-      <View style={styles.divider} />
-      <View style={styles.versionContainer}>
-        <Text style={styles.versionText}>Version {DeviceInfo.getVersion()}</Text>
-        <TouchableOpacity
-          onPress={() =>
+  const Footer = ({ isPremiumUser, bannerUrl }) => {
+    const WHATSAPP_URL = "whatsapp://send?phone=1234567890"; // Replace with your number
+
+    const handleSupportEmail = () => {
+      Alert.alert(
+        'Contact Us',
+        'For any queries or support, please email us at support@stockyaari.com.',
+        [
+          { text: 'Email', onPress: () => Linking.openURL(`mailto:${CONSTANT_TEXT.CONTACT_SUPPORT_EMAIL}`) },
+          { text: 'OK' },
+        ]
+      );
+    };
+
+    const handleWhatsApp = () => {
+      Linking.canOpenURL(WHATSAPP_URL)
+        .then(supported => {
+          if (supported) {
+            Linking.openURL(WHATSAPP_URL);
+          } else {
             Alert.alert(
-              'Contact Us',
-              'For any queries or support, please email us on support@stockyaari.com.',
-              [
-                { text: 'Email', onPress: () => Linking.openURL(`mailto:${CONSTANT_TEXT.CONTACT_SUPPORT_EMAIL}`) },
-                { text: 'OK' },
-              ]
-            )
-          }>
-          <Text style={styles.supportText}>support@stockyaari.com</Text>
-        </TouchableOpacity>
+              'WhatsApp Not Found',
+              'Please install WhatsApp to contact support.',
+            );
+          }
+        })
+        .catch(err => {
+          console.error('An error occurred while trying to open WhatsApp:', err);
+        });
+    };
+
+    return (
+      <View style={styles.footerContainer}>
+        {/* Banner Section */}
+        {!isPremiumUser && bannerUrl && (
+          <Image
+            source={{ uri: bannerUrl }}
+            style={styles.bannerImage}
+            resizeMode="cover"
+          />
+        )}
+
+        {/* Social Media */}
+        <SocialMediaContainer />
+
+        {/* Divider */}
+        <View style={styles.divider} />
+
+        {/* Version and Contact */}
+        <View style={styles.versionContainer}>
+          <Text style={styles.versionText}>version {DeviceInfo.getVersion()}</Text>
+          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+            {/* Email Support */}
+            <TouchableOpacity onPress={handleSupportEmail}>
+              <Text style={styles.supportText}>support@stockyaari.com</Text>
+            </TouchableOpacity>
+
+            {/* WhatsApp Icon */}
+            <TouchableOpacity onPress={handleWhatsApp} style={{ marginLeft: scaleWidth(10) }}>
+              <Image
+                source={IMAGES.whatsapp}
+                resizeMode="contain"
+                style={{
+                  height: scaleHeight(23),
+                  width: scaleWidth(23),
+                }}
+              />
+            </TouchableOpacity>
+          </View>
+        </View>
       </View>
-    </View>
-  );
+    );
+  };
 
   const { greeting, icon } = getGreetingAndIcon();
 
   return (
     <View style={styles.container}>
-      {/* Greeting Section */}
+      {/* Greeting Section onPress={() => navigation.navigate('Profile')} */}
       <View style={styles.greetingContainer}>
-        <TouchableOpacity onPress={() => navigation.navigate('Profile')}>
+        <TouchableOpacity disabled >
           <Image source={icon} style={styles.greetingIcon} />
         </TouchableOpacity>
         <Text style={styles.greetingText}>{greeting} !</Text>
         <Text style={styles.usernameText}>{getProfileSuccess?.username ?? 'user_00'}</Text>
-        <View style={{ flexDirection: 'row', alignItems: 'center',marginTop:6}}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 6 }}>
           <Text style={styles.marketStatus}>Market Status</Text>
           <Text
             style={{
-              marginLeft:8,
-              marginTop:6,
+              marginLeft: 8,
+              marginTop: 6,
               fontSize: 14,
               fontFamily: 'Open Sans',
               fontWeight: '600',
               color: '#fff',
-              backgroundColor: market_status === 'CLOSED' ? 'red' : 'green', // Dynamic background color
+              backgroundColor: market_status === 'OPEN' ? 'green' : 'red', // Dynamic background color
               borderRadius: 10, // Rounded corners
               paddingHorizontal: 8, // Add horizontal padding
               paddingVertical: 4, // Add vertical padding
@@ -173,6 +223,11 @@ const CustomDrawerContent = ({ state, navigation }) => {
       {/* Drawer Items */}
       <ScrollView>
         {state?.routes.map((item: any, index: number) => {
+          if (index === 0) {
+            // Skip rendering the first item
+            return null;
+          }
+
           const isFocused = state.index === index;
           return (
             <TouchableOpacity
@@ -200,7 +255,7 @@ const CustomDrawerContent = ({ state, navigation }) => {
               source={IMAGES.DRAWER_TAB_ICON.LOGOUT_ICON}
               style={[styles.tabItem]}
             />
-            <Text allowFontScaling={false} style={[styles.selectBtnTxt, , { color: '#000' }]}>
+            <Text allowFontScaling={false} style={[styles.selectBtnTxt, { color: '#000' }]}>
               {CONSTANT_TEXT.LOGOUT}
             </Text>
           </View>
@@ -219,7 +274,7 @@ const styles = StyleSheet.create({
   greetingIcon: { height: scaleHeight(100), width: scaleWidth(100), resizeMode: 'contain' },
   greetingText: { fontSize: normalizeFont(24), fontWeight: 'bold', color: COLORS.PrimaryBlack, marginTop: scaleHeight(15) },
   usernameText: { fontSize: normalizeFont(24), fontWeight: 'bold', color: COLORS.PrimaryBlack, maxWidth: 250 },
-  marketStatus: { fontSize: normalizeFont(14), color: COLORS.BorderColor, marginTop: 10 ,fontWeight:'400'},
+  marketStatus: { fontSize: normalizeFont(14), color: COLORS.BorderColor, marginTop: 10, fontWeight: '400' },
   drawerItemContainer: { flexDirection: 'row', alignItems: 'center', paddingVertical: scaleHeight(8), marginLeft: scaleWidth(20), backgroundColor: '#F4F5F7', borderRadius: scaleWidth(15), marginTop: scaleHeight(15), paddingHorizontal: scaleWidth(12) },
   drawerIcon: { height: scaleHeight(44), width: scaleWidth(44) },
   drawerLabel: { marginLeft: scaleWidth(12), fontSize: normalizeFont(14), fontWeight: '400', color: COLORS.PrimaryBlack },

@@ -77,6 +77,7 @@ export enum CONSTANT_TEXT {
   CONTACT_SUPPORT_EMAIL = 'support@stockyaari.com',
   SEARCH_WATCHLIST_STOCKS = `Search Watchlist stocks...`,
   YOUR_PLAN_DETAIL = 'Your Plan Details',
+  ABOUT_US = 'About Us',
 }
 export const ERROR_MESSAGES = {
   NO_INTERNET: 'No internet',

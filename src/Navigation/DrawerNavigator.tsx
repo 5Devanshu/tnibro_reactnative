@@ -1,23 +1,21 @@
 import * as React from 'react';
-import {Image, Platform, SafeAreaView, Text, View} from 'react-native';
-import {DrawerItemList, createDrawerNavigator} from '@react-navigation/drawer';
+import { Image } from 'react-native';
+import { createDrawerNavigator } from '@react-navigation/drawer';
 import IMAGES from '../Constants/enums/ImagesEnum';
 import {
   COLORS,
-  DRAWER_ROUTE_NAME,
   normalizeFont,
   scaleHeight,
   scaleWidth,
 } from '../Constants/enums';
-import StockView from '../screens/Dashboard/Dashboard';
-import Settings from '../screens/Settings/Settings';
-import Profile from '../screens/Profile/Profile';
 import CustomDrawerContent from '../Components/CustomDrawer';
 import HelpScreen from '../screens/HelpScreen';
 import BottomTabNavigator from './BottomTabNavigator';
 import RefundScreen from '../screens/RefundScreen';
 import SupportScreen from '../screens/SupportScreen';
-import {useSelector} from 'react-redux';
+import { useSelector } from 'react-redux';
+import AboutUsScreen from '../screens/AboutUs';
+import Profile from '../screens/Profile/Profile';
 
 const Drawer = createDrawerNavigator();
 
@@ -27,17 +25,13 @@ const DrawerNavigation = () => {
 
   return (
     <Drawer.Navigator
-      initialRouteName="BottomTabNavigator"
+      initialRouteName="Home"
       drawerContent={props => <CustomDrawerContent {...props} />}
       screenOptions={{
         headerShown: false,
         drawerStyle: {
           backgroundColor: COLORS.PrimaryBackGround,
           width: scaleWidth(280),
-        },
-        headerTintColor: COLORS.Black,
-        headerTitleStyle: {
-          fontWeight: 'bold',
         },
         drawerActiveTintColor: 'blue',
         drawerLabelStyle: {
@@ -49,26 +43,58 @@ const DrawerNavigation = () => {
         name="Home"
         component={BottomTabNavigator}
         options={{
-          drawerLabel: 'Home',
+          drawerLabel: () => null, // Hides the label in the drawer
           title: 'Home',
+          headerShadowVisible: false,
+          drawerIcon: () => null, // Hides the icon in the drawer
+          drawerStyle: {
+            backgroundColor: '#fff', // Set the background for this specific drawer screen
+          },
+        }}
+        
+      />
+      <Drawer.Screen
+        name="My Profile"
+        component={Profile}
+        options={{
+          drawerLabel: 'My Profile',
+          title: 'My Profile',
           headerShadowVisible: false,
           drawerIcon: () => (
             <Image
               source={IMAGES.DRAWER_TAB_ICON.MY_PROFILE_ICON}
-              style={{height: scaleHeight(30), width: scaleWidth(30)}}
+              style={{ height: scaleHeight(30), width: scaleWidth(30) }}
             />
           ),
         }}
       />
       <Drawer.Screen
-        name="How it work"
-        component={HelpScreen}
+        name="About Us"
+        component={AboutUsScreen}
         options={{
-          drawerLabel: 'How it work',
-          title: 'How it work',
+          drawerLabel: 'About Us',
+          title: 'About Us',
           headerShadowVisible: false,
           drawerIcon: () => (
-            <Image source={IMAGES.DRAWER_TAB_ICON.HELP_ICON} style={{height: 30, width: 30}} />
+            <Image
+              source={IMAGES.DRAWER_TAB_ICON.ABOUT_US_ICON}
+              style={{ height: scaleHeight(30), width: scaleWidth(30) }}
+            />
+          ),
+        }}
+      />
+      <Drawer.Screen
+        name="How it works"
+        component={HelpScreen}
+        options={{
+          drawerLabel: 'How it works',
+          title: 'How it works',
+          headerShadowVisible: false,
+          drawerIcon: () => (
+            <Image
+              source={IMAGES.DRAWER_TAB_ICON.HELP_ICON}
+              style={{ height: 30, width: 30 }}
+            />
           ),
         }}
       />
@@ -81,7 +107,10 @@ const DrawerNavigation = () => {
             title: 'Refund',
             headerShadowVisible: false,
             drawerIcon: () => (
-              <Image source={IMAGES.DRAWER_TAB_ICON.HELP_ICON} style={{height: 30, width: 30}} />
+              <Image
+                source={IMAGES.DRAWER_TAB_ICON.REFUND_ICON}
+                style={{ height: 30, width: 30 }}
+              />
             ),
           }}
         />
@@ -96,15 +125,16 @@ const DrawerNavigation = () => {
             title: 'Support',
             headerShadowVisible: false,
             drawerIcon: () => (
-              <Image source={IMAGES.DRAWER_TAB_ICON.HELP_ICON} style={{height: 30, width: 30}} />
+              <Image
+                source={IMAGES.DRAWER_TAB_ICON.SUPPORT_ICON}
+                style={{ height: 30, width: 30 }}
+              />
             ),
           }}
         />
       )}
-      {/* <Drawer.Screen name="Stocks" component={StockView} />
-      <Drawer.Screen name="Settings" component={Settings} />
-      <Drawer.Screen name="Profile" component={Profile} />*/}
     </Drawer.Navigator>
   );
 };
+
 export default React.memo(DrawerNavigation);

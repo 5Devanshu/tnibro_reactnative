@@ -131,6 +131,7 @@ e. Note that deactivating your account will result in the loss of access to Stoc
               height: scaleHeight(24),
               width: scaleWidth(24),
               marginRight: scaleWidth(12),
+              resizeMode:'contain'
             }}
           />
         </View>

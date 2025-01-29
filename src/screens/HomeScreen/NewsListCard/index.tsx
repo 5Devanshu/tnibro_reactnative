@@ -41,7 +41,7 @@ const NewsCard: React.FC<{newsItem: NewsItem; index: number; cardWidth: number}>
   <TouchableOpacity
     activeOpacity={0.9}
     onPress={() => navigation(ROUTE_NAME.NEWS_SCREEN, {selectedIndex: index})}
-    style={[styles.cardContainer, {width: cardWidth - 50,backgroundColor:'#F4F5F6'}]} // Apply dynamic width here
+    style={[styles.cardContainer, {width: cardWidth - 100,backgroundColor:'#F4F5F6'}]} // Apply dynamic width here
   >
     <Image source={{uri: newsItem.image_url}} style={styles.image} resizeMode="cover" />
     <View style={styles.textOverlay}>

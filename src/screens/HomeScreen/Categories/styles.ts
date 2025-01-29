@@ -38,12 +38,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   image: {
-    height: scaleWidth(43),
-    width: scaleWidth(43),
+    height: scaleWidth(48),
+    width: scaleWidth(48),
+    resizeMode:'center'
   },
   categoryText: {
     textAlign: 'center',
-    color: '#2C362C',
+    color: '#000',
     fontSize: normalizeFont(12),
     marginTop: scaleHeight(8),
     fontFamily: FONTS.RobotoMedium,

@@ -564,7 +564,7 @@ const Dashboard: React.FC<any> = (props: any) => {
             title="Screener"
             height={550}
             Value={selectData.recommend_type}
-            data={isScreenerDataSuccess?.response?.recommended}
+            data={isScreenerDataSuccess?.response?.recommend_type}
             defaultValue="all"
             onSelect={(Recommended: DropdownItem) => {
               handleSelectedItem('recommend_type', Recommended?.value);

@@ -5,7 +5,7 @@ import IMAGES from '../Constants/enums/ImagesEnum';
 const SocialMediaContainer = () => {
   const socialLinks = {
     facebook: 'https://www.facebook.com/stockyaari',
-    telegram: 'https://t.me/stockyaariofficial',
+    telegram: 'https://t.me/+arTIQ2U2fOllODY1',
     linkedin: 'https://www.linkedin.com/company/stockyaari/',
     instagram: 'https://www.instagram.com/stockyaariofficial/?igsh=bTQwZXZycTEyYmQx',
     youtube: 'https://www.youtube.com/@stockyaariofficial',
@@ -32,7 +32,7 @@ const SocialMediaContainer = () => {
       </TouchableOpacity>
 
       {/* Telegram */}
-      <TouchableOpacity onPress={() => handlePress(socialLinks.TelegramShare)}>
+      <TouchableOpacity onPress={() => Linking.openURL(socialLinks.telegram).catch(() => console.log("Cannot open Telegram"))}>
         <Image source={IMAGES.telegram} style={styles.icon} />
       </TouchableOpacity>
 

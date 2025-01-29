@@ -33,7 +33,7 @@ const VideoCard: React.FC<IndexData> = ({video, index}) => {
   const videoId = extractVideoId(video?.video_link);
 
   if (!videoId) {
-    return <Text style={styles.errorText}>Invalid video link</Text>;
+    return <Text style={styles.errorText}>{''}</Text>;
   }
 
   return (
@@ -69,7 +69,7 @@ const VideoPlayerHome: React.FC<MyComponentProps> = ({VideoData}) => {
         </TouchableOpacity>
       </View>
 
-      <ScrollView horizontal style={styles.scrollView} showsHorizontalScrollIndicator={false}>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false}>
         {VideoData?.map((video: any, index: number) => (
           <VideoCard video={video} index={index} key={index.toString()} />
         ))}
@@ -98,9 +98,6 @@ const styles = StyleSheet.create({
     fontSize: normalizeFont(14),
     fontWeight: '600',
     fontFamily: FONTS.RobotoRegular,
-  },
-  scrollView: {
-    paddingLeft: scaleWidth(10),
   },
   cardContainer: {
     backgroundColor: '#FFF',

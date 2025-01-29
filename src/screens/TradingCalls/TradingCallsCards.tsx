@@ -9,12 +9,14 @@ import {
   Alert,
 } from 'react-native';
 import IMAGES from '../../Constants/enums/ImagesEnum';
-import {COLORS, normalizeFont, styleBase} from '../../Constants/enums';
+import { COLORS, normalizeFont, styleBase } from '../../Constants/enums';
 import styles from './styles';
-import {formatDate} from '../Dashboard/TableComponent/utils';
+import { formatDate } from '../Dashboard/TableComponent/utils';
 import RNFetchBlob from 'rn-fetch-blob';
+import { formatDateTime } from '../../utils/dateConverter';
+import { addCommaToCurrency } from '../../utils/digitCommaSeparator';
 
-const TradingCallsCards = ({item, isExpanded, onToggle, CloseTrade = false}) => {
+const TradingCallsCards = ({ item, isExpanded, onToggle, CloseTrade = false }) => {
   const requestStoragePermission = async url => {
     try {
       if (Platform.OS === 'android') {
@@ -41,7 +43,7 @@ const TradingCallsCards = ({item, isExpanded, onToggle, CloseTrade = false}) => 
     }
   };
   const downloadFile = async url => {
-    const {config, fs} = RNFetchBlob;
+    const { config, fs } = RNFetchBlob;
     const fileDir = fs.dirs.DownloadDir;
 
     const response = await fetch(url);
@@ -86,11 +88,15 @@ const TradingCallsCards = ({item, isExpanded, onToggle, CloseTrade = false}) => 
       <View style={styles.whiteContainer}>
         {/* posted on */}
         <View style={styles.postedOnContainer}>
-          <Text style={styles.postedOnText}>postes on : {item?.created_at}</Text>
+          <Image
+            source={IMAGES.BOTTOM_TAB_ICON.Clock} // Replace with your actual image path
+            style={{ resizeMode: 'contain', height: 14, width: 14, alignSelf:'center',marginLeft:12 }}
+          />
+          <Text style={styles.postedOnText}>Posted on : {formatDateTime(item?.created_at)}</Text>
         </View>
         {/* expand icon */}
         <TouchableOpacity style={styles.expandIconContainer} onPress={onToggle}>
-          <Image source={IMAGES.HOME_SCREEN_ICON.EXPAND_AROW} style={styles.expandIcon} />
+          <Image source={isExpanded ? IMAGES.ArrowUP : IMAGES.HOME_SCREEN_ICON.EXPAND_AROW} style={styles.expandIcon} />
         </TouchableOpacity>
         {/* Trade close */}
         {CloseTrade && (
@@ -137,13 +143,13 @@ const TradingCallsCards = ({item, isExpanded, onToggle, CloseTrade = false}) => 
               />
               <Text style={styles.netGainText}>
                 {' '}
-                {item?.profit_loss_percent}% (₹{item?.profit_loss})
+                {item?.profit_loss_percent}% (₹{addCommaToCurrency(item?.profit_loss)})
               </Text>
             </View>
           </View>
         )}
         {/* Short sell / Long buy */}
-        {item?.signal && (
+        {item?.signal && item?.segment === 'INTRADAY' && (
           <View style={styles.tradeTypeContainer}>
             <Text style={styles.tradeTypeText}>{item?.signal}</Text>
           </View>
@@ -151,9 +157,9 @@ const TradingCallsCards = ({item, isExpanded, onToggle, CloseTrade = false}) => 
         {/* Entry Price */}
         <View style={styles.entryPriceContainer}>
           <Text style={styles.entryPriceText}>
-            Entry Price ₹{item?.entry_price || '-'}
-            <Text style={{fontSize: normalizeFont(12)}}>
-              {'\n'} {item?.created_at}
+            Entry Price ₹ {addCommaToCurrency(item?.entry_price || '-')}
+            <Text style={{ fontSize: normalizeFont(12) }}>
+              {'\n'} {formatDateTime(item?.created_at)}
             </Text>
           </Text>
         </View>
@@ -161,9 +167,9 @@ const TradingCallsCards = ({item, isExpanded, onToggle, CloseTrade = false}) => 
         {CloseTrade && (
           <View style={styles.targetPriceContainer}>
             <Text style={styles.targetPriceText}>
-              Exit Price At {item?.exit_price || '-'}
+              Exit Price At ₹ { addCommaToCurrency(item?.exit_price || '-')}
               {item?.exit_price_time && (
-                <Text style={{fontSize: normalizeFont(10)}}>
+                <Text style={{ fontSize: normalizeFont(10) }}>
                   {'\n'}
                   {item?.exit_price_time || '-'}
                 </Text>
@@ -173,14 +179,15 @@ const TradingCallsCards = ({item, isExpanded, onToggle, CloseTrade = false}) => 
         )}
         {/* Target Price */}
         <View style={styles.targetPriceContainer}>
-          <Text style={styles.targetPriceText}>Target Price ₹{item?.target_price || '-'}</Text>
+          <Text style={styles.targetPriceText}>Target Price ₹ {addCommaToCurrency(item?.target_price || '-')}</Text>
         </View>
         {isExpanded && (
           <>
             {/* Stop loss */}
             <View style={styles.stopLossContainer}>
-              <Text style={styles.stopLossText}>Stop Loss ₹{item?.stop_loss || '-'}</Text>
+              <Text style={styles.stopLossText}>Stop Loss ₹ {item?.stop_loss}</Text>
             </View>
+            <View style={styles.dashedBorder}></View>
             {/* Download Pdf */}
             <View style={styles.pdfContainer}>
               <TouchableOpacity style={styles.pdfButton}>

@@ -11,10 +11,10 @@ const styles = StyleSheet.create({
     marginHorizontal: scaleWidth(20),
     color: COLORS.PrimaryBlack,
     fontFamily: FONTS.RobotoRegular,
+    marginTop:50,
     marginBottom: scaleHeight(20),
     fontSize: normalizeFont(13),
     textTransform: 'uppercase',
-    marginTop: scaleHeight(20),
   },
 });
 export default styles;

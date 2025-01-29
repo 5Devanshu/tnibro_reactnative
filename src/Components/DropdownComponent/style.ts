@@ -7,7 +7,7 @@ import { scaleHeight, scaleWidth } from '../../Constants/enums';
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: '#DFFFE8', 
+    backgroundColor: '#FFF', 
   },
   dropdown: {
     height: scaleHeight(FixedValue.CONSTANT_VALUE_33),
@@ -26,7 +26,7 @@ const styles = StyleSheet.create({
   // },
   label: {
     position: GlobalStyleValues.ABSOLUTE,
-    backgroundColor: COLORS.SecondaryGreen,
+    backgroundColor: '#FFF',
     fontSize: FixedValue.CONSTANT_VALUE_12,
     color: '#303030',
     // fontFamily:FONTS.OpenSansSemiBold,
@@ -47,8 +47,7 @@ const styles = StyleSheet.create({
     width: scaleWidth(FixedValue.CONSTANT_VALUE_29),
     height: scaleHeight(FixedValue.CONSTANT_VALUE_33),
     backgroundColor: COLORS.PrimaryGreen,
-    borderTopRightRadius: scaleWidth(10),
-    borderBottomRightRadius: 10,
+    borderRadius: 10,
   },
   inputSearchStyle: {
     height: FixedValue.CONSTANT_VALUE_40,

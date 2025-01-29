@@ -47,7 +47,7 @@ const LocationBar = ({showBackIcon = false, showDrawer = false, onlyActionPerfor
               <View style={styles.circle}>
                 {authenticationData?.getProfileSuccess?.username ? (
                   <Text style={styles.firstLetter}>
-                    {authenticationData?.getProfileSuccess?.username.charAt(0)}
+                    {authenticationData.getProfileSuccess.username.charAt(0).toUpperCase()}
                   </Text>
                 ) : (
                   <Image source={IMAGES.BOTTOM_TAB_ICON.profileLogo} style={[styles.profileLogo]} />

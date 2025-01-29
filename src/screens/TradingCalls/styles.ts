@@ -25,6 +25,12 @@ const styles = StyleSheet.create({
     borderRadius: scaleWidth(18),
     marginRight: scaleWidth(14),
   },
+  dashedBorder: {
+    borderTopWidth: 1,
+    borderTopColor: '#E3E3E3', // you can adjust the color
+    borderStyle: 'dashed',
+    marginTop: 20, // to give spacing between the border and content
+  },
   activeBackground: {
     backgroundColor: COLORS.PrimaryGreen,
   },
@@ -55,11 +61,12 @@ const styles = StyleSheet.create({
     paddingTop: 30,
     paddingBottom: 20,
     borderColor: '#4BD874',
-    borderWidth: 1,
+    borderWidth: .7,
   },
   postedOnContainer: {
     backgroundColor: COLORS.PrimaryGreen,
     alignSelf: 'center',
+    flexDirection:'row',
     borderRadius: 17,
     position: 'absolute',
     marginTop: -8,
@@ -78,6 +85,7 @@ const styles = StyleSheet.create({
   expandIcon: {
     height: scaleHeight(18),
     width: scaleWidth(18),
+    resizeMode:'contain'
   },
   stockName: {
     color: COLORS.PrimaryBlack,
@@ -115,7 +123,8 @@ const styles = StyleSheet.create({
   },
   gainIcon: {
     height: scaleHeight(10),
-    width: scaleWidth(12),
+    width: scaleWidth(10),
+    resizeMode:'contain'
   },
   netGainBox: {
     // backgroundColor: COLORS.PrimaryGreen,

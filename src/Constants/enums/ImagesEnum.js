@@ -101,6 +101,7 @@ const IMAGES = {
     profileLogo: require('../../assets/images/Tabs/profileLogo.png'),
     HomeSearch: require('../../assets/images/Tabs/HomeSearch.png'),
     FilterIcon: require('../../assets/images/Tabs/FilterIcon.png'),
+    Clock : require('../../assets/images/Tabs/clock.png')
   },
   DRAWER_TAB_ICON: {
     HELP_ICON: require('../../assets/images/Tabs/HelpIcon.png'),

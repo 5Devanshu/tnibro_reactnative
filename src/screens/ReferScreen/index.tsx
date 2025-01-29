@@ -244,7 +244,7 @@ const ReferScreen: FC<ReferScreenProps> = ({navigation}) => {
     Clipboard.setString(referralCode);
   };
   return (
-    <MainComponent bgColor={COLORS.PrimaryBackGround}>
+    <MainComponent bgColor={'#FFF'}>
       <Text allowFontScaling={false} style={styles.header}>
         Refer & Earn
       </Text>

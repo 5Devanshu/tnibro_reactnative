@@ -31,7 +31,7 @@ const styles = StyleSheet.create({
     tintColor: 'blue',
   },
   leftCol: {
-    width: scaleWidth(130),
+    width: scaleWidth(115),
     // width:scaleWidth(122),
   },
   LockIcon: {
@@ -48,7 +48,7 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
   },
   rightCol: {
-    flex: 1,
+    // flex: 1,
     backgroundColor: '#F0F0F0',
   },
   blankCell: {
@@ -87,7 +87,7 @@ const styles = StyleSheet.create({
     height: scaleHeight(130), //54
     flexDirection: 'row',
     marginTop: scaleHeight(9),
-    backgroundColor: COLORS.PrimaryWhite,
+    // backgroundColor: COLORS.PrimaryWhite,
     // ...Platform.select({
     //   ios: {
     //     shadowColor: 'rgba(43, 63, 40, 0.18)',

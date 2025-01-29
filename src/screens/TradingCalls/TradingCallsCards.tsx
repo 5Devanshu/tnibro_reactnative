@@ -13,7 +13,7 @@ import { COLORS, normalizeFont, styleBase } from '../../Constants/enums';
 import styles from './styles';
 import { formatDate } from '../Dashboard/TableComponent/utils';
 import RNFetchBlob from 'rn-fetch-blob';
-import { formatDateTime } from '../../utils/dateConverter';
+import { calculateDays, formatDateTime } from '../../utils/dateConverter';
 import { addCommaToCurrency } from '../../utils/digitCommaSeparator';
 
 const TradingCallsCards = ({ item, isExpanded, onToggle, CloseTrade = false }) => {
@@ -90,7 +90,7 @@ const TradingCallsCards = ({ item, isExpanded, onToggle, CloseTrade = false }) =
         <View style={styles.postedOnContainer}>
           <Image
             source={IMAGES.BOTTOM_TAB_ICON.Clock} // Replace with your actual image path
-            style={{ resizeMode: 'contain', height: 14, width: 14, alignSelf:'center',marginLeft:12 }}
+            style={{ resizeMode: 'contain', height: 14, width: 14, alignSelf: 'center', marginLeft: 12 }}
           />
           <Text style={styles.postedOnText}>Posted on : {formatDateTime(item?.created_at)}</Text>
         </View>
@@ -104,7 +104,7 @@ const TradingCallsCards = ({ item, isExpanded, onToggle, CloseTrade = false }) =
             <Image source={IMAGES.closedIcon} style={styles.calenderImage} />
             <Text style={styles.txtCloseTrade} allowFontScaling={false}>
               Trade Closed{' '}
-              {item?.segment === 'INTRADAY' ? null : `${formatDate(item?.modified_at) || '-'}`}
+              {item?.segment === 'SWING' ? `in ${calculateDays(item?.created_at, item?.exit_price_time)} days` : null}
             </Text>
           </View>
         )}
@@ -149,9 +149,9 @@ const TradingCallsCards = ({ item, isExpanded, onToggle, CloseTrade = false }) =
           </View>
         )}
         {/* Short sell / Long buy */}
-        {item?.signal && item?.segment === 'INTRADAY' && (
+        {item?.signal && (item?.segment === 'INTRADAY' || (item?.segment === 'SWING' && item?.lot_size)) && (
           <View style={styles.tradeTypeContainer}>
-            <Text style={styles.tradeTypeText}>{item?.signal}</Text>
+            <Text style={styles.tradeTypeText}>{item?.signal == 'short' ? 'Short Sell' : 'Long Buy'}</Text>
           </View>
         )}
         {/* Entry Price */}
@@ -167,11 +167,11 @@ const TradingCallsCards = ({ item, isExpanded, onToggle, CloseTrade = false }) =
         {CloseTrade && (
           <View style={styles.targetPriceContainer}>
             <Text style={styles.targetPriceText}>
-              Exit Price At ₹ { addCommaToCurrency(item?.exit_price || '-')}
+              Exit Price At ₹ {addCommaToCurrency(item?.exit_price || '-')}
               {item?.exit_price_time && (
                 <Text style={{ fontSize: normalizeFont(10) }}>
                   {'\n'}
-                  {item?.exit_price_time || '-'}
+                  {formatDateTime(item?.exit_price_time) || '-'}
                 </Text>
               )}
             </Text>

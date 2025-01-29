@@ -16,3 +16,24 @@ export function formatDateTime(dateString) {
     
     return `${day} ${month} ${year} | Time : ${hours}:${minutes} ${ampm}`;
 }
+
+export function calculateDays(entryDate, exitDate) {
+    const entry = new Date(entryDate);
+    const exit = new Date(exitDate);
+
+    // Calculate the difference in milliseconds
+    const differenceInTime = exit - entry;
+
+    // If entry and exit date are the same, return 1
+    if (entry.toDateString() === exit.toDateString()) {
+        return 1;
+    }
+
+    // Convert milliseconds to full days and add 2 to include both entry and exit dates
+    const differenceInDays = Math.floor(differenceInTime / (1000 * 60 * 60 * 24)) + 2;
+
+    return differenceInDays;
+}
+
+
+

@@ -213,6 +213,7 @@ const styles = StyleSheet.create({
     fontSize: normalizeFont(14),
     fontFamily: FONTS.RobotoRegular,
     marginLeft: scaleWidth(5),
+    fontWeight:'bold'
   },
   //download
   pdfContainer: {

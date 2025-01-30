@@ -154,7 +154,6 @@ const styles = StyleSheet.create({
   },
   newsText: {
     color: '#151716',
-    fontStyle:'roboto',
     fontSize: normalizeFont(12),
     fontWeight: '400',
     flexWrap: 'wrap',

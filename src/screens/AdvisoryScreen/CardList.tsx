@@ -12,8 +12,10 @@ import {
 import FONTS from '../../Constants/enums/Fonts';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import {COLORS, normalizeFont, scaleHeight, scaleWidth, styleBase} from '../../Constants/enums';
-import {formatDate} from '../Dashboard/TableComponent/utils';
+import {formatDate_InNumber} from '../Dashboard/TableComponent/utils';
 import RNFetchBlob from 'rn-fetch-blob';
+import { formatDateTime } from '../../utils/dateConverter';
+import { addCommaToCurrency } from '../../utils/digitCommaSeparator';
 
 const CardList = ({item, closeTrade = false}) => {
   //
@@ -87,7 +89,7 @@ const CardList = ({item, closeTrade = false}) => {
         <View style={styles.header}>
           <Image source={IMAGES.CalenderTrade} style={styles.calenderImage} />
           <Text style={styles.postedDate} allowFontScaling={false}>
-            Posted on {formatDate(item?.created_at) || '-'}
+            Posted on {formatDateTime(item?.created_at) || '-'}
           </Text>
         </View>
         {/* closed Trade  */}
@@ -95,7 +97,7 @@ const CardList = ({item, closeTrade = false}) => {
           <View style={[styles.header2, {marginTop: scaleHeight(10)}]}>
             <Image source={IMAGES.closedIcon} style={styles.calenderImage} />
             <Text style={styles.txtCloseTrade} allowFontScaling={false}>
-              Trade Closed on {formatDate(item?.advisoury_end_date) || '-'}
+              Trade Closed on {formatDate_InNumber(item?.advisoury_end_date) || '-'}
             </Text>
           </View>
         )}
@@ -185,7 +187,7 @@ const CardList = ({item, closeTrade = false}) => {
         {/* Suggested Entry */}
         <View style={styles.suggestedView}>
           <Text style={styles.suggestedEntryText} allowFontScaling={false}>
-            Suggested Entry At {item?.entry_price || '-'}
+            Suggested Entry At {addCommaToCurrency(item?.entry_price || '-')}
           </Text>
         </View>
 
@@ -193,7 +195,7 @@ const CardList = ({item, closeTrade = false}) => {
         {item?.adviosry_status === 'CLOSED' && item?.exit_price && item?.exit_price_date && (
           <View style={styles.entry_rangeContainer}>
             <Text style={styles.suggestedEntryText2} allowFontScaling={false}>
-              EXIT PRICE {item?.exit_price || '-'}
+              EXIT PRICE {addCommaToCurrency(item?.exit_price || '-')}
             </Text>
           </View>
         )}
@@ -213,7 +215,7 @@ const CardList = ({item, closeTrade = false}) => {
               Stoploss
             </Text>
             <Text style={styles.detailValue} allowFontScaling={false}>
-              {item?.stoploss_price ? '₹' : ''} {item?.stoploss_price || '-'}
+              {item?.stoploss_price ? '₹ ' : ''} {addCommaToCurrency(item?.stoploss_price || '-')}
             </Text>
           </View>
           <View style={styles.detailItem}>
@@ -221,7 +223,7 @@ const CardList = ({item, closeTrade = false}) => {
               Target
             </Text>
             <Text style={styles.detailValue} allowFontScaling={false}>
-              ₹{item?.target_price || '-'}
+              ₹ {addCommaToCurrency(item?.target_price || '-')}
             </Text>
           </View>
           <View style={styles.detailItem}>
@@ -296,6 +298,7 @@ const styles = StyleSheet.create({
   calenderImage: {
     height: scaleHeight(20),
     width: scaleWidth(20),
+    resizeMode:'contain'
   },
   header2: {
     flexDirection: 'row',
@@ -310,6 +313,7 @@ const styles = StyleSheet.create({
   txtCloseTrade: {
     color: COLORS.PrimaryBlack,
     fontSize: normalizeFont(14),
+    fontWeight:'700',
     fontFamily: FONTS.RobotoRegular,
     marginLeft: scaleWidth(5),
   },

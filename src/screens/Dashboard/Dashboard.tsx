@@ -1,4 +1,4 @@
-import React, {useState, useEffect, useCallback} from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import {
   View,
   Image,
@@ -11,40 +11,40 @@ import {
   SafeAreaView,
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import {useSelector, useDispatch} from 'react-redux';
-import {useIsFocused} from '@react-navigation/native';
+import { useSelector, useDispatch } from 'react-redux';
+import { useIsFocused } from '@react-navigation/native';
 import DeviceInfo from 'react-native-device-info';
 import VersionCheck from 'react-native-version-check';
-import {ToastHandler} from '../../utils/utils';
-import {uploadFcmToken, getAlert, loginReset} from '../../apis/Onboarding/authenticationSlice';
+import { ToastHandler } from '../../utils/utils';
+import { uploadFcmToken, getAlert, loginReset } from '../../apis/Onboarding/authenticationSlice';
 import {
   getDashboardTabData,
   getScreenerData,
   resetDashboardTabData,
 } from '../../apis/Onboarding/dashboardTabDataSlice';
-import {getWatchlist} from '../../apis/Onboarding/watchlistSlice';
-import {getTicker} from '../../apis/Onboarding/TickerSlice';
-import {setClearFilter} from '../../apis/Onboarding/selectedFiltersSlice';
-import {scaleHeight, scaleWidth} from '../../Constants/enums/Dimensions';
-import {CONSTANT_TEXT} from '../../Constants/enums/constantText';
+import { getWatchlist } from '../../apis/Onboarding/watchlistSlice';
+import { getTicker } from '../../apis/Onboarding/TickerSlice';
+import { setClearFilter } from '../../apis/Onboarding/selectedFiltersSlice';
+import { scaleHeight, scaleWidth } from '../../Constants/enums/Dimensions';
+import { CONSTANT_TEXT } from '../../Constants/enums/constantText';
 import IMAGES from '../../Constants/enums/ImagesEnum';
-import {COLORS, ROUTE_NAME, StoreConstants} from '../../Constants/enums';
+import { COLORS, ROUTE_NAME, StoreConstants } from '../../Constants/enums';
 import AppLayout from '../../Components/AppLayout';
 import DropdownComnComponent from '../../Components/DropdownComponent/DropdownComponent';
 import UserGuideModal from '../../Components/Modal/UserGuideModal';
 import AnnouncementBanner from './AnnouncementBanner';
 import HorizontalButtonGroup from './TableComponent/chip';
 import TableComponent from './TableComponent/TableComponent';
-import {Recommended, prevDay, Segment, Sector} from '../../utils/dashboardUtils';
+import { Recommended, prevDay, Segment, Sector } from '../../utils/dashboardUtils';
 import styles from './style';
 import BackgroundTimer from 'react-native-background-timer';
 import BackgroundFetch from 'react-native-background-fetch';
-import {getTinymce} from '../../apis/Onboarding/TinymceApi/TinymceSlice';
-import {StoreDataLocally, getDataFomLocalStore} from '../../Helper/DataStorage';
+import { getTinymce } from '../../apis/Onboarding/TinymceApi/TinymceSlice';
+import { StoreDataLocally, getDataFomLocalStore } from '../../Helper/DataStorage';
 import MainContainer from '../../Components/MainContainer';
-import {active_topup, getSubscriptionPlan} from '../../apis/Onboarding/PaymentApi/CreateSubscSlice';
+import { active_topup, getSubscriptionPlan } from '../../apis/Onboarding/PaymentApi/CreateSubscSlice';
 import HeaderBar from '../../Components/BackButton/HeaderBar';
-import {advertisement_Banner} from '../../apis/Onboarding/HomeScreenApi/HomeScreenSlice';
+import { advertisement_Banner } from '../../apis/Onboarding/HomeScreenApi/HomeScreenSlice';
 import SwitchToggle from 'react-native-switch-toggle';
 
 interface SelectedDataProps {
@@ -68,9 +68,9 @@ const Dashboard: React.FC<any> = (props: any) => {
   const tickData = useSelector((state: any) => state.tickerSlice);
   const watchListData = useSelector((state: any) => state.totalWatchlist);
   const paymentData = useSelector((state: any) => state.CreateSubscSlice);
-  const {isSubscribed, isPremiumUser} = paymentData;
+  const { isSubscribed, isPremiumUser } = paymentData;
   const HomeScreeneData = useSelector((state: any) => state.HomeScreenSlice);
-  const {isAdvertisementBannerSuccess} = HomeScreeneData;
+  const { isAdvertisementBannerSuccess } = HomeScreeneData;
   const currentScreen = 'Dashboard'; // Get the current screen name
 
   const [bannerUrl, setBannerUrl] = useState(null);
@@ -96,8 +96,8 @@ const Dashboard: React.FC<any> = (props: any) => {
   const [isAutoRefreshEnabled, setAutoRefreshEnabled] = useState(true); ///use for autorefreshing
   const [modalVisible, setModalVisible] = React.useState(false);
 
-  const {istickerSuccess} = tickData;
-  const {isFcmUploadError} = authenticationData;
+  const { istickerSuccess } = tickData;
+  const { isFcmUploadError } = authenticationData;
   const {
     isDashboardTabDataError,
     TabDataErrorMsg,
@@ -108,9 +108,9 @@ const Dashboard: React.FC<any> = (props: any) => {
     emptymsg,
     isScreenerDataSuccess,
   } = dashboardTabData;
-  const {isWatchlistSuccess, isWatchlistError} = watchListData;
+  const { isWatchlistSuccess, isWatchlistError } = watchListData;
   const TinymceData = useSelector((state: any) => state.TinymceSlice);
-  const {isTinymceSuccess, isTinymceFail, isLoading} = TinymceData;
+  const { isTinymceSuccess, isTinymceFail, isLoading } = TinymceData;
 
   const [TableData, setTableData] = React.useState<any[]>([]);
   const [tinymcedata, setTinymceData] = React.useState([]);
@@ -118,7 +118,7 @@ const Dashboard: React.FC<any> = (props: any) => {
 
   const getTinymceData = async () => {
     dispatch(getScreenerData());
-    dispatch(getTinymce({screen_name: 'dashboard'}));
+    dispatch(getTinymce({ screen_name: 'dashboard' }));
   };
   React.useEffect(() => {
     if (isFocused) getTinymceData();
@@ -131,11 +131,11 @@ const Dashboard: React.FC<any> = (props: any) => {
   }, [isTinymceSuccess]);
 
   const timerefresh = [
-    {index: '1', value: '3', label: '3-min'},
-    {index: '2', value: '5', label: '5-min'},
-    {index: '3', value: '15', label: '15-min'},
+    { index: '1', value: '3', label: '3-min' },
+    { index: '2', value: '5', label: '5-min' },
+    { index: '3', value: '15', label: '15-min' },
   ];
-  const nonPrimetimerefresh = [{index: '1', value: '15', label: '15-min'}];
+  const nonPrimetimerefresh = [{ index: '1', value: '15', label: '15-min' }];
 
   useEffect(() => {
     if (isTinymceSuccess && isclick) {
@@ -193,7 +193,7 @@ const Dashboard: React.FC<any> = (props: any) => {
     const checkSubscriptionStatus = async () => {
       let userid = await AsyncStorage.getItem('userId');
       if (userid) {
-        dispatch(getSubscriptionPlan({userid: userid}));
+        dispatch(getSubscriptionPlan({ userid: userid }));
       }
     };
     checkSubscriptionStatus();
@@ -203,7 +203,7 @@ const Dashboard: React.FC<any> = (props: any) => {
     // Function to store the clicked data in AsyncStorage
     try {
       await AsyncStorage.setItem('segment_Detail', JSON.stringify(selectData)); // Store the 'data' variable in AsyncStorage as a string
-    } catch (error) {}
+    } catch (error) { }
   };
   const fetchSelectedData = async () => {
     // Function to fetch the selected data from AsyncStorage
@@ -212,7 +212,7 @@ const Dashboard: React.FC<any> = (props: any) => {
       if (storedData) {
         setSelectData(JSON.parse(storedData)); // If the stored data exists, parse it from a string to an object and update the 'data' variable
       }
-    } catch (error) {}
+    } catch (error) { }
   };
   useEffect(() => {
     getRefreshtime();
@@ -223,7 +223,7 @@ const Dashboard: React.FC<any> = (props: any) => {
       if (storeRefresh) {
         setrefreshTime(JSON.parse(storeRefresh)); // If the stored data exists, parse it from a string to an object and update the 'data' variable
       }
-    } catch (error) {}
+    } catch (error) { }
   };
   const backgroundTask = async () => {
     let payload = {
@@ -258,16 +258,16 @@ const Dashboard: React.FC<any> = (props: any) => {
         await backgroundTask();
         BackgroundFetch.finish(taskId);
       },
-      error => {},
+      error => { },
     );
     BackgroundFetch.start()
-      .then(status => {})
-      .catch(error => {});
+      .then(status => { })
+      .catch(error => { });
   };
   const stopBackgroundTask = async () => {
     BackgroundFetch.stop()
-      .then(() => {})
-      .catch(error => {});
+      .then(() => { })
+      .catch(error => { });
   };
   useEffect(() => {
     if (isAutoRefreshEnabled) {
@@ -278,7 +278,7 @@ const Dashboard: React.FC<any> = (props: any) => {
     const gettoggle = async () => {
       try {
         await StoreDataLocally(StoreConstants.REFRESH_TIME, isrefreshTime);
-      } catch (error) {}
+      } catch (error) { }
     };
     gettoggle();
   }, [isAutoRefreshEnabled, isrefreshTime]);
@@ -293,13 +293,13 @@ const Dashboard: React.FC<any> = (props: any) => {
   };
 
   const handleRefresh = async (type: keyof SelectedDataProps, item: string) => {
-    setrefreshTime({refreshtime: item?.value});
+    setrefreshTime({ refreshtime: item?.value });
   };
   useEffect(() => {
     const getdaataa = async () => {
       try {
         await StoreDataLocally(StoreConstants.REFRESH_TIME, isrefreshTime);
-      } catch (error) {}
+      } catch (error) { }
     };
     getdaataa();
   }, [isrefreshTime]);
@@ -355,7 +355,7 @@ const Dashboard: React.FC<any> = (props: any) => {
         sector: selectData.sector,
       };
       // dispatch(getDashboardTabData(payload)); //comment this
-      dispatch(active_topup({userid: userid}));
+      dispatch(active_topup({ userid: userid }));
     });
     updateFcmToken();
   }, []);
@@ -432,7 +432,7 @@ const Dashboard: React.FC<any> = (props: any) => {
   const handleSelectedItem = (type: keyof SelectedDataProps, value: string) => {
     dispatch(resetDashboardTabData());
     setSelectData(currentState => {
-      return {...currentState, [type]: value};
+      return { ...currentState, [type]: value };
     });
   };
 
@@ -457,10 +457,10 @@ const Dashboard: React.FC<any> = (props: any) => {
           Platform.OS === 'ios'
             ? await VersionCheck.getLatestVersion(versionConfig)
             : await VersionCheck.getLatestVersion({
-                provider: 'playStore',
-                packageName: 'com.tnibro',
-                ignoreErrors: true,
-              });
+              provider: 'playStore',
+              packageName: 'com.tnibro',
+              ignoreErrors: true,
+            });
 
         if (latestVersion > currentVersion) {
           Alert.alert(
@@ -474,8 +474,8 @@ const Dashboard: React.FC<any> = (props: any) => {
                   Linking.openURL(
                     Platform.OS === 'ios'
                       ? // ? VersionCheck.getAppStoreUrl({appID: '1664406057'})
-                        'https://apps.apple.com/in/app/stockyaari/id1664406057'
-                      : VersionCheck.getPlayStoreUrl({packageName: 'com.tnibro'})['_j'],
+                      'https://apps.apple.com/in/app/stockyaari/id1664406057'
+                      : VersionCheck.getPlayStoreUrl({ packageName: 'com.tnibro' })['_j'],
                   );
                 },
               },
@@ -487,7 +487,7 @@ const Dashboard: React.FC<any> = (props: any) => {
                 style: 'cancel',
               },
             ],
-            {cancelable: false, onDismiss: () => {}},
+            { cancelable: false, onDismiss: () => { } },
           );
         } else {
           // App is up-to-date; proceed with the app
@@ -521,9 +521,9 @@ const Dashboard: React.FC<any> = (props: any) => {
   }, []);
 
   return (
-    <SafeAreaView style={{flex:1,backgroundColor:'#FFF'}} >
+    <SafeAreaView style={{ flex: 1, backgroundColor: '#FFF' }} >
       <HeaderBar />
-      <View style={{backgroundColor: '#FFF', marginTop: 30, flex: 1}}>
+      <View style={{ backgroundColor: '#FFF', marginTop: 30, flex: 1 }}>
         <View
           style={{
             flexDirection: 'row',
@@ -601,7 +601,7 @@ const Dashboard: React.FC<any> = (props: any) => {
               handleRefresh('refreshtime', Recommended);
             }}
           />
-          <View style={{marginLeft: 15}}>
+          <View style={{ marginLeft: 15, position: 'relative' }}>
             <SwitchToggle
               switchOn={isAutoRefreshEnabled}
               onPress={handleToggle}
@@ -610,17 +610,20 @@ const Dashboard: React.FC<any> = (props: any) => {
               backgroundColorOn={COLORS.PrimaryGreen}
               backgroundColorOff="lightgray"
               containerStyle={{
-                width: scaleWidth(47),
-                height: scaleHeight(23),
-                borderRadius: scaleWidth(25),
+                width: scaleWidth(56),
+                height: scaleHeight(28),
+                borderRadius: scaleWidth(28),
                 padding: 5,
               }}
               circleStyle={{
-                width: scaleWidth(16),
-                height: scaleHeight(16),
+                width: scaleWidth(20),
+                height: scaleHeight(20),
                 borderRadius: scaleWidth(10),
               }}
             />
+            <Text style={[{ marginLeft: 10, fontSize: 14, fontWeight: 'bold', position: 'absolute', color: '#FFF', marginTop: 3.5 }, isAutoRefreshEnabled ? { marginRight: 8 } : { marginLeft: 30 }]}>
+              {isAutoRefreshEnabled ? 'ON' : 'OFF'}
+            </Text>
           </View>
         </View>
         {/* <View
@@ -642,12 +645,12 @@ const Dashboard: React.FC<any> = (props: any) => {
         {isPremiumUser
           ? null
           : bannerUrl && (
-              <Image
-                source={{uri: bannerUrl}}
-                style={{height: 95, width: '100%', marginTop: 8}}
-                resizeMode="cover"
-              />
-            )}
+            <Image
+              source={{ uri: bannerUrl }}
+              style={{ height: 95, width: '100%', marginTop: 8 }}
+              resizeMode="cover"
+            />
+          )}
         {istickerSuccess[0] && <AnnouncementBanner istickerSuccess={istickerSuccess} />}
 
         <View
@@ -661,7 +664,7 @@ const Dashboard: React.FC<any> = (props: any) => {
           {isloader ? (
             <View style={styles.loaderContainer}>
               <ActivityIndicator size={CONSTANT_TEXT.LARGE} color={COLORS.LOADER_COLOR} />
-              <Text style={{color: COLORS.LOADER_COLOR, marginTop: scaleHeight(10)}}>
+              <Text style={{ color: COLORS.LOADER_COLOR, marginTop: scaleHeight(10) }}>
                 Refreshing Data
               </Text>
             </View>

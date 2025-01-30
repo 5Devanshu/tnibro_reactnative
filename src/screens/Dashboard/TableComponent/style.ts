@@ -31,8 +31,7 @@ const styles = StyleSheet.create({
     tintColor: 'blue',
   },
   leftCol: {
-    width: scaleWidth(115),
-    // width:scaleWidth(122),
+    width: scaleWidth(125),
   },
   LockIcon: {
     height: '100%',
@@ -172,10 +171,9 @@ const styles = StyleSheet.create({
     color: 'white',
   },
   alertIcon: {
-    width: scaleWidth(25),
-    height: scaleHeight(25),
+    width: scaleWidth(35),
+    height: scaleHeight(35),
     resizeMode:'contain'
-    // marginLeft:5
   },
   ArrowIcon: {
     width: scaleWidth(10),

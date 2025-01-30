@@ -206,7 +206,6 @@ const CustomDrawerContent = ({ state, navigation }) => {
               marginLeft: 8,
               marginTop: 6,
               fontSize: 14,
-              fontFamily: 'Open Sans',
               fontWeight: '600',
               color: '#fff',
               backgroundColor: market_status === 'OPEN' ? 'green' : 'red', // Dynamic background color

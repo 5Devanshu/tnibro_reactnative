@@ -323,7 +323,7 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
             <View>
               <Image
                 source={IMAGES.Empty_watchList}
-                style={{height: scaleHeight(246), width: scaleWidth(260.82)}}
+                style={{height: scaleHeight(246), width: scaleWidth(260.82),resizeMode:'contain'}}
               />
               <Text
                 style={{

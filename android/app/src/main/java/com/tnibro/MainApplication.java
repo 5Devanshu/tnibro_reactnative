@@ -10,7 +10,7 @@ import com.facebook.react.defaults.DefaultReactNativeHost;
 import com.facebook.soloader.SoLoader;
 import java.util.List;
 import com.BV.LinearGradient.LinearGradientPackage;
-import com.microsoft.codepush.react.CodePush;
+// import com.microsoft.codepush.react.CodePush;
 
 public class MainApplication extends Application implements ReactApplication {
 
@@ -20,10 +20,10 @@ public class MainApplication extends Application implements ReactApplication {
         public boolean getUseDeveloperSupport() {
           return BuildConfig.DEBUG;
         }
-      @Override
-        protected String getJSBundleFile() {
-            return CodePush.getJSBundleFile();
-        }
+      // @Override
+      //   protected String getJSBundleFile() {
+      //       return CodePush.getJSBundleFile();
+      //   }
 
         @Override
         protected List<ReactPackage> getPackages() {

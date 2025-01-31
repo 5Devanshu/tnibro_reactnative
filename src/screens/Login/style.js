@@ -16,6 +16,7 @@ const styles = StyleSheet.create({
     height: scaleWidth(173.99),
     width: scaleWidth(173.99),
     marginTop: scaleHeight(30),
+    resizeMode:'contain'
   },
   form: {
     marginBottom: scaleHeight(24),

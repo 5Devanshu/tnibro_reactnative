@@ -25,6 +25,7 @@ import CountryPicker from 'react-native-country-picker-modal';
 import MainContainer from '../../Components/MainContainer';
 import TitleWithBackBtnHeader from '../../Components/BackButton/TitleWithBackBtnHeader';
 import {COLORS} from '../../Constants/enums';
+import OneSignal from 'react-native-onesignal';
 
 const abroadUser = {
   email: '',
@@ -182,6 +183,34 @@ export default function Login({navigation, route}) {
   // const onGoBack = () => {
   //   navigation.goBack();
   // };
+
+  useEffect(() => {
+    // OneSignal.setAppId('3a7e2c4a-c9e1-4eb1-9257-cbd1130f4c49'); //production
+    OneSignal.setAppId('87badf4c-4538-49b8-884c-aa6ee6809b62'); ///staging
+
+    OneSignal.promptForPushNotificationsWithUserResponse();
+
+    OneSignal.setNotificationWillShowInForegroundHandler(notificationReceivedEvent => {
+      let notification = notificationReceivedEvent.getNotification();
+      const data = notification.additionalData;
+      notificationReceivedEvent.complete(notification);
+    });
+
+    OneSignal.setNotificationOpenedHandler(notification => {});
+    const timeout = setTimeout(() => {
+      OneSignal.getDeviceState().then(data => {
+        const oneSignal_userId = data?.userId;
+        if (oneSignal_userId) {
+          AsyncStorage.setItem('oneSignal_userId', oneSignal_userId)
+            .then(() => console.log('Data stored successfully in AsyncStorage'))
+            .catch(error => console.log('Error storing data in AsyncStorage:', error));
+        }
+      });
+    }, 17000);
+    return () => {
+      clearTimeout(timeout);
+    };
+  }, []);
 
   useEffect(() => {
     dynamicLinks()

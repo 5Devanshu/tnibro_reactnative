@@ -13,13 +13,16 @@ import {
 } from 'react-native';
 import { Table } from 'react-native-table-component';
 import { useSelector, useDispatch } from 'react-redux';
+import Popover from 'react-native-popover-view'
+import AntDesign from 'react-native-vector-icons/AntDesign'
 import AsyncStorage from '@react-native-async-storage/async-storage';
+
 import PriceAlertPopup from '../../../Components/PriceAlertModal';
 import { COLORS } from '../../../Constants/enums/colorsEnum';
-import IMAGES from '../../../Constants/enums/ImagesEnum';
 import { CONSTANT_TEXT } from '../../../Constants/enums/constantText';
 import { FixedValue } from '../../../Constants/enums/numberEnum';
 import { navigation } from '../../../Navigation/NavigationService';
+import IMAGES from '../../../Constants/enums/ImagesEnum';
 import styles from './style';
 import {
   candlestick_patterns_arr,
@@ -31,14 +34,11 @@ import {
 } from './utils';
 import { setSelectedFilters } from '../../../apis/Onboarding/selectedFiltersSlice';
 import WatchlistPopup from '../../../Components/WatchlistModal/WatchlistModal';
-import ToolTipModal from './ToolTipModal';
 import { normalizeFont, scaleHeight, scaleWidth } from '../../../Constants/enums/Dimensions';
 import { showSubscriptionAlert } from '../../../utils/showSubscriptionAlert'; // Adjust the path based on your project structure
-import { styleBase } from '../../../Constants/enums';
 import FONTS from '../../../Constants/enums/Fonts';
 import { addCommaToCurrency } from '../../../utils/digitCommaSeparator';
-import Popover from 'react-native-popover-view'
-import AntDesign from 'react-native-vector-icons/AntDesign'
+
 
 interface TableComponentProps {
   isdashboardScreenerSuccess: any;
@@ -69,7 +69,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
   // export default function TableComponent() {
   const leftRef = useRef<ScrollView>(null);
   const rightRef = useRef<ScrollView>(null);
-  const [activePage, setActivePage] = useState<any>(1);
+  const scrollViewRef = useRef<ScrollView>(null);
   const [sorteeCol, setSorteeCol] = useState<any>('');
   const [rowsPerPage, setRowsPerPage] = useState<any>(8);
   const [sortDirection, setSortDirection] = useState<any>('asc');
@@ -90,12 +90,10 @@ const TableComponent: React.FC<TableComponentProps> = ({
   ///search and filer or previous pattern
   const [patternFilteredData, setPatternFilteredData] = useState(isPrevData);
   const [prevSearchTerm, setPrevSearchTerm] = useState('');
+  const [scrollDirection, setScrollDirection] = useState('right');
   ///open watchlist
   const [showWatchlist, setShowWatchlist] = useState<boolean>(false);
   const [symbol_name, setSymbol_name] = useState<number>();
-  /////
-  const [headermodalVisible, setHeaderModalVisible] = useState<boolean>(false);
-  const [headerIcon, setHeaderIcon] = useState<SuggestionData | null>(null);
   const dispatch = useDispatch();
 
   ///// for filter all dropdown data state
@@ -139,6 +137,17 @@ const TableComponent: React.FC<TableComponentProps> = ({
       }
     }
   }, [isdashboardScreenerSuccess]);
+
+  const handleScroll = () => {
+    if (scrollViewRef.current) {
+      scrollViewRef.current.scrollTo({
+        x: scrollDirection === 'right' ? 220 : 0, // Scroll right if right, else left
+        animated: true, // Smooth scrolling
+      });
+
+      setScrollDirection(scrollDirection === 'right' ? 'left' : 'right'); // Toggle direction
+    }
+  };
 
   const formatTableData = () => {
     try {
@@ -903,7 +912,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                           fontWeight: 'bold',
                         },
                       ]}>
-                      {rowData[item]?.sellprice || '---'}
+                      {addCommaToCurrency(rowData[item]?.sellprice) || '---'}
                     </Text>
                   </View>
                   <View style={styles.recView}>
@@ -919,7 +928,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                       Low After Red Alert
                     </Text>
                     <Text allowFontScaling={false} style={[styles.text]}>
-                      {rowData[item]?.high || rowData[item]?.low}
+                      {addCommaToCurrency(rowData[item]?.high) || addCommaToCurrency(rowData[item]?.low)}
                     </Text>
                   </View>
                   <View style={styles.recView}>
@@ -1106,7 +1115,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
       return (
         <>
           <Text allowFontScaling={false} style={[styles.text]}>
-            {rowData?.open}
+            {addCommaToCurrency(rowData?.open)}
           </Text>
         </>
       );
@@ -1116,7 +1125,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
           <Text
             allowFontScaling={false}
             style={[styles.text, { textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center' }]}>
-            {rowData[item]?.year_high || CONSTANT_TEXT.BLANK_FIELD}
+            {addCommaToCurrency(rowData[item]?.year_high) || CONSTANT_TEXT.BLANK_FIELD}
           </Text>
           <Text allowFontScaling={false} style={[styles.text]}>
             {rowData[item]?.year_high_gap_pcnt || CONSTANT_TEXT.BLANK_FIELD}
@@ -1136,7 +1145,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
           <Text
             allowFontScaling={false}
             style={[styles.text, { textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center' }]}>
-            {rowData[item]?.year_low || '---'}
+            {addCommaToCurrency(rowData[item]?.year_low) || '---'}
           </Text>
           <Text allowFontScaling={false} style={[styles.text]}>
             {rowData[item]?.year_low_gap_pcnt || CONSTANT_TEXT.BLANK_FIELD}
@@ -1244,14 +1253,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
   const onCancleWatchlist = () => {
     setShowWatchlist(false);
   };
-  const handleSuggestion = (index: number) => {
-    setHeaderIcon(Suggestiondata[index]);
-    setHeaderModalVisible(true);
-  };
-  const closeModal = () => {
-    setHeaderModalVisible(false);
-    setHeaderIcon(null);
-  };
+
   return (
     <View style={styles.container}>
       {/* Left Column */}
@@ -1458,7 +1460,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
           </View>
           {/* Right Column */}
           <View style={styles.rightCol}>
-            <ScrollView horizontal={true} bounces={false}>
+            <ScrollView ref={scrollViewRef} horizontal={true} bounces={false}>
               <View>
                 {/* Right Column Tabs -> sell/buy */}
                 <ScrollView horizontal>
@@ -1508,22 +1510,27 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                         : IMAGES.Sorting_Up
                                     }
                                   />
-                                )}
+                                )} 
                               {index !== 2 && index !== 3 && (
-                                <TouchableOpacity //question mark tooltip Icon
-                                  onPress={() => {
-                                    handleSuggestion(index);
-                                  }}>
-                                  <Image
+                               
+                                 <Popover
+                                 from={
+                                   <TouchableOpacity>
+                                      <Image
                                     source={item?.icon}
                                     style={{
                                       height: scaleHeight(18),
                                       width: scaleWidth(15),
                                       marginRight: scaleWidth(3),
                                       marginTop: scaleHeight(3),
+                                      resizeMode:'contain'
                                     }}
                                   />
-                                </TouchableOpacity>
+                                   </TouchableOpacity>
+                                 }
+                                 popoverStyle={style.popUpStyle}>
+                                 <Text style={style.interText}>{Suggestiondata[index]?.address}</Text>
+                               </Popover>
                               )}
 
                               {index == 9 && ( // previoues candlestick pattern
@@ -1649,16 +1656,14 @@ const TableComponent: React.FC<TableComponentProps> = ({
                           {index === 0 && (
                             <View style={{ paddingTop: 5, marginBottom: 5 }}>
                               <Text style={styles.headertxt}>{'Scroll'}</Text>
-                              <Popover
-                                from={
-                                  <TouchableOpacity style={{ marginTop: 3 }}>
-                                    <AntDesign name={'arrowright'} size={20} color={'#000'} />
-                                  </TouchableOpacity>
-                                }
-                                popoverStyle={style.popUpStyle}>
-                                <Text style={style.interText}>{'Scroll for more details !'}</Text>
-                              </Popover>
-                            </View>
+                            <TouchableOpacity onPress={handleScroll} style={{ marginTop: 3 }}>
+                              <AntDesign 
+                                name={scrollDirection === 'right' ? 'arrowright' : 'arrowleft'} 
+                                size={20} 
+                                color={'#000'} 
+                              />
+                            </TouchableOpacity>
+                          </View>
                           )}
                         </View>
 
@@ -1730,9 +1735,6 @@ const TableComponent: React.FC<TableComponentProps> = ({
           updateWatchlistRemove={updateWatchlistRemove}
         // showContent={isSymbolAddedToWatchlist}
         />
-      ) : null}
-      {headermodalVisible ? (
-        <ToolTipModal visible={headermodalVisible} data={headerIcon} closeModal={closeModal} />
       ) : null}
     </View>
   );

@@ -61,10 +61,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     margin: 20,
     marginLeft:12,
+    paddingVertical:5
   },
   icon: {
-    width: 35,
-    height: 35,
+    width: 36,
+    height: 36,
     resizeMode: 'contain',
   },
 });

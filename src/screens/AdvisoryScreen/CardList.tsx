@@ -435,7 +435,7 @@ const styles = StyleSheet.create({
     width: scaleWidth(26),
     height: scaleHeight(26),
     marginRight: scaleWidth(10),
-    resizeMode: 'cover',
+    resizeMode: 'contain',
   },
   pdfText: {
     fontSize: normalizeFont(11),

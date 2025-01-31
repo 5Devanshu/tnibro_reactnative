@@ -97,7 +97,7 @@ export const UserplanContainer = ({item, isExpanded, onToggle}) => {
           onPress={onToggle}
           text={isExpanded ? 'Currently You Have ▲' : 'Currently You Have ▼'}
           style={{
-            paddingVertical: scaleHeight(5),
+            paddingVertical: scaleHeight(6),
             paddingHorizontal: scaleWidth(15),
           }}
           mainstyle={{
@@ -154,11 +154,14 @@ const styles = StyleSheet.create({
     backgroundColor: '#4BD874',
     borderRadius: scaleWidth(20),
     marginRight: scaleWidth(10),
+    resizeMode:'contain'
   },
   AlertIcon: {
     height: scaleHeight(32),
     width: scaleWidth(32),
+    padding:10,
     marginRight: scaleWidth(10),
+    resizeMode:'contain'
   },
   alertMonthly: {
     fontSize: normalizeFont(12),

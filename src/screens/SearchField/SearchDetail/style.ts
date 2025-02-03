@@ -83,13 +83,14 @@ const styles = StyleSheet.create({
   SymbolName: {
     color: COLORS.PrimaryBlack,
     fontSize: normalizeFont(22),
+    fontWeight:'600',
     fontFamily: FONTS.RobotoBold,
     letterSpacing: -0.44,
   },
   lineaGradient: {
     alignSelf: 'flex-start',
     borderRadius: scaleWidth(6),
-    marginTop: scaleHeight(16),
+    marginTop: scaleHeight(20),
   },
   PerformanceContainer: {
     alignItems: 'center',

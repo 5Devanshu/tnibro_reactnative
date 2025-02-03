@@ -15,6 +15,7 @@ import { formatDate } from '../Dashboard/TableComponent/utils';
 import RNFetchBlob from 'rn-fetch-blob';
 import { calculateDays, formatDateTime } from '../../utils/dateConverter';
 import { addCommaToCurrency } from '../../utils/digitCommaSeparator';
+import { navigation } from '../../Navigation/NavigationService';
 
 const TradingCallsCards = ({ item, isExpanded, onToggle, CloseTrade = false }) => {
   const requestStoragePermission = async url => {
@@ -108,9 +109,16 @@ const TradingCallsCards = ({ item, isExpanded, onToggle, CloseTrade = false }) =
             </Text>
           </View>
         )}
-        {/* Stock Name */}
         <View style={styleBase.inrowspaceBetween}>
-          <Text style={styles.stockName}>{item?.symbol_name}</Text>
+          <TouchableOpacity onPress={() => {
+            navigation('SearchDetailScreen', {
+              symbol: item?.symbol_name,
+              segment: 'cash',
+            });
+          }}>
+            <Text style={styles.stockName}>{item?.symbol_name}</Text>
+          </TouchableOpacity>
+
           <View style={styles.segmentContainer}>
             <Text style={styles.segmentText}>{item?.segment}</Text>
           </View>

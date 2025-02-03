@@ -82,8 +82,7 @@ const styles = StyleSheet.create({
   Termandcondition: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginTop: scaleHeight(10),
-    marginHorizontal: scaleWidth(10),
+    marginTop: scaleHeight(50),
   },
   txtDisclamer: {
     color: COLORS.Black,

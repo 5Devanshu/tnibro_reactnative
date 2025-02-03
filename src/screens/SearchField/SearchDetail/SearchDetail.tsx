@@ -2,7 +2,6 @@ import React, { useCallback, useEffect, useState } from 'react';
 import {
   View,
   Text,
-  Pressable,
   Image,
   TouchableWithoutFeedback,
   Linking,
@@ -10,7 +9,7 @@ import {
   ScrollView,
   RefreshControl,
   ActivityIndicator,
-  Modal,
+  SafeAreaView,
 } from 'react-native';
 import { COLORS } from '../../../Constants/enums/colorsEnum';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
@@ -240,14 +239,17 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({ route }) => {
     };
 
     return (
-      <View>
+      <SafeAreaView>
         <View
           style={{
+            marginTop:20,
             backgroundColor: COLORS.PrimaryWhite,
             marginHorizontal: scaleWidth(20),
             borderRadius: 16,
-            paddingVertical: scaleHeight(15),
+            paddingVertical: scaleHeight(12),
             paddingHorizontal: scaleWidth(13),
+            borderWidth:0.5,
+            borderColor:'#228B22'
           }}>
           {/* Symbol Name */}
           <View style={styleBase.inRow}>
@@ -265,8 +267,9 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({ route }) => {
           <Text
             style={{
               marginTop: scaleHeight(5),
-              fontSize: normalizeFont(13),
+              fontSize: normalizeFont(12),
               color: COLORS.BorderColor,
+              fontWeight:'400',
               fontFamily: FONTS.RobotoRegular,
             }}
             allowFontScaling={false}>
@@ -584,7 +587,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({ route }) => {
           </View>
         </View>
         {/* Back Testing */}
-        <View style={{ marginHorizontal: scaleWidth(30), borderWidth: 1 }}>
+        <View style={{ marginHorizontal: scaleWidth(30) }}>
           <Text allowFontScaling={false} style={styles.backtesting}>
             Back Testing
           </Text>
@@ -679,7 +682,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({ route }) => {
             </View>
           )}
         </View>
-      </View>
+      </SafeAreaView>
     );
   };
   // const ContentDetail = ({item, Detail, Value, check, percent, colors = ''}) => {
@@ -895,7 +898,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({ route }) => {
         visible={userGuideModaVisible}
         onClose={userGuidCloseModal}
         text_content={tinymcePopUpdata && tinymcePopUpdata[0]?.screen_content}
-      />}s
+      />}
     </MainContainer>
   );
 };

@@ -11,13 +11,14 @@ import {
 } from 'react-native';
 import FONTS from '../../Constants/enums/Fonts';
 import IMAGES from '../../Constants/enums/ImagesEnum';
-import {COLORS, normalizeFont, scaleHeight, scaleWidth, styleBase} from '../../Constants/enums';
-import {formatDate_InNumber} from '../Dashboard/TableComponent/utils';
+import { COLORS, normalizeFont, scaleHeight, scaleWidth, styleBase } from '../../Constants/enums';
+import { formatDate_InNumber } from '../Dashboard/TableComponent/utils';
 import RNFetchBlob from 'rn-fetch-blob';
 import { formatDateTime } from '../../utils/dateConverter';
 import { addCommaToCurrency } from '../../utils/digitCommaSeparator';
+import { navigation } from '../../Navigation/NavigationService';
 
-const CardList = ({item, closeTrade = false}) => {
+const CardList = ({ item, closeTrade = false }) => {
   //
   const requestStoragePermission = async url => {
     try {
@@ -45,7 +46,7 @@ const CardList = ({item, closeTrade = false}) => {
     }
   };
   const downloadFile = async url => {
-    const {config, fs} = RNFetchBlob;
+    const { config, fs } = RNFetchBlob;
     const fileDir = fs.dirs.DownloadDir;
 
     const response = await fetch(url);
@@ -94,7 +95,7 @@ const CardList = ({item, closeTrade = false}) => {
         </View>
         {/* closed Trade  */}
         {item?.adviosry_status === 'CLOSED' && (
-          <View style={[styles.header2, {marginTop: scaleHeight(10)}]}>
+          <View style={[styles.header2, { marginTop: scaleHeight(10) }]}>
             <Image source={IMAGES.closedIcon} style={styles.calenderImage} />
             <Text style={styles.txtCloseTrade} allowFontScaling={false}>
               Trade Closed on {formatDate_InNumber(item?.advisoury_end_date) || '-'}
@@ -106,9 +107,17 @@ const CardList = ({item, closeTrade = false}) => {
           <View style={styles.stockHeader}>
             {/* stock Name */}
             <View style={styleBase.inRow}>
-              <Text style={styles.stockName} allowFontScaling={false}>
-                {item?.symbol_name || '-'}
-              </Text>
+              <TouchableOpacity onPress={() => {
+                navigation('SearchDetailScreen', {
+                  symbol: item?.symbol_name,
+                  segment: 'cash',
+                });
+              }}>
+                <Text style={styles.stockName} allowFontScaling={false}>
+                  {item?.symbol_name || '-'}
+                </Text>
+              </TouchableOpacity>
+
               {item?.is_star ?? <Image source={IMAGES.STAR_ICON} style={styleBase.starStyle} />}
             </View>
             {/* Net Gain */}
@@ -298,7 +307,7 @@ const styles = StyleSheet.create({
   calenderImage: {
     height: scaleHeight(20),
     width: scaleWidth(20),
-    resizeMode:'contain'
+    resizeMode: 'contain'
   },
   header2: {
     flexDirection: 'row',
@@ -313,7 +322,7 @@ const styles = StyleSheet.create({
   txtCloseTrade: {
     color: COLORS.PrimaryBlack,
     fontSize: normalizeFont(14),
-    fontWeight:'700',
+    fontWeight: '700',
     fontFamily: FONTS.RobotoRegular,
     marginLeft: scaleWidth(5),
   },

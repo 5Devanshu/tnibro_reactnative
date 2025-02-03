@@ -11,7 +11,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     borderRadius: scaleWidth(18),
-    marginTop: scaleHeight(10),
+    marginTop: scaleHeight(15),
     marginLeft: scaleWidth(35),
   },
   txtTitle: {

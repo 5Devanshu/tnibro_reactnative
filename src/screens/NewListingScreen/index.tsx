@@ -1,33 +1,33 @@
-import React, {useEffect} from 'react';
-import {ActivityIndicator, Text, View} from 'react-native';
-import {COLORS, scaleHeight, scaleWidth, styleBase} from '../../Constants/enums';
-import {styles} from './styles';
+import React, { useEffect } from 'react';
+import { ActivityIndicator, Text, View } from 'react-native';
+import { COLORS, scaleHeight, scaleWidth, styleBase } from '../../Constants/enums';
+import { styles } from './styles';
 import moment from 'moment';
-import {useIsFocused} from '@react-navigation/native';
-import {useDispatch, useSelector} from 'react-redux';
+import { useIsFocused } from '@react-navigation/native';
+import { useDispatch, useSelector } from 'react-redux';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import MainContainer from '../../Components/MainContainer';
 import NewListingHeader from '../../Components/Headers/NewListingHeader';
 import NewListingList from '../../Components/FlatList/NewListingList';
-import {getNewListing} from '../../apis/Onboarding/NewListingApi/NewListingSlice';
+import { getNewListing } from '../../apis/Onboarding/NewListingApi/NewListingSlice';
 import UserGuideModal from '../../Components/Modal/UserGuideModal';
-import {getTinymce} from '../../apis/Onboarding/TinymceApi/TinymceSlice';
-import {Loader} from '../../Components/Loader';
+import { getTinymce } from '../../apis/Onboarding/TinymceApi/TinymceSlice';
+import { Loader } from '../../Components/Loader';
 import TitleWithBackBtnHeader from '../../Components/BackButton/TitleWithBackBtnHeader';
-import {goBack} from '../../Navigation/NavigationService';
+import { goBack } from '../../Navigation/NavigationService';
 
-const NewListingScreen: React.FC = ({navigation}) => {
+const NewListingScreen: React.FC = ({ navigation }) => {
   const dispatch = useDispatch();
   const isFocused = useIsFocused();
 
   const [listingData, setListingData] = React.useState([]);
 
-  const {isnewListedSuccess, isnewListedError, isLoading} = useSelector(
+  const { isnewListedSuccess, isnewListedError, isLoading } = useSelector(
     (state: any) => state.NewListingSlice,
   );
 
   const TinymceData = useSelector((state: any) => state.TinymceSlice);
-  const {isTinymceSuccess} = TinymceData;
+  const { isTinymceSuccess } = TinymceData;
   const [userGuideModalVisible, setuserGuideModalVisible] = React.useState(false);
 
   const [tinymcedata, setTinymceData] = React.useState([]);
@@ -39,7 +39,7 @@ const NewListingScreen: React.FC = ({navigation}) => {
   const getNewListingData = async () => {
     let userid = await AsyncStorage.getItem('userId');
     if (userid) {
-      dispatch(getNewListing({userid: userid}));
+      dispatch(getNewListing({ userid: userid }));
     }
   };
   React.useEffect(() => {
@@ -58,7 +58,7 @@ const NewListingScreen: React.FC = ({navigation}) => {
   };
 
   const getTinymceData = async () => {
-    dispatch(getTinymce({screen_name: 'new_listing'}));
+    dispatch(getTinymce({ screen_name: 'new_listing' }));
   };
   React.useEffect(() => {
     if (isFocused) getTinymceData();
@@ -92,7 +92,7 @@ const NewListingScreen: React.FC = ({navigation}) => {
       <TitleWithBackBtnHeader centerTitle="New Listing" onPressBackArrow={onPressBack} />
 
       <View style={styles.mainContainer}>
-        <View style={{flex: 1, marginBottom: scaleHeight(10)}}>
+        <View style={{ flex: 1, marginBottom: scaleHeight(10) }}>
           {isLoading ? (
             <Loader />
           ) : (
@@ -100,11 +100,11 @@ const NewListingScreen: React.FC = ({navigation}) => {
           )}
         </View>
       </View>
-      <UserGuideModal
+      {tinymcedata[0]?.screen_content && <UserGuideModal
         visible={userGuideModalVisible}
         onClose={userGuidCloseModal}
         text_content={tinymcedata[0]?.screen_content}
-      />
+      />}
     </MainContainer>
   );
 };

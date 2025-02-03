@@ -1,29 +1,29 @@
-import React, {useEffect, useState} from 'react';
-import {View, Text, FlatList, TouchableOpacity, Image, SafeAreaView} from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { View, Text, FlatList, TouchableOpacity, Image, SafeAreaView } from 'react-native';
 import styles from './styles';
 import IMAGES from '../../Constants/enums/ImagesEnum';
-import {COLORS} from '../../Constants/enums/colorsEnum';
-import {normalizeFont, scaleHeight, scaleWidth} from '../../Constants/enums/Dimensions';
-import {useDispatch, useSelector} from 'react-redux';
-import {useIsFocused} from '@react-navigation/native';
-import {getOptions} from '../../apis/Onboarding/OptionsSlice';
-import {ActivityIndicator} from 'react-native';
-import {CONSTANT_TEXT} from '../../Constants/enums/constantText';
+import { COLORS } from '../../Constants/enums/colorsEnum';
+import { normalizeFont, scaleHeight, scaleWidth } from '../../Constants/enums/Dimensions';
+import { useDispatch, useSelector } from 'react-redux';
+import { useIsFocused } from '@react-navigation/native';
+import { getOptions } from '../../apis/Onboarding/OptionsSlice';
+import { ActivityIndicator } from 'react-native';
+import { CONSTANT_TEXT } from '../../Constants/enums/constantText';
 import UserGuideModal from '../../Components/Modal/UserGuideModal';
-import {getTinymce} from '../../apis/Onboarding/TinymceApi/TinymceSlice';
+import { getTinymce } from '../../apis/Onboarding/TinymceApi/TinymceSlice';
 
-const OptionScreen = ({navigation}) => {
+const OptionScreen = ({ navigation }) => {
   const dispatch = useDispatch();
   const isFocused = useIsFocused();
 
   const OptionDataApi = useSelector((state: any) => state.options);
-  const {isOptionSuccess, isOptionError, loading} = OptionDataApi;
+  const { isOptionSuccess, isOptionError, loading } = OptionDataApi;
 
   const [optionData, setOptionData] = useState([]);
   const [selectButton, setSelectButtton] = useState('all');
 
   const TinymceData = useSelector((state: any) => state.TinymceSlice);
-  const {isTinymceSuccess} = TinymceData;
+  const { isTinymceSuccess } = TinymceData;
   const [userGuideModalVisible, setuserGuideModalVisible] = React.useState(false);
 
   const [tinymcedata, setTinymceData] = React.useState([]);
@@ -67,7 +67,7 @@ const OptionScreen = ({navigation}) => {
     setSelectButtton(call_value);
   };
   const getTinymceData = async () => {
-    dispatch(getTinymce({screen_name: 'options'}));
+    dispatch(getTinymce({ screen_name: 'options' }));
   };
   React.useEffect(() => {
     if (isFocused) getTinymceData();
@@ -95,7 +95,7 @@ const OptionScreen = ({navigation}) => {
       <View style={{}}>
         <View>
           <TouchableOpacity onPress={() => navigation.goBack()}>
-            <Image source={IMAGES.Back_Icon} style={{height: 42, width: 42}} />
+            <Image source={IMAGES.Back_Icon} style={{ height: 42, width: 42 }} />
           </TouchableOpacity>
         </View>
         <Text
@@ -107,7 +107,7 @@ const OptionScreen = ({navigation}) => {
           }}>
           OPTION CHAIN
         </Text>
-        <View style={{flexDirection: 'row', marginTop: 18, marginBottom: 28}}>
+        <View style={{ flexDirection: 'row', marginTop: 18, marginBottom: 28 }}>
           <TouchableOpacity
             style={{
               borderRadius: 10,
@@ -167,7 +167,7 @@ const OptionScreen = ({navigation}) => {
       </View>
     );
   };
-  const RenderItem = ({item}) => (
+  const RenderItem = ({ item }) => (
     <View
       style={[
         styles.itemContainer,
@@ -190,10 +190,10 @@ const OptionScreen = ({navigation}) => {
           })
         }>
         <View>
-          <View style={{flexDirection: 'row', alignItems: 'center'}}>
+          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
             <Image
               source={item?.options === 'Buy Calls' ? IMAGES.EllipseGreen : IMAGES.EllipseRed}
-              style={{height: 8, width: 8, marginHorizontal: 5}}
+              style={{ height: 8, width: 8, marginHorizontal: 5 }}
             />
             <Text
               allowFontScaling={false}
@@ -217,7 +217,7 @@ const OptionScreen = ({navigation}) => {
           </Text>
         </View>
 
-        <View style={{flexDirection: 'row'}}>
+        <View style={{ flexDirection: 'row' }}>
           <View
             style={{
               borderWidth: 1,
@@ -250,7 +250,7 @@ const OptionScreen = ({navigation}) => {
             }}>
             <Text
               allowFontScaling={false}
-              style={{color: COLORS.Black, fontSize: 7, lineHeight: 10}}>
+              style={{ color: COLORS.Black, fontSize: 7, lineHeight: 10 }}>
               Recommendation
             </Text>
             <Text
@@ -276,19 +276,19 @@ const OptionScreen = ({navigation}) => {
         </View>
       ) : (
         <FlatList
-          contentContainerStyle={{marginHorizontal: 30}}
+          contentContainerStyle={{ marginHorizontal: 30 }}
           showsHorizontalScrollIndicator={false}
           data={optionData}
-          renderItem={({item}) => <RenderItem item={item} />}
+          renderItem={({ item }) => <RenderItem item={item} />}
           ListHeaderComponent={<Header />}
           keyExtractor={item => item.id}
         />
       )}
-      <UserGuideModal
+      {tinymcedata[0]?.screen_content && <UserGuideModal
         visible={userGuideModalVisible}
         onClose={userGuidCloseModal}
         text_content={tinymcedata[0]?.screen_content}
-      />
+      />}
     </SafeAreaView>
   );
 };

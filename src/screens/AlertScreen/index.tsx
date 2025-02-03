@@ -330,11 +330,11 @@ const AlertScreen: React.FC = () => {
         defaulTimeframe={defaulTimeframe}
         setAlertData={setAlertData}
       />
-      <UserGuideModal
+      {tinymcedata[0]?.screen_content&&<UserGuideModal
         visible={userGuideModalVisible}
         onClose={userGuidCloseModal}
         text_content={tinymcedata[0]?.screen_content}
-      />
+      />}
     </View>
   );
 };

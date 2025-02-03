@@ -694,11 +694,11 @@ const Dashboard: React.FC<any> = (props: any) => {
         </View>
       </View>
 
-      <UserGuideModal
+      {tinymcedata && tinymcedata[0]?.screen_content && <UserGuideModal
         visible={modalVisible}
         onClose={userGuidCloseModal}
         text_content={tinymcedata && tinymcedata[0]?.screen_content}
-      />
+      />}
     </SafeAreaView>
   );
 };

@@ -1,4 +1,4 @@
-import React, {useCallback, useEffect, useState} from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -12,32 +12,32 @@ import {
   ActivityIndicator,
   Modal,
 } from 'react-native';
-import {COLORS} from '../../../Constants/enums/colorsEnum';
+import { COLORS } from '../../../Constants/enums/colorsEnum';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
-import {useDispatch, useSelector} from 'react-redux';
-import {CONSTANT_TEXT} from '../../../Constants/enums/constantText';
+import { useDispatch, useSelector } from 'react-redux';
+import { CONSTANT_TEXT } from '../../../Constants/enums/constantText';
 import PriceAlertPopup from '../../../Components/PriceAlertModal';
-import {deleteAlert, getAlert} from '../../../apis/Onboarding/authenticationSlice';
-import {postSearchDetail} from '../../../apis/Onboarding/SearchSlice';
+import { deleteAlert, getAlert } from '../../../apis/Onboarding/authenticationSlice';
+import { postSearchDetail } from '../../../apis/Onboarding/SearchSlice';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import DatePicker from 'react-native-date-picker';
 // import {getFormatedDate} from 'react-native-modern-datepicker';
 import moment from 'moment';
-import {normalizeFont, scaleHeight, scaleWidth} from '../../../Constants/enums/Dimensions';
+import { normalizeFont, scaleHeight, scaleWidth } from '../../../Constants/enums/Dimensions';
 import styles from './style';
-import {date} from 'yup';
-import {handleWebViewLink} from '../../../utils/linkings';
+import { date } from 'yup';
+import { handleWebViewLink } from '../../../utils/linkings';
 import StocksPredictions from '../StocksPredictions';
-import {useIsFocused} from '@react-navigation/native';
-import {navigation, goBack} from '../../../Navigation/NavigationService';
-import {ROUTE_NAME, styleBase} from '../../../Constants/enums';
+import { useIsFocused } from '@react-navigation/native';
+import { navigation, goBack } from '../../../Navigation/NavigationService';
+import { ROUTE_NAME, styleBase } from '../../../Constants/enums';
 import LinearGradient from 'react-native-linear-gradient';
-import {showSubscriptionAlert} from '../../../utils/showSubscriptionAlert';
+import { showSubscriptionAlert } from '../../../utils/showSubscriptionAlert';
 import FONTS from '../../../Constants/enums/Fonts';
 import MainContainer from '../../../Components/MainContainer';
 import TitleWithBackBtnHeader from '../../../Components/BackButton/TitleWithBackBtnHeader';
 import UserGuideModal from '../../../Components/Modal/UserGuideModal';
-import {getTinymce} from '../../../apis/Onboarding/TinymceApi/TinymceSlice';
+import { getTinymce } from '../../../apis/Onboarding/TinymceApi/TinymceSlice';
 import AdvertismentComponent from '../../../screens/HomeScreen/AdvertismentComponent';
 import { addCommaToCurrency } from '../../../utils/digitCommaSeparator';
 
@@ -45,12 +45,12 @@ interface SearchDetailProps {
   // navigation: any;
   route: any;
 }
-const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
-  const {segment, symbol} = route.params;
+const SearchDetailScreen: React.FC<SearchDetailProps> = ({ route }) => {
+  const { segment, symbol } = route.params;
   const dispatch = useDispatch();
   const isFocused = useIsFocused();
   const searchDetailData = useSelector(state => state.searchfield);
-  const {isSearchDetailSuccess, isloader, isSearchDetailError} = searchDetailData;
+  const { isSearchDetailSuccess, isloader, isSearchDetailError } = searchDetailData;
 
   const SearchData = isSearchDetailSuccess?.response?.data;
 
@@ -59,7 +59,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
   const parsedObject3 = SearchData && JSON.parse(SearchData?.year_high);
   const authenticationData = useSelector((state: any) => state.authentication);
   const isSubscribed = useSelector(state => state.CreateSubscSlice.isSubscribed);
-  const {isGetAlertSuccess, isdeleteAlertSuccess} = authenticationData;
+  const { isGetAlertSuccess, isdeleteAlertSuccess } = authenticationData;
   const [stockDetail, setStockDetail] = useState();
 
   const [refreshing, setRefreshing] = useState(false);
@@ -75,12 +75,12 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
   const [selectedStartDate, setSelectedStartDate] = useState(today); /// use for selected date
   const [startedDate, setStartedDate] = useState(today); //startDate// use to show current date and
   const TinymceData = useSelector((state: any) => state.TinymceSlice);
-  const {isTinymceSuccess} = TinymceData;
+  const { isTinymceSuccess } = TinymceData;
   const [userGuideModaVisible, setUserGuideModalVisible] = React.useState(false);
   const [tinymcePopUpdata, setTinymcePopUpData] = React.useState([]);
   const [isclick, setIsClick] = React.useState(true);
   const HomeScreeneData = useSelector((state: any) => state.HomeScreenSlice);
-  const {isAdvertisementBannerSuccess} = HomeScreeneData;
+  const { isAdvertisementBannerSuccess } = HomeScreeneData;
   const [topBannerUrl, setTopBannerUrl] = React.useState(null);
   const BannerScreenName = 'detailpage';
 
@@ -89,11 +89,11 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
   }, []);
 
   const handleSearchData = () => {
-    dispatch(postSearchDetail({symbol: symbol, segment: segment, timeframe: formattedDate}));
+    dispatch(postSearchDetail({ symbol: symbol, segment: segment, timeframe: formattedDate }));
   };
 
   const getTinymceData = async () => {
-    dispatch(getTinymce({screen_name: 'detailpage'}));
+    dispatch(getTinymce({ screen_name: 'detailpage' }));
   };
   useEffect(() => {
     getTinymceData(); //Pop up message in modal
@@ -111,7 +111,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
       return () => clearTimeout(timer);
     }
   }, [isTinymceSuccess]);
-  
+
   const userGuidCloseModal = () => {
     setUserGuideModalVisible(false);
     setIsClick(false);
@@ -142,7 +142,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
   const handleCloseModal = date => {
     const newFORMATTED_DATE = moment(date, 'YYYY/MM/DD').format('YYYY-MM-DDTHH:mm:ss');
     // on close date calendar
-    dispatch(postSearchDetail({symbol: symbol, segment: segment, timeframe: newFORMATTED_DATE})); //date dispatch
+    dispatch(postSearchDetail({ symbol: symbol, segment: segment, timeframe: newFORMATTED_DATE })); //date dispatch
   };
   const handleWebView = (symbol: any) => {
     const formattedSymbol = symbol.replaceAll('-', '_');
@@ -154,7 +154,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
   const updateAlerts = async () => {
     const userid = await AsyncStorage.getItem('userId');
     if (userid) {
-      dispatch(getAlert({userid: userid}));
+      dispatch(getAlert({ userid: userid }));
     }
   };
   function formatdDate(date: string): string {
@@ -163,7 +163,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
   useEffect(() => {
     //use this for showing alerts when the page is load
     AsyncStorage.getItem('userId').then(userid => {
-      dispatch(getAlert({userid}));
+      dispatch(getAlert({ userid }));
     });
   }, [getAlert]);
 
@@ -191,7 +191,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
       (item: any) => item.symbol_id == SearchData?.symbol_id,
     );
     setActiveSymbol(SearchData?.symbol_id);
-    dispatch(deleteAlert({id: handledelete?.id}));
+    dispatch(deleteAlert({ id: handledelete?.id }));
   };
 
   const handleAlertEdit = () => {
@@ -205,9 +205,9 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
   const onRefresh = useCallback(() => {
     const newFORMATTED_DATE = moment(startedDate, 'YYYY/MM/DD').format('YYYY-MM-DDTHH:mm:ss');
     setRefreshing(true);
-    dispatch(postSearchDetail({symbol: symbol, segment: segment, timeframe: newFORMATTED_DATE}));
+    dispatch(postSearchDetail({ symbol: symbol, segment: segment, timeframe: newFORMATTED_DATE }));
     AsyncStorage.getItem('userId').then(userid => {
-      dispatch(getAlert({userid}));
+      dispatch(getAlert({ userid }));
     });
     setTimeout(() => {
       setRefreshing(false);
@@ -217,7 +217,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
   function formatDate(date: string): string {
     return moment(date, 'YYYY/MM/DD').format('dddd, MMM D, YYYY');
   }
-  const HeaderCard = ({item}) => {
+  const HeaderCard = ({ item }) => {
     const CategoryCard = item => {
       return (
         <View
@@ -257,7 +257,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
             {isSearchDetailSuccess?.response?.isStar === true && (
               <Image
                 source={IMAGES.STAR_ICON}
-                style={{height: scaleHeight(18), width: scaleWidth(18), marginLeft: scaleWidth(5),resizeMode:'contain'}}
+                style={{ height: scaleHeight(18), width: scaleWidth(18), marginLeft: scaleWidth(5), resizeMode: 'contain' }}
               />
             )}
           </View>
@@ -291,7 +291,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
 
           {/* Sectors */}
           <View style={styles.HoldView}>
-            <View style={{width: item?.recommended?.hold === 'true' ? '80%' : '100%'}}>
+            <View style={{ width: item?.recommended?.hold === 'true' ? '80%' : '100%' }}>
               <CategoryCard item={item} />
             </View>
             {item?.recommended?.hold === 'true' && (
@@ -317,7 +317,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
             }}>
             <TouchableOpacity
               onPress={() => handleWebViewLink(stockDetail?.symbol)}
-              style={{justifyContent: 'center', alignItems: 'center'}}>
+              style={{ justifyContent: 'center', alignItems: 'center' }}>
               <Image
                 alt=""
                 resizeMode="contain"
@@ -329,12 +329,12 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
               </Text>
             </TouchableOpacity>
             <TouchableOpacity
-              style={{justifyContent: 'center', alignItems: 'center'}}
+              style={{ justifyContent: 'center', alignItems: 'center' }}
               onPress={() => handleAlertSubscribe(stockDetail?.symbol, stockDetail?.symbol_id)}>
               <Image
                 alt=""
                 resizeMode="contain"
-                style={[{width: scaleWidth(44), height: scaleHeight(44)}]}
+                style={[{ width: scaleWidth(44), height: scaleHeight(44) }]}
                 source={IMAGES.Addalert}
               />
               <Text style={styles.txtTitle} allowFontScaling={false}>
@@ -344,11 +344,11 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
             {showAlertIcon && (
               <TouchableOpacity // bell icon of alert no use
                 onPress={() => handleAlertEdit()}
-                style={{justifyContent: 'center', alignItems: 'center'}}>
+                style={{ justifyContent: 'center', alignItems: 'center' }}>
                 <Image
                   alt=""
                   resizeMode="contain"
-                  style={[{width: 44, height: 44}]}
+                  style={[{ width: 44, height: 44 }]}
                   source={IMAGES.Edit_Notification}
                 />
                 <Text style={styles.txtTitle} allowFontScaling={false}>
@@ -359,11 +359,11 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
             {showAlertIcon && (
               <TouchableOpacity
                 onPress={() => handleDeleteAlert()}
-                style={{justifyContent: 'center', alignItems: 'center'}}>
+                style={{ justifyContent: 'center', alignItems: 'center' }}>
                 <Image
                   alt=""
                   resizeMode="contain"
-                  style={[{width: 44, height: 44}]}
+                  style={[{ width: 44, height: 44 }]}
                   source={IMAGES.Kill_Notification}
                 />
                 <Text style={styles.txtTitle} allowFontScaling={false}>
@@ -487,14 +487,14 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
             paddingHorizontal: scaleWidth(20),
             paddingVertical: scaleHeight(14),
           }}>
-          <View style={[styleBase.inRow, {marginBottom: scaleHeight(14), marginLeft: 10}]}>
+          <View style={[styleBase.inRow, { marginBottom: scaleHeight(14), marginLeft: 10 }]}>
             {/* <Text allowFontScaling={false} style={styles.SymbolName}>
               {item?.symbol.replace('%26', '&')}
             </Text> */}
             {isSearchDetailSuccess?.response?.isStar === true && (
               <Image
                 source={IMAGES.STAR_ICON}
-                style={{height: scaleHeight(18), width: scaleWidth(18), marginLeft: scaleWidth(5)}}
+                style={{ height: scaleHeight(18), width: scaleWidth(18), marginLeft: scaleWidth(5) }}
               />
             )}
           </View>
@@ -530,7 +530,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
                         : COLORS.Binance_red,
                   },
                 ]}>
-                {addCommaToCurrency(item?.recommended?.buyprice)  || addCommaToCurrency(item?.recommended?.sellprice)  || '--'}
+                {addCommaToCurrency(item?.recommended?.buyprice) || addCommaToCurrency(item?.recommended?.sellprice) || '--'}
               </Text>
             </View>
           </View>
@@ -558,7 +558,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
                 paddingHorizontal: scaleWidth(15),
               }}>
               <Text allowFontScaling={false} style={styles.HighLowPrice}>
-                { addCommaToCurrency(item?.recommended?.low)  || addCommaToCurrency(item?.recommended?.high)  || '--'}
+                {addCommaToCurrency(item?.recommended?.low) || addCommaToCurrency(item?.recommended?.high) || '--'}
               </Text>
             </View>
           </View>
@@ -578,13 +578,13 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
               />
 
               <Text allowFontScaling={false} style={styles.Percentage}>
-               {' '} {item?.recommended?.pct || '--'}
+                {' '} {item?.recommended?.pct || '--'}
               </Text>
             </View>
           </View>
         </View>
         {/* Back Testing */}
-        <View style={{marginHorizontal: scaleWidth(30),borderWidth:1}}>
+        <View style={{ marginHorizontal: scaleWidth(30), borderWidth: 1 }}>
           <Text allowFontScaling={false} style={styles.backtesting}>
             Back Testing
           </Text>
@@ -621,7 +621,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
                     {
                       color:
                         isSearchDetailSuccess?.response?.recommendation?.recommendation_signal ===
-                        'Buy'
+                          'Buy'
                           ? '#339502'
                           : COLORS.Binance_red,
                     },
@@ -636,7 +636,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
             </View>
           )}
           {showbackTesting && (
-            <View style={{marginTop: scaleHeight(8), marginBottom: scaleHeight(10)}}>
+            <View style={{ marginTop: scaleHeight(8), marginBottom: scaleHeight(10) }}>
               <Text allowFontScaling={false} style={styles.txt_SignalSince}>
                 We're giving{' '}
                 <Text
@@ -646,7 +646,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
                     {
                       color:
                         isSearchDetailSuccess?.response?.recommendation?.recommendation_signal ===
-                        'Buy'
+                          'Buy'
                           ? '#339502'
                           : COLORS.Binance_red,
                     },
@@ -689,15 +689,15 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
     check: boolean | string;
     percent: number;
     colors?: string;
-  }> = ({Detail, Value, check, percent, colors = ''}) => {
+  }> = ({ Detail, Value, check, percent, colors = '' }) => {
     return (
       <>
         <View style={styles.Maincontainer}>
           <Text allowFontScaling={false} style={styles.DetailText}>
             {Detail}
           </Text>
-          <View style={{justifyContent: 'center'}}>
-            <View style={{flexDirection: 'row'}}>
+          <View style={{ justifyContent: 'center' }}>
+            <View style={{ flexDirection: 'row' }}>
               <Text allowFontScaling={false} style={styles.textValue}>
                 {Value}
               </Text>
@@ -718,7 +718,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
               <>
                 <Text
                   allowFontScaling={false}
-                  style={{fontSize: normalizeFont(11), fontStyle: 'italic', color: '#000'}}>
+                  style={{ fontSize: normalizeFont(11), fontStyle: 'italic', color: '#000' }}>
                   {parsedObject3?.year_high_gap_pcnt}
                   {parsedObject3?.year_high_gap_pcnt > 0 && '%'} Away from 52 Weeks High
                 </Text>
@@ -743,7 +743,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
               <>
                 <Text
                   allowFontScaling={false}
-                  style={{fontSize: 11, fontStyle: 'italic', color: '#000'}}>
+                  style={{ fontSize: 11, fontStyle: 'italic', color: '#000' }}>
                   {parsedObject?.year_low_gap_pcnt}
                   {parsedObject?.year_low_gap_pcnt && '%'} Away from 52 Weeks Low
                 </Text>
@@ -846,18 +846,18 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
                 Detail={'CURRENT CANDLESTICK\nPATTERN'}
                 Value={[stockDetail?.pattern]}
               />
-              <ContentDetail Detail={'OPEN'} Value={[addCommaToCurrency(stockDetail?.open) ]} />
-              <ContentDetail Detail={'HIGH'} Value={[addCommaToCurrency(stockDetail?.high)  ]} />
-              <ContentDetail Detail={'LOW'} Value={[ addCommaToCurrency(stockDetail?.low) ]} />
-              <ContentDetail Detail={'PREV CLOSE'} Value={[addCommaToCurrency(stockDetail?.previous_close) ]} />
+              <ContentDetail Detail={'OPEN'} Value={[addCommaToCurrency(stockDetail?.open)]} />
+              <ContentDetail Detail={'HIGH'} Value={[addCommaToCurrency(stockDetail?.high)]} />
+              <ContentDetail Detail={'LOW'} Value={[addCommaToCurrency(stockDetail?.low)]} />
+              <ContentDetail Detail={'PREV CLOSE'} Value={[addCommaToCurrency(stockDetail?.previous_close)]} />
               <ContentDetail
                 Detail={`52 Weeks High\nmade ${parsedObject3?.year_high_day_ago} days ago.`}
-                Value={[addCommaToCurrency(parsedObject3?.year_high)  || CONSTANT_TEXT.BLANK_FIELD]}
+                Value={[addCommaToCurrency(parsedObject3?.year_high) || CONSTANT_TEXT.BLANK_FIELD]}
                 check="high"
               />
               <ContentDetail
                 Detail={`52 Weeks Low\nmade ${parsedObject?.year_low_day_ago} days ago.`}
-                Value={[addCommaToCurrency(parsedObject?.year_low)  || '---']}
+                Value={[addCommaToCurrency(parsedObject?.year_low) || '---']}
                 check="low"
               />
             </View>
@@ -891,11 +891,11 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
           </View>
         </ScrollView>
       )}
-      <UserGuideModal
+      {tinymcePopUpdata && tinymcePopUpdata[0]?.screen_content && <UserGuideModal
         visible={userGuideModaVisible}
         onClose={userGuidCloseModal}
         text_content={tinymcePopUpdata && tinymcePopUpdata[0]?.screen_content}
-      />
+      />}s
     </MainContainer>
   );
 };

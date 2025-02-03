@@ -1,15 +1,15 @@
-import React, {useState, useEffect} from 'react';
-import {View, Text, TouchableOpacity, Image, FlatList} from 'react-native';
+import React, { useState, useEffect } from 'react';
+import { View, Text, TouchableOpacity, Image, FlatList } from 'react-native';
 import MainContainer from '../../../Components/MainContainer';
 import styles from './styles';
-import {useDispatch, useSelector} from 'react-redux';
-import {getIndicesTrade} from '../../../apis/Onboarding/TradeApi/TradeSlice';
-import {useIsFocused} from '@react-navigation/native';
-import {Loader} from '../../../Components/Loader';
-import {COLORS, ROUTE_NAME, scaleHeight} from '../../../Constants/enums';
-import {goBack, navigation} from '../../../Navigation/NavigationService';
+import { useDispatch, useSelector } from 'react-redux';
+import { getIndicesTrade } from '../../../apis/Onboarding/TradeApi/TradeSlice';
+import { useIsFocused } from '@react-navigation/native';
+import { Loader } from '../../../Components/Loader';
+import { COLORS, ROUTE_NAME, scaleHeight } from '../../../Constants/enums';
+import { goBack, navigation } from '../../../Navigation/NavigationService';
 import UserGuideModal from '../../../Components/Modal/UserGuideModal';
-import {getTinymce} from '../../../apis/Onboarding/TinymceApi/TinymceSlice';
+import { getTinymce } from '../../../apis/Onboarding/TinymceApi/TinymceSlice';
 import TitleWithBackBtnHeader from '../../../Components/BackButton/TitleWithBackBtnHeader';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
 import AdvertismentComponent from '../../../screens/HomeScreen/AdvertismentComponent';
@@ -29,10 +29,10 @@ const NiftyBankniftyScreen: React.FC = () => {
   const isFocused = useIsFocused();
 
   const TradeSliceData = useSelector((state: any) => state.TradeSlice);
-  const {isloading, isindicesTradeSuccess, isindicesTradeFail} = TradeSliceData;
+  const { isloading, isindicesTradeSuccess, isindicesTradeFail } = TradeSliceData;
 
   const TinymceData = useSelector((state: any) => state.TinymceSlice);
-  const {isTinymceSuccess} = TinymceData;
+  const { isTinymceSuccess } = TinymceData;
   const [userGuideModalVisible, setuserGuideModalVisible] = React.useState(false);
 
   const [tinymcedata, setTinymceData] = React.useState([]);
@@ -41,7 +41,7 @@ const NiftyBankniftyScreen: React.FC = () => {
   const [indicesTradeData, setIndicesTradeData] = React.useState([]);
 
   const HomeScreeneData = useSelector((state: any) => state.HomeScreenSlice);
-  const {isAdvertisementBannerSuccess} = HomeScreeneData;
+  const { isAdvertisementBannerSuccess } = HomeScreeneData;
   const [topBannerUrl, setTopBannerUrl] = React.useState(null);
   const BannerScreenName = 'niftyfiftyscreen';
 
@@ -61,7 +61,7 @@ const NiftyBankniftyScreen: React.FC = () => {
   }, [isindicesTradeSuccess]);
 
   const getTinymceData = async () => {
-    dispatch(getTinymce({screen_name: 'niftyfiftyscreen'}));
+    dispatch(getTinymce({ screen_name: 'niftyfiftyscreen' }));
   };
 
   React.useEffect(() => {
@@ -100,13 +100,13 @@ const NiftyBankniftyScreen: React.FC = () => {
     return <>{topBannerUrl && <AdvertismentComponent bannerUrl={topBannerUrl} />}</>;
   };
   const handleSwing = (symbol: string | number) => {
-    navigation(ROUTE_NAME.RECENT_TRADE, {symbol: symbol, trade_timeframe: 'swing'});
+    navigation(ROUTE_NAME.RECENT_TRADE, { symbol: symbol, trade_timeframe: 'swing' });
   };
   const handleIntraday = (symbol: string | number) => {
-    navigation(ROUTE_NAME.RECENT_TRADE, {symbol: symbol, trade_timeframe: 'intraday'});
+    navigation(ROUTE_NAME.RECENT_TRADE, { symbol: symbol, trade_timeframe: 'intraday' });
   };
 
-  const RenderItem = (item: {item: DataItem}) => {
+  const RenderItem = (item: { item: DataItem }) => {
     return (
       <View style={styles.shadowContainer}>
         <View style={styles.mainContainer}>
@@ -157,16 +157,16 @@ const NiftyBankniftyScreen: React.FC = () => {
             ListHeaderComponent={<Header />}
             data={indicesTradeData}
             showsVerticalScrollIndicator={false}
-            renderItem={({item, index}) => <RenderItem item={item} />}
+            renderItem={({ item, index }) => <RenderItem item={item} />}
             keyExtractor={(item, index) => index.toString()}
           />
         </View>
       )}
-      <UserGuideModal
+      {tinymcedata[0]?.screen_content && <UserGuideModal
         visible={userGuideModalVisible}
         onClose={userGuidCloseModal}
         text_content={tinymcedata[0]?.screen_content}
-      />
+      />}
     </MainContainer>
   );
 };

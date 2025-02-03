@@ -125,11 +125,11 @@ const TradingCallsScreen: React.FC = () => {
           <CloseTradesCalls activeOption={activeCash} />
         )}
       </View>
-      <UserGuideModal
+      {tinymcePopUpdata && tinymcePopUpdata[0]?.screen_content&&<UserGuideModal
         visible={userGuideModaVisible}
         onClose={userGuidCloseModal}
         text_content={tinymcePopUpdata && tinymcePopUpdata[0]?.screen_content}
-      />
+      />}
     </MainContainer>
   );
 };

@@ -1,10 +1,10 @@
 import React from 'react';
-import {StyleSheet, View} from 'react-native';
-import {useIsFocused} from '@react-navigation/native';
-import {useDispatch, useSelector} from 'react-redux';
+import { StyleSheet, View } from 'react-native';
+import { useIsFocused } from '@react-navigation/native';
+import { useDispatch, useSelector } from 'react-redux';
 import MainContainer from '../../Components/MainContainer';
 import TitleWithBackBtnHeader from '../../Components/BackButton/TitleWithBackBtnHeader';
-import {goBack} from '../../Navigation/NavigationService';
+import { goBack } from '../../Navigation/NavigationService';
 import TabBarCompo from './TabBarCompo';
 import OpenTradeAdvisory from './OpenTradeAdvisory';
 import {
@@ -12,9 +12,9 @@ import {
   AdvisoryOpenTrade,
 } from '../../apis/Onboarding/AdvisoryTradeApi/AdvisoryTradeSlice';
 import CloseTradesAdvisory from './CloseTradesAdvisory';
-import {COLORS, scaleHeight, scaleWidth} from '../../Constants/enums';
+import { COLORS, scaleHeight, scaleWidth } from '../../Constants/enums';
 import UserGuideModal from '../../Components/Modal/UserGuideModal';
-import {getTinymce} from '../../apis/Onboarding/TinymceApi/TinymceSlice';
+import { getTinymce } from '../../apis/Onboarding/TinymceApi/TinymceSlice';
 import AdvertismentComponent from '../HomeScreen/AdvertismentComponent';
 
 const AdvisoryScreen: React.FC = () => {
@@ -22,18 +22,18 @@ const AdvisoryScreen: React.FC = () => {
   const isFocused = useIsFocused();
   const [activeTab, setActiveTab] = React.useState('OPEN_TRADE');
   const TinymceData = useSelector((state: any) => state.TinymceSlice);
-  const {isTinymceSuccess} = TinymceData;
+  const { isTinymceSuccess } = TinymceData;
   const [userGuideModaVisible, setUserGuideModalVisible] = React.useState(false);
   const [tinymcePopUpdata, setTinymcePopUpData] = React.useState([]);
   const [isclick, setIsClick] = React.useState(true);
   const HomeScreeneData = useSelector((state: any) => state.HomeScreenSlice);
-  const {isAdvertisementBannerSuccess} = HomeScreeneData;
+  const { isAdvertisementBannerSuccess } = HomeScreeneData;
   const [topBannerUrl, setTopBannerUrl] = React.useState(null);
   const BannerScreenName = 'tradeadvisory';
 
   const getOpenTradeLData = () => {
-    dispatch(AdvisoryOpenTrade({status: 'm'}));
-    dispatch(AdvisoryCloseTrade({status: 'm'}));
+    dispatch(AdvisoryOpenTrade({ status: 'm' }));
+    dispatch(AdvisoryCloseTrade({ status: 'm' }));
   };
 
   React.useEffect(() => {
@@ -43,7 +43,7 @@ const AdvisoryScreen: React.FC = () => {
   }, [isFocused]);
 
   const getTinymceData = async () => {
-    dispatch(getTinymce({screen_name: 'tradeadvisory'}));
+    dispatch(getTinymce({ screen_name: 'tradeadvisory' }));
   };
   React.useEffect(() => {
     getTinymceData(); //Pop up message in modal
@@ -86,11 +86,11 @@ const AdvisoryScreen: React.FC = () => {
         <View style={styles.content}>
           {activeTab === 'OPEN_TRADE' ? <OpenTradeAdvisory /> : <CloseTradesAdvisory />}
         </View>
-        <UserGuideModal
+        {tinymcePopUpdata && tinymcePopUpdata[0]?.screen_content && <UserGuideModal
           visible={userGuideModaVisible}
           onClose={userGuidCloseModal}
           text_content={tinymcePopUpdata && tinymcePopUpdata[0]?.screen_content}
-        />
+        />}
       </View>
     </MainContainer>
   );

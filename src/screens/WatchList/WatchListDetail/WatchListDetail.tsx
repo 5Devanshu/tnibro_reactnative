@@ -1,30 +1,30 @@
-import React, {useCallback, useEffect, useState, useRef} from 'react';
-import {Image, TouchableOpacity, Text, View, FlatList, RefreshControl, Alert} from 'react-native';
+import React, { useCallback, useEffect, useState, useRef } from 'react';
+import { Image, TouchableOpacity, Text, View, FlatList, RefreshControl, Alert } from 'react-native';
 import CreateNewWatchlist from './CreateNewWatchlist';
 import styles from './style';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import {useDispatch, useSelector} from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import {
   addWatchList,
   deleteWatchlist,
   getWatchlist,
   editWatchList,
 } from '../../../apis/Onboarding/watchlistSlice';
-import {StatusBar} from 'react-native';
+import { StatusBar } from 'react-native';
 import AlertModalPopup from './AlertModal';
-import {ActivityIndicator} from 'react-native';
-import {CONSTANT_TEXT} from '../../../Constants/enums/constantText';
-import {useIsFocused} from '@react-navigation/native';
-import {normalizeFont, scaleHeight, scaleWidth} from '../../../Constants/enums/Dimensions';
-import {COLORS} from '../../../Constants/enums/colorsEnum';
+import { ActivityIndicator } from 'react-native';
+import { CONSTANT_TEXT } from '../../../Constants/enums/constantText';
+import { useIsFocused } from '@react-navigation/native';
+import { normalizeFont, scaleHeight, scaleWidth } from '../../../Constants/enums/Dimensions';
+import { COLORS } from '../../../Constants/enums/colorsEnum';
 import Toast from 'react-native-toast-message';
 import MainComponent from '../../../Components/MainContainer';
-import {ToastHandler} from '../../../utils/utils';
+import { ToastHandler } from '../../../utils/utils';
 import UserGuideModal from '../../../Components/Modal/UserGuideModal';
-import {getTinymce} from '../../../apis/Onboarding/TinymceApi/TinymceSlice';
+import { getTinymce } from '../../../apis/Onboarding/TinymceApi/TinymceSlice';
 import TitleWithBackBtnHeader from '../../../Components/BackButton/TitleWithBackBtnHeader';
-import {goBack} from '../../../Navigation/NavigationService';
+import { goBack } from '../../../Navigation/NavigationService';
 import CommonButton from '../../../Components/Button/CommonButton';
 import FONTS from '../../../Constants/enums/Fonts';
 import BottomSheet from '../../../Components/BottomSheet';
@@ -34,7 +34,7 @@ import AdvertismentComponent from '../../../screens/HomeScreen/AdvertismentCompo
 interface WatchListProps {
   navigation: any;
 }
-const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
+const CreateWatchListScreen: React.FC<WatchListProps> = ({ navigation }) => {
   const dispatch = useDispatch();
 
   const watchListData = useSelector(state => state.totalWatchlist);
@@ -63,17 +63,17 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
   const [alertVisible, setAlertVisible] = useState<boolean>(false);
   const [alertWatchlistId, setAlertID] = useState<number>();
   const [alertName, setAlertName] = useState<string>('');
-  const [alerStatus, setAlertStatus] = useState({Buy_Alert: null, Sell_Alert: null});
-  const [watchlistdetail, setWatchListDetail] = useState({Name: '', Desc: ''});
+  const [alerStatus, setAlertStatus] = useState({ Buy_Alert: null, Sell_Alert: null });
+  const [watchlistdetail, setWatchListDetail] = useState({ Name: '', Desc: '' });
   const TinymceData = useSelector((state: any) => state.TinymceSlice);
-  const {isTinymceSuccess} = TinymceData;
+  const { isTinymceSuccess } = TinymceData;
   const [userGuideModalVisible, setuserGuideModalVisible] = React.useState(false);
 
   const [tinymcedata, setTinymceData] = React.useState([]);
   const [isclick, setIsClick] = React.useState(true);
 
   const HomeScreeneData = useSelector((state: any) => state.HomeScreenSlice);
-  const {isAdvertisementBannerSuccess} = HomeScreeneData;
+  const { isAdvertisementBannerSuccess } = HomeScreeneData;
   const [topBannerUrl, setTopBannerUrl] = React.useState(null);
   const BannerScreenName = 'watchlistscreen';
 
@@ -96,7 +96,7 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
     ///onrefresh show the updated watchlist
     setRefreshing(true);
     AsyncStorage.getItem('userId').then(userid => {
-      dispatch(getWatchlist({userid: userid}));
+      dispatch(getWatchlist({ userid: userid }));
     });
     setTimeout(() => {
       setRefreshing(false);
@@ -122,7 +122,7 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
     //use to show all the listing
     let userid = await AsyncStorage.getItem('userId');
     if (userid) {
-      dispatch(getWatchlist({userid: userid}));
+      dispatch(getWatchlist({ userid: userid }));
     }
   };
   useEffect(() => {
@@ -134,12 +134,12 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
     //when user delete || edit || add  the watchlist to show updated list
     let userid = await AsyncStorage.getItem('userId');
     if (userid) {
-      dispatch(getWatchlist({userid: userid}));
+      dispatch(getWatchlist({ userid: userid }));
     }
   };
 
   const getTinymceData = async () => {
-    dispatch(getTinymce({screen_name: 'watchlistscreen'}));
+    dispatch(getTinymce({ screen_name: 'watchlistscreen' }));
   };
   React.useEffect(() => {
     if (isFocused) getTinymceData();
@@ -183,10 +183,10 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
 
   const handleDelete = async (id: number) => {
     const userid = await AsyncStorage.getItem('userId');
-    dispatch(deleteWatchlist({watchlist_id: id, userid: userid}));
+    dispatch(deleteWatchlist({ watchlist_id: id, userid: userid }));
   };
   const handleEdit = (id: number, name: string, desc: string) => {
-    setWatchListDetail({Name: name, Desc: desc});
+    setWatchListDetail({ Name: name, Desc: desc });
     setWatchListId(id);
     setEditModalVisible(true);
   };
@@ -209,7 +209,7 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
         }),
       );
     } else {
-      dispatch(editWatchList({watchlist_id: watchlistId, description: Description, name: title}));
+      dispatch(editWatchList({ watchlist_id: watchlistId, description: Description, name: title }));
     }
   };
   useEffect(() => {
@@ -222,7 +222,7 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
     setAlertVisible(true);
     setAlertID(id);
     setAlertName(name);
-    setAlertStatus({Buy_Alert: buy, Sell_Alert: sell});
+    setAlertStatus({ Buy_Alert: buy, Sell_Alert: sell });
   };
   const closeAlertModal = () => {
     setAlertVisible(false);
@@ -241,7 +241,7 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
   }, [isaddWatchlistError]);
 
   const WatchListUI = (props: any) => {
-    const {item} = props;
+    const { item } = props;
     return (
       <>
         <TouchableOpacity
@@ -257,14 +257,14 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
             <Text allowFontScaling={false} style={styles.watchListName} numberOfLines={2}>
               {item?.name}
             </Text>
-            <View style={{alignItems: 'center', justifyContent: 'center', flexDirection: 'row'}}>
+            <View style={{ alignItems: 'center', justifyContent: 'center', flexDirection: 'row' }}>
               {/* <Text allowFontScaling={false} style={styles.count}>
                 {item?.symbol.length}
               </Text> */}
               <TouchableOpacity>
                 <Image
                   source={IMAGES.detailArrow}
-                  style={{height: scaleHeight(15), width: scaleWidth(10)}}
+                  style={{ height: scaleHeight(15), width: scaleWidth(10) }}
                 />
               </TouchableOpacity>
             </View>
@@ -323,7 +323,7 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
             <View>
               <Image
                 source={IMAGES.Empty_watchList}
-                style={{height: scaleHeight(246), width: scaleWidth(260.82),resizeMode:'contain'}}
+                style={{ height: scaleHeight(246), width: scaleWidth(260.82), resizeMode: 'contain' }}
               />
               <Text
                 style={{
@@ -361,8 +361,8 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
   };
   const renderEmpty = () => {
     return (
-      <View style={{alignItems: 'center', justifyContent: 'center', flex: 1}}>
-        <Text allowFontScaling={false} style={{color: COLORS.Black}}>
+      <View style={{ alignItems: 'center', justifyContent: 'center', flex: 1 }}>
+        <Text allowFontScaling={false} style={{ color: COLORS.Black }}>
           No Watchlist Present...
         </Text>
       </View>
@@ -383,7 +383,7 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
       {topBannerUrl && <AdvertismentComponent bannerUrl={topBannerUrl} />}
 
       {isloader ? (
-        <View style={{flex: 1, alignItems: 'center', justifyContent: 'center'}}>
+        <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
           <ActivityIndicator size={CONSTANT_TEXT.LARGE} color="blue" />
         </View>
       ) : (
@@ -392,7 +392,7 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
           <FlatList
             showsHorizontalScrollIndicator={false}
             data={watchlistData}
-            renderItem={({item}) => <WatchListUI item={item} />}
+            renderItem={({ item }) => <WatchListUI item={item} />}
             keyExtractor={item => item.id}
             refreshControl={
               <RefreshControl
@@ -428,11 +428,11 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({navigation}) => {
         alerStatus={alerStatus}
       />
       {/* </View> */}
-      <UserGuideModal
+      {tinymcedata[0]?.screen_content && <UserGuideModal
         visible={userGuideModalVisible}
         onClose={userGuidCloseModal}
         text_content={tinymcedata[0]?.screen_content}
-      />
+      />}
     </MainComponent>
   );
 };

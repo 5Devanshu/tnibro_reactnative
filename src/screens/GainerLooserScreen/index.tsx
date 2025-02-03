@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   StyleSheet,
   View,
@@ -8,27 +8,27 @@ import {
   SafeAreaView,
   Text,
 } from 'react-native';
-import {Table, TableWrapper, Row, Cell} from 'react-native-table-component';
-import {getGainerData} from '../../apis/Onboarding/gainerSlice';
-import {useDispatch, useSelector} from 'react-redux';
-import {COLORS} from '../../Constants/enums/colorsEnum';
-import {useIsFocused} from '@react-navigation/native';
+import { Table, TableWrapper, Row, Cell } from 'react-native-table-component';
+import { getGainerData } from '../../apis/Onboarding/gainerSlice';
+import { useDispatch, useSelector } from 'react-redux';
+import { COLORS } from '../../Constants/enums/colorsEnum';
+import { useIsFocused } from '@react-navigation/native';
 import moment from 'moment';
-import {Image} from 'react-native';
+import { Image } from 'react-native';
 import IMAGES from '../../Constants/enums/ImagesEnum';
-import {CONSTANT_TEXT} from '../../Constants/enums/constantText';
-import {scaleHeight, scaleWidth} from '../../Constants/enums';
+import { CONSTANT_TEXT } from '../../Constants/enums/constantText';
+import { scaleHeight, scaleWidth } from '../../Constants/enums';
 import UserGuideModal from '../../Components/Modal/UserGuideModal';
-import {getTinymce} from '../../apis/Onboarding/TinymceApi/TinymceSlice';
+import { getTinymce } from '../../apis/Onboarding/TinymceApi/TinymceSlice';
 
-const GainerLooserScreen = ({route, navigation}) => {
-  const {segment, category} = route.params;
+const GainerLooserScreen = ({ route, navigation }) => {
+  const { segment, category } = route.params;
   const dispatch = useDispatch();
   const isFocused = useIsFocused();
   const gainerdata = useSelector((state: any) => state.gainerdata);
-  const {isGainerDataSuccess, isloader} = gainerdata;
+  const { isGainerDataSuccess, isloader } = gainerdata;
   const TinymceData = useSelector((state: any) => state.TinymceSlice);
-  const {isTinymceSuccess} = TinymceData;
+  const { isTinymceSuccess } = TinymceData;
 
   const [istableData, setTableData] = useState<any>([]);
 
@@ -50,7 +50,7 @@ const GainerLooserScreen = ({route, navigation}) => {
     if (isFocused) getTableData();
   }, [isFocused]);
   const getTinymceData = async () => {
-    dispatch(getTinymce({screen_name: category}));
+    dispatch(getTinymce({ screen_name: category }));
   };
   React.useEffect(() => {
     if (isFocused) getTinymceData();
@@ -95,7 +95,7 @@ const GainerLooserScreen = ({route, navigation}) => {
     if (isGainerDataSuccess && isGainerDataSuccess.length > 0) formatTableData();
   }, [isGainerDataSuccess]);
 
-  const formatTableData = () => {};
+  const formatTableData = () => { };
   const headers = ['symbol', 'date', 'buyprice', 'recommended_pChange'];
   const tableData = [];
 
@@ -111,8 +111,8 @@ const GainerLooserScreen = ({route, navigation}) => {
     <SafeAreaView style={styles.container}>
       <TouchableOpacity
         onPress={() => navigation.goBack()}
-        style={{marginHorizontal: scaleWidth(30)}}>
-        <Image source={IMAGES.Back_Icon} style={{height: scaleHeight(42), width: scaleWidth(42)}} />
+        style={{ marginHorizontal: scaleWidth(30) }}>
+        <Image source={IMAGES.Back_Icon} style={{ height: scaleHeight(42), width: scaleWidth(42) }} />
       </TouchableOpacity>
       {isloader ? (
         <View style={styles.loaderContainer}>
@@ -120,23 +120,23 @@ const GainerLooserScreen = ({route, navigation}) => {
         </View>
       ) : (
         <>
-          <ScrollView horizontal={true} style={{marginTop: 5}}>
+          <ScrollView horizontal={true} style={{ marginTop: 5 }}>
             <View>
               {category == 'gainer' ? (
                 <Text
                   allowFontScaling={false}
-                  style={{textAlign: 'center', color: COLORS.Black, fontSize: 20, padding: 5}}>
+                  style={{ textAlign: 'center', color: COLORS.Black, fontSize: 20, padding: 5 }}>
                   TOP GAINERS
                 </Text>
               ) : (
                 <Text
                   allowFontScaling={false}
-                  style={{textAlign: 'center', color: COLORS.Black, fontSize: 20, padding: 5}}>
+                  style={{ textAlign: 'center', color: COLORS.Black, fontSize: 20, padding: 5 }}>
                   SHORT / SELL RECOMMENDATIONS
                 </Text>
               )}
               <ScrollView style={styles.dataWrapper}>
-                <Table borderStyle={{borderWidth: 1, borderColor: '#C1C0B9'}}>
+                <Table borderStyle={{ borderWidth: 1, borderColor: '#C1C0B9' }}>
                   <Row
                     allowFontScaling={false}
                     data={tableHead}
@@ -173,11 +173,11 @@ const GainerLooserScreen = ({route, navigation}) => {
           </ScrollView>
         </>
       )}
-      <UserGuideModal
+      {tinymcedata[0]?.screen_content && <UserGuideModal
         visible={modalVisible}
         onClose={userGuidCloseModal}
         text_content={tinymcedata[0]?.screen_content}
-      />
+      />}
     </SafeAreaView>
   );
 };

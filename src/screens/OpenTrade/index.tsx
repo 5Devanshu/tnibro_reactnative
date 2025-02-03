@@ -82,11 +82,11 @@ const OpenTradeScreen: React.FC = () => {
       <View style={styles.content}>
         {activeTab === 'GREEN_SIGNAL' ? <GreenSignalTrade /> : <RedAlertTrade />}
       </View>
-      <UserGuideModal
+      {tinymcePopUpdata && tinymcePopUpdata[0]?.screen_content&&<UserGuideModal
         visible={userGuideModaVisible}
         onClose={userGuidCloseModal}
         text_content={tinymcePopUpdata && tinymcePopUpdata[0]?.screen_content}
-      />
+      />}
     </MainContainer>
   );
 };

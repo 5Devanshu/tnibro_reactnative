@@ -257,7 +257,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
             {isSearchDetailSuccess?.response?.isStar === true && (
               <Image
                 source={IMAGES.STAR_ICON}
-                style={{height: scaleHeight(18), width: scaleWidth(18), marginLeft: scaleWidth(5)}}
+                style={{height: scaleHeight(18), width: scaleWidth(18), marginLeft: scaleWidth(5),resizeMode:'contain'}}
               />
             )}
           </View>
@@ -482,15 +482,15 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
            }, */}
         <View
           style={{
-            marginTop: 43,
+            marginTop: 20,
             backgroundColor: COLORS.PrimaryWhite,
             paddingHorizontal: scaleWidth(20),
             paddingVertical: scaleHeight(14),
           }}>
           <View style={[styleBase.inRow, {marginBottom: scaleHeight(14), marginLeft: 10}]}>
-            <Text allowFontScaling={false} style={styles.SymbolName}>
+            {/* <Text allowFontScaling={false} style={styles.SymbolName}>
               {item?.symbol.replace('%26', '&')}
-            </Text>
+            </Text> */}
             {isSearchDetailSuccess?.response?.isStar === true && (
               <Image
                 source={IMAGES.STAR_ICON}
@@ -584,7 +584,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
           </View>
         </View>
         {/* Back Testing */}
-        <View style={{marginHorizontal: scaleWidth(35)}}>
+        <View style={{marginHorizontal: scaleWidth(30),borderWidth:1}}>
           <Text allowFontScaling={false} style={styles.backtesting}>
             Back Testing
           </Text>
@@ -592,7 +592,6 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
             <TouchableWithoutFeedback onPress={handleOnPressStartDate}>
               <Image
                 alt=""
-                resizeMode="contain"
                 style={styles.calendarIcon}
                 source={IMAGES.calendar}
               />
@@ -802,9 +801,6 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({route}) => {
             {topBannerUrl && <AdvertismentComponent bannerUrl={topBannerUrl} />}
             <HeaderCard item={stockDetail} />
             <View style={styles.stockDetailContainer}>
-              <Text allowFontScaling={false} style={styles.txtStockDetail}>
-                Stock Details
-              </Text>
               {/* <ContentDetail Detail={'CURRENT PRICE'} Value={stockDetail?.CMP} /> */}
               <ContentDetail
                 Detail={'% CHANGE'}

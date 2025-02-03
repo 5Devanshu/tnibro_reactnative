@@ -59,7 +59,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-around',
     alignItems: 'center',
-    margin: 20,
+    marginHorizontal:20,
     marginLeft:12,
     paddingVertical:5
   },

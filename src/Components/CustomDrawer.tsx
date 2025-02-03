@@ -148,14 +148,13 @@ const CustomDrawerContent = ({ state, navigation }) => {
     return (
       <View style={styles.footerContainer}>
         {/* Banner Section */}
-        {!isPremiumUser && bannerUrl && (
+        {!isPremiumUser && bannerUrl && (<View style={{height:86,margin:20,borderRadius:10,backgroundColor:'#f4f5f7'}}>
           <Image
             source={{ uri: bannerUrl }}
             style={styles.bannerImage}
             resizeMode="cover"
           />
-        )}
-
+        </View>)}
         {/* Social Media */}
         <SocialMediaContainer />
 
@@ -262,14 +261,14 @@ const CustomDrawerContent = ({ state, navigation }) => {
       </ScrollView>
 
       {/* Footer Section */}
-      <Footer />
+      <Footer isPremiumUser={isPremiumUser} bannerUrl={bannerUrl} />
     </View>
   );
 };
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#fff' },
-  greetingContainer: { marginTop: scaleHeight(38), marginLeft: scaleWidth(22), marginBottom: 12 },
+  greetingContainer: { marginTop: scaleHeight(20), marginLeft: scaleWidth(22), marginBottom: 12 },
   greetingIcon: { height: scaleHeight(100), width: scaleWidth(100), resizeMode: 'contain' },
   greetingText: { fontSize: normalizeFont(24), fontWeight: 'bold', color: COLORS.PrimaryBlack, marginTop: scaleHeight(15) },
   usernameText: { fontSize: normalizeFont(24), fontWeight: 'bold', color: COLORS.PrimaryBlack, maxWidth: 250 },
@@ -277,7 +276,7 @@ const styles = StyleSheet.create({
   drawerItemContainer: { flexDirection: 'row', alignItems: 'center', paddingVertical: scaleHeight(8), marginLeft: scaleWidth(20), backgroundColor: '#F4F5F7', borderRadius: scaleWidth(15), marginTop: scaleHeight(15), paddingHorizontal: scaleWidth(12) },
   drawerIcon: { height: scaleHeight(44), width: scaleWidth(44) },
   drawerLabel: { marginLeft: scaleWidth(12), fontSize: normalizeFont(14), fontWeight: '400', color: COLORS.PrimaryBlack },
-  footerContainer: { marginBottom: scaleHeight(20), width: '100%' },
+  footerContainer: { marginBottom: scaleHeight(20), width: '100%'},
   bannerImage: { height: scaleHeight(95), width: '70%', alignSelf: 'center', marginTop: scaleHeight(8) },
   divider: { borderBottomWidth: 0.6, borderColor: '#4A4A4A', marginVertical: 10 },
   versionContainer: { marginLeft: scaleWidth(20) },

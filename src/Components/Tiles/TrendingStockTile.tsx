@@ -28,10 +28,10 @@ const TrendingStockTile: React.FC<IndexData> = ({ item }) => {
         <View style={styles.rowBetweenCenter}>
           {/* Left Section */}
           <View style={styleBase.inRow}>
-            <Image
+            {/* <Image
               source={isBuy ? IMAGES.HOME_SCREEN_ICON.GREEN_FLAG : IMAGES.HOME_SCREEN_ICON.RED_FLAG}
               style={styles.flagIcon}
-            />
+            /> */}
             <View>
               <View style={styleBase.inRow}>
                 <Text style={styles.stockName} allowFontScaling={false}>
@@ -132,7 +132,7 @@ const styles = StyleSheet.create({
   },
   infoContainer: {
     marginTop: scaleHeight(15),
-    paddingHorizontal: scaleWidth(20),
+    paddingHorizontal: scaleWidth(10),
   },
   rowSpaceBetween: {
     flexDirection: 'row',

@@ -95,7 +95,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     flexDirection: 'row',
   },
-  performanceIcon: {height: scaleHeight(19), width: scaleWidth(14.68), marginLeft: scaleWidth(5)},
+  performanceIcon: {height: scaleHeight(19), width: scaleWidth(14.68), marginLeft: scaleWidth(5), resizeMode:"contain"},
   TextRecent: {
     paddingVertical: scaleHeight(8),
     paddingHorizontal: scaleWidth(8),
@@ -112,6 +112,7 @@ const styles = StyleSheet.create({
   calendarIcon: {
     width: scaleWidth(35),
     height: scaleHeight(35),
+    resizeMode:'contain'
   },
   backtestingcontainer: {
     flexDirection: 'row',

@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -14,7 +14,7 @@ import {
 import MainContainer from '../../Components/MainContainer';
 import Header from './Header';
 import LocationBar from '../../Components/BackButton/LocationBar';
-import {COLORS, CONSTANT_TEXT, scaleHeight, styleBase, TAB_BAR_NAME} from '../../Constants/enums';
+import { COLORS, CONSTANT_TEXT, scaleHeight, styleBase, TAB_BAR_NAME } from '../../Constants/enums';
 import CategoryList from './Categories';
 import IndicesList from './IndicesList';
 import BannerCarousel from './Banner';
@@ -23,21 +23,21 @@ import NewsListCard from './NewsListCard';
 import TrendingStock from './TrendingStock';
 import VideoPlayerHomeCpmp from './VideoPlayerScreen/VideoPlayerHomeCpmp';
 import styles from './styles';
-import {useDispatch, useSelector} from 'react-redux';
-import {useIsFocused, useNavigation} from '@react-navigation/native';
+import { useDispatch, useSelector } from 'react-redux';
+import { useIsFocused, useNavigation } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
   advertisement_Banner,
   getHomeScreen,
   home_stock_screen,
 } from '../../apis/Onboarding/HomeScreenApi/HomeScreenSlice';
-import {Loader} from '../../Components/Loader';
+import { Loader } from '../../Components/Loader';
 import TinymceDataComp from './TinymceDataComp';
 import VersionCheck from 'react-native-version-check';
 import VideoModal from '../../Components/VideoModal';
 import AdvertismentComponent from './AdvertismentComponent/index';
 import UserGuideModal from '../../Components/Modal/UserGuideModal';
-import {getTinymce} from '../../apis/Onboarding/TinymceApi/TinymceSlice';
+import { getTinymce } from '../../apis/Onboarding/TinymceApi/TinymceSlice';
 import AdsContainer from './AdsContainer';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 // import {navigation} from '../../Navigation/NavigationService';
@@ -56,9 +56,9 @@ const HomeScreen: React.FC = () => {
     isAdvertisementBannerSuccess,
   } = HomeScreeneData;
   const paymentData = useSelector((state: any) => state.CreateSubscSlice);
-  const {isSubscribed, isPremiumUser} = paymentData;
+  const { isSubscribed, isPremiumUser } = paymentData;
   const TinymceData = useSelector((state: any) => state.TinymceSlice);
-  const {isTinymceSuccess} = TinymceData;
+  const { isTinymceSuccess } = TinymceData;
 
   const [newsData, setNewsData] = useState([]);
   const [topGainers, setTopGainers] = useState([]);
@@ -80,13 +80,13 @@ const HomeScreen: React.FC = () => {
   const HomeScreenBanner = 'homescreen';
 
   const authenticationData = useSelector((store: any) => store?.authentication);
-  const {userData} = authenticationData;
+  const { userData } = authenticationData;
 
   const getHomeScreenData = async () => {
     let userid = await AsyncStorage.getItem('userId');
     if (userid) {
-      dispatch(getHomeScreen({userid: userid}));
-      dispatch(home_stock_screen({userid: userid}));
+      dispatch(getHomeScreen({ userid: userid }));
+      dispatch(home_stock_screen({ userid: userid }));
       dispatch(advertisement_Banner());
     }
   };
@@ -95,7 +95,7 @@ const HomeScreen: React.FC = () => {
       getHomeScreenData();
     }
   }, [isFocused]);
-
+  
   useEffect(() => {
     if (ishomeScreemSuccess?.response) {
       setNewsData(ishomeScreemSuccess?.response?.[0]?.news);
@@ -152,10 +152,10 @@ const HomeScreen: React.FC = () => {
           Platform.OS === 'ios'
             ? await VersionCheck.getLatestVersion(versionConfig)
             : await VersionCheck.getLatestVersion({
-                provider: 'playStore',
-                packageName: 'com.tnibro',
-                ignoreErrors: true,
-              });
+              provider: 'playStore',
+              packageName: 'com.tnibro',
+              ignoreErrors: true,
+            });
 
         if (latestVersion > currentVersion) {
           Alert.alert(
@@ -169,13 +169,13 @@ const HomeScreen: React.FC = () => {
                   Linking.openURL(
                     Platform.OS === 'ios'
                       ? // ? VersionCheck.getAppStoreUrl({appID: '1664406057'})
-                        'https://apps.apple.com/in/app/stockyaari/id1664406057'
-                      : VersionCheck.getPlayStoreUrl({packageName: 'com.tnibro'})['_j'],
+                      'https://apps.apple.com/in/app/stockyaari/id1664406057'
+                      : VersionCheck.getPlayStoreUrl({ packageName: 'com.tnibro' })['_j'],
                   );
                 },
               },
             ],
-            {cancelable: false, onDismiss: () => {}},
+            { cancelable: false, onDismiss: () => { } },
           );
         } else {
           // App is up-to-date; proceed with the app
@@ -211,7 +211,7 @@ const HomeScreen: React.FC = () => {
   }, [navigation]);
   /// user guide popup
   const getTinymceData = async () => {
-    dispatch(getTinymce({screen_name: 'homescreen'}));
+    dispatch(getTinymce({ screen_name: 'homescreen' }));
   };
   useEffect(() => {
     getTinymceData(); //Pop up message in modal
@@ -242,7 +242,7 @@ const HomeScreen: React.FC = () => {
   };
 
   return (
-    <SafeAreaView style={{backgroundColor:'#fff',flex:1}}>
+    <SafeAreaView style={{ backgroundColor: '#fff', flex: 1 }}>
       <View style={styles.Container}>
         <LocationBar showDrawer />
       </View>
@@ -283,11 +283,11 @@ const HomeScreen: React.FC = () => {
         seeAllModal={showVideomodal}
         video={VideoLink && VideoLink}
       />
-      <UserGuideModal
+      {tinymcePopUpdata && tinymcePopUpdata[0]?.screen_content && <UserGuideModal
         visible={userGuideModaVisible}
         onClose={userGuidCloseModal}
         text_content={tinymcePopUpdata && tinymcePopUpdata[0]?.screen_content}
-      />
+      />}
     </SafeAreaView>
   );
 };

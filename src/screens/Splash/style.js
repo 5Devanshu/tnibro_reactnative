@@ -27,11 +27,26 @@ const styles = StyleSheet.create({
     resizeMode: 'contain',
     aspectRatio: 7,
   },
+  loadingText: {
+    marginTop: 10,
+    fontFamily:'Roboto-Black',
+    fontSize: 16,
+    color: '#000',
+    fontWeight: '700',
+    textAlign: 'center',
+  },
+  progressBarContainer: {
+    position: 'absolute',
+    bottom:225,
+    left: '50%',
+    transform: [{ translateX: -100 }], // Center the progress bar horizontally
+    zIndex: 1, // Make sure it appears on top of other elements
+  },
   logosplash: {
     height: scaleHeight(FixedValue.CONSTANT_VALUE_300),
     width: scaleWidth(FixedValue.CONSTANT_VALUE_300),
+    resizeMode:'contain'
   },
-  ////
   version: {
     justifyContent: 'center',
     alignItems: 'center',

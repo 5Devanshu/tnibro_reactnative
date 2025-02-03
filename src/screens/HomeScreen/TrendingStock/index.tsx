@@ -35,7 +35,7 @@ const TrendingStockCard: React.FC<IndexData> = props => {
         <View style={[styleBase.inrowspaceBetween, {paddingHorizontal: scaleWidth(12)}]}>
           {/* left Side data */}
           <View style={[styleBase.inRow]}>
-            <Image
+            {/* <Image
               source={
                 item?.recommendation === 'Buy'
                   ? IMAGES.HOME_SCREEN_ICON.GREEN_FLAG
@@ -45,7 +45,7 @@ const TrendingStockCard: React.FC<IndexData> = props => {
                 height: scaleWidth(24),
                 width: scaleWidth(24),
               }}
-            />
+            /> */}
             <View>
               <View style={styleBase.inRow}>
                 <Text style={styles.stockname} allowFontScaling={false}>

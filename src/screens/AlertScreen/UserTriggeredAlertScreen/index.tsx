@@ -1,5 +1,11 @@
-import React, {useCallback, useEffect} from 'react';
-import {View, Text, Image, StyleSheet, FlatList, ActivityIndicator} from 'react-native';
+import React, { useEffect, useMemo } from 'react';
+import { View, Text, Image, StyleSheet, FlatList, ActivityIndicator } from 'react-native';
+import { useDispatch, useSelector } from 'react-redux';
+import { useIsFocused } from '@react-navigation/native';
+import { useralertTriggeredList } from '../../../apis/Onboarding/totalAlertSlice';
+import MainContainer from '../../../Components/MainContainer';
+import TitleWithBackBtnHeader from '../../../Components/BackButton/TitleWithBackBtnHeader';
+import { goBack } from '../../../Navigation/NavigationService';
 import {
   COLORS,
   CONSTANT_TEXT,
@@ -9,23 +15,14 @@ import {
   scaleWidth,
   styleBase,
 } from '../../../Constants/enums';
-import {useDispatch, useSelector} from 'react-redux';
-import {useIsFocused} from '@react-navigation/native';
 import FONTS from '../../../Constants/enums/Fonts';
-import {useralertTriggeredList} from '../../../apis/Onboarding/totalAlertSlice';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
-import MainContainer from '../../../Components/MainContainer';
-import TitleWithBackBtnHeader from '../../../Components/BackButton/TitleWithBackBtnHeader';
-import {goBack} from '../../../Navigation/NavigationService';
 
 const UserTriggeredAlertScreen: React.FC = () => {
-  const [userAlerts, setUserAlert] = React.useState<any[]>([]);
-  const totalalertData = useSelector((state: any) => state.totalalert);
-
-  const {isUserTriggeredAlertLoad, isUSerTriggeredAlertSuccess} = totalalertData;
-
   const dispatch = useDispatch();
   const isFocused = useIsFocused();
+  const totalalertData = useSelector((state: any) => state.totalalert);
+  const { isUserTriggeredAlertLoad, isUSerTriggeredAlertSuccess } = totalalertData;
 
   useEffect(() => {
     if (isFocused) {
@@ -33,22 +30,15 @@ const UserTriggeredAlertScreen: React.FC = () => {
     }
   }, [isFocused, dispatch]);
 
-  useEffect(() => {
-    if (isUSerTriggeredAlertSuccess) {
-      setUserAlert(isUSerTriggeredAlertSuccess?.response || []);
-    }
-  }, [isUSerTriggeredAlertSuccess]);
+  // Memoizing ListHeader
+  const ListHeaderUserAlert = useMemo(() => (
+    <Text style={styles.headerText} allowFontScaling={false}>
+      {CONSTANT_TEXT.TOTAL_TRIGGER_ALERTS} : {isUSerTriggeredAlertSuccess?.total_length}
+    </Text>
+  ), [isUSerTriggeredAlertSuccess]);
 
-  const ListHeaderUserAlert = useCallback(
-    () => (
-      <Text style={styles.headerText} allowFontScaling={false}>
-        {CONSTANT_TEXT.TOTAL_TRIGGER_ALERTS} : {isUSerTriggeredAlertSuccess?.total_length}
-      </Text>
-    ),
-    [isUSerTriggeredAlertSuccess],
-  );
-
-  const RenderTriggerStock = React.memo(({item}: {item: any}) => (
+  // Memoizing RenderTriggerStock
+  const RenderTriggerStock = React.memo(({ item }: { item: any }) => (
     <View style={styles.container}>
       <View style={styles.row}>
         <View style={styles.icon} />
@@ -85,29 +75,18 @@ const UserTriggeredAlertScreen: React.FC = () => {
       </View>
     </View>
   ));
-  const EmptyList = () => {
-    return (
-      <View
-        style={[
-          styleBase.emptyContainer,
-          {
-            flex: 1,
-            marginTop: 300,
-          },
-        ]}>
-        <Text
-          style={{
-            color: '#2C362C',
-            fontFamily: FONTS.RobotoRegular,
-            fontSize: normalizeFont(20),
-          }}>
-          No Alerts Triggered
-        </Text>
-      </View>
-    );
-  };
+
+  const EmptyList = () => (
+    <View style={[styleBase.emptyContainer, { flex: 1, marginTop: 300 }]}>
+       {/* <Image source={IMAGES.STAR_ICON} style={styles.starIcon} /> */}
+      <Text style={{ color: '#2C362C', fontFamily: FONTS.RobotoRegular, fontSize: normalizeFont(20) }}>
+        No Alerts Triggered
+      </Text>
+    </View>
+  );
+
   return (
-    <MainContainer bgColor="#fff">
+    <MainContainer bgColor={COLORS.PrimaryBackGround}>
       <TitleWithBackBtnHeader
         centerTitle={HEADER_TITLE.YOUR_STOCK_ALERT}
         onPressBackArrow={() => goBack()}
@@ -119,23 +98,25 @@ const UserTriggeredAlertScreen: React.FC = () => {
       ) : (
         <View style={styles.screenContainer}>
           <FlatList
-            data={userAlerts}
-            renderItem={({item}) => <RenderTriggerStock item={item} />}
-            ListHeaderComponent={<ListHeaderUserAlert />}
+            data={isUSerTriggeredAlertSuccess?.response || []}
+            renderItem={({ item }) => <RenderTriggerStock item={item} />}
+            ListHeaderComponent={ListHeaderUserAlert}
             showsVerticalScrollIndicator={false}
-            ListEmptyComponent={<EmptyList />}
+            ListEmptyComponent={EmptyList}
           />
         </View>
       )}
     </MainContainer>
   );
 };
+
 const styles = StyleSheet.create({
   screenContainer: {
     flex: 1,
     marginHorizontal: scaleWidth(30),
   },
   headerText: {
+    marginTop:15,
     color: '#2C362C',
     fontFamily: FONTS.RobotoRegular,
     marginBottom: scaleHeight(16),
@@ -202,4 +183,5 @@ const styles = StyleSheet.create({
     letterSpacing: 0.8,
   },
 });
+
 export default React.memo(UserTriggeredAlertScreen);

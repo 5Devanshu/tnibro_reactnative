@@ -3,10 +3,11 @@ import React from 'react';
 import TitleWithBackBtnHeader from '../../Components/BackButton/TitleWithBackBtnHeader';
 import { CONSTANT_TEXT } from '../../Constants/enums';
 import { goBack } from '../../Navigation/NavigationService';
+import {COLORS } from '../../Constants/enums';
 
 export default function AboutUsScreen() {
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={[styles.container,{backgroundColor:COLORS.PrimaryBackGround}]}>
       <TitleWithBackBtnHeader 
         centerTitle={CONSTANT_TEXT.ABOUT_US} 
         onPressBackArrow={() => goBack()} 
@@ -34,7 +35,6 @@ export default function AboutUsScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
   },
   contentContainer: {
     padding: 16,

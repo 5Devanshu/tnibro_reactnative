@@ -11,6 +11,7 @@ const styles = StyleSheet.create({
     height: '85%',
   },
   mainView: {
+    marginTop:2,
     marginHorizontal: scaleWidth(20),
     flex: 1,
     // backgroundColor: 'red',
@@ -40,9 +41,9 @@ const styles = StyleSheet.create({
   },
   searchIcon: {
     height: 15,
-
+    resizeMode:'contain',
     width: 15,
-    marginRight: 16,
+    margin: 10,
     tintColor: '#6D7985',
   },
   ActivityIndicatorView: {

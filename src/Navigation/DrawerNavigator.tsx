@@ -40,11 +40,11 @@ const DrawerNavigation = () => {
         },
       }}>
       <Drawer.Screen
-        name="Home"
+        name="Drawer Home"
         component={BottomTabNavigator}
         options={{
           drawerLabel: () => null, // Hides the label in the drawer
-          title: 'Home',
+          title: 'Drawer Home',
           headerShadowVisible: false,
           drawerIcon: () => null, // Hides the icon in the drawer
           drawerStyle: {

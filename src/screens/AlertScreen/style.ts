@@ -14,8 +14,8 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   mainContainer: {
+    marginTop:10,
     flex: 1,
-    backgroundColor: '#fff',
   },
   container: {
     flex: 1,

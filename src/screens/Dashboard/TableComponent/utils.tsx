@@ -287,7 +287,7 @@ export function formatTimeIn12Hour(time: string): string {
 export const SuggestiondataWatchlist = [
   {
     id: 1,
-    address: `Recommended price by our algorithm. It's a price on which you should either buy / sell the stock or wait for the candle to close. Never jump on any trade and wait for it to come down again`,
+    address: `Recommended price by our algorithm. It's a price on which you should either buy / sell the stock or wait for the candle to close. Never jump on any trade and wait for it to come down again.`,
     link: 'Click here for video tutorial',
   },
   {
@@ -302,28 +302,28 @@ export const SuggestiondataWatchlist = [
   },
   {
     id: 4,
-    address: `This is the difference between yesterday's closing price and current market price. Its shows gain / loss since the previous day of trading closing.    `,
+    address: `This is the difference between yesterday's closing price and current market price. Its shows gain / loss since the previous day of trading closing.`,
     link: 'Click here for video tutorial',
   },
   {
     id: 5,
-    address: `It shows total today’s volume and also shows how much in %age of either gain or loss since yesterday. It is helpful to understand the demand.`,
+    address: `It shows total today’s volume and also shows how much in percentage of either gain or loss since yesterday. It is helpful to understand the demand.`,
     link: 'Click here for video tutorial',
   },
   {
     id: 6,
-    address: `IIt shows total today’s volume and also shows how much in %age of either gain or loss last 7 days (including today). It is helpful to understand the gaining or decline in demand of stock.`,
+    address: `IIt shows total today’s volume and also shows how much in percentage of either gain or loss last 7 days (including today). It is helpful to understand the gaining or decline in demand of stock.`,
     link: 'Click here for video tutorial',
   },
   {
     id: 7,
-    address: `It shows total today’s volume and also shows how much in %age of either gain or loss last 10 days (including today). It is helpful to understand the gaining or decline in demand of stock.`,
+    address: `It shows total today’s volume and also shows how much in percentage of either gain or loss last 10 days (including today). It is helpful to understand the gaining or decline in demand of stock.`,
     link: 'Click here for video tutorial',
   },
   {
     id: 8,
     address: `This shows that today volume has crossed high volume of past specific no of days. 
-    For Example If today volume is 1lac and showing 45 days ago (below), it means todays volume is the highest volume in past 45 days.`,
+    \n For Example If today volume is 1lac and showing 45 days ago (below), it means todays volume is the highest volume in past 45 days.`,
     link: 'Click here for video tutorial',
   },
   {
@@ -347,18 +347,18 @@ export const SuggestiondataWatchlist = [
     address: `This is the today’s highest price where stock price reached after market open.`,
     link: 'Click here for video tutorial',
   },
-  {id: 13, address: `This is the today’s lowest price`, link: 'Click here for video tutorial'},
-  {id: 14, address: 'Prev closed data', link: 'Click here for video tutorial'},
+  {id: 13, address: `This is the today’s lowest price.`, link: 'Click here for video tutorial'},
+  {id: 14, address: 'Prev closed data.', link: 'Click here for video tutorial'},
   {
     id: 15,
-    address: `It shows a 52 week high price with remaining %age from the current price and showing the number of days ago when the 52 week high was made.
-    You can see a dropdown with a search field in the column. By using this drop down you can increase or reduce the no of days to reduce the search.`,
+    address: `It shows a 52 week high price with remaining percentage from the current price and showing the number of days ago when the 52 week high was made.
+    \n You can see a dropdown with a search field in the column. By using this drop down you can increase or reduce the no of days to reduce the search.`,
     link: 'Click here for video tutorial',
   },
   {
     id: 16,
-    address: `It shows a 52 week high price with remaining %age from the current price and showing the number of days ago when the 52 week high was made.
-    You can see a dropdown with a search field in the column. By using this drop down you can increase or reduce the no of days to reduce the search.`,
+    address: `It shows a 52 week high price with remaining percentage from the current price and showing the number of days ago when the 52 week high was made.
+    \n You can see a dropdown with a search field in the column. By using this drop down you can increase or reduce the no of days to reduce the search.`,
     link: 'Click here for video tutorial',
   },
 ];
@@ -397,17 +397,17 @@ export const Suggestiondata = [
   },
   {
     id: 5,
-    address: `It shows total today’s volume and also shows how much in %age of either gain or loss since yesterday. It is helpful to understand the demand.`,
+    address: `It shows total today’s volume and also shows how much in percentage of either gain or loss since yesterday. It is helpful to understand the demand.`,
     link: 'Click here for video tutorial',
   },
   {
     id: 6,
-    address: `It shows total today’s volume and also shows how much in %age of either gain or loss last 7 days (including today). It is helpful to understand the gaining or decline in demand of stock.`,
+    address: `It shows total today’s volume and also shows how much in percentage of either gain or loss last 7 days (including today). It is helpful to understand the gaining or decline in demand of stock.`,
     link: 'Click here for video tutorial',
   },
   {
     id: 7,
-    address: `It shows total today’s volume and also shows how much in %age of either gain or loss last 10 days (including today). It is helpful to understand the gaining or decline in demand of stock.`,
+    address: `It shows total today’s volume and also shows how much in percentage of either gain or loss last 10 days (including today). It is helpful to understand the gaining or decline in demand of stock.`,
     link: 'Click here for video tutorial',
   },
   {
@@ -441,13 +441,13 @@ export const Suggestiondata = [
   {id: 14, address: 'Prev closed data.', link: ' Click here for video tutorial'},
   {
     id: 15,
-    address: `It shows a 52 week high price with remaining %age from the current price and showing the number of days ago when the 52 week high was made.
+    address: `It shows a 52 week high price with remaining percentage from the current price and showing the number of days ago when the 52 week high was made.
     \n You can see a dropdown with a search field in the column. By using this drop down you can increase or reduce the no of days to reduce the search.`,
     link: 'Click here for video tutorial',
   },
   {
     id: 16,
-    address: `It shows a 52 week high price with remaining %age from the current price and showing the number of days ago when the 52 week high was made.
+    address: `It shows a 52 week high price with remaining percentage from the current price and showing the number of days ago when the 52 week high was made.
     \n You can see a dropdown with a search field in the column. By using this drop down you can increase or reduce the no of days to reduce the search.`,
     link: 'Click here for video tutorial',
   },

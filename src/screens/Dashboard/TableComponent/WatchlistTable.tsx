@@ -37,6 +37,7 @@ import { useIsFocused } from '@react-navigation/native';
 import { handleWebViewLink } from '../../../utils/linkings';
 import styles from './watchlistStyles';
 import Popover from 'react-native-popover-view';
+import { addCommaToCurrency } from '../../../utils/digitCommaSeparator';
 
 interface TableComponentProps {
   isdashboardScreenerSuccess: any;
@@ -957,7 +958,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
               <Text
                 allowFontScaling={false}
                 style={[styles.text, { textAlign: 'right', color: COLORS.Binance_green }]}>
-                {rowData[item]?.buyprice || '---'}
+                {addCommaToCurrency(rowData[item]?.buyprice) || '---'}
               </Text>
               <Text allowFontScaling={false} style={[styles.text, { textAlign: 'right' }]}>
                 {formatDate(rowData[item]?.date)}
@@ -975,7 +976,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
                   <Text
                     allowFontScaling={false}
                     style={[styles.text, { textAlign: 'right', color: COLORS.Binance_red }]}>
-                    {rowData[item]?.sellprice || '---'}
+                    {addCommaToCurrency(rowData[item]?.sellprice) || '---'}
                   </Text>
                   <Text allowFontScaling={false} style={[styles.text, { textAlign: 'right' }]}>
                     {formatDate(rowData[item]?.date)}
@@ -993,9 +994,9 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
             allowFontScaling={false}
             style={[styles.text, { textAlign: 'right', color: COLORS.Black }]}>
             {rowData[item]?.high
-              ? rowData[item]?.high
+              ? addCommaToCurrency(rowData[item]?.high)
               : '-' || rowData[item]?.low
-                ? rowData[item]?.low
+                ? addCommaToCurrency(rowData[item]?.low)
                 : '-'}
           </Text>
           <View style={{ flexDirection: 'row', justifyContent: 'flex-end' }}>
@@ -1109,7 +1110,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
       return (
         <>
           <Text allowFontScaling={false} style={[styles.text]}>
-            {rowData?.open}
+            {addCommaToCurrency(rowData?.open)}
           </Text>
         </>
       );
@@ -1120,7 +1121,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
           <Text
             allowFontScaling={false}
             style={[styles.text, { textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center' }]}>
-            {temp?.year_high || CONSTANT_TEXT.BLANK_FIELD}
+            {addCommaToCurrency(temp?.year_high) || CONSTANT_TEXT.BLANK_FIELD}
           </Text>
           <Text allowFontScaling={false} style={[styles.text]}>
             {temp?.year_high_gap_pcnt || CONSTANT_TEXT.BLANK_FIELD}
@@ -1139,7 +1140,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
           <Text
             allowFontScaling={false}
             style={[styles.text, { textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center' }]}>
-            {temp?.year_low || '---'}
+            {addCommaToCurrency(temp?.year_low) || '---'}
           </Text>
           <Text allowFontScaling={false} style={[styles.text]}>
             {temp?.year_low_gap_pcnt || CONSTANT_TEXT.BLANK_FIELD}

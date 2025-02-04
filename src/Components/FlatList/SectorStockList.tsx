@@ -11,6 +11,7 @@ import {
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import SectorStockEmpty from '../EmptyListView/SectorStockEmpty';
 import FONTS from '../../Constants/enums/Fonts';
+import { addCommaToCurrency } from '../../utils/digitCommaSeparator';
 
 interface SectorStockListProps {
   stockList: Array<{index: number}>;
@@ -33,7 +34,7 @@ const SectorStockList: React.FC<SectorStockListProps> = ({stockList, onSelectSto
             {item?.isStar === true && <Image source={IMAGES.STAR_ICON} style={styles.starStyle} />}
           </View>
           <Text style={styles.currentPrice} allowFontScaling={false}>
-            ₹{item?.close}
+            ₹ {addCommaToCurrency(item?.close)}
           </Text>
         </View>
         <View style={[styleBase.inRow, styleBase.spaceBetween]}>

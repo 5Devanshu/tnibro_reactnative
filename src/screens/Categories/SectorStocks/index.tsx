@@ -1,33 +1,32 @@
-import React, {useEffect, useState} from 'react';
-import {View, StyleSheet, ActivityIndicator} from 'react-native';
+import React, { useEffect } from 'react';
 import moment from 'moment';
-import {COLORS, scaleHeight, scaleWidth} from '../../../Constants/enums';
-import {useIsFocused} from '@react-navigation/native';
+import { COLORS } from '../../../Constants/enums';
+import { useIsFocused } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import MainContainer from '../../../Components/MainContainer';
-import {useDispatch, useSelector} from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import SectorStockHeader from '../../../Components/Headers/SectorStockHeaders';
 import SectorStockList from '../../../Components/FlatList/SectorStockList';
-import {getSectorStock} from '../../../apis/Onboarding/SectorStock/SectorStockSlice';
-import {goBack, navigation} from '../../../Navigation/NavigationService';
+import { getSectorStock } from '../../../apis/Onboarding/SectorStock/SectorStockSlice';
+import { goBack, navigation } from '../../../Navigation/NavigationService';
+import { Loader } from '../../../Components/Loader';
 
-const SectorStocksScreen: React.FC = ({route}) => {
-  const {Sector} = route.params;
+
+const SectorStocksScreen: React.FC = ({ route }) => {
+  const { Sector } = route.params;
   const dispatch = useDispatch();
   const isFocused = useIsFocused();
 
   const [stockaName, setStockaName] = React.useState();
   const [ascendingOrder, setAscendingOrder] = React.useState<boolean>(true);
   const SectorStockData = useSelector((state: any) => state.SectorStockSlice);
-  const {isSectorStockSuccess, isSectorStockError, isLoading} = SectorStockData;
+  const { isSectorStockSuccess, isLoading } = SectorStockData;
 
-  const searchDate = new Date();
-  const formattedDate = moment(searchDate).format('YYYY-MM-DDTHH:mm:ss');
 
   const getSectorStockData = async () => {
     let userid = await AsyncStorage.getItem('userId');
     if (userid) {
-      dispatch(getSectorStock({userid: userid, sector: Sector?.value})); ///JSON.stringify
+      dispatch(getSectorStock({ userid: userid, sector: Sector?.value })); ///JSON.stringify
     }
   };
   React.useEffect(() => {
@@ -58,37 +57,17 @@ const SectorStocksScreen: React.FC = ({route}) => {
   };
   return (
     <MainContainer bgColor={COLORS.PrimaryBackGround}>
-      <View style={styles.mainContainer}>
-        {isLoading ? (
-          <View style={styles.ActivityIndicator}>
-            <ActivityIndicator size="large" color={'blue'} />
-          </View>
-        ) : (
-          <>
-            <SectorStockHeader
-              onPressBackArrow={onPressBack}
-              Sector={Sector}
-              onSortPress={handleSort}
-              ascendingOrder={ascendingOrder}
-            />
-            <SectorStockList stockList={stockaName} onSelectStock={onSelectStock} />
-          </>
-        )}
-      </View>
+      {isLoading && <Loader />}
+      <SectorStockHeader
+        onPressBackArrow={onPressBack}
+        Sector={Sector}
+        onSortPress={handleSort}
+        ascendingOrder={ascendingOrder}
+      />
+      <SectorStockList stockList={stockaName} onSelectStock={onSelectStock} />
     </MainContainer>
   );
 };
-const styles = StyleSheet.create({
-  mainContainer: {
-    flex: 1,
-    paddingTop: scaleHeight(17),
-  },
-  ActivityIndicator: {
-    marginTop: scaleHeight(26),
-    alignSelf: 'center',
-    flex: 1,
-    justifyContent: 'center',
-  },
-});
+
 
 export default SectorStocksScreen;

@@ -1,26 +1,23 @@
-import React, {useEffect, useId, useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {
   ActivityIndicator,
   Image,
   Platform,
-  SafeAreaView,
   Text,
   TextInput,
   TouchableOpacity,
   View,
 } from 'react-native';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
-import TableComponent from '../../Dashboard/TableComponent/TableComponent';
 import {useDispatch, useSelector} from 'react-redux';
-import {Dimensions} from 'react-native';
 import {getSymbolList, getWatchlistTable} from '../../../apis/Onboarding/watchlistSlice';
 import {CONSTANT_TEXT} from '../../../Constants/enums/constantText';
-import SymbolPopup from './ModalComponent';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import WatchTableComponent from '../../Dashboard/TableComponent/WatchlistTable';
-import styles from './style';
 import MainContainer from '../../../Components/MainContainer';
 import {scaleHeight, scaleWidth} from '../../../Constants/enums';
+import SymbolPopup from './ModalComponent';
+import styles from './style';
 
 interface WatchListProps {
   navigation: any;
@@ -29,7 +26,6 @@ interface WatchListProps {
 const WatchListTable: React.FC<WatchListProps> = ({navigation, route}) => {
   const {watchlist_id, name, description} = route.params;
   const dispatch = useDispatch();
-  const {height} = Dimensions.get('window');
   const [searchQuery, setSearchQuery] = useState('');
   const [WatchListData, setWatchListData] = useState();
   const [originalData, setOriginalData] = useState([]);

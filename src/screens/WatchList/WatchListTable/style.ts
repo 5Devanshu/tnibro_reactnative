@@ -22,7 +22,7 @@ const styles = StyleSheet.create({
   backIcon: {
     height: scaleHeight(42),
     width: scaleWidth(42),
-    // tintColor: '#339502',
+    resizeMode:'contain'
   },
   searchBox: {
     backgroundColor: '#fff',

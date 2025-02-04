@@ -38,6 +38,8 @@ import VideoModal from '../../Components/VideoModal';
 import AdvertismentComponent from './AdvertismentComponent/index';
 import UserGuideModal from '../../Components/Modal/UserGuideModal';
 import { getTinymce } from '../../apis/Onboarding/TinymceApi/TinymceSlice';
+import DeviceInfo from 'react-native-device-info';
+import { uploadFcmToken } from '../../apis/Onboarding/authenticationSlice';
 import AdsContainer from './AdsContainer';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 // import {navigation} from '../../Navigation/NavigationService';
@@ -82,19 +84,59 @@ const HomeScreen: React.FC = () => {
   const authenticationData = useSelector((store: any) => store?.authentication);
   const { userData } = authenticationData;
 
+  const [deviceDetail, setDeviceDetail] = useState({
+    getUniqueId: '',
+    getDeviceName: '',
+    getDeviceType: '',
+  });
+  
   const getHomeScreenData = async () => {
-    let userid = await AsyncStorage.getItem('userId');
-    if (userid) {
-      dispatch(getHomeScreen({ userid: userid }));
-      dispatch(home_stock_screen({ userid: userid }));
+    try {
+      const userid = await AsyncStorage.getItem('userId');
+      const oneSignal_userId = await AsyncStorage.getItem('oneSignal_userId');
+  
+      if (!userid) return; // Exit early if no userid
+  
+      dispatch(getHomeScreen({ userid }));
+      dispatch(home_stock_screen({ userid }));
       dispatch(advertisement_Banner());
+  
+      if (oneSignal_userId) {
+        dispatch(
+          uploadFcmToken({
+            userid,
+            notify_token: oneSignal_userId,
+            device_name: deviceDetail.getDeviceName,
+            device_type: deviceDetail.getDeviceType,
+            device_id: deviceDetail.getUniqueId,
+          })
+        );
+      }
+    } catch (error) {
+      console.error('Error fetching home screen data:', error);
     }
   };
+  ``
+  
   React.useEffect(() => {
     if (isFocused) {
       getHomeScreenData();
     }
   }, [isFocused]);
+
+  const getDeviceInfo = async () => {
+    const UniqueId = await DeviceInfo.getUniqueId();
+    const deviceName = await DeviceInfo.getDeviceName();
+    const DeviceType = await DeviceInfo.getDeviceType();
+    setDeviceDetail({
+      getUniqueId: UniqueId,
+      getDeviceName: deviceName,
+      getDeviceType: DeviceType,
+    });
+  };
+  useEffect(() => {
+    getDeviceInfo();
+  }, []);
   
   useEffect(() => {
     if (ishomeScreemSuccess?.response) {

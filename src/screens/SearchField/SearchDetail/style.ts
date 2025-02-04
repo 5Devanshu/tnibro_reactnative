@@ -65,6 +65,7 @@ const styles = StyleSheet.create({
   stockDetailContainer: {
     backgroundColor: COLORS.PrimaryWhite,
     paddingBottom: scaleHeight(50),
+    paddingTop:20,
   },
   noResultContainer: {
     alignItems: 'center',

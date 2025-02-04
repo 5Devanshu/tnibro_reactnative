@@ -39,6 +39,7 @@ import UserGuideModal from '../../../Components/Modal/UserGuideModal';
 import { getTinymce } from '../../../apis/Onboarding/TinymceApi/TinymceSlice';
 import AdvertismentComponent from '../../../screens/HomeScreen/AdvertismentComponent';
 import { addCommaToCurrency } from '../../../utils/digitCommaSeparator';
+import { Loader } from '../../../Components/Loader';
 
 interface SearchDetailProps {
   // navigation: any;
@@ -685,7 +686,6 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({ route }) => {
       </SafeAreaView>
     );
   };
-  // const ContentDetail = ({item, Detail, Value, check, percent, colors = ''}) => {
   const ContentDetail: React.FC<{
     Detail: string;
     Value: string | number;
@@ -781,7 +781,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({ route }) => {
 
       {isloader ? (
         <View style={styles.ActivityIndicator}>
-          <ActivityIndicator size={CONSTANT_TEXT.LARGE} color="blue" />
+          <Loader/>
         </View>
       ) : isSearchDetailError ? (
         <View style={styles.loaderContainer}>

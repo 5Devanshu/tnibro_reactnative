@@ -66,7 +66,7 @@ const CreateNewWatchlist = (props: any) => {
         <View style={styles.modalContent}>
           <View>
             <Text allowFontScaling={false} style={styles.nameLabel}>
-              Create new watchlist
+              Create New Watchlist
             </Text>
             <TextInput
               allowFontScaling={false}
@@ -112,7 +112,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     bottom: 0,
     paddingHorizontal: scaleWidth(30),
-    paddingBottom: scaleHeight(45),
+    paddingBottom: scaleHeight(10),
   },
   bottomModal: {
     height: scaleHeight(400),
@@ -132,7 +132,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   nameLabel: {
-    marginTop: scaleHeight(5),
+    marginVertical: scaleHeight(10),
     color: COLORS.BorderColor,
     fontSize: normalizeFont(16),
     fontFamily: FONTS.RobotoMedium,

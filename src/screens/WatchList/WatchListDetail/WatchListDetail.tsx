@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState, useRef } from 'react';
-import { Image, TouchableOpacity, Text, View, FlatList, RefreshControl, Alert } from 'react-native';
+import { Image, TouchableOpacity, Text, View, FlatList, RefreshControl, Alert, StyleSheet } from 'react-native';
 import CreateNewWatchlist from './CreateNewWatchlist';
 import styles from './style';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
@@ -11,9 +11,7 @@ import {
   getWatchlist,
   editWatchList,
 } from '../../../apis/Onboarding/watchlistSlice';
-import { StatusBar } from 'react-native';
 import AlertModalPopup from './AlertModal';
-import { ActivityIndicator } from 'react-native';
 import { CONSTANT_TEXT } from '../../../Constants/enums/constantText';
 import { useIsFocused } from '@react-navigation/native';
 import { normalizeFont, scaleHeight, scaleWidth } from '../../../Constants/enums/Dimensions';
@@ -27,9 +25,12 @@ import TitleWithBackBtnHeader from '../../../Components/BackButton/TitleWithBack
 import { goBack } from '../../../Navigation/NavigationService';
 import CommonButton from '../../../Components/Button/CommonButton';
 import FONTS from '../../../Constants/enums/Fonts';
-import BottomSheet from '../../../Components/BottomSheet';
-import MenuButton from '../../../Components/MenuButton/MenuButton';
 import AdvertismentComponent from '../../../screens/HomeScreen/AdvertismentComponent';
+import FontAwesome5 from 'react-native-vector-icons/FontAwesome5'
+import { Menu, MenuOption, MenuOptions, MenuTrigger } from 'react-native-popup-menu';
+import { Loader } from '../../../Components/Loader';
+
+
 
 interface WatchListProps {
   navigation: any;
@@ -246,13 +247,14 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({ navigation }) => {
       <>
         <TouchableOpacity
           style={styles.container}
-          onPress={() =>
-            navigation.navigate('WatchListTable', {
-              watchlist_id: item?.id,
-              name: item?.name,
-              description: item?.description,
-            })
-          }>
+        // onPress={() =>
+        //   navigation.navigate('WatchListTable', {
+        //     watchlist_id: item?.id,
+        //     name: item?.name,
+        //     description: item?.description,
+        //   })
+        // }
+        >
           <View style={styles.header}>
             <Text allowFontScaling={false} style={styles.watchListName} numberOfLines={2}>
               {item?.name}
@@ -261,48 +263,60 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({ navigation }) => {
               {/* <Text allowFontScaling={false} style={styles.count}>
                 {item?.symbol.length}
               </Text> */}
-              <TouchableOpacity>
-                <Image
-                  source={IMAGES.detailArrow}
-                  style={{ height: scaleHeight(15), width: scaleWidth(10) }}
-                />
-              </TouchableOpacity>
+              <Menu>
+                <MenuTrigger >
+                  <FontAwesome5 name={'ellipsis-v'}
+                    size={20}
+                    color={'#000'} />
+                </MenuTrigger>
+                <MenuOptions optionsContainerStyle={style.menuOptions}>
+                  <MenuOption style={style.menuItem} value={1} onSelect={() => null}>
+                    <View style={style.menuRow}>
+                      <Image source={IMAGES.BOTTOM_TAB_ICON.add_watchlist} style={style.menuIcon} />
+                      <Text style={style.menuText}>Add Stock</Text>
+                    </View>
+                  </MenuOption>
+                  <MenuOption style={style.menuItem} value={2} onSelect={() => handleEdit(item?.id, item?.name, item?.description)}>
+                    <View style={style.menuRow}>
+                      <Image source={IMAGES.BOTTOM_TAB_ICON.edit_watchlist} style={style.menuIcon} />
+                      <Text style={style.menuText}>Edit Watchlist</Text>
+                    </View>
+                  </MenuOption>
+                  <MenuOption style={style.menuItem} value={3} onSelect={() => {
+                    Alert.alert(
+                      'Delete this Watchlist',
+                      'Are you sure you want to delete this watchlist? All your data will be removed.',
+                      [
+                        { text: CONSTANT_TEXT.YES_DELETE, onPress: () => handleDelete(item?.id), style: 'destructive' },
+                        { text: CONSTANT_TEXT.NOT_NOW },
+                      ]
+                    );
+                  }}>
+                    <View style={style.menuRow}>
+                      <Image source={IMAGES.BOTTOM_TAB_ICON.delete_watchlist} style={style.menuIcon} />
+                      <Text style={style.menuText}>Delete Watchlist</Text>
+                    </View>
+                  </MenuOption>
+                </MenuOptions>
+              </Menu>
             </View>
           </View>
 
-          <View style={styles.buttonsContainer}>
+          {/* <View style={styles.buttonsContainer}>
             <TouchableOpacity
-              style={styles.editButton}
-              onPress={() => {
-                handleEdit(item?.id, item?.name, item?.description);
-              }}>
+              style={styles.editButton}>
               <Text allowFontScaling={false} style={styles.buttonText}>
                 EDIT
               </Text>
             </TouchableOpacity>
             <TouchableOpacity
               style={styles.deleteButton}
-              onPress={() => {
-                Alert.alert(
-                  'Delete this Watchlist',
-                  'Are you sure you want to delete this watchlist? All your data will be removed.',
-                  [
-                    {
-                      text: CONSTANT_TEXT.YES_DELETE,
-                      onPress: () => handleDelete(item?.id),
-                      style: 'destructive',
-                    },
-                    {
-                      text: CONSTANT_TEXT.NOT_NOW,
-                    },
-                  ],
-                );
-              }}>
+            >
               <Text allowFontScaling={false} style={styles.buttonText}>
                 {CONSTANT_TEXT.DELETE}
               </Text>
             </TouchableOpacity>
-          </View>
+          </View> */}
         </TouchableOpacity>
       </>
     );
@@ -349,7 +363,7 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({ navigation }) => {
             </View>
           )}
           <CommonButton
-            text="Create WatchList"
+            text="Create Watchlist"
             onPress={handleOpenModal}
             paddingVertical={scaleHeight(16)}
             paddingHorizontal={scaleWidth(70)}
@@ -374,18 +388,9 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({ navigation }) => {
   return (
     <MainComponent>
       <TitleWithBackBtnHeader centerTitle="Watchlist" onPressBackArrow={onGoBack} />
-      {/* <MenuButton
-        onPress={() => {
-         
-        }}
-      /> */}
-      {/* <View style={styles.scrollView}> */}
       {topBannerUrl && <AdvertismentComponent bannerUrl={topBannerUrl} />}
-
       {isloader ? (
-        <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
-          <ActivityIndicator size={CONSTANT_TEXT.LARGE} color="blue" />
-        </View>
+        <Loader />
       ) : (
         <View style={styles.keyboardAvoidingView}>
           {/* <WatchlistHeader /> */}
@@ -437,3 +442,28 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({ navigation }) => {
   );
 };
 export default CreateWatchListScreen;
+
+const style = StyleSheet.create({
+  menuOptions: {
+    padding: 10,
+    elevation: 7,
+    borderRadius: 4,
+    borderColor: '#228B22'
+  },
+  menuItem: {
+    paddingVertical: 10,
+    paddingHorizontal: 5,
+  },
+  menuRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  menuIcon: {
+    width: 20,
+    height: 20,
+    marginRight: 10,
+  },
+  menuText: {
+    fontSize: 16,
+  },
+});

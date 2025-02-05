@@ -1,4 +1,4 @@
-import React, {useState, useEffect} from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   FlatList,
   View,
@@ -12,21 +12,21 @@ import MainContainer from '../../Components/MainContainer';
 import BackWithCenterIcons from '../../Components/BackButton/BackWithCenterIcons';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import styles from './styles';
-import {useDispatch, useSelector} from 'react-redux';
-import {getTradedata, getclearDate} from '../../apis/Onboarding/TradeApi/TradeSlice';
-import {useIsFocused} from '@react-navigation/native';
-import {Loader} from '../../Components/Loader';
-import {formatDate, formatTimeIn12Hour} from '../Dashboard/TableComponent/utils';
-import {COLORS, scaleHeight, scaleWidth} from '../../Constants/enums';
+import { useDispatch, useSelector } from 'react-redux';
+import { getTradedata, getclearDate } from '../../apis/Onboarding/TradeApi/TradeSlice';
+import { useIsFocused } from '@react-navigation/native';
+import { Loader } from '../../Components/Loader';
+import { formatDate, formatTimeIn12Hour } from '../Dashboard/TableComponent/utils';
+import { COLORS, scaleHeight, scaleWidth } from '../../Constants/enums';
 import TradesEmpty from '../../Components/EmptyListView/TradesEmpty';
 import PriceAlertPopup from '../../Components/PriceAlertModal';
 import AlertPopupIntraday from './AlertPopupIntraday';
-import {active_topup} from '../../apis/Onboarding/PaymentApi/CreateSubscSlice';
+import { active_topup } from '../../apis/Onboarding/PaymentApi/CreateSubscSlice';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import {showSubscriptionAlert} from '../../utils/showSubscriptionAlert';
-import {getAlert} from '../../apis/Onboarding/authenticationSlice';
+import { showSubscriptionAlert } from '../../utils/showSubscriptionAlert';
+import { getAlert } from '../../apis/Onboarding/authenticationSlice';
 import TitleWithBackBtnHeader from '../../Components/BackButton/TitleWithBackBtnHeader';
-import {goBack} from '../../Navigation/NavigationService';
+import { goBack } from '../../Navigation/NavigationService';
 import { addCommaToCurrency } from '../../utils/digitCommaSeparator';
 
 interface Trace {
@@ -40,10 +40,10 @@ interface TradeItem {
   price: string;
 }
 interface RenderItemProps {
-  item: [TradeItem, TradeItem, {'profit/loss': number}]; // Assuming this is the structure of your data
+  item: [TradeItem, TradeItem, { 'profit/loss': number }]; // Assuming this is the structure of your data
 }
-const RecentTradeScreen: React.FC = ({route}) => {
-  const {symbol, trade_timeframe} = route.params;
+const RecentTradeScreen: React.FC = ({ route }) => {
+  const { symbol, trade_timeframe } = route.params;
   const dispatch = useDispatch();
   const isFocused = useIsFocused();
   const obj = {
@@ -51,10 +51,10 @@ const RecentTradeScreen: React.FC = ({route}) => {
     intraday: '15-min',
   };
   const TradeSliceData = useSelector((state: any) => state.TradeSlice);
-  const {isTradeDataSuccess, isTradeDataFail, isloader} = TradeSliceData;
+  const { isTradeDataSuccess, isTradeDataFail, isloader } = TradeSliceData;
 
   const authenticationData = useSelector((state: any) => state.authentication);
-  const {isGetAlertSuccess} = authenticationData;
+  const { isGetAlertSuccess } = authenticationData;
 
   const isSubscribed = useSelector(state => state.CreateSubscSlice.isSubscribed);
   const [tradeData, setTradeData] = useState([]);
@@ -81,8 +81,8 @@ const RecentTradeScreen: React.FC = ({route}) => {
 
   useEffect(() => {
     AsyncStorage.getItem('userId').then(userid => {
-      dispatch(getAlert({userid: userid})); //comment this
-      dispatch(active_topup({userid: userid}));
+      dispatch(getAlert({ userid: userid })); //comment this
+      dispatch(active_topup({ userid: userid }));
     });
   }, []);
 
@@ -138,7 +138,7 @@ const RecentTradeScreen: React.FC = ({route}) => {
           Current Trade
         </Text>
         <View style={styles.tradeDetailcontainer}>
-          <View style={{width: '70%'}}>
+          <View style={{ width: '70%' }}>
             {/* Date */}
             <View style={styles.Datecontainer}>
               <View style={styles.flexDire}>
@@ -153,7 +153,7 @@ const RecentTradeScreen: React.FC = ({route}) => {
                   style={{
                     height: scaleHeight(20),
                     width: scaleWidth(100),
-                    resizeMode:'contain'
+                    resizeMode: 'contain'
                   }}
                   source={IMAGES.SUBSCRIPTION_LOCK.BlueBackground}
                 />
@@ -177,7 +177,7 @@ const RecentTradeScreen: React.FC = ({route}) => {
                 {!isSubscribed ? (
                   <Image
                     alt=""
-                    style={{height: scaleHeight(20), width: scaleWidth(100)}}
+                    style={{ height: scaleHeight(20), width: scaleWidth(100) }}
                     source={IMAGES.SUBSCRIPTION_LOCK.BlueBackground}
                   />
                 ) : (
@@ -192,7 +192,7 @@ const RecentTradeScreen: React.FC = ({route}) => {
               {!isSubscribed ? (
                 <Image
                   alt=""
-                  style={{height: scaleHeight(20), width: '100%',resizeMode:'contain'}}
+                  style={{ height: scaleHeight(20), width: '100%', resizeMode: 'contain' }}
                   source={IMAGES.SUBSCRIPTION_LOCK.BlurRectangle}
                 />
               ) : (
@@ -233,7 +233,7 @@ const RecentTradeScreen: React.FC = ({route}) => {
                       },
                     ]}
                     allowFontScaling={false}>
-                    {tradeData?.[0]?.current_trade?.price}
+                    {addCommaToCurrency(tradeData?.[0]?.current_trade?.price)}
                   </Text>
                 </View>
               )}
@@ -296,12 +296,13 @@ const RecentTradeScreen: React.FC = ({route}) => {
                 ]}
                 allowFontScaling={false}>
                 {tradeData?.[0]?.current_trade?.points > 0
-                  ? `₹${(tradeData?.[0]?.current_trade?.points * isTradeDataSuccess?.price).toFixed(
-                      2,
-                    )}`
-                  : `₹${(tradeData?.[0]?.current_trade?.points * isTradeDataSuccess?.price).toFixed(
-                      2,
-                    )}`}
+                  ? `₹${addCommaToCurrency(
+                    (tradeData?.[0]?.current_trade?.points * isTradeDataSuccess?.price).toFixed(2)
+                  )}`
+                  : `₹${addCommaToCurrency(
+                    (tradeData?.[0]?.current_trade?.points * isTradeDataSuccess?.price).toFixed(2)
+                  )}`}
+
               </Text>
             </View>
           </View>
@@ -412,8 +413,8 @@ const RecentTradeScreen: React.FC = ({route}) => {
               {item?.item[0]?.recommendation === 'Buy' ? <GREENSIGNAL /> : <REDALERT />}
               <Text style={[styles.redtextdetail]} allowFontScaling={false}>
                 {formatDate(item?.item[0]?.timeframe)} {''}
-                {timeinsec[1] === '00:00:00' ? '' : time} at 
-                <Text style={{fontWeight: '600'}}>{addCommaToCurrency(item?.item[0]?.price)}</Text>
+                {timeinsec[1] === '00:00:00' ? '' : time} at
+                <Text style={{ fontWeight: '600' }}> {addCommaToCurrency(item?.item[0]?.price)}</Text>
               </Text>
             </View>
 
@@ -422,8 +423,8 @@ const RecentTradeScreen: React.FC = ({route}) => {
               <Text style={styles.redtextdetail} allowFontScaling={false}>
                 {formatDate(item?.item[1]?.timeframe)}
                 {' '}
-                {timeinsec2[1] === '00:00:00' ? '' : time2} at 
-                <Text style={{fontWeight: '600'}}>{addCommaToCurrency(item?.item[1]?.price)}</Text>
+                {timeinsec2[1] === '00:00:00' ? '' : time2} at
+                <Text style={{ fontWeight: '600' }}> {addCommaToCurrency(item?.item[1]?.price)}</Text>
               </Text>
             </View>
           </View>
@@ -438,14 +439,14 @@ const RecentTradeScreen: React.FC = ({route}) => {
                 {Points(item)}
                 {'\n'}
               </Text>
-               
+
               {Points(item) === 'Loss'
-                ? `-${item?.item[2]?.['profit/loss']} \n Points\n₹-${(
-                    item?.item[2]?.['profit/loss'] * isTradeDataSuccess?.price
-                  ).toFixed(2)}`
+                ? `-${item?.item[2]?.['profit/loss']} \n Points\n₹-${addCommaToCurrency(
+                  (item?.item[2]?.['profit/loss'] * isTradeDataSuccess?.price).toFixed(2)
+                )}`
                 : `${item?.item[2]?.['profit/loss']}  \nPoints\n ₹${addCommaToCurrency(
-                    item?.item[2]?.['profit/loss'] * isTradeDataSuccess?.price
-                  )}`}
+                  (item?.item[2]?.['profit/loss'] * isTradeDataSuccess?.price).toFixed(2)
+                )}`}
               {' '}
             </Text>
           </View>
@@ -496,7 +497,7 @@ const RecentTradeScreen: React.FC = ({route}) => {
             ListHeaderComponent={<Header />}
             showsVerticalScrollIndicator={false}
             ListEmptyComponent={() => <TradesEmpty />}
-            renderItem={({item, index}) => <RenderItem item={item} index={index} />}
+            renderItem={({ item, index }) => <RenderItem item={item} index={index} />}
             keyExtractor={(item, index) => index.toString()} // Use index as key for each item
             refreshControl={
               <RefreshControl

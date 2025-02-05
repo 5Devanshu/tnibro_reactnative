@@ -3,6 +3,7 @@ import {
   ActivityIndicator,
   Image,
   Platform,
+  SafeAreaView,
   Text,
   TextInput,
   TouchableOpacity,
@@ -82,8 +83,7 @@ const WatchListTable: React.FC<WatchListProps> = ({navigation, route}) => {
     setModalVisible(false);
   };
   return (
-    <MainContainer bgColor="#E5FFED">
-      <View style={styles.backgroundcolor}>
+      <SafeAreaView style={styles.backgroundcolor}>
         <View style={styles.container}>
           <View
             style={{
@@ -176,8 +176,7 @@ const WatchListTable: React.FC<WatchListProps> = ({navigation, route}) => {
             />
           )}
         </View>
-      </View>
-    </MainContainer>
+      </SafeAreaView>
   );
 };
 export default WatchListTable;

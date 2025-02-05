@@ -101,7 +101,10 @@ const IMAGES = {
     profileLogo: require('../../assets/images/Tabs/profileLogo.png'),
     HomeSearch: require('../../assets/images/Tabs/HomeSearch.png'),
     FilterIcon: require('../../assets/images/Tabs/FilterIcon.png'),
-    Clock : require('../../assets/images/Tabs/clock.png')
+    Clock : require('../../assets/images/Tabs/clock.png'),
+    add_watchlist: require('../../assets/images/Tabs/Plus.png'),
+    edit_watchlist: require('../../assets/images/Tabs/Edit.png'),
+    delete_watchlist: require('../../assets/images/Tabs/Delete.png'),
   },
   DRAWER_TAB_ICON: {
     HELP_ICON: require('../../assets/images/Tabs/HelpIcon.png'),

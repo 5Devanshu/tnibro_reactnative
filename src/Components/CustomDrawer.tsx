@@ -197,7 +197,7 @@ const CustomDrawerContent = ({ state, navigation }) => {
           <Image source={icon} style={styles.greetingIcon} />
         </TouchableOpacity>
         <Text style={styles.greetingText}>{greeting} !</Text>
-        <Text style={styles.usernameText}>{getProfileSuccess?.username ?? 'user_00'}</Text>
+        <Text style={styles.usernameText}>{getProfileSuccess?.username ?? 'Guest User'}</Text>
         <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 6 }}>
           <Text style={styles.marketStatus}>Market Status</Text>
           <Text

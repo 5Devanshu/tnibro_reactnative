@@ -45,7 +45,7 @@ const styles = StyleSheet.create({
   logosplash: {
     height: scaleHeight(FixedValue.CONSTANT_VALUE_300),
     width: scaleWidth(FixedValue.CONSTANT_VALUE_300),
-    marginBottom:150,
+    marginBottom:180,
     resizeMode:'contain'
   },
   version: {

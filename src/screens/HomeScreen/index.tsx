@@ -7,16 +7,11 @@ import {
   Alert,
   Linking,
   Platform,
-  Image,
-  StyleSheet,
   SafeAreaView,
 } from 'react-native';
-import MainContainer from '../../Components/MainContainer';
-import Header from './Header';
 import LocationBar from '../../Components/BackButton/LocationBar';
-import { COLORS, CONSTANT_TEXT, scaleHeight, styleBase, TAB_BAR_NAME } from '../../Constants/enums';
+import {  CONSTANT_TEXT, styleBase, TAB_BAR_NAME } from '../../Constants/enums';
 import CategoryList from './Categories';
-import IndicesList from './IndicesList';
 import BannerCarousel from './Banner';
 import GainerListCard from './GainerListCard';
 import NewsListCard from './NewsListCard';
@@ -41,31 +36,25 @@ import { getTinymce } from '../../apis/Onboarding/TinymceApi/TinymceSlice';
 import DeviceInfo from 'react-native-device-info';
 import { uploadFcmToken } from '../../apis/Onboarding/authenticationSlice';
 import AdsContainer from './AdsContainer';
-import IMAGES from '../../Constants/enums/ImagesEnum';
-// import {navigation} from '../../Navigation/NavigationService';
 
 const HomeScreen: React.FC = () => {
   const dispatch = useDispatch();
   const isFocused = useIsFocused();
   const navigation = useNavigation();
-
   const HomeScreeneData = useSelector((state: any) => state.HomeScreenSlice);
-  const {
-    isLoading,
-    ishomeScreemSuccess,
-    ishomeScreenError,
-    ishome_stockSuccess,
-    isAdvertisementBannerSuccess,
-  } = HomeScreeneData;
   const paymentData = useSelector((state: any) => state.CreateSubscSlice);
   const { isSubscribed, isPremiumUser } = paymentData;
   const TinymceData = useSelector((state: any) => state.TinymceSlice);
   const { isTinymceSuccess } = TinymceData;
-
+  const {
+    isLoading,
+    ishomeScreemSuccess,
+    ishome_stockSuccess,
+    isAdvertisementBannerSuccess,
+  } = HomeScreeneData;
   const [newsData, setNewsData] = useState([]);
   const [topGainers, setTopGainers] = useState([]);
   const [topLooser, setTopLooser] = useState([]);
-  const [IndicesData, setIndicesData] = useState([]); //no use
   const [bannerData, setBannerData] = useState([]);
   const [tinymcedata, setTinymceData] = React.useState([]);
   const [topTrending, setTopTrending] = React.useState([]);
@@ -73,34 +62,30 @@ const HomeScreen: React.FC = () => {
   const [showVideomodal, setShowVideoModal] = React.useState(false);
   const [VideoLink, setVideoLink] = React.useState();
   const [bannerUrl, setBannerUrl] = useState(null);
-  const [topBanner, setTopBannerUrl] = useState(null);
-
+  const [topBannerUrl, setTopBannerUrl] = useState(null);
   const [userGuideModaVisible, setUserGuideModalVisible] = React.useState(false);
   const [tinymcePopUpdata, setTinymcePopUpData] = React.useState([]);
   const [isclick, setIsClick] = React.useState(true);
   const currentScreen = 'home_advertisment';
   const HomeScreenBanner = 'homescreen';
 
-  const authenticationData = useSelector((store: any) => store?.authentication);
-  const { userData } = authenticationData;
-
   const [deviceDetail, setDeviceDetail] = useState({
     getUniqueId: '',
     getDeviceName: '',
     getDeviceType: '',
   });
-  
+
   const getHomeScreenData = async () => {
     try {
       const userid = await AsyncStorage.getItem('userId');
       const oneSignal_userId = await AsyncStorage.getItem('oneSignal_userId');
-  
+
       if (!userid) return; // Exit early if no userid
-  
+
       dispatch(getHomeScreen({ userid }));
       dispatch(home_stock_screen({ userid }));
       dispatch(advertisement_Banner());
-  
+
       if (oneSignal_userId) {
         dispatch(
           uploadFcmToken({
@@ -117,7 +102,7 @@ const HomeScreen: React.FC = () => {
     }
   };
   ``
-  
+
   React.useEffect(() => {
     if (isFocused) {
       getHomeScreenData();
@@ -137,15 +122,14 @@ const HomeScreen: React.FC = () => {
   useEffect(() => {
     getDeviceInfo();
   }, []);
-  
+
   useEffect(() => {
     if (ishomeScreemSuccess?.response) {
       setNewsData(ishomeScreemSuccess?.response?.[0]?.news);
-      // setIndicesData(ishomeScreemSuccess?.response?.[0]?.nift_bank_fin);
       setBannerData(ishomeScreemSuccess?.response?.[0]?.banner_data);
       setTinymceData(ishomeScreemSuccess?.response?.[0]?.tinymce_stocks);
       setVideoData(ishomeScreemSuccess?.response?.[0]?.youtube_videos);
-      setShowVideoModal(ishomeScreemSuccess?.response?.[0]?.lock_data); ///for videos
+      setShowVideoModal(ishomeScreemSuccess?.response?.[0]?.lock_data);
       setVideoLink(ishomeScreemSuccess?.response?.[0]?.video_link?.[0]);
     }
   }, [ishomeScreemSuccess?.response]);
@@ -291,21 +275,14 @@ const HomeScreen: React.FC = () => {
       <View style={[styleBase.flex1]}>
         {isLoading && <Loader />}
         <ScrollView showsVerticalScrollIndicator={false}>
-          {/* <Image
-          resizeMode="contain"
-          source={IMAGES.HOME_SCREEN_ICON.MARKER_BANNER}
-          style={{height: scaleHeight(75), width: '85%', alignSelf: 'center', marginTop: 30}}
-        /> */}
-          {topBanner && <AdvertismentComponent bannerUrl={topBanner} />}
+          {topBannerUrl && <AdvertismentComponent bannerUrl={topBannerUrl} />}
           <CategoryList />
-          {/* {isPremiumUser ? null : bannerUrl && <AdvertismentComponent />} */}
           {bannerData?.[0] && <BannerCarousel bannerData={bannerData} />}
-          {/* <IndicesList indicesData={IndicesData} /> */}
           {tinymcedata?.[0]?.symbol && (
             <TinymceDataComp text_content={tinymcedata && tinymcedata?.[0]?.symbol} />
           )}
           {bannerUrl && <AdvertismentComponent bannerUrl={bannerUrl} />}
-          {/* <AdsContainer /> */}
+          {!isPremiumUser && <AdsContainer />}
           {topTrending?.[0] && <TrendingStock topTrending={topTrending} />}
           {topGainers?.[0] && (
             <GainerListCard ishowGainer={'gain'} topperData={topGainers} topLooser={topLooser} />

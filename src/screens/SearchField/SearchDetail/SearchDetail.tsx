@@ -332,7 +332,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({ route }) => {
                 Chart
               </Text>
             </TouchableOpacity>
-            <TouchableOpacity
+            {!showAlertIcon&&<TouchableOpacity
               style={{ justifyContent: 'center', alignItems: 'center' }}
               onPress={() => handleAlertSubscribe(stockDetail?.symbol, stockDetail?.symbol_id)}>
               <Image
@@ -344,7 +344,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({ route }) => {
               <Text style={styles.txtTitle} allowFontScaling={false}>
                 Add Alerts
               </Text>
-            </TouchableOpacity>
+            </TouchableOpacity>}
             {showAlertIcon && (
               <TouchableOpacity // bell icon of alert no use
                 onPress={() => handleAlertEdit()}
@@ -513,7 +513,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({ route }) => {
               marginBottom: 14,
               borderRadius: 8,
             }}>
-            <Text allowFontScaling={false} style={styles.signalText}>
+            <Text numberOfLines={2} allowFontScaling={false} style={styles.signalText}>
               {item?.recommended?.recommendation_signal === 'Buy' ? 'Green Signal ' : 'Red Alert '}
               given on {formatdDate(item?.recommended?.date)} at{' '}
             </Text>

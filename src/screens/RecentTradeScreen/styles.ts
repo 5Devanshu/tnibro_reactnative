@@ -66,16 +66,20 @@ const styles = StyleSheet.create({
     height: scaleHeight(18),
     width: scaleWidth(19.57),
     marginRight: scaleWidth(10),
+    resizeMode:'contain'
   },
   icondetail2: {
     height: scaleHeight(18),
     width: scaleWidth(18),
     marginRight: scaleWidth(10),
+    resizeMode:'contain'
   },
   Profit_LossIcon: {
     height: scaleHeight(18),
     width: scaleWidth(18),
+    marginTop:3,
     marginRight: scaleWidth(10),
+    resizeMode:'contain'
   },
   Datetext: {
     color: COLORS.PrimaryBlack,
@@ -102,6 +106,7 @@ const styles = StyleSheet.create({
     marginLeft: scaleWidth(10),
     height: scaleHeight(51),
     width: scaleWidth(51),
+    resizeMode:'contain'
   },
   tradeContainer: {
     color: COLORS.PrimaryBlack,

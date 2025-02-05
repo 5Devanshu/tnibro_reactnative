@@ -186,9 +186,9 @@ const TradingCallsCards = ({ item, isExpanded, onToggle, CloseTrade = false }) =
           </View>
         )}
         {/* Target Price */}
-        <View style={styles.targetPriceContainer}>
+        {!CloseTrade && <View style={styles.targetPriceContainer}>
           <Text style={styles.targetPriceText}>Target Price ₹ {addCommaToCurrency(item?.target_price || '-')}</Text>
-        </View>
+        </View>}
         {isExpanded && (
           <>
             {/* Stop loss */}

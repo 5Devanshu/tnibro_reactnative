@@ -101,7 +101,7 @@ const AllGainerList: React.FC<MyComponentProps> = ({route}) => {
             placeholderTextColor="#4A4A4A"
           />
         </View>
-        <View style={[styles.inRow, styles.iconView]}>
+        {/* <View style={[styles.inRow, styles.iconView]}>
           <View style={style.circle}>
             <TouchableOpacity
               activeOpacity={1}
@@ -117,7 +117,7 @@ const AllGainerList: React.FC<MyComponentProps> = ({route}) => {
               <Image source={IMAGES.BOTTOM_TAB_ICON.AlertIcon} style={styles.notificationIcon} />
             </TouchableOpacity>
           </View>
-        </View>
+        </View> */}
       </View>
       {isLoad ? (
         <Loader />

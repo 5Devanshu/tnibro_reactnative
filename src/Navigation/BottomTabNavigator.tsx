@@ -36,7 +36,7 @@ const BottomTabNavigator: React.FC = () => {
   const dispatch = useDispatch();
   const paymentData = useSelector(state => state.CreateSubscSlice);
   const lockData = useSelector(state => state.HomeScreenSlice?.lock_data);
-  
+
   useEffect(() => {
     (async () => {
       const userId = await AsyncStorage.getItem('userId');
@@ -46,10 +46,10 @@ const BottomTabNavigator: React.FC = () => {
 
   const RenderIcons = (tabName: string, focused: boolean) => {
     const icons = {
-      Home: focused ? <ActiveHome /> : <InactiveHome />, 
-      Stocks: focused ? <ActiveStocks /> : <InactiveStocks />, 
-      Subscription: focused ? <ActiveSubscription /> : <InactiveSubscription />, 
-      Refer: focused ? <ActiveRefer /> : <InactiveRefer />, 
+      Home: focused ? <ActiveHome /> : <InactiveHome />,
+      Stocks: focused ? <ActiveStocks /> : <InactiveStocks />,
+      Subscription: focused ? <ActiveSubscription /> : <InactiveSubscription />,
+      Refer: focused ? <ActiveRefer /> : <InactiveRefer />,
       Whatsapp: <ActiveWhatsapp />,
     };
     return icons[tabName] || null;
@@ -71,7 +71,7 @@ const BottomTabNavigator: React.FC = () => {
         };
 
         return (
-          <TouchableOpacity key={route.name} onPress={onPress} activeOpacity={1} style={styles.singleTabView}>
+          <TouchableOpacity key={route.name} onPress={onPress} activeOpacity={1} style={[styles.singleTabView, label == 'Subscription' && { marginBottom: 25 }]}>
             {RenderIcons(label, isFocused)}
             {label !== 'Subscription' && <Text style={styles.labelText(isFocused)}>{label}</Text>}
           </TouchableOpacity>
@@ -102,13 +102,13 @@ const styles = StyleSheet.create({
     paddingBottom: scaleHeight(5),
   }),
   tabBarCustomStyle: {
-    borderRadius:30,
-    height:90,
-    borderWidth:1,
+    borderRadius: 30,
+    height: 90,
+    borderWidth: 1,
     flexDirection: 'row',
-    borderColor:'#FFF',
+    borderColor: '#FFF',
     backgroundColor: '#F8F8F8',
-    
+
   },
   singleTabView: {
     flex: 1,
@@ -116,7 +116,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: '#F8F8F8',
     paddingVertical: scaleHeight(20),
-    marginTop: scaleHeight(20),
+    marginTop: scaleHeight(10),
   },
 });
 

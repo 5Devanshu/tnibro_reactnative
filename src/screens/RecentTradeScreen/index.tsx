@@ -27,6 +27,7 @@ import {showSubscriptionAlert} from '../../utils/showSubscriptionAlert';
 import {getAlert} from '../../apis/Onboarding/authenticationSlice';
 import TitleWithBackBtnHeader from '../../Components/BackButton/TitleWithBackBtnHeader';
 import {goBack} from '../../Navigation/NavigationService';
+import { addCommaToCurrency } from '../../utils/digitCommaSeparator';
 
 interface Trace {
   id: number;
@@ -152,6 +153,7 @@ const RecentTradeScreen: React.FC = ({route}) => {
                   style={{
                     height: scaleHeight(20),
                     width: scaleWidth(100),
+                    resizeMode:'contain'
                   }}
                   source={IMAGES.SUBSCRIPTION_LOCK.BlueBackground}
                 />
@@ -190,7 +192,7 @@ const RecentTradeScreen: React.FC = ({route}) => {
               {!isSubscribed ? (
                 <Image
                   alt=""
-                  style={{height: scaleHeight(20), width: '100%'}}
+                  style={{height: scaleHeight(20), width: '100%',resizeMode:'contain'}}
                   source={IMAGES.SUBSCRIPTION_LOCK.BlurRectangle}
                 />
               ) : (
@@ -411,7 +413,7 @@ const RecentTradeScreen: React.FC = ({route}) => {
               <Text style={[styles.redtextdetail]} allowFontScaling={false}>
                 {formatDate(item?.item[0]?.timeframe)} {''}
                 {timeinsec[1] === '00:00:00' ? '' : time} at 
-                <Text style={{fontWeight: '600'}}>{item?.item[0]?.price}</Text>
+                <Text style={{fontWeight: '600'}}>{addCommaToCurrency(item?.item[0]?.price)}</Text>
               </Text>
             </View>
 
@@ -421,7 +423,7 @@ const RecentTradeScreen: React.FC = ({route}) => {
                 {formatDate(item?.item[1]?.timeframe)}
                 {' '}
                 {timeinsec2[1] === '00:00:00' ? '' : time2} at 
-                <Text style={{fontWeight: '600'}}>{item?.item[1]?.price}</Text>
+                <Text style={{fontWeight: '600'}}>{addCommaToCurrency(item?.item[1]?.price)}</Text>
               </Text>
             </View>
           </View>
@@ -441,9 +443,9 @@ const RecentTradeScreen: React.FC = ({route}) => {
                 ? `-${item?.item[2]?.['profit/loss']} \n Points\n₹-${(
                     item?.item[2]?.['profit/loss'] * isTradeDataSuccess?.price
                   ).toFixed(2)}`
-                : `${item?.item[2]?.['profit/loss']}  \nPoints\n ₹${(
+                : `${item?.item[2]?.['profit/loss']}  \nPoints\n ₹${addCommaToCurrency(
                     item?.item[2]?.['profit/loss'] * isTradeDataSuccess?.price
-                  ).toFixed(2)}`}
+                  )}`}
               {' '}
             </Text>
           </View>

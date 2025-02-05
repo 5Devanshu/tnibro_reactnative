@@ -37,7 +37,7 @@ const styles = StyleSheet.create({
   },
   progressBarContainer: {
     position: 'absolute',
-    bottom:225,
+    bottom:300,
     left: '50%',
     transform: [{ translateX: -100 }], // Center the progress bar horizontally
     zIndex: 1, // Make sure it appears on top of other elements
@@ -45,6 +45,7 @@ const styles = StyleSheet.create({
   logosplash: {
     height: scaleHeight(FixedValue.CONSTANT_VALUE_300),
     width: scaleWidth(FixedValue.CONSTANT_VALUE_300),
+    marginBottom:150,
     resizeMode:'contain'
   },
   version: {

@@ -8,8 +8,8 @@ import {
   TouchableOpacity,
   ScrollView,
   RefreshControl,
-  ActivityIndicator,
   SafeAreaView,
+  StyleSheet,
 } from 'react-native';
 import { COLORS } from '../../../Constants/enums/colorsEnum';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
@@ -24,7 +24,6 @@ import DatePicker from 'react-native-date-picker';
 import moment from 'moment';
 import { normalizeFont, scaleHeight, scaleWidth } from '../../../Constants/enums/Dimensions';
 import styles from './style';
-import { date } from 'yup';
 import { handleWebViewLink } from '../../../utils/linkings';
 import StocksPredictions from '../StocksPredictions';
 import { useIsFocused } from '@react-navigation/native';
@@ -40,6 +39,8 @@ import { getTinymce } from '../../../apis/Onboarding/TinymceApi/TinymceSlice';
 import AdvertismentComponent from '../../../screens/HomeScreen/AdvertismentComponent';
 import { addCommaToCurrency } from '../../../utils/digitCommaSeparator';
 import { Loader } from '../../../Components/Loader';
+import FontAwesome5 from 'react-native-vector-icons/FontAwesome5'
+import { Menu, MenuOption, MenuOptions, MenuTrigger } from 'react-native-popup-menu';
 
 interface SearchDetailProps {
   // navigation: any;
@@ -243,26 +244,56 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({ route }) => {
       <SafeAreaView>
         <View
           style={{
-            marginTop:20,
+            marginTop: 20,
             backgroundColor: COLORS.PrimaryWhite,
             marginHorizontal: scaleWidth(20),
             borderRadius: 16,
             paddingVertical: scaleHeight(12),
             paddingHorizontal: scaleWidth(13),
-            borderWidth:0.5,
-            borderColor:'#228B22'
+            borderWidth: 0.5,
+            borderColor: '#228B22'
           }}>
           {/* Symbol Name */}
-          <View style={styleBase.inRow}>
-            <Text allowFontScaling={false} style={styles.SymbolName}>
-              {item?.symbol.replace('%26', '&')}
-            </Text>
-            {isSearchDetailSuccess?.response?.isStar === true && (
+          <View style={[styleBase.inRow, { justifyContent: 'space-between' }]}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', }}>
+              <Text allowFontScaling={false} style={styles.SymbolName}>
+                {item?.symbol.replace('%26', '&')}
+              </Text>
+              {isSearchDetailSuccess?.response?.isStar && (
+                <Image
+                  source={IMAGES.STAR_ICON}
+                  style={{ height: scaleHeight(18), width: scaleWidth(18), marginLeft: scaleWidth(5), resizeMode: 'contain' }}
+                />
+              )}
+            </View>
+            <Menu>
+              <MenuTrigger >
               <Image
-                source={IMAGES.STAR_ICON}
-                style={{ height: scaleHeight(18), width: scaleWidth(18), marginLeft: scaleWidth(5), resizeMode: 'contain' }}
+                source={IMAGES.BOTTOM_TAB_ICON.AlertIcon}
+                style={{resizeMode: 'contain', height: 24, width: 22,marginRight:10}}
               />
-            )}
+              </MenuTrigger>
+              <MenuOptions optionsContainerStyle={style.menuOptions}>
+                {!showAlertIcon && <MenuOption style={style.menuItem} value={1} onSelect={() => handleAlertSubscribe(stockDetail?.symbol, stockDetail?.symbol_id)}>
+                  <View style={style.menuRow}>
+                    <Image source={IMAGES.Addalert} style={style.menuIcon} />
+                    <Text style={style.menuText}>Add Alerts</Text>
+                  </View>
+                </MenuOption>}
+                {showAlertIcon && <MenuOption style={style.menuItem} value={2} onSelect={() => handleAlertEdit()}>
+                  <View style={style.menuRow}>
+                    <Image source={IMAGES.Edit_Notification} style={style.menuIcon} />
+                    <Text style={style.menuText}>Edit Alerts</Text>
+                  </View>
+                </MenuOption>}
+                {showAlertIcon && <MenuOption style={style.menuItem} value={3} onSelect={() => handleDeleteAlert()}>
+                  <View style={style.menuRow}>
+                    <Image source={IMAGES.Kill_Notification} style={style.menuIcon} />
+                    <Text style={style.menuText}>Delete Alerts</Text>
+                  </View>
+                </MenuOption>}
+              </MenuOptions>
+            </Menu>
           </View>
           {/* Company Name */}
           <Text
@@ -270,7 +301,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({ route }) => {
               marginTop: scaleHeight(5),
               fontSize: normalizeFont(12),
               color: COLORS.BorderColor,
-              fontWeight:'400',
+              fontWeight: '400',
               fontFamily: FONTS.RobotoRegular,
             }}
             allowFontScaling={false}>
@@ -298,7 +329,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({ route }) => {
             <View style={{ width: item?.recommended?.hold === 'true' ? '80%' : '100%' }}>
               <CategoryCard item={item} />
             </View>
-            {item?.recommended?.hold === 'true' && (
+            {Boolean(item?.recommended?.hold) && (
               <View>
                 <Image resizeMode="contain" style={styles.HoldImage} source={IMAGES.Hold_Icon} />
               </View>
@@ -317,9 +348,9 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({ route }) => {
             style={{
               marginTop: scaleHeight(20),
               flexDirection: 'row',
-              justifyContent: showAlertIcon ? 'space-between' : 'flex-start',
+              justifyContent: 'flex-start',
             }}>
-            <TouchableOpacity
+            {/* <TouchableOpacity
               onPress={() => handleWebViewLink(stockDetail?.symbol)}
               style={{ justifyContent: 'center', alignItems: 'center' }}>
               <Image
@@ -331,21 +362,9 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({ route }) => {
               <Text style={styles.txtTitle} allowFontScaling={false}>
                 Chart
               </Text>
-            </TouchableOpacity>
-            {!showAlertIcon&&<TouchableOpacity
-              style={{ justifyContent: 'center', alignItems: 'center' }}
-              onPress={() => handleAlertSubscribe(stockDetail?.symbol, stockDetail?.symbol_id)}>
-              <Image
-                alt=""
-                resizeMode="contain"
-                style={[{ width: scaleWidth(44), height: scaleHeight(44) }]}
-                source={IMAGES.Addalert}
-              />
-              <Text style={styles.txtTitle} allowFontScaling={false}>
-                Add Alerts
-              </Text>
-            </TouchableOpacity>}
-            {showAlertIcon && (
+            </TouchableOpacity> */}
+            {/* s */}
+            {/* {showAlertIcon && (
               <TouchableOpacity // bell icon of alert no use
                 onPress={() => handleAlertEdit()}
                 style={{ justifyContent: 'center', alignItems: 'center' }}>
@@ -359,8 +378,8 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({ route }) => {
                   Edit Alerts
                 </Text>
               </TouchableOpacity>
-            )}
-            {showAlertIcon && (
+            )} */}
+            {/* {showAlertIcon && (
               <TouchableOpacity
                 onPress={() => handleDeleteAlert()}
                 style={{ justifyContent: 'center', alignItems: 'center' }}>
@@ -374,7 +393,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({ route }) => {
                   Delete
                 </Text>
               </TouchableOpacity>
-            )}
+            )} */}
           </View>
           {/* Recommendation */}
 
@@ -781,7 +800,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({ route }) => {
 
       {isloader ? (
         <View style={styles.ActivityIndicator}>
-          <Loader/>
+          <Loader />
         </View>
       ) : isSearchDetailError ? (
         <View style={styles.loaderContainer}>
@@ -904,3 +923,28 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({ route }) => {
 };
 
 export default SearchDetailScreen;
+
+const style = StyleSheet.create({
+  menuOptions: {
+    padding: 10,
+    elevation: 7,
+    borderRadius: 4,
+    borderColor: '#228B22'
+  },
+  menuItem: {
+    paddingVertical: 10,
+    paddingHorizontal: 5,
+  },
+  menuRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  menuIcon: {
+    width: 30,
+    height: 30,
+    marginRight: 10,
+  },
+  menuText: {
+    fontSize: 16,
+  },
+});

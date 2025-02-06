@@ -282,7 +282,6 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase',
   },
   HoldView: {
-    marginTop: scaleHeight(16),
     width: '100%',
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -290,8 +289,8 @@ const styles = StyleSheet.create({
   },
   HoldImage: {
     resizeMode: 'contain',
-    height: scaleWidth(54),
-    width: scaleWidth(54),
+    height: scaleWidth(50),
+    width: scaleWidth(50), 
   },
   ChartIcon: {
     width: scaleWidth(44),

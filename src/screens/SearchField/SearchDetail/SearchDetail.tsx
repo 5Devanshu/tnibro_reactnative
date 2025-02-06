@@ -326,7 +326,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({ route }) => {
 
           {/* Sectors */}
           <View style={styles.HoldView}>
-            <View style={{ width: item?.recommended?.hold === 'true' ? '80%' : '100%' }}>
+            <View style={{ width: Boolean(item?.recommended?.hold)  ? '80%' : '100%' }}>
               <CategoryCard item={item} />
             </View>
             {Boolean(item?.recommended?.hold) && (

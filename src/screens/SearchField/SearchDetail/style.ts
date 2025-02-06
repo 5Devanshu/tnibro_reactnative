@@ -92,6 +92,7 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
     borderRadius: scaleWidth(6),
     marginTop: scaleHeight(20),
+    marginBottom:5
   },
   PerformanceContainer: {
     alignItems: 'center',
@@ -282,6 +283,7 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase',
   },
   HoldView: {
+    marginTop:10,
     width: '100%',
     flexDirection: 'row',
     justifyContent: 'space-between',

@@ -144,9 +144,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   signalText: {
+    marginRight:10,
     fontSize: normalizeFont(13),
-    // fontWeight: '600',
-    // letterSpacing: -0.191,
+    fontWeight: '700',
     color: '#414141',
   },
   signalDate: {
@@ -160,10 +160,8 @@ const styles = StyleSheet.create({
     color: '#414141',
   },
   txtPrice: {
-    fontSize: normalizeFont(13),
-    // fontWeight: '700',
-    // letterSpacing: -0.269,
-    // textAlign: 'right',
+    fontSize: normalizeFont(14),
+    fontWeight: '700',
   },
   LockIcon: {
     height: '100%',
@@ -180,24 +178,22 @@ const styles = StyleSheet.create({
   HighLowText: {
     color: '#414141',
     fontSize: normalizeFont(13),
+    fontWeight: '700',
   },
   HighLowPrice: {
     color: '#339502',
-    fontSize: normalizeFont(13),
-    // fontWeight: '700',
-    // letterSpacing: -0.269,
+    fontSize: normalizeFont(14),
+    fontWeight: '700',
   },
   GainSaveText: {
     color: '#414141',
     fontSize: normalizeFont(13),
-    // fontWeight: '600',
-    // letterSpacing: -0.191,
+    fontWeight: '700',
   },
   Percentage: {
     color: '#339502', //green colour
     fontSize: normalizeFont(13),
-    // fontWeight: '700',
-    // letterSpacing: -0.269,
+    fontWeight: '700',
   },
   pctView: {
     flexDirection: 'row',
@@ -295,8 +291,8 @@ const styles = StyleSheet.create({
     width: scaleWidth(50), 
   },
   ChartIcon: {
-    width: scaleWidth(44),
-    height: scaleWidth(44),
+    width: scaleWidth(30),
+    height: scaleWidth(30),
   },
   txtTitle: {
     color: COLORS.PrimaryBlack,

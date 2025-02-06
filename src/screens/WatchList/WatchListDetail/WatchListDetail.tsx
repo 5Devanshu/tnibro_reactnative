@@ -457,5 +457,6 @@ const style = StyleSheet.create({
   },
   menuText: {
     fontSize: 16,
+    color:'#000'
   },
 });

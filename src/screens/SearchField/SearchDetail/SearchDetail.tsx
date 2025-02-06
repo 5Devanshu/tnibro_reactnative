@@ -4,7 +4,6 @@ import {
   Text,
   Image,
   TouchableWithoutFeedback,
-  Linking,
   TouchableOpacity,
   ScrollView,
   RefreshControl,
@@ -20,17 +19,13 @@ import { deleteAlert, getAlert } from '../../../apis/Onboarding/authenticationSl
 import { postSearchDetail } from '../../../apis/Onboarding/SearchSlice';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import DatePicker from 'react-native-date-picker';
-// import {getFormatedDate} from 'react-native-modern-datepicker';
 import moment from 'moment';
 import { normalizeFont, scaleHeight, scaleWidth } from '../../../Constants/enums/Dimensions';
 import styles from './style';
 import { handleWebViewLink } from '../../../utils/linkings';
-import StocksPredictions from '../StocksPredictions';
-import { useIsFocused } from '@react-navigation/native';
 import { navigation, goBack } from '../../../Navigation/NavigationService';
 import { ROUTE_NAME, styleBase } from '../../../Constants/enums';
 import LinearGradient from 'react-native-linear-gradient';
-import { showSubscriptionAlert } from '../../../utils/showSubscriptionAlert';
 import FONTS from '../../../Constants/enums/Fonts';
 import MainContainer from '../../../Components/MainContainer';
 import TitleWithBackBtnHeader from '../../../Components/BackButton/TitleWithBackBtnHeader';
@@ -39,7 +34,7 @@ import { getTinymce } from '../../../apis/Onboarding/TinymceApi/TinymceSlice';
 import AdvertismentComponent from '../../../screens/HomeScreen/AdvertismentComponent';
 import { addCommaToCurrency } from '../../../utils/digitCommaSeparator';
 import { Loader } from '../../../Components/Loader';
-import FontAwesome5 from 'react-native-vector-icons/FontAwesome5'
+import AntDesign from 'react-native-vector-icons/AntDesign'
 import { Menu, MenuOption, MenuOptions, MenuTrigger } from 'react-native-popup-menu';
 
 interface SearchDetailProps {
@@ -49,12 +44,9 @@ interface SearchDetailProps {
 const SearchDetailScreen: React.FC<SearchDetailProps> = ({ route }) => {
   const { segment, symbol } = route.params;
   const dispatch = useDispatch();
-  const isFocused = useIsFocused();
   const searchDetailData = useSelector(state => state.searchfield);
   const { isSearchDetailSuccess, isloader, isSearchDetailError } = searchDetailData;
-
   const SearchData = isSearchDetailSuccess?.response?.data;
-
   const parsedObject1 = SearchData && JSON.parse(SearchData?.week_volume_compare);
   const parsedObject = SearchData && JSON.parse(SearchData?.year_low);
   const parsedObject3 = SearchData && JSON.parse(SearchData?.year_high);
@@ -62,9 +54,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({ route }) => {
   const isSubscribed = useSelector(state => state.CreateSubscSlice.isSubscribed);
   const { isGetAlertSuccess, isdeleteAlertSuccess } = authenticationData;
   const [stockDetail, setStockDetail] = useState();
-
   const [refreshing, setRefreshing] = useState(false);
-
   const [activeSymbol, setActiveSymbol] = useState<string>('');
   const [activePrice, setActivePrice] = useState<any>('');
   const [symbolId, setSymbolId] = useState<number>();
@@ -145,13 +135,6 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({ route }) => {
     // on close date calendar
     dispatch(postSearchDetail({ symbol: symbol, segment: segment, timeframe: newFORMATTED_DATE })); //date dispatch
   };
-  const handleWebView = (symbol: any) => {
-    const formattedSymbol = symbol.replaceAll('-', '_');
-    Linking.openURL(`https://in.tradingview.com/chart/dCBY5vIm/?symbol=${symbol}`);
-    // Linking.openURL(
-    //   `https://in.tradingview.com/chart/?symbol=NSE%3A${formattedSymbol}&interval=1D`,
-    // );
-  };
   const updateAlerts = async () => {
     const userid = await AsyncStorage.getItem('userId');
     if (userid) {
@@ -215,10 +198,16 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({ route }) => {
     }, 1000); // Simulating a 1-second delay for demonstration purposes
   }, []);
 
-  function formatDate(date: string): string {
-    return moment(date, 'YYYY/MM/DD').format('dddd, MMM D, YYYY');
-  }
+  const formatDate = (dateString) => {
+    if (!dateString) return "--"; // Handle null or undefined cases
+    const [year, month, day] = dateString.split("-"); // Split by "-"
+    return `${day}-${month}-${year}`; // Rearrange to DD-MM-YYYY
+  };
+
+
+
   const HeaderCard = ({ item }) => {
+
     const CategoryCard = item => {
       return (
         <View
@@ -239,6 +228,39 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({ route }) => {
         </View>
       );
     };
+
+    const data = [
+      {
+        id: 1,
+        text: ` ${item?.recommended?.recommendation_signal === 'Buy' ? 'Green Signal' : 'Red Alert'} given on \n ${formatDate(item?.recommended?.date)} at `,
+        image: IMAGES.Notification,
+        value: `${addCommaToCurrency(item?.recommended?.buyprice) || addCommaToCurrency(item?.recommended?.sellprice) || '--'}`,
+        color:
+          item?.recommended?.recommendation_signal === 'Buy'
+            ? COLORS.Binance_green
+            : COLORS.Binance_red,
+      },
+      {
+        id: 2,
+        text: ` ${item?.recommended?.recommendation_signal === 'Buy' ? 'High' : 'Low'} made after \n our ${item?.recommended?.recommendation_signal === 'Buy' ? 'Green Signal' : 'Red Alert'}`,
+        image: IMAGES.Swap,
+        value: `${addCommaToCurrency(item?.recommended?.low) || addCommaToCurrency(item?.recommended?.high) || '--'}`,
+        color: COLORS.Binance_green
+      },
+      {
+        id: 3,
+        text: ` GAIN / SAVE`,
+        image: IMAGES.Chart,
+        value: `${item?.recommended?.pct || '--'}`,
+        color: COLORS.Binance_green,
+        tintcolor: item?.recommended?.recommendation_signal === 'Buy'
+          ? COLORS.Binance_green
+          : COLORS.Binance_red,
+        tintimage: item?.recommended?.color === "red"
+          ? IMAGES.Down_Arrow
+          : IMAGES.Up_Arrow
+      }
+    ];
 
     return (
       <SafeAreaView>
@@ -266,34 +288,45 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({ route }) => {
                 />
               )}
             </View>
-            <Menu>
-              <MenuTrigger >
-              <Image
-                source={IMAGES.BOTTOM_TAB_ICON.AlertIcon}
-                style={{resizeMode: 'contain', height: 24, width: 22,marginRight:10}}
-              />
-              </MenuTrigger>
-              <MenuOptions optionsContainerStyle={style.menuOptions}>
-                {!showAlertIcon && <MenuOption style={style.menuItem} value={1} onSelect={() => handleAlertSubscribe(stockDetail?.symbol, stockDetail?.symbol_id)}>
-                  <View style={style.menuRow}>
-                    <Image source={IMAGES.Addalert} style={style.menuIcon} />
-                    <Text style={style.menuText}>Add Alerts</Text>
-                  </View>
-                </MenuOption>}
-                {showAlertIcon && <MenuOption style={style.menuItem} value={2} onSelect={() => handleAlertEdit()}>
-                  <View style={style.menuRow}>
-                    <Image source={IMAGES.Edit_Notification} style={style.menuIcon} />
-                    <Text style={style.menuText}>Edit Alerts</Text>
-                  </View>
-                </MenuOption>}
-                {showAlertIcon && <MenuOption style={style.menuItem} value={3} onSelect={() => handleDeleteAlert()}>
-                  <View style={style.menuRow}>
-                    <Image source={IMAGES.Kill_Notification} style={style.menuIcon} />
-                    <Text style={style.menuText}>Delete Alerts</Text>
-                  </View>
-                </MenuOption>}
-              </MenuOptions>
-            </Menu>
+            <View style={{ flexDirection: 'row' }}>
+              <TouchableOpacity
+                onPress={() => handleWebViewLink(stockDetail?.symbol)}
+                style={{ justifyContent: 'center', alignItems: 'center', marginRight: 10 }}>
+                <AntDesign
+                  name={'barschart'}
+                  size={22}
+                  color={'#000'}
+                />
+              </TouchableOpacity>
+              <Menu>
+                <MenuTrigger >
+                  <Image
+                    source={IMAGES.BOTTOM_TAB_ICON.AlertIcon}
+                    style={{ resizeMode: 'contain', height: 24, width: 22, marginRight: 10 }}
+                  />
+                </MenuTrigger>
+                <MenuOptions optionsContainerStyle={style.menuOptions}>
+                  {!showAlertIcon && <MenuOption style={style.menuItem} value={1} onSelect={() => handleAlertSubscribe(stockDetail?.symbol, stockDetail?.symbol_id)}>
+                    <View style={style.menuRow}>
+                      <Image source={IMAGES.Addalert} style={style.menuIcon} />
+                      <Text style={style.menuText}>Add Alerts</Text>
+                    </View>
+                  </MenuOption>}
+                  {showAlertIcon && <MenuOption style={style.menuItem} value={2} onSelect={() => handleAlertEdit()}>
+                    <View style={style.menuRow}>
+                      <Image source={IMAGES.Edit_Notification} style={style.menuIcon} />
+                      <Text style={style.menuText}>Edit Alerts</Text>
+                    </View>
+                  </MenuOption>}
+                  {showAlertIcon && <MenuOption style={style.menuItem} value={3} onSelect={() => handleDeleteAlert()}>
+                    <View style={style.menuRow}>
+                      <Image source={IMAGES.Kill_Notification} style={style.menuIcon} />
+                      <Text style={style.menuText}>Delete Alerts</Text>
+                    </View>
+                  </MenuOption>}
+                </MenuOptions>
+              </Menu>
+            </View>
           </View>
           {/* Company Name */}
           <Text
@@ -326,10 +359,10 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({ route }) => {
 
           {/* Sectors */}
           <View style={styles.HoldView}>
-            <View style={{ width: Boolean(item?.recommended?.hold)  ? '80%' : '100%' }}>
+            <View style={{ width: Boolean(item?.recommended?.hold) ? '80%' : '100%' }}>
               <CategoryCard item={item} />
             </View>
-            {Boolean(item?.recommended?.hold) && (
+            {item?.recommended?.hold === 'true' && (
               <View>
                 <Image resizeMode="contain" style={styles.HoldImage} source={IMAGES.Hold_Icon} />
               </View>
@@ -496,116 +529,85 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({ route }) => {
             </View>
           </View> */}
         </View>
-        {/* 
-          {
-            color:
-              item?.recommended?.recommendation_signal === 'Buy'
-               ? COLORS.Binance_green
-                : COLORS.Binance_red,
-           }, */}
         <View
           style={{
             marginTop: 20,
             backgroundColor: COLORS.PrimaryWhite,
             paddingHorizontal: scaleWidth(20),
             paddingVertical: scaleHeight(14),
-          }}>
-          <View style={[styleBase.inRow, { marginBottom: scaleHeight(14), marginLeft: 10 }]}>
-            {/* <Text allowFontScaling={false} style={styles.SymbolName}>
-              {item?.symbol.replace('%26', '&')}
-            </Text> */}
-            {isSearchDetailSuccess?.response?.isStar === true && (
-              <Image
-                source={IMAGES.STAR_ICON}
-                style={{ height: scaleHeight(18), width: scaleWidth(18), marginLeft: scaleWidth(5) }}
-              />
-            )}
-          </View>
-          {/* Red Alert Given ON */}
-          <View
-            style={{
-              backgroundColor: COLORS.PrimaryBackGround,
-              padding: 11,
-              flexDirection: 'row',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              marginBottom: 14,
-              borderRadius: 8,
-            }}>
-            <Text numberOfLines={2} allowFontScaling={false} style={styles.signalText}>
-              {item?.recommended?.recommendation_signal === 'Buy' ? 'Green Signal ' : 'Red Alert '}
-              given on {formatdDate(item?.recommended?.date)} at{' '}
-            </Text>
-            <View
-              style={{
-                backgroundColor: COLORS.PrimaryWhite,
-                borderRadius: 6,
-                paddingVertical: scaleHeight(11),
-                paddingHorizontal: scaleWidth(15),
-              }}>
-              <Text
-                style={[
-                  styles.txtPrice,
-                  {
-                    color:
-                      item?.recommended?.recommendation_signal === 'Buy'
-                        ? COLORS.Binance_green
-                        : COLORS.Binance_red,
-                  },
-                ]}>
-                {addCommaToCurrency(item?.recommended?.buyprice) || addCommaToCurrency(item?.recommended?.sellprice) || '--'}
-              </Text>
-            </View>
-          </View>
-          {/*  Hign / Low Made after */}
-          <View
-            style={{
-              backgroundColor: COLORS.PrimaryBackGround,
-              padding: 11,
-              flexDirection: 'row',
-              marginBottom: 14,
-              borderRadius: 8,
-              justifyContent: 'space-between',
-              alignItems: 'center',
-            }}>
-            <Text allowFontScaling={false} style={styles.HighLowText}>
-              {item?.recommended?.recommendation_signal === 'Buy' ? 'High ' : 'Low '}
-              made after our
-              {item?.recommended?.recommendation_signal === 'Buy' ? ' Green Signal ' : ' Red Alert'}
-            </Text>
-            <View
-              style={{
-                backgroundColor: COLORS.PrimaryWhite,
-                borderRadius: 6,
-                paddingVertical: scaleHeight(11),
-                paddingHorizontal: scaleWidth(15),
-              }}>
-              <Text allowFontScaling={false} style={styles.HighLowPrice}>
-                {addCommaToCurrency(item?.recommended?.low) || addCommaToCurrency(item?.recommended?.high) || '--'}
-              </Text>
-            </View>
-          </View>
-          {/* Gain / Save */}
-          <View style={styles.HighLowView}>
-            <Text allowFontScaling={false} style={styles.GainSaveText}>
-              GAIN / SAVE{' '}
-            </Text>
-            <View style={styles.pctView}>
-              <Image //UP down arrow
-                source={item?.recommended?.color === 'red' ? IMAGES.Down_Arrow : IMAGES.Up_Arrow}
+            paddingBottom: 0,
+          }}
+        >
+          {data.map((item) => {
+            return (
+              <View
+                key={item.id}
                 style={{
-                  width: 10,
-                  height: 10,
-                  tintColor: item?.recommended?.color,
+                  backgroundColor: COLORS.PrimaryBackGround,
+                  padding: 10,
+                  flexDirection: "row",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  marginBottom: 14,
+                  borderRadius: 8,
                 }}
-              />
-
-              <Text allowFontScaling={false} style={styles.Percentage}>
-                {' '} {item?.recommended?.pct || '--'}
-              </Text>
-            </View>
-          </View>
+              >
+                <View style={{ flexDirection: "row", alignItems: "center" }}>
+                  <Image
+                    source={item.image}
+                    style={{ height: 20, width: 20, resizeMode: "contain" }}
+                  />
+                  <Text
+                    style={{
+                      paddingLeft: 10,
+                      fontSize: 13,
+                      color: "#000",
+                      fontWeight: "700",
+                    }}
+                  >
+                    {item.text}
+                  </Text>
+                </View>
+                <View
+                  style={{
+                    backgroundColor: COLORS.PrimaryWhite,
+                    borderRadius: 6,
+                    paddingVertical: scaleHeight(11),
+                    paddingHorizontal: scaleWidth(15),
+                    maxWidth: 150
+                  }}
+                >
+                  <View style={{ flexDirection: 'row' }}>
+                    {item.id == 3 &&
+                      (
+                        <Image
+                          source={item?.tintimage}
+                          style={{
+                            width: 10,
+                            height: 10,
+                            marginTop: 3,
+                            marginRight: 3,
+                            resizeMode: 'contain',
+                            tintColor: item.tintcolor,
+                          }}
+                        />
+                      )}
+                    <Text
+                      style={{
+                        color: item.color,
+                        fontSize: normalizeFont(14),
+                        fontWeight: "700",
+                      }}
+                    >
+                      {item?.value}
+                    </Text>
+                  </View>
+                </View>
+              </View>
+            );
+          })}
         </View>
+
         {/* Back Testing */}
         <View style={{ marginHorizontal: scaleWidth(30) }}>
           <Text allowFontScaling={false} style={styles.backtesting}>
@@ -705,6 +707,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({ route }) => {
       </SafeAreaView>
     );
   };
+
   const ContentDetail: React.FC<{
     Detail: string;
     Value: string | number;
@@ -946,5 +949,6 @@ const style = StyleSheet.create({
   },
   menuText: {
     fontSize: 16,
+    color: '#000'
   },
 });

@@ -188,6 +188,9 @@ const IMAGES = {
   LOGOSTOCKYAARI: require('../../assets/images/SubscriptionImage/LOGOSTOCKYAARI.png'),
   Subscription_Alert: require('../../assets/images/SubscriptionImage/Subscription_Alert.png'),
   InActiveCheck: require('../../assets/images/SubscriptionImage/InActiveCheck.png'),
+  Chart: require('../../assets/images/SubscriptionImage/Chart.png'),
+  Notification: require('../../assets/images/SubscriptionImage/Notification.png'),
+  Swap: require('../../assets/images/SubscriptionImage/Swap.png'),
   ActiveCheck: require('../../assets/images/SubscriptionImage/ActiveCheck.png'),
   SUBSCRIPTION_LOCK: {
     LOCKICON_RECTANGLE: require('../../assets/images/BuySubscriptionImage/BuysubscriptionRectanle/BuysubscriptionRectanle3x.png'),

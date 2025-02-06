@@ -125,6 +125,7 @@ const TradingCallsCards = ({ item, isExpanded, onToggle, CloseTrade = false }) =
         </View>
         {/* Lot Size */}
         {item?.lot_size && <Text style={styles.lotSizeTxt}>Lot Size - {item?.lot_size}</Text>}
+        <Text style={{marginLeft:10,fontSize:10,color:'#000'}}>{item?.company_name}</Text>
         {/* Net Gain */}
         {CloseTrade && (
           <View style={[styleBase.inRow, styles.netGainContainer]}>

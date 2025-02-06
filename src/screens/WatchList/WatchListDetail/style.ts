@@ -1,4 +1,4 @@
-import {StyleSheet, Platform} from 'react-native';
+import {StyleSheet} from 'react-native';
 import {scaleHeight, scaleWidth, normalizeFont} from '../../../Constants/enums/Dimensions';
 import {COLORS} from '../../../Constants/enums/colorsEnum';
 import FONTS from '../../../Constants/enums/Fonts';
@@ -22,7 +22,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   buttonText: {
-    color: COLORS.White,
     fontSize: normalizeFont(12),
     fontWeight: '500',
     textAlign: 'center',
@@ -73,21 +72,8 @@ const styles = StyleSheet.create({
   },
   buttonsContainer: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
+    justifyContent: 'flex-end',
     marginTop: scaleHeight(17),
-  },
-  editButton: {
-    backgroundColor: '#36B0F4',
-    paddingHorizontal: scaleWidth(10),
-    paddingVertical: scaleHeight(8),
-    borderRadius: scaleWidth(5),
-    justifyContent: 'center',
-  },
-  deleteButton: {
-    backgroundColor: '#F44336',
-    paddingHorizontal: scaleWidth(10),
-    borderRadius: scaleWidth(5),
-    justifyContent: 'center',
   },
   alertButton: {
     backgroundColor: '#34C85A',

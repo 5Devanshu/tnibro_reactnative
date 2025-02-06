@@ -305,7 +305,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({ route }) => {
             )}
           </View>
           {/* Gray Area */}
-          {!isSearchDetailSuccess?.response?.is_grey === true && (
+          {Boolean(isSearchDetailSuccess?.response?.is_grey) && (
             <View style={styles.greyContainer}>
               <Text style={styles.txtgreyarea} allowFontScaling={false}>
                 Gray Signal : {isSearchDetailSuccess?.response?.gray_text}

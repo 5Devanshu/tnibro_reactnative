@@ -247,13 +247,13 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({ navigation }) => {
       <>
         <TouchableOpacity
           style={styles.container}
-        // onPress={() =>
-        //   navigation.navigate('WatchListTable', {
-        //     watchlist_id: item?.id,
-        //     name: item?.name,
-        //     description: item?.description,
-        //   })
-        // }
+        onPress={() =>
+          navigation.navigate('WatchListTable', {
+            watchlist_id: item?.id,
+            name: item?.name,
+            description: item?.description,
+          })
+        }
         >
           <View style={styles.header}>
             <Text allowFontScaling={false} style={styles.watchListName} numberOfLines={2}>
@@ -270,12 +270,12 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({ navigation }) => {
                     color={'#000'} />
                 </MenuTrigger>
                 <MenuOptions optionsContainerStyle={style.menuOptions}>
-                  <MenuOption style={style.menuItem} value={1} onSelect={() => null}>
+                  {/* <MenuOption style={style.menuItem} value={1} onSelect={() => null}>
                     <View style={style.menuRow}>
                       <Image source={IMAGES.BOTTOM_TAB_ICON.add_watchlist} style={style.menuIcon} />
                       <Text style={style.menuText}>Add Stock</Text>
                     </View>
-                  </MenuOption>
+                  </MenuOption> */}
                   <MenuOption style={style.menuItem} value={2} onSelect={() => handleEdit(item?.id, item?.name, item?.description)}>
                     <View style={style.menuRow}>
                       <Image source={IMAGES.BOTTOM_TAB_ICON.edit_watchlist} style={style.menuIcon} />
@@ -302,21 +302,13 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({ navigation }) => {
             </View>
           </View>
 
-          {/* <View style={styles.buttonsContainer}>
-            <TouchableOpacity
-              style={styles.editButton}>
+          <View style={styles.buttonsContainer}>
+            <TouchableOpacity disabled>
               <Text allowFontScaling={false} style={styles.buttonText}>
-                EDIT
+                {item?.symbol?.length} Stocks
               </Text>
             </TouchableOpacity>
-            <TouchableOpacity
-              style={styles.deleteButton}
-            >
-              <Text allowFontScaling={false} style={styles.buttonText}>
-                {CONSTANT_TEXT.DELETE}
-              </Text>
-            </TouchableOpacity>
-          </View> */}
+          </View>
         </TouchableOpacity>
       </>
     );

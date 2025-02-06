@@ -1655,8 +1655,8 @@ const TableComponent: React.FC<TableComponentProps> = ({
                           </View>
                           {index === 0 && (
                             <View style={{ paddingTop: 5, marginBottom: 5 }}>
-                              <Text style={styles.headertxt}>{'Scroll'}</Text>
-                            <TouchableOpacity onPress={handleScroll} style={{ marginTop: 3 }}>
+                              {/* <Text style={styles.headertxt}>{'Scroll'}</Text> */}
+                            <TouchableOpacity onPress={handleScroll} style={{ marginTop: 15 }}>
                               <AntDesign 
                                 name={scrollDirection === 'right' ? 'arrowright' : 'arrowleft'} 
                                 size={20} 

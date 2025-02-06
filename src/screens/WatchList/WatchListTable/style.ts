@@ -1,7 +1,6 @@
-import {Dimensions, Platform, StyleSheet} from 'react-native';
-const {height} = Dimensions.get('window');
+import {Platform, StyleSheet} from 'react-native';
 import {scaleHeight, scaleWidth, normalizeFont} from '../../../Constants/enums/Dimensions';
-import {COLORS} from '../../../Constants/enums/colorsEnum';
+import { COLORS } from '../../../Constants/enums';
 
 const styles = StyleSheet.create({
   safeArea: {
@@ -9,15 +8,14 @@ const styles = StyleSheet.create({
     backgroundColor: '#E5FFED',
   },
   backgroundcolor: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: COLORS.PrimaryBackGround,
     flex: 1,
   },
   container: {
-    paddingHorizontal: scaleWidth(30),
-    backgroundColor: '#E5FFED',
+    paddingHorizontal: scaleWidth(20),
     borderBottomLeftRadius: 40,
     borderBottomRightRadius: 40,
-    marginBottom: 20,
+    marginBottom: 10,
   },
   backIcon: {
     height: scaleHeight(42),
@@ -29,23 +27,21 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flex: 1,
     alignItems: 'center',
-    marginHorizontal: scaleWidth(25),
-    paddingHorizontal: scaleWidth(8),
-    padding: Platform.OS === 'ios' ? scaleHeight(10) : scaleHeight(0),
     borderWidth: 1,
     borderColor: '#D6D6D6',
     borderRadius: scaleWidth(30),
     ...Platform.select({
       ios: {},
       android: {
-        height: scaleHeight(44),
+        height: scaleHeight(45),
       },
     }),
   },
   searchIcon: {
     height: scaleHeight(24),
     width: scaleWidth(24),
-    marginRight: 10,
+    marginLeft:15,
+    resizeMode:'contain'
   },
   searchInput: {
     flex: 1,
@@ -72,13 +68,14 @@ const styles = StyleSheet.create({
     marginTop: scaleHeight(15),
   },
   symButton: {
-    backgroundColor: '#0079FE',
+    backgroundColor: '#228B22',
+    marginLeft:10,
     display: 'flex',
     borderRadius: 22,
     alignItems: 'center',
     flexDirection: 'row',
-    paddingHorizontal: scaleWidth(22),
-    paddingVertical: scaleHeight(14),
+    paddingHorizontal: scaleWidth(15),
+    paddingVertical: scaleHeight(12),
   },
   symbolText: {
     color: '#FFFFFF',

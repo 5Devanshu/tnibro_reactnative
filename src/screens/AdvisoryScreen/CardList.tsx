@@ -155,6 +155,7 @@ const CardList = ({ item, closeTrade = false }) => {
               </View>
             )}
           </View>
+          <Text style={{ fontSize: 10, color: '#000' }}>{item?.company_name}</Text>
         </View>
         {/* Deccription */}
         {item?.description && (

@@ -15,7 +15,7 @@ export const API_ENV = {
   LOAD_TEST: 'LOAD_TEST',
   PROD: 'PROD',
 };
-export const apiEnviornment = API_ENV.STAGING;
+export const apiEnviornment = API_ENV.PRODUCTION;
 
 export function getBaseUrl() {
   switch (apiEnviornment) {

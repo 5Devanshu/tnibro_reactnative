@@ -49,10 +49,12 @@ const styles = StyleSheet.create({
   subHeading: {
     fontSize: 14,
     marginBottom: 16,
+    color:'#000'
   },
   paragraph: {
     fontSize: 14,
     lineHeight: 22,
     marginTop: 16,
+     color:'#000'
   },
 });

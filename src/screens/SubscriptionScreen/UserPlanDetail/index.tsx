@@ -110,11 +110,7 @@ const UserPlanDetailScreen: FC<UserPlanDetailScreenProps> = () => {
       ) : (
         <ImageBackground source={IMAGES.SubsBackground} resizeMode="cover" style={{flex: 1}}>
           <View style={{flex: 1}}>
-            <ScrollView showsVerticalScrollIndicator={false} style={styles.scrollviewDe}>
-              {!showUpdateModal() && (
-                <UpdateProfileModal visible={modalVisible} onClose={handleCloseModal} />
-              )}
-              <View style={[styleBase.inrowspaceBetween]}>
+          <View style={styleBase.inrowspaceBetween}>
                 <Text allowFontScaling={false} style={styles.Header_Text}>
                   {CONSTANT_TEXT.YOUR_PLAN_DETAIL}
                 </Text>
@@ -125,6 +121,10 @@ const UserPlanDetailScreen: FC<UserPlanDetailScreenProps> = () => {
                   <Image source={IMAGES.HISTORY_ICON} style={styles.historyicon} />
                 </TouchableOpacity>
               </View>
+            <ScrollView showsVerticalScrollIndicator={false} style={styles.scrollviewDe}>
+              {!showUpdateModal() && (
+                <UpdateProfileModal visible={modalVisible} onClose={handleCloseModal} />
+              )}
               {/* plan container */}
               <FlatList
                 contentContainerStyle={styles.flatlistcontainer}

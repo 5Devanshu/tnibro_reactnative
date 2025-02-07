@@ -4,13 +4,9 @@ import {
   View,
   Alert,
   Clipboard,
-  FlatList,
   Image,
-  ImageBackground,
-  SafeAreaView,
   ScrollView,
   TouchableOpacity,
-  Platform,
   Linking,
 } from 'react-native';
 import styles from './style';
@@ -22,6 +18,7 @@ import {useDispatch, useSelector} from 'react-redux';
 import {referalDetail} from '../../apis/Onboarding/verifyEmailOtpSlice';
 import {useIsFocused} from '@react-navigation/native';
 import MainComponent from '../../Components/MainContainer';
+import {COLORS, scaleHeight, styleBase} from '../../Constants/enums';
 
 interface ReferScreenProps {
   navigation: any;
@@ -246,137 +243,87 @@ const ReferScreen: FC<ReferScreenProps> = ({navigation}) => {
     Alert.alert('Copied to clipboard', referralCode);
     Clipboard.setString(referralCode);
   };
-  const toggleFAQ = index => {
-    setFaqs(prevFaqs => {
-      const updatedFaqs = [...prevFaqs];
-      updatedFaqs[index].expanded = !updatedFaqs[index].expanded;
-      return updatedFaqs;
-    });
-  };
-  const renderFAQItem = ({item, index}) => (
-    <View>
-      <TouchableOpacity onPress={() => toggleFAQ(index)}>
-        <View style={styles.FAQcontainer}>
-          <Text allowFontScaling={false} style={styles.textquestion}>
-            {item.question}
-          </Text>
-          <Image source={item.expanded ? IMAGES.ArrowUP : IMAGES.ArrowDown} />
-        </View>
-      </TouchableOpacity>
-      {item.expanded && (
-        <Text allowFontScaling={false} style={styles.textanswer}>
-          {item.answer}
-        </Text>
-      )}
-    </View>
-  );
   return (
-    <MainComponent>
-      <ImageBackground source={IMAGES.watcListBackground}>
-        {/* <SafeAreaView style={styles.flex}> */}
-        <ScrollView>
-          <View style={styles.container}>
-            <TouchableOpacity
-              onPress={() => navigation.goBack()}
-              hitSlop={styles.hitSlop}
-              style={styles.backIconstyle}>
-              <Image source={IMAGES.Back_Icon} style={styles.backIcon} />
-            </TouchableOpacity>
-            <Text allowFontScaling={false} style={styles.header}>
-              Refer your friends
-            </Text>
-            <Image source={IMAGES.Referaimage} style={styles.referalImage} resizeMode="contain" />
-            <View style={styles.viewContainer}>
-              <Text allowFontScaling={false} style={styles.TextRewaed}>
-                Your friend gets 100 timespoint on sing up and you get 100 timespoints too
-                everytime!
-              </Text>
-              {/* your referal code CPTY490LMJGN */}
-              <TouchableOpacity style={styles.codeContainer} onPress={shareReferralCode}>
-                {/* <View>
-                  <Text style={styles.referalCode}>{referralCode}</Text>
-                <Text style={styles.text_referalCode}>Invite a friend and you each get benefit</Text>
+    <MainComponent bgColor={'#FFF'}>
+      <Text allowFontScaling={false} style={styles.header}>
+        Refer & Earn
+      </Text>
+      <ScrollView showsHorizontalScrollIndicator={false}>
+        <Image source={IMAGES.ReferalImage} style={styles.referalImage} resizeMode="center" />
+        <Text style={styles.textShare}>Refer your friend</Text>
+        <Text style={styles.textdesc}>
+          Share this code with your friend{'\n'}Your friend gets 100 timespoint on sing up and you
+          get 100 timespoints too everytime!
+        </Text>
+        <View style={styles.codeContainer}>
+          <Text style={styles.referalCode} onPress={shareReferralCode}>
+            {referralCode}
+          </Text>
+          <View style={styles.borderline} />
+          <TouchableOpacity onPress={copyToClipboard}>
+            <Image source={IMAGES.copyIcon} style={styles.copyIconstyle} resizeMode="center" />
+          </TouchableOpacity>
 
-                </View> */}
-                {/* <TouchableOpacity
-                  style={styles.TouchableShareCode}
-                  activeOpacity={1}
-                  onPress={copyToClipboard}>
-                  <Text style={styles.textShare}>SHARE</Text>
-                  <Text style={styles.textCode}>CODE</Text>
-                </TouchableOpacity> */}
-                <Text allowFontScaling={false} style={styles.referalCode}>
-                  SHARE
-                </Text>
-                <Text allowFontScaling={false} style={styles.text_referalCode}>
-                  Invite a friend and you each get benefit
-                </Text>
-              </TouchableOpacity>
-              {/* Shareyour refera code */}
-              <TouchableOpacity onPress={shareReferralCode}>
-                <Text allowFontScaling={false} style={styles.textShareyoucode}>
-                  Share your referral code
-                </Text>
-              </TouchableOpacity>
-              {/* Social media */}
-              <View style={styles.socialmediaContainer}>
-                <TouchableOpacity //telegram
-                  style={styles.telegramContainer} //telegram
-                  onPress={shareToFacebook}>
-                  <Image source={IMAGES.facebook} style={styles.socialmediaIcon} />
-                </TouchableOpacity>
-                <TouchableOpacity //twitter
-                  onPress={shareToTwitter}
-                  style={[styles.telegramContainer]}>
-                  <Image source={IMAGES.twitter} style={styles.socialmediaIcon} />
-                </TouchableOpacity>
-                <TouchableOpacity //linkedin
-                  onPress={shareToLinkedin}
-                  style={[styles.telegramContainer]}>
-                  <Image source={IMAGES.linkedin} style={styles.socialmediaIcon} />
-                </TouchableOpacity>
-                {/* <TouchableOpacity //instagram
+          <Text style={{color: '#01D4E8'}} onPress={copyToClipboard}>
+            Copy Code
+          </Text>
+        </View>
+        <TouchableOpacity onPress={shareReferralCode} style={styles.invitefrndcontainer}>
+          <Text allowFontScaling={false} style={styles.textShareyoucode}>
+            Invite Friends
+          </Text>
+        </TouchableOpacity>
+
+        <View style={styles.socialmediaContainer}>
+          <TouchableOpacity //telegram
+            style={styles.telegramContainer} //telegram
+            onPress={shareToFacebook}>
+            <Image source={IMAGES.facebook} style={styles.socialmediaIcon} />
+          </TouchableOpacity>
+          {/* <TouchableOpacity //twitter
+            onPress={shareToTwitter}
+            style={[styles.telegramContainer]}>
+            <Image source={IMAGES.twitter} style={styles.socialmediaIcon} />
+          </TouchableOpacity> */}
+          <TouchableOpacity //linkedin
+            onPress={shareToLinkedin}
+            style={[styles.telegramContainer]}>
+            <Image source={IMAGES.linkedin} style={styles.socialmediaIcon} />
+          </TouchableOpacity>
+          {/* <TouchableOpacity //instagram
                   onPress={shareToInstagram}
                   style={[styles.telegramContainer]}>
                   <Image source={IMAGES.instagram} style={styles.socialmediaIcon} />
                 </TouchableOpacity> */}
-                <TouchableOpacity //telegram
-                  onPress={shareToTelegram}
-                  style={styles.telegramContainer}>
-                  <Image source={IMAGES.telegram} style={styles.socialmediaIcon} />
-                </TouchableOpacity>
-                <TouchableOpacity //whatsapp
-                  onPress={shareToWhatsApp}
-                  style={[styles.telegramContainer]}>
-                  <Image source={IMAGES.whatsapp} style={styles.socialmediaIcon} />
-                </TouchableOpacity>
-              </View>
+          <TouchableOpacity //telegram
+            onPress={shareToTelegram}
+            style={styles.telegramContainer}>
+            <Image source={IMAGES.telegram} style={styles.socialmediaIcon} />
+          </TouchableOpacity>
+          <TouchableOpacity //whatsapp
+            onPress={shareToWhatsApp}
+            style={[styles.telegramContainer]}>
+            <Image source={IMAGES.whatsapp} style={styles.socialmediaIcon} />
+          </TouchableOpacity>
+        </View>
+        <View style={[styles.Countcontainer, {paddingTop: scaleHeight(10)}]}>
+          <View style={styleBase.inrowspaceBetween}>
+            <View style={styles.ReferCount}>
+              <Text style={styles.txtCount}>Total referal count</Text>
+              <Text style={styles.countNumber}>
+                {isreferalDetailSuccess?.response?.referred_user}
+              </Text>
+              <Text style={styles.txtCount}>Subscription Count</Text>
+              <Text style={styles.countNumber}>
+                {isreferalDetailSuccess?.response?.referred_subscribed_user}
+              </Text>
             </View>
-            <View style={styles.Countcontainer}>
-              <View
-                style={{
-                  flexDirection: 'row',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                }}>
-                <View style={styles.ReferCount}>
-                  <Text style={styles.txtCount}>Total referal count</Text>
-                  <Text style={styles.countNumber}>
-                    {isreferalDetailSuccess?.response?.referred_user}
-                  </Text>
-                  <Text style={styles.txtCount}>Subscription Count</Text>
-                  <Text style={styles.countNumber}>
-                    {isreferalDetailSuccess?.response?.referred_subscribed_user}
-                  </Text>
-                </View>
-                <View style={{position: 'relative'}}>
-                  <Image source={IMAGES.refercountimg} style={styles.referImage} />
-                </View>
-              </View>
+            <View style={{position: 'relative'}}>
+              <Image source={IMAGES.refercountimg} style={styles.referImage} resizeMode="contain" />
             </View>
           </View>
-        </ScrollView>
-      </ImageBackground>
+        </View>
+      </ScrollView>
     </MainComponent>
   );
 };

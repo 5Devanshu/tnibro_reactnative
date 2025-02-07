@@ -23,7 +23,7 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     alignSelf: 'center',
     textAlign: 'center',
-    color: COLORS.primaryGreen,
+    color: COLORS.PrimaryGreen,
     fontWeight: '500',
     lineHeight: scaleHeight(20),
   },

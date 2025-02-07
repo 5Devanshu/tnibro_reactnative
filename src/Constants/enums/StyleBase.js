@@ -57,6 +57,9 @@ export const styleBase = StyleSheet.create({
     alignSelf: 'center',
   },
   inrowspaceBetween: {
+    padding:10,
+    paddingRight:18,
+    paddingBottom:5,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',

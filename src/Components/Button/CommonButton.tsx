@@ -1,6 +1,7 @@
 import React from 'react';
 import {StyleSheet, Text, TouchableOpacity, TouchableOpacityProps} from 'react-native';
-import {normalizeFont, scaleHeight, scaleWidth} from '../../Constants/enums';
+import {COLORS, normalizeFont, scaleHeight, scaleWidth} from '../../Constants/enums';
+import FONTS from '../../Constants/enums/Fonts';
 
 interface CommonButtonProps extends TouchableOpacityProps {
   text: string;
@@ -17,11 +18,11 @@ interface CommonButtonProps extends TouchableOpacityProps {
 const CommonButton: React.FC<CommonButtonProps> = ({
   text,
   onPress,
-  backgroundColor = '#34C85A',
+  backgroundColor = '#228B22',
   paddingHorizontal = scaleWidth(14),
   paddingVertical = scaleHeight(7),
-  borderRadius = 7,
-  fontSize = normalizeFont(10),
+  borderRadius = 16,
+  fontSize = normalizeFont(16),
   marginHorizontal = scaleWidth(0),
   marginVertical = 0,
   color = '#fff',
@@ -59,9 +60,9 @@ const styles = StyleSheet.create({
     marginVertical: 5,
   },
   buttonText: {
-    color: '#FFF',
-    fontWeight: '500',
+    color: COLORS.PrimaryWhite,
     textAlign: 'center',
+    fontFamily: FONTS.RobotoMedium,
   },
 });
 

@@ -12,7 +12,6 @@ import gainerdata from '../apis/Onboarding/gainerSlice';
 import totalalert from '../apis/Onboarding/totalAlertSlice';
 import options from '../apis/Onboarding/OptionsSlice';
 import deactivateId from '../apis/Onboarding/DeactivateSlice';
-import activationId from '../apis/Onboarding/ActivationSlice';
 import tickerSlice from '../apis/Onboarding/TickerSlice';
 import SectorStockSlice from '../apis/Onboarding/SectorStock/SectorStockSlice';
 import NewListingSlice from '../apis/Onboarding/NewListingApi/NewListingSlice';
@@ -40,7 +39,6 @@ export const rootReducer = combineReducers({
   totalalert,
   options,
   deactivateId,
-  activationId,
   tickerSlice,
   SectorStockSlice,
   NewListingSlice,

@@ -85,7 +85,6 @@ const styles = StyleSheet.create({
   },
   mainContainer: {
     flex: 1,
-    backgroundColor: '#fff',
   },
   innerContainer: {
     flex: 1,

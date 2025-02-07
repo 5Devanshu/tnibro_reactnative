@@ -1,11 +1,8 @@
-import React, {useCallback, useEffect, useRef, useState} from 'react';
+import React from 'react';
 import {Modal, View, Image, StyleSheet, TouchableOpacity, Text, ScrollView} from 'react-native';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import {scaleHeight, scaleWidth} from '../../Constants/enums';
-import YoutubePlayer from 'react-native-youtube-iframe';
-import getVideoId from 'get-video-id';
 import HTML from 'react-native-render-html';
-import CommonButton from '../Button/CommonButton';
 
 interface UserGuideModalProps {
   visible: boolean;
@@ -41,19 +38,6 @@ const UserGuideModal: React.FC<UserGuideModalProps> = ({visible, onClose, text_c
               style={{alignSelf: 'center'}}>
               <HTML source={{html: text_content}} />
             </ScrollView>
-            <CommonButton text="OK" marginVertical={10} onPress={() => onClose()} />
-            {/* <View style={{alignItems: 'center', justifyContent: 'center', marginTop: 10}}>
-              <YoutubePlayer
-                height={250}
-                width={400}
-                play={playing}
-                videoId={
-                  getVideoId('https://youtube.com/shorts/_GfgpX4JyGc?si=vH67VKrg8Fed8olQ').id
-                }
-                onChangeState={onStateChange}
-              />
-            </View> */}
-            {/* <Button title={playing ? 'pause' : 'play'} onPress={togglePlaying} /> */}
           </View>
         </View>
       </View>
@@ -69,32 +53,18 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(0, 0, 0, 0.5)',
   },
   centeredView: {
-    // flex: 1,
-    // justifyContent: 'center',
-    // alignItems: 'center',
-    // backgroundColor: 'pink',
-    // height: '100%',
-    maxHeight: 500,
-    marginHorizontal: scaleWidth(25),
+    maxHeight: 750,
+    marginHorizontal: scaleWidth(20),
   },
   modalView: {
     position: 'relative',
     backgroundColor: '#fff',
     borderRadius: scaleWidth(10),
     marginHorizontal: scaleWidth(25),
-    padding: 20,
+    paddingHorizontal: 10,
+    paddingVertical:10,
     alignItems: 'center',
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.25,
-    shadowRadius: 4,
-    elevation: 14,
     width: '100%',
-    // alignContent: 'center',
-    // justifyContent: 'center',
   },
   closeContainer: {
     position: 'absolute',

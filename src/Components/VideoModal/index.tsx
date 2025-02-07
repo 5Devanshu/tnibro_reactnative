@@ -26,7 +26,7 @@ const VideoModal: React.FC<IndexData> = props => {
   };
   const videoId = extractVideoId(video?.video_link);
   if (!videoId) {
-    return <Text>Invalid video link</Text>;
+    return <Text>{''}</Text>;
   }
   const phoneNumber = '9355789123';
   const URL = `whatsapp://send?phone=91${phoneNumber}`;

@@ -1,23 +1,17 @@
 import {all, call, put, takeLatest, takeEvery} from 'redux-saga/effects';
 import {
-  login,
-  loginSuccess,
-  loginFailure,
   signUp,
   signUpSuccess,
   signUpFailure,
   getCountries,
   getCountriesSuccess,
   getCountriesFailure,
-  // getTabsData,
-  // getTabsDataSuccess,
-  // getTabsDataFailure,
-  // getTabClickData,
-  // getTabClickDataSuccess,
-  // getTabClickFailure,
   verifyOtp,
   verifyOtpSuccess,
   verifyOtpFailure,
+  ActivationVerify,
+  ActivationVerifyFailure,
+  ActivationVerifySuccess,
   loginWithPhone,
   loginWithPhoneSuccess,
   loginWithPhoneFailure,
@@ -179,14 +173,6 @@ import {
   AccountDeleteSuccess,
   AccountDeleteFailure,
 } from './DeactivateSlice';
-import {
-  AccountActivation,
-  AccountActivationFailure,
-  AccountActivationSuccess,
-  ActivationVerify,
-  ActivationVerifyFailure,
-  ActivationVerifySuccess,
-} from './ActivationSlice';
 import {getTicker, getTickerFailure, getTickerSuccess} from './TickerSlice';
 import {ToastHandler} from '../../utils/utils';
 
@@ -197,22 +183,9 @@ function UserException(message) {
   this.status = 403;
 }
 
-function* loginAPI(action) {
-  try {
-    const response = yield call(() => postRequest('tnibroapp/enroll', action.payload));
-    yield put(loginSuccess(response.data));
-    if (response?.data?.is_email_verified) {
-      yield put(getUserDetails());
-    }
-  } catch (error) {
-    yield put(loginFailure(error.response));
-  }
-}
-
 function* loginWithPhoneAPI(action) {
   try {
-    // const response = yield call(() => getRequest(`login?phone=${action.payload.phone}`));
-    const response = yield call(() => postRequest('tnibroapp/enroll', action.payload));
+    const response = yield call(() => postRequest('enroll/user_register', action.payload));
     yield put(loginWithPhoneSuccess(response.data));
     if (response?.data?.is_email_verified) {
       yield put(getUserDetails());
@@ -224,8 +197,7 @@ function* loginWithPhoneAPI(action) {
 
 function* signUpAPI(action) {
   try {
-    // const response = yield call(() => postRequest('signup', action.payload)); //oldurl
-    const response = yield call(() => postRequest('tnibroapp/enroll', action.payload));
+    const response = yield call(() => postRequest('enroll/user_register', action.payload));
     yield put(signUpSuccess(response));
   } catch (error) {
     yield put(signUpFailure(error.response));
@@ -594,10 +566,6 @@ function* getTotalAlertApi(action) {
     const response = yield call(() => getRequestAuth(`tnibroapp/pagination_alert`, action.payload));
     yield put(getTotalAlertSuccess(response.data));
   } catch (error) {
-    // ToastHandler(
-    //   false,
-    //   error?.response?.data?.response ?? error?.response?.data?.detail ?? 'Somthing went wrong',
-    // );
     yield put(getTotalAlertFailure(error.response));
   }
 }
@@ -706,7 +674,9 @@ function* optionchainTableApi(action) {
 }
 function* DeactivateWithPhoneApi(action) {
   try {
-    const response = yield call(() => postRequestAuth('user/account_deactivation', action.payload));
+    const response = yield call(() =>
+      postRequestAuth('enroll/account_deactivation', action.payload),
+    );
     yield put(DeactivatePhoneSuccess(response.data));
   } catch (error) {
     yield put(DeactivatePhoneFailure(error.response));
@@ -715,7 +685,7 @@ function* DeactivateWithPhoneApi(action) {
 function* DeactivateVerifyApi(action) {
   try {
     const response = yield call(() =>
-      postRequestAuth(`user/deactivation_verification`, action.payload),
+      postRequestAuth(`enroll/account_deactivation`, action.payload),
     );
     yield put(DeactivateVerifySuccess(response.data));
   } catch (error) {
@@ -732,17 +702,9 @@ function* DeactivateFeedbackApi(action) {
     yield put(DeactivateFeedbackFailure(error.response));
   }
 }
-function* AccountActivationApi(action) {
-  try {
-    const response = yield call(() => postRequest(`user/account_activation`, action.payload));
-    yield put(AccountActivationSuccess(response.data));
-  } catch (error) {
-    yield put(AccountActivationFailure(error.response));
-  }
-}
 function* ActivationVerifyApi(action) {
   try {
-    const response = yield call(() => postRequest(`user/activation_verification`, action.payload));
+    const response = yield call(() => postRequest(`enroll/account_activation`, action.payload));
     yield put(ActivationVerifySuccess(response.data));
   } catch (error) {
     yield put(ActivationVerifyFailure(error.response));
@@ -789,11 +751,8 @@ function* getTickerApi(action) {
 
 export default function* rootSaga() {
   yield all([
-    takeLatest(login, loginAPI),
     takeLatest(signUp, signUpAPI),
     takeLatest(getCountries, countriesListApi),
-    // takeLatest(getTabsData, tabListApi),
-    // takeLatest(getTabClickData, tabClickApi),
     takeLatest(verifyOtp, verifyOtpApi),
     takeLatest(loginWithPhone, loginWithPhoneAPI),
     takeLatest(uploadFcmToken, fcmUploadApi),
@@ -838,7 +797,6 @@ export default function* rootSaga() {
     takeLatest(DeactivateWithPhone, DeactivateWithPhoneApi),
     takeLatest(DeactivateVerify, DeactivateVerifyApi), //
     takeLatest(DeactivateFeedback, DeactivateFeedbackApi),
-    takeLatest(AccountActivation, AccountActivationApi),
     takeLatest(ActivationVerify, ActivationVerifyApi),
     takeLatest(referalDetail, referalDetailApi),
     takeLatest(AccountDelete, AccountDeleteApi),

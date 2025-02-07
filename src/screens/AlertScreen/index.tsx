@@ -5,6 +5,7 @@ import {normalizeFont, scaleHeight} from '../../Constants/enums/Dimensions';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import React, {useEffect, useState} from 'react';
 import {useIsFocused} from '@react-navigation/native';
+import Icon from 'react-native-vector-icons/MaterialIcons';
 import {
   getTotalAlert,
   deleteAlertList,
@@ -197,13 +198,14 @@ const AlertScreen: React.FC = () => {
             </View>
             <View style={{flexDirection: 'row', marginRight: 10}}>
               {item?.alert_active && (
-                <TouchableOpacity
+                <TouchableOpacity style={{marginRight:5}}
                   onPress={() => {
                     handleEditAlert(item?.id, item?.price, item?.alert_type, item?.timeframe); ///working on this
                   }}>
-                  <Text allowFontScaling={false} style={styles.Text_Edit}>
+                  {/* <Text allowFontScaling={false} style={styles.Text_Edit}>
                     EDIT
-                  </Text>
+                  </Text> */}
+                   <Icon name="edit" size={20} color="#4CAF50" />
                 </TouchableOpacity>
               )}
               <TouchableOpacity
@@ -223,9 +225,10 @@ const AlertScreen: React.FC = () => {
                     ],
                   );
                 }}>
-                <Text allowFontScaling={false} style={styles.Text_Delete}>
+                {/* <Text allowFontScaling={false} style={styles.Text_Delete}>
                   DELETE
-                </Text>
+                </Text> */}
+                  <Icon name="delete" size={20} color="#F44336" />
               </TouchableOpacity>
             </View>
           </View>
@@ -330,11 +333,11 @@ const AlertScreen: React.FC = () => {
         defaulTimeframe={defaulTimeframe}
         setAlertData={setAlertData}
       />
-      <UserGuideModal
+      {tinymcedata[0]?.screen_content&&<UserGuideModal
         visible={userGuideModalVisible}
         onClose={userGuidCloseModal}
         text_content={tinymcedata[0]?.screen_content}
-      />
+      />}
     </View>
   );
 };

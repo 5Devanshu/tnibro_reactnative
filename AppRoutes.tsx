@@ -13,7 +13,7 @@ import messaging from '@react-native-firebase/messaging';
 import {useDispatch, useSelector} from 'react-redux';
 import {setNotification, storeFcmToken} from './src/apis/Onboarding/authenticationSlice';
 import {NavigationContainer} from '@react-navigation/native';
-import VerificationScreen from './src/screens/VerificationLink/VerificationLinkScreen';
+// import VerificationScreen from './src/screens/VerificationLink/VerificationLinkScreen';
 import ForgotPasswordScreen from './src/screens/ForgotPassword/ForgotPassword';
 import ForgotOtpScreen from './src/screens/ForgotPassword/OtpScreen/OtpScreen';
 import ResetPasswordScreen from './src/screens/ForgotPassword/ResetPassword/ResetPasswordScreen';
@@ -21,7 +21,7 @@ import SearchScreen from './src/screens/SearchField/SearchField';
 import SearchDetailScreen from './src/screens/SearchField/SearchDetail/SearchDetail';
 import CreateWatchListScreen from './src/screens/WatchList/WatchListDetail/WatchListDetail';
 import WatchListTable from './src/screens/WatchList/WatchListTable/WatchListTable';
-import OnBoardingScreen from './src/screens/OnBoardingScreen';
+import OnBoardingScreen from './src/screens/onBoardingScreen';
 import AlertScreen from './src/screens/AlertScreen';
 import AlertTabsScreen from './src/screens/AlertScreen/AlertTabs/';
 import GainerLooserScreen from './src/screens/GainerLooserScreen';
@@ -65,6 +65,9 @@ import StarTriggeredAlertScreen from './src/screens/AlertScreen/StarTriggeredAle
 import UserTriggeredAlertScreen from './src/screens/AlertScreen/UserTriggeredAlertScreen';
 import OpenTradeScreen from './src/screens/OpenTrade';
 import AdvisoryScreen from './src/screens/AdvisoryScreen';
+import TradingCallsScreen from './src/screens/TradingCalls';
+import AboutUsScreen from './src/screens/AboutUs';
+
 
 const Stack = createNativeStackNavigator();
 
@@ -80,7 +83,7 @@ export default function Routes() {
   // getid();
   //add userID
 
-  StatusBar.setBarStyle('dark-content'); // Dark text color
+  // StatusBar.setBarStyle('dark-content'); // Dark text color
   // useEffect(() => {
   //   const unsubscribe = NetInfo.addEventListener(state => {
   //     if (!state.isConnected) {
@@ -181,22 +184,28 @@ export default function Routes() {
         component={OnBoardingScreen}
         options={{headerShown: false}}
       />
-      <Stack.Screen name="SelectCountry" component={SelectCountry} options={{headerShown: false}} />
       <Stack.Screen
-        name="Login"
-        component={Login}
-        initialParams={{customData: referralCode, name: 'bala'}}
+        name="SelectCountry"
+        component={SelectCountry}
+        options={{headerShown: false}}
+        initialParams={{customData: referralCode}}
       />
-      <Stack.Screen name="Signup" component={Signup} options={{headerShown: false}} />
+      <Stack.Screen name="Login" component={Login} initialParams={{customData: referralCode}} />
+      <Stack.Screen
+        name="Signup"
+        component={Signup}
+        options={{headerShown: false}}
+        // initialParams={{customData: referralCode}}
+      />
       <Stack.Screen name="DrawerNavigation" component={DrawerNavigation} />
       {/* <Stack.Screen name="BottomTabNavigator" component={BottomTabNavigator} /> */}
       <Stack.Screen name="OtpVerify" component={Otp} options={{headerShown: false}} />
       <Stack.Screen name="Tnc" component={TermsConditions} options={{headerShown: false}} />
-      <Stack.Screen
+      {/* <Stack.Screen
         name="VerificationScreen"
         component={VerificationScreen}
         options={{headerShown: false}}
-      />
+      /> */}
       <Stack.Screen
         name="ForgotPasswordScreen"
         component={ForgotPasswordScreen}
@@ -390,6 +399,16 @@ export default function Routes() {
       <Stack.Screen
         name={ROUTE_NAME.ADVISORY_SCREEN}
         component={AdvisoryScreen}
+        options={{headerShown: false}}
+      />
+      <Stack.Screen
+        name={ROUTE_NAME.TRADING_CALLS}
+        component={TradingCallsScreen}
+        options={{headerShown: false}}
+      />
+       <Stack.Screen
+        name={ROUTE_NAME.ABOUT_US}
+        component={AboutUsScreen}
         options={{headerShown: false}}
       />
     </Stack.Navigator>

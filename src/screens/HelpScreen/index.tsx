@@ -8,8 +8,11 @@ import MainComponent from '../../Components/MainContainer';
 import {useDispatch, useSelector} from 'react-redux';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {AccountDelete} from '../../apis/Onboarding/DeactivateSlice';
-import {COLORS, ROUTE_NAME, normalizeFont} from '../../Constants/enums';
+import {COLORS, ROUTE_NAME, normalizeFont, scaleHeight, scaleWidth} from '../../Constants/enums';
 import {WebPagesUrl} from '../../Constants/WebPageUrl';
+import TitleWithBackBtnHeader from '../../Components/BackButton/TitleWithBackBtnHeader';
+import {goBack} from '../../Navigation/NavigationService';
+import FONTS from '../../Constants/enums/Fonts';
 
 interface HomeScreenProps {
   navigation: any;
@@ -67,7 +70,7 @@ e. Note that deactivating your account will result in the loss of access to Stoc
     return (
       <>
         <Text allowFontScaling={false} style={styles.txtHelp}>
-          {CONSTANT_TEXT.HELP}
+          {CONSTANT_TEXT.HOW_IT_WORK}
         </Text>
         <Text allowFontScaling={false} style={styles.txtDescription}>
           {CONSTANT_TEXT.HELP_DESC}
@@ -122,7 +125,15 @@ e. Note that deactivating your account will result in the loss of access to Stoc
           <Text allowFontScaling={false} style={styles.txtquestion}>
             {item.question}
           </Text>
-          <Image source={item.expanded ? IMAGES.ArrowUP : IMAGES.ArrowDown} />
+          <Image
+            source={item.expanded ? IMAGES.ArrowUP : IMAGES.DownArrowIcon}
+            style={{
+              height: scaleHeight(24),
+              width: scaleWidth(24),
+              marginRight: scaleWidth(12),
+              resizeMode:'contain'
+            }}
+          />
         </View>
       </TouchableOpacity>
       {item.expanded && (
@@ -146,28 +157,22 @@ e. Note that deactivating your account will result in the loss of access to Stoc
       </TouchableOpacity>
     </View>
   );
+  const onGoBack = () => {
+    goBack();
+  };
   return (
-    <MainComponent>
-      <ScrollView style={styles.flex}>
-        <View style={styles.safeArea}>
-          <View style={styles.backbtnView}>
-            <TouchableOpacity
-              onPress={() => navigation.goBack()}
-              hitSlop={styles.hitSlop}
-              style={styles.backIconstyle}>
-              <Image source={IMAGES.Back_Icon} style={styles.backIcon} />
-            </TouchableOpacity>
-            <HeaderLine />
-          </View>
+    <MainComponent bgColor={COLORS.PrimaryBackGround}>
+      <TitleWithBackBtnHeader centerTitle={CONSTANT_TEXT.HOW_IT_WORK} onPressBackArrow={onGoBack} />
+      <ScrollView style={styles.flex} showsVerticalScrollIndicator={false}>
+        <View style={styles.backbtnView}>
+          <HeaderLine />
         </View>
-        <Text allowFontScaling={false} style={styles.faqTxt}>
-          FAQ
-        </Text>
         <View style={styles.bottomContainer}>
           <FlatList
             data={faqs}
             keyExtractor={(item, index) => index.toString()}
             renderItem={renderFAQItem}
+            showsVerticalScrollIndicator={false}
           />
         </View>
         <View style={styles.DisclaimerView}>
@@ -187,9 +192,7 @@ e. Note that deactivating your account will result in the loss of access to Stoc
                   uri: `${WebPagesUrl.TERMS_OF_USE}`,
                 });
               }}>
-              <Text
-                style={{color: COLORS.Black, fontSize: normalizeFont(14)}}
-                allowFontScaling={false}>
+              <Text style={styles.txtDisclamer} allowFontScaling={false}>
                 Terms & Conditions
               </Text>
             </TouchableOpacity>
@@ -199,9 +202,7 @@ e. Note that deactivating your account will result in the loss of access to Stoc
                   uri: `${WebPagesUrl.PRIVACY_POLICY}`,
                 });
               }}>
-              <Text
-                style={{color: COLORS.Black, fontSize: normalizeFont(14)}}
-                allowFontScaling={false}>
+              <Text style={styles.txtDisclamer} allowFontScaling={false}>
                 Privacy policy
               </Text>
             </TouchableOpacity>

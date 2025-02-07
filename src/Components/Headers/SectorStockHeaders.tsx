@@ -40,8 +40,9 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
   },
   backIcon: {
-    height: scaleHeight(30),
-    width: scaleWidth(30),
+    height: scaleHeight(42),
+    width: scaleWidth(42),
+    resizeMode:'contain'
   },
   sorting_container: {
     flexDirection: 'row',

@@ -1,4 +1,4 @@
-import React, {useEffect, useRef, useState} from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   ScrollView,
   View,
@@ -9,21 +9,19 @@ import {
   FlatList,
   Modal,
   TextInput,
-  Linking,
-  Platform,
+  StyleSheet,
 } from 'react-native';
-import {Table} from 'react-native-table-component';
-import {useSelector, useDispatch} from 'react-redux';
-import {deleteAlert, getAlert} from '../../../apis/Onboarding/authenticationSlice';
+import { Table } from 'react-native-table-component';
+import { useSelector, useDispatch } from 'react-redux';
+import { deleteAlert, getAlert } from '../../../apis/Onboarding/authenticationSlice';
 import Spinner from 'react-native-loading-spinner-overlay';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import PriceAlertPopup from '../../../Components/PriceAlertModal';
-import {COLORS} from '../../../Constants/enums/colorsEnum';
+import { COLORS } from '../../../Constants/enums/colorsEnum';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
-import {CONSTANT_TEXT} from '../../../Constants/enums/constantText';
+import { CONSTANT_TEXT } from '../../../Constants/enums/constantText';
 import DropDownElement from '../DropDownElement';
-import {FixedValue} from '../../../Constants/enums/numberEnum';
-// import styles from './style';
+import { FixedValue } from '../../../Constants/enums/numberEnum';
 import {
   candlestick_patterns_arr,
   operatorsArray,
@@ -32,14 +30,14 @@ import {
   formatDate,
   SuggestiondataWatchlist,
 } from './utils';
-import {setSelectedFilters} from '../../../apis/Onboarding/selectedFiltersSlice';
+import { setSelectedFilters } from '../../../apis/Onboarding/selectedFiltersSlice';
 import WatchlistPopup from '../../../Components/WatchlistModal/WatchlistModal';
-import ToolTipModal from './ToolTipModal';
-import FONTS from '../../../Constants/enums/Fonts';
-import {normalizeFont, scaleHeight, scaleWidth} from '../../../Constants/enums/Dimensions';
-import {useIsFocused} from '@react-navigation/native';
-import {handleWebViewLink} from '../../../utils/linkings';
+import { normalizeFont, scaleHeight, scaleWidth } from '../../../Constants/enums/Dimensions';
+import { useIsFocused } from '@react-navigation/native';
+import { handleWebViewLink } from '../../../utils/linkings';
 import styles from './watchlistStyles';
+import Popover from 'react-native-popover-view';
+import { addCommaToCurrency } from '../../../utils/digitCommaSeparator';
 
 interface TableComponentProps {
   isdashboardScreenerSuccess: any;
@@ -72,7 +70,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
   const [defaultData, setDefaultData] = useState<any>(null);
   const [activePrice, setActivePrice] = useState<any>('');
   const authenticationData = useSelector((state: any) => state.authentication);
-  const {isGetAlertSuccess, isdeleteAlertSuccess} = authenticationData;
+  const { isGetAlertSuccess, isdeleteAlertSuccess } = authenticationData;
   const [isClicked, setisClicked] = useState(false); // use for down and up arrow in current pattern
   const [modalVisible, setModalVisible] = useState(false);
   const [data, setData] = useState(candlestick_patterns_arr);
@@ -90,9 +88,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
   const [symbol_name, setSymbol_name] = useState<number>();
   const [showContent, setShowContent] = useState<boolean>(); // use to show the remove from watchlist box
   /////
-  const [tableStocksData, setTableStockeData] = useState(isdashboardScreenerSuccess); //////
-  const [headermodalVisible, setHeaderModalVisible] = useState<boolean>(false);
-  const [headerIcon, setHeaderIcon] = useState<SuggestionData | null>(null);
+  const [tableStocksData, setTableStockeData] = useState(isdashboardScreenerSuccess);
   const isFocused = useIsFocused(); // Get the focused state
 
   ///// for filter all dropdown data state
@@ -107,7 +103,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
         if (storedFilters) {
           setSelectedFilters(JSON.parse(storedFilters));
         }
-      } catch (error) {}
+      } catch (error) { }
     };
 
     fetchSelectedFilters();
@@ -134,7 +130,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
   const storeSelectedFilters = async () => {
     try {
       await AsyncStorage.setItem('selected_Filters', JSON.stringify(selectedFilters));
-    } catch (error) {}
+    } catch (error) { }
   };
 
   function calcOperatorValues(value1, optr, value2) {
@@ -252,7 +248,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
       setStocksDict(tableData);
       setStockTableData(tableData.slice(0, rowsPerPage));
     } catch (error) {
-      console.log({error});
+      console.log({ error });
     }
   };
 
@@ -780,7 +776,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
           // justifyContent: 'space-between',
           // alignItems: 'center',
         }}>
-        <View style={{width: '40%', backgroundColor: 'white'}}>
+        <View style={{ width: '40%', backgroundColor: 'white' }}>
           <DropDownElement
             data={operatorsArray}
             // height={350}
@@ -788,7 +784,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
             onSelect={value => handleFilterData(value.value, oper_type)}
           />
         </View>
-        <View style={{flexDirection: 'row'}}>
+        <View style={{ flexDirection: 'row' }}>
           <>
             <TextInput //use for counter
               style={{
@@ -804,12 +800,12 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
           </>
           <>
             <TouchableOpacity onPress={() => incrementCounter(value_type, input_value)}>
-              <Image source={IMAGES.increment} style={{height: 20, width: 20, marginLeft: 10}} />
+              <Image source={IMAGES.increment} style={{ height: 20, width: 20, marginLeft: 10 }} />
             </TouchableOpacity>
             <TouchableOpacity
               onPress={() => decrementCounter(value_type, input_value)}
-              style={{marginLeft: 3}}>
-              <Image source={IMAGES.decrement} style={{height: 20, width: 20}} />
+              style={{ marginLeft: 3 }}>
+              <Image source={IMAGES.decrement} style={{ height: 20, width: 20 }} />
             </TouchableOpacity>
           </>
         </View>
@@ -956,15 +952,15 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
             <>
               <Text
                 allowFontScaling={false}
-                style={[styles.text, {textAlign: 'right', color: COLORS.Binance_green}]}>
+                style={[styles.text, { textAlign: 'right', color: COLORS.Binance_green }]}>
                 {/* {rowData[item]?.recommendation} */}Green Signal
               </Text>
               <Text
                 allowFontScaling={false}
-                style={[styles.text, {textAlign: 'right', color: COLORS.Binance_green}]}>
-                {rowData[item]?.buyprice || '---'}
+                style={[styles.text, { textAlign: 'right', color: COLORS.Binance_green }]}>
+                {addCommaToCurrency(rowData[item]?.buyprice) || '---'}
               </Text>
-              <Text allowFontScaling={false} style={[styles.text, {textAlign: 'right'}]}>
+              <Text allowFontScaling={false} style={[styles.text, { textAlign: 'right' }]}>
                 {formatDate(rowData[item]?.date)}
               </Text>
             </>
@@ -974,15 +970,15 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
                 <>
                   <Text
                     allowFontScaling={false}
-                    style={[styles.text, {textAlign: 'right', color: COLORS.Binance_red}]}>
+                    style={[styles.text, { textAlign: 'right', color: COLORS.Binance_red }]}>
                     {/* {rowData[item]?.recommendation} */}Red Alert
                   </Text>
                   <Text
                     allowFontScaling={false}
-                    style={[styles.text, {textAlign: 'right', color: COLORS.Binance_red}]}>
-                    {rowData[item]?.sellprice || '---'}
+                    style={[styles.text, { textAlign: 'right', color: COLORS.Binance_red }]}>
+                    {addCommaToCurrency(rowData[item]?.sellprice) || '---'}
                   </Text>
-                  <Text allowFontScaling={false} style={[styles.text, {textAlign: 'right'}]}>
+                  <Text allowFontScaling={false} style={[styles.text, { textAlign: 'right' }]}>
                     {formatDate(rowData[item]?.date)}
                   </Text>
                 </>
@@ -996,23 +992,23 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
         <>
           <Text
             allowFontScaling={false}
-            style={[styles.text, {textAlign: 'right', color: COLORS.Black}]}>
+            style={[styles.text, { textAlign: 'right', color: COLORS.Black }]}>
             {rowData[item]?.high
-              ? rowData[item]?.high
+              ? addCommaToCurrency(rowData[item]?.high)
               : '-' || rowData[item]?.low
-              ? rowData[item]?.low
-              : '-'}
+                ? addCommaToCurrency(rowData[item]?.low)
+                : '-'}
           </Text>
-          <View style={{flexDirection: 'row', justifyContent: 'flex-end'}}>
+          <View style={{ flexDirection: 'row', justifyContent: 'flex-end' }}>
             <Image
               source={rowData[item]?.color === 'red' ? IMAGES.Down_Arrow : IMAGES.Up_Arrow}
-              style={[styles.ArrowIcon, {tintColor: rowData[item]?.color}]}
+              style={[styles.ArrowIcon, { tintColor: rowData[item]?.color }]}
             />
             <Text
               allowFontScaling={false}
               style={[
                 styles.text,
-                {textAlign: 'right', color: COLORS.Binance_green, fontWeight: 'bold'},
+                { textAlign: 'right', color: COLORS.Binance_green, fontWeight: 'bold' },
               ]}>
               {rowData[item]?.pct || '-'}
             </Text>
@@ -1104,7 +1100,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
         <>
           <Text
             allowFontScaling={false}
-            style={[styles.text, {textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center'}]}>
+            style={[styles.text, { textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center' }]}>
             {rowData?.volume_greatest}
             {rowData?.volume_greatest > 0 ? CONSTANT_TEXT.DAYS_AGO : CONSTANT_TEXT.DAY_AGO}
           </Text>
@@ -1114,7 +1110,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
       return (
         <>
           <Text allowFontScaling={false} style={[styles.text]}>
-            {rowData?.open}
+            {addCommaToCurrency(rowData?.open)}
           </Text>
         </>
       );
@@ -1124,8 +1120,8 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
         <>
           <Text
             allowFontScaling={false}
-            style={[styles.text, {textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center'}]}>
-            {temp?.year_high || CONSTANT_TEXT.BLANK_FIELD}
+            style={[styles.text, { textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center' }]}>
+            {addCommaToCurrency(temp?.year_high) || CONSTANT_TEXT.BLANK_FIELD}
           </Text>
           <Text allowFontScaling={false} style={[styles.text]}>
             {temp?.year_high_gap_pcnt || CONSTANT_TEXT.BLANK_FIELD}
@@ -1143,8 +1139,8 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
         <>
           <Text
             allowFontScaling={false}
-            style={[styles.text, {textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center'}]}>
-            {temp?.year_low || '---'}
+            style={[styles.text, { textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center' }]}>
+            {addCommaToCurrency(temp?.year_low) || '---'}
           </Text>
           <Text allowFontScaling={false} style={[styles.text]}>
             {temp?.year_low_gap_pcnt || CONSTANT_TEXT.BLANK_FIELD}
@@ -1160,7 +1156,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
       return (
         <Text
           allowFontScaling={false}
-          style={[styles.text, {textAlign: [8, 9].includes(rowIndex) ? 'center' : 'center'}]}>
+          style={[styles.text, { textAlign: [8, 9].includes(rowIndex) ? 'center' : 'center' }]}>
           {rowData[item]}
         </Text>
       );
@@ -1174,7 +1170,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
   const updateAlerts = async () => {
     const userid = await AsyncStorage.getItem('userId');
     if (userid) {
-      dispatch(getAlert({userid: userid}));
+      dispatch(getAlert({ userid: userid }));
     }
   };
 
@@ -1182,7 +1178,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
     const alertIndex = isGetAlertSuccess.findIndex((item: any) => item.symbol_id === symbol_id);
     setActiveSymbol(symbol);
     if (alertIndex > -1) {
-      dispatch(deleteAlert({id: isGetAlertSuccess[alertIndex]?.id}));
+      dispatch(deleteAlert({ id: isGetAlertSuccess[alertIndex]?.id }));
     }
   };
 
@@ -1199,7 +1195,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
     // Use this for showing alerts when the page is focused
     if (isFocused) {
       AsyncStorage.getItem('userId').then(userid => {
-        dispatch(getAlert({userid}));
+        dispatch(getAlert({ userid }));
       });
     }
   }, [isFocused, getAlert]);
@@ -1221,15 +1217,15 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
   };
   const ItemComponent = (props: any) => {
     //current pattern dropdown ui
-    const {item, index, pattern_value} = props;
+    const { item, index, pattern_value } = props;
     return (
       <View>
         <TouchableOpacity
-          style={[styles.ItemContainer, {backgroundColor: item.id % 2 === 0 ? '#fff' : '#f5f5f5'}]}
+          style={[styles.ItemContainer, { backgroundColor: item.id % 2 === 0 ? '#fff' : '#f5f5f5' }]}
           onPress={value => {
             handleFilterColumn(item.value, pattern_value);
           }}>
-          <Text allowFontScaling={false} style={{color: 'black'}}>
+          <Text allowFontScaling={false} style={{ color: 'black' }}>
             {item.label}
           </Text>
         </TouchableOpacity>
@@ -1238,15 +1234,15 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
   };
   const RenderComponent = (props: any) => {
     /// previoues candlestick pattern
-    const {item, pattern_value} = props;
+    const { item, pattern_value } = props;
     return (
       <View>
         <TouchableOpacity
-          style={[styles.ItemContainer, {backgroundColor: item.id % 2 === 0 ? '#fff' : '#f5f5f5'}]}
+          style={[styles.ItemContainer, { backgroundColor: item.id % 2 === 0 ? '#fff' : '#f5f5f5' }]}
           onPress={value => {
             handleFilterColumn(item.value, pattern_value);
           }}>
-          <Text allowFontScaling={false} style={{color: 'black'}}>
+          <Text allowFontScaling={false} style={{ color: 'black' }}>
             {item.label}
           </Text>
         </TouchableOpacity>
@@ -1323,14 +1319,6 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
   const onCancleWatchlist = () => {
     setShowWatchlist(false);
   };
-  const handleSuggestion = (index: number) => {
-    setHeaderIcon(SuggestiondataWatchlist[index]);
-    setHeaderModalVisible(true);
-  };
-  const closeModal = () => {
-    setHeaderModalVisible(false);
-    setHeaderIcon(null);
-  };
   return (
     <View style={styles.container}>
       {/* Left Column */}
@@ -1386,7 +1374,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
                 scrollEnabled={false}
                 showsVerticalScrollIndicator={false}>
                 {isdashboardScreenerSuccess && isdashboardScreenerSuccess.length === 0 ? (
-                  <View style={{width: '100%', alignItems: 'center'}}>
+                  <View style={{ width: '100%', alignItems: 'center' }}>
                     <Text allowFontScaling={false} style={styles.noDataLabel}>
                       {''}No Data Found.
                     </Text>
@@ -1400,7 +1388,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
                             symbol,
                             symbol_id,
                             added_in_watchlist,
-                          }: {symbol: string; symbol_id: number; added_in_watchlist: boolean},
+                          }: { symbol: string; symbol_id: number; added_in_watchlist: boolean },
                           index: number,
                         ) => (
                           <View
@@ -1530,7 +1518,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
                                 backgroundColor: '#F0F0F0',
                               },
                             ]}>
-                            <View style={{flexDirection: 'column'}}>
+                            <View style={{ flexDirection: 'column' }}>
                               <View
                                 style={{
                                   flexDirection: 'row',
@@ -1540,29 +1528,22 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
                                 <Text allowFontScaling={false} style={[styles.headertxt]}>
                                   {item?.label}
                                 </Text>
+                               
                                 {index == 14 && (
-                                  <TouchableOpacity //question mark tooltip Icon
-                                    onPress={() => {
-                                      handleSuggestion(index);
-                                    }}
-                                    style={{marginTop: 5}}>
+                                  <Popover from={<TouchableOpacity style={{ marginTop: 5 }}>
                                     <Image
                                       source={item.icon}
-                                      style={{height: 18, width: 15, marginHorizontal: 3}}
+                                      style={{ height: 18, width: 15, marginHorizontal: 3, resizeMode: 'contain' }}
                                     />
-                                  </TouchableOpacity>
+                                  </TouchableOpacity>} popoverStyle={style.popUpStyle}><Text style={style.interText}>{SuggestiondataWatchlist[index]?.address}</Text></Popover>
                                 )}
                                 {index == 15 && (
-                                  <TouchableOpacity //question mark tooltip Icon
-                                    onPress={() => {
-                                      handleSuggestion(index);
-                                    }}
-                                    style={{marginTop: 5}}>
+                                  <Popover from={<TouchableOpacity style={{ marginTop: 5 }}>
                                     <Image
                                       source={item.icon}
-                                      style={{height: 18, width: 15, marginHorizontal: 3}}
+                                      style={{ height: 18, width: 15, marginHorizontal: 3, resizeMode: 'contain' }}
                                     />
-                                  </TouchableOpacity>
+                                  </TouchableOpacity>} popoverStyle={style.popUpStyle}><Text style={style.interText}>{SuggestiondataWatchlist[index]?.address}</Text></Popover>
                                 )}
                               </View>
                               {/* <View
@@ -1611,10 +1592,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
                                     />
                                   )}
                                 {index !== 2 && index !== 14 && index !== 15 && (
-                                  <TouchableOpacity //question mark tooltip Icon
-                                    onPress={() => {
-                                      handleSuggestion(index);
-                                    }}>
+                                  <Popover from={<TouchableOpacity>
                                     <Image
                                       source={item.icon}
                                       style={{
@@ -1622,12 +1600,14 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
                                         width: 15,
                                         marginHorizontal: 3,
                                         marginTop: 3,
+                                        resizeMode: 'contain'
                                       }}
                                     />
-                                  </TouchableOpacity>
+                                  </TouchableOpacity>} popoverStyle={style.popUpStyle}><Text style={style.interText}>{SuggestiondataWatchlist[index]?.address}</Text></Popover>
+
                                 )}
                                 {index == 8 && ( // previoues candlestick pattern
-                                  <View style={{width: '70%', height: '100%'}}>
+                                  <View style={{ width: '70%', height: '100%' }}>
                                     <View
                                       style={{
                                         width: '100%',
@@ -1649,7 +1629,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
                                         onPress={openPrev_Pattern_Modal}>
                                         <Text
                                           allowFontScaling={false}
-                                          style={{color: 'black'}}
+                                          style={{ color: 'black' }}
                                           numberOfLines={1}>
                                           {previous_pattern}
                                         </Text>
@@ -1701,9 +1681,9 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
                                               value={prevSearchTerm}
                                             />
                                             <FlatList
-                                              style={{backgroundColor: '#fff', width: '100%'}}
+                                              style={{ backgroundColor: '#fff', width: '100%' }}
                                               data={patternFilteredData}
-                                              renderItem={({item}) => (
+                                              renderItem={({ item }) => (
                                                 <RenderComponent
                                                   item={item}
                                                   pattern_value="previous_pattern"
@@ -1740,7 +1720,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
                                       onPress={openModal}>
                                       <Text
                                         allowFontScaling={false}
-                                        style={{color: 'black'}}
+                                        style={{ color: 'black' }}
                                         numberOfLines={1}>
                                         {current_pattern}
                                       </Text>
@@ -1785,9 +1765,9 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
                                             value={searchTerm}
                                           />
                                           <FlatList
-                                            style={{backgroundColor: '#fff', width: '100%'}}
+                                            style={{ backgroundColor: '#fff', width: '100%' }}
                                             data={filteredData}
-                                            renderItem={({item}) => (
+                                            renderItem={({ item }) => (
                                               <ItemComponent
                                                 item={item}
                                                 index={index}
@@ -1829,15 +1809,15 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
                     </ScrollView>
                     <ScrollView
                       ref={rightRef}
-                      style={[styles.dataWrapper, {marginTop: scaleHeight(0)}]}
+                      style={[styles.dataWrapper, { marginTop: scaleHeight(0) }]}
                       scrollEventThrottle={16}
                       bounces={false}
                       onScroll={e => {
-                        const {y} = e.nativeEvent.contentOffset;
-                        leftRef.current?.scrollTo({y, animated: false});
+                        const { y } = e.nativeEvent.contentOffset;
+                        leftRef.current?.scrollTo({ y, animated: false });
                       }}>
                       {isdashboardScreenerSuccess && isdashboardScreenerSuccess.length === 0 ? (
-                        <View style={{width: '100%', alignItems: 'center', height: '100%'}}>
+                        <View style={{ width: '100%', alignItems: 'center', height: '100%' }}>
                           <Image
                             source={IMAGES.Alert}
                             style={styles.rightIcon}
@@ -1855,7 +1835,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
                                 key={`stockTab${index}`}
                                 style={[
                                   styles.rowbox,
-                                  {backgroundColor: index % 2 === 0 ? '#fff' : '#f5f5f5'},
+                                  { backgroundColor: index % 2 === 0 ? '#fff' : '#f5f5f5' },
                                 ]}>
                                 {tableHeaderWatchlist.map((item: any, rowIndex: number) => (
                                   <View
@@ -1910,10 +1890,20 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
           showContent={showContent}
         />
       ) : null}
-      {headermodalVisible ? (
-        <ToolTipModal visible={headermodalVisible} data={headerIcon} closeModal={closeModal} />
-      ) : null}
     </View>
   );
 };
 export default WatchTableComponent;
+
+const style = StyleSheet.create({
+  popUpStyle: {
+    backgroundColor: 'black',
+  },
+  interText: {
+    fontFamily: 'Lato-Bold',
+    fontSize: 12,
+    color: '#FFFFFF',
+    padding: 10,
+    paddingHorizontal: 20,
+  },
+})

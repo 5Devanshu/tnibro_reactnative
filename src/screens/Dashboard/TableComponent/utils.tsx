@@ -287,168 +287,168 @@ export function formatTimeIn12Hour(time: string): string {
 export const SuggestiondataWatchlist = [
   {
     id: 1,
-    address: `Recommended price by our algorithm. It's a price on which you should either buy / sell the stock or wait for the candle to close. Never jump on any trade and wait for it to come down again`,
-    link: 'Click here for video tutoria',
+    address: `Recommended price by our algorithm. It's a price on which you should either buy / sell the stock or wait for the candle to close. Never jump on any trade and wait for it to come down again.`,
+    link: 'Click here for video tutorial',
   },
   {
     id: 2,
     address: `High / Low made after our recommendation by our algorithm.`,
-    link: 'Click here for video tutoria',
+    link: 'Click here for video tutorial',
   },
   {
     id: 3,
     address: `Current market price. Market price shown in this list is appearing late by a couple of mins.`,
-    link: 'Click here for video tutoria',
+    link: 'Click here for video tutorial',
   },
   {
     id: 4,
-    address: `This is the difference between yesterday's closing price and current market price. Its shows gain / loss since the previous day of trading closing.    `,
-    link: 'Click here for video tutoria',
+    address: `This is the difference between yesterday's closing price and current market price. Its shows gain / loss since the previous day of trading closing.`,
+    link: 'Click here for video tutorial',
   },
   {
     id: 5,
-    address: `It shows total today’s volume and also shows how much in %age of either gain or loss since yesterday. It is helpful to understand the demand.`,
-    link: 'Click here for video tutoria',
+    address: `It shows total today’s volume and also shows how much in percentage of either gain or loss since yesterday. It is helpful to understand the demand.`,
+    link: 'Click here for video tutorial',
   },
   {
     id: 6,
-    address: `IIt shows total today’s volume and also shows how much in %age of either gain or loss last 7 days (including today). It is helpful to understand the gaining or decline in demand of stock.`,
-    link: 'Click here for video tutoria',
+    address: `IIt shows total today’s volume and also shows how much in percentage of either gain or loss last 7 days (including today). It is helpful to understand the gaining or decline in demand of stock.`,
+    link: 'Click here for video tutorial',
   },
   {
     id: 7,
-    address: `It shows total today’s volume and also shows how much in %age of either gain or loss last 10 days (including today). It is helpful to understand the gaining or decline in demand of stock.`,
-    link: 'Click here for video tutoria',
+    address: `It shows total today’s volume and also shows how much in percentage of either gain or loss last 10 days (including today). It is helpful to understand the gaining or decline in demand of stock.`,
+    link: 'Click here for video tutorial',
   },
   {
     id: 8,
     address: `This shows that today volume has crossed high volume of past specific no of days. 
-    For Example If today volume is 1lac and showing 45 days ago (below), it means todays volume is the highest volume in past 45 days.`,
-    link: 'Click here for video tutoria',
+    \n For Example If today volume is 1lac and showing 45 days ago (below), it means todays volume is the highest volume in past 45 days.`,
+    link: 'Click here for video tutorial',
   },
   {
     id: 9,
     address: `This is the candlestick pattern closed yesterday. Results may vary based on research. Do your own research before you take any decision.`,
-    link: 'Click here for video tutoria',
+    link: 'Click here for video tutorial',
   },
 
   {
     id: 10,
     address: `This is the current (today’s) candlestick pattern. Results may vary based on research. Do your own research before you take any decision.`,
-    link: 'Click here for video tutoria',
+    link: 'Click here for video tutorial',
   },
   {
     id: 11,
     address: `This is the price where the stock was open today.`,
-    link: 'Click here for video tutoria',
+    link: 'Click here for video tutorial',
   },
   {
     id: 12,
     address: `This is the today’s highest price where stock price reached after market open.`,
-    link: 'Click here for video tutoria',
+    link: 'Click here for video tutorial',
   },
-  {id: 13, address: `This is the today’s lowest price`, link: 'Click here for video tutoria'},
-  {id: 14, address: 'Prev closed data', link: 'Click here for video tutoria'},
+  {id: 13, address: `This is the today’s lowest price.`, link: 'Click here for video tutorial'},
+  {id: 14, address: 'Prev closed data.', link: 'Click here for video tutorial'},
   {
     id: 15,
-    address: `It shows a 52 week high price with remaining %age from the current price and showing the number of days ago when the 52 week high was made.
-    You can see a dropdown with a search field in the column. By using this drop down you can increase or reduce the no of days to reduce the search.`,
-    link: 'Click here for video tutoria',
+    address: `It shows a 52 week high price with remaining percentage from the current price and showing the number of days ago when the 52 week high was made.
+    \n You can see a dropdown with a search field in the column. By using this drop down you can increase or reduce the no of days to reduce the search.`,
+    link: 'Click here for video tutorial',
   },
   {
     id: 16,
-    address: `It shows a 52 week high price with remaining %age from the current price and showing the number of days ago when the 52 week high was made.
-    You can see a dropdown with a search field in the column. By using this drop down you can increase or reduce the no of days to reduce the search.`,
-    link: 'Click here for video tutoria',
+    address: `It shows a 52 week high price with remaining percentage from the current price and showing the number of days ago when the 52 week high was made.
+    \n You can see a dropdown with a search field in the column. By using this drop down you can increase or reduce the no of days to reduce the search.`,
+    link: 'Click here for video tutorial',
   },
 ];
 export const Suggestiondata = [
   {
     id: 0,
     address: `Screener Green Signal Price – This is the price generated by our screener. 
-    Stop-Loss - If you buy any stock at Green Signal Price then you should put a stop loss as per your own risk management. We are providing stop loss on 3% calculation. If the price is closing (end of day) above the Green Signal Price. You should either continue with Stop Loss or Book Profit / Loss or Put Red Alert (use the bell icon below the stock symbol name on the left). 
-    Green Signal Date – This is the date when we provide you the green signal price. 
-    High After Green Signal – This is a high price made after our green signal price is given.
-    Maximum Profit – This is calculated based on the difference between Green Signal Price and High Price.
-    \nBefore you take entry please do your own research and take advice from your financial advisor. (For Research & educational Purpose only).`,
-    link: 'Click here for video tutoria',
+    \n Stop-Loss - If you buy any stock at Green Signal Price then you should put a stop loss as per your own risk management. We are providing stop loss on 3% calculation. If the price is closing (end of day) above the Green Signal Price. You should either continue with Stop Loss or Book Profit / Loss or Put Red Alert (use the bell icon below the stock symbol name on the left). 
+    \n Green Signal Date – This is the date when we provide you the green signal price. 
+    \n High After Green Signal – This is a high price made after our green signal price is given.
+    \n Maximum Profit – This is calculated based on the difference between Green Signal Price and High Price.
+    \n Before you take entry please do your own research and take advice from your financial advisor. (For Research & educational Purpose only).`,
+    link: 'Click here for video tutorial',
     //all
   },
   {
     id: 1,
     address: `Current status`,
-    link: 'Click here for video tutoria',
+    link: 'Click here for video tutorial',
   },
 
   {
     id: 2,
     address: `High / Low made after our recommendation by our algorithm.`,
-    link: 'Click here for video tutoria',
+    link: 'Click here for video tutorial',
   },
   {
     id: 3,
     address: `Current market price. Market price shown in this list is appearing late by a couple of mins.`,
-    link: 'Click here for video tutoria',
+    link: 'Click here for video tutorial',
   },
   {
     id: 4,
     address: `This is the difference between yesterday's closing price and current market price. Its shows gain / loss since the previous day of trading closing.    `,
-    link: 'Click here for video tutoria',
+    link: 'Click here for video tutorial',
   },
   {
     id: 5,
-    address: `It shows total today’s volume and also shows how much in %age of either gain or loss since yesterday. It is helpful to understand the demand.`,
-    link: 'Click here for video tutoria',
+    address: `It shows total today’s volume and also shows how much in percentage of either gain or loss since yesterday. It is helpful to understand the demand.`,
+    link: 'Click here for video tutorial',
   },
   {
     id: 6,
-    address: `It shows total today’s volume and also shows how much in %age of either gain or loss last 7 days (including today). It is helpful to understand the gaining or decline in demand of stock.`,
-    link: 'Click here for video tutoria',
+    address: `It shows total today’s volume and also shows how much in percentage of either gain or loss last 7 days (including today). It is helpful to understand the gaining or decline in demand of stock.`,
+    link: 'Click here for video tutorial',
   },
   {
     id: 7,
-    address: `It shows total today’s volume and also shows how much in %age of either gain or loss last 10 days (including today). It is helpful to understand the gaining or decline in demand of stock.`,
-    link: 'Click here for video tutoria',
+    address: `It shows total today’s volume and also shows how much in percentage of either gain or loss last 10 days (including today). It is helpful to understand the gaining or decline in demand of stock.`,
+    link: 'Click here for video tutorial',
   },
   {
     id: 8,
     address: `This shows that today volume has crossed high volume of past specific no of days. 
-    For Example If today volume is 1lac and showing 45 days ago (below), it means todays volume is the highest volume in past 45 days.`,
-    link: 'Click here for video tutoria',
+    \n For Example If today volume is 1lac and showing 45 days ago (below), it means todays volume is the highest volume in past 45 days.`,
+    link: 'Click here for video tutorial',
   },
   {
     id: 9,
     address: `This is the candlestick pattern closed yesterday. Results may vary based on research. Do your own research before you take any decision.`,
-    link: 'Click here for video tutoria',
+    link: 'Click here for video tutorial',
   },
 
   {
     id: 10,
     address: `This is the current (today’s) candlestick pattern. Results may vary based on research. Do your own research before you take any decision.`,
-    link: 'Click here for video tutoria',
+    link: 'Click here for video tutorial',
   },
   {
     id: 11,
     address: `This is the price where the stock was open today.`,
-    link: 'Click here for video tutoria',
+    link: 'Click here for video tutorial',
   },
   {
     id: 12,
     address: `This is the today’s highest price where stock price reached after market open.`,
-    link: 'Click here for video tutoria',
+    link: 'Click here for video tutorial',
   },
-  {id: 13, address: `This is the today’s lowest price`, link: 'Click here for video tutoria'},
-  {id: 14, address: 'Prev closed data', link: ' Click here for video tutoria'},
+  {id: 13, address: `This is the today’s lowest price.`, link: 'Click here for video tutorial'},
+  {id: 14, address: 'Prev closed data.', link: ' Click here for video tutorial'},
   {
     id: 15,
-    address: `It shows a 52 week high price with remaining %age from the current price and showing the number of days ago when the 52 week high was made.
-    You can see a dropdown with a search field in the column. By using this drop down you can increase or reduce the no of days to reduce the search.`,
-    link: 'Click here for video tutoria',
+    address: `It shows a 52 week high price with remaining percentage from the current price and showing the number of days ago when the 52 week high was made.
+    \n You can see a dropdown with a search field in the column. By using this drop down you can increase or reduce the no of days to reduce the search.`,
+    link: 'Click here for video tutorial',
   },
   {
     id: 16,
-    address: `It shows a 52 week high price with remaining %age from the current price and showing the number of days ago when the 52 week high was made.
-    You can see a dropdown with a search field in the column. By using this drop down you can increase or reduce the no of days to reduce the search.`,
-    link: 'Click here for video tutoria',
+    address: `It shows a 52 week high price with remaining percentage from the current price and showing the number of days ago when the 52 week high was made.
+    \n You can see a dropdown with a search field in the column. By using this drop down you can increase or reduce the no of days to reduce the search.`,
+    link: 'Click here for video tutorial',
   },
 ];

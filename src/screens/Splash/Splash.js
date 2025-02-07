@@ -1,60 +1,72 @@
-import React, {useEffect} from 'react';
-import {View, Image, StyleSheet, StatusBar, ImageBackground, Dimensions, Text} from 'react-native';
+import React, { useEffect, useState, useCallback } from 'react';
+import { View, Image, ImageBackground, Text } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import {useDispatch, useSelector} from 'react-redux';
-import {setInternalToken} from '../../apis/Onboarding/authenticationSlice';
-import {requestUserPermission} from '../../utils/notificationServices';
+import { useDispatch } from 'react-redux';
+import { setInternalToken } from '../../apis/Onboarding/authenticationSlice';
+import { requestUserPermission } from '../../utils/notificationServices';
+import ProgressBar from 'react-native-progress/Bar';
 import styles from './style';
 import IMAGES from '../../Constants/enums/ImagesEnum';
-import DeviceInfo from 'react-native-device-info';
 
-const {width} = Dimensions.get('window');
-const Splash = ({navigation}) => {
+const Splash = ({ navigation }) => {
+  const [progress, setProgress] = useState(0);
   const dispatch = useDispatch();
 
-  useEffect(() => {
-    requestUserPermission();
-  }, []);
+  const initializeApp = useCallback(async () => {
+    await requestUserPermission();
+    
+    let progressValue = 0;
+    const interval = setInterval(() => {
+      progressValue += 0.1;
+      setProgress(progressValue);
+      if (progressValue >= 1) clearInterval(interval);
+    }, 400);
 
-  useEffect(() => {
-    handleAutoNavigate();
-  }, [navigation]);
+    try {
+      const token = await AsyncStorage.getItem('accessToken');
 
-  const handleAutoNavigate = async () => {
-    var token = await AsyncStorage.getItem('accessToken');
-    var emailVerified = await AsyncStorage.getItem('emailVerified');
-    var selectedCountry = await AsyncStorage.getItem('selectedCountry');
-    setTimeout(() => {
-      try {
-        if (!token) {
-          navigation.navigate('OnBoardingScreen');
-        } else if (selectedCountry === 'India' || emailVerified === 'true') {
+      setTimeout(() => {
+        clearInterval(interval);
+        if (token) {
           dispatch(setInternalToken(token));
-          // navigation.navigate('Home');//BottomTabNavigator
-          navigation.navigate('DrawerNavigation'); //BottomTabNavigator
-          // navigation.navigate('BottomTabNavigator');//BottomTabNavigator //DrawerNavigation
+          navigation.replace('DrawerNavigation');
         } else {
-          navigation.navigate('OnBoardingScreen'); //
+          navigation.replace('OnBoardingScreen');
         }
-      } catch (error) {
-        console.log(error);
-      }
-    }, 4000);
-  };
+      }, 4000);
+    } catch (error) {
+      console.error('Error retrieving token:', error);
+      clearInterval(interval);
+      navigation.replace('OnBoardingScreen');
+    }
+  }, [dispatch, navigation]);
+
+  useEffect(() => {
+    initializeApp();
+  }, [initializeApp]);
 
   return (
-    <View style={{flex: 1}}>
+    <View style={{ flex: 1 }}>
       <ImageBackground source={IMAGES.splashBackground} resizeMode="cover" style={styles.container}>
-        {/* <StatusBar barStyle="light-content" /> */}
         <View style={styles.splashContainer}>
           <Image source={IMAGES.logo_splash} style={styles.logosplash} />
         </View>
-        <View style={styles.version}>
-          <Text style={styles.infoText}>App Version</Text>
-          <Text style={styles.infoText}>{'V' + DeviceInfo.getVersion()}</Text>
+        <View style={styles.progressBarContainer}>
+          <ProgressBar
+            progress={progress}
+            width={200}
+            height={10}
+            color="#228B22"
+            borderRadius={5}
+            unfilledColor="#FFFFFF"
+            borderColor="#FFFFFF"
+            borderWidth={0.5}
+          />
+          <Text style={styles.loadingText}>Loading ...</Text>
         </View>
       </ImageBackground>
     </View>
   );
 };
+
 export default Splash;

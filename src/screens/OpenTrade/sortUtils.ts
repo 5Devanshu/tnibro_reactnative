@@ -158,6 +158,10 @@ export const sortingData = [
 export const stockTable = {
   tableHead: [
     {
+      label: `Gain`,
+      col: 'gain',
+    },
+    {
       label: 'Signal Price',
       col: 'signal_price',
     },
@@ -165,10 +169,7 @@ export const stockTable = {
       label: `High Price`,
       col: 'high_price',
     },
-    {
-      label: `Gain`,
-      col: 'gain',
-    },
+    
     {
       label: `Days ago`,
       col: 'date',
@@ -179,16 +180,16 @@ export const stockTable = {
 export const stockTableRedALert = {
   tableHead: [
     {
+      label: `Save`,
+      col: 'gain',
+    },
+    {
       label: 'Signal Price',
       col: 'signal_price',
     },
     {
       label: `Low Price`,
       col: 'high_price',
-    },
-    {
-      label: `Save`,
-      col: 'gain',
     },
     {
       label: `Days ago`,

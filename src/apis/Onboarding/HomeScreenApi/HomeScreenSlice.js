@@ -6,6 +6,7 @@ const initialState = {
   isRefunButton: false,
   isSupportButton: false,
   isStarStocksScreen: false,
+  market_status:null,
   lock_data: false,
   ishomeScreenError: '',
   ishome_stockSuccess: '',
@@ -13,6 +14,9 @@ const initialState = {
   isLoad: false,
   ismarket_trendsSuccess: '',
   ismarket_trendsError: '',
+  isLoadss: '',
+  ismarket_trendsLoserSuccess: '',
+  ismarket_trendsLoserError: '',
   isVideoLoad: false,
   isVideoSuccess: '',
   isVideoError: '',
@@ -45,6 +49,7 @@ const HomeScreenSlice = createSlice({
       state.isRefunButton = action?.payload?.response?.[0]?.isRefunButton;
       state.isSupportButton = action?.payload?.response?.[0]?.isSupportButton;
       state.isStarStocksScreen = action?.payload?.response?.[0]?.isStarStocksScreen;
+      state.market_status  = action?.payload?.response?.[0]?.market_status
       state.lock_data = action?.payload?.response?.[0]?.lock_data;
       state.ishomeScreenError = '';
     },
@@ -54,6 +59,7 @@ const HomeScreenSlice = createSlice({
       state.isRefunButton = false;
       state.isSupportButton = false;
       state.isStarStocksScreen = false;
+      state.market_status = null;
       state.lock_data = false;
       state.ishomeScreenError = action.payload.data;
     },
@@ -72,7 +78,7 @@ const HomeScreenSlice = createSlice({
       state.ishome_stockSuccess = '';
       state.ishome_stockError = action.payload.data;
     },
-    //market_trends
+    //market_trends  seeAll Top Gainer
     market_trends(state, action) {
       state.isLoad = true;
       state.ismarket_trendsSuccess = '';
@@ -88,6 +94,23 @@ const HomeScreenSlice = createSlice({
       state.ismarket_trendsSuccess = '';
       state.ismarket_trendsError = action.payload.data;
     },
+    // market trend SeeAll top looser
+    market_trends_Loser(state, action) {
+      state.isLoadss = true;
+      state.ismarket_trendsLoserSuccess = '';
+      state.ismarket_trendsLoserError = '';
+    },
+    market_trends_Loser_Success(state, action) {
+      state.isLoadss = false;
+      state.ismarket_trendsLoserSuccess = action?.payload;
+      state.ismarket_trendsLoserError = '';
+    },
+    market_trends_Loser_Failure(state, action) {
+      state.isLoadss = false;
+      state.ismarket_trendsLoserSuccess = '';
+      state.ismarket_trendsLoserError = action.payload.data;
+    },
+
     /// advertisement/videos
     advertisement_videos(state, action) {
       state.isVideoLoad = true;
@@ -167,6 +190,9 @@ export const {
   market_trends,
   market_trends_Success,
   market_trends_Failure,
+  market_trends_Loser,
+  market_trends_Loser_Success,
+  market_trends_Loser_Failure,
   advertisement_videos,
   advertisement_videos_Success,
   advertisement_videos_Failure,

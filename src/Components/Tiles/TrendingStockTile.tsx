@@ -1,123 +1,121 @@
 import React from 'react';
-import {Image, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
-import {COLORS, normalizeFont, scaleHeight, scaleWidth, styleBase} from '../../Constants/enums';
+import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { COLORS, normalizeFont, scaleHeight, scaleWidth, styleBase } from '../../Constants/enums';
 import FONTS from '../../Constants/enums/Fonts';
-import {navigation} from '../../Navigation/NavigationService';
+import { navigation } from '../../Navigation/NavigationService';
 import IMAGES from '../../Constants/enums/ImagesEnum';
+import { addCommaToCurrency } from '../../utils/digitCommaSeparator';
+
 interface IndexData {
   item: any;
   index: number;
 }
-const TrendingStockTile: React.FC<IndexData> = props => {
-  const {item, index} = props;
+
+const TrendingStockTile: React.FC<IndexData> = ({ item }) => {
+  const isBuy = item?.recommendation === 'Buy';
+
   return (
     <View style={styles.cardContainer}>
       <TouchableOpacity
-        onPress={() => {
+        onPress={() =>
           navigation('SearchDetailScreen', {
             symbol: item?.symbol,
             segment: item?.segment,
-          });
-        }}
-        activeOpacity={1}>
-        <View style={{}}>
-          <View style={[styleBase.inrowspaceBetween, {paddingLeft: scaleWidth(18)}]}>
-            <View style={styleBase.inRow}>
-              <Text style={styles.stockname} allowFontScaling={false}>
-                {item?.symbol}
+          })
+        }
+        activeOpacity={1}
+      >
+        <View style={styles.rowBetweenCenter}>
+          {/* Left Section */}
+          <View style={styleBase.inRow}>
+            {/* <Image
+              source={isBuy ? IMAGES.HOME_SCREEN_ICON.GREEN_FLAG : IMAGES.HOME_SCREEN_ICON.RED_FLAG}
+              style={styles.flagIcon}
+            /> */}
+            <View>
+              <View style={styleBase.inRow}>
+                <Text style={styles.stockName} allowFontScaling={false}>
+                  {item?.symbol}
+                </Text>
+                {item?.isStar && <Image source={IMAGES.STAR_ICON} style={styles.starStyle} />}
+              </View>
+              <Text
+                style={[styles.stockSignal, { color: isBuy ? COLORS.PrimaryGreen : COLORS.Binance_red }]}
+              >
+                {isBuy ? 'GREEN SIGNAL' : 'RED ALERT'}
               </Text>
-              {item?.isStar === true && (
-                <Image source={IMAGES.STAR_ICON} style={styles.starStyle} />
-              )}
             </View>
-            <Image
-              source={
-                item?.recommendation === 'Buy'
-                  ? IMAGES.HOME_SCREEN_ICON.GREEN_FLAG
-                  : IMAGES.HOME_SCREEN_ICON.RED_FLAG
-              }
-              style={{height: scaleHeight(24.69), width: scaleWidth(54)}}
-            />
           </View>
-          <View style={{paddingHorizontal: scaleWidth(18)}}>
+          {/* Right Section */}
+          <View>
             <Text
               style={[
                 styles.closePrice,
-                {color: item?.pChange >= 0 ? COLORS.PrimaryGreen : COLORS.Binance_red},
+                { color: item?.pChange >= 0 ? COLORS.PrimaryGreen : COLORS.Binance_red },
               ]}
-              allowFontScaling={false}>
-              ₹{item?.close}
-              {' '}
-              <Text
-                style={{fontSize: normalizeFont(10), fontFamily: FONTS.RobotoBlack}}
-                allowFontScaling={false}>
+              allowFontScaling={false}
+            >
+              ₹{addCommaToCurrency(item?.close)}{' '}
+              <Text style={styles.priceChange} allowFontScaling={false}>
                 ({item?.pChange}%)
               </Text>
             </Text>
-            <Text style={styles.txtCMP} allowFontScaling={false}>
-              Current Market Price
-            </Text>
           </View>
         </View>
-        <View style={styles.straightline} />
-        <View style={styles.volumecontainer}>
-          <Text style={styles.Txtvolume} allowFontScaling={false}>
-            Volume
-          </Text>
-          <Text style={styles.volumeValue} allowFontScaling={false}>
-            {item?.volumne}
-          </Text>
-        </View>
-        <View style={styles.weekcontainer}>
-          <Text style={styles.Txtvolume} allowFontScaling={false}>
-            52 Week High
-          </Text>
-          <Text style={styles.volumeValue} allowFontScaling={false}>
-            {item?.year_high}
-          </Text>
+
+        {/* Additional Info */}
+        <View style={styles.infoContainer}>
+          <View style={styles.rowSpaceBetween}>
+            <Text style={styles.infoLabel} allowFontScaling={false}>
+              VOLUME
+            </Text>
+            <Text style={styles.infoValue} allowFontScaling={false}>
+              {item?.volumne}
+            </Text>
+          </View>
+          <View style={styles.rowSpaceBetween}>
+            <Text style={styles.infoLabel} allowFontScaling={false}>
+              52W HIGH
+            </Text>
+            <Text style={styles.infoValue} allowFontScaling={false}>
+              {item?.year_high}
+            </Text>
+          </View>
         </View>
       </TouchableOpacity>
     </View>
   );
 };
+
 const styles = StyleSheet.create({
   cardContainer: {
-    backgroundColor: COLORS.PrimaryWhite,
-    paddingVertical: scaleHeight(13),
-    borderWidth: 1,
-    borderColor: '#BEBEBE',
-    borderRadius: scaleWidth(6),
-    flex: 1,
-    justifyContent: 'center',
-    marginBottom: scaleHeight(24),
-    marginHorizontal: scaleWidth(42),
+    backgroundColor: COLORS.PrimaryBackGround,
+    paddingVertical: scaleHeight(20),
+    paddingHorizontal: scaleWidth(10),
+    borderColor: COLORS.BorderColor,
+    marginBottom: scaleHeight(20),
+    marginHorizontal: scaleWidth(20),
+    borderRadius: scaleWidth(12),
   },
-  straightline: {
-    borderWidth: 0.5,
-    borderColor: '#777',
-    marginVertical: scaleHeight(8),
-  },
-  volumecontainer: {
+  rowBetweenCenter: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    backgroundColor: '#F0F2FF',
-    paddingHorizontal: scaleWidth(18),
-    paddingVertical: scaleHeight(10),
   },
-  weekcontainer: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    backgroundColor: '#F0FAFF',
-    paddingHorizontal: scaleWidth(18),
-    marginTop: scaleHeight(5),
-    paddingVertical: scaleHeight(10),
+  flagIcon: {
+    height: scaleWidth(33),
+    width: scaleWidth(33),
   },
-  stockname: {
-    color: '#2C362C',
-    fontSize: normalizeFont(14),
+  stockName: {
+    color: COLORS.PrimaryBlack,
+    fontSize: normalizeFont(18),
     fontFamily: FONTS.RobotoBold,
+    marginLeft: scaleWidth(8),
+  },
+  stockSignal: {
+    fontSize: normalizeFont(10),
+    fontFamily: FONTS.RobotoRegular,
+    marginLeft: scaleWidth(8),
   },
   starStyle: {
     height: scaleHeight(18),
@@ -125,25 +123,34 @@ const styles = StyleSheet.create({
     marginLeft: scaleWidth(5),
   },
   closePrice: {
-    // color: '#339502',
-    fontSize: normalizeFont(20),
-    fontFamily: FONTS.RobotoRegular,
-    marginVertical: scaleHeight(4),
-  },
-  txtCMP: {
-    color: '#777',
-    fontSize: normalizeFont(9),
+    fontSize: normalizeFont(18),
     fontFamily: FONTS.RobotoMedium,
   },
-  Txtvolume: {
-    color: '#2C362C',
-    fontSize: normalizeFont(10),
+  priceChange: {
+    fontSize: normalizeFont(12),
     fontFamily: FONTS.RobotoRegular,
   },
-  volumeValue: {
-    color: '#2C362C',
-    fontSize: normalizeFont(10),
+  infoContainer: {
+    marginTop: scaleHeight(15),
+    paddingHorizontal: scaleWidth(10),
+  },
+  rowSpaceBetween: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  infoLabel: {
+    color: COLORS.BorderColor,
+    fontSize: normalizeFont(12),
+    fontFamily: FONTS.RobotoRegular,
+  },
+  infoValue: {
+    color: COLORS.PrimaryBlack,
+    fontSize: normalizeFont(14),
     fontFamily: FONTS.RobotoMedium,
+    letterSpacing: 0.042,
+    marginTop: scaleHeight(2),
   },
 });
+
 export default React.memo(TrendingStockTile);

@@ -59,7 +59,7 @@ const CloseTradesAdvisory = () => {
         <FlatList
           data={listOpnedata}
           showsVerticalScrollIndicator={false}
-          renderItem={({item}) => <CardList item={item} />}
+          renderItem={({item}) => <CardList item={item} closeTrade={true} />}
           keyExtractor={(item, index) => index.toString()}
           ListEmptyComponent={renderEmpty}
         />
@@ -72,7 +72,7 @@ const styles = StyleSheet.create({
   card: {
     flex: 1,
     marginTop: scaleHeight(28),
-    marginHorizontal: scaleHeight(30),
+    marginHorizontal: scaleHeight(20),
   },
   selectedValueContainer: {
     marginTop: scaleHeight(12),

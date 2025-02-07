@@ -6,13 +6,13 @@ export enum COLORS {
   blue = '#4285f4',
   gray = '#92959a',
   red = '#FF0000',
-  Binance_green = '#3FA468', //03A66D
+  Binance_green = '#339502' , //03A66D 
   Binance_red = '#DA1D1E', // CF304A
   B1 = 'rgb(252,232,230)',
   B2 = 'rgb(57,195,79)',
   B3 = 'rgb(216,48,37)',
   B4 = 'rgb(218,244,222)',
-  PrimaryGreen = '#339502',
+  PrimaryGreen = '#228B22',
   SecondaryGreen = '#DFFFE8',
   BackgroundGreen = '#E5FFED',
   PrimaryWhite = '#FFFFFF',
@@ -29,15 +29,15 @@ export enum COLORS {
   RGB_173_173_173 = 'rgb(173,173,173)',
   LIGHT_GRAY = 'rgba(0, 0, 0, 0.1)',
   inActiveColor = '#747474',
-  primaryGreen = '#00f83e', // rgb 0, 248, 62//
+  // primaryGreen = '#00f83e', // rgb 0, 248, 62//
   borderGray = '#363636', // rgb 54 54 54
   primaryBG = '#141414', // rgb 20 20 20
   infoGray = '#747474', // rgb 116 116 116
   white = '#ffffff',
   LIGHT_BLACK = 'rgba(0, 0, 0, 0.58)',
-  TAB_GREEN = '#0BDA51',
+  TAB_GREEN = '#228B22',
   TAB_INACTIVE = '#585858',
-  PrimaryBlack = '#494949',
+  // PrimaryBlack = '#494949',
   LOADER_COLOR = '#339502',
   border_line = 'rgba(84, 84, 88, 0.65)',
   red_color = '#FF3333', //rgb 255 44 61
@@ -48,4 +48,9 @@ export enum COLORS {
   descGray = '#898989', // rgb 137 137 137
   modalSlider = 'rgb(72, 72, 72)',
   textInputBG = '#1e1e1e', // rgb 30 30 30
+  /// new color pallet in new design
+  PrimaryBackGround = '#F4F5F7',
+  PrimaryBlack = '#151716',
+  SecondaryBlack = '#15294B',
+  BorderColor = '#4A4A4A',
 }

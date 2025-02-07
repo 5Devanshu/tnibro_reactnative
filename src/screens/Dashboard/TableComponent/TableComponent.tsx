@@ -1,4 +1,4 @@
-import React, {useEffect, useRef, useState} from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   ScrollView,
   View,
@@ -9,16 +9,20 @@ import {
   FlatList,
   Modal,
   TextInput,
+  StyleSheet,
 } from 'react-native';
-import {Table} from 'react-native-table-component';
-import {useSelector, useDispatch} from 'react-redux';
+import { Table } from 'react-native-table-component';
+import { useSelector, useDispatch } from 'react-redux';
+import Popover from 'react-native-popover-view'
+import AntDesign from 'react-native-vector-icons/AntDesign'
 import AsyncStorage from '@react-native-async-storage/async-storage';
+
 import PriceAlertPopup from '../../../Components/PriceAlertModal';
-import {COLORS} from '../../../Constants/enums/colorsEnum';
+import { COLORS } from '../../../Constants/enums/colorsEnum';
+import { CONSTANT_TEXT } from '../../../Constants/enums/constantText';
+import { FixedValue } from '../../../Constants/enums/numberEnum';
+import { navigation } from '../../../Navigation/NavigationService';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
-import {CONSTANT_TEXT} from '../../../Constants/enums/constantText';
-import {FixedValue} from '../../../Constants/enums/numberEnum';
-import {navigation} from '../../../Navigation/NavigationService';
 import styles from './style';
 import {
   candlestick_patterns_arr,
@@ -28,13 +32,13 @@ import {
   Suggestiondata,
   formatDate_InNumber,
 } from './utils';
-import {setSelectedFilters} from '../../../apis/Onboarding/selectedFiltersSlice';
+import { setSelectedFilters } from '../../../apis/Onboarding/selectedFiltersSlice';
 import WatchlistPopup from '../../../Components/WatchlistModal/WatchlistModal';
-import ToolTipModal from './ToolTipModal';
-import {normalizeFont, scaleHeight, scaleWidth} from '../../../Constants/enums/Dimensions';
-import {showSubscriptionAlert} from '../../../utils/showSubscriptionAlert'; // Adjust the path based on your project structure
-import {styleBase} from '../../../Constants/enums';
+import { normalizeFont, scaleHeight, scaleWidth } from '../../../Constants/enums/Dimensions';
+import { showSubscriptionAlert } from '../../../utils/showSubscriptionAlert'; // Adjust the path based on your project structure
 import FONTS from '../../../Constants/enums/Fonts';
+import { addCommaToCurrency } from '../../../utils/digitCommaSeparator';
+
 
 interface TableComponentProps {
   isdashboardScreenerSuccess: any;
@@ -65,7 +69,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
   // export default function TableComponent() {
   const leftRef = useRef<ScrollView>(null);
   const rightRef = useRef<ScrollView>(null);
-  const [activePage, setActivePage] = useState<any>(1);
+  const scrollViewRef = useRef<ScrollView>(null);
   const [sorteeCol, setSorteeCol] = useState<any>('');
   const [rowsPerPage, setRowsPerPage] = useState<any>(8);
   const [sortDirection, setSortDirection] = useState<any>('asc');
@@ -86,12 +90,10 @@ const TableComponent: React.FC<TableComponentProps> = ({
   ///search and filer or previous pattern
   const [patternFilteredData, setPatternFilteredData] = useState(isPrevData);
   const [prevSearchTerm, setPrevSearchTerm] = useState('');
+  const [scrollDirection, setScrollDirection] = useState('right');
   ///open watchlist
   const [showWatchlist, setShowWatchlist] = useState<boolean>(false);
   const [symbol_name, setSymbol_name] = useState<number>();
-  /////
-  const [headermodalVisible, setHeaderModalVisible] = useState<boolean>(false);
-  const [headerIcon, setHeaderIcon] = useState<SuggestionData | null>(null);
   const dispatch = useDispatch();
 
   ///// for filter all dropdown data state
@@ -102,16 +104,16 @@ const TableComponent: React.FC<TableComponentProps> = ({
         if (storedFilters) {
           setSelectedFilters(JSON.parse(storedFilters));
         }
-      } catch (error) {}
+      } catch (error) { }
     };
 
     fetchSelectedFilters();
   }, []);
   const selectedFilters = useSelector((state: any) => state.selectedFilters);
 
-  const {completed_pattern, emerging_pattern, recommendation_filter} = selectedFilters;
+  const { completed_pattern, emerging_pattern, recommendation_filter } = selectedFilters;
   const paymentData = useSelector(state => state.CreateSubscSlice);
-  const {isSubscribed} = paymentData;
+  const { isSubscribed } = paymentData;
 
   useEffect(() => {
     storeSelectedFilters();
@@ -120,7 +122,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
   const storeSelectedFilters = async () => {
     try {
       await AsyncStorage.setItem('selected_Filters', JSON.stringify(selectedFilters));
-    } catch (error) {}
+    } catch (error) { }
   };
 
   useEffect(() => {
@@ -135,6 +137,17 @@ const TableComponent: React.FC<TableComponentProps> = ({
       }
     }
   }, [isdashboardScreenerSuccess]);
+
+  const handleScroll = () => {
+    if (scrollViewRef.current) {
+      scrollViewRef.current.scrollTo({
+        x: scrollDirection === 'right' ? 220 : 0, // Scroll right if right, else left
+        animated: true, // Smooth scrolling
+      });
+
+      setScrollDirection(scrollDirection === 'right' ? 'left' : 'right'); // Toggle direction
+    }
+  };
 
   const formatTableData = () => {
     try {
@@ -199,7 +212,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
         tableData.push(testArr);
       }
     } catch (error) {
-      console.log({error});
+      console.log({ error });
     }
   };
   const handleSortColumn = (data: string) => {
@@ -803,7 +816,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                   flexDirection: 'row',
                   marginHorizontal: scaleWidth(15),
                 }}>
-                <Text allowFontScaling={false} style={[styles.text, {fontWeight: 'bold'}]}>
+                <Text allowFontScaling={false} style={[styles.text, { fontWeight: 'bold' }]}>
                   Screener Green Signal
                 </Text>
                 <Text
@@ -815,7 +828,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                       fontWeight: 'bold',
                     },
                   ]}>
-                  {rowData[item]?.buyprice || '---'}
+                  {addCommaToCurrency(rowData[item]?.buyprice) || '---'}
                 </Text>
               </View>
               {selectData?.timeframe === 'latest' && (
@@ -824,7 +837,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                     Stop Loss
                   </Text>
                   <Text allowFontScaling={false} style={[styles.text]}>
-                    {rowData[item]?.stoploss}
+                    {addCommaToCurrency(rowData[item]?.stoploss)}
                   </Text>
                 </View>
               )}
@@ -842,7 +855,8 @@ const TableComponent: React.FC<TableComponentProps> = ({
                 </Text>
                 <Text style={[styles.text]} allowFontScaling={false}>
                   {' '}
-                  {rowData[item]?.high || rowData[item]?.low}
+                  {addCommaToCurrency(rowData[item]?.high) ||
+                    addCommaToCurrency(rowData[item]?.low)}
                 </Text>
               </View>
               <View style={styles.recView}>
@@ -856,16 +870,17 @@ const TableComponent: React.FC<TableComponentProps> = ({
                   ]}>
                   Maximum Profit
                 </Text>
-                <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                   <Image
                     source={rowData[item]?.color === 'red' ? IMAGES.Down_Arrow : IMAGES.Up_Arrow}
-                    style={[styles.ArrowIcon, {tintColor: rowData[item]?.color}]}
+                    style={[styles.ArrowIcon, { tintColor: rowData[item]?.color }]}
                   />
                   <Text
                     allowFontScaling={false}
                     style={[
                       styles.text,
                       {
+                        fontSize: 14,
                         color: COLORS.Binance_green,
                         fontWeight: 'bold',
                       },
@@ -885,7 +900,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                       flexDirection: 'row',
                       marginHorizontal: scaleWidth(15),
                     }}>
-                    <Text allowFontScaling={false} style={[styles.text, {fontWeight: 'bold'}]}>
+                    <Text allowFontScaling={false} style={[styles.text, { fontWeight: 'bold' }]}>
                       Screener Red Alert
                     </Text>
                     <Text
@@ -897,7 +912,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                           fontWeight: 'bold',
                         },
                       ]}>
-                      {rowData[item]?.sellprice || '---'}
+                      {addCommaToCurrency(rowData[item]?.sellprice) || '---'}
                     </Text>
                   </View>
                   <View style={styles.recView}>
@@ -913,7 +928,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                       Low After Red Alert
                     </Text>
                     <Text allowFontScaling={false} style={[styles.text]}>
-                      {rowData[item]?.high || rowData[item]?.low}
+                      {addCommaToCurrency(rowData[item]?.high) || addCommaToCurrency(rowData[item]?.low)}
                     </Text>
                   </View>
                   <View style={styles.recView}>
@@ -927,18 +942,19 @@ const TableComponent: React.FC<TableComponentProps> = ({
                       ]}>
                       Maximum save
                     </Text>
-                    <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                    <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                       <Image
                         source={
                           rowData[item]?.color === 'red' ? IMAGES.Down_Arrow : IMAGES.Up_Arrow
                         }
-                        style={[styles.ArrowIcon, {tintColor: rowData[item]?.color}]}
+                        style={[styles.ArrowIcon, { tintColor: rowData[item]?.color }]}
                       />
                       <Text
                         allowFontScaling={false}
                         style={[
                           styles.text,
                           {
+                            fontSize: 14,
                             color: COLORS.Binance_green,
                             fontWeight: 'bold',
                           },
@@ -1089,7 +1105,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
         <>
           <Text
             allowFontScaling={false}
-            style={[styles.text, {textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center'}]}>
+            style={[styles.text, { textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center' }]}>
             {rowData?.volume_greatest}
             {rowData?.volume_greatest > 0 ? CONSTANT_TEXT.DAYS_AGO : CONSTANT_TEXT.DAY_AGO}
           </Text>
@@ -1099,7 +1115,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
       return (
         <>
           <Text allowFontScaling={false} style={[styles.text]}>
-            {rowData?.open}
+            {addCommaToCurrency(rowData?.open)}
           </Text>
         </>
       );
@@ -1108,8 +1124,8 @@ const TableComponent: React.FC<TableComponentProps> = ({
         <>
           <Text
             allowFontScaling={false}
-            style={[styles.text, {textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center'}]}>
-            {rowData[item]?.year_high || CONSTANT_TEXT.BLANK_FIELD}
+            style={[styles.text, { textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center' }]}>
+            {addCommaToCurrency(rowData[item]?.year_high) || CONSTANT_TEXT.BLANK_FIELD}
           </Text>
           <Text allowFontScaling={false} style={[styles.text]}>
             {rowData[item]?.year_high_gap_pcnt || CONSTANT_TEXT.BLANK_FIELD}
@@ -1128,8 +1144,8 @@ const TableComponent: React.FC<TableComponentProps> = ({
         <>
           <Text
             allowFontScaling={false}
-            style={[styles.text, {textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center'}]}>
-            {rowData[item]?.year_low || '---'}
+            style={[styles.text, { textAlign: [9, 10].includes(rowIndex) ? 'left' : 'center' }]}>
+            {addCommaToCurrency(rowData[item]?.year_low) || '---'}
           </Text>
           <Text allowFontScaling={false} style={[styles.text]}>
             {rowData[item]?.year_low_gap_pcnt || CONSTANT_TEXT.BLANK_FIELD}
@@ -1147,7 +1163,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
       return (
         <Text
           allowFontScaling={false}
-          style={[styles.text, {textAlign: [8, 9].includes(rowIndex) ? 'center' : 'center'}]}>
+          style={[styles.text, { textAlign: [8, 9].includes(rowIndex) ? 'center' : 'center' }]}>
           {rowData[item]}
         </Text>
       );
@@ -1168,15 +1184,15 @@ const TableComponent: React.FC<TableComponentProps> = ({
   };
   const ItemComponent = (props: any) => {
     //current emerging_pattern dropdown ui
-    const {item, index, pattern_value} = props;
+    const { item, index, pattern_value } = props;
     return (
       <View>
         <TouchableOpacity
-          style={[styles.ItemContainer, {backgroundColor: index % 2 === 0 ? '#fff' : '#f5f5f5'}]}
+          style={[styles.ItemContainer, { backgroundColor: index % 2 === 0 ? '#fff' : '#f5f5f5' }]}
           onPress={value => {
             handleFilterColumn(item.value, pattern_value);
           }}>
-          <Text allowFontScaling={false} style={{color: 'black'}}>
+          <Text allowFontScaling={false} style={{ color: 'black' }}>
             {item.label}
           </Text>
         </TouchableOpacity>
@@ -1185,15 +1201,15 @@ const TableComponent: React.FC<TableComponentProps> = ({
   };
   const RenderComponent = (props: any) => {
     /// previoues candlestick pattern
-    const {item, pattern_value, index} = props;
+    const { item, pattern_value, index } = props;
     return (
       <View>
         <TouchableOpacity
-          style={[styles.ItemContainer, {backgroundColor: index % 2 === 0 ? '#fff' : '#f5f5f5'}]}
+          style={[styles.ItemContainer, { backgroundColor: index % 2 === 0 ? '#fff' : '#f5f5f5' }]}
           onPress={value => {
             handleFilterColumn(item.value, pattern_value);
           }}>
-          <Text allowFontScaling={false} style={{color: 'black'}}>
+          <Text allowFontScaling={false} style={{ color: 'black' }}>
             {item.label}
           </Text>
         </TouchableOpacity>
@@ -1237,14 +1253,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
   const onCancleWatchlist = () => {
     setShowWatchlist(false);
   };
-  const handleSuggestion = (index: number) => {
-    setHeaderIcon(Suggestiondata[index]);
-    setHeaderModalVisible(true);
-  };
-  const closeModal = () => {
-    setHeaderModalVisible(false);
-    setHeaderIcon(null);
-  };
+
   return (
     <View style={styles.container}>
       {/* Left Column */}
@@ -1292,7 +1301,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
               scrollEnabled={false}
               showsVerticalScrollIndicator={false}>
               {noDataFound ? (
-                <View style={{width: '100%', alignItems: 'center'}}>
+                <View style={{ width: '100%', alignItems: 'center' }}>
                   <Text allowFontScaling={false} style={styles.noDataLabel}>
                     No Data Found..
                   </Text>
@@ -1343,7 +1352,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                 allowFontScaling={false}
                                 style={[
                                   styles.txtsymbolName,
-                                  {color: isGreen ? '#fff' : '#1A1A1A'},
+                                  { color: isGreen ? '#fff' : '#1A1A1A' },
                                 ]}>
                                 {symbol?.replace('%26', '&') ?? ''}
                               </Text>
@@ -1361,80 +1370,66 @@ const TableComponent: React.FC<TableComponentProps> = ({
 
                             <View style={styles.IconContainer}>
                               <TouchableOpacity
-                                activeOpacity={1}
-                                onPress={() => handleAlertSubscribe(symbol, symbol_id)}
-                                style={{
-                                  backgroundColor: '#F1F5F9',
-                                  borderRadius: scaleWidth(5),
-                                  marginBottom: scaleHeight(5),
-                                  paddingHorizontal: scaleWidth(10),
-                                  paddingVertical: scaleHeight(4),
-                                }}>
-                                <View style={styleBase.inrowspaceBetween}>
-                                  {is_user_alert ? (
-                                    <Image
-                                      alt=""
-                                      resizeMode="contain"
-                                      style={[styles.alertIcon]}
-                                      source={IMAGES.Bell_Ring}
-                                    />
-                                  ) : (
-                                    <Image
-                                      alt=""
-                                      resizeMode="contain"
-                                      style={[styles.alertIcon]}
-                                      source={IMAGES.Bell}
-                                    />
-                                  )}
-                                  <Text
-                                    style={{
-                                      fontSize: normalizeFont(11),
-                                      color: '#37383A',
-                                      fontFamily: FONTS.RobotoBold,
-                                      marginLeft: scaleWidth(6),
-                                    }}>
-                                    ADD ALERT
-                                  </Text>
-                                </View>
+                                style={{ flexDirection: 'row', backgroundColor: '#F1F5F9',borderRadius:10 }}
+                                onPress={() => handleAlertSubscribe(symbol, symbol_id)}>
+                                {is_user_alert ? (
+                                  <Image
+                                    alt=""
+                                    resizeMode="contain"
+                                    style={[styles.alertIcon]}
+                                    source={IMAGES.Bell_Ring}
+                                  />
+                                ) : (
+                                  <Image
+                                    alt=""
+                                    resizeMode="contain"
+                                    style={[styles.alertIcon]}
+                                    source={IMAGES.Bell}
+                                  />
+                                )}
+                                <Text
+                                  style={{
+                                    fontSize: normalizeFont(11),
+                                    color: '#37383A',
+                                    fontFamily: FONTS.RobotoBold,
+                                    padding:2,
+                                    paddingLeft:0,
+                                    paddingHorizontal:6,
+                                    marginTop: 10,
+                                    alignItems: 'center',
+                                  }}>
+                                  ADD ALERT
+                                </Text>
                               </TouchableOpacity>
                               <TouchableOpacity
-                                activeOpacity={1}
-                                onPress={() => {
-                                  handleWatchlistBox(symbol, symbol_id);
-                                }}
-                                style={{
-                                  backgroundColor: '#F1F5F9',
-                                  borderRadius: scaleWidth(5),
-                                  marginBottom: scaleHeight(5),
-                                  paddingHorizontal: scaleWidth(8),
-                                  paddingVertical: scaleHeight(4),
-                                }}>
-                                <View style={styleBase.inrowspaceBetween}>
-                                  {is_watchlist ? (
+                                style={{ flexDirection: 'row', backgroundColor: '#F1F5F9',borderRadius:10,marginTop:10 }}
+                                onPress={() => handleWatchlistBox(symbol, symbol_id)}>
+                                {is_watchlist ? (
                                     <Image //watchlist icon
                                       alt=""
-                                      resizeMode="contain"
                                       style={[styles.alertIcon]}
                                       source={IMAGES.Save_Icon}
                                     />
                                   ) : (
                                     <Image //watchlist icon
                                       alt=""
-                                      resizeMode="contain"
                                       style={[styles.alertIcon]}
                                       source={IMAGES.unsaveicon}
                                     />
                                   )}
-                                  <Text
-                                    style={{
-                                      fontSize: normalizeFont(11),
-                                      color: '#37383A',
-                                      fontFamily: FONTS.RobotoBold,
-                                      marginLeft: scaleWidth(6),
-                                    }}>
-                                    WATCHLIST
-                                  </Text>
-                                </View>
+                                <Text
+                                  style={{
+                                    fontSize: normalizeFont(11),
+                                    color: '#37383A',
+                                    fontFamily: FONTS.RobotoBold,
+                                    padding:2,
+                                    paddingLeft:0,
+                                    paddingHorizontal:6,
+                                    marginTop: 10,
+                                    alignItems: 'center',
+                                  }}>
+                                  WATCHLIST
+                                </Text>
                               </TouchableOpacity>
                             </View>
                           </View>
@@ -1465,7 +1460,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
           </View>
           {/* Right Column */}
           <View style={styles.rightCol}>
-            <ScrollView horizontal={true} bounces={false}>
+            <ScrollView ref={scrollViewRef} horizontal={true} bounces={false}>
               <View>
                 {/* Right Column Tabs -> sell/buy */}
                 <ScrollView horizontal>
@@ -1479,110 +1474,174 @@ const TableComponent: React.FC<TableComponentProps> = ({
                           {
                             width:
                               selectData?.recommend_type === 'Sell' ||
-                              selectData?.timeframe === 'latest'
+                                selectData?.timeframe === 'latest'
                                 ? stockTable.widthArrsell[index]
                                 : stockTable.widthArr[index],
                             backgroundColor: '#F0F0F0',
                           },
                         ]}>
-                        <View style={{flexDirection: 'column', flex: 1}}>
-                          <View style={styles.tabheaderText}>
-                            <Text allowFontScaling={false} style={[styles.headertxt]}>
-                              {item?.label}
-                            </Text>
-                          </View>
-                          <View
-                            style={{
-                              flexDirection: 'row',
-                              justifyContent: 'center',
-                              marginTop: scaleHeight(4),
-                              height: '100%',
-                            }}>
-                            {index !== 1 &&
-                              index !== 2 &&
-                              index !== 3 &&
-                              index !== 9 &&
-                              index !== 10 && ( //sorting icon
-                                <Image
-                                  alt=""
-                                  resizeMode="contain"
-                                  style={[styles.sortIcon]}
-                                  source={
-                                    sortDirection === 'asc' && sorteeCol === item.col
-                                      ? IMAGES.Sorting_Down
-                                      : IMAGES.Sorting_Up
-                                  }
-                                />
-                              )}
-                            {index !== 2 && index !== 3 && (
-                              <TouchableOpacity //question mark tooltip Icon
-                                onPress={() => {
-                                  handleSuggestion(index);
-                                }}>
-                                <Image
-                                  source={item?.icon}
-                                  style={{
-                                    height: scaleHeight(18),
-                                    width: scaleWidth(15),
-                                    marginRight: scaleWidth(3),
-                                    marginTop: scaleHeight(3),
-                                  }}
-                                />
-                              </TouchableOpacity>
-                            )}
+                        <View style={{ flexDirection: 'row' }}>
+                          <View style={{ flexDirection: 'column', flex: 1 }}>
+                            <View style={styles.tabheaderText}>
+                              <Text allowFontScaling={false} style={[styles.headertxt]}>
+                                {item?.label}
+                              </Text>
+                            </View>
 
-                            {index == 9 && ( // previoues candlestick pattern
-                              <View style={{width: '70%', height: '100%'}}>
+                            <View
+                              style={{
+                                flexDirection: 'row',
+                                justifyContent: 'center',
+                                marginTop: scaleHeight(4),
+                                height: '100%',
+                              }}>
+                              {index !== 1 &&
+                                index !== 2 &&
+                                index !== 3 &&
+                                index !== 9 &&
+                                index !== 10 && ( //sorting icon
+                                  <Image
+                                    alt=""
+                                    resizeMode="contain"
+                                    style={[styles.sortIcon]}
+                                    source={
+                                      sortDirection === 'asc' && sorteeCol === item.col
+                                        ? IMAGES.Sorting_Down
+                                        : IMAGES.Sorting_Up
+                                    }
+                                  />
+                                )} 
+                              {index !== 2 && index !== 3 && (
+                               
+                                 <Popover
+                                 from={
+                                   <TouchableOpacity>
+                                      <Image
+                                    source={item?.icon}
+                                    style={{
+                                      height: scaleHeight(18),
+                                      width: scaleWidth(15),
+                                      marginRight: scaleWidth(3),
+                                      marginTop: scaleHeight(3),
+                                      resizeMode:'contain'
+                                    }}
+                                  />
+                                   </TouchableOpacity>
+                                 }
+                                 popoverStyle={style.popUpStyle}>
+                                 <Text style={style.interText}>{Suggestiondata[index]?.address}</Text>
+                               </Popover>
+                              )}
+
+                              {index == 9 && ( // previoues candlestick pattern
+                                <View style={{ width: '70%', height: '100%' }}>
+                                  <View
+                                    style={{
+                                      width: '100%',
+                                      backgroundColor: COLORS.White,
+                                      padding: FixedValue.CONSTANT_VALUE_1,
+                                    }}>
+                                    <TouchableOpacity
+                                      style={styles.candlestick}
+                                      activeOpacity={0.8}
+                                      onPress={openPrev_Pattern_Modal}>
+                                      <Text
+                                        allowFontScaling={false}
+                                        style={{ color: 'black' }}
+                                        numberOfLines={1}>
+                                        {completed_pattern}
+                                      </Text>
+                                      <View>
+                                        <Image
+                                          alt=""
+                                          resizeMode="contain"
+                                          style={[styles.sortIcon2]}
+                                          source={isPrevClicked ? IMAGES.Down_Arrow : IMAGES.Up_Arrow}
+                                        />
+                                      </View>
+                                    </TouchableOpacity>
+                                    <Modal
+                                      visible={isprevPatternModal}
+                                      animationType="none"
+                                      transparent>
+                                      <TouchableOpacity
+                                        onPress={() => {
+                                          setIsPrevPatternModal(false);
+                                        }}
+                                        style={styles.modalContainer}>
+                                        <View style={styles.patternView}>
+                                          <TextInput //use for search in modal previous pattern
+                                            placeholder="search Patterns"
+                                            style={styles.searchInputs}
+                                            onChangeText={prev_pattern_Search}
+                                            value={prevSearchTerm}
+                                            placeholderTextColor={COLORS.gray}
+                                          />
+                                          <FlatList
+                                            style={styles.flatListStyle}
+                                            data={patternFilteredData}
+                                            renderItem={({ item, index }) => (
+                                              <RenderComponent
+                                                item={item}
+                                                pattern_value="completed_pattern"
+                                                index={index}
+                                              />
+                                            )}
+                                            keyExtractor={item => item.id.toString()}
+                                          />
+                                        </View>
+                                      </TouchableOpacity>
+                                    </Modal>
+                                  </View>
+                                </View>
+                              )}
+                              {index == 10 && ( // use for current candlestick pattern dropdown modal
                                 <View
                                   style={{
-                                    width: '100%',
-                                    backgroundColor: COLORS.White,
-                                    padding: FixedValue.CONSTANT_VALUE_1,
+                                    width: '70%',
+                                    height: '100%',
                                   }}>
                                   <TouchableOpacity
                                     style={styles.candlestick}
                                     activeOpacity={0.8}
-                                    onPress={openPrev_Pattern_Modal}>
+                                    onPress={openModal}>
                                     <Text
                                       allowFontScaling={false}
-                                      style={{color: 'black'}}
+                                      style={{ color: 'black' }}
                                       numberOfLines={1}>
-                                      {completed_pattern}
+                                      {emerging_pattern}
                                     </Text>
                                     <View>
                                       <Image
                                         alt=""
                                         resizeMode="contain"
                                         style={[styles.sortIcon2]}
-                                        source={isPrevClicked ? IMAGES.Down_Arrow : IMAGES.Up_Arrow}
+                                        source={isClicked ? IMAGES.Down_Arrow : IMAGES.Up_Arrow}
                                       />
                                     </View>
                                   </TouchableOpacity>
-                                  <Modal
-                                    visible={isprevPatternModal}
-                                    animationType="none"
-                                    transparent>
+                                  <Modal visible={modalVisible} animationType="slide" transparent>
                                     <TouchableOpacity
                                       onPress={() => {
-                                        setIsPrevPatternModal(false);
+                                        setModalVisible(false);
                                       }}
                                       style={styles.modalContainer}>
                                       <View style={styles.patternView}>
-                                        <TextInput //use for search in modal previous pattern
+                                        <TextInput
                                           placeholder="search Patterns"
                                           style={styles.searchInputs}
-                                          onChangeText={prev_pattern_Search}
-                                          value={prevSearchTerm}
+                                          onChangeText={handleSearch}
+                                          value={searchTerm}
                                           placeholderTextColor={COLORS.gray}
                                         />
                                         <FlatList
                                           style={styles.flatListStyle}
-                                          data={patternFilteredData}
-                                          renderItem={({item, index}) => (
-                                            <RenderComponent
+                                          data={filteredData}
+                                          renderItem={({ item, index }) => (
+                                            <ItemComponent
                                               item={item}
-                                              pattern_value="completed_pattern"
                                               index={index}
+                                              pattern_value="emerging_pattern"
                                             />
                                           )}
                                           keyExtractor={item => item.id.toString()}
@@ -1591,66 +1650,23 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                     </TouchableOpacity>
                                   </Modal>
                                 </View>
-                              </View>
-                            )}
-                            {index == 10 && ( // use for current candlestick pattern dropdown modal
-                              <View
-                                style={{
-                                  width: '70%',
-                                  height: '100%',
-                                }}>
-                                <TouchableOpacity
-                                  style={styles.candlestick}
-                                  activeOpacity={0.8}
-                                  onPress={openModal}>
-                                  <Text
-                                    allowFontScaling={false}
-                                    style={{color: 'black'}}
-                                    numberOfLines={1}>
-                                    {emerging_pattern}
-                                  </Text>
-                                  <View>
-                                    <Image
-                                      alt=""
-                                      resizeMode="contain"
-                                      style={[styles.sortIcon2]}
-                                      source={isClicked ? IMAGES.Down_Arrow : IMAGES.Up_Arrow}
-                                    />
-                                  </View>
-                                </TouchableOpacity>
-                                <Modal visible={modalVisible} animationType="slide" transparent>
-                                  <TouchableOpacity
-                                    onPress={() => {
-                                      setModalVisible(false);
-                                    }}
-                                    style={styles.modalContainer}>
-                                    <View style={styles.patternView}>
-                                      <TextInput
-                                        placeholder="search Patterns"
-                                        style={styles.searchInputs}
-                                        onChangeText={handleSearch}
-                                        value={searchTerm}
-                                        placeholderTextColor={COLORS.gray}
-                                      />
-                                      <FlatList
-                                        style={styles.flatListStyle}
-                                        data={filteredData}
-                                        renderItem={({item, index}) => (
-                                          <ItemComponent
-                                            item={item}
-                                            index={index}
-                                            pattern_value="emerging_pattern"
-                                          />
-                                        )}
-                                        keyExtractor={item => item.id.toString()}
-                                      />
-                                    </View>
-                                  </TouchableOpacity>
-                                </Modal>
-                              </View>
-                            )}
+                              )}
+                            </View>
                           </View>
+                          {index === 0 && (
+                            <View style={{ paddingTop: 5, marginBottom: 5 }}>
+                              {/* <Text style={styles.headertxt}>{'Scroll'}</Text> */}
+                            <TouchableOpacity onPress={handleScroll} style={{ marginTop: 15 }}>
+                              <AntDesign 
+                                name={scrollDirection === 'right' ? 'arrowright' : 'arrowleft'} 
+                                size={20} 
+                                color={'#000'} 
+                              />
+                            </TouchableOpacity>
+                          </View>
+                          )}
                         </View>
+
                       </View>
                     </TouchableWithoutFeedback>
                   ))}
@@ -1660,9 +1676,9 @@ const TableComponent: React.FC<TableComponentProps> = ({
                   style={styles.dataWrapper}
                   scrollEventThrottle={16}
                   bounces={false}
-                  onScroll={({nativeEvent}) => {
-                    const {y} = nativeEvent.contentOffset;
-                    leftRef.current?.scrollTo({y, animated: false});
+                  onScroll={({ nativeEvent }) => {
+                    const { y } = nativeEvent.contentOffset;
+                    leftRef.current?.scrollTo({ y, animated: false });
                   }}>
                   {isdashboardScreenerSuccess && isdashboardScreenerSuccess.length === 0 ? (
                     <View style={styles.nodataView}>
@@ -1679,7 +1695,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                             key={`stockTab${index}`}
                             style={[
                               styles.rowbox,
-                              {backgroundColor: index % 2 === 0 ? '#fff' : '#f5f5f5'},
+                              { backgroundColor: index % 2 === 0 ? '#fff' : '#f5f5f5' },
                             ]}>
                             {tableHeaders.map((item: any, rowIndex: number) => (
                               <View
@@ -1689,7 +1705,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                   {
                                     width:
                                       selectData?.recommend_type === 'Sell' ||
-                                      selectData?.timeframe === 'latest'
+                                        selectData?.timeframe === 'latest'
                                         ? stockTable.widthArrsell[rowIndex]
                                         : stockTable.widthArr[rowIndex],
                                     backgroundColor: [0].includes(rowIndex)
@@ -1717,13 +1733,23 @@ const TableComponent: React.FC<TableComponentProps> = ({
           symbol_name={symbol_name}
           updateWatchlistTable={updateWatchlist}
           updateWatchlistRemove={updateWatchlistRemove}
-          // showContent={isSymbolAddedToWatchlist}
+        // showContent={isSymbolAddedToWatchlist}
         />
-      ) : null}
-      {headermodalVisible ? (
-        <ToolTipModal visible={headermodalVisible} data={headerIcon} closeModal={closeModal} />
       ) : null}
     </View>
   );
 };
 export default TableComponent;
+
+const style = StyleSheet.create({
+  popUpStyle: {
+    backgroundColor: 'black',
+  },
+  interText: {
+    fontFamily: 'Lato-Bold',
+    fontSize: 12,
+    color: '#FFFFFF',
+    padding: 10,
+    paddingHorizontal: 20,
+  },
+})

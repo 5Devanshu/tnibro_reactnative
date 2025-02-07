@@ -11,6 +11,7 @@ import {
   scaleWidth,
 } from '../../Constants/enums';
 import {navigation} from '../../Navigation/NavigationService';
+import FONTS from '../../Constants/enums/Fonts';
 
 const styles = StyleSheet.create({
   inRow: {
@@ -20,42 +21,41 @@ const styles = StyleSheet.create({
   container: {
     justifyContent: 'space-between',
     marginHorizontal: scaleWidth(25),
+    marginTop: scaleHeight(10),
   },
   iconView: {
     justifyContent: 'space-between',
   },
   YoutubeIcon: {
-    width: scaleWidth(36),
-    height: scaleWidth(36),
+    width: scaleWidth(24),
+    height: scaleWidth(24),
     marginRight: dynamicSize(6),
     justifyContent: 'center',
     alignItems: 'center',
+    resizeMode: 'contain',
   },
   notificationIcon: {
-    width: scaleWidth(36),
-    height: scaleWidth(36),
+    width: scaleWidth(22),
+    height: scaleWidth(24),
     alignItems: 'center',
     justifyContent: 'center',
+    resizeMode: 'contain',
   },
   searchBar: {
     padding: scaleHeight(10),
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 1,
-    borderColor: '#D6D6D6',
-    borderRadius: scaleWidth(41),
-    backgroundColor: COLORS.PrimaryWhite,
+    borderRadius: scaleWidth(14),
+    backgroundColor: COLORS.PrimaryBackGround,
+    flex: 1,
+    marginRight: 20,
   },
   imageStyle: {
-    height: scaleHeight(15),
-    width: scaleWidth(15),
-    tintColor: '#878787',
+    height: scaleHeight(24),
+    width: scaleWidth(24),
   },
   searchText: {
-    fontSize: normalizeFont(10),
-    color: '#878787',
-    fontWeight: '400',
+    fontSize: normalizeFont(12),
+    color: COLORS.BorderColor,
+    fontFamily: FONTS.RobotoMedium,
     left: scaleWidth(10),
   },
 });
@@ -69,27 +69,50 @@ const HeaderBar = () => {
   };
   return (
     <View style={[styles.container, styles.inRow]}>
-      <View style={styles.searchBar}>
-        <TouchableOpacity style={styles.inRow} activeOpacity={1} onPress={onPress}>
-          <Image style={styles.imageStyle} source={IMAGES.BOTTOM_TAB_ICON.HomeSearch} />
-          <Text style={styles.searchText} allowFontScaling={false}>
-            {CONSTANT_TEXT.SEARCH_ANY_STOCKS}
-          </Text>
-        </TouchableOpacity>
-      </View>
+      <TouchableOpacity
+        style={[styles.inRow, styles.searchBar]}
+        activeOpacity={1}
+        onPress={onPress}>
+        <Image style={styles.imageStyle} source={IMAGES.BOTTOM_TAB_ICON.HomeSearch} />
+        <Text style={styles.searchText} allowFontScaling={false}>
+          {CONSTANT_TEXT.SEARCH_ANY_STOCKS}
+        </Text>
+      </TouchableOpacity>
       <View style={[styles.inRow, styles.iconView]}>
         <TouchableOpacity
           activeOpacity={1}
           onPress={() => {
             navigation(ROUTE_NAME.VIDEO_PLAYER_SCREEN);
           }}>
-          <Image source={IMAGES.BOTTOM_TAB_ICON.YoutubeIcon} style={styles.YoutubeIcon} />
+          <View style={[style.circle, {backgroundColor: '#F4F5F7'}]}>
+            <Image
+              source={IMAGES.BOTTOM_TAB_ICON.YoutubeIcon}
+              style={{resizeMode: 'contain', height: 24, width: 24}}
+            />
+          </View>
         </TouchableOpacity>
         <TouchableOpacity activeOpacity={1} onPress={onPressAlert} style={{marginLeft: 10}}>
-          <Image source={IMAGES.BOTTOM_TAB_ICON.AlertIcon} style={styles.notificationIcon} />
+          <View style={[style.circle, {backgroundColor: '#F4F5F7'}]}>
+            <Image source={IMAGES.BOTTOM_TAB_ICON.AlertIcon} style={styles.notificationIcon} />
+          </View>
         </TouchableOpacity>
       </View>
     </View>
   );
 };
 export default memo(HeaderBar);
+const style = StyleSheet.create({
+  firstLetter: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#FFF',
+  },
+  circle: {
+    height: 37,
+    width: 37,
+    borderRadius: 18.5,
+    backgroundColor: '#228B22',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+});

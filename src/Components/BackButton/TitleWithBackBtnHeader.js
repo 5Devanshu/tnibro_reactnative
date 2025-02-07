@@ -1,32 +1,34 @@
 import React from 'react';
-import {Image, StyleSheet, TouchableOpacity, Platform, Text, View} from 'react-native';
+import {Image, StyleSheet, TouchableOpacity, Text, View} from 'react-native';
 import {scaleWidth, scaleHeight, normalizeFont, COLORS} from '../../Constants/enums';
 import IMAGES from '../../Constants/enums/ImagesEnum';
+import FONTS from '../../Constants/enums/Fonts';
 
 const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingRight: scaleWidth(20),
+    // paddingHorizontal: 10,
   },
   centerText: {
     left: scaleWidth(-30),
-    color: COLORS.Black,
+    color: COLORS.PrimaryBlack,
     fontSize: normalizeFont(20),
-    fontWeight: 'bold',
+    fontFamily: FONTS.RobotoBold,
   },
   sideView: {
     width: scaleWidth(10),
     height: scaleWidth(5),
   },
   backBtnIcon: {
-    paddingHorizontal: scaleWidth(30),
-    paddingVertical: scaleHeight(20),
+    paddingHorizontal: scaleWidth(20),
+    paddingTop: scaleHeight(5),
+    paddingBottom: scaleHeight(10),
   },
   backIcon: {
-    height: scaleHeight(30),
-    width: scaleWidth(30),
+    height: scaleWidth(42),
+    width: scaleWidth(42),
   },
 });
 
@@ -34,7 +36,7 @@ export default function TitleWithBackBtnHeader({centerTitle, onPressBackArrow}) 
   return (
     <View style={styles.container}>
       <TouchableOpacity style={styles.backBtnIcon} onPress={onPressBackArrow}>
-        <Image source={IMAGES.Back_Icon} style={styles.backIcon} />
+        <Image source={IMAGES.Back_Icon} style={styles.backIcon} resizeMode="contain" />
       </TouchableOpacity>
       <Text style={styles.centerText} allowFontScaling={false}>
         {centerTitle}

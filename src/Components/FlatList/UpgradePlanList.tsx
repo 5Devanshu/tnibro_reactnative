@@ -1,6 +1,7 @@
 import React, {useState} from 'react';
 import {FlatList, View, Text, TouchableOpacity, Platform, StyleSheet} from 'react-native';
 import {COLORS, normalizeFont, scaleHeight, scaleWidth} from '../../Constants/enums';
+import { addCommaToCurrency } from '../../utils/digitCommaSeparator';
 
 interface UpgradePlanListProps {
   data: [];
@@ -23,7 +24,7 @@ const UpgradePlanList: React.FC<UpgradePlanListProps> = ({data, onSelectPlan}) =
         }}>
         <View style={{marginHorizontal: scaleWidth(42)}}>
           <Text style={styles.PriceText} allowFontScaling={false}>
-            ₹{item?.price}/{item?.quantity} alerts
+            ₹{addCommaToCurrency(item?.price)} / {item?.quantity} alerts
           </Text>
           <Text style={styles.descriptionText} allowFontScaling={false}>
             {item?.description}

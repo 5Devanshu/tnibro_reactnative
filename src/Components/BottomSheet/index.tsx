@@ -38,7 +38,7 @@ const BottomSheet = props => {
         </View>
         <TouchableOpacity
           style={[styles.boxContainer(COLORS.bottomsheet_background_color), styles.cancelField]}
-          onPress={() => {}}>
+          onPress={onCancel}>
           <Text style={styles.text_two}>{'CANCEL'}</Text>
         </TouchableOpacity>
       </View>

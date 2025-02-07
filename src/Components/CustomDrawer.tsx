@@ -1,89 +1,108 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Image,
   Text,
   TouchableOpacity,
   StyleSheet,
-  Dimensions,
   ScrollView,
   Linking,
   Alert,
 } from 'react-native';
-import IMAGES from '../Constants/enums/ImagesEnum';
-import {useDispatch, useSelector} from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import {getProfileData, loginReset} from '../apis/Onboarding/authenticationSlice';
-import {CONSTANT_TEXT} from '../Constants/enums/constantText';
+import DeviceInfo from 'react-native-device-info';
+import IMAGES from '../Constants/enums/ImagesEnum';
 import {
   COLORS,
-  dynamicSize,
   normalizeFont,
   scaleHeight,
   scaleWidth,
-  styleBase,
 } from '../Constants/enums';
-import DeviceInfo from 'react-native-device-info';
+import { getProfileData, loginReset } from '../apis/Onboarding/authenticationSlice';
+import { CONSTANT_TEXT } from '../Constants/enums/constantText';
+import SocialMediaContainer from './SocialMediaContainer';
+import FONTS from '../Constants/enums/Fonts';
 
-const {height} = Dimensions.get('window');
-const CustomDrawerContent = (props: any) => {
-  const {state} = props;
+const CustomDrawerContent = ({ state, navigation }) => {
   const dispatch = useDispatch();
   const [bannerUrl, setBannerUrl] = useState(null);
-  const authenticationData = useSelector((state: any) => state.authentication);
-  const {getProfileSuccess} = authenticationData;
-  const paymentData = useSelector((state: any) => state.CreateSubscSlice);
-  const {isPremiumUser} = paymentData;
-  const HomeScreeneData = useSelector((state: any) => state.HomeScreenSlice);
-  const {isAdvertisementBannerSuccess} = HomeScreeneData;
-  const currentScreen = 'DrawerNavigation';
+  const authenticationData = useSelector((state) => state.authentication);
+  const { getProfileSuccess } = authenticationData;
+  const paymentData = useSelector((state) => state.CreateSubscSlice);
+  const { isPremiumUser } = paymentData;
+  const HomeScreeneData = useSelector((state) => state.HomeScreenSlice);
+  const { isAdvertisementBannerSuccess } = HomeScreeneData;
+  const market_status = useSelector((state: any) => state.HomeScreenSlice?.market_status);
+
   useEffect(() => {
-    const banner = isAdvertisementBannerSuccess?.response?.data.find(
-      b => b.screen_name === currentScreen,
+    const banner = isAdvertisementBannerSuccess?.response?.data?.find(
+      (b) => b.screen_name === 'DrawerNavigation'
     );
     if (banner) {
       setBannerUrl(banner.screen_url);
     }
   }, [isAdvertisementBannerSuccess]);
-  const GetSubsPlan = async () => {
-    let userid = await AsyncStorage.getItem('userId');
-    if (userid) {
-      dispatch(
-        getProfileData({
-          userId: userid,
-        }),
-      );
-    }
-  };
-  useEffect(() => {
-    GetSubsPlan();
-  }, []);
-  const removeLocalStorage = () => {
-    AsyncStorage.removeItem('accessToken');
-    AsyncStorage.removeItem('activeSymbol');
-    AsyncStorage.removeItem('emailVerified');
-    AsyncStorage.removeItem('selectedCountry');
-    AsyncStorage.removeItem('userId');
-    // AsyncStorage.removeItem('oneSignal_userId');
-    AsyncStorage.removeItem('segment_Detail');
-    AsyncStorage.removeItem('isverified');
-  };
-  const phoneNumber = '9355789123';
-  const URL = `whatsapp://send?phone=91${phoneNumber}`;
 
-  const handleLogout = async () => {
-    await removeLocalStorage();
-    dispatch(loginReset());
-    setTimeout(() => {
-      props.navigation.push('Splash');
-    }, 1000);
+  useEffect(() => {
+    const fetchSubscriptionPlan = async () => {
+      const userId = await AsyncStorage.getItem('userId');
+      if (userId) {
+        dispatch(getProfileData({ userId }));
+      }
+    };
+    fetchSubscriptionPlan();
+  }, [dispatch]);
+
+  const removeLocalStorage = async () => {
+    const keysToRemove = [
+      'accessToken',
+      'activeSymbol',
+      'emailVerified',
+      'selectedCountry',
+      'userId',
+      'segment_Detail',
+      'isverified',
+    ];
+    await AsyncStorage.multiRemove(keysToRemove);
   };
+
+  const handleLogout = () => {
+    Alert.alert(
+      'Confirm Logout',
+      'Are you sure you want to Log Out?',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        {
+          text: 'Yes, Logout',
+          onPress: async () => {
+            await removeLocalStorage();
+            dispatch(loginReset());
+            setTimeout(() => {
+              navigation.push('Splash');
+            }, 1000);
+          },
+        },
+      ],
+      { cancelable: false }
+    );
+  };
+
+  const getGreetingAndIcon = () => {
+    const hours = new Date().getHours();
+    if (hours >= 5 && hours < 12) return { greeting: 'Good Morning', icon: IMAGES.DRAWER_TAB_ICON.morningIcon };
+    if (hours >= 12 && hours < 17) return { greeting: 'Good Afternoon', icon: IMAGES.DRAWER_TAB_ICON.afternoonIcon };
+    if (hours >= 17 && hours < 21) return { greeting: 'Good Evening', icon: IMAGES.DRAWER_TAB_ICON.eveningIcon };
+    return { greeting: 'Good Night', icon: IMAGES.DRAWER_TAB_ICON.nightIcon };
+  };
+
   const RenderIcons = (tabName: string, focused: boolean) => {
     switch (tabName) {
-      case 'Home':
+      case 'My Profile':
         return IMAGES.DRAWER_TAB_ICON.MY_PROFILE_ICON;
-
-      case 'Help':
+      case 'About Us':
+        return IMAGES.DRAWER_TAB_ICON.ABOUT_US_ICON;
+      case 'How it works':
         return IMAGES.DRAWER_TAB_ICON.HELP_ICON;
       case 'Refund':
         return IMAGES.DRAWER_TAB_ICON.REFUND_ICON;
@@ -94,50 +113,124 @@ const CustomDrawerContent = (props: any) => {
         return null;
     }
   };
-  return (
-    <View style={{flex: 1}}>
-      <View
-        style={{
-          // height: scaleHeight(200),
-          width: '100%',
-          justifyContent: 'center',
-          alignItems: 'center',
-          backgroundColor: COLORS.BackgroundGreen,
-          marginTop: scaleHeight(20),
-        }}>
-        <TouchableOpacity onPress={() => props.navigation.navigate('Profile')}>
+
+  const Footer = ({ isPremiumUser, bannerUrl }) => {
+    const WHATSAPP_URL = "whatsapp://send?phone=1234567890"; // Replace with your number
+
+    const handleSupportEmail = () => {
+      Alert.alert(
+        'Contact Us',
+        'For any queries or support, please email us at support@stockyaari.com.',
+        [
+          { text: 'Email', onPress: () => Linking.openURL(`mailto:${CONSTANT_TEXT.CONTACT_SUPPORT_EMAIL}`) },
+          { text: 'OK' },
+        ]
+      );
+    };
+
+    const handleWhatsApp = () => {
+      Linking.canOpenURL(WHATSAPP_URL)
+        .then(supported => {
+          if (supported) {
+            Linking.openURL(WHATSAPP_URL);
+          } else {
+            Alert.alert(
+              'WhatsApp Not Found',
+              'Please install WhatsApp to contact support.',
+            );
+          }
+        })
+        .catch(err => {
+          console.error('An error occurred while trying to open WhatsApp:', err);
+        });
+    };
+
+    return (
+      <View style={styles.footerContainer}>
+        {/* Banner Section */}
+        {!isPremiumUser && bannerUrl && (<View style={{height:86,margin:20,borderRadius:10,backgroundColor:'#f4f5f7'}}>
           <Image
-            source={IMAGES.DRAWER_TAB_ICON.PROFILE_ICON}
-            style={{
-              height: scaleHeight(100),
-              width: scaleWidth(100),
-            }}
+            source={{ uri: bannerUrl }}
+            style={styles.bannerImage}
+            resizeMode="cover"
           />
-        </TouchableOpacity>
-        <Text
-          style={{
-            fontSize: normalizeFont(18),
-            fontWeight: 'bold',
-            color: COLORS.Black,
-            marginBottom: scaleHeight(6),
-          }}>
-          Hello {getProfileSuccess?.username ?? 'user_00'}
-        </Text>
-        <Text
-          style={{
-            fontSize: normalizeFont(15),
-            color: COLORS.Black,
-          }}>
-          Manage your account & Preferences
-        </Text>
+        </View>)}
+        {/* Social Media */}
+        <SocialMediaContainer />
+
+        {/* Divider */}
+        <View style={styles.divider} />
+
+        {/* Version and Contact */}
+        <View style={styles.versionContainer}>
+          <Text style={styles.versionText}>version {DeviceInfo.getVersion()}</Text>
+          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+            {/* Email Support */}
+            <TouchableOpacity onPress={handleSupportEmail}>
+              <Text style={styles.supportText}>support@stockyaari.com</Text>
+            </TouchableOpacity>
+
+            {/* WhatsApp Icon */}
+            <TouchableOpacity onPress={handleWhatsApp} style={{ marginLeft: scaleWidth(10) }}>
+              <Image
+                source={IMAGES.whatsapp}
+                resizeMode="contain"
+                style={{
+                  height: scaleHeight(23),
+                  width: scaleWidth(23),
+                }}
+              />
+            </TouchableOpacity>
+          </View>
+        </View>
       </View>
-      <ScrollView style={{}}>
+    );
+  };
+
+  const { greeting, icon } = getGreetingAndIcon();
+
+  return (
+    <View style={styles.container}>
+      {/* Greeting Section onPress={() => navigation.navigate('Profile')} */}
+      <View style={styles.greetingContainer}>
+        <TouchableOpacity disabled >
+          <Image source={icon} style={styles.greetingIcon} />
+        </TouchableOpacity>
+        <Text style={styles.greetingText}>{greeting} !</Text>
+        <Text style={styles.usernameText}>{getProfileSuccess?.username ?? 'Guest User'}</Text>
+        <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 6 }}>
+          <Text style={styles.marketStatus}>Market Status</Text>
+          <Text
+            style={{
+              marginLeft: 8,
+              marginTop: 6,
+              fontSize: 14,
+              fontWeight: '600',
+              color: '#fff',
+              backgroundColor: market_status === 'OPEN' ? 'green' : 'red', // Dynamic background color
+              borderRadius: 10, // Rounded corners
+              paddingHorizontal: 8, // Add horizontal padding
+              paddingVertical: 4, // Add vertical padding
+            }}
+          >
+            {market_status}
+          </Text>
+        </View>
+
+      </View>
+      {/* Drawer Items */}
+      <ScrollView>
         {state?.routes.map((item: any, index: number) => {
+          if (index === 0) {
+            // Skip rendering the first item
+            return null;
+          }
+
           const isFocused = state.index === index;
           return (
             <TouchableOpacity
               key={item?.name}
-              onPress={() => props.navigation.navigate(item?.name)}>
+              onPress={() => navigation.navigate(item?.name)}>
               <View style={styles.optionContainer}>
                 <Image
                   resizeMode={'contain'}
@@ -146,7 +239,7 @@ const CustomDrawerContent = (props: any) => {
                 />
                 <Text
                   allowFontScaling={false}
-                  style={[styles.selectBtnTxt, {color: index === state.index ? 'green' : '#000'}]}>
+                  style={styles.selectBtnTxt}>
                   {item?.name}
                 </Text>
               </View>
@@ -154,118 +247,64 @@ const CustomDrawerContent = (props: any) => {
           );
         })}
         <TouchableOpacity onPress={() => handleLogout()}>
-          <View style={[styles.optionContainer, {marginBottom: 22}]}>
+          <View style={[styles.optionContainer, { marginBottom: 22 }]}>
             <Image
               resizeMode={'contain'}
               source={IMAGES.DRAWER_TAB_ICON.LOGOUT_ICON}
               style={[styles.tabItem]}
             />
-            <Text allowFontScaling={false} style={[styles.selectBtnTxt, , {color: '#000'}]}>
+            <Text allowFontScaling={false} style={[styles.selectBtnTxt, { color: '#000' }]}>
               {CONSTANT_TEXT.LOGOUT}
             </Text>
           </View>
         </TouchableOpacity>
       </ScrollView>
-      <View
-        style={{
-          marginBottom: scaleHeight(20),
-          width: '100%',
-        }}>
-        {isPremiumUser
-          ? null
-          : bannerUrl && (
-              <Image
-                source={{uri: bannerUrl}}
-                style={{height: 95, width: '70%', marginTop: 8, alignSelf: 'center'}}
-                resizeMode="cover"
-              />
-            )}
-        <View style={styles.version}>
-          <Text style={styles.infoText}>App Version {'V' + DeviceInfo.getVersion()}</Text>
-          <View style={styleBase.inRow}>
-            <TouchableOpacity
-              activeOpacity={1}
-              onPress={() =>
-                Alert.alert(
-                  'Contact Us',
-                  'For any queries or support, please email us on support@stockyaari.com.',
-                  [
-                    {
-                      text: 'Email',
-                      onPress: () => {
-                        Linking.openURL(`mailto:${CONSTANT_TEXT.CONTACT_SUPPORT_EMAIL}`);
-                      },
-                    },
-                    {
-                      text: 'OK',
-                    },
-                  ],
-                )
-              }>
-              <Text style={styles.infoText}>support@stockyaari.com</Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              onPress={() => {
-                Linking.canOpenURL(URL)
-                  .then(supported => {
-                    if (supported) {
-                      Linking.openURL(URL);
-                    } else {
-                      Alert.alert(
-                        'WhatsApp not found',
-                        'Please install WhatsApp to contact support.',
-                      );
-                    }
-                  })
-                  .catch(err => console.error('An error occurred', err));
-              }}>
-              <Image
-                source={IMAGES.whatsapp}
-                style={{height: scaleHeight(30), width: scaleWidth(30), marginLeft: scaleWidth(10)}}
-              />
-            </TouchableOpacity>
-          </View>
-        </View>
-      </View>
+
+      {/* Footer Section */}
+      <Footer isPremiumUser={isPremiumUser} bannerUrl={bannerUrl} />
     </View>
   );
 };
 
 const styles = StyleSheet.create({
+  container: { flex: 1, backgroundColor: '#fff' },
+  greetingContainer: { marginTop: scaleHeight(20), marginLeft: scaleWidth(22), marginBottom: 12 },
+  greetingIcon: { height: scaleHeight(100), width: scaleWidth(100), resizeMode: 'contain' },
+  greetingText: { fontSize: normalizeFont(24), fontWeight: 'bold', color: COLORS.PrimaryBlack, marginTop: scaleHeight(15) },
+  usernameText: { fontSize: normalizeFont(24), fontWeight: 'bold', color: COLORS.PrimaryBlack, maxWidth: 250 },
+  marketStatus: { fontSize: normalizeFont(14), color: COLORS.BorderColor, marginTop: 10, fontWeight: '400' },
+  drawerItemContainer: { flexDirection: 'row', alignItems: 'center', paddingVertical: scaleHeight(8), marginLeft: scaleWidth(20), backgroundColor: '#F4F5F7', borderRadius: scaleWidth(15), marginTop: scaleHeight(15), paddingHorizontal: scaleWidth(12) },
+  drawerIcon: { height: scaleHeight(44), width: scaleWidth(44) },
+  drawerLabel: { marginLeft: scaleWidth(12), fontSize: normalizeFont(14), fontWeight: '400', color: COLORS.PrimaryBlack },
+  footerContainer: { marginBottom: scaleHeight(20), width: '100%'},
+  bannerImage: { height: scaleHeight(95), width: '70%', alignSelf: 'center', marginTop: scaleHeight(8) },
+  divider: { borderBottomWidth: 0.6, borderColor: '#4A4A4A', marginVertical: 10 },
+  versionContainer: { marginLeft: scaleWidth(20) },
+  versionText: { fontSize: normalizeFont(14), color: COLORS.Black, fontWeight: '400' },
+  supportText: { fontSize: normalizeFont(14), color: COLORS.Black, fontWeight: '700' },
   selectBtnTxt: {
     fontSize: normalizeFont(14),
     fontWeight: '400',
     textAlign: 'center',
-    marginLeft: scaleWidth(22),
+    marginLeft: scaleWidth(12),
+    color: COLORS.PrimaryBlack,
+    fontFamily: FONTS.RobotoRegular,
   },
   optionContainer: {
     justifyContent: 'flex-start',
     alignItems: 'center',
-    backgroundColor: COLORS.white,
+    backgroundColor: '#F4F5F7',
     flexDirection: 'row',
-    alignSelf: 'center',
-    paddingVertical: 13,
+    paddingVertical: scaleHeight(8),
     width: '70%',
-    borderBottomColor: 'rgba(0, 0, 0, 0.12)',
-    borderBottomWidth: 0.5,
-    borderRadius: 15,
-    marginTop: 26,
+    borderRadius: scaleWidth(15),
+    marginTop: scaleHeight(15),
+    marginLeft: scaleWidth(20),
   },
   tabItem: {
     height: scaleHeight(44),
     width: scaleWidth(44),
-    // marginTop: dynamicSize(5),
     marginLeft: scaleWidth(12),
-  },
-  version: {
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  infoText: {
-    color: COLORS.Black,
-    fontSize: normalizeFont(12),
-    lineHeight: 17,
-    textAlign: 'center',
   },
 });
 

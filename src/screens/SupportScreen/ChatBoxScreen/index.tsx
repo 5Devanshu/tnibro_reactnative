@@ -19,6 +19,7 @@ import {useDispatch, useSelector} from 'react-redux';
 import {resetRefund} from '../../../apis/Onboarding/PaymentApi/CreateSubscSlice';
 import FONTS from '../../../Constants/enums/Fonts';
 import {getTicketComment, postTicketComment} from '../../../apis/Onboarding/News_ipo/News_ipoSlice';
+import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
 
 interface SubscriptionScreenProps {
   navigation: any;
@@ -86,9 +87,15 @@ const ChatBoxScreen: FC<SubscriptionScreenProps> = ({navigation, route}) => {
   return (
     <MainContainer bgColor="#FFF">
       <TitleWithBackBtnHeader centerTitle="Customer Care" onPressBackArrow={onPressBack} />
-      <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-        style={styles.container}>
+      {/* <KeyboardAvoidingView
+        // behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        style={styles.container}> */}
+      <KeyboardAwareScrollView
+        contentContainerStyle={{flex: 1}}
+        extraHeight={100}
+        enableOnAndroid={true}
+        keyboardShouldPersistTaps="handled">
         <FlatList
           data={isCommentData}
           renderItem={({item, index}) => <RenderMessage item={item} index={index} />}
@@ -110,7 +117,8 @@ const ChatBoxScreen: FC<SubscriptionScreenProps> = ({navigation, route}) => {
             </Text>
           </TouchableOpacity>
         </View>
-      </KeyboardAvoidingView>
+        {/* </KeyboardAvoidingView> */}
+      </KeyboardAwareScrollView>
     </MainContainer>
   );
 };

@@ -1,6 +1,7 @@
 import {StyleSheet} from 'react-native';
-import {scaleHeight, scaleWidth} from '../../Constants/enums/Dimensions';
+import {normalizeFont, scaleHeight, scaleWidth} from '../../Constants/enums/Dimensions';
 import {COLORS} from '../../Constants/enums';
+import FONTS from '../../Constants/enums/Fonts';
 
 const styles = StyleSheet.create({
   rightContainer: {
@@ -14,19 +15,17 @@ const styles = StyleSheet.create({
   },
   container: {
     flex: 1,
-    marginHorizontal: 30,
+    marginHorizontal: scaleWidth(20),
   },
   settingsHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginTop: 50,
-    alignItems: 'center',
+    marginTop: scaleHeight(40),
   },
-  settingsHeaderTitle: {
-    color: '#2B5B1E',
-    fontWeight: '400',
-    fontSize: 30,
-  },
+  // settingsHeaderTitle: {
+  //   color: '#2B5B1E',
+  //   fontWeight: '400',
+  //   fontSize: normalizeFont(30),
+  //   fontFamily: FONTS.RobotoRegular,
+  // },
   settingsItem: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -70,10 +69,13 @@ const styles = StyleSheet.create({
     fontFamily: 'Montreal-Light',
   },
   profileText: {
-    color: '#000',
-    fontFamily: 'Montreal-Light',
-    marginVertical: 20,
-    borderBottomWidth: 1,
+    color: COLORS.PrimaryBlack,
+    fontFamily: FONTS.RobotoRegular,
+    paddingVertical: scaleHeight(14),
+    paddingHorizontal: scaleWidth(16),
+    backgroundColor: COLORS.PrimaryWhite,
+    borderRadius: scaleWidth(12),
+    marginTop: scaleHeight(8),
   },
   inputControl: {
     height: 44,

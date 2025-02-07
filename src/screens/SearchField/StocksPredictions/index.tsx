@@ -1,35 +1,41 @@
-import React, {useEffect, useRef, useState} from 'react';
-import {Image, Text, View} from 'react-native';
-import {ScrollView, TouchableWithoutFeedback} from 'react-native-gesture-handler';
-import {useDispatch, useSelector} from 'react-redux';
+import React, { useEffect, useRef, useState } from 'react';
+import { Image, Text, View, ScrollView, TouchableWithoutFeedback } from 'react-native';
+import { useDispatch, useSelector } from 'react-redux';
 import styles from './styles';
-import {COLORS, CONSTANT_TEXT} from '../../../Constants/enums';
-import {getPredictionStock} from '../../../apis/Onboarding/SectorStock/SectorStockSlice';
+import { COLORS, CONSTANT_TEXT } from '../../../Constants/enums';
+import { getPredictionStock } from '../../../apis/Onboarding/SectorStock/SectorStockSlice';
 import MainContainer from '../../../Components/MainContainer';
 import BackWithCenterIcons from '../../../Components/BackButton/BackWithCenterIcons';
-import {formatDate_InNumber} from '../../../screens/Dashboard/TableComponent/utils';
-import {Loader} from '../../../Components/Loader';
+import { formatDate_InNumber } from '../../../screens/Dashboard/TableComponent/utils';
+import { Loader } from '../../../Components/Loader';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
-import {Table} from 'react-native-table-component';
-import {useIsFocused} from '@react-navigation/native';
+import { Table } from 'react-native-table-component';
+import { useIsFocused } from '@react-navigation/native';
 import TitleWithBackBtnHeader from '../../../Components/BackButton/TitleWithBackBtnHeader';
-import {goBack} from '../../../Navigation/NavigationService';
+import { goBack } from '../../../Navigation/NavigationService';
+import AdvertismentComponent from '../../../screens/HomeScreen/AdvertismentComponent';
+import { getTinymce } from '../../../apis/Onboarding/TinymceApi/TinymceSlice';
+import UserGuideModal from '../../../Components/Modal/UserGuideModal';
 
-const StocksPredictions: React.FC = ({route}) => {
-  const {symbol_id, symbol} = route.params;
+const StocksPredictions: React.FC = ({ route }) => {
+  const { symbol_id, symbol } = route.params;
   const dispatch = useDispatch();
   const isFocused = useIsFocused(); // Get the focused state
 
-  const [bannerUrl, setBannerUrl] = useState(null);
+  const [topBannerUrl, setTopBannerUrl] = useState(null);
 
   const SectorStockData = useSelector((state: any) => state.SectorStockSlice);
-  const {getPredictStockFail, getPredictStockSuccess, isloading, noDataFound} = SectorStockData;
+  const { getPredictStockFail, getPredictStockSuccess, isloading, noDataFound } = SectorStockData;
   const HomeScreeneData = useSelector((state: any) => state.HomeScreenSlice);
-  const {isAdvertisementBannerSuccess} = HomeScreeneData;
+  const { isAdvertisementBannerSuccess } = HomeScreeneData;
   const paymentData = useSelector((state: any) => state.CreateSubscSlice);
-  const {isPremiumUser} = paymentData;
-
-  const currentScreen = 'StocksPredictions'; // Get the current screen name
+  const { isPremiumUser } = paymentData;
+  const TinymceData = useSelector((state: any) => state.TinymceSlice);
+  const { isTinymceSuccess } = TinymceData;
+  const [userGuideModaVisible, setUserGuideModalVisible] = React.useState(false);
+  const [tinymcePopUpdata, setTinymcePopUpData] = React.useState([]);
+  const [isclick, setIsClick] = React.useState(true);
+  const BannerScreenName = 'StocksPredictions';
 
   const [tableData, setTableData] = useState([]);
   const rightRef = useRef<ScrollView>(null);
@@ -41,7 +47,7 @@ const StocksPredictions: React.FC = ({route}) => {
   }, [isFocused]);
 
   const handlePrecictionData = () => {
-    dispatch(getPredictionStock({stock_id: symbol_id}));
+    dispatch(getPredictionStock({ stock_id: symbol_id }));
   };
   React.useEffect(() => {
     if (getPredictStockSuccess) {
@@ -50,19 +56,19 @@ const StocksPredictions: React.FC = ({route}) => {
   }, [getPredictStockSuccess]);
   useEffect(() => {
     const banner = isAdvertisementBannerSuccess?.response?.data.find(
-      b => b.screen_name === currentScreen,
+      b => b.screen_name === BannerScreenName,
     );
     if (banner) {
-      setBannerUrl(banner.screen_url);
+      setTopBannerUrl(banner);
     }
   }, [isAdvertisementBannerSuccess]);
   const tableDataSample = {
     tableHead: [
-      {label: `Sno`, col: ''},
-      {label: `Green Signal ${'\n'}Price/Date`, col: 'recommendation_date'},
-      {label: `Red Alert ${'\n'}Price/Date`, col: 'recommendation_date'},
-      {label: `Profit/Loss ${'\n'}As Per${'\n'} Red Alert`, col: 'recommendation_date'},
-      {label: `High Price ${'\n'}Date/Max${'\n'}Profit`, col: 'recommendation_date'},
+      { label: `Sno`, col: '' },
+      { label: `Green Signal ${'\n'}Price/Date`, col: 'recommendation_date' },
+      { label: `Red Alert ${'\n'}Price/Date`, col: 'recommendation_date' },
+      { label: `Profit/Loss ${'\n'}As Per${'\n'} Red Alert`, col: 'recommendation_date' },
+      { label: `High Price ${'\n'}Date/Max${'\n'}Profit`, col: 'recommendation_date' },
     ],
     widthArr: [40, 100, 100, 80, 100],
   };
@@ -70,9 +76,31 @@ const StocksPredictions: React.FC = ({route}) => {
 
   let filteredTableFeed;
   filteredTableFeed = getPredictStockSuccess && getPredictStockSuccess?.response?.data;
-  useEffect(() => {}, [getPredictStockSuccess]);
+  useEffect(() => { }, [getPredictStockSuccess]);
   const tableHeaders = ['Sno', 'recommendation_date', 'max_high', 'min_low', 'profit/loss'];
-
+  const getTinymceData = async () => {
+    dispatch(getTinymce({ screen_name: 'StocksPredictions' }));
+  };
+  useEffect(() => {
+    getTinymceData(); //Pop up message in modal
+  }, []);
+  useEffect(() => {
+    if (isTinymceSuccess) {
+      setTinymcePopUpData(isTinymceSuccess?.response);
+    }
+  }, [isTinymceSuccess]);
+  useEffect(() => {
+    if (isTinymceSuccess && isclick) {
+      const timer = setTimeout(() => {
+        setUserGuideModalVisible(true);
+      }, 1000);
+      return () => clearTimeout(timer);
+    }
+  }, [isTinymceSuccess]);
+  const userGuidCloseModal = () => {
+    setUserGuideModalVisible(false);
+    setIsClick(false);
+  };
   const getCellContent = (rowIndex: number, rowData: any, item: string, index: number) => {
     {
       if (rowIndex === 0) {
@@ -86,7 +114,7 @@ const StocksPredictions: React.FC = ({route}) => {
       } else if (rowIndex === 1) {
         return (
           <>
-            <Text allowFontScaling={false} style={[styles.text, {color: COLORS.Binance_green}]}>
+            <Text allowFontScaling={false} style={[styles.text, { color: COLORS.Binance_green }]}>
               {rowData?.buy_price ? rowData?.buy_price : ''}
             </Text>
             <Text allowFontScaling={false} style={[styles.textDate]}>
@@ -99,7 +127,7 @@ const StocksPredictions: React.FC = ({route}) => {
       } else if (rowIndex === 2) {
         return (
           <>
-            <Text allowFontScaling={false} style={[styles.text, {color: COLORS.Binance_red}]}>
+            <Text allowFontScaling={false} style={[styles.text, { color: COLORS.Binance_red }]}>
               {rowData?.sell_price ? rowData?.sell_price : ''}
             </Text>
             <Text allowFontScaling={false} style={[styles.textDate]}>
@@ -119,8 +147,8 @@ const StocksPredictions: React.FC = ({route}) => {
                     rowData?.profit_loss_asper_red_alert > 0
                       ? COLORS.Binance_green
                       : rowData?.profit_loss_asper_red_alert === 'open trade'
-                      ? COLORS.Black
-                      : COLORS.Binance_red,
+                        ? COLORS.Black
+                        : COLORS.Binance_red,
                 },
               ]}>
               {rowData?.profit_loss_asper_red_alert}
@@ -172,7 +200,7 @@ const StocksPredictions: React.FC = ({route}) => {
       {/* <BackWithCenterIcons /> */}
       <TitleWithBackBtnHeader centerTitle="Recent Performance" onPressBackArrow={() => goBack()} />
       <View style={styles.backcontainer}>
-        <View style={{flex: 1}}>
+        <View style={{ flex: 1 }}>
           {/* <Text style={styles.textRecent} allowFontScaling={false}></Text> */}
           <Text style={styles.description} allowFontScaling={false}>
             Green Signal on <Text style={styles.textRecent}>{symbol}</Text>
@@ -197,15 +225,8 @@ const StocksPredictions: React.FC = ({route}) => {
           <Text style={styles.totalproft}>Based on Below Table</Text>
         </View> */}
       </View>
-      {isPremiumUser
-        ? null
-        : bannerUrl && (
-            <Image
-              source={{uri: bannerUrl}}
-              style={{height: 95, width: '100%', marginTop: 8}}
-              resizeMode="cover"
-            />
-          )}
+      {topBannerUrl && <AdvertismentComponent bannerUrl={topBannerUrl} />}
+
       {/* Right Column */}
       {isloading ? (
         <Loader />
@@ -223,7 +244,7 @@ const StocksPredictions: React.FC = ({route}) => {
               horizontal={true}
               bounces={false}
               showsHorizontalScrollIndicator={false}
-              // showsVerticalScrollIndicator={false}
+            // showsVerticalScrollIndicator={false}
             >
               <View>
                 {/* Right Column Tabs -> sell/buy */}
@@ -234,7 +255,7 @@ const StocksPredictions: React.FC = ({route}) => {
                   showsVerticalScrollIndicator={false}>
                   {data.tableHead.map((item, index) => (
                     <TouchableWithoutFeedback key={index}>
-                      <View style={[styles.head, {width: data.widthArr[index]}]}>
+                      <View style={[styles.head, { width: data.widthArr[index] }]}>
                         <Text allowFontScaling={false} style={styles.headText}>
                           {item?.label}
                         </Text>
@@ -255,7 +276,7 @@ const StocksPredictions: React.FC = ({route}) => {
                           key={`stockTab${index}`}
                           style={[
                             styles.rowbox,
-                            {backgroundColor: index % 2 === 0 ? '#fff' : '#f5f5f5'},
+                            { backgroundColor: index % 2 === 0 ? '#fff' : '#f5f5f5' },
                           ]}>
                           {tableHeaders.map((item: any, rowIndex: number) => (
                             <View
@@ -279,6 +300,11 @@ const StocksPredictions: React.FC = ({route}) => {
           </View>
         </View>
       )}
+      {tinymcePopUpdata && tinymcePopUpdata[0]?.screen_content && <UserGuideModal
+        visible={userGuideModaVisible}
+        onClose={userGuidCloseModal}
+        text_content={tinymcePopUpdata && tinymcePopUpdata[0]?.screen_content}
+      />}
     </MainContainer>
   );
 };

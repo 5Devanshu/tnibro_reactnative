@@ -1,4 +1,4 @@
-import React, {useEffect, useId, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
   Image,
@@ -10,26 +10,24 @@ import {
   View,
 } from 'react-native';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
-import TableComponent from '../../Dashboard/TableComponent/TableComponent';
-import {useDispatch, useSelector} from 'react-redux';
-import {Dimensions} from 'react-native';
-import {getSymbolList, getWatchlistTable} from '../../../apis/Onboarding/watchlistSlice';
-import {CONSTANT_TEXT} from '../../../Constants/enums/constantText';
-import SymbolPopup from './ModalComponent';
+import { useDispatch, useSelector } from 'react-redux';
+import { getSymbolList, getWatchlistTable } from '../../../apis/Onboarding/watchlistSlice';
+import { CONSTANT_TEXT } from '../../../Constants/enums/constantText';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import WatchTableComponent from '../../Dashboard/TableComponent/WatchlistTable';
+import { scaleHeight, scaleWidth } from '../../../Constants/enums';
+import SymbolPopup from './ModalComponent';
 import styles from './style';
-import MainContainer from '../../../Components/MainContainer';
-import {scaleHeight, scaleWidth} from '../../../Constants/enums';
+import TitleWithBackBtnHeader from '../../../Components/BackButton/TitleWithBackBtnHeader';
+import { goBack } from '../../../Navigation/NavigationService';
 
 interface WatchListProps {
   navigation: any;
   route: any;
 }
-const WatchListTable: React.FC<WatchListProps> = ({navigation, route}) => {
-  const {watchlist_id, name, description} = route.params;
+const WatchListTable: React.FC<WatchListProps> = ({ navigation, route }) => {
+  const { watchlist_id, name, description } = route.params;
   const dispatch = useDispatch();
-  const {height} = Dimensions.get('window');
   const [searchQuery, setSearchQuery] = useState('');
   const [WatchListData, setWatchListData] = useState();
   const [originalData, setOriginalData] = useState([]);
@@ -58,7 +56,7 @@ const WatchListTable: React.FC<WatchListProps> = ({navigation, route}) => {
           userid: userid,
         }),
       );
-      dispatch(getSymbolList({userid: userid}));
+      dispatch(getSymbolList({ userid: userid }));
     }
   };
   useEffect(() => {
@@ -86,55 +84,38 @@ const WatchListTable: React.FC<WatchListProps> = ({navigation, route}) => {
     setModalVisible(false);
   };
   return (
-    <MainContainer bgColor="#E5FFED">
-      <View style={styles.backgroundcolor}>
-        <View style={styles.container}>
-          <View
-            style={{
-              flexDirection: 'row',
-              alignItems: 'center',
-              marginTop: Platform.OS === 'android' ? scaleHeight(20) : 0,
-            }}>
-            <View>
-              <TouchableOpacity
-                onPress={() => navigation.goBack()}
-                hitSlop={{top: 20, bottom: 20, left: 50}}>
-                <Image source={IMAGES.Back_Icon} style={styles.backIcon} />
-              </TouchableOpacity>
-            </View>
+    <SafeAreaView style={styles.backgroundcolor}>
+      <TitleWithBackBtnHeader centerTitle={name} onPressBackArrow={() => goBack()} />
+      <View style={styles.container}>
+        <View
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+          }}>
 
-            <View style={styles.searchBox}>
-              <Image
-                alt=""
-                resizeMode="contain"
-                style={styles.searchIcon}
-                source={IMAGES.BOTTOM_TAB_ICON.HomeSearch}
-              />
-              <TextInput
-                allowFontScaling={false}
-                style={[styles.searchInput]}
-                onChangeText={text => setSearchQuery(text)}
-                value={searchQuery}
-                placeholder={CONSTANT_TEXT.SEARCH_WATCHLIST_STOCKS}
-                placeholderTextColor="gray"
-                keyboardType="default"
-              />
-            </View>
+          <View style={styles.searchBox}>
+            <Image
+              alt=""
+              resizeMode="contain"
+              style={styles.searchIcon}
+              source={IMAGES.BOTTOM_TAB_ICON.HomeSearch}
+            />
+            <TextInput
+              allowFontScaling={false}
+              style={[styles.searchInput]}
+              onChangeText={text => setSearchQuery(text)}
+              value={searchQuery}
+              placeholder={CONSTANT_TEXT.SEARCH_WATCHLIST_STOCKS}
+              placeholderTextColor="gray"
+              keyboardType="default"
+            />
           </View>
-          <Text allowFontScaling={false} style={styles.header}>
-            {name}
-          </Text>
-          <Text allowFontScaling={false} style={styles.description}>
-            {description}
-          </Text>
-          <View style={styles.symContainer}>
-            <TouchableOpacity onPress={onAddWatchlistPress} style={styles.symButton}>
-              <Text allowFontScaling={false} style={styles.symbolText}>
-                Add Symbol
-              </Text>
-              <Image source={IMAGES.PlusSymbol} style={styles.plusIcon} />
-            </TouchableOpacity>
-          </View>
+          <TouchableOpacity onPress={onAddWatchlistPress} style={styles.symButton}>
+            <Text allowFontScaling={false} style={styles.symbolText}>
+              Add Stocks
+            </Text>
+            {/* <Image source={IMAGES.PlusSymbol} style={styles.plusIcon} /> */}
+          </TouchableOpacity>
           <SymbolPopup //modal open of add symbol
             visible={modalVisible}
             onClose={onCloseModal}
@@ -142,46 +123,46 @@ const WatchListTable: React.FC<WatchListProps> = ({navigation, route}) => {
             watchlistid={watchlist_id}
           />
         </View>
-        <View
-          style={[
-            styles.tableContainer,
-            {
-              marginTop: scaleHeight(10),
-              paddingLeft: scaleWidth(10),
-            },
-          ]}>
-          {tableloading ? (
-            isWatchlistTableError ? (
-              <View style={styles.loaderContainer}>
-                <Text>Somthing went wrong </Text>
-              </View>
-            ) : (
-              <View style={styles.loaderContainer}>
-                <ActivityIndicator size={CONSTANT_TEXT.LARGE} color="blue" />
-              </View>
-            )
-          ) : noTabClickData ? (
-            <View style={styles.nodataContainer}>
-              <Image source={IMAGES.Alert} style={styles.imageNodata} resizeMode="contain" />
-              <Text allowFontScaling={false} style={styles.textNoData}>
-                {CONSTANT_TEXT.NO_DATA_FOUNG}
-              </Text>
-            </View>
-          ) : isDataFailure ? (
+      </View>
+      <View
+        style={[
+          styles.tableContainer,
+          {
+            marginTop: scaleHeight(10),
+            paddingLeft: scaleWidth(10),
+          },
+        ]}>
+        {tableloading ? (
+          isWatchlistTableError ? (
             <View style={styles.loaderContainer}>
-              <Text allowFontScaling={false} style={styles.textError}>
-                {isDataFailure}
-              </Text>
+              <Text>Somthing went wrong </Text>
             </View>
           ) : (
-            <WatchTableComponent
-              isdashboardScreenerSuccess={WatchListData && WatchListData}
-              isScreenerSaveData={isWatchlistTable}
-            />
-          )}
-        </View>
+            <View style={styles.loaderContainer}>
+              <ActivityIndicator size={CONSTANT_TEXT.LARGE} color="blue" />
+            </View>
+          )
+        ) : noTabClickData ? (
+          <View style={styles.nodataContainer}>
+            <Image source={IMAGES.Alert} style={styles.imageNodata} resizeMode="contain" />
+            <Text allowFontScaling={false} style={styles.textNoData}>
+              {CONSTANT_TEXT.NO_DATA_FOUNG}
+            </Text>
+          </View>
+        ) : isDataFailure ? (
+          <View style={styles.loaderContainer}>
+            <Text allowFontScaling={false} style={styles.textError}>
+              {isDataFailure}
+            </Text>
+          </View>
+        ) : (
+          <WatchTableComponent
+            isdashboardScreenerSuccess={WatchListData && WatchListData}
+            isScreenerSaveData={isWatchlistTable}
+          />
+        )}
       </View>
-    </MainContainer>
+    </SafeAreaView>
   );
 };
 export default WatchListTable;

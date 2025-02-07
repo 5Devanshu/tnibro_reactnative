@@ -1,15 +1,7 @@
-import React, {FC, useCallback, useEffect} from 'react';
+import React, {FC, useCallback} from 'react';
 import {View, Text, ScrollView, TouchableOpacity, FlatList, ActivityIndicator} from 'react-native';
 import MainContainer from '../../Components/MainContainer';
-import {
-  COLORS,
-  HEADER_TITLE,
-  normalizeFont,
-  ROUTE_NAME,
-  scaleHeight,
-  scaleWidth,
-  styleBase,
-} from '../../Constants/enums';
+import {COLORS, HEADER_TITLE, ROUTE_NAME, scaleWidth, styleBase} from '../../Constants/enums';
 import TitleWithBackBtnHeader from '../../Components/BackButton/TitleWithBackBtnHeader';
 import {useDispatch, useSelector} from 'react-redux';
 import FloatingButton from './RaiseTicketButton';
@@ -89,7 +81,7 @@ const SupportScreen: FC<SubscriptionScreenProps> = ({navigation}) => {
     );
   });
   return (
-    <MainContainer bgColor="#FFF">
+    <MainContainer bgColor={COLORS.PrimaryBackGround}>
       <TitleWithBackBtnHeader
         centerTitle={HEADER_TITLE.CUSTOMER_CARE}
         onPressBackArrow={onPressBack}
@@ -99,8 +91,11 @@ const SupportScreen: FC<SubscriptionScreenProps> = ({navigation}) => {
           <ActivityIndicator color={COLORS.LOADER_COLOR} size={'large'} />
         </View>
       ) : (
-        <View style={{flex: 1, backgroundColor: '#fff'}}>
-          <ScrollView style={{paddingHorizontal: 30}}>
+        <View style={{flex: 1}}>
+          <ScrollView
+            style={{paddingHorizontal: scaleWidth(30)}}
+            keyboardShouldPersistTaps="handled"
+            showsVerticalScrollIndicator={false}>
             <FlatList
               data={isTicketData}
               renderItem={({item, index}) => <RenderDataList item={item} index={index} />}

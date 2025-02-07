@@ -16,41 +16,32 @@ const SearchHeader = () => {
     navigation(ROUTE_NAME.SEARCH_SCREEN);
   };
   return (
-    <View style={styles.coverContainer}>
+    <TouchableOpacity activeOpacity={1} onPress={onPress} style={{flex: 1,height:30,marginTop:-10}}>
       <View style={styles.searchBar}>
-        <TouchableOpacity style={styles.inRow} activeOpacity={1} onPress={onPress}>
-          <Image style={styles.imageStyle} source={IMAGES.BOTTOM_TAB_ICON.HomeSearch} />
-          <Text style={styles.searchText} allowFontScaling={false}>
-            {CONSTANT_TEXT.SEARCH_ANY_STOCKS}
-          </Text>
-        </TouchableOpacity>
+        <Image style={styles.imageStyle} source={IMAGES.BOTTOM_TAB_ICON.HomeSearch} />
+        <Text style={styles.searchText} allowFontScaling={false}>
+          {CONSTANT_TEXT.SEARCH_ANY_STOCKS}
+        </Text>
       </View>
-    </View>
+    </TouchableOpacity>
   );
 };
 
 const styles = StyleSheet.create({
-  coverContainer: {
-    backgroundColor: COLORS.white,
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginHorizontal: scaleWidth(25),
-    marginTop: scaleHeight(20),
-    marginBottom: scaleHeight(12),
-  },
   searchBar: {
-    padding: scaleHeight(10),
     flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 1,
+    padding: scaleHeight(10),
+    backgroundColor:'#F4F5F7',
     borderColor: '#D6D6D6',
-    borderRadius: scaleWidth(41),
+    borderRadius: scaleWidth(14),
+    borderWidth: 1,
+    marginHorizontal: scaleWidth(8),
+    alignItems: 'center',
+    height:40
   },
   imageStyle: {
-    height: scaleHeight(15),
-    width: scaleWidth(15),
-    tintColor: '#878787',
+    height: scaleHeight(24),
+    width: scaleWidth(24),
   },
   searchText: {
     fontSize: normalizeFont(12),
@@ -62,12 +53,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     flex: 1,
-  },
-  hitSlopStyle: {
-    top: 50,
-    bottom: 30,
-    left: 50,
-    right: 90,
   },
 });
 export default memo(SearchHeader);

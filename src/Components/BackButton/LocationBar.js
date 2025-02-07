@@ -12,29 +12,119 @@ import {
   scaleWidth,
 } from '../../Constants/enums';
 import {navigation, toggleDrawer, goBack} from '../../Navigation/NavigationService';
+import Header from '../../screens/HomeScreen/Header';
+
+const LocationBar = ({showBackIcon = false, showDrawer = false, onlyActionPerform = false}) => {
+  const dispatch = useDispatch();
+  const route = useRoute();
+  const isFocused = useIsFocused();
+  const authenticationData = useSelector((state: any) => state.authentication);
+  const onPressAlert = () => {
+    navigation(ROUTE_NAME.ALERT_SCREEN);
+  };
+  const goBackAction = () => {
+    if (onlyActionPerform) {
+      additionalAction();
+    } else {
+      additionalAction();
+      goBack();
+    }
+  };
+  return (
+    <View
+      style={{
+        overflow: 'hidden',
+        marginHorizontal: scaleWidth(20),
+        padding: 10,
+        paddingHorizontal: 0,
+      }}>
+      <View style={[styles.container, styles.inRow]}>
+        <View style={[styles.logoView]}>
+          {showDrawer && (
+            <TouchableOpacity
+              onPress={() => toggleDrawer()}
+              hitSlop={{top: 50, bottom: 30, left: 50, right: 90, borderWidth: 1}}>
+              <View style={styles.circle}>
+                {authenticationData?.getProfileSuccess?.username ? (
+                  <Text style={styles.firstLetter}>
+                    {authenticationData.getProfileSuccess.username.charAt(0).toUpperCase()}
+                  </Text>
+                ) : (
+                  <Image source={IMAGES.BOTTOM_TAB_ICON.profileLogo} style={[styles.profileLogo]} />
+                )}
+              </View>
+            </TouchableOpacity>
+          )}
+          {showBackIcon && (
+            <TouchableOpacity
+              onPress={goBackAction}
+              hitSlop={{top: 50, bottom: 30, left: 50, right: 90}}>
+              <Image source={IMAGES.Back_Icon} style={styles.backIcon} />
+            </TouchableOpacity>
+          )}
+        </View>
+        <Header />
+        <View style={[styles.iconView]}>
+          <TouchableOpacity
+            activeOpacity={1}
+            onPress={() => {
+              navigation(ROUTE_NAME.VIDEO_PLAYER_SCREEN);
+            }}>
+            <View style={[styles.circle, {backgroundColor: '#F4F5F7'}]}>
+              <Image
+                source={IMAGES.BOTTOM_TAB_ICON.YoutubeIcon}
+                style={{resizeMode: 'contain', height: 24, width: 24}}
+              />
+            </View>
+          </TouchableOpacity>
+          <TouchableOpacity
+            activeOpacity={1}
+            onPress={onPressAlert}
+            style={{marginLeft: scaleWidth(10)}}>
+            <View style={[styles.circle, {backgroundColor: '#F4F5F7'}]}>
+              <Image
+                source={IMAGES.BOTTOM_TAB_ICON.AlertIcon}
+                style={{resizeMode: 'contain', height: 24, width: 22}}
+              />
+            </View>
+          </TouchableOpacity>
+        </View>
+      </View>
+    </View>
+  );
+};
+export default memo(LocationBar);
 
 const styles = StyleSheet.create({
+  firstLetter: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#FFF',
+  },
+  circle: {
+    height: 37,
+    width: 37,
+    borderRadius: 18.5,
+    backgroundColor: '#228B22',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   inRow: {
     flexDirection: 'row',
     alignItems: 'center',
   },
   container: {
-    backgroundColor: COLORS.PrimaryWhite,
     justifyContent: 'space-between',
-    shadowColor: COLORS.Black,
-    shadowOffset: {width: 0, height: 1},
-    shadowOpacity: 0.1,
-    shadowRadius: 1,
-    elevation: 5,
+    alignItems: 'center',
   },
   logoView: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginLeft: scaleWidth(25),
+    // alignItems: 'center',
+    // justifyContent: 'center',
+    // marginLeft: scaleWidth(25),
   },
   iconView: {
     justifyContent: 'space-between',
-    marginRight: scaleWidth(25),
+    flexDirection: 'row',
   },
   YoutubeIcon: {
     width: scaleWidth(36),
@@ -50,8 +140,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   backIcon: {
-    height: scaleHeight(30),
-    width: scaleWidth(30),
+    height: scaleHeight(42),
+    width: scaleWidth(42),
   },
   profileLogo: {
     resizeMode: 'contain',
@@ -59,60 +149,3 @@ const styles = StyleSheet.create({
     width: scaleWidth(36),
   },
 });
-
-const LocationBar = ({
-  showBackIcon = false,
-  showDrawer = false,
-  additionalAction = () => {},
-  onlyActionPerform = false,
-}) => {
-  const dispatch = useDispatch();
-  const route = useRoute();
-  const isFocused = useIsFocused();
-  const onPressAlert = () => {
-    navigation(ROUTE_NAME.ALERT_SCREEN);
-  };
-  const goBackAction = () => {
-    if (onlyActionPerform) {
-      additionalAction();
-    } else {
-      additionalAction();
-      goBack();
-    }
-  };
-  return (
-    <View style={{overflow: 'hidden', backgroundColor: 'red'}}>
-      <View style={[styles.container, styles.inRow]}>
-        <View style={[styles.logoView]}>
-          {showDrawer && (
-            <TouchableOpacity
-              onPress={() => toggleDrawer()}
-              hitSlop={{top: 50, bottom: 30, left: 50, right: 90}}>
-              <Image source={IMAGES.BOTTOM_TAB_ICON.profileLogo} style={[styles.profileLogo]} />
-            </TouchableOpacity>
-          )}
-          {showBackIcon && (
-            <TouchableOpacity
-              onPress={goBackAction}
-              hitSlop={{top: 50, bottom: 30, left: 50, right: 90}}>
-              <Image source={IMAGES.Back_Icon} style={styles.backIcon} />
-            </TouchableOpacity>
-          )}
-        </View>
-        <View style={[styles.inRow, styles.iconView]}>
-          <TouchableOpacity
-            activeOpacity={1}
-            onPress={() => {
-              navigation(ROUTE_NAME.VIDEO_PLAYER_SCREEN);
-            }}>
-            <Image source={IMAGES.BOTTOM_TAB_ICON.YoutubeIcon} style={styles.YoutubeIcon} />
-          </TouchableOpacity>
-          <TouchableOpacity activeOpacity={1} onPress={onPressAlert} style={{marginLeft: 10}}>
-            <Image source={IMAGES.BOTTOM_TAB_ICON.AlertIcon} style={styles.notificationIcon} />
-          </TouchableOpacity>
-        </View>
-      </View>
-    </View>
-  );
-};
-export default memo(LocationBar);

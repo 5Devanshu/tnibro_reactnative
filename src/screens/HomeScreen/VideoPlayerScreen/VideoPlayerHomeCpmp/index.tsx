@@ -1,13 +1,6 @@
 import React, {memo} from 'react';
-import {
-  View,
-  Text,
-  Image,
-  StyleSheet,
-  ScrollView,
-  TouchableOpacity,
-  Dimensions,
-} from 'react-native';
+import {View, Text, StyleSheet, ScrollView, TouchableOpacity, Dimensions} from 'react-native';
+import YoutubeIframe from 'react-native-youtube-iframe';
 import {
   COLORS,
   CONSTANT_TEXT,
@@ -17,44 +10,44 @@ import {
   scaleWidth,
   styleBase,
 } from '../../../../Constants/enums';
-import IMAGES from '../../../../Constants/enums/ImagesEnum';
-import FONTS from '../../../../Constants/enums/Fonts';
 import {navigation} from '../../../../Navigation/NavigationService';
-import YoutubeIframe from 'react-native-youtube-iframe';
+import FONTS from '../../../../Constants/enums/Fonts';
 
 interface IndexData {
   video: any;
   index: number;
 }
+
 interface MyComponentProps {
   VideoData: any;
 }
-const VideoCardData: React.FC<IndexData> = props => {
-  const {video, index} = props;
-  const {height: screenHeight} = Dimensions.get('window');
 
-  const videoHeight = screenHeight * 0.4; // 40% of screen height
-
+const VideoCard: React.FC<IndexData> = ({video, index}) => {
   const extractVideoId = (url: string): string | null => {
     const regExp =
       /^.*(youtu.be\/|v\/|\/u\/\w\/|embed\/|watch\?v=|\&v=|\?v=|\&v=|v=|youtu.be\/|\/shorts\/)([^#\&\?]*).*/;
     const match = url.match(regExp);
     return match && match[2].length === 11 ? match[2] : null;
   };
+
   const videoId = extractVideoId(video?.video_link);
+
   if (!videoId) {
-    return <Text>Invalid video link</Text>;
+    return <Text style={styles.errorText}>{''}</Text>;
   }
+
   return (
     <View style={styles.cardContainer} key={index.toString()}>
-      <YoutubeIframe
-        videoId={videoId}
-        height={180}
-        play={false}
-        onReady={() => console.log('ready---')}
-        onChangeState={e => console.log('onchange', e)}
-        onError={e => console.log('error', e)}
-      />
+      <View style={styles.videoWrapper}>
+        <YoutubeIframe
+          videoId={videoId}
+          height={180}
+          play={false}
+          onReady={() => console.log('Video is ready')}
+          onChangeState={state => console.log('Video state changed:', state)}
+          onError={error => console.log('Video error:', error)}
+        />
+      </View>
       <Text style={styles.title} numberOfLines={3}>
         {video?.title}
       </Text>
@@ -62,69 +55,56 @@ const VideoCardData: React.FC<IndexData> = props => {
   );
 };
 
-const VideoPlayerHomeCpmp: React.FC<MyComponentProps> = props => {
-  const {VideoData} = props;
+const VideoPlayerHome: React.FC<MyComponentProps> = ({VideoData}) => {
   const handlePress = () => {
     navigation(ROUTE_NAME.VIDEO_PLAYER_SCREEN);
   };
+
   return (
     <View style={styles.container}>
-      <View style={styles.inrows}>
-        <Text style={styles.headerText} allowFontScaling={false}>
-          Videos
-        </Text>
+      <View style={styles.headerRow}>
+        <Text style={styles.headerText}>Watch & Learn</Text>
         <TouchableOpacity onPress={handlePress}>
-          <Text style={styles.txtSeeall} allowFontScaling={false}>
-            {CONSTANT_TEXT.SEE_ALL}
-          </Text>
+          <Text style={styles.seeAllText}>{CONSTANT_TEXT.SEE_ALL}</Text>
         </TouchableOpacity>
       </View>
-      <View style={styles.docsScrollView}>
-        <ScrollView horizontal style={styles.scrollView} showsHorizontalScrollIndicator={false}>
-          {VideoData &&
-            VideoData.map((video: any, index: number) => (
-              <VideoCardData video={video} index={index} key={index.toString()} />
-            ))}
-        </ScrollView>
-      </View>
+
+      <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+        {VideoData?.map((video: any, index: number) => (
+          <VideoCard video={video} index={index} key={index.toString()} />
+        ))}
+      </ScrollView>
     </View>
   );
 };
 
 const styles = StyleSheet.create({
-  container: {
-    marginTop: scaleHeight(30),
-  },
-  inrows: {
+  container: {},
+  headerRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginHorizontal: scaleWidth(25),
+    paddingHorizontal: scaleWidth(20),
+    paddingVertical: scaleHeight(24),
   },
   headerText: {
-    color: '#2C362C',
-    fontSize: normalizeFont(16),
+    color: '#010F07',
+    fontSize: normalizeFont(20),
     fontWeight: '600',
+    fontFamily: FONTS.RobotoBold,
   },
-  txtSeeall: {
-    color: '#C2C2C2',
-    fontSize: normalizeFont(13),
+  seeAllText: {
+    color: '#22A45D',
+    fontSize: normalizeFont(14),
     fontWeight: '600',
-  },
-
-  docsScrollView: {
-    marginLeft: scaleWidth(10),
-  },
-  scrollView: {
-    paddingVertical: scaleHeight(25),
-    backgroundColor: COLORS.PrimaryWhite,
+    fontFamily: FONTS.RobotoRegular,
   },
   cardContainer: {
-    backgroundColor: '#F5F5F5',
+    backgroundColor: '#FFF',
     marginHorizontal: scaleWidth(20),
     borderWidth: 1,
-    borderColor: '#BEBEBE',
-    borderRadius: scaleWidth(6),
+    borderColor: '#DAE3E9',
+    borderRadius: scaleWidth(16),
     width: scaleWidth(260),
   },
   title: {
@@ -134,6 +114,15 @@ const styles = StyleSheet.create({
     color: '#2C362C',
     marginHorizontal: scaleWidth(7),
   },
+  errorText: {
+    color: 'red',
+    fontSize: normalizeFont(12),
+    marginHorizontal: scaleWidth(20),
+  },
+  videoWrapper: {
+    borderRadius: scaleWidth(16), // Same as the card border radius
+    overflow: 'hidden', // Ensures the child components respect the border radius
+  },
 });
 
-export default memo(VideoPlayerHomeCpmp);
+export default memo(VideoPlayerHome);

@@ -1,11 +1,11 @@
 import React from 'react';
 import {View, Text, TouchableOpacity, StyleSheet} from 'react-native';
 import FONTS from '../../Constants/enums/Fonts';
-import {normalizeFont, scaleHeight, scaleWidth} from '../../Constants/enums';
+import {COLORS, normalizeFont, scaleHeight, scaleWidth} from '../../Constants/enums';
 
 const TabBarCompo = ({activeTab, setActiveTab}) => {
   return (
-    <View style={styles.tabBar}>
+    <View style={[styles.tabBar, {backgroundColor: '#F4F5F7'}]}>
       <TouchableOpacity
         style={[
           styles.tabButton,
@@ -18,14 +18,14 @@ const TabBarCompo = ({activeTab, setActiveTab}) => {
             activeTab === 'OPEN_TRADE' ? styles.activeTabTxt : styles.inactiveTabTxt,
           ]}
           allowFontScaling={false}>
-          Open Trade
+          OPEN TRADES
         </Text>
       </TouchableOpacity>
 
       <TouchableOpacity
         style={[
           styles.tabButton,
-          activeTab === 'CLOSE_TRADE' ? styles.activeTab : styles.inactiveTab,
+          activeTab === 'CLOSE_TRADE' ? styles.closetrade_activeTab : styles.inactiveTab,
         ]}
         onPress={() => setActiveTab('CLOSE_TRADE')}>
         <Text
@@ -34,7 +34,7 @@ const TabBarCompo = ({activeTab, setActiveTab}) => {
             activeTab === 'CLOSE_TRADE' ? styles.activeTabTxt : styles.inactiveTabTxt,
           ]}
           allowFontScaling={false}>
-          Close Trade
+          CLOSED TRADE
         </Text>
       </TouchableOpacity>
     </View>
@@ -44,36 +44,38 @@ const TabBarCompo = ({activeTab, setActiveTab}) => {
 const styles = StyleSheet.create({
   tabBar: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginHorizontal: scaleWidth(30),
+    alignSelf: 'center',
+    borderWidth: 0.5,
+    borderRadius: scaleWidth(48),
+    borderColor: '#D4D4D4',
   },
   tabButton: {
     paddingVertical: scaleHeight(14),
     justifyContent: 'center',
     alignItems: 'center',
-    borderRadius: scaleWidth(6),
+    borderRadius: scaleWidth(73),
   },
   activeTab: {
-    backgroundColor: 'green', // Active tab color
+    backgroundColor: COLORS.PrimaryGreen, // Active tab color
+  },
+  closetrade_activeTab: {
+    backgroundColor: '#FF4D4F', // Active tab color
   },
   inactiveTab: {
-    backgroundColor: '#C0C0C0', // Inactive tab color
+    backgroundColor: '#F4F5F7', // Inactive tab color
   },
   tabText: {
-    fontSize: normalizeFont(16),
-    color: '#FFF',
-    fontFamily: FONTS.RobotoRegular,
+    fontSize: normalizeFont(12),
+    color: COLORS.PrimaryWhite,
+    fontFamily: FONTS.RobotoBold,
     letterSpacing: 1,
-    paddingHorizontal: scaleWidth(25),
+    paddingHorizontal: scaleWidth(32),
   },
   activeTabTxt: {
-    color: '#FFF', // Active tab color
+    color: COLORS.PrimaryWhite, // Active tab color
   },
   inactiveTabTxt: {
-    color: '#5D5D5D', // Inactive tab color
-  },
-  activeTabRed: {
-    backgroundColor: '#FF3838', // Active tab color for Red Alert
+    color: COLORS.BorderColor, // Inactive tab color
   },
 });
 

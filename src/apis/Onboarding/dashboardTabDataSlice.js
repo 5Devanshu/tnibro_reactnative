@@ -41,7 +41,7 @@ const dashboardTabDataSlice = createSlice({
       state.isDashboardTabDataSuccess = '';
       state.emptymsg = '';
     },
-    resetDashboardTabData(state, action) {
+    resetDashboardTabData(state) {
       state.isloader = false;
       state.isDashboardTabDataError = '';
       state.isDashboardTabDataSuccess = '';

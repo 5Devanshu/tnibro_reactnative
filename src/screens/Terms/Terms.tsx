@@ -15,7 +15,7 @@ const Terms = ({navigation}) => {
       <ScrollView>
         <View style={styles.container}>
            <Pressable onPress={() => navigation.goBack()}>
-          <Image source={IMAGES.Back_Icon} style={{height: 30, width: 30}} />
+          <Image source={IMAGES.Back_Icon} style={{height: 42, width: 42}} />
         </Pressable>
 
           <Text allowFontScaling={false} style={styles.capitalLetter}>Terms and Conditions</Text>

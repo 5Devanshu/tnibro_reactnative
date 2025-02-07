@@ -10,15 +10,20 @@ import {
   Pressable,
   Image,
   ActivityIndicator,
+  Button,
 } from 'react-native';
 import styles from './styles';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
 import {Dimensions} from 'react-native';
-import Flag from 'react-native-flags';
 import {CONSTANT_TEXT} from '../../../Constants/enums/constantText';
 import {useDispatch, useSelector} from 'react-redux';
-import {DeactivateWithPhone} from '../../../apis/Onboarding/DeactivateSlice';
+import {DeactivateFeedback, DeactivateWithPhone} from '../../../apis/Onboarding/DeactivateSlice';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import MainContainer from '../../../Components/MainContainer';
+import TitleWithBackBtnHeader from '../../../Components/BackButton/TitleWithBackBtnHeader';
+import {goBack} from '../../../Navigation/NavigationService';
+import {COLORS} from '../../../Constants/enums';
+import CountryPicker from 'react-native-country-picker-modal';
 
 interface DeactivateScreenProps {
   // : string;
@@ -41,18 +46,39 @@ const DeactivateScreen: React.FC<DeactivateScreenProps> = ({navigation, route}) 
     {label: 'Alert Delay & Inaccurate.', checked: false, code: 'FB105'},
     {label: 'Others.', checked: false},
   ]);
+  const [countryCode, setCountryCode] = useState('IN'); // Default country code
+  const [callingCode, setCallingCode] = useState('91');
+  // console.log('callingCode', callingCode);
+
+  const [userdata, setuserData] = useState('');
   const deactivateIdData = useSelector(state => state.deactivateId);
   const {isdeactivateIdSuccess, isdeactivateIdError, loader} = deactivateIdData;
 
+  // useEffect(() => {
+  //   if (loader) {
+  //   } else if (isdeactivateIdSuccess) {
+  //     navigation.navigate('DeactiveOtpScreen', {Checked_Data: Checked_data, phone: phoneNumber});
+  //   } else if (isdeactivateIdError) {
+  //     setErrorMsg(isdeactivateIdError?.data?.response);
+  //   }
+  // }, [loader, isdeactivateIdError, isdeactivateIdSuccess]);
 
   useEffect(() => {
-    if (loader) {
-    } else if (isdeactivateIdSuccess) {
-      navigation.navigate('DeactiveOtpScreen', {Checked_Data: Checked_data, phone: phoneNumber});
-    } else if (isdeactivateIdError) {
-      setErrorMsg(isdeactivateIdError?.data?.response);
+    if (isdeactivateIdSuccess) {
+      AsyncStorage.getItem('userId').then(userId => {
+        dispatch(
+          DeactivateFeedback({
+            userid: userId,
+            feedback_list: Checked_data,
+          }),
+        );
+      });
+      navigation.navigate('DeactiveSubmit');
+    } else {
+      // setErrorMessage(isdeactivateotpError?.data?.response);
+      // closeMode();
     }
-  }, [loader, isdeactivateIdError, isdeactivateIdSuccess]);
+  }, [isdeactivateIdSuccess, isdeactivateIdSuccess]);
 
   const handleInputChange = (text: string) => {
     // Limit the phone number to 10 characters
@@ -60,12 +86,19 @@ const DeactivateScreen: React.FC<DeactivateScreenProps> = ({navigation, route}) 
     setPhoneNumber(formattedPhoneNumber);
   };
 
+  useEffect(() => {
+    getuserData();
+  }, []);
+
+  const getuserData = async () => {
+    const user_Data = await AsyncStorage.getItem('user_Data');
+    setuserData(JSON.parse(user_Data));
+  };
+
   const handleSubmit = async () => {
-    //get code while enter phonenumber
-    const userid = await AsyncStorage.getItem('userId');
     let requestBody = {
-      phone: `91${phoneNumber}`,
-      userid: userid,
+      phoneno: userdata?.phoneno,
+      country: userdata?.country,
     };
     dispatch(DeactivateWithPhone(requestBody));
   };
@@ -87,13 +120,15 @@ const DeactivateScreen: React.FC<DeactivateScreenProps> = ({navigation, route}) 
   const HeaderLine = () => {
     return (
       <>
-        <Text allowFontScaling={false} style={styles.txtHelp}>Deactivate account</Text>
-        <Text allowFontScaling={false}style={styles.txttitle}>
+        <Text allowFontScaling={false} style={styles.txtHelp}>
+          Deactivate account 📛
+        </Text>
+        <Text allowFontScaling={false} style={styles.txttitle}>
           We value your feedback! Please take a moment to let us know the reason for deactivating
           your StockYaari account. Your insights are important in helping us enhance our services
           and address any concerns you may have. Thank you for sharing your feedback with us.
         </Text>
-        <Text allowFontScaling={false} style={{marginTop: 40, color: '#5D6166', fontSize: 12, fontWeight: '400'}}>
+        <Text allowFontScaling={false} style={styles.subTitle}>
           Why you want to Deactivate account !
         </Text>
       </>
@@ -102,9 +137,17 @@ const DeactivateScreen: React.FC<DeactivateScreenProps> = ({navigation, route}) 
   const CustomCheckBox = ({label, checked, onChange}) => {
     return (
       <TouchableOpacity style={styles.checkboxContainer} onPress={onChange}>
-        <View style={[styles.checkbox]}>{checked && <Text allowFontScaling={false} style={styles.checkmark}>✓</Text>}</View>
+        <View style={[styles.checkbox]}>
+          {checked && (
+            <Text allowFontScaling={false} style={styles.checkmark}>
+              ✓
+            </Text>
+          )}
+        </View>
         <View style={styles.labelContainer}>
-          <Text allowFontScaling={false} style={styles.label}>{label}</Text>
+          <Text allowFontScaling={false} style={styles.label}>
+            {label}
+          </Text>
         </View>
       </TouchableOpacity>
     );
@@ -114,31 +157,33 @@ const DeactivateScreen: React.FC<DeactivateScreenProps> = ({navigation, route}) 
     .map(option => option.code)
     .join(', ');
 
-  const isButtonDisable = !phoneNumber || options.every(option => !option.checked);
+  // const isButtonDisable = !phoneNumber || options.every(option => !option.checked);
+  const isButtonDisable = options.every(option => !option.checked);
+
+  const onPressBack = () => {
+    goBack();
+  };
+  const onSelectCountry = country => {
+    setCountryCode(country.cca2);
+    setCallingCode(country.callingCode[0]);
+  };
   return (
-    <KeyboardAvoidingView
-      style={styles.keyboardAvoidingView}
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-      enabled
-      keyboardVerticalOffset={Platform.OS === 'ios' ? (height * 1) / 100 : 30}>
-      <ScrollView
-        style={styles.flex}
-        keyboardShouldPersistTaps="handled"
-        showsVerticalScrollIndicator={false}>
-        <View style={styles.safeArea}>
-          <View style={styles.backbtnView}>
-            <TouchableOpacity
-              onPress={() => navigation.goBack()}
-              hitSlop={styles.hitSlop}
-              style={styles.backIconstyle}>
-              <Image source={IMAGES.Back_Icon} style={styles.backIcon} />
-            </TouchableOpacity>
+    <MainContainer bgColor={COLORS.PrimaryBackGround}>
+      <TitleWithBackBtnHeader centerTitle="Deactivate account" onPressBackArrow={onPressBack} />
+
+      <KeyboardAvoidingView
+        style={styles.keyboardAvoidingView}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        enabled
+        keyboardVerticalOffset={Platform.OS === 'ios' ? (height * 1) / 100 : 30}>
+        <ScrollView
+          style={styles.flex}
+          keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}>
+          <Image source={IMAGES.deactivateicon} style={styles.deactivateIcon} />
+          <View style={styles.mainContainer}>
             <HeaderLine />
             <View style={styles.Checkboxcontainer}>
-              {/* <View style={styles.container}> */}
-              {/* <TouchableOpacity onPress={toggleAllOptions}>
-                  <Text style={styles.selectAllText}>Select/Deselect All</Text>
-                </TouchableOpacity> */}
               {options.map((option, index) => (
                 <CustomCheckBox
                   key={index}
@@ -147,27 +192,40 @@ const DeactivateScreen: React.FC<DeactivateScreenProps> = ({navigation, route}) 
                   onChange={() => toggleOption(index)}
                 />
               ))}
-              {/* </View> */}
             </View>
-            <Text allowFontScaling={false} style={styles.phoneno}>Phone Number</Text>
-            <View style={styles.maincontainerphone}>
-              <View style={styles.flagContainer}>
-                <Flag code={'IN'} size={32} />
-              </View>
-              <View style={styles.phonetexbox}>
-                <Text allowFontScaling={false} style={styles.input1}>91+</Text>
-                <TextInput
-                  allowFontScaling={false}
-                  style={styles.input}
-                  placeholder="Enter phone number"
-                  placeholderTextColor={'gray'}
-                  keyboardType="phone-pad"
-                  value={phoneNumber}
-                  onChangeText={handleInputChange}
+            <Text allowFontScaling={false} style={styles.phoneno}>
+              Here is your Phone Number {userdata?.country} {userdata?.phoneno}
+            </Text>
+
+            {/* <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
+              <View style={styles.numberContainer}>
+                <CountryPicker
+                  countryCode={'IN'}
+                  withFlag
+                  withCallingCode
+                  withFilter
+                  withCallingCodeButton
+                  onSelect={onSelectCountry}
+                  containerButtonStyle={styles.countryPicker}
                 />
               </View>
-            </View>
-            <Text allowFontScaling={false} style={styles.errorMsg}>{errormsg}</Text>
+              <TextInput
+                allowFontScaling={false}
+                style={styles.input}
+                placeholder="Enter phone number"
+                placeholderTextColor={'gray'}
+                keyboardType="phone-pad"
+                value={phoneNumber}
+                onChangeText={handleInputChange}
+              />
+            </View> */}
+            {/* error message */}
+            {/* {errormsg && (
+              <Text allowFontScaling={false} style={styles.errorMsg}>
+                {errormsg}
+              </Text>
+            )} */}
+            {/* Get code button */}
             <Pressable
               style={[styles.LoginBtn, {opacity: isButtonDisable ? 0.5 : 1}]}
               onPress={handleSubmit}
@@ -175,13 +233,15 @@ const DeactivateScreen: React.FC<DeactivateScreenProps> = ({navigation, route}) 
               {loader ? (
                 <ActivityIndicator size="small" color="#fff" />
               ) : (
-                <Text allowFontScaling={false} style={styles.loginBtnLbl}>{CONSTANT_TEXT.GET_CODE}</Text>
+                <Text allowFontScaling={false} style={styles.loginBtnLbl}>
+                  Deactivate Account
+                </Text>
               )}
             </Pressable>
           </View>
-        </View>
-      </ScrollView>
-    </KeyboardAvoidingView>
+        </ScrollView>
+      </KeyboardAvoidingView>
+    </MainContainer>
   );
 };
 

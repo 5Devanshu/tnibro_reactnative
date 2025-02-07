@@ -1,4 +1,4 @@
-import React, {useState, useEffect} from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   FlatList,
   View,
@@ -12,19 +12,22 @@ import MainContainer from '../../Components/MainContainer';
 import BackWithCenterIcons from '../../Components/BackButton/BackWithCenterIcons';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import styles from './styles';
-import {useDispatch, useSelector} from 'react-redux';
-import {getTradedata, getclearDate} from '../../apis/Onboarding/TradeApi/TradeSlice';
-import {useIsFocused} from '@react-navigation/native';
-import {Loader} from '../../Components/Loader';
-import {formatDate, formatTimeIn12Hour} from '../Dashboard/TableComponent/utils';
-import {COLORS, scaleHeight, scaleWidth} from '../../Constants/enums';
+import { useDispatch, useSelector } from 'react-redux';
+import { getTradedata, getclearDate } from '../../apis/Onboarding/TradeApi/TradeSlice';
+import { useIsFocused } from '@react-navigation/native';
+import { Loader } from '../../Components/Loader';
+import { formatDate, formatTimeIn12Hour } from '../Dashboard/TableComponent/utils';
+import { COLORS, scaleHeight, scaleWidth } from '../../Constants/enums';
 import TradesEmpty from '../../Components/EmptyListView/TradesEmpty';
 import PriceAlertPopup from '../../Components/PriceAlertModal';
 import AlertPopupIntraday from './AlertPopupIntraday';
-import {active_topup} from '../../apis/Onboarding/PaymentApi/CreateSubscSlice';
+import { active_topup } from '../../apis/Onboarding/PaymentApi/CreateSubscSlice';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import {showSubscriptionAlert} from '../../utils/showSubscriptionAlert';
-import {getAlert} from '../../apis/Onboarding/authenticationSlice';
+import { showSubscriptionAlert } from '../../utils/showSubscriptionAlert';
+import { getAlert } from '../../apis/Onboarding/authenticationSlice';
+import TitleWithBackBtnHeader from '../../Components/BackButton/TitleWithBackBtnHeader';
+import { goBack } from '../../Navigation/NavigationService';
+import { addCommaToCurrency } from '../../utils/digitCommaSeparator';
 
 interface Trace {
   id: number;
@@ -37,10 +40,10 @@ interface TradeItem {
   price: string;
 }
 interface RenderItemProps {
-  item: [TradeItem, TradeItem, {'profit/loss': number}]; // Assuming this is the structure of your data
+  item: [TradeItem, TradeItem, { 'profit/loss': number }]; // Assuming this is the structure of your data
 }
-const RecentTradeScreen: React.FC = ({route}) => {
-  const {symbol, trade_timeframe} = route.params;
+const RecentTradeScreen: React.FC = ({ route }) => {
+  const { symbol, trade_timeframe } = route.params;
   const dispatch = useDispatch();
   const isFocused = useIsFocused();
   const obj = {
@@ -48,10 +51,10 @@ const RecentTradeScreen: React.FC = ({route}) => {
     intraday: '15-min',
   };
   const TradeSliceData = useSelector((state: any) => state.TradeSlice);
-  const {isTradeDataSuccess, isTradeDataFail, isloader} = TradeSliceData;
+  const { isTradeDataSuccess, isTradeDataFail, isloader } = TradeSliceData;
 
   const authenticationData = useSelector((state: any) => state.authentication);
-  const {isGetAlertSuccess} = authenticationData;
+  const { isGetAlertSuccess } = authenticationData;
 
   const isSubscribed = useSelector(state => state.CreateSubscSlice.isSubscribed);
   const [tradeData, setTradeData] = useState([]);
@@ -78,8 +81,8 @@ const RecentTradeScreen: React.FC = ({route}) => {
 
   useEffect(() => {
     AsyncStorage.getItem('userId').then(userid => {
-      dispatch(getAlert({userid: userid})); //comment this
-      dispatch(active_topup({userid: userid}));
+      dispatch(getAlert({ userid: userid })); //comment this
+      dispatch(active_topup({ userid: userid }));
     });
   }, []);
 
@@ -102,6 +105,7 @@ const RecentTradeScreen: React.FC = ({route}) => {
     setActivePrice('');
     setSymbolId(null);
     setTradeData([]);
+    goBack();
   };
 
   const handleAlertSubscribe = (data: string, symbol_id: number, price: string) => {
@@ -127,11 +131,6 @@ const RecentTradeScreen: React.FC = ({route}) => {
             ? '15 Mins Candle Carry Forward'
             : 'Day Candle carry Forward'}
         </Text>
-        <View style={styles.tradeView}>
-          <Text style={styles.tradename} allowFontScaling={false}>
-            {symbol?.symbol}
-          </Text>
-        </View>
         <Text style={styles.StoplossTxt} allowFontScaling={false}>
           Set Your Stop-Loss According To Your Risk Capacity!
         </Text>
@@ -139,86 +138,77 @@ const RecentTradeScreen: React.FC = ({route}) => {
           Current Trade
         </Text>
         <View style={styles.tradeDetailcontainer}>
-          <View style={{width: '70%'}}>
-            <View style={{}}>
-              {/* Date */}
+          <View style={{ width: '70%' }}>
+            {/* Date */}
+            <View style={styles.Datecontainer}>
+              <View style={styles.flexDire}>
+                <Image source={IMAGES.Dateicon} style={styles.icondetail} />
+                <Text style={styles.Datetext} allowFontScaling={false}>
+                  Date
+                </Text>
+              </View>
+              {!isSubscribed ? (
+                <Image
+                  alt=""
+                  style={{
+                    height: scaleHeight(20),
+                    width: scaleWidth(100),
+                    resizeMode: 'contain'
+                  }}
+                  source={IMAGES.SUBSCRIPTION_LOCK.BlueBackground}
+                />
+              ) : (
+                <Text style={styles.Pricetext} allowFontScaling={false}>
+                  {formatDate(tradeData?.[0]?.current_trade?.timeframe)}
+                </Text>
+              )}
+            </View>
+            {/* Time */}
+            {Timeinsec && Timeinsec[1] === '00:00:00' ? (
+              <></>
+            ) : (
               <View style={styles.Datecontainer}>
                 <View style={styles.flexDire}>
-                  <Image source={IMAGES.Dateicon} style={styles.icondetail} />
+                  <Image source={IMAGES.Timeicon} style={styles.icondetail2} />
                   <Text style={styles.Datetext} allowFontScaling={false}>
-                    Date
+                    Time
                   </Text>
                 </View>
-                <View>
-                  {!isSubscribed ? (
-                    <Image
-                      alt=""
-                      style={{height: scaleHeight(20), width: scaleWidth(100)}}
-                      source={IMAGES.SUBSCRIPTION_LOCK.BlueBackground}
-                    />
-                  ) : (
-                    <Text style={styles.Pricetext} allowFontScaling={false}>
-                      {formatDate(tradeData?.[0]?.current_trade?.timeframe)}
-                    </Text>
-                  )}
-                </View>
-              </View>
-              {/* Time */}
-              {Timeinsec && Timeinsec[1] === '00:00:00' ? (
-                <></>
-              ) : (
-                <View style={styles.Datecontainer}>
-                  <View style={styles.flexDire}>
-                    <Image source={IMAGES.Timeicon} style={styles.icondetail} />
-                    <Text style={styles.Datetext} allowFontScaling={false}>
-                      Time
-                    </Text>
-                  </View>
-                  {!isSubscribed ? (
-                    <Image
-                      alt=""
-                      style={{height: scaleHeight(20), width: scaleWidth(100)}}
-                      source={IMAGES.SUBSCRIPTION_LOCK.BlueBackground}
-                    />
-                  ) : (
-                    <Text style={styles.Pricetext} allowFontScaling={false}>
-                      {Currenttime ? Currenttime : '...'}
-                    </Text>
-                  )}
-                </View>
-              )}
-              {/* Signal Green / Red Alert */}
-              <View>
                 {!isSubscribed ? (
                   <Image
                     alt=""
-                    style={{height: scaleHeight(20), width: '100%'}}
-                    source={IMAGES.SUBSCRIPTION_LOCK.BlurRectangle}
+                    style={{ height: scaleHeight(20), width: scaleWidth(100) }}
+                    source={IMAGES.SUBSCRIPTION_LOCK.BlueBackground}
                   />
                 ) : (
-                  <View style={styles.Datecontainer}>
-                    <View style={styles.flexDire}>
-                      <Image source={IMAGES.Tradeicon} style={styles.icondetail} />
-                      <Text
-                        style={[
-                          styles.Datetext,
-                          {
-                            fontWeight: '700',
-                            color:
-                              tradeData?.[0]?.current_trade?.recommendation === 'Buy'
-                                ? COLORS.Binance_green
-                                : COLORS.Binance_red,
-                          },
-                        ]}
-                        allowFontScaling={false}>
-                        {tradeData?.[0]?.current_trade?.recommendation === 'Buy'
-                          ? 'Green Signal'
-                          : 'Red Alert'}
-                      </Text>
-                    </View>
+                  <Text style={styles.Pricetext} allowFontScaling={false}>
+                    {Currenttime ? Currenttime : '...'}
+                  </Text>
+                )}
+              </View>
+            )}
+            {/* Signal Green / Red Alert */}
+            <View>
+              {!isSubscribed ? (
+                <Image
+                  alt=""
+                  style={{ height: scaleHeight(20), width: '100%', resizeMode: 'contain' }}
+                  source={IMAGES.SUBSCRIPTION_LOCK.BlurRectangle}
+                />
+              ) : (
+                <View style={styles.Datecontainer}>
+                  <View style={styles.flexDire}>
+                    <Image
+                      source={
+                        tradeData?.[0]?.current_trade?.recommendation === 'Buy'
+                          ? IMAGES.Tradeicon
+                          : IMAGES.tradeiconRed
+                      }
+                      style={styles.icondetail2}
+                    />
                     <Text
                       style={[
-                        styles.Pricetext,
+                        styles.Datetext,
                         {
                           color:
                             tradeData?.[0]?.current_trade?.recommendation === 'Buy'
@@ -227,13 +217,27 @@ const RecentTradeScreen: React.FC = ({route}) => {
                         },
                       ]}
                       allowFontScaling={false}>
-                      {tradeData?.[0]?.current_trade?.price}
+                      {tradeData?.[0]?.current_trade?.recommendation === 'Buy'
+                        ? 'Green Signal'
+                        : 'Red Alert'}
                     </Text>
                   </View>
-                )}
-              </View>
+                  <Text
+                    style={[
+                      styles.Pricetext,
+                      {
+                        color:
+                          tradeData?.[0]?.current_trade?.recommendation === 'Buy'
+                            ? COLORS.Binance_green
+                            : COLORS.Binance_red,
+                      },
+                    ]}
+                    allowFontScaling={false}>
+                    {addCommaToCurrency(tradeData?.[0]?.current_trade?.price)}
+                  </Text>
+                </View>
+              )}
             </View>
-
             {/* Pointss */}
             <View style={styles.Datecontainer}>
               <View style={styles.flexDirJustCon}>
@@ -243,18 +247,7 @@ const RecentTradeScreen: React.FC = ({route}) => {
                   }
                   style={styles.Profit_LossIcon}
                 />
-                <Text
-                  allowFontScaling={false}
-                  style={[
-                    styles.Datetext,
-                    {
-                      color:
-                        tradeData?.[0]?.current_trade?.points > 0
-                          ? COLORS.Binance_green
-                          : COLORS.Binance_red,
-                      fontWeight: '700',
-                    },
-                  ]}>
+                <Text allowFontScaling={false} style={[styles.Datetext]}>
                   Points
                 </Text>
               </View>
@@ -272,25 +265,20 @@ const RecentTradeScreen: React.FC = ({route}) => {
                 {tradeData?.[0]?.current_trade?.points}
               </Text>
             </View>
-            {/* ////Profittt */}
+            {/* ////Profit INR */}
             <View style={styles.Datecontainer}>
               <View style={styles.flexDirJustCon}>
-                <Image
-                  source={
-                    tradeData?.[0]?.current_trade?.points > 0 ? IMAGES.ProfitIcon : IMAGES.LossIcon
-                  }
-                  style={styles.Profit_LossIcon}
-                />
+                <Image source={IMAGES.RupeesIcon} style={styles.Profit_LossIcon} />
                 <Text
                   style={[
                     styles.Datetext,
-                    {
-                      color:
-                        tradeData?.[0]?.current_trade?.points > 0
-                          ? COLORS.Binance_green
-                          : COLORS.Binance_red,
-                      fontWeight: '700',
-                    },
+                    // {
+                    //   color:
+                    //     tradeData?.[0]?.current_trade?.points > 0
+                    //       ? COLORS.Binance_green
+                    //       : COLORS.Binance_red,
+                    //   fontWeight: '700',
+                    // },
                   ]}
                   allowFontScaling={false}>
                   {tradeData?.[0]?.current_trade?.points > 0 ? 'Profit' : 'Loss'} in INR{' '}
@@ -308,12 +296,13 @@ const RecentTradeScreen: React.FC = ({route}) => {
                 ]}
                 allowFontScaling={false}>
                 {tradeData?.[0]?.current_trade?.points > 0
-                  ? `₹${(tradeData?.[0]?.current_trade?.points * isTradeDataSuccess?.price).toFixed(
-                      2,
-                    )}`
-                  : `₹${(tradeData?.[0]?.current_trade?.points * isTradeDataSuccess?.price).toFixed(
-                      2,
-                    )}`}
+                  ? `₹${addCommaToCurrency(
+                    (tradeData?.[0]?.current_trade?.points * isTradeDataSuccess?.price).toFixed(2)
+                  )}`
+                  : `₹${addCommaToCurrency(
+                    (tradeData?.[0]?.current_trade?.points * isTradeDataSuccess?.price).toFixed(2)
+                  )}`}
+
               </Text>
             </View>
           </View>
@@ -368,7 +357,7 @@ const RecentTradeScreen: React.FC = ({route}) => {
           style={[
             styles.Redalertbox,
             {
-              backgroundColor: '#06C767',
+              backgroundColor: '#228B22',
             },
           ]}>
           <Text style={styles.boxtext} allowFontScaling={false}>
@@ -411,63 +400,62 @@ const RecentTradeScreen: React.FC = ({route}) => {
     return (
       <View style={styles.PrevTradecontainer}>
         <View
-          style={[
-            styles.profit_lossContainer,
-            {
-              borderColor: Points(item) === 'Profit' ? COLORS.PrimaryGreen : COLORS.Binance_red,
-            },
-          ]}>
-          <Text style={[styles.txt_point]} allowFontScaling={false}>
-            <Text
+          style={{
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+          }}>
+          <View>
+            <View
               style={[
-                {
-                  color: Points(item) === 'Profit' ? COLORS.PrimaryGreen : COLORS.Binance_red,
-                },
+                styles.RedContainer,
+                // {backgroundColor: item?.item[0]?.recommendation === 'Buy' ? '#F2FFF1' : '#FAF0F0'},
               ]}>
-              {Points(item)}
-            </Text>
-             
-            {Points(item) === 'Loss'
-              ? `-${item?.item[2]?.['profit/loss']} Points ₹-${(
-                  item?.item[2]?.['profit/loss'] * isTradeDataSuccess?.price
-                ).toFixed(2)}`
-              : `${item?.item[2]?.['profit/loss']} Points ₹${(
-                  item?.item[2]?.['profit/loss'] * isTradeDataSuccess?.price
-                ).toFixed(2)}`}
-            {' '}
-          </Text>
-        </View>
-        <View>
-          <View
-            style={[
-              styles.RedContainer,
-              {backgroundColor: item?.item[0]?.recommendation === 'Buy' ? '#F2FFF1' : '#FAF0F0'},
-            ]}>
-            {item?.item[0]?.recommendation === 'Buy' ? <GREENSIGNAL /> : <REDALERT />}
-            <Text style={[styles.redtextdetail]} allowFontScaling={false}>
-              {formatDate(item?.item[0]?.timeframe)} {''}
-              {timeinsec[1] === '00:00:00' ? '' : time} at 
-              <Text style={{fontWeight: '600'}}>{item?.item[0]?.price}</Text>
-            </Text>
-          </View>
+              {item?.item[0]?.recommendation === 'Buy' ? <GREENSIGNAL /> : <REDALERT />}
+              <Text style={[styles.redtextdetail]} allowFontScaling={false}>
+                {formatDate(item?.item[0]?.timeframe)} {''}
+                {timeinsec[1] === '00:00:00' ? '' : time} at
+                <Text style={{ fontWeight: '600' }}> {addCommaToCurrency(item?.item[0]?.price)}</Text>
+              </Text>
+            </View>
 
-          <View style={[styles.GreenContainer]}>
-            {item?.item[0]?.recommendation === 'Buy' ? <SHORTSELL /> : <GREENSIGNAL />}
-            <Text style={styles.redtextdetail} allowFontScaling={false}>
-              {formatDate(item?.item[1]?.timeframe)}
+            <View style={[styles.GreenContainer]}>
+              {item?.item[0]?.recommendation === 'Buy' ? <SHORTSELL /> : <GREENSIGNAL />}
+              <Text style={styles.redtextdetail} allowFontScaling={false}>
+                {formatDate(item?.item[1]?.timeframe)}
+                {' '}
+                {timeinsec2[1] === '00:00:00' ? '' : time2} at
+                <Text style={{ fontWeight: '600' }}> {addCommaToCurrency(item?.item[1]?.price)}</Text>
+              </Text>
+            </View>
+          </View>
+          <View style={[styles.profitContainer]}>
+            <Text style={[styles.txt_point]} allowFontScaling={false}>
+              <Text
+                style={[
+                  {
+                    color: Points(item) === 'Profit' ? COLORS.PrimaryGreen : COLORS.Binance_red,
+                  },
+                ]}>
+                {Points(item)}
+                {'\n'}
+              </Text>
+
+              {Points(item) === 'Loss'
+                ? `-${item?.item[2]?.['profit/loss']} \n Points\n₹-${addCommaToCurrency(
+                  (item?.item[2]?.['profit/loss'] * isTradeDataSuccess?.price).toFixed(2)
+                )}`
+                : `${item?.item[2]?.['profit/loss']}  \nPoints\n ₹${addCommaToCurrency(
+                  (item?.item[2]?.['profit/loss'] * isTradeDataSuccess?.price).toFixed(2)
+                )}`}
               {' '}
-              {timeinsec2[1] === '00:00:00' ? '' : time2} at 
-              <Text style={{fontWeight: '600'}}>{item?.item[1]?.price}</Text>
             </Text>
           </View>
-
           {item.index === 0 && !isSubscribed && (
             <View
               style={{
                 position: 'absolute',
                 height: '100%',
                 width: '100%',
-                // backgroundColor: '#97dda4',
               }}>
               <TouchableOpacity
                 activeOpacity={1}
@@ -496,33 +484,34 @@ const RecentTradeScreen: React.FC = ({route}) => {
     gettotaltradeData();
   }, []);
   return (
-    <MainContainer>
-      <BackWithCenterIcons additionalAction={clearAllData} />
+    <MainContainer bgColor={COLORS.PrimaryBackGround}>
+      {/* <BackWithCenterIcons additionalAction={clearAllData} /> */}
+      <TitleWithBackBtnHeader centerTitle={symbol?.symbol} onPressBackArrow={clearAllData} />
       {isloader ? (
         <Loader />
       ) : (
-        <View style={styles.flexarea}>
-          <View style={styles.container}>
-            <FlatList
-              data={slicedTradeData}
-              ListHeaderComponent={<Header />}
-              showsVerticalScrollIndicator={false}
-              ListEmptyComponent={() => <TradesEmpty />}
-              renderItem={({item, index}) => <RenderItem item={item} index={index} />}
-              keyExtractor={(item, index) => index.toString()} // Use index as key for each item
-              refreshControl={
-                <RefreshControl
-                  refreshing={isRefreshing}
-                  onRefresh={onRefresh}
-                  tintColor={COLORS.blue}
-                  progressViewOffset={30}
-                />
-              }
-            />
-          </View>
+        // <View style={styles.flexarea}>
+        <View style={styles.container}>
+          <FlatList
+            data={slicedTradeData}
+            ListHeaderComponent={<Header />}
+            showsVerticalScrollIndicator={false}
+            ListEmptyComponent={() => <TradesEmpty />}
+            renderItem={({ item, index }) => <RenderItem item={item} index={index} />}
+            keyExtractor={(item, index) => index.toString()} // Use index as key for each item
+            refreshControl={
+              <RefreshControl
+                refreshing={isRefreshing}
+                onRefresh={onRefresh}
+                tintColor={COLORS.blue}
+                progressViewOffset={30}
+              />
+            }
+          />
         </View>
+        // </View>
       )}
-      {showPriceDialog ? ( // open modal when we click on bell icon
+      {showPriceDialog ? ( // open modal when we click on bell icon for setiing alert
         <AlertPopupIntraday
           isVisible={showPriceDialog} //// show modal
           onCancel={onCancelAlert}

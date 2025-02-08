@@ -198,13 +198,15 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({ route }) => {
     }, 1000); // Simulating a 1-second delay for demonstration purposes
   }, []);
 
-  const formatDate = (dateString) => {
+  const formatDateTime = (dateString) => {
     if (!dateString) return "--"; // Handle null or undefined cases
     const [year, month, day] = dateString.split("-"); // Split by "-"
     return `${day}-${month}-${year}`; // Rearrange to DD-MM-YYYY
   };
 
-
+  function formatDate(date: string): string {
+    return moment(date, 'YYYY/MM/DD').format('dddd, MMM D, YYYY');
+  }
 
   const HeaderCard = ({ item }) => {
 
@@ -232,7 +234,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({ route }) => {
     const data = [
       {
         id: 1,
-        text: ` ${item?.recommended?.recommendation_signal === 'Buy' ? 'Green Signal' : 'Red Alert'} given on \n ${formatDate(item?.recommended?.date)} at `,
+        text: ` ${item?.recommended?.recommendation_signal === 'Buy' ? 'Green Signal' : 'Red Alert'} given on \n ${formatDateTime(item?.recommended?.date)} at `,
         image: IMAGES.Notification,
         value: `${addCommaToCurrency(item?.recommended?.buyprice) || addCommaToCurrency(item?.recommended?.sellprice) || '--'}`,
         color:

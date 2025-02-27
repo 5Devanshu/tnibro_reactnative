@@ -14,7 +14,6 @@ import IMAGES from '../../../Constants/enums/ImagesEnum';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import LinearGradient from 'react-native-linear-gradient';
 import styles from './styles';
-import {RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET} from '@env';
 import RazorpayCheckout from 'react-native-razorpay';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
@@ -28,6 +27,8 @@ import {ToastHandler} from '../../../utils/utils';
 import SubscriptionPlanList from '../../../Components/FlatList/SubscriptionPlanList';
 import {navigation} from '../../../Navigation/NavigationService';
 import {ROUTE_NAME, styleBase} from '../../../Constants/enums';
+import analytics from '@react-native-firebase/analytics';
+import { RAZORPAY_INFORMATION } from '../../../constants';
 
 interface SubscriptionScreenProps {
   //
@@ -50,7 +51,7 @@ const PlanDetailScreen: React.FC<SubscriptionScreenProps> = React.memo(({route})
   const {getProfileSuccess} = authenticationData;
   const [couponcode, setCouponCode] = useState<ItemType | null>(null);
 
-  let razorpayKeyId = RAZORPAY_KEY_SECRET;
+  let razorpayKeyId = RAZORPAY_INFORMATION?.RAZORPAY_KEY_SECRET;
   const currency = 'INR';
   const NET_PAYABLE_AMOUNT = couponcode?.final_report?.final_amount
     ? couponcode?.final_report?.final_amount

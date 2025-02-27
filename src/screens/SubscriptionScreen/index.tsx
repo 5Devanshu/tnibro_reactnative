@@ -34,8 +34,7 @@ import {
   editProfileReset,
   getProfileData,
 } from '../../apis/Onboarding/authenticationSlice';
-import {ToastHandler} from '../../utils/utils';
-import {RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET} from '@env';
+import { ToastHandler } from '../../utils/utils';
 import RazorpayCheckout from 'react-native-razorpay';
 import UpdateProfileField from '../../Components/Modal/UpdateProfileField';
 import SubscriptionAgreementText from '../../Components/DisclamerContainer/PrivacyPolicy';
@@ -44,6 +43,8 @@ import SubscriptionPrize from './CustomComponent/SubscriptionPrize';
 import FeaturesList from './CustomComponent/FeaturesList';
 import BillContainer from './CustomComponent/BillContainer';
 import { addCommaToCurrency } from '../../utils/digitCommaSeparator';
+import analytics from '@react-native-firebase/analytics';
+import { RAZORPAY_INFORMATION } from '../../constants';
 
 interface SubscriptionScreenProps {
   //   navigation: any;
@@ -57,7 +58,7 @@ interface ItemType {
 const SubscriptionScreen: FC<SubscriptionScreenProps> = isShowBack => {
   const dispatch = useDispatch();
   const isFocused = useIsFocused();
-  let razorpayKeyId = RAZORPAY_KEY_SECRET;
+  let razorpayKeyId = RAZORPAY_INFORMATION?.RAZORPAY_KEY_SECRET;
   const currency = 'INR';
 
   const paymentData = useSelector((state: any) => state.CreateSubscSlice);

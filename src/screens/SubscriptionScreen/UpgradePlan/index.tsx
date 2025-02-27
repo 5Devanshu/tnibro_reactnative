@@ -22,13 +22,14 @@ import UpgradePlanList from '../../../Components/FlatList/UpgradePlanList';
 import {useDispatch, useSelector} from 'react-redux';
 import {useIsFocused} from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import {RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET} from '@env';
 import RazorpayCheckout from 'react-native-razorpay';
 import {ToastHandler} from '../../../utils/utils';
 import {navigation, popToBack} from '../../../Navigation/NavigationService';
 import TitleWithBackBtnHeader from '../../../Components/BackButton/TitleWithBackBtnHeader';
 import {getProfileData} from '../../../apis/Onboarding/authenticationSlice';
 import { addCommaToCurrency } from '../../../utils/digitCommaSeparator';
+import analytics from '@react-native-firebase/analytics';
+import { RAZORPAY_INFORMATION } from '../../../constants';
 
 interface UpGradePlanScreenProps {
   //   navigation: any;
@@ -55,7 +56,7 @@ const UpGradePlanScreen: FC<UpGradePlanScreenProps> = () => {
 
   const [upgradePlandata, setUpgradePlanData] = useState([]);
   const [selectItem, setSelectItem] = useState<ItemType | null>(null);
-  let razorpayKeyId = RAZORPAY_KEY_SECRET;
+  let razorpayKeyId = RAZORPAY_INFORMATION?.RAZORPAY_KEY_SECRET;
 
   const getProfileDetails = () => {
     AsyncStorage.getItem('userId').then(userId => {

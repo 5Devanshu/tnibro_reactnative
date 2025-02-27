@@ -4,14 +4,18 @@ import OneSignal from 'react-native-onesignal';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {navigation} from '../../Navigation/NavigationService';
 import {ROUTE_NAME} from '../../Constants/enums';
+import { apiEnviornment } from '../../constants';
 
 const OneSignalConfig = () => {
   // const navigation = useNavigation();
 
   useEffect(() => {
     // OneSignal Initialization
-    OneSignal.setAppId('3a7e2c4a-c9e1-4eb1-9257-cbd1130f4c49'); //production
-    // OneSignal.setAppId('87badf4c-4538-49b8-884c-aa6ee6809b62'); ///staging
+    const appId = apiEnviornment === 'PRODUCTION' 
+        ? '3a7e2c4a-c9e1-4eb1-9257-cbd1130f4c49' 
+        : '87badf4c-4538-49b8-884c-aa6ee6809b62';
+
+    OneSignal.setAppId(appId);
 
     // promptForPushNotificationsWithUserResponse will show the native iOS or Android notification permission prompt.
     // We recommend removing the following code and instead using an In-App Message to prompt for notification permission (See step 8)

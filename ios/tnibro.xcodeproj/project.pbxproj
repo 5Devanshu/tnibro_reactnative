@@ -13,6 +13,8 @@
 		13B07FBC1A68108700A75B9A /* AppDelegate.mm in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB01A68108700A75B9A /* AppDelegate.mm */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
+		1F1E22712D70E71000806704 /* mixkitbell.wav in Resources */ = {isa = PBXBuildFile; fileRef = 1F1E22702D70E71000806704 /* mixkitbell.wav */; };
+		1F1E22732D70E91D00806704 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 1F1E22722D70E91D00806704 /* GoogleService-Info.plist */; };
 		1F8B5BDC2BFF695300025642 /* Roboto-Thin.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 1F8B5BD02BFF695300025642 /* Roboto-Thin.ttf */; };
 		1F8B5BDD2BFF695300025642 /* Roboto-BlackItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 1F8B5BD12BFF695300025642 /* Roboto-BlackItalic.ttf */; };
 		1F8B5BDE2BFF695300025642 /* Roboto-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 1F8B5BD22BFF695300025642 /* Roboto-Regular.ttf */; };
@@ -26,8 +28,6 @@
 		1F8B5BE62BFF695300025642 /* Roboto-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 1F8B5BDA2BFF695300025642 /* Roboto-Bold.ttf */; };
 		1F8B5BE72BFF695300025642 /* Roboto-LightItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 1F8B5BDB2BFF695300025642 /* Roboto-LightItalic.ttf */; };
 		1F94D2002D4CF866001F7600 /* main.jsbundle in Resources */ = {isa = PBXBuildFile; fileRef = 1F94D1FF2D4CF866001F7600 /* main.jsbundle */; };
-		1F9F895A2AEBA04F005DB0FC /* mixkitbell.wav in Resources */ = {isa = PBXBuildFile; fileRef = 1F9F89592AEBA04F005DB0FC /* mixkitbell.wav */; };
-		1FD167372B4EAF6100020833 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 1FD167362B4EAF6100020833 /* GoogleService-Info.plist */; };
 		1FFA92192A6140660048EC9E /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FFA92182A6140660048EC9E /* NotificationService.swift */; };
 		1FFA921D2A6140660048EC9E /* OneSignalNotificationServiceExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 1FFA92162A6140660048EC9E /* OneSignalNotificationServiceExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		6D6F60B2F7D642A1AEF1BF38 /* Montreal-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 4B206E7467D14034875B0E57 /* Montreal-Light.ttf */; };
@@ -80,6 +80,8 @@
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = tnibro/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = tnibro/Info.plist; sourceTree = "<group>"; };
 		13B07FB71A68108700A75B9A /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = tnibro/main.m; sourceTree = "<group>"; };
+		1F1E22702D70E71000806704 /* mixkitbell.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = mixkitbell.wav; sourceTree = "<group>"; };
+		1F1E22722D70E91D00806704 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		1F82A42D2D704DFD0082FE87 /* Group43.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Group43.png; sourceTree = "<group>"; };
 		1F82A42E2D704DFD0082FE87 /* splashBackground.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = splashBackground.jpg; sourceTree = "<group>"; };
 		1F82A4302D704DFD0082FE87 /* appstore.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = appstore.png; sourceTree = "<group>"; };
@@ -288,7 +290,6 @@
 		1F8B5BDA2BFF695300025642 /* Roboto-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Roboto-Bold.ttf"; path = "../assets/fonts/Roboto-Bold.ttf"; sourceTree = "<group>"; };
 		1F8B5BDB2BFF695300025642 /* Roboto-LightItalic.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Roboto-LightItalic.ttf"; path = "../assets/fonts/Roboto-LightItalic.ttf"; sourceTree = "<group>"; };
 		1F94D1FF2D4CF866001F7600 /* main.jsbundle */ = {isa = PBXFileReference; lastKnownFileType = text; path = main.jsbundle; sourceTree = "<group>"; };
-		1F9F89592AEBA04F005DB0FC /* mixkitbell.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = mixkitbell.wav; path = ../../../Downloads/mixkitbell.wav; sourceTree = "<group>"; };
 		1FD167362B4EAF6100020833 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = "GoogleService-Info.plist"; path = "../../../Downloads/GoogleService-Info.plist"; sourceTree = "<group>"; };
 		1FFA92162A6140660048EC9E /* OneSignalNotificationServiceExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = OneSignalNotificationServiceExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		1FFA92182A6140660048EC9E /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
@@ -811,9 +812,10 @@
 		83CBB9F61A601CBA00E9B192 = {
 			isa = PBXGroup;
 			children = (
+				1F1E22722D70E91D00806704 /* GoogleService-Info.plist */,
+				1F1E22702D70E71000806704 /* mixkitbell.wav */,
 				1F82A50A2D704DFD0082FE87 /* images */,
 				1F94D1FF2D4CF866001F7600 /* main.jsbundle */,
-				1F9F89592AEBA04F005DB0FC /* mixkitbell.wav */,
 				BAE925DD29D5A82000BD03B1 /* tni_notif.wav */,
 				13B07FAE1A68108700A75B9A /* tnibro */,
 				832341AE1AAA6A7D00B99B32 /* Libraries */,
@@ -995,6 +997,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1F1E22732D70E91D00806704 /* GoogleService-Info.plist in Resources */,
+				1F1E22712D70E71000806704 /* mixkitbell.wav in Resources */,
 				1F94D2002D4CF866001F7600 /* main.jsbundle in Resources */,
 				1F8B5BDC2BFF695300025642 /* Roboto-Thin.ttf in Resources */,
 				1F8B5BE02BFF695300025642 /* Roboto-Italic.ttf in Resources */,
@@ -1005,7 +1009,6 @@
 				1F8B5BE32BFF695300025642 /* Roboto-Medium.ttf in Resources */,
 				1F8B5BDF2BFF695300025642 /* Roboto-Light.ttf in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
-				1F9F895A2AEBA04F005DB0FC /* mixkitbell.wav in Resources */,
 				1F8B5BDD2BFF695300025642 /* Roboto-BlackItalic.ttf in Resources */,
 				1F8B5BE42BFF695300025642 /* Roboto-BoldItalic.ttf in Resources */,
 				7A7A839F554F4C3E9CEFB0A9 /* Montreal-Medium.ttf in Resources */,
@@ -1014,7 +1017,6 @@
 				1F8B5BE72BFF695300025642 /* Roboto-LightItalic.ttf in Resources */,
 				6D6F60B2F7D642A1AEF1BF38 /* Montreal-Light.ttf in Resources */,
 				BAE925E829D5B10900BD03B1 /* tni_notif.wav in Resources */,
-				1FD167372B4EAF6100020833 /* GoogleService-Info.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1541,10 +1543,7 @@
 					"-DFOLLY_MOBILE=1",
 					"-DFOLLY_USE_LIBCPP=1",
 				);
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					" ",
-				);
+				OTHER_LDFLAGS = "$(inherited)  ";
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 			};
@@ -1615,10 +1614,7 @@
 					"-DFOLLY_MOBILE=1",
 					"-DFOLLY_USE_LIBCPP=1",
 				);
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					" ",
-				);
+				OTHER_LDFLAGS = "$(inherited)  ";
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;

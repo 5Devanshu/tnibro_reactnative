@@ -18,6 +18,10 @@
       android:theme="@style/AppTheme"
       android:usesCleartextTraffic="true"
       android:hardwareAccelerated="true">
+
+      <meta-data android:name="com.facebook.sdk.ApplicationId" android:value="@string/facebook_app_id"/>
+      <meta-data android:name="com.facebook.sdk.ClientToken" android:value="@string/facebook_client_token"/>
+
       <activity
         android:name=".MainActivity"
         android:label="StockYaari"
@@ -27,9 +31,6 @@
         android:screenOrientation="portrait"
         android:exported="true">
         <meta-data android:name="asset_statements" android:resource="@string/asset_statements" />
-        <meta-data android:name="com.facebook.sdk.ApplicationId"
-                   android:value="@string/facebook_app_id"/>
-        <meta-data android:name="com.facebook.sdk.ClientToken" android:value="@string/facebook_client_token"/>
         <meta-data
         android:name="com.google.android.gms.ads.ca-app-pub-8345201315570464~1523971638"
         android:value="ca-app-pub-8345201315570464~1523971638"/>
@@ -42,7 +43,7 @@
         <intent-filter>
            <action android:name="android.intent.action.VIEW"/>
            <category android:name="android.intent.category.DEFAULT" />
-           <category android:name="android.intent.catergory.BROWSABLE" />
+           <category android:name="android.intent.category.BROWSABLE" />
             <data android:scheme="https" android:host="stockyaari.page.link" />
         </intent-filter>
          <intent-filter android:label="filter_react_native">

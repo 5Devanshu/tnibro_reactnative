@@ -11,10 +11,14 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import NoInternetModal from './src/Components/Modal/NoInternetModal';
 import OneSignalConfig from './src/Services/PushNotification';
 import { MenuProvider } from 'react-native-popup-menu'
+import { Settings, AppEventsLogger } from 'react-native-fbsdk-next';
 
 function App() {
 
-  const [initialRouteName, setInitialRouteName] = React.useState<string | undefined>();
+  useEffect(() => {
+    AppEventsLogger.logEvent('fb_mobile_activate_app');
+    Settings.setAdvertiserTrackingEnabled(true);
+  }, [])
 
   const renderFlashMessageIcon = icon => (
     <Image

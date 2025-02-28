@@ -56,6 +56,7 @@
     "react-native-document-picker": "^9.3.0",
     "react-native-dropdownalert": "^5.1.0",
     "react-native-element-dropdown": "^2.9.0",
+    "react-native-fbsdk-next": "^13.4.1",
     "react-native-flags": "^1.0.0",
     "react-native-flash-message": "^0.4.2",
     "react-native-gesture-handler": "2.9.0",

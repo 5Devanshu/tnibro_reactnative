@@ -26,6 +26,7 @@ import MainContainer from '../../Components/MainContainer';
 import TitleWithBackBtnHeader from '../../Components/BackButton/TitleWithBackBtnHeader';
 import {COLORS} from '../../Constants/enums';
 import OneSignal from 'react-native-onesignal';
+import { apiEnviornment } from '../../constants';
 
 const abroadUser = {
   email: '',
@@ -185,8 +186,11 @@ export default function Login({navigation, route}) {
   // };
 
   useEffect(() => {
-    OneSignal.setAppId('3a7e2c4a-c9e1-4eb1-9257-cbd1130f4c49'); //production
-    // OneSignal.setAppId('87badf4c-4538-49b8-884c-aa6ee6809b62'); ///staging
+    const appId = apiEnviornment === 'PRODUCTION' 
+        ? '3a7e2c4a-c9e1-4eb1-9257-cbd1130f4c49' 
+        : '87badf4c-4538-49b8-884c-aa6ee6809b62';
+
+    OneSignal.setAppId(appId);
 
     OneSignal.promptForPushNotificationsWithUserResponse();
 

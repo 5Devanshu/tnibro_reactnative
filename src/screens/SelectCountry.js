@@ -1,21 +1,22 @@
-import {getCountries, saveGlobalData} from '../apis/Onboarding/authenticationSlice';
-import React, {useEffect, useState} from 'react';
-import {StyleSheet, View, Platform, Image, Text} from 'react-native';
-import {useDispatch} from 'react-redux';
+import { getCountries, saveGlobalData } from '../apis/Onboarding/authenticationSlice';
+import React, { useEffect, useState } from 'react';
+import { StyleSheet, View, Platform, Image, Text } from 'react-native';
+import { useDispatch } from 'react-redux';
 import Dropdown from '../Components/DropDown';
-import {countriesData} from '../constants';
+import { countriesData } from '../constants';
 import IMAGES from '../Constants/enums/ImagesEnum';
 import OneSignal from 'react-native-onesignal';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import MainComponent from '../Components/MainContainer';
-import {normalizeFont, scaleHeight, scaleWidth} from '../Constants/enums/Dimensions';
+import { normalizeFont, scaleHeight, scaleWidth } from '../Constants/enums/Dimensions';
 import OneSignalConfig from '../Services/PushNotification';
-import {COLORS} from '../Constants/enums';
+import { COLORS } from '../Constants/enums';
 import CommonButton from '../Components/Button/CommonButton';
 import FONTS from '../Constants/enums/Fonts';
+import { apiEnviornment } from '../constants';
 
-export default function SelectCountry({navigation, route}) {
-  const {customData} = route?.params;
+export default function SelectCountry({ navigation, route }) {
+  const { customData } = route?.params;
   const [selectedCountry, setSelectedCountry] = useState(null);
   const dispatch = useDispatch();
 
@@ -28,12 +29,14 @@ export default function SelectCountry({navigation, route}) {
       setSelectedCountry(country.country);
       await dispatch(saveGlobalData(country?.country));
       navigation.navigate('Login');
-    } catch (error) {}
+    } catch (error) { }
   };
   // useEffect(() => {
-  //   // OneSignal.setAppId('3a7e2c4a-c9e1-4eb1-9257-cbd1130f4c49'); //production
-  //   OneSignal.setAppId('87badf4c-4538-49b8-884c-aa6ee6809b62'); ///staging
+  // const appId = apiEnviornment === 'PRODUCTION'
+  //   ? '3a7e2c4a-c9e1-4eb1-9257-cbd1130f4c49'
+  //   : '87badf4c-4538-49b8-884c-aa6ee6809b62';
 
+  // OneSignal.setAppId(appId);
   //   OneSignal.promptForPushNotificationsWithUserResponse();
 
   //   OneSignal.setNotificationWillShowInForegroundHandler(notificationReceivedEvent => {
@@ -61,7 +64,7 @@ export default function SelectCountry({navigation, route}) {
   return (
     <MainComponent bgColor={COLORS.PrimaryBackGround}>
       <OneSignalConfig />
-      <View style={{flex: 1, justifyContent: 'center', alignItems: 'center'}}>
+      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
         <View style={styles.container}>
           <Image source={IMAGES.LOGO_APP} style={styles.logoImage} />
         </View>
@@ -86,7 +89,7 @@ export default function SelectCountry({navigation, route}) {
           backgroundColor={'#265B26'}
           borderRadius={26}
           onPress={() => {
-            navigation.navigate('Signup', {referred_by: customData});
+            navigation.navigate('Signup', { referred_by: customData });
           }}
         />
         {/* <Dropdown data={countriesData} onSelect={handleCountrySelect} /> */}

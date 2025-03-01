@@ -8,8 +8,6 @@
 
 /* Begin PBXBuildFile section */
 		00E356F31AD99517003FC87E /* tnibroTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 00E356F21AD99517003FC87E /* tnibroTests.m */; };
-		0258FB9BE83ECDCB92B75789 /* libPods-tnibro-tnibroTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C1574EA6DCC9DD0C63BFBDB5 /* libPods-tnibro-tnibroTests.a */; };
-		0FB7F735BE3015C5269FC2E0 /* libPods-OneSignalNotificationServiceExtension.a in Frameworks */ = {isa = PBXBuildFile; fileRef = FB6E6321A0F777586A606984 /* libPods-OneSignalNotificationServiceExtension.a */; };
 		13B07FBC1A68108700A75B9A /* AppDelegate.mm in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB01A68108700A75B9A /* AppDelegate.mm */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
@@ -30,11 +28,13 @@
 		1FD167372B4EAF6100020833 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 1FD167362B4EAF6100020833 /* GoogleService-Info.plist */; };
 		1FFA92192A6140660048EC9E /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FFA92182A6140660048EC9E /* NotificationService.swift */; };
 		1FFA921D2A6140660048EC9E /* OneSignalNotificationServiceExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 1FFA92162A6140660048EC9E /* OneSignalNotificationServiceExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		246F81B8D46E6D180D84C343 /* libPods-tnibro.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 9548051308775557EC869570 /* libPods-tnibro.a */; };
 		6D6F60B2F7D642A1AEF1BF38 /* Montreal-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 4B206E7467D14034875B0E57 /* Montreal-Light.ttf */; };
 		7A7A839F554F4C3E9CEFB0A9 /* Montreal-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = C0E24A7D1E7240588F923C1F /* Montreal-Medium.ttf */; };
-		7ABB95E5C80ECDC7EC08B611 /* libPods-tnibro.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 10F9D21E195A0E568D735AEE /* libPods-tnibro.a */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
+		8BF45B75E7FF67811C8F6903 /* libPods-OneSignalNotificationServiceExtension.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 262334C1479BD3E0D6EB41C1 /* libPods-OneSignalNotificationServiceExtension.a */; };
 		BAE925E829D5B10900BD03B1 /* tni_notif.wav in Resources */ = {isa = PBXBuildFile; fileRef = BAE925DD29D5A82000BD03B1 /* tni_notif.wav */; };
+		D61E7C14B82365C54A71BAB0 /* libPods-tnibro-tnibroTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = A5E6FA4C9FBF3F78286F5BF1 /* libPods-tnibro-tnibroTests.a */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -72,209 +72,13 @@
 		00E356EE1AD99517003FC87E /* tnibroTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = tnibroTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		00E356F11AD99517003FC87E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		00E356F21AD99517003FC87E /* tnibroTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = tnibroTests.m; sourceTree = "<group>"; };
-		0668531BBE5F16A1CA5CB20B /* Pods-tnibro-tnibroTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tnibro-tnibroTests.debug.xcconfig"; path = "Target Support Files/Pods-tnibro-tnibroTests/Pods-tnibro-tnibroTests.debug.xcconfig"; sourceTree = "<group>"; };
-		10F9D21E195A0E568D735AEE /* libPods-tnibro.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-tnibro.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		0AB03A70D664046E28ED14A7 /* Pods-tnibro.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tnibro.release.xcconfig"; path = "Target Support Files/Pods-tnibro/Pods-tnibro.release.xcconfig"; sourceTree = "<group>"; };
 		13B07F961A680F5B00A75B9A /* tnibro.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = tnibro.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		13B07FAF1A68108700A75B9A /* AppDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AppDelegate.h; path = tnibro/AppDelegate.h; sourceTree = "<group>"; };
 		13B07FB01A68108700A75B9A /* AppDelegate.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = AppDelegate.mm; path = tnibro/AppDelegate.mm; sourceTree = "<group>"; };
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = tnibro/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = tnibro/Info.plist; sourceTree = "<group>"; };
 		13B07FB71A68108700A75B9A /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = tnibro/main.m; sourceTree = "<group>"; };
-		1F82A42D2D704DFD0082FE87 /* Group43.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Group43.png; sourceTree = "<group>"; };
-		1F82A42E2D704DFD0082FE87 /* splashBackground.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = splashBackground.jpg; sourceTree = "<group>"; };
-		1F82A4302D704DFD0082FE87 /* appstore.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = appstore.png; sourceTree = "<group>"; };
-		1F82A4312D704DFD0082FE87 /* logoapp.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = logoapp.png; sourceTree = "<group>"; };
-		1F82A4332D704DFD0082FE87 /* BuysubsBigRect3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = BuysubsBigRect3x.png; sourceTree = "<group>"; };
-		1F82A4352D704DFD0082FE87 /* BuysubscriptionRectanle3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = BuysubscriptionRectanle3x.png; sourceTree = "<group>"; };
-		1F82A4372D704DFD0082FE87 /* BuysubscriptionSquare3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = BuysubscriptionSquare3x.png; sourceTree = "<group>"; };
-		1F82A4392D704DFD0082FE87 /* BlueBackground.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = BlueBackground.png; sourceTree = "<group>"; };
-		1F82A43A2D704DFD0082FE87 /* BlurRectangle.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = BlurRectangle.png; sourceTree = "<group>"; };
-		1F82A43C2D704DFD0082FE87 /* detailArrow.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = detailArrow.png; sourceTree = "<group>"; };
-		1F82A43D2D704DFD0082FE87 /* detailArrow@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "detailArrow@2x.png"; sourceTree = "<group>"; };
-		1F82A43E2D704DFD0082FE87 /* detailArrow@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "detailArrow@3x.png"; sourceTree = "<group>"; };
-		1F82A4402D704DFD0082FE87 /* errorToast.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = errorToast.png; sourceTree = "<group>"; };
-		1F82A4412D704DFD0082FE87 /* errorToast@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "errorToast@2x.png"; sourceTree = "<group>"; };
-		1F82A4422D704DFD0082FE87 /* errorToast@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "errorToast@3x.png"; sourceTree = "<group>"; };
-		1F82A4442D704DFD0082FE87 /* EmptywatchList.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = EmptywatchList.png; sourceTree = "<group>"; };
-		1F82A4452D704DFD0082FE87 /* HoldIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = HoldIcon.png; sourceTree = "<group>"; };
-		1F82A4472D704DFD0082FE87 /* AlertIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = AlertIcon.png; sourceTree = "<group>"; };
-		1F82A4482D704DFD0082FE87 /* Education_icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Education_icon.png; sourceTree = "<group>"; };
-		1F82A4492D704DFD0082FE87 /* expandArrow.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = expandArrow.png; sourceTree = "<group>"; };
-		1F82A44A2D704DFD0082FE87 /* GainerGraph.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = GainerGraph.png; sourceTree = "<group>"; };
-		1F82A44B2D704DFD0082FE87 /* GreenFlag.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = GreenFlag.png; sourceTree = "<group>"; };
-		1F82A44C2D704DFD0082FE87 /* LatestNewsIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = LatestNewsIcon.png; sourceTree = "<group>"; };
-		1F82A44D2D704DFD0082FE87 /* LooserGraph.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = LooserGraph.png; sourceTree = "<group>"; };
-		1F82A44E2D704DFD0082FE87 /* marketbanner.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = marketbanner.png; sourceTree = "<group>"; };
-		1F82A44F2D704DFD0082FE87 /* NewListing.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = NewListing.png; sourceTree = "<group>"; };
-		1F82A4502D704DFD0082FE87 /* NewsIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = NewsIcon.png; sourceTree = "<group>"; };
-		1F82A4512D704DFD0082FE87 /* NewsShadow.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = NewsShadow.png; sourceTree = "<group>"; };
-		1F82A4522D704DFD0082FE87 /* NiftyIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = NiftyIcon.png; sourceTree = "<group>"; };
-		1F82A4532D704DFD0082FE87 /* premiumIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = premiumIcon.png; sourceTree = "<group>"; };
-		1F82A4542D704DFD0082FE87 /* PriceActionIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = PriceActionIcon.png; sourceTree = "<group>"; };
-		1F82A4552D704DFD0082FE87 /* RedFlag.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = RedFlag.png; sourceTree = "<group>"; };
-		1F82A4562D704DFD0082FE87 /* ScreenerIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = ScreenerIcon.png; sourceTree = "<group>"; };
-		1F82A4572D704DFD0082FE87 /* SectorIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = SectorIcon.png; sourceTree = "<group>"; };
-		1F82A4582D704DFD0082FE87 /* topgainerLoserIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = topgainerLoserIcon.png; sourceTree = "<group>"; };
-		1F82A4592D704DFD0082FE87 /* toptrendingicon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = toptrendingicon.png; sourceTree = "<group>"; };
-		1F82A45A2D704DFD0082FE87 /* WatchlistIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = WatchlistIcon.png; sourceTree = "<group>"; };
-		1F82A45C2D704DFD0082FE87 /* Call_Icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Call_Icon.png; sourceTree = "<group>"; };
-		1F82A45D2D704DFD0082FE87 /* LogInLogo.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = LogInLogo.png; sourceTree = "<group>"; };
-		1F82A45F2D704DFD0082FE87 /* deactivateicon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = deactivateicon.png; sourceTree = "<group>"; };
-		1F82A4602D704DFD0082FE87 /* onboarding.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = onboarding.png; sourceTree = "<group>"; };
-		1F82A4612D704DFD0082FE87 /* onboarding2.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = onboarding2.png; sourceTree = "<group>"; };
-		1F82A4622D704DFD0082FE87 /* onboarding3.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = onboarding3.png; sourceTree = "<group>"; };
-		1F82A4632D704DFD0082FE87 /* onboarding4.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = onboarding4.png; sourceTree = "<group>"; };
-		1F82A4642D704DFD0082FE87 /* raiseticketIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = raiseticketIcon.png; sourceTree = "<group>"; };
-		1F82A4662D704DFD0082FE87 /* Refundcancel.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Refundcancel.png; sourceTree = "<group>"; };
-		1F82A4672D704DFD0082FE87 /* RefundExpire.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = RefundExpire.png; sourceTree = "<group>"; };
-		1F82A4682D704DFD0082FE87 /* RefundLogo.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = RefundLogo.png; sourceTree = "<group>"; };
-		1F82A4692D704DFD0082FE87 /* RefundSuccess.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = RefundSuccess.png; sourceTree = "<group>"; };
-		1F82A46B2D704DFD0082FE87 /* notification_icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = notification_icon.png; sourceTree = "<group>"; };
-		1F82A46C2D704DFD0082FE87 /* search.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = search.png; sourceTree = "<group>"; };
-		1F82A46E2D704DFD0082FE87 /* facebook.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = facebook.png; sourceTree = "<group>"; };
-		1F82A46F2D704DFD0082FE87 /* instagram.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = instagram.png; sourceTree = "<group>"; };
-		1F82A4702D704DFD0082FE87 /* linkedin.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = linkedin.png; sourceTree = "<group>"; };
-		1F82A4712D704DFD0082FE87 /* telegram.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = telegram.png; sourceTree = "<group>"; };
-		1F82A4722D704DFD0082FE87 /* whatsapp.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = whatsapp.png; sourceTree = "<group>"; };
-		1F82A4732D704DFD0082FE87 /* youtube.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = youtube.png; sourceTree = "<group>"; };
-		1F82A4752D704DFD0082FE87 /* ActiveCheck.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = ActiveCheck.png; sourceTree = "<group>"; };
-		1F82A4762D704DFD0082FE87 /* AeroplaneImage.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = AeroplaneImage.png; sourceTree = "<group>"; };
-		1F82A4772D704DFD0082FE87 /* copuonIocn.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = copuonIocn.png; sourceTree = "<group>"; };
-		1F82A4782D704DFD0082FE87 /* HistoryIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = HistoryIcon.png; sourceTree = "<group>"; };
-		1F82A4792D704DFD0082FE87 /* InActiveCheck.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = InActiveCheck.png; sourceTree = "<group>"; };
-		1F82A47A2D704DFD0082FE87 /* jetImage.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = jetImage.png; sourceTree = "<group>"; };
-		1F82A47B2D704DFD0082FE87 /* LOGOSTOCKYAARI.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = LOGOSTOCKYAARI.png; sourceTree = "<group>"; };
-		1F82A47C2D704DFD0082FE87 /* NonTick.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = NonTick.png; sourceTree = "<group>"; };
-		1F82A47D2D704DFD0082FE87 /* paymentfail.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = paymentfail.png; sourceTree = "<group>"; };
-		1F82A47E2D704DFD0082FE87 /* paymentSuccess.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = paymentSuccess.png; sourceTree = "<group>"; };
-		1F82A47F2D704DFD0082FE87 /* StarIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = StarIcon.png; sourceTree = "<group>"; };
-		1F82A4802D704DFD0082FE87 /* Subscription_Alert.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Subscription_Alert.png; sourceTree = "<group>"; };
-		1F82A4812D704DFD0082FE87 /* SubscriptionBackground.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = SubscriptionBackground.png; sourceTree = "<group>"; };
-		1F82A4822D704DFD0082FE87 /* TickActive.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = TickActive.png; sourceTree = "<group>"; };
-		1F82A4832D704DFD0082FE87 /* tickiconSubs.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = tickiconSubs.png; sourceTree = "<group>"; };
-		1F82A4852D704DFD0082FE87 /* sucessToast.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = sucessToast.png; sourceTree = "<group>"; };
-		1F82A4862D704DFD0082FE87 /* sucessToast@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "sucessToast@2x.png"; sourceTree = "<group>"; };
-		1F82A4872D704DFD0082FE87 /* sucessToast@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "sucessToast@3x.png"; sourceTree = "<group>"; };
-		1F82A4892D704DFD0082FE87 /* AboutUs.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = AboutUs.png; sourceTree = "<group>"; };
-		1F82A48A2D704DFD0082FE87 /* AboutUsIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = AboutUsIcon.png; sourceTree = "<group>"; };
-		1F82A48B2D704DFD0082FE87 /* activeHome.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = activeHome.png; sourceTree = "<group>"; };
-		1F82A48C2D704DFD0082FE87 /* activeRefer.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = activeRefer.png; sourceTree = "<group>"; };
-		1F82A48D2D704DFD0082FE87 /* activeStocks.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = activeStocks.png; sourceTree = "<group>"; };
-		1F82A48E2D704DFD0082FE87 /* activeSubscription.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = activeSubscription.png; sourceTree = "<group>"; };
-		1F82A48F2D704DFD0082FE87 /* activeWhatsapp.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = activeWhatsapp.png; sourceTree = "<group>"; };
-		1F82A4902D704DFD0082FE87 /* AlertIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = AlertIcon.png; sourceTree = "<group>"; };
-		1F82A4912D704DFD0082FE87 /* AllOrdersIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = AllOrdersIcon.png; sourceTree = "<group>"; };
-		1F82A4922D704DFD0082FE87 /* clock.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = clock.png; sourceTree = "<group>"; };
-		1F82A4932D704DFD0082FE87 /* empty-wallet.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "empty-wallet.png"; sourceTree = "<group>"; };
-		1F82A4942D704DFD0082FE87 /* FilterIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = FilterIcon.png; sourceTree = "<group>"; };
-		1F82A4952D704DFD0082FE87 /* goodafternoon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = goodafternoon.png; sourceTree = "<group>"; };
-		1F82A4962D704DFD0082FE87 /* goodevening.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = goodevening.png; sourceTree = "<group>"; };
-		1F82A4972D704DFD0082FE87 /* goodmorning.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = goodmorning.png; sourceTree = "<group>"; };
-		1F82A4982D704DFD0082FE87 /* goodnight.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = goodnight.png; sourceTree = "<group>"; };
-		1F82A4992D704DFD0082FE87 /* HelpIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = HelpIcon.png; sourceTree = "<group>"; };
-		1F82A49A2D704DFD0082FE87 /* home.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = home.png; sourceTree = "<group>"; };
-		1F82A49B2D704DFD0082FE87 /* HomeSearch.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = HomeSearch.png; sourceTree = "<group>"; };
-		1F82A49C2D704DFD0082FE87 /* inactiveHome.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = inactiveHome.png; sourceTree = "<group>"; };
-		1F82A49D2D704DFD0082FE87 /* inactiveRefer.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = inactiveRefer.png; sourceTree = "<group>"; };
-		1F82A49E2D704DFD0082FE87 /* inactiveStocks.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = inactiveStocks.png; sourceTree = "<group>"; };
-		1F82A49F2D704DFD0082FE87 /* inactiveSubscription.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = inactiveSubscription.png; sourceTree = "<group>"; };
-		1F82A4A02D704DFD0082FE87 /* inactiveWhatsapp.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = inactiveWhatsapp.png; sourceTree = "<group>"; };
-		1F82A4A12D704DFD0082FE87 /* LogOut.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = LogOut.png; sourceTree = "<group>"; };
-		1F82A4A22D704DFD0082FE87 /* MyProfileIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = MyProfileIcon.png; sourceTree = "<group>"; };
-		1F82A4A32D704DFD0082FE87 /* profileLogo.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = profileLogo.png; sourceTree = "<group>"; };
-		1F82A4A42D704DFD0082FE87 /* Property.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Property.png; sourceTree = "<group>"; };
-		1F82A4A52D704DFD0082FE87 /* refund.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = refund.png; sourceTree = "<group>"; };
-		1F82A4A62D704DFD0082FE87 /* SettingIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = SettingIcon.png; sourceTree = "<group>"; };
-		1F82A4A72D704DFD0082FE87 /* Suppport.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Suppport.png; sourceTree = "<group>"; };
-		1F82A4A82D704DFD0082FE87 /* trade.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = trade.png; sourceTree = "<group>"; };
-		1F82A4A92D704DFD0082FE87 /* YoutubeIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = YoutubeIcon.png; sourceTree = "<group>"; };
-		1F82A4AB2D704DFD0082FE87 /* toggleoff.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = toggleoff.png; sourceTree = "<group>"; };
-		1F82A4AC2D704DFD0082FE87 /* toggleon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = toggleon.png; sourceTree = "<group>"; };
-		1F82A4AE2D704DFD0082FE87 /* CalenderTrade.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = CalenderTrade.png; sourceTree = "<group>"; };
-		1F82A4B02D704DFD0082FE87 /* closed.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = closed.png; sourceTree = "<group>"; };
-		1F82A4B22D704DFD0082FE87 /* DownloadIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = DownloadIcon.png; sourceTree = "<group>"; };
-		1F82A4B42D704DFD0082FE87 /* GreenDownicon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = GreenDownicon.png; sourceTree = "<group>"; };
-		1F82A4B62D704DFD0082FE87 /* pdfIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = pdfIcon.png; sourceTree = "<group>"; };
-		1F82A4B82D704DFD0082FE87 /* WhiteUpicon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = WhiteUpicon.png; sourceTree = "<group>"; };
-		1F82A4BA2D704DFD0082FE87 /* comingsoon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = comingsoon.png; sourceTree = "<group>"; };
-		1F82A4BB2D704DFD0082FE87 /* dateicon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = dateicon.png; sourceTree = "<group>"; };
-		1F82A4BC2D704DFD0082FE87 /* LossIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = LossIcon.png; sourceTree = "<group>"; };
-		1F82A4BD2D704DFD0082FE87 /* ProfitIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = ProfitIcon.png; sourceTree = "<group>"; };
-		1F82A4BE2D704DFD0082FE87 /* RupeesIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = RupeesIcon.png; sourceTree = "<group>"; };
-		1F82A4BF2D704DFD0082FE87 /* sortingicon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = sortingicon.png; sourceTree = "<group>"; };
-		1F82A4C02D704DFD0082FE87 /* timeicon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = timeicon.png; sourceTree = "<group>"; };
-		1F82A4C12D704DFD0082FE87 /* TradeAlertIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = TradeAlertIcon.png; sourceTree = "<group>"; };
-		1F82A4C22D704DFD0082FE87 /* tradeicon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = tradeicon.png; sourceTree = "<group>"; };
-		1F82A4C32D704DFD0082FE87 /* tradeiconRed.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = tradeiconRed.png; sourceTree = "<group>"; };
-		1F82A4C52D704DFD0082FE87 /* add_icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = add_icon.png; sourceTree = "<group>"; };
-		1F82A4C62D704DFD0082FE87 /* Addalert.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Addalert.png; sourceTree = "<group>"; };
-		1F82A4C72D704DFD0082FE87 /* alert.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = alert.png; sourceTree = "<group>"; };
-		1F82A4C82D704DFD0082FE87 /* AllLogo.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = AllLogo.png; sourceTree = "<group>"; };
-		1F82A4C92D704DFD0082FE87 /* arrow.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = arrow.png; sourceTree = "<group>"; };
-		1F82A4CA2D704DFD0082FE87 /* ArrowDown.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = ArrowDown.png; sourceTree = "<group>"; };
-		1F82A4CB2D704DFD0082FE87 /* arrowforward.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = arrowforward.png; sourceTree = "<group>"; };
-		1F82A4CC2D704DFD0082FE87 /* ArrowUP.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = ArrowUP.png; sourceTree = "<group>"; };
-		1F82A4CD2D704DFD0082FE87 /* backarrow.jpeg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = backarrow.jpeg; sourceTree = "<group>"; };
-		1F82A4CE2D704DFD0082FE87 /* backicon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = backicon.png; sourceTree = "<group>"; };
-		1F82A4CF2D704DFD0082FE87 /* bell-ring.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "bell-ring.png"; sourceTree = "<group>"; };
-		1F82A4D02D704DFD0082FE87 /* bell.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = bell.png; sourceTree = "<group>"; };
-		1F82A4D12D704DFD0082FE87 /* BlurBackground.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = BlurBackground.png; sourceTree = "<group>"; };
-		1F82A4D22D704DFD0082FE87 /* BuyLogo.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = BuyLogo.png; sourceTree = "<group>"; };
-		1F82A4D32D704DFD0082FE87 /* calendar.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = calendar.png; sourceTree = "<group>"; };
-		1F82A4D42D704DFD0082FE87 /* chart.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = chart.png; sourceTree = "<group>"; };
-		1F82A4D52D704DFD0082FE87 /* copyIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = copyIcon.png; sourceTree = "<group>"; };
-		1F82A4D62D704DFD0082FE87 /* decrement.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = decrement.png; sourceTree = "<group>"; };
-		1F82A4D72D704DFD0082FE87 /* down-arrow.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "down-arrow.png"; sourceTree = "<group>"; };
-		1F82A4D82D704DFD0082FE87 /* DownArrowIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = DownArrowIcon.png; sourceTree = "<group>"; };
-		1F82A4D92D704DFD0082FE87 /* edit-notification.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "edit-notification.png"; sourceTree = "<group>"; };
-		1F82A4DA2D704DFD0082FE87 /* edit.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = edit.png; sourceTree = "<group>"; };
-		1F82A4DB2D704DFD0082FE87 /* EditA.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = EditA.png; sourceTree = "<group>"; };
-		1F82A4DC2D704DFD0082FE87 /* EllipseBlack.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = EllipseBlack.png; sourceTree = "<group>"; };
-		1F82A4DD2D704DFD0082FE87 /* EllipseGreen.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = EllipseGreen.png; sourceTree = "<group>"; };
-		1F82A4DE2D704DFD0082FE87 /* EllipseRed.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = EllipseRed.png; sourceTree = "<group>"; };
-		1F82A4DF2D704DFD0082FE87 /* empty-checkbox.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "empty-checkbox.png"; sourceTree = "<group>"; };
-		1F82A4E02D704DFD0082FE87 /* errorsign.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = errorsign.png; sourceTree = "<group>"; };
-		1F82A4E12D704DFD0082FE87 /* eye.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = eye.png; sourceTree = "<group>"; };
-		1F82A4E22D704DFD0082FE87 /* facebook.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = facebook.png; sourceTree = "<group>"; };
-		1F82A4E32D704DFD0082FE87 /* forgotimage.jpeg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = forgotimage.jpeg; sourceTree = "<group>"; };
-		1F82A4E42D704DFD0082FE87 /* GoNext.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = GoNext.png; sourceTree = "<group>"; };
-		1F82A4E52D704DFD0082FE87 /* increment.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = increment.png; sourceTree = "<group>"; };
-		1F82A4E62D704DFD0082FE87 /* instagram.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = instagram.png; sourceTree = "<group>"; };
-		1F82A4E72D704DFD0082FE87 /* kill-notification.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "kill-notification.png"; sourceTree = "<group>"; };
-		1F82A4E82D704DFD0082FE87 /* left-chevron.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "left-chevron.png"; sourceTree = "<group>"; };
-		1F82A4E92D704DFD0082FE87 /* linkedin.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = linkedin.png; sourceTree = "<group>"; };
-		1F82A4EA2D704DFD0082FE87 /* logotnibro-new.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "logotnibro-new.png"; sourceTree = "<group>"; };
-		1F82A4EB2D704DFD0082FE87 /* logotnibro.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = logotnibro.png; sourceTree = "<group>"; };
-		1F82A4EC2D704DFD0082FE87 /* logout.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = logout.png; sourceTree = "<group>"; };
-		1F82A4ED2D704DFD0082FE87 /* menu.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = menu.png; sourceTree = "<group>"; };
-		1F82A4EE2D704DFD0082FE87 /* nonetwork.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = nonetwork.png; sourceTree = "<group>"; };
-		1F82A4EF2D704DFD0082FE87 /* otppassword.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = otppassword.png; sourceTree = "<group>"; };
-		1F82A4F02D704DFD0082FE87 /* PlusSymbol.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = PlusSymbol.png; sourceTree = "<group>"; };
-		1F82A4F12D704DFD0082FE87 /* question.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = question.png; sourceTree = "<group>"; };
-		1F82A4F22D704DFD0082FE87 /* recentper.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = recentper.png; sourceTree = "<group>"; };
-		1F82A4F32D704DFD0082FE87 /* Referaimage.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Referaimage.png; sourceTree = "<group>"; };
-		1F82A4F42D704DFD0082FE87 /* ReferalImage.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = ReferalImage.png; sourceTree = "<group>"; };
-		1F82A4F52D704DFD0082FE87 /* refercountimg.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = refercountimg.png; sourceTree = "<group>"; };
-		1F82A4F62D704DFD0082FE87 /* rejected.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = rejected.png; sourceTree = "<group>"; };
-		1F82A4F72D704DFD0082FE87 /* right-chevron.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "right-chevron.png"; sourceTree = "<group>"; };
-		1F82A4F82D704DFD0082FE87 /* saveicon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = saveicon.png; sourceTree = "<group>"; };
-		1F82A4F92D704DFD0082FE87 /* search.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = search.png; sourceTree = "<group>"; };
-		1F82A4FA2D704DFD0082FE87 /* SellLogo.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = SellLogo.png; sourceTree = "<group>"; };
-		1F82A4FB2D704DFD0082FE87 /* SortingDown.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = SortingDown.png; sourceTree = "<group>"; };
-		1F82A4FC2D704DFD0082FE87 /* SortingUp.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = SortingUp.png; sourceTree = "<group>"; };
-		1F82A4FD2D704DFD0082FE87 /* splash_back.jpeg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = splash_back.jpeg; sourceTree = "<group>"; };
-		1F82A4FE2D704DFD0082FE87 /* splash-about.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "splash-about.png"; sourceTree = "<group>"; };
-		1F82A4FF2D704DFD0082FE87 /* telegram.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = telegram.png; sourceTree = "<group>"; };
-		1F82A5002D704DFD0082FE87 /* tick_icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = tick_icon.png; sourceTree = "<group>"; };
-		1F82A5012D704DFD0082FE87 /* tick.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = tick.png; sourceTree = "<group>"; };
-		1F82A5022D704DFD0082FE87 /* tni_back.jpeg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = tni_back.jpeg; sourceTree = "<group>"; };
-		1F82A5032D704DFD0082FE87 /* tnibro-back-light.jpeg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "tnibro-back-light.jpeg"; sourceTree = "<group>"; };
-		1F82A5042D704DFD0082FE87 /* twitter.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = twitter.png; sourceTree = "<group>"; };
-		1F82A5052D704DFD0082FE87 /* unsaveicon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = unsaveicon.png; sourceTree = "<group>"; };
-		1F82A5062D704DFD0082FE87 /* upARrrow.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = upARrrow.png; sourceTree = "<group>"; };
-		1F82A5072D704DFD0082FE87 /* user.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = user.png; sourceTree = "<group>"; };
-		1F82A5082D704DFD0082FE87 /* watcListBackground.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = watcListBackground.png; sourceTree = "<group>"; };
-		1F82A5092D704DFD0082FE87 /* whatsapp.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = whatsapp.png; sourceTree = "<group>"; };
 		1F8B5BD02BFF695300025642 /* Roboto-Thin.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Roboto-Thin.ttf"; path = "../assets/fonts/Roboto-Thin.ttf"; sourceTree = "<group>"; };
 		1F8B5BD12BFF695300025642 /* Roboto-BlackItalic.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Roboto-BlackItalic.ttf"; path = "../assets/fonts/Roboto-BlackItalic.ttf"; sourceTree = "<group>"; };
 		1F8B5BD22BFF695300025642 /* Roboto-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Roboto-Regular.ttf"; path = "../assets/fonts/Roboto-Regular.ttf"; sourceTree = "<group>"; };
@@ -294,19 +98,20 @@
 		1FFA92182A6140660048EC9E /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
 		1FFA921A2A6140660048EC9E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		1FFA92222A61505A0048EC9E /* OneSignalNotificationServiceExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = OneSignalNotificationServiceExtension.entitlements; sourceTree = "<group>"; };
-		30BA0AE1685F12994B0853A1 /* Pods-tnibro-tnibroTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tnibro-tnibroTests.release.xcconfig"; path = "Target Support Files/Pods-tnibro-tnibroTests/Pods-tnibro-tnibroTests.release.xcconfig"; sourceTree = "<group>"; };
-		33CA7346E102AABF6CA845F8 /* Pods-OneSignalNotificationServiceExtension.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-OneSignalNotificationServiceExtension.debug.xcconfig"; path = "Target Support Files/Pods-OneSignalNotificationServiceExtension/Pods-OneSignalNotificationServiceExtension.debug.xcconfig"; sourceTree = "<group>"; };
+		24EFC76B23542E0C9969F06E /* Pods-tnibro.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tnibro.debug.xcconfig"; path = "Target Support Files/Pods-tnibro/Pods-tnibro.debug.xcconfig"; sourceTree = "<group>"; };
+		262334C1479BD3E0D6EB41C1 /* libPods-OneSignalNotificationServiceExtension.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-OneSignalNotificationServiceExtension.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		4B206E7467D14034875B0E57 /* Montreal-Light.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Montreal-Light.ttf"; path = "../assets/fonts/Montreal-Light.ttf"; sourceTree = "<group>"; };
+		4EA5980642E15AB79C956260 /* Pods-OneSignalNotificationServiceExtension.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-OneSignalNotificationServiceExtension.release.xcconfig"; path = "Target Support Files/Pods-OneSignalNotificationServiceExtension/Pods-OneSignalNotificationServiceExtension.release.xcconfig"; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = tnibro/LaunchScreen.storyboard; sourceTree = "<group>"; };
-		91846D2AFAEB6E22242035F9 /* Pods-tnibro.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tnibro.debug.xcconfig"; path = "Target Support Files/Pods-tnibro/Pods-tnibro.debug.xcconfig"; sourceTree = "<group>"; };
-		9D067393834B02D2AA4D991D /* Pods-OneSignalNotificationServiceExtension.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-OneSignalNotificationServiceExtension.release.xcconfig"; path = "Target Support Files/Pods-OneSignalNotificationServiceExtension/Pods-OneSignalNotificationServiceExtension.release.xcconfig"; sourceTree = "<group>"; };
-		B176DF2833ACA392917E43BB /* Pods-tnibro.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tnibro.release.xcconfig"; path = "Target Support Files/Pods-tnibro/Pods-tnibro.release.xcconfig"; sourceTree = "<group>"; };
+		9548051308775557EC869570 /* libPods-tnibro.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-tnibro.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		A5E6FA4C9FBF3F78286F5BF1 /* libPods-tnibro-tnibroTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-tnibro-tnibroTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		BA58566829DB69320024826E /* tnibro.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = tnibro.entitlements; path = tnibro/tnibro.entitlements; sourceTree = "<group>"; };
 		BAE925DD29D5A82000BD03B1 /* tni_notif.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = tni_notif.wav; sourceTree = "<group>"; };
+		BEBA0B58A50BB80F347ABCE6 /* Pods-tnibro-tnibroTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tnibro-tnibroTests.debug.xcconfig"; path = "Target Support Files/Pods-tnibro-tnibroTests/Pods-tnibro-tnibroTests.debug.xcconfig"; sourceTree = "<group>"; };
 		C0E24A7D1E7240588F923C1F /* Montreal-Medium.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Montreal-Medium.ttf"; path = "../assets/fonts/Montreal-Medium.ttf"; sourceTree = "<group>"; };
-		C1574EA6DCC9DD0C63BFBDB5 /* libPods-tnibro-tnibroTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-tnibro-tnibroTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		D1F4A06FF902E783D41F0FC0 /* Pods-tnibro-tnibroTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-tnibro-tnibroTests.release.xcconfig"; path = "Target Support Files/Pods-tnibro-tnibroTests/Pods-tnibro-tnibroTests.release.xcconfig"; sourceTree = "<group>"; };
+		E29C05CCE4D3E84EAD0422F1 /* Pods-OneSignalNotificationServiceExtension.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-OneSignalNotificationServiceExtension.debug.xcconfig"; path = "Target Support Files/Pods-OneSignalNotificationServiceExtension/Pods-OneSignalNotificationServiceExtension.debug.xcconfig"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
-		FB6E6321A0F777586A606984 /* libPods-OneSignalNotificationServiceExtension.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-OneSignalNotificationServiceExtension.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -314,7 +119,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				0258FB9BE83ECDCB92B75789 /* libPods-tnibro-tnibroTests.a in Frameworks */,
+				D61E7C14B82365C54A71BAB0 /* libPods-tnibro-tnibroTests.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -322,7 +127,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				7ABB95E5C80ECDC7EC08B611 /* libPods-tnibro.a in Frameworks */,
+				246F81B8D46E6D180D84C343 /* libPods-tnibro.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -330,7 +135,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				0FB7F735BE3015C5269FC2E0 /* libPods-OneSignalNotificationServiceExtension.a in Frameworks */,
+				8BF45B75E7FF67811C8F6903 /* libPods-OneSignalNotificationServiceExtension.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -369,417 +174,6 @@
 			name = tnibro;
 			sourceTree = "<group>";
 		};
-		1F82A42F2D704DFD0082FE87 /* acid */ = {
-			isa = PBXGroup;
-			children = (
-				1F82A42D2D704DFD0082FE87 /* Group43.png */,
-				1F82A42E2D704DFD0082FE87 /* splashBackground.jpg */,
-			);
-			path = acid;
-			sourceTree = "<group>";
-		};
-		1F82A4322D704DFD0082FE87 /* APPLOGO */ = {
-			isa = PBXGroup;
-			children = (
-				1F82A4302D704DFD0082FE87 /* appstore.png */,
-				1F82A4312D704DFD0082FE87 /* logoapp.png */,
-			);
-			path = APPLOGO;
-			sourceTree = "<group>";
-		};
-		1F82A4342D704DFD0082FE87 /* BuysubsBigRect */ = {
-			isa = PBXGroup;
-			children = (
-				1F82A4332D704DFD0082FE87 /* BuysubsBigRect3x.png */,
-			);
-			path = BuysubsBigRect;
-			sourceTree = "<group>";
-		};
-		1F82A4362D704DFD0082FE87 /* BuysubscriptionRectanle */ = {
-			isa = PBXGroup;
-			children = (
-				1F82A4352D704DFD0082FE87 /* BuysubscriptionRectanle3x.png */,
-			);
-			path = BuysubscriptionRectanle;
-			sourceTree = "<group>";
-		};
-		1F82A4382D704DFD0082FE87 /* BuysubscriptionSquare */ = {
-			isa = PBXGroup;
-			children = (
-				1F82A4372D704DFD0082FE87 /* BuysubscriptionSquare3x.png */,
-			);
-			path = BuysubscriptionSquare;
-			sourceTree = "<group>";
-		};
-		1F82A43B2D704DFD0082FE87 /* BuySubscriptionImage */ = {
-			isa = PBXGroup;
-			children = (
-				1F82A4342D704DFD0082FE87 /* BuysubsBigRect */,
-				1F82A4362D704DFD0082FE87 /* BuysubscriptionRectanle */,
-				1F82A4382D704DFD0082FE87 /* BuysubscriptionSquare */,
-				1F82A4392D704DFD0082FE87 /* BlueBackground.png */,
-				1F82A43A2D704DFD0082FE87 /* BlurRectangle.png */,
-			);
-			path = BuySubscriptionImage;
-			sourceTree = "<group>";
-		};
-		1F82A43F2D704DFD0082FE87 /* detailArrow */ = {
-			isa = PBXGroup;
-			children = (
-				1F82A43C2D704DFD0082FE87 /* detailArrow.png */,
-				1F82A43D2D704DFD0082FE87 /* detailArrow@2x.png */,
-				1F82A43E2D704DFD0082FE87 /* detailArrow@3x.png */,
-			);
-			path = detailArrow;
-			sourceTree = "<group>";
-		};
-		1F82A4432D704DFD0082FE87 /* errorToast */ = {
-			isa = PBXGroup;
-			children = (
-				1F82A4402D704DFD0082FE87 /* errorToast.png */,
-				1F82A4412D704DFD0082FE87 /* errorToast@2x.png */,
-				1F82A4422D704DFD0082FE87 /* errorToast@3x.png */,
-			);
-			path = errorToast;
-			sourceTree = "<group>";
-		};
-		1F82A4462D704DFD0082FE87 /* HoldImage */ = {
-			isa = PBXGroup;
-			children = (
-				1F82A4442D704DFD0082FE87 /* EmptywatchList.png */,
-				1F82A4452D704DFD0082FE87 /* HoldIcon.png */,
-			);
-			path = HoldImage;
-			sourceTree = "<group>";
-		};
-		1F82A45B2D704DFD0082FE87 /* HomeScreenIcon */ = {
-			isa = PBXGroup;
-			children = (
-				1F82A4472D704DFD0082FE87 /* AlertIcon.png */,
-				1F82A4482D704DFD0082FE87 /* Education_icon.png */,
-				1F82A4492D704DFD0082FE87 /* expandArrow.png */,
-				1F82A44A2D704DFD0082FE87 /* GainerGraph.png */,
-				1F82A44B2D704DFD0082FE87 /* GreenFlag.png */,
-				1F82A44C2D704DFD0082FE87 /* LatestNewsIcon.png */,
-				1F82A44D2D704DFD0082FE87 /* LooserGraph.png */,
-				1F82A44E2D704DFD0082FE87 /* marketbanner.png */,
-				1F82A44F2D704DFD0082FE87 /* NewListing.png */,
-				1F82A4502D704DFD0082FE87 /* NewsIcon.png */,
-				1F82A4512D704DFD0082FE87 /* NewsShadow.png */,
-				1F82A4522D704DFD0082FE87 /* NiftyIcon.png */,
-				1F82A4532D704DFD0082FE87 /* premiumIcon.png */,
-				1F82A4542D704DFD0082FE87 /* PriceActionIcon.png */,
-				1F82A4552D704DFD0082FE87 /* RedFlag.png */,
-				1F82A4562D704DFD0082FE87 /* ScreenerIcon.png */,
-				1F82A4572D704DFD0082FE87 /* SectorIcon.png */,
-				1F82A4582D704DFD0082FE87 /* topgainerLoserIcon.png */,
-				1F82A4592D704DFD0082FE87 /* toptrendingicon.png */,
-				1F82A45A2D704DFD0082FE87 /* WatchlistIcon.png */,
-			);
-			path = HomeScreenIcon;
-			sourceTree = "<group>";
-		};
-		1F82A45E2D704DFD0082FE87 /* LoginSignIcon */ = {
-			isa = PBXGroup;
-			children = (
-				1F82A45C2D704DFD0082FE87 /* Call_Icon.png */,
-				1F82A45D2D704DFD0082FE87 /* LogInLogo.png */,
-			);
-			path = LoginSignIcon;
-			sourceTree = "<group>";
-		};
-		1F82A4652D704DFD0082FE87 /* onboarding */ = {
-			isa = PBXGroup;
-			children = (
-				1F82A45F2D704DFD0082FE87 /* deactivateicon.png */,
-				1F82A4602D704DFD0082FE87 /* onboarding.png */,
-				1F82A4612D704DFD0082FE87 /* onboarding2.png */,
-				1F82A4622D704DFD0082FE87 /* onboarding3.png */,
-				1F82A4632D704DFD0082FE87 /* onboarding4.png */,
-				1F82A4642D704DFD0082FE87 /* raiseticketIcon.png */,
-			);
-			path = onboarding;
-			sourceTree = "<group>";
-		};
-		1F82A46A2D704DFD0082FE87 /* RefundFolder */ = {
-			isa = PBXGroup;
-			children = (
-				1F82A4662D704DFD0082FE87 /* Refundcancel.png */,
-				1F82A4672D704DFD0082FE87 /* RefundExpire.png */,
-				1F82A4682D704DFD0082FE87 /* RefundLogo.png */,
-				1F82A4692D704DFD0082FE87 /* RefundSuccess.png */,
-			);
-			path = RefundFolder;
-			sourceTree = "<group>";
-		};
-		1F82A46D2D704DFD0082FE87 /* SearchIcon */ = {
-			isa = PBXGroup;
-			children = (
-				1F82A46B2D704DFD0082FE87 /* notification_icon.png */,
-				1F82A46C2D704DFD0082FE87 /* search.png */,
-			);
-			path = SearchIcon;
-			sourceTree = "<group>";
-		};
-		1F82A4742D704DFD0082FE87 /* SocialSharing */ = {
-			isa = PBXGroup;
-			children = (
-				1F82A46E2D704DFD0082FE87 /* facebook.png */,
-				1F82A46F2D704DFD0082FE87 /* instagram.png */,
-				1F82A4702D704DFD0082FE87 /* linkedin.png */,
-				1F82A4712D704DFD0082FE87 /* telegram.png */,
-				1F82A4722D704DFD0082FE87 /* whatsapp.png */,
-				1F82A4732D704DFD0082FE87 /* youtube.png */,
-			);
-			path = SocialSharing;
-			sourceTree = "<group>";
-		};
-		1F82A4842D704DFD0082FE87 /* SubscriptionImage */ = {
-			isa = PBXGroup;
-			children = (
-				1F82A4752D704DFD0082FE87 /* ActiveCheck.png */,
-				1F82A4762D704DFD0082FE87 /* AeroplaneImage.png */,
-				1F82A4772D704DFD0082FE87 /* copuonIocn.png */,
-				1F82A4782D704DFD0082FE87 /* HistoryIcon.png */,
-				1F82A4792D704DFD0082FE87 /* InActiveCheck.png */,
-				1F82A47A2D704DFD0082FE87 /* jetImage.png */,
-				1F82A47B2D704DFD0082FE87 /* LOGOSTOCKYAARI.png */,
-				1F82A47C2D704DFD0082FE87 /* NonTick.png */,
-				1F82A47D2D704DFD0082FE87 /* paymentfail.png */,
-				1F82A47E2D704DFD0082FE87 /* paymentSuccess.png */,
-				1F82A47F2D704DFD0082FE87 /* StarIcon.png */,
-				1F82A4802D704DFD0082FE87 /* Subscription_Alert.png */,
-				1F82A4812D704DFD0082FE87 /* SubscriptionBackground.png */,
-				1F82A4822D704DFD0082FE87 /* TickActive.png */,
-				1F82A4832D704DFD0082FE87 /* tickiconSubs.png */,
-			);
-			path = SubscriptionImage;
-			sourceTree = "<group>";
-		};
-		1F82A4882D704DFD0082FE87 /* sucessToast */ = {
-			isa = PBXGroup;
-			children = (
-				1F82A4852D704DFD0082FE87 /* sucessToast.png */,
-				1F82A4862D704DFD0082FE87 /* sucessToast@2x.png */,
-				1F82A4872D704DFD0082FE87 /* sucessToast@3x.png */,
-			);
-			path = sucessToast;
-			sourceTree = "<group>";
-		};
-		1F82A4AA2D704DFD0082FE87 /* Tabs */ = {
-			isa = PBXGroup;
-			children = (
-				1F82A4892D704DFD0082FE87 /* AboutUs.png */,
-				1F82A48A2D704DFD0082FE87 /* AboutUsIcon.png */,
-				1F82A48B2D704DFD0082FE87 /* activeHome.png */,
-				1F82A48C2D704DFD0082FE87 /* activeRefer.png */,
-				1F82A48D2D704DFD0082FE87 /* activeStocks.png */,
-				1F82A48E2D704DFD0082FE87 /* activeSubscription.png */,
-				1F82A48F2D704DFD0082FE87 /* activeWhatsapp.png */,
-				1F82A4902D704DFD0082FE87 /* AlertIcon.png */,
-				1F82A4912D704DFD0082FE87 /* AllOrdersIcon.png */,
-				1F82A4922D704DFD0082FE87 /* clock.png */,
-				1F82A4932D704DFD0082FE87 /* empty-wallet.png */,
-				1F82A4942D704DFD0082FE87 /* FilterIcon.png */,
-				1F82A4952D704DFD0082FE87 /* goodafternoon.png */,
-				1F82A4962D704DFD0082FE87 /* goodevening.png */,
-				1F82A4972D704DFD0082FE87 /* goodmorning.png */,
-				1F82A4982D704DFD0082FE87 /* goodnight.png */,
-				1F82A4992D704DFD0082FE87 /* HelpIcon.png */,
-				1F82A49A2D704DFD0082FE87 /* home.png */,
-				1F82A49B2D704DFD0082FE87 /* HomeSearch.png */,
-				1F82A49C2D704DFD0082FE87 /* inactiveHome.png */,
-				1F82A49D2D704DFD0082FE87 /* inactiveRefer.png */,
-				1F82A49E2D704DFD0082FE87 /* inactiveStocks.png */,
-				1F82A49F2D704DFD0082FE87 /* inactiveSubscription.png */,
-				1F82A4A02D704DFD0082FE87 /* inactiveWhatsapp.png */,
-				1F82A4A12D704DFD0082FE87 /* LogOut.png */,
-				1F82A4A22D704DFD0082FE87 /* MyProfileIcon.png */,
-				1F82A4A32D704DFD0082FE87 /* profileLogo.png */,
-				1F82A4A42D704DFD0082FE87 /* Property.png */,
-				1F82A4A52D704DFD0082FE87 /* refund.png */,
-				1F82A4A62D704DFD0082FE87 /* SettingIcon.png */,
-				1F82A4A72D704DFD0082FE87 /* Suppport.png */,
-				1F82A4A82D704DFD0082FE87 /* trade.png */,
-				1F82A4A92D704DFD0082FE87 /* YoutubeIcon.png */,
-			);
-			path = Tabs;
-			sourceTree = "<group>";
-		};
-		1F82A4AD2D704DFD0082FE87 /* Toggle */ = {
-			isa = PBXGroup;
-			children = (
-				1F82A4AB2D704DFD0082FE87 /* toggleoff.png */,
-				1F82A4AC2D704DFD0082FE87 /* toggleon.png */,
-			);
-			path = Toggle;
-			sourceTree = "<group>";
-		};
-		1F82A4AF2D704DFD0082FE87 /* CalenderTrade */ = {
-			isa = PBXGroup;
-			children = (
-				1F82A4AE2D704DFD0082FE87 /* CalenderTrade.png */,
-			);
-			path = CalenderTrade;
-			sourceTree = "<group>";
-		};
-		1F82A4B12D704DFD0082FE87 /* closedIcon */ = {
-			isa = PBXGroup;
-			children = (
-				1F82A4B02D704DFD0082FE87 /* closed.png */,
-			);
-			path = closedIcon;
-			sourceTree = "<group>";
-		};
-		1F82A4B32D704DFD0082FE87 /* DownloadIcon */ = {
-			isa = PBXGroup;
-			children = (
-				1F82A4B22D704DFD0082FE87 /* DownloadIcon.png */,
-			);
-			path = DownloadIcon;
-			sourceTree = "<group>";
-		};
-		1F82A4B52D704DFD0082FE87 /* GreenDownicon */ = {
-			isa = PBXGroup;
-			children = (
-				1F82A4B42D704DFD0082FE87 /* GreenDownicon.png */,
-			);
-			path = GreenDownicon;
-			sourceTree = "<group>";
-		};
-		1F82A4B72D704DFD0082FE87 /* pdfIcon */ = {
-			isa = PBXGroup;
-			children = (
-				1F82A4B62D704DFD0082FE87 /* pdfIcon.png */,
-			);
-			path = pdfIcon;
-			sourceTree = "<group>";
-		};
-		1F82A4B92D704DFD0082FE87 /* WhiteUpicon */ = {
-			isa = PBXGroup;
-			children = (
-				1F82A4B82D704DFD0082FE87 /* WhiteUpicon.png */,
-			);
-			path = WhiteUpicon;
-			sourceTree = "<group>";
-		};
-		1F82A4C42D704DFD0082FE87 /* TradesIcons */ = {
-			isa = PBXGroup;
-			children = (
-				1F82A4AF2D704DFD0082FE87 /* CalenderTrade */,
-				1F82A4B12D704DFD0082FE87 /* closedIcon */,
-				1F82A4B32D704DFD0082FE87 /* DownloadIcon */,
-				1F82A4B52D704DFD0082FE87 /* GreenDownicon */,
-				1F82A4B72D704DFD0082FE87 /* pdfIcon */,
-				1F82A4B92D704DFD0082FE87 /* WhiteUpicon */,
-				1F82A4BA2D704DFD0082FE87 /* comingsoon.png */,
-				1F82A4BB2D704DFD0082FE87 /* dateicon.png */,
-				1F82A4BC2D704DFD0082FE87 /* LossIcon.png */,
-				1F82A4BD2D704DFD0082FE87 /* ProfitIcon.png */,
-				1F82A4BE2D704DFD0082FE87 /* RupeesIcon.png */,
-				1F82A4BF2D704DFD0082FE87 /* sortingicon.png */,
-				1F82A4C02D704DFD0082FE87 /* timeicon.png */,
-				1F82A4C12D704DFD0082FE87 /* TradeAlertIcon.png */,
-				1F82A4C22D704DFD0082FE87 /* tradeicon.png */,
-				1F82A4C32D704DFD0082FE87 /* tradeiconRed.png */,
-			);
-			path = TradesIcons;
-			sourceTree = "<group>";
-		};
-		1F82A50A2D704DFD0082FE87 /* images */ = {
-			isa = PBXGroup;
-			children = (
-				1F82A42F2D704DFD0082FE87 /* acid */,
-				1F82A4322D704DFD0082FE87 /* APPLOGO */,
-				1F82A43B2D704DFD0082FE87 /* BuySubscriptionImage */,
-				1F82A43F2D704DFD0082FE87 /* detailArrow */,
-				1F82A4432D704DFD0082FE87 /* errorToast */,
-				1F82A4462D704DFD0082FE87 /* HoldImage */,
-				1F82A45B2D704DFD0082FE87 /* HomeScreenIcon */,
-				1F82A45E2D704DFD0082FE87 /* LoginSignIcon */,
-				1F82A4652D704DFD0082FE87 /* onboarding */,
-				1F82A46A2D704DFD0082FE87 /* RefundFolder */,
-				1F82A46D2D704DFD0082FE87 /* SearchIcon */,
-				1F82A4742D704DFD0082FE87 /* SocialSharing */,
-				1F82A4842D704DFD0082FE87 /* SubscriptionImage */,
-				1F82A4882D704DFD0082FE87 /* sucessToast */,
-				1F82A4AA2D704DFD0082FE87 /* Tabs */,
-				1F82A4AD2D704DFD0082FE87 /* Toggle */,
-				1F82A4C42D704DFD0082FE87 /* TradesIcons */,
-				1F82A4C52D704DFD0082FE87 /* add_icon.png */,
-				1F82A4C62D704DFD0082FE87 /* Addalert.png */,
-				1F82A4C72D704DFD0082FE87 /* alert.png */,
-				1F82A4C82D704DFD0082FE87 /* AllLogo.png */,
-				1F82A4C92D704DFD0082FE87 /* arrow.png */,
-				1F82A4CA2D704DFD0082FE87 /* ArrowDown.png */,
-				1F82A4CB2D704DFD0082FE87 /* arrowforward.png */,
-				1F82A4CC2D704DFD0082FE87 /* ArrowUP.png */,
-				1F82A4CD2D704DFD0082FE87 /* backarrow.jpeg */,
-				1F82A4CE2D704DFD0082FE87 /* backicon.png */,
-				1F82A4CF2D704DFD0082FE87 /* bell-ring.png */,
-				1F82A4D02D704DFD0082FE87 /* bell.png */,
-				1F82A4D12D704DFD0082FE87 /* BlurBackground.png */,
-				1F82A4D22D704DFD0082FE87 /* BuyLogo.png */,
-				1F82A4D32D704DFD0082FE87 /* calendar.png */,
-				1F82A4D42D704DFD0082FE87 /* chart.png */,
-				1F82A4D52D704DFD0082FE87 /* copyIcon.png */,
-				1F82A4D62D704DFD0082FE87 /* decrement.png */,
-				1F82A4D72D704DFD0082FE87 /* down-arrow.png */,
-				1F82A4D82D704DFD0082FE87 /* DownArrowIcon.png */,
-				1F82A4D92D704DFD0082FE87 /* edit-notification.png */,
-				1F82A4DA2D704DFD0082FE87 /* edit.png */,
-				1F82A4DB2D704DFD0082FE87 /* EditA.png */,
-				1F82A4DC2D704DFD0082FE87 /* EllipseBlack.png */,
-				1F82A4DD2D704DFD0082FE87 /* EllipseGreen.png */,
-				1F82A4DE2D704DFD0082FE87 /* EllipseRed.png */,
-				1F82A4DF2D704DFD0082FE87 /* empty-checkbox.png */,
-				1F82A4E02D704DFD0082FE87 /* errorsign.png */,
-				1F82A4E12D704DFD0082FE87 /* eye.png */,
-				1F82A4E22D704DFD0082FE87 /* facebook.png */,
-				1F82A4E32D704DFD0082FE87 /* forgotimage.jpeg */,
-				1F82A4E42D704DFD0082FE87 /* GoNext.png */,
-				1F82A4E52D704DFD0082FE87 /* increment.png */,
-				1F82A4E62D704DFD0082FE87 /* instagram.png */,
-				1F82A4E72D704DFD0082FE87 /* kill-notification.png */,
-				1F82A4E82D704DFD0082FE87 /* left-chevron.png */,
-				1F82A4E92D704DFD0082FE87 /* linkedin.png */,
-				1F82A4EA2D704DFD0082FE87 /* logotnibro-new.png */,
-				1F82A4EB2D704DFD0082FE87 /* logotnibro.png */,
-				1F82A4EC2D704DFD0082FE87 /* logout.png */,
-				1F82A4ED2D704DFD0082FE87 /* menu.png */,
-				1F82A4EE2D704DFD0082FE87 /* nonetwork.png */,
-				1F82A4EF2D704DFD0082FE87 /* otppassword.png */,
-				1F82A4F02D704DFD0082FE87 /* PlusSymbol.png */,
-				1F82A4F12D704DFD0082FE87 /* question.png */,
-				1F82A4F22D704DFD0082FE87 /* recentper.png */,
-				1F82A4F32D704DFD0082FE87 /* Referaimage.png */,
-				1F82A4F42D704DFD0082FE87 /* ReferalImage.png */,
-				1F82A4F52D704DFD0082FE87 /* refercountimg.png */,
-				1F82A4F62D704DFD0082FE87 /* rejected.png */,
-				1F82A4F72D704DFD0082FE87 /* right-chevron.png */,
-				1F82A4F82D704DFD0082FE87 /* saveicon.png */,
-				1F82A4F92D704DFD0082FE87 /* search.png */,
-				1F82A4FA2D704DFD0082FE87 /* SellLogo.png */,
-				1F82A4FB2D704DFD0082FE87 /* SortingDown.png */,
-				1F82A4FC2D704DFD0082FE87 /* SortingUp.png */,
-				1F82A4FD2D704DFD0082FE87 /* splash_back.jpeg */,
-				1F82A4FE2D704DFD0082FE87 /* splash-about.png */,
-				1F82A4FF2D704DFD0082FE87 /* telegram.png */,
-				1F82A5002D704DFD0082FE87 /* tick_icon.png */,
-				1F82A5012D704DFD0082FE87 /* tick.png */,
-				1F82A5022D704DFD0082FE87 /* tni_back.jpeg */,
-				1F82A5032D704DFD0082FE87 /* tnibro-back-light.jpeg */,
-				1F82A5042D704DFD0082FE87 /* twitter.png */,
-				1F82A5052D704DFD0082FE87 /* unsaveicon.png */,
-				1F82A5062D704DFD0082FE87 /* upARrrow.png */,
-				1F82A5072D704DFD0082FE87 /* user.png */,
-				1F82A5082D704DFD0082FE87 /* watcListBackground.png */,
-				1F82A5092D704DFD0082FE87 /* whatsapp.png */,
-			);
-			name = images;
-			path = assets/assets/src/assets/images;
-			sourceTree = "<group>";
-		};
 		1FFA92172A6140660048EC9E /* OneSignalNotificationServiceExtension */ = {
 			isa = PBXGroup;
 			children = (
@@ -794,9 +188,9 @@
 			isa = PBXGroup;
 			children = (
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
-				FB6E6321A0F777586A606984 /* libPods-OneSignalNotificationServiceExtension.a */,
-				10F9D21E195A0E568D735AEE /* libPods-tnibro.a */,
-				C1574EA6DCC9DD0C63BFBDB5 /* libPods-tnibro-tnibroTests.a */,
+				262334C1479BD3E0D6EB41C1 /* libPods-OneSignalNotificationServiceExtension.a */,
+				9548051308775557EC869570 /* libPods-tnibro.a */,
+				A5E6FA4C9FBF3F78286F5BF1 /* libPods-tnibro-tnibroTests.a */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -811,7 +205,6 @@
 		83CBB9F61A601CBA00E9B192 = {
 			isa = PBXGroup;
 			children = (
-				1F82A50A2D704DFD0082FE87 /* images */,
 				1F94D1FF2D4CF866001F7600 /* main.jsbundle */,
 				1F9F89592AEBA04F005DB0FC /* mixkitbell.wav */,
 				BAE925DD29D5A82000BD03B1 /* tni_notif.wav */,
@@ -842,12 +235,12 @@
 		BBD78D7AC51CEA395F1C20DB /* Pods */ = {
 			isa = PBXGroup;
 			children = (
-				33CA7346E102AABF6CA845F8 /* Pods-OneSignalNotificationServiceExtension.debug.xcconfig */,
-				9D067393834B02D2AA4D991D /* Pods-OneSignalNotificationServiceExtension.release.xcconfig */,
-				91846D2AFAEB6E22242035F9 /* Pods-tnibro.debug.xcconfig */,
-				B176DF2833ACA392917E43BB /* Pods-tnibro.release.xcconfig */,
-				0668531BBE5F16A1CA5CB20B /* Pods-tnibro-tnibroTests.debug.xcconfig */,
-				30BA0AE1685F12994B0853A1 /* Pods-tnibro-tnibroTests.release.xcconfig */,
+				E29C05CCE4D3E84EAD0422F1 /* Pods-OneSignalNotificationServiceExtension.debug.xcconfig */,
+				4EA5980642E15AB79C956260 /* Pods-OneSignalNotificationServiceExtension.release.xcconfig */,
+				24EFC76B23542E0C9969F06E /* Pods-tnibro.debug.xcconfig */,
+				0AB03A70D664046E28ED14A7 /* Pods-tnibro.release.xcconfig */,
+				BEBA0B58A50BB80F347ABCE6 /* Pods-tnibro-tnibroTests.debug.xcconfig */,
+				D1F4A06FF902E783D41F0FC0 /* Pods-tnibro-tnibroTests.release.xcconfig */,
 			);
 			path = Pods;
 			sourceTree = "<group>";
@@ -880,12 +273,12 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 00E357021AD99517003FC87E /* Build configuration list for PBXNativeTarget "tnibroTests" */;
 			buildPhases = (
-				9C79C961B472BD31B633D282 /* [CP] Check Pods Manifest.lock */,
+				056A4BBE5ADFA6319222E0F6 /* [CP] Check Pods Manifest.lock */,
 				00E356EA1AD99517003FC87E /* Sources */,
 				00E356EB1AD99517003FC87E /* Frameworks */,
 				00E356EC1AD99517003FC87E /* Resources */,
-				478E4B891A7D50032AD30E31 /* [CP] Embed Pods Frameworks */,
-				F96A14B4281F6F58F45E78C2 /* [CP] Copy Pods Resources */,
+				DCE7351355B7F40B00B55271 /* [CP] Embed Pods Frameworks */,
+				EB0103A4EE63EF05E43FC437 /* [CP] Copy Pods Resources */,
 			);
 			buildRules = (
 			);
@@ -901,17 +294,17 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "tnibro" */;
 			buildPhases = (
-				20A9A6C80B8634D7C61E1D4E /* [CP] Check Pods Manifest.lock */,
+				66FB8C82542E3180C58E5F8E /* [CP] Check Pods Manifest.lock */,
 				FD10A7F022414F080027D42C /* Start Packager */,
 				13B07F871A680F5B00A75B9A /* Sources */,
 				13B07F8C1A680F5B00A75B9A /* Frameworks */,
 				13B07F8E1A680F5B00A75B9A /* Resources */,
 				00DD1BFF1BD5951E006B06BC /* Bundle React Native code and images */,
 				1FFA92212A6140660048EC9E /* Embed Foundation Extensions */,
-				4F19132473A576A25A7C253E /* [CP] Embed Pods Frameworks */,
-				DC6736A7F1067F03A995751F /* [CP] Copy Pods Resources */,
-				D953E1C160D64997D8F73955 /* [CP-User] [RNFB] Core Configuration */,
-				FF86B84AC6BE6952BBEB4082 /* [CP-User] [RNGoogleMobileAds] Configuration */,
+				A029B3CF44E575E32E706ABE /* [CP] Embed Pods Frameworks */,
+				245D0F0484CC8753090F0D0D /* [CP] Copy Pods Resources */,
+				B491975A22F1C759AE12AD69 /* [CP-User] [RNFB] Core Configuration */,
+				976A74ADBCC1D843CEA73F3A /* [CP-User] [RNGoogleMobileAds] Configuration */,
 			);
 			buildRules = (
 			);
@@ -927,7 +320,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 1FFA921E2A6140660048EC9E /* Build configuration list for PBXNativeTarget "OneSignalNotificationServiceExtension" */;
 			buildPhases = (
-				6E3623D7BD1BFAD533E8CDC0 /* [CP] Check Pods Manifest.lock */,
+				073D17CB5891C2EDABCCC854 /* [CP] Check Pods Manifest.lock */,
 				1FFA92122A6140660048EC9E /* Sources */,
 				1FFA92132A6140660048EC9E /* Frameworks */,
 				1FFA92142A6140660048EC9E /* Resources */,
@@ -1030,7 +423,7 @@
 /* Begin PBXShellScriptBuildPhase section */
 		00DD1BFF1BD5951E006B06BC /* Bundle React Native code and images */ = {
 			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 8;
+			buildActionMask = 2147483647;
 			files = (
 			);
 			inputPaths = (
@@ -1040,89 +433,11 @@
 			name = "Bundle React Native code and images";
 			outputPaths = (
 			);
-			runOnlyForDeploymentPostprocessing = 1;
-			shellPath = /bin/sh;
-			shellScript = "set -e\n\nWITH_ENVIRONMENT=\"../node_modules/react-native/scripts/xcode/with-environment.sh\"\nREACT_NATIVE_XCODE=\"../node_modules/react-native/scripts/react-native-xcode.sh\"\n";
-		};
-		20A9A6C80B8634D7C61E1D4E /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-tnibro-checkManifestLockResult.txt",
-			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
-			showEnvVarsInLog = 0;
+			shellScript = "set -e\n\nWITH_ENVIRONMENT=\"../node_modules/react-native/scripts/xcode/with-environment.sh\"\nREACT_NATIVE_XCODE=\"../node_modules/react-native/scripts/react-native-xcode.sh\"\n\n/bin/sh -c \"$WITH_ENVIRONMENT $REACT_NATIVE_XCODE\"\n";
 		};
-		478E4B891A7D50032AD30E31 /* [CP] Embed Pods Frameworks */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-tnibro-tnibroTests/Pods-tnibro-tnibroTests-frameworks-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			name = "[CP] Embed Pods Frameworks";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-tnibro-tnibroTests/Pods-tnibro-tnibroTests-frameworks-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-tnibro-tnibroTests/Pods-tnibro-tnibroTests-frameworks.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		4F19132473A576A25A7C253E /* [CP] Embed Pods Frameworks */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-tnibro/Pods-tnibro-frameworks-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			name = "[CP] Embed Pods Frameworks";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-tnibro/Pods-tnibro-frameworks-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-tnibro/Pods-tnibro-frameworks.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		6E3623D7BD1BFAD533E8CDC0 /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-OneSignalNotificationServiceExtension-checkManifestLockResult.txt",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
-			showEnvVarsInLog = 0;
-		};
-		9C79C961B472BD31B633D282 /* [CP] Check Pods Manifest.lock */ = {
+		056A4BBE5ADFA6319222E0F6 /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -1144,20 +459,29 @@
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
-		D953E1C160D64997D8F73955 /* [CP-User] [RNFB] Core Configuration */ = {
+		073D17CB5891C2EDABCCC854 /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
-			inputPaths = (
-				"$(BUILT_PRODUCTS_DIR)/$(INFOPLIST_PATH)",
+			inputFileListPaths = (
 			);
-			name = "[CP-User] [RNFB] Core Configuration";
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-OneSignalNotificationServiceExtension-checkManifestLockResult.txt",
+			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "#!/usr/bin/env bash\n#\n# Copyright (c) 2016-present Invertase Limited & Contributors\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this library except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#   http://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n#\n\n##########################################################################\n##########################################################################\n#\n#  NOTE THAT IF YOU CHANGE THIS FILE YOU MUST RUN pod install AFTERWARDS\n#\n#  This file is installed as an Xcode build script in the project file\n#  by cocoapods, and you will not see your changes until you pod install\n#\n##########################################################################\n##########################################################################\n\nset -e\n\n_MAX_LOOKUPS=2;\n_SEARCH_RESULT=''\n_RN_ROOT_EXISTS=''\n_CURRENT_LOOKUPS=1\n_JSON_ROOT=\"'react-native'\"\n_JSON_FILE_NAME='firebase.json'\n_JSON_OUTPUT_BASE64='e30=' # { }\n_CURRENT_SEARCH_DIR=${PROJECT_DIR}\n_PLIST_BUDDY=/usr/libexec/PlistBuddy\n_TARGET_PLIST=\"${BUILT_PRODUCTS_DIR}/${INFOPLIST_PATH}\"\n_DSYM_PLIST=\"${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}/Contents/Info.plist\"\n\n# plist arrays\n_PLIST_ENTRY_KEYS=()\n_PLIST_ENTRY_TYPES=()\n_PLIST_ENTRY_VALUES=()\n\nfunction setPlistValue {\n  echo \"info:      setting plist entry '$1' of type '$2' in file '$4'\"\n  ${_PLIST_BUDDY} -c \"Add :$1 $2 '$3'\" $4 || echo \"info:      '$1' already exists\"\n}\n\nfunction getFirebaseJsonKeyValue () {\n  if [[ ${_RN_ROOT_EXISTS} ]]; then\n    ruby -Ku -e \"require 'rubygems';require 'json'; output=JSON.parse('$1'); puts output[$_JSON_ROOT]['$2']\"\n  else\n    echo \"\"\n  fi;\n}\n\nfunction jsonBoolToYesNo () {\n  if [[ $1 == \"false\" ]]; then\n    echo \"NO\"\n  elif [[ $1 == \"true\" ]]; then\n    echo \"YES\"\n  else echo \"NO\"\n  fi\n}\n\necho \"info: -> RNFB build script started\"\necho \"info: 1) Locating ${_JSON_FILE_NAME} file:\"\n\nif [[ -z ${_CURRENT_SEARCH_DIR} ]]; then\n  _CURRENT_SEARCH_DIR=$(pwd)\nfi;\n\nwhile true; do\n  _CURRENT_SEARCH_DIR=$(dirname \"$_CURRENT_SEARCH_DIR\")\n  if [[ \"$_CURRENT_SEARCH_DIR\" == \"/\" ]] || [[ ${_CURRENT_LOOKUPS} -gt ${_MAX_LOOKUPS} ]]; then break; fi;\n  echo \"info:      ($_CURRENT_LOOKUPS of $_MAX_LOOKUPS) Searching in '$_CURRENT_SEARCH_DIR' for a ${_JSON_FILE_NAME} file.\"\n  _SEARCH_RESULT=$(find \"$_CURRENT_SEARCH_DIR\" -maxdepth 2 -name ${_JSON_FILE_NAME} -print | /usr/bin/head -n 1)\n  if [[ ${_SEARCH_RESULT} ]]; then\n    echo \"info:      ${_JSON_FILE_NAME} found at $_SEARCH_RESULT\"\n    break;\n  fi;\n  _CURRENT_LOOKUPS=$((_CURRENT_LOOKUPS+1))\ndone\n\nif [[ ${_SEARCH_RESULT} ]]; then\n  _JSON_OUTPUT_RAW=$(cat \"${_SEARCH_RESULT}\")\n  _RN_ROOT_EXISTS=$(ruby -Ku -e \"require 'rubygems';require 'json'; output=JSON.parse('$_JSON_OUTPUT_RAW'); puts output[$_JSON_ROOT]\" || echo '')\n\n  if [[ ${_RN_ROOT_EXISTS} ]]; then\n    if ! python3 --version >/dev/null 2>&1; then echo \"python3 not found, firebase.json file processing error.\" && exit 1; fi\n    _JSON_OUTPUT_BASE64=$(python3 -c 'import json,sys,base64;print(base64.b64encode(bytes(json.dumps(json.loads(open('\"'${_SEARCH_RESULT}'\"', '\"'rb'\"').read())['${_JSON_ROOT}']), '\"'utf-8'\"')).decode())' || echo \"e30=\")\n  fi\n\n  _PLIST_ENTRY_KEYS+=(\"firebase_json_raw\")\n  _PLIST_ENTRY_TYPES+=(\"string\")\n  _PLIST_ENTRY_VALUES+=(\"$_JSON_OUTPUT_BASE64\")\n\n  # config.app_data_collection_default_enabled\n  _APP_DATA_COLLECTION_ENABLED=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"app_data_collection_default_enabled\")\n  if [[ $_APP_DATA_COLLECTION_ENABLED ]]; then\n    _PLIST_ENTRY_KEYS+=(\"FirebaseDataCollectionDefaultEnabled\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_APP_DATA_COLLECTION_ENABLED\")\")\n  fi\n\n  # config.analytics_auto_collection_enabled\n  _ANALYTICS_AUTO_COLLECTION=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"analytics_auto_collection_enabled\")\n  if [[ $_ANALYTICS_AUTO_COLLECTION ]]; then\n    _PLIST_ENTRY_KEYS+=(\"FIREBASE_ANALYTICS_COLLECTION_ENABLED\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_ANALYTICS_AUTO_COLLECTION\")\")\n  fi\n\n  # config.analytics_collection_deactivated\n  _ANALYTICS_DEACTIVATED=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"analytics_collection_deactivated\")\n  if [[ $_ANALYTICS_DEACTIVATED ]]; then\n    _PLIST_ENTRY_KEYS+=(\"FIREBASE_ANALYTICS_COLLECTION_DEACTIVATED\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_ANALYTICS_DEACTIVATED\")\")\n  fi\n\n  # config.analytics_idfv_collection_enabled\n  _ANALYTICS_IDFV_COLLECTION=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"analytics_idfv_collection_enabled\")\n  if [[ $_ANALYTICS_IDFV_COLLECTION ]]; then\n    _PLIST_ENTRY_KEYS+=(\"GOOGLE_ANALYTICS_IDFV_COLLECTION_ENABLED\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_ANALYTICS_IDFV_COLLECTION\")\")\n  fi\n\n  # config.analytics_default_allow_analytics_storage\n  _ANALYTICS_STORAGE=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"analytics_default_allow_analytics_storage\")\n  if [[ $_ANALYTICS_STORAGE ]]; then\n    _PLIST_ENTRY_KEYS+=(\"GOOGLE_ANALYTICS_DEFAULT_ALLOW_ANALYTICS_STORAGE\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_ANALYTICS_STORAGE\")\")\n  fi\n\n  # config.analytics_default_allow_ad_storage\n  _ANALYTICS_AD_STORAGE=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"analytics_default_allow_ad_storage\")\n  if [[ $_ANALYTICS_AD_STORAGE ]]; then\n    _PLIST_ENTRY_KEYS+=(\"GOOGLE_ANALYTICS_DEFAULT_ALLOW_AD_STORAGE\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_ANALYTICS_AD_STORAGE\")\")\n  fi\n\n  # config.analytics_default_allow_ad_user_data\n  _ANALYTICS_AD_USER_DATA=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"analytics_default_allow_ad_user_data\")\n  if [[ $_ANALYTICS_AD_USER_DATA ]]; then\n    _PLIST_ENTRY_KEYS+=(\"GOOGLE_ANALYTICS_DEFAULT_ALLOW_AD_USER_DATA\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_ANALYTICS_AD_USER_DATA\")\")\n  fi\n\n  # config.analytics_default_allow_ad_personalization_signals\n  _ANALYTICS_PERSONALIZATION=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"analytics_default_allow_ad_personalization_signals\")\n  if [[ $_ANALYTICS_PERSONALIZATION ]]; then\n    _PLIST_ENTRY_KEYS+=(\"GOOGLE_ANALYTICS_DEFAULT_ALLOW_AD_PERSONALIZATION_SIGNALS\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_ANALYTICS_PERSONALIZATION\")\")\n  fi\n\n  # config.analytics_registration_with_ad_network_enabled\n  _ANALYTICS_REGISTRATION_WITH_AD_NETWORK=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"google_analytics_registration_with_ad_network_enabled\")\n  if [[ $_ANALYTICS_REGISTRATION_WITH_AD_NETWORK ]]; then\n    _PLIST_ENTRY_KEYS+=(\"GOOGLE_ANALYTICS_REGISTRATION_WITH_AD_NETWORK_ENABLED\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_ANALYTICS_REGISTRATION_WITH_AD_NETWORK\")\")\n  fi\n\n  # config.google_analytics_automatic_screen_reporting_enabled\n  _ANALYTICS_AUTO_SCREEN_REPORTING=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"google_analytics_automatic_screen_reporting_enabled\")\n  if [[ $_ANALYTICS_AUTO_SCREEN_REPORTING ]]; then\n    _PLIST_ENTRY_KEYS+=(\"FirebaseAutomaticScreenReportingEnabled\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_ANALYTICS_AUTO_SCREEN_REPORTING\")\")\n  fi\n\n  # config.perf_auto_collection_enabled\n  _PERF_AUTO_COLLECTION=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"perf_auto_collection_enabled\")\n  if [[ $_PERF_AUTO_COLLECTION ]]; then\n    _PLIST_ENTRY_KEYS+=(\"firebase_performance_collection_enabled\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_PERF_AUTO_COLLECTION\")\")\n  fi\n\n  # config.perf_collection_deactivated\n  _PERF_DEACTIVATED=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"perf_collection_deactivated\")\n  if [[ $_PERF_DEACTIVATED ]]; then\n    _PLIST_ENTRY_KEYS+=(\"firebase_performance_collection_deactivated\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_PERF_DEACTIVATED\")\")\n  fi\n\n  # config.messaging_auto_init_enabled\n  _MESSAGING_AUTO_INIT=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"messaging_auto_init_enabled\")\n  if [[ $_MESSAGING_AUTO_INIT ]]; then\n    _PLIST_ENTRY_KEYS+=(\"FirebaseMessagingAutoInitEnabled\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_MESSAGING_AUTO_INIT\")\")\n  fi\n\n  # config.in_app_messaging_auto_colllection_enabled\n  _FIAM_AUTO_INIT=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"in_app_messaging_auto_collection_enabled\")\n  if [[ $_FIAM_AUTO_INIT ]]; then\n    _PLIST_ENTRY_KEYS+=(\"FirebaseInAppMessagingAutomaticDataCollectionEnabled\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_FIAM_AUTO_INIT\")\")\n  fi\n\n  # config.app_check_token_auto_refresh\n  _APP_CHECK_TOKEN_AUTO_REFRESH=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"app_check_token_auto_refresh\")\n  if [[ $_APP_CHECK_TOKEN_AUTO_REFRESH ]]; then\n    _PLIST_ENTRY_KEYS+=(\"FirebaseAppCheckTokenAutoRefreshEnabled\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_APP_CHECK_TOKEN_AUTO_REFRESH\")\")\n  fi\n\n  # config.crashlytics_disable_auto_disabler - undocumented for now - mainly for debugging, document if becomes useful\n  _CRASHLYTICS_AUTO_DISABLE_ENABLED=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"crashlytics_disable_auto_disabler\")\n  if [[ $_CRASHLYTICS_AUTO_DISABLE_ENABLED == \"true\" ]]; then\n    echo \"Disabled Crashlytics auto disabler.\" # do nothing\n  else\n    _PLIST_ENTRY_KEYS+=(\"FirebaseCrashlyticsCollectionEnabled\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"NO\")\n  fi\nelse\n  _PLIST_ENTRY_KEYS+=(\"firebase_json_raw\")\n  _PLIST_ENTRY_TYPES+=(\"string\")\n  _PLIST_ENTRY_VALUES+=(\"$_JSON_OUTPUT_BASE64\")\n  echo \"warning:   A firebase.json file was not found, whilst this file is optional it is recommended to include it to configure firebase services in React Native Firebase.\"\nfi;\n\necho \"info: 2) Injecting Info.plist entries: \"\n\n# Log out the keys we're adding\nfor i in \"${!_PLIST_ENTRY_KEYS[@]}\"; do\n  echo \"    ->  $i) ${_PLIST_ENTRY_KEYS[$i]}\" \"${_PLIST_ENTRY_TYPES[$i]}\" \"${_PLIST_ENTRY_VALUES[$i]}\"\ndone\n\nfor plist in \"${_TARGET_PLIST}\" \"${_DSYM_PLIST}\" ; do\n  if [[ -f \"${plist}\" ]]; then\n\n    # paths with spaces break the call to setPlistValue. temporarily modify\n    # the shell internal field separator variable (IFS), which normally\n    # includes spaces, to consist only of line breaks\n    oldifs=$IFS\n    IFS=\"\n\"\n\n    for i in \"${!_PLIST_ENTRY_KEYS[@]}\"; do\n      setPlistValue \"${_PLIST_ENTRY_KEYS[$i]}\" \"${_PLIST_ENTRY_TYPES[$i]}\" \"${_PLIST_ENTRY_VALUES[$i]}\" \"${plist}\"\n    done\n\n    # restore the original internal field separator value\n    IFS=$oldifs\n  else\n    echo \"warning:   A Info.plist build output file was not found (${plist})\"\n  fi\ndone\n\necho \"info: <- RNFB build script finished\"\n";
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
 		};
-		DC6736A7F1067F03A995751F /* [CP] Copy Pods Resources */ = {
+		245D0F0484CC8753090F0D0D /* [CP] Copy Pods Resources */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -1174,7 +498,89 @@
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-tnibro/Pods-tnibro-resources.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
-		F96A14B4281F6F58F45E78C2 /* [CP] Copy Pods Resources */ = {
+		66FB8C82542E3180C58E5F8E /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-tnibro-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		976A74ADBCC1D843CEA73F3A /* [CP-User] [RNGoogleMobileAds] Configuration */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"$(BUILT_PRODUCTS_DIR)/$(INFOPLIST_PATH)",
+			);
+			name = "[CP-User] [RNGoogleMobileAds] Configuration";
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "#!/usr/bin/env bash\n#\n# Copyright (c) 2016-present Invertase Limited & Contributors\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this library except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#   http://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n#\nset -e\n\nif [[ -f \"$PODS_ROOT/../.xcode.env\" ]]; then\n  source \"$PODS_ROOT/../.xcode.env\"\nfi\nif [[ -f \"$PODS_ROOT/../.xcode.env.local\" ]]; then\n  source \"$PODS_ROOT/../.xcode.env.local\"\nfi\n\n_MAX_LOOKUPS=2;\n_SEARCH_RESULT=''\n_RN_ROOT_EXISTS=''\n_CURRENT_LOOKUPS=1\n_PROJECT_ABBREVIATION=\"RNGoogleMobileAds\"\n_JSON_ROOT=\"'react-native-google-mobile-ads'\"\n_JSON_FILE_NAME='app.json'\n_JS_APP_CONFIG_FILE_NAME='app.config.js'\n_JSON_OUTPUT_BASE64='e30=' # { }\n_CURRENT_SEARCH_DIR=${PROJECT_DIR}\n_PLIST_BUDDY=/usr/libexec/PlistBuddy\n_TARGET_PLIST=\"${BUILT_PRODUCTS_DIR}/${INFOPLIST_PATH}\"\n_DSYM_PLIST=\"${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}/Contents/Info.plist\"\n_IS_CONFIG_JS=false\n\n# plist arrays\n_PLIST_ENTRY_KEYS=()\n_PLIST_ENTRY_TYPES=()\n_PLIST_ENTRY_VALUES=()\n\nfunction setPlistValue {\n  echo \"info:      setting plist entry '$1' of type '$2' in file '$4'\"\n  ${_PLIST_BUDDY} -c \"Add :$1 $2 '$3'\" $4 || echo \"info:      '$1' already exists\"\n}\n\nfunction getJsonKeyValue () {\n  if [[ ${_RN_ROOT_EXISTS} ]]; then\n    ruby -KU -e \"require 'rubygems';require 'json'; output=JSON.parse('$1'); puts output[$_JSON_ROOT]['$2']\"\n  else\n    echo \"\"\n  fi;\n}\n\nfunction jsonBoolToYesNo () {\n  if [[ $1 == \"false\" ]]; then\n    echo \"NO\"\n  elif [[ $1 == \"true\" ]]; then\n    echo \"YES\"\n  else echo \"NO\"\n  fi\n}\n\necho \"info: -> ${_PROJECT_ABBREVIATION} build script started\"\necho \"info: 1) Locating ${_JSON_FILE_NAME} file:\"\n\nif [[ -z ${_CURRENT_SEARCH_DIR} ]]; then\n  _CURRENT_SEARCH_DIR=$(pwd)\nfi;\n\nwhile true; do\n  _CURRENT_SEARCH_DIR=$(dirname \"$_CURRENT_SEARCH_DIR\")\n\n  if [[ \"$_CURRENT_SEARCH_DIR\" == \"/\" ]] || [[ ${_CURRENT_LOOKUPS} -gt ${_MAX_LOOKUPS} ]]; then\n    break;\n  fi;\n\n  echo \"info:      ($_CURRENT_LOOKUPS of $_MAX_LOOKUPS) Searching in '$_CURRENT_SEARCH_DIR' for a ${_JSON_FILE_NAME}/${_JS_APP_CONFIG_FILE_NAME} file.\"\n\n  _SEARCH_RESULT=$(find \"$_CURRENT_SEARCH_DIR\" -maxdepth 2 \\( -name ${_JSON_FILE_NAME} -o -name ${_JS_APP_CONFIG_FILE_NAME} \\) -print | /usr/bin/head -n 1)\n\n  if [[ \"$(basename ${_SEARCH_RESULT})\" = \"${_JS_APP_CONFIG_FILE_NAME}\" ]]; then\n    _IS_CONFIG_JS=true\n    echo \"info:      ${_JS_APP_CONFIG_FILE_NAME} found at $_SEARCH_RESULT\"\n    break;\n  fi;\n\n  if [[ \"$(basename ${_SEARCH_RESULT})\" = \"${_JSON_FILE_NAME}\" ]]; then\n    echo \"info:      ${_JSON_FILE_NAME} found at ${_SEARCH_RESULT}\"\n    break;\n  fi;\n\n  _CURRENT_LOOKUPS=$((_CURRENT_LOOKUPS+1))\ndone\n\nif [[ ${_SEARCH_RESULT} ]]; then\n  if [[ ${_IS_CONFIG_JS} == \"true\" ]]; then\n    _JSON_OUTPUT_RAW=$(\"${NODE_BINARY}\" -e \"console.log(JSON.stringify(require('${_SEARCH_RESULT}')));\")\n  else\n    _JSON_OUTPUT_RAW=$(cat \"${_SEARCH_RESULT}\")\n  fi;\n\n  _RN_ROOT_EXISTS=$(ruby -KU -e \"require 'rubygems';require 'json'; output=JSON.parse('$_JSON_OUTPUT_RAW'); puts output[$_JSON_ROOT]\" || echo '')\n\n  if [[ ${_RN_ROOT_EXISTS} ]]; then\n    if ! python3 --version >/dev/null 2>&1; then echo \"python3 not found, app.json file processing error.\" && exit 1; fi\n    _JSON_OUTPUT_BASE64=$(python3 -c 'import json,sys,base64;print(base64.b64encode(bytes(json.dumps(json.loads(open('\"'${_SEARCH_RESULT}'\"', '\"'rb'\"').read())['${_JSON_ROOT}']), '\"'utf-8'\"')).decode())' || echo \"e30=\")\n  fi\n\n  _PLIST_ENTRY_KEYS+=(\"google_mobile_ads_json_raw\")\n  _PLIST_ENTRY_TYPES+=(\"string\")\n  _PLIST_ENTRY_VALUES+=(\"$_JSON_OUTPUT_BASE64\")\n\n  # config.delay_app_measurement_init\n  _DELAY_APP_MEASUREMENT=$(getJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"delay_app_measurement_init\")\n  if [[ $_DELAY_APP_MEASUREMENT == \"true\" ]]; then\n    _PLIST_ENTRY_KEYS+=(\"GADDelayAppMeasurementInit\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"YES\")\n  fi\n\n  # config.ios_app_id\n  _IOS_APP_ID=$(getJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"ios_app_id\")\n  if [[ $_IOS_APP_ID ]]; then\n    _PLIST_ENTRY_KEYS+=(\"GADApplicationIdentifier\")\n    _PLIST_ENTRY_TYPES+=(\"string\")\n    _PLIST_ENTRY_VALUES+=(\"$_IOS_APP_ID\")\n  fi\n\n  # config.sk_ad_network_items\n  _SK_AD_NETWORK_ITEMS=$(getJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"sk_ad_network_items\")\n  if [[ $_SK_AD_NETWORK_ITEMS ]]; then\n    _PLIST_ENTRY_KEYS+=(\"SKAdNetworkItems\")\n    _PLIST_ENTRY_TYPES+=(\"array\")\n    _PLIST_ENTRY_VALUES+=(\"\")\n\n    oldifs=$IFS\n    IFS=\"\n\"\n    array=($(echo \"$_SK_AD_NETWORK_ITEMS\"))\n    IFS=$oldifs\n    for i in \"${!array[@]}\"; do\n      _PLIST_ENTRY_KEYS+=(\"SKAdNetworkItems:$i:SKAdNetworkIdentifier\")\n      _PLIST_ENTRY_TYPES+=(\"string\")\n      _PLIST_ENTRY_VALUES+=(\"${array[i]}\")  \n    done\n  fi\n\n    # config.user_tracking_usage_description\n  _USER_TRACKING_USAGE_DESCRIPTION=$(getJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"user_tracking_usage_description\")\n  if [[ $_USER_TRACKING_USAGE_DESCRIPTION ]]; then\n    _PLIST_ENTRY_KEYS+=(\"NSUserTrackingUsageDescription\")\n    _PLIST_ENTRY_TYPES+=(\"string\")\n    _PLIST_ENTRY_VALUES+=(\"$_USER_TRACKING_USAGE_DESCRIPTION\")\n  fi\nelse\n  _PLIST_ENTRY_KEYS+=(\"google_mobile_ads_json_raw\")\n  _PLIST_ENTRY_TYPES+=(\"string\")\n  _PLIST_ENTRY_VALUES+=(\"$_JSON_OUTPUT_BASE64\")\n  echo \"warning:   A ${_JSON_FILE_NAME} file was not found, whilst this file is optional it is recommended to include it to auto-configure services.\"\nfi;\n\necho \"info: 2) Injecting Info.plist entries: \"\n\n# Log out the keys we're adding\nfor i in \"${!_PLIST_ENTRY_KEYS[@]}\"; do\n  echo \"    ->  $i) ${_PLIST_ENTRY_KEYS[$i]}\" \"${_PLIST_ENTRY_TYPES[$i]}\" \"${_PLIST_ENTRY_VALUES[$i]}\"\ndone\n\nif ! [[ -f \"${_TARGET_PLIST}\" ]]; then\n  echo \"error: unable to locate Info.plist to set properties. App will crash without GADApplicationIdentifier set.\"\n  exit 1\nfi\n\nif ! [[ $_IOS_APP_ID ]]; then\n  echo \"error: ios_app_id key not found in react-native-google-mobile-ads key in app.json. App will crash without it.\"\n  exit 1\nfi\n\nfor plist in \"${_TARGET_PLIST}\" \"${_DSYM_PLIST}\" ; do\n  if [[ -f \"${plist}\" ]]; then\n\n    # paths with spaces break the call to setPlistValue. temporarily modify\n    # the shell internal field separator variable (IFS), which normally\n    # includes spaces, to consist only of line breaks\n    oldifs=$IFS\n    IFS=\"\n\"\n\n    for i in \"${!_PLIST_ENTRY_KEYS[@]}\"; do\n      setPlistValue \"${_PLIST_ENTRY_KEYS[$i]}\" \"${_PLIST_ENTRY_TYPES[$i]}\" \"${_PLIST_ENTRY_VALUES[$i]}\" \"${plist}\"\n    done\n\n    # restore the original internal field separator value\n    IFS=$oldifs\n  else\n    echo \"warning:   A Info.plist build output file was not found (${plist})\"\n  fi\ndone\n\necho \"info: <- ${_PROJECT_ABBREVIATION} build script finished\"\n\n";
+		};
+		A029B3CF44E575E32E706ABE /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-tnibro/Pods-tnibro-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-tnibro/Pods-tnibro-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-tnibro/Pods-tnibro-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		B491975A22F1C759AE12AD69 /* [CP-User] [RNFB] Core Configuration */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"$(BUILT_PRODUCTS_DIR)/$(INFOPLIST_PATH)",
+			);
+			name = "[CP-User] [RNFB] Core Configuration";
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "#!/usr/bin/env bash\n#\n# Copyright (c) 2016-present Invertase Limited & Contributors\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this library except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#   http://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n#\n\n##########################################################################\n##########################################################################\n#\n#  NOTE THAT IF YOU CHANGE THIS FILE YOU MUST RUN pod install AFTERWARDS\n#\n#  This file is installed as an Xcode build script in the project file\n#  by cocoapods, and you will not see your changes until you pod install\n#\n##########################################################################\n##########################################################################\n\nset -e\n\n_MAX_LOOKUPS=2;\n_SEARCH_RESULT=''\n_RN_ROOT_EXISTS=''\n_CURRENT_LOOKUPS=1\n_JSON_ROOT=\"'react-native'\"\n_JSON_FILE_NAME='firebase.json'\n_JSON_OUTPUT_BASE64='e30=' # { }\n_CURRENT_SEARCH_DIR=${PROJECT_DIR}\n_PLIST_BUDDY=/usr/libexec/PlistBuddy\n_TARGET_PLIST=\"${BUILT_PRODUCTS_DIR}/${INFOPLIST_PATH}\"\n_DSYM_PLIST=\"${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}/Contents/Info.plist\"\n\n# plist arrays\n_PLIST_ENTRY_KEYS=()\n_PLIST_ENTRY_TYPES=()\n_PLIST_ENTRY_VALUES=()\n\nfunction setPlistValue {\n  echo \"info:      setting plist entry '$1' of type '$2' in file '$4'\"\n  ${_PLIST_BUDDY} -c \"Add :$1 $2 '$3'\" $4 || echo \"info:      '$1' already exists\"\n}\n\nfunction getFirebaseJsonKeyValue () {\n  if [[ ${_RN_ROOT_EXISTS} ]]; then\n    ruby -Ku -e \"require 'rubygems';require 'json'; output=JSON.parse('$1'); puts output[$_JSON_ROOT]['$2']\"\n  else\n    echo \"\"\n  fi;\n}\n\nfunction jsonBoolToYesNo () {\n  if [[ $1 == \"false\" ]]; then\n    echo \"NO\"\n  elif [[ $1 == \"true\" ]]; then\n    echo \"YES\"\n  else echo \"NO\"\n  fi\n}\n\necho \"info: -> RNFB build script started\"\necho \"info: 1) Locating ${_JSON_FILE_NAME} file:\"\n\nif [[ -z ${_CURRENT_SEARCH_DIR} ]]; then\n  _CURRENT_SEARCH_DIR=$(pwd)\nfi;\n\nwhile true; do\n  _CURRENT_SEARCH_DIR=$(dirname \"$_CURRENT_SEARCH_DIR\")\n  if [[ \"$_CURRENT_SEARCH_DIR\" == \"/\" ]] || [[ ${_CURRENT_LOOKUPS} -gt ${_MAX_LOOKUPS} ]]; then break; fi;\n  echo \"info:      ($_CURRENT_LOOKUPS of $_MAX_LOOKUPS) Searching in '$_CURRENT_SEARCH_DIR' for a ${_JSON_FILE_NAME} file.\"\n  _SEARCH_RESULT=$(find \"$_CURRENT_SEARCH_DIR\" -maxdepth 2 -name ${_JSON_FILE_NAME} -print | /usr/bin/head -n 1)\n  if [[ ${_SEARCH_RESULT} ]]; then\n    echo \"info:      ${_JSON_FILE_NAME} found at $_SEARCH_RESULT\"\n    break;\n  fi;\n  _CURRENT_LOOKUPS=$((_CURRENT_LOOKUPS+1))\ndone\n\nif [[ ${_SEARCH_RESULT} ]]; then\n  _JSON_OUTPUT_RAW=$(cat \"${_SEARCH_RESULT}\")\n  _RN_ROOT_EXISTS=$(ruby -Ku -e \"require 'rubygems';require 'json'; output=JSON.parse('$_JSON_OUTPUT_RAW'); puts output[$_JSON_ROOT]\" || echo '')\n\n  if [[ ${_RN_ROOT_EXISTS} ]]; then\n    if ! python3 --version >/dev/null 2>&1; then echo \"python3 not found, firebase.json file processing error.\" && exit 1; fi\n    _JSON_OUTPUT_BASE64=$(python3 -c 'import json,sys,base64;print(base64.b64encode(bytes(json.dumps(json.loads(open('\"'${_SEARCH_RESULT}'\"', '\"'rb'\"').read())['${_JSON_ROOT}']), '\"'utf-8'\"')).decode())' || echo \"e30=\")\n  fi\n\n  _PLIST_ENTRY_KEYS+=(\"firebase_json_raw\")\n  _PLIST_ENTRY_TYPES+=(\"string\")\n  _PLIST_ENTRY_VALUES+=(\"$_JSON_OUTPUT_BASE64\")\n\n  # config.app_data_collection_default_enabled\n  _APP_DATA_COLLECTION_ENABLED=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"app_data_collection_default_enabled\")\n  if [[ $_APP_DATA_COLLECTION_ENABLED ]]; then\n    _PLIST_ENTRY_KEYS+=(\"FirebaseDataCollectionDefaultEnabled\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_APP_DATA_COLLECTION_ENABLED\")\")\n  fi\n\n  # config.analytics_auto_collection_enabled\n  _ANALYTICS_AUTO_COLLECTION=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"analytics_auto_collection_enabled\")\n  if [[ $_ANALYTICS_AUTO_COLLECTION ]]; then\n    _PLIST_ENTRY_KEYS+=(\"FIREBASE_ANALYTICS_COLLECTION_ENABLED\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_ANALYTICS_AUTO_COLLECTION\")\")\n  fi\n\n  # config.analytics_collection_deactivated\n  _ANALYTICS_DEACTIVATED=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"analytics_collection_deactivated\")\n  if [[ $_ANALYTICS_DEACTIVATED ]]; then\n    _PLIST_ENTRY_KEYS+=(\"FIREBASE_ANALYTICS_COLLECTION_DEACTIVATED\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_ANALYTICS_DEACTIVATED\")\")\n  fi\n\n  # config.analytics_idfv_collection_enabled\n  _ANALYTICS_IDFV_COLLECTION=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"analytics_idfv_collection_enabled\")\n  if [[ $_ANALYTICS_IDFV_COLLECTION ]]; then\n    _PLIST_ENTRY_KEYS+=(\"GOOGLE_ANALYTICS_IDFV_COLLECTION_ENABLED\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_ANALYTICS_IDFV_COLLECTION\")\")\n  fi\n\n  # config.analytics_default_allow_analytics_storage\n  _ANALYTICS_STORAGE=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"analytics_default_allow_analytics_storage\")\n  if [[ $_ANALYTICS_STORAGE ]]; then\n    _PLIST_ENTRY_KEYS+=(\"GOOGLE_ANALYTICS_DEFAULT_ALLOW_ANALYTICS_STORAGE\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_ANALYTICS_STORAGE\")\")\n  fi\n\n  # config.analytics_default_allow_ad_storage\n  _ANALYTICS_AD_STORAGE=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"analytics_default_allow_ad_storage\")\n  if [[ $_ANALYTICS_AD_STORAGE ]]; then\n    _PLIST_ENTRY_KEYS+=(\"GOOGLE_ANALYTICS_DEFAULT_ALLOW_AD_STORAGE\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_ANALYTICS_AD_STORAGE\")\")\n  fi\n\n  # config.analytics_default_allow_ad_user_data\n  _ANALYTICS_AD_USER_DATA=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"analytics_default_allow_ad_user_data\")\n  if [[ $_ANALYTICS_AD_USER_DATA ]]; then\n    _PLIST_ENTRY_KEYS+=(\"GOOGLE_ANALYTICS_DEFAULT_ALLOW_AD_USER_DATA\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_ANALYTICS_AD_USER_DATA\")\")\n  fi\n\n  # config.analytics_default_allow_ad_personalization_signals\n  _ANALYTICS_PERSONALIZATION=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"analytics_default_allow_ad_personalization_signals\")\n  if [[ $_ANALYTICS_PERSONALIZATION ]]; then\n    _PLIST_ENTRY_KEYS+=(\"GOOGLE_ANALYTICS_DEFAULT_ALLOW_AD_PERSONALIZATION_SIGNALS\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_ANALYTICS_PERSONALIZATION\")\")\n  fi\n\n  # config.analytics_registration_with_ad_network_enabled\n  _ANALYTICS_REGISTRATION_WITH_AD_NETWORK=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"google_analytics_registration_with_ad_network_enabled\")\n  if [[ $_ANALYTICS_REGISTRATION_WITH_AD_NETWORK ]]; then\n    _PLIST_ENTRY_KEYS+=(\"GOOGLE_ANALYTICS_REGISTRATION_WITH_AD_NETWORK_ENABLED\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_ANALYTICS_REGISTRATION_WITH_AD_NETWORK\")\")\n  fi\n\n  # config.google_analytics_automatic_screen_reporting_enabled\n  _ANALYTICS_AUTO_SCREEN_REPORTING=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"google_analytics_automatic_screen_reporting_enabled\")\n  if [[ $_ANALYTICS_AUTO_SCREEN_REPORTING ]]; then\n    _PLIST_ENTRY_KEYS+=(\"FirebaseAutomaticScreenReportingEnabled\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_ANALYTICS_AUTO_SCREEN_REPORTING\")\")\n  fi\n\n  # config.perf_auto_collection_enabled\n  _PERF_AUTO_COLLECTION=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"perf_auto_collection_enabled\")\n  if [[ $_PERF_AUTO_COLLECTION ]]; then\n    _PLIST_ENTRY_KEYS+=(\"firebase_performance_collection_enabled\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_PERF_AUTO_COLLECTION\")\")\n  fi\n\n  # config.perf_collection_deactivated\n  _PERF_DEACTIVATED=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"perf_collection_deactivated\")\n  if [[ $_PERF_DEACTIVATED ]]; then\n    _PLIST_ENTRY_KEYS+=(\"firebase_performance_collection_deactivated\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_PERF_DEACTIVATED\")\")\n  fi\n\n  # config.messaging_auto_init_enabled\n  _MESSAGING_AUTO_INIT=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"messaging_auto_init_enabled\")\n  if [[ $_MESSAGING_AUTO_INIT ]]; then\n    _PLIST_ENTRY_KEYS+=(\"FirebaseMessagingAutoInitEnabled\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_MESSAGING_AUTO_INIT\")\")\n  fi\n\n  # config.in_app_messaging_auto_colllection_enabled\n  _FIAM_AUTO_INIT=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"in_app_messaging_auto_collection_enabled\")\n  if [[ $_FIAM_AUTO_INIT ]]; then\n    _PLIST_ENTRY_KEYS+=(\"FirebaseInAppMessagingAutomaticDataCollectionEnabled\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_FIAM_AUTO_INIT\")\")\n  fi\n\n  # config.app_check_token_auto_refresh\n  _APP_CHECK_TOKEN_AUTO_REFRESH=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"app_check_token_auto_refresh\")\n  if [[ $_APP_CHECK_TOKEN_AUTO_REFRESH ]]; then\n    _PLIST_ENTRY_KEYS+=(\"FirebaseAppCheckTokenAutoRefreshEnabled\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_APP_CHECK_TOKEN_AUTO_REFRESH\")\")\n  fi\n\n  # config.crashlytics_disable_auto_disabler - undocumented for now - mainly for debugging, document if becomes useful\n  _CRASHLYTICS_AUTO_DISABLE_ENABLED=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"crashlytics_disable_auto_disabler\")\n  if [[ $_CRASHLYTICS_AUTO_DISABLE_ENABLED == \"true\" ]]; then\n    echo \"Disabled Crashlytics auto disabler.\" # do nothing\n  else\n    _PLIST_ENTRY_KEYS+=(\"FirebaseCrashlyticsCollectionEnabled\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"NO\")\n  fi\nelse\n  _PLIST_ENTRY_KEYS+=(\"firebase_json_raw\")\n  _PLIST_ENTRY_TYPES+=(\"string\")\n  _PLIST_ENTRY_VALUES+=(\"$_JSON_OUTPUT_BASE64\")\n  echo \"warning:   A firebase.json file was not found, whilst this file is optional it is recommended to include it to configure firebase services in React Native Firebase.\"\nfi;\n\necho \"info: 2) Injecting Info.plist entries: \"\n\n# Log out the keys we're adding\nfor i in \"${!_PLIST_ENTRY_KEYS[@]}\"; do\n  echo \"    ->  $i) ${_PLIST_ENTRY_KEYS[$i]}\" \"${_PLIST_ENTRY_TYPES[$i]}\" \"${_PLIST_ENTRY_VALUES[$i]}\"\ndone\n\nfor plist in \"${_TARGET_PLIST}\" \"${_DSYM_PLIST}\" ; do\n  if [[ -f \"${plist}\" ]]; then\n\n    # paths with spaces break the call to setPlistValue. temporarily modify\n    # the shell internal field separator variable (IFS), which normally\n    # includes spaces, to consist only of line breaks\n    oldifs=$IFS\n    IFS=\"\n\"\n\n    for i in \"${!_PLIST_ENTRY_KEYS[@]}\"; do\n      setPlistValue \"${_PLIST_ENTRY_KEYS[$i]}\" \"${_PLIST_ENTRY_TYPES[$i]}\" \"${_PLIST_ENTRY_VALUES[$i]}\" \"${plist}\"\n    done\n\n    # restore the original internal field separator value\n    IFS=$oldifs\n  else\n    echo \"warning:   A Info.plist build output file was not found (${plist})\"\n  fi\ndone\n\necho \"info: <- RNFB build script finished\"\n";
+		};
+		DCE7351355B7F40B00B55271 /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-tnibro-tnibroTests/Pods-tnibro-tnibroTests-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-tnibro-tnibroTests/Pods-tnibro-tnibroTests-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-tnibro-tnibroTests/Pods-tnibro-tnibroTests-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		EB0103A4EE63EF05E43FC437 /* [CP] Copy Pods Resources */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -1209,19 +615,6 @@
 			shellPath = /bin/sh;
 			shellScript = "export RCT_METRO_PORT=\"${RCT_METRO_PORT:=8081}\"\necho \"export RCT_METRO_PORT=${RCT_METRO_PORT}\" > \"${SRCROOT}/../node_modules/react-native/scripts/.packager.env\"\nif [ -z \"${RCT_NO_LAUNCH_PACKAGER+xxx}\" ] ; then\n  if nc -w 5 -z localhost ${RCT_METRO_PORT} ; then\n    if ! curl -s \"http://localhost:${RCT_METRO_PORT}/status\" | grep -q \"packager-status:running\" ; then\n      echo \"Port ${RCT_METRO_PORT} already in use, packager is either not running or not running correctly\"\n      exit 2\n    fi\n  else\n    open \"$SRCROOT/../node_modules/react-native/scripts/launchPackager.command\" || echo \"Can't start packager automatically\"\n  fi\nfi\n";
 			showEnvVarsInLog = 0;
-		};
-		FF86B84AC6BE6952BBEB4082 /* [CP-User] [RNGoogleMobileAds] Configuration */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-				"$(BUILT_PRODUCTS_DIR)/$(INFOPLIST_PATH)",
-			);
-			name = "[CP-User] [RNGoogleMobileAds] Configuration";
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "#!/usr/bin/env bash\n#\n# Copyright (c) 2016-present Invertase Limited & Contributors\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this library except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#   http://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n#\nset -e\n\nif [[ -f \"$PODS_ROOT/../.xcode.env\" ]]; then\n  source \"$PODS_ROOT/../.xcode.env\"\nfi\nif [[ -f \"$PODS_ROOT/../.xcode.env.local\" ]]; then\n  source \"$PODS_ROOT/../.xcode.env.local\"\nfi\n\n_MAX_LOOKUPS=2;\n_SEARCH_RESULT=''\n_RN_ROOT_EXISTS=''\n_CURRENT_LOOKUPS=1\n_PROJECT_ABBREVIATION=\"RNGoogleMobileAds\"\n_JSON_ROOT=\"'react-native-google-mobile-ads'\"\n_JSON_FILE_NAME='app.json'\n_JS_APP_CONFIG_FILE_NAME='app.config.js'\n_JSON_OUTPUT_BASE64='e30=' # { }\n_CURRENT_SEARCH_DIR=${PROJECT_DIR}\n_PLIST_BUDDY=/usr/libexec/PlistBuddy\n_TARGET_PLIST=\"${BUILT_PRODUCTS_DIR}/${INFOPLIST_PATH}\"\n_DSYM_PLIST=\"${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}/Contents/Info.plist\"\n_IS_CONFIG_JS=false\n\n# plist arrays\n_PLIST_ENTRY_KEYS=()\n_PLIST_ENTRY_TYPES=()\n_PLIST_ENTRY_VALUES=()\n\nfunction setPlistValue {\n  echo \"info:      setting plist entry '$1' of type '$2' in file '$4'\"\n  ${_PLIST_BUDDY} -c \"Add :$1 $2 '$3'\" $4 || echo \"info:      '$1' already exists\"\n}\n\nfunction getJsonKeyValue () {\n  if [[ ${_RN_ROOT_EXISTS} ]]; then\n    ruby -KU -e \"require 'rubygems';require 'json'; output=JSON.parse('$1'); puts output[$_JSON_ROOT]['$2']\"\n  else\n    echo \"\"\n  fi;\n}\n\nfunction jsonBoolToYesNo () {\n  if [[ $1 == \"false\" ]]; then\n    echo \"NO\"\n  elif [[ $1 == \"true\" ]]; then\n    echo \"YES\"\n  else echo \"NO\"\n  fi\n}\n\necho \"info: -> ${_PROJECT_ABBREVIATION} build script started\"\necho \"info: 1) Locating ${_JSON_FILE_NAME} file:\"\n\nif [[ -z ${_CURRENT_SEARCH_DIR} ]]; then\n  _CURRENT_SEARCH_DIR=$(pwd)\nfi;\n\nwhile true; do\n  _CURRENT_SEARCH_DIR=$(dirname \"$_CURRENT_SEARCH_DIR\")\n\n  if [[ \"$_CURRENT_SEARCH_DIR\" == \"/\" ]] || [[ ${_CURRENT_LOOKUPS} -gt ${_MAX_LOOKUPS} ]]; then\n    break;\n  fi;\n\n  echo \"info:      ($_CURRENT_LOOKUPS of $_MAX_LOOKUPS) Searching in '$_CURRENT_SEARCH_DIR' for a ${_JSON_FILE_NAME}/${_JS_APP_CONFIG_FILE_NAME} file.\"\n\n  _SEARCH_RESULT=$(find \"$_CURRENT_SEARCH_DIR\" -maxdepth 2 \\( -name ${_JSON_FILE_NAME} -o -name ${_JS_APP_CONFIG_FILE_NAME} \\) -print | /usr/bin/head -n 1)\n\n  if [[ \"$(basename ${_SEARCH_RESULT})\" = \"${_JS_APP_CONFIG_FILE_NAME}\" ]]; then\n    _IS_CONFIG_JS=true\n    echo \"info:      ${_JS_APP_CONFIG_FILE_NAME} found at $_SEARCH_RESULT\"\n    break;\n  fi;\n\n  if [[ \"$(basename ${_SEARCH_RESULT})\" = \"${_JSON_FILE_NAME}\" ]]; then\n    echo \"info:      ${_JSON_FILE_NAME} found at ${_SEARCH_RESULT}\"\n    break;\n  fi;\n\n  _CURRENT_LOOKUPS=$((_CURRENT_LOOKUPS+1))\ndone\n\nif [[ ${_SEARCH_RESULT} ]]; then\n  if [[ ${_IS_CONFIG_JS} == \"true\" ]]; then\n    _JSON_OUTPUT_RAW=$(\"${NODE_BINARY}\" -e \"console.log(JSON.stringify(require('${_SEARCH_RESULT}')));\")\n  else\n    _JSON_OUTPUT_RAW=$(cat \"${_SEARCH_RESULT}\")\n  fi;\n\n  _RN_ROOT_EXISTS=$(ruby -KU -e \"require 'rubygems';require 'json'; output=JSON.parse('$_JSON_OUTPUT_RAW'); puts output[$_JSON_ROOT]\" || echo '')\n\n  if [[ ${_RN_ROOT_EXISTS} ]]; then\n    if ! python3 --version >/dev/null 2>&1; then echo \"python3 not found, app.json file processing error.\" && exit 1; fi\n    _JSON_OUTPUT_BASE64=$(python3 -c 'import json,sys,base64;print(base64.b64encode(bytes(json.dumps(json.loads(open('\"'${_SEARCH_RESULT}'\"', '\"'rb'\"').read())['${_JSON_ROOT}']), '\"'utf-8'\"')).decode())' || echo \"e30=\")\n  fi\n\n  _PLIST_ENTRY_KEYS+=(\"google_mobile_ads_json_raw\")\n  _PLIST_ENTRY_TYPES+=(\"string\")\n  _PLIST_ENTRY_VALUES+=(\"$_JSON_OUTPUT_BASE64\")\n\n  # config.delay_app_measurement_init\n  _DELAY_APP_MEASUREMENT=$(getJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"delay_app_measurement_init\")\n  if [[ $_DELAY_APP_MEASUREMENT == \"true\" ]]; then\n    _PLIST_ENTRY_KEYS+=(\"GADDelayAppMeasurementInit\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"YES\")\n  fi\n\n  # config.ios_app_id\n  _IOS_APP_ID=$(getJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"ios_app_id\")\n  if [[ $_IOS_APP_ID ]]; then\n    _PLIST_ENTRY_KEYS+=(\"GADApplicationIdentifier\")\n    _PLIST_ENTRY_TYPES+=(\"string\")\n    _PLIST_ENTRY_VALUES+=(\"$_IOS_APP_ID\")\n  fi\n\n  # config.sk_ad_network_items\n  _SK_AD_NETWORK_ITEMS=$(getJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"sk_ad_network_items\")\n  if [[ $_SK_AD_NETWORK_ITEMS ]]; then\n    _PLIST_ENTRY_KEYS+=(\"SKAdNetworkItems\")\n    _PLIST_ENTRY_TYPES+=(\"array\")\n    _PLIST_ENTRY_VALUES+=(\"\")\n\n    oldifs=$IFS\n    IFS=\"\n\"\n    array=($(echo \"$_SK_AD_NETWORK_ITEMS\"))\n    IFS=$oldifs\n    for i in \"${!array[@]}\"; do\n      _PLIST_ENTRY_KEYS+=(\"SKAdNetworkItems:$i:SKAdNetworkIdentifier\")\n      _PLIST_ENTRY_TYPES+=(\"string\")\n      _PLIST_ENTRY_VALUES+=(\"${array[i]}\")  \n    done\n  fi\n\n    # config.user_tracking_usage_description\n  _USER_TRACKING_USAGE_DESCRIPTION=$(getJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"user_tracking_usage_description\")\n  if [[ $_USER_TRACKING_USAGE_DESCRIPTION ]]; then\n    _PLIST_ENTRY_KEYS+=(\"NSUserTrackingUsageDescription\")\n    _PLIST_ENTRY_TYPES+=(\"string\")\n    _PLIST_ENTRY_VALUES+=(\"$_USER_TRACKING_USAGE_DESCRIPTION\")\n  fi\nelse\n  _PLIST_ENTRY_KEYS+=(\"google_mobile_ads_json_raw\")\n  _PLIST_ENTRY_TYPES+=(\"string\")\n  _PLIST_ENTRY_VALUES+=(\"$_JSON_OUTPUT_BASE64\")\n  echo \"warning:   A ${_JSON_FILE_NAME} file was not found, whilst this file is optional it is recommended to include it to auto-configure services.\"\nfi;\n\necho \"info: 2) Injecting Info.plist entries: \"\n\n# Log out the keys we're adding\nfor i in \"${!_PLIST_ENTRY_KEYS[@]}\"; do\n  echo \"    ->  $i) ${_PLIST_ENTRY_KEYS[$i]}\" \"${_PLIST_ENTRY_TYPES[$i]}\" \"${_PLIST_ENTRY_VALUES[$i]}\"\ndone\n\nif ! [[ -f \"${_TARGET_PLIST}\" ]]; then\n  echo \"error: unable to locate Info.plist to set properties. App will crash without GADApplicationIdentifier set.\"\n  exit 1\nfi\n\nif ! [[ $_IOS_APP_ID ]]; then\n  echo \"error: ios_app_id key not found in react-native-google-mobile-ads key in app.json. App will crash without it.\"\n  exit 1\nfi\n\nfor plist in \"${_TARGET_PLIST}\" \"${_DSYM_PLIST}\" ; do\n  if [[ -f \"${plist}\" ]]; then\n\n    # paths with spaces break the call to setPlistValue. temporarily modify\n    # the shell internal field separator variable (IFS), which normally\n    # includes spaces, to consist only of line breaks\n    oldifs=$IFS\n    IFS=\"\n\"\n\n    for i in \"${!_PLIST_ENTRY_KEYS[@]}\"; do\n      setPlistValue \"${_PLIST_ENTRY_KEYS[$i]}\" \"${_PLIST_ENTRY_TYPES[$i]}\" \"${_PLIST_ENTRY_VALUES[$i]}\" \"${plist}\"\n    done\n\n    # restore the original internal field separator value\n    IFS=$oldifs\n  else\n    echo \"warning:   A Info.plist build output file was not found (${plist})\"\n  fi\ndone\n\necho \"info: <- ${_PROJECT_ABBREVIATION} build script finished\"\n\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 
@@ -1269,7 +662,7 @@
 /* Begin XCBuildConfiguration section */
 		00E356F61AD99517003FC87E /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 0668531BBE5F16A1CA5CB20B /* Pods-tnibro-tnibroTests.debug.xcconfig */;
+			baseConfigurationReference = BEBA0B58A50BB80F347ABCE6 /* Pods-tnibro-tnibroTests.debug.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
@@ -1297,7 +690,7 @@
 		};
 		00E356F71AD99517003FC87E /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 30BA0AE1685F12994B0853A1 /* Pods-tnibro-tnibroTests.release.xcconfig */;
+			baseConfigurationReference = D1F4A06FF902E783D41F0FC0 /* Pods-tnibro-tnibroTests.release.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
@@ -1322,7 +715,7 @@
 		};
 		13B07F941A680F5B00A75B9A /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 91846D2AFAEB6E22242035F9 /* Pods-tnibro.debug.xcconfig */;
+			baseConfigurationReference = 24EFC76B23542E0C9969F06E /* Pods-tnibro.debug.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -1357,7 +750,7 @@
 		};
 		13B07F951A680F5B00A75B9A /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = B176DF2833ACA392917E43BB /* Pods-tnibro.release.xcconfig */;
+			baseConfigurationReference = 0AB03A70D664046E28ED14A7 /* Pods-tnibro.release.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -1391,7 +784,7 @@
 		};
 		1FFA921F2A6140660048EC9E /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 33CA7346E102AABF6CA845F8 /* Pods-OneSignalNotificationServiceExtension.debug.xcconfig */;
+			baseConfigurationReference = E29C05CCE4D3E84EAD0422F1 /* Pods-OneSignalNotificationServiceExtension.debug.xcconfig */;
 			buildSettings = {
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
@@ -1432,7 +825,7 @@
 		};
 		1FFA92202A6140660048EC9E /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 9D067393834B02D2AA4D991D /* Pods-OneSignalNotificationServiceExtension.release.xcconfig */;
+			baseConfigurationReference = 4EA5980642E15AB79C956260 /* Pods-OneSignalNotificationServiceExtension.release.xcconfig */;
 			buildSettings = {
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
@@ -1541,7 +934,10 @@
 					"-DFOLLY_MOBILE=1",
 					"-DFOLLY_USE_LIBCPP=1",
 				);
-				OTHER_LDFLAGS = "$(inherited)  ";
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					" ",
+				);
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 			};
@@ -1612,7 +1008,10 @@
 					"-DFOLLY_MOBILE=1",
 					"-DFOLLY_USE_LIBCPP=1",
 				);
-				OTHER_LDFLAGS = "$(inherited)  ";
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					" ",
+				);
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;

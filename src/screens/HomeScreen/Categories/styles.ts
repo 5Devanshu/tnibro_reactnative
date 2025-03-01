@@ -40,7 +40,7 @@ const styles = StyleSheet.create({
   image: {
     height: scaleWidth(48),
     width: scaleWidth(48),
-    resizeMode:'contain'
+    resizeMode:'center'
   },
   categoryText: {
     textAlign: 'center',

@@ -29,7 +29,7 @@ import {navigation} from '../../../Navigation/NavigationService';
 import {ROUTE_NAME, styleBase} from '../../../Constants/enums';
 import analytics from '@react-native-firebase/analytics';
 import { RAZORPAY_INFORMATION } from '../../../constants';
-// import { AppEventsLogger } from 'react-native-fbsdk-next';
+import { AppEventsLogger } from 'react-native-fbsdk-next';
 
 interface SubscriptionScreenProps {
   //
@@ -110,11 +110,11 @@ const PlanDetailScreen: React.FC<SubscriptionScreenProps> = React.memo(({route})
               billing_date: next_billing_at,
             };
             dispatch(PaymentVerify({...dataobj, ...paymentObj}));
-            // AppEventsLogger.logEvent('thankyou_event_fb', {
-            //   status: 'Success',
-            //   amount: paymentObj.amount,
-            //   timestamp: new Date().toISOString()
-            // });
+            AppEventsLogger.logEvent('thankyou_event_fb', {
+              status: 'Success',
+              amount: paymentObj.amount,
+              timestamp: new Date().toISOString()
+            });
             analytics().logEvent('thankyou_event', {
               status: 'Success',
               amount: paymentObj.amount,

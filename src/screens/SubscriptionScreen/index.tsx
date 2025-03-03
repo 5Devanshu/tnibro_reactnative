@@ -46,7 +46,7 @@ import { addCommaToCurrency } from '../../utils/digitCommaSeparator';
 import analytics from '@react-native-firebase/analytics';
 import { RAZORPAY_INFORMATION } from '../../constants';
 import BannerCarousel from '../HomeScreen/Banner';
-// import { AppEventsLogger } from 'react-native-fbsdk-next';
+import { AppEventsLogger } from 'react-native-fbsdk-next';
 
 interface SubscriptionScreenProps {
   //   navigation: any;
@@ -240,11 +240,11 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = isShowBack => {
             amount: ispaymentOrderSuccess?.user_payment_details?.amount,
           };
           dispatch(PaymentVerify({ ...dataobj, ...paymentObj }));
-          // AppEventsLogger.logEvent('thankyou_event_fb', {
-          //   status: 'Success',
-          //   amount: paymentObj.amount,
-          //   timestamp: new Date().toISOString()
-          // });
+          AppEventsLogger.logEvent('thankyou_event_fb', {
+            status: 'Success',
+            amount: paymentObj.amount,
+            timestamp: new Date().toISOString()
+          });
           analytics().logEvent('thankyou_event', {
             status: 'Success',
             amount: paymentObj.amount,

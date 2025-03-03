@@ -1,4 +1,4 @@
-import { View, Text, SafeAreaView, StyleSheet } from 'react-native';
+import { Text, SafeAreaView, StyleSheet, ScrollView } from 'react-native';
 import React from 'react';
 import TitleWithBackBtnHeader from '../../Components/BackButton/TitleWithBackBtnHeader';
 import { CONSTANT_TEXT } from '../../Constants/enums';
@@ -12,7 +12,7 @@ export default function AboutUsScreen() {
         centerTitle={CONSTANT_TEXT.ABOUT_US} 
         onPressBackArrow={() => goBack()} 
       />
-      <View style={styles.contentContainer}>
+      <ScrollView style={styles.contentContainer}>
         <Text style={styles.heading}>Welcome to Stock Yaari Technologies Private Limited</Text>
         {/* <Text style={styles.subHeading}>From The Founder Desk</Text> */}
         <Text style={styles.paragraph}>
@@ -27,7 +27,7 @@ export default function AboutUsScreen() {
         <Text style={styles.paragraph}>
           Thank you for being part of the StockYaari journey.
         </Text>
-      </View>
+      </ScrollView>
     </SafeAreaView>
   );
 }

@@ -21,6 +21,8 @@ import InactiveSubscription from '../assets/svg/BottomTabIcon/InactiveSubscripti
 import ActiveWhatsapp from '../assets/svg/BottomTabIcon/ActiveWhatsapp';
 import InactiveRefer from '../assets/svg/BottomTabIcon/InactiveRefer';
 import ActiveRefer from '../assets/svg/BottomTabIcon/ActiveRefer';
+import DiamondAnimation from '../assets/animation/diamond';
+
 
 const Tab = createBottomTabNavigator();
 const WHATSAPP_URL = 'https://whatsapp.com/channel/0029VaKLeAKBA1euEWO1Pk18';
@@ -49,6 +51,7 @@ const BottomTabNavigator: React.FC = () => {
       Home: focused ? <ActiveHome /> : <InactiveHome />,
       Stocks: focused ? <ActiveStocks /> : <InactiveStocks />,
       Subscription: focused ? <ActiveSubscription /> : <InactiveSubscription />,
+      // Subscription: focused ? <DiamondAnimation /> : <DiamondAnimation />,
       Refer: focused ? <ActiveRefer /> : <InactiveRefer />,
       Whatsapp: <ActiveWhatsapp />,
     };

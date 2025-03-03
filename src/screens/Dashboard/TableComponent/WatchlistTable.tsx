@@ -38,6 +38,7 @@ import { handleWebViewLink } from '../../../utils/linkings';
 import styles from './watchlistStyles';
 import Popover from 'react-native-popover-view';
 import { addCommaToCurrency } from '../../../utils/digitCommaSeparator';
+import { navigation } from '../../../Navigation/NavigationService';
 
 interface TableComponentProps {
   isdashboardScreenerSuccess: any;
@@ -1406,29 +1407,33 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
                                   flexDirection: 'row',
                                 },
                               ]}>
-                              <Text
-                                allowFontScaling={false}
-                                style={[
-                                  styles.text,
-                                  {
-                                    // textAlign: 'left',
-                                    // marginLeft: 5,
-                                    marginTop: 10,
-                                    flex: 1,
-                                    flexWrap: 'wrap',
-                                  },
-                                ]}>
-                                {symbol}
-                              </Text>
+                              <TouchableOpacity onPress={() => {
+                                          navigation('SearchDetailScreen', {
+                                            symbol: symbol,
+                                            segment: 'cash',
+                                          });
+                                        }}>
+                                <Text
+                                  allowFontScaling={false}
+                                  style={[
+                                    styles.text,
+                                    {
+                                      marginTop: 10,
+                                      flex: 1,
+                                      flexWrap: 'wrap',
+                                    },
+                                  ]}>
+                                  {symbol}
+                                </Text>
+                              </TouchableOpacity>
                               <View
                                 style={{
                                   position: 'absolute',
-                                  bottom: 5,
+                                  bottom: 4,
                                   width: '100%',
                                   flexDirection: 'row',
                                   justifyContent: 'center',
                                   alignItems: 'center',
-                                  // left: 0,
                                 }}>
                                 <View>
                                   <TouchableWithoutFeedback
@@ -1528,7 +1533,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
                                 <Text allowFontScaling={false} style={[styles.headertxt]}>
                                   {item?.label}
                                 </Text>
-                               
+
                                 {index == 14 && (
                                   <Popover from={<TouchableOpacity style={{ marginTop: 5 }}>
                                     <Image

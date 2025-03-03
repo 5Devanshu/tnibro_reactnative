@@ -34,7 +34,7 @@ const styles = StyleSheet.create({
   },
   container: {
     backgroundColor: COLORS.PrimaryWhite,
-    borderRadius: scaleWidth(4),
+    borderRadius: scaleWidth(6),
     marginBottom: scaleHeight(21),
     paddingVertical: scaleHeight(12),
     paddingHorizontal: scaleWidth(25),
@@ -72,7 +72,7 @@ const styles = StyleSheet.create({
   },
   buttonsContainer: {
     flexDirection: 'row',
-    justifyContent: 'flex-end',
+    justifyContent: 'space-between',
     marginTop: scaleHeight(17),
   },
   alertButton: {

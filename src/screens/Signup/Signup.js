@@ -1,6 +1,6 @@
-import React, {useEffect, useState} from 'react';
-import {signUp, loginReset} from '../../apis/Onboarding/authenticationSlice';
-import {Formik} from 'formik';
+import React, { useEffect, useState } from 'react';
+import { signUp, loginReset } from '../../apis/Onboarding/authenticationSlice';
+import { Formik } from 'formik';
 import * as Yup from 'yup';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
@@ -17,20 +17,20 @@ import {
   TextInput,
 } from 'react-native';
 import BouncyCheckbox from 'react-native-bouncy-checkbox';
-import {useSelector, useDispatch} from 'react-redux';
+import { useSelector, useDispatch } from 'react-redux';
 import FormInput from '../../Components/FormInput';
-import {PASSWORD_REGEX} from '../../constants';
+import { PASSWORD_REGEX } from '../../constants';
 import styles from './style';
-import {CONSTANT_TEXT} from '../../Constants/enums/constantText';
+import { CONSTANT_TEXT } from '../../Constants/enums/constantText';
 import IMAGES from '../../Constants/enums/ImagesEnum';
-import {normalizeFont, scaleHeight, scaleWidth} from '../../Constants/enums/Dimensions';
+import { normalizeFont, scaleHeight, scaleWidth } from '../../Constants/enums/Dimensions';
 import CountryPicker from 'react-native-country-picker-modal';
 import MainContainer from '../../Components/MainContainer';
 import TitleWithBackBtnHeader from '../../Components/BackButton/TitleWithBackBtnHeader';
-import {COLORS, ROUTE_NAME, styleBase} from '../../Constants/enums';
+import { COLORS, ROUTE_NAME, styleBase } from '../../Constants/enums';
 import FONTS from '../../Constants/enums/Fonts';
-import {goBack} from '../../Navigation/NavigationService';
-import {WebPagesUrl} from '../../Constants/WebPageUrl';
+import { goBack } from '../../Navigation/NavigationService';
+import { WebPagesUrl } from '../../Constants/WebPageUrl';
 
 const abroadUser = {
   email: '',
@@ -43,12 +43,12 @@ const indianUser = {
 
 let signupTimeout = null;
 
-export default function Signup({navigation, route}) {
-  const {height} = Dimensions.get('window');
-  const {referred_by} = route?.params;
+export default function Signup({ navigation, route }) {
+  const { height } = Dimensions.get('window');
+  const { referred_by } = route?.params;
 
   const authenticationData = useSelector(state => state.authentication);
-  const {countrySelected, isSignupSuccess, signuploader, isSignupError, isAccessToken} =
+  const { countrySelected, isSignupSuccess, signuploader, isSignupError, isAccessToken } =
     authenticationData;
   const dispatch = useDispatch();
   const [isPasswordHidden, setPasswordHidden] = useState(true);
@@ -109,7 +109,7 @@ export default function Signup({navigation, route}) {
   useEffect(() => {
     if (isSignupSuccess) {
       // if (countrySelected === 'India') {
-      navigation.navigate('OtpVerify', {referred_by: referred_by});
+      navigation.navigate('OtpVerify', { referred_by: referred_by });
       //   } else if (countrySelected !== 'India') {
       //     if (isSignupSuccess?.response?.email_verified === true) {
       //       // navigation.navigate('Home');
@@ -165,7 +165,7 @@ export default function Signup({navigation, route}) {
 
   return (
     <MainContainer bgColor={COLORS.PrimaryBackGround}>
-      <TitleWithBackBtnHeader centerTitle="Sign up" onPressBackArrow={onPressBack} />
+      <TitleWithBackBtnHeader centerTitle="Sign Up" onPressBackArrow={onPressBack} />
 
       <KeyboardAvoidingView
         style={styles.keyboardAvoidingView}
@@ -180,16 +180,17 @@ export default function Signup({navigation, route}) {
               initialValues={getInitialValuesSet()}
               onSubmit={handleSignup}
               validationSchema={getValidationSchema()}>
-              {({handleChange, handleBlur, handleSubmit, values, errors, touched}) => (
+              {({ handleChange, handleBlur, handleSubmit, values, errors, touched }) => (
                 <View style={styles.form}>
                   <View style={styles.input}>
                     <>
-                      <Text style={styles.maintitle}>Welcome to Stockyaari🤗</Text>
-                      {/* <Text style={styles.subtitle}>Simply enter your phone number to Sign up</Text> */}
+                      <Text style={styles.maintitle}>
+                        New to Stockyaari? <Text style={{ color: COLORS.PrimaryGreen }}>Sign up now!</Text>
+                      </Text>
                       <Text allowFontScaling={false} style={styles.inputLabel}>
                         {CONSTANT_TEXT.PHONE_NO}
                       </Text>
-                      <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
+                      <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
                         <View style={styles.numberContainer}>
                           <CountryPicker
                             countryCode={countryCode}
@@ -205,7 +206,7 @@ export default function Signup({navigation, route}) {
                           autoCapitalize="none"
                           autoCorrect={false}
                           keyboardType="number-pad"
-                          maxLength={15} // Set the maximum length to 10 characters
+                          maxLength={callingCode === '91' ? 10 : 15}
                           onChangeText={handleChange('phoneno')}
                           placeholder="phone number"
                           placeholderTextColor="#4A4A4A"
@@ -216,7 +217,7 @@ export default function Signup({navigation, route}) {
                           formIcon={IMAGES.LOGIN_ICON.Call_Icon}
                         />
                       </View>
-                      <Text allowFontScaling={false} style={{color: 'red', alignSelf: 'flex-end'}}>
+                      <Text allowFontScaling={false} style={{ color: 'red', alignSelf: 'flex-end' }}>
                         {touched.phoneno && errors.phoneno}
                       </Text>
                       {!showInput && (
@@ -287,9 +288,9 @@ export default function Signup({navigation, route}) {
                               allowFontScaling={false}
                               style={[
                                 styles.btnText,
-                                {color: values.phoneno ? COLORS.PrimaryWhite : COLORS.PrimaryBlack},
+                                { color: values.phoneno ? COLORS.PrimaryWhite : COLORS.PrimaryBlack },
                               ]}>
-                              {CONSTANT_TEXT.SIGN_UP}
+                              {'Sign Up'}
                             </Text>
                           </TouchableOpacity>
                         )}
@@ -300,8 +301,8 @@ export default function Signup({navigation, route}) {
                           size={25}
                           fillColor={COLORS.PrimaryGreen}
                           unfillColor={COLORS.PrimaryWhite}
-                          iconStyle={{borderColor: COLORS.PrimaryGreen}}
-                          innerIconStyle={{borderWidth: 2}}
+                          iconStyle={{ borderColor: COLORS.PrimaryGreen }}
+                          innerIconStyle={{ borderWidth: 2 }}
                           onPress={isChecked => setIsTncChecked(isChecked)}
                           disableText
                         />
@@ -318,10 +319,10 @@ export default function Signup({navigation, route}) {
                     </>
                   </View>
 
-                  <TouchableOpacity onPress={goBackLogin} style={{marginTop: 'auto'}}>
+                  <TouchableOpacity onPress={goBackLogin} style={{ marginTop: 'auto' }}>
                     <Text allowFontScaling={false} style={styles.formFooter}>
                       {CONSTANT_TEXT.ALREADY_HAVE_ACCOUNT}
-                      <Text style={{textDecorationLine: 'underline', color: '#265B26'}}>
+                      <Text style={{ textDecorationLine: 'underline', color: '#265B26' }}>
                         {CONSTANT_TEXT.SIGN_IN_HERE}
                       </Text>
                     </Text>

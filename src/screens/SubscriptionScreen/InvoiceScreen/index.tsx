@@ -1,10 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, Image, StyleSheet, ScrollView } from 'react-native';
+import { View, Text, Image, StyleSheet, ScrollView, SafeAreaView } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import { useIsFocused } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-
-import MainContainer from '../../../Components/MainContainer';
 import TitleWithBackBtnHeader from '../../../Components/BackButton/TitleWithBackBtnHeader';
 import { Loader } from '../../../Components/Loader';
 import { invoice_detail } from '../../../apis/Onboarding/PaymentApi/CreateSubscSlice';
@@ -12,17 +10,16 @@ import { getProfileData } from '../../../apis/Onboarding/authenticationSlice';
 import { formatDate_InNum24 } from '../../../screens/Dashboard/TableComponent/utils';
 import { goBack } from '../../../Navigation/NavigationService';
 
-import { normalizeFont, scaleHeight, scaleWidth } from '../../../Constants/enums';
+import { COLORS, normalizeFont, scaleHeight, scaleWidth } from '../../../Constants/enums';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
 import FONTS from '../../../Constants/enums/Fonts';
-import Header from '../../../Components/Header';
 
-const InvoiceScreen = ({ route  }) => {
+const InvoiceScreen = ({ route }) => {
   const { id } = route.params;
   const dispatch = useDispatch();
   const isFocused = useIsFocused();
 
-  const [userInvoice, setUserInvoice] = useState('');
+  const [userInvoice, setUserInvoice] = useState([]);
 
   const { isinvoiceload, isinvoiceSuccess } = useSelector((state) => state.CreateSubscSlice);
   const { getProfileSuccess } = useSelector((state) => state.authentication);
@@ -55,14 +52,14 @@ const InvoiceScreen = ({ route  }) => {
 
   useEffect(() => {
     if (isinvoiceSuccess?.response) {
-      setUserInvoice(isinvoiceSuccess.response);
+      const parsedInvoice = JSON.stringify(isinvoiceSuccess?.response);
+      setUserInvoice(parsedInvoice);
     }
   }, [isinvoiceSuccess]);
 
   return (
-    <MainContainer bgColor="#fff">
+    <SafeAreaView style={{flex:1,backgroundColor:COLORS.PrimaryBackGround}}>
       <TitleWithBackBtnHeader onPressBackArrow={goBack} centerTitle="Invoice" />
-
       {isinvoiceload ? (
         <Loader />
       ) : (
@@ -71,7 +68,7 @@ const InvoiceScreen = ({ route  }) => {
             <Image source={IMAGES.Logotnibro_New} style={styles.logo} />
 
             <Text style={styles.companyInfo} allowFontScaling={false}>
-            STOCK YAARI TECHNOLOGIES pvt. ltd.{'\n'}2nd Floor, Plot No 756{'\n'}Udyog Vihar Phase
+              STOCK YAARI TECHNOLOGIES pvt. ltd.{'\n'}2nd Floor, Plot No 756{'\n'}Udyog Vihar Phase
               5,
               {'\n'}Gurugram Haryana-122016.{'\n'}billing@stockyaari.com {'\n'}GSTIN:
               06ABMCS2604Q1ZV
@@ -110,7 +107,7 @@ const InvoiceScreen = ({ route  }) => {
               <Text style={[styles.text, styles.boldText]} allowFontScaling={false}>TOTAL</Text>
               <Text style={[styles.text, styles.boldText]} allowFontScaling={false}>₹{userInvoice?.amount}</Text>
             </View>
-
+{console.log(userInvoice,"userInvoice")}
             <Text style={[styles.text, styles.marginTop]} allowFontScaling={false}>
               Payment Method: Online
             </Text>
@@ -129,14 +126,20 @@ const InvoiceScreen = ({ route  }) => {
           </ScrollView>
         </View>
       )}
-    </MainContainer>
+    </SafeAreaView>
   );
 };
 
 const styles = StyleSheet.create({
   container: {
-    marginHorizontal: scaleWidth(30),
+    marginTop:10,
+    paddingTop: 30,
+    paddingHorizontal: scaleWidth(30),
+    backgroundColor: '#FFF',
     flex: 1,
+    borderTopLeftRadius: 30,  
+    borderTopRightRadius: 30, 
+    overflow: 'hidden',
   },
   scrollView: {
     flex: 1,

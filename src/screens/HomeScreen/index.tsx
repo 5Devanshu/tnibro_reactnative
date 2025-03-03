@@ -10,7 +10,7 @@ import {
   SafeAreaView,
 } from 'react-native';
 import LocationBar from '../../Components/BackButton/LocationBar';
-import {  CONSTANT_TEXT, styleBase, TAB_BAR_NAME } from '../../Constants/enums';
+import { CONSTANT_TEXT, scaleHeight, styleBase, TAB_BAR_NAME } from '../../Constants/enums';
 import CategoryList from './Categories';
 import BannerCarousel from './Banner';
 import GainerListCard from './GainerListCard';
@@ -277,7 +277,7 @@ const HomeScreen: React.FC = () => {
         <ScrollView showsVerticalScrollIndicator={false}>
           {topBannerUrl && <AdvertismentComponent bannerUrl={topBannerUrl} />}
           <CategoryList />
-          {bannerData?.[0] && <BannerCarousel bannerData={bannerData} />}
+          {bannerData?.[0] && <BannerCarousel height={170} carouselStyle={{ flex: 1, marginTop: scaleHeight(29) }} bannerData={bannerData} />}
           {tinymcedata?.[0]?.symbol && (
             <TinymceDataComp text_content={tinymcedata && tinymcedata?.[0]?.symbol} />
           )}

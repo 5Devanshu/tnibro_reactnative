@@ -29,6 +29,7 @@ const styles = StyleSheet.create({
   backIcon: {
     height: scaleWidth(42),
     width: scaleWidth(42),
+    resizeMode:'contain'
   },
 });
 
@@ -36,7 +37,7 @@ export default function TitleWithBackBtnHeader({centerTitle, onPressBackArrow}) 
   return (
     <View style={styles.container}>
       <TouchableOpacity style={styles.backBtnIcon} onPress={onPressBackArrow}>
-        <Image source={IMAGES.Back_Icon} style={styles.backIcon} resizeMode="contain" />
+        <Image source={IMAGES.Back_Icon} style={styles.backIcon}  />
       </TouchableOpacity>
       <Text style={styles.centerText} allowFontScaling={false}>
         {centerTitle}

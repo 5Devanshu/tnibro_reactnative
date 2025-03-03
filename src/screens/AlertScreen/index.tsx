@@ -1,5 +1,5 @@
 import {useDispatch, useSelector} from 'react-redux';
-import {Alert, FlatList, Image, Text, TouchableOpacity, View} from 'react-native';
+import {Alert, FlatList, Image, SafeAreaView, Text, TouchableOpacity, View} from 'react-native';
 import {COLORS} from '../../Constants/enums/colorsEnum';
 import {normalizeFont, scaleHeight} from '../../Constants/enums/Dimensions';
 import IMAGES from '../../Constants/enums/ImagesEnum';
@@ -307,7 +307,7 @@ const AlertScreen: React.FC = () => {
     );
   };
   return (
-    <View style={styles.mainContainer}>
+    <SafeAreaView style={styles.mainContainer}>
       {isLoading ? (
         <View style={styles.loader_Container}>
           <ActivityIndicator size={CONSTANT_TEXT.LARGE} color="blue" />
@@ -338,7 +338,7 @@ const AlertScreen: React.FC = () => {
         onClose={userGuidCloseModal}
         text_content={tinymcedata[0]?.screen_content}
       />}
-    </View>
+    </SafeAreaView>
   );
 };
 export default AlertScreen;

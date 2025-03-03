@@ -8,9 +8,9 @@ const styles = StyleSheet.create({
     height: scaleWidth(22),
     width: scaleWidth(22),
   },
-
   scrollviewDe: {
-    marginHorizontal: scaleWidth(20),
+    marginHorizontal: scaleWidth(20), 
+     marginBottom: scaleWidth(20)
   },
   backIcon: {
     height: scaleHeight(42),
@@ -20,7 +20,7 @@ const styles = StyleSheet.create({
     color: COLORS.Black,
     fontSize: normalizeFont(24),
     fontWeight: 'bold',
-    textAlign: 'center',
+    marginLeft:30,
     flex: 1,
   },
   couponContainer: {
@@ -32,8 +32,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    borderWidth: scaleWidth(1),
-    borderColor: '#BFBFBF',
+    borderWidth: .75,
+    borderColor: '#4A4A4A',
   },
   couponIcon: {
     height: scaleHeight(30),
@@ -41,7 +41,8 @@ const styles = StyleSheet.create({
     marginRight: scaleWidth(19),
   },
   textApplyCoupon: {
-    color: '#777',
+    color: '#4A4A4A',
+    fontWeight:'600',
     fontSize: normalizeFont(16),
     fontFamily: FONTS.RobotoRegular,
   },
@@ -55,12 +56,12 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   gradientStyle: {
-    paddingVertical: scaleHeight(20),
+    paddingVertical: scaleHeight(10),
     paddingHorizontal: scaleWidth(80),
   },
   buttonText: {
     color: '#FFF',
-    fontWeight: '500',
+    fontWeight: '700',
     textAlign: 'center',
     fontSize: normalizeFont(16),
     fontFamily: FONTS.RobotoMedium,
@@ -72,19 +73,32 @@ const styles = StyleSheet.create({
     borderWidth: 0.2,
     alignSelf: 'center',
     borderRadius: scaleWidth(4),
-    padding: 5,
+    padding: 8,
     marginTop: scaleHeight(10),
   },
   bottomContainer: {
+    paddingTop:3,
     backgroundColor: '#fff',
     paddingHorizontal: scaleWidth(20),
-    borderTopWidth: 0.3,
     paddingBottom: scaleHeight(10),
+    ...Platform.select({
+      ios: {
+        shadowColor: 'rgba(0, 0, 0, 0.3)',
+        shadowOffset: {width: 0, height: 2},
+        shadowOpacity: 1,
+        shadowRadius: 3,
+      },
+      android: {
+        elevation: 3,
+      },
+    }),
+    zIndex: 1000,
   },
   iconTick: {
-    height: scaleHeight(22),
-    width: scaleWidth(22),
-    resizeMode:'contain'
+    height: scaleHeight(20),
+    width: scaleWidth(20),
+    resizeMode:'contain',
+    marginRight:5
   },
 });
 export default styles;

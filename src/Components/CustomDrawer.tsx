@@ -8,6 +8,7 @@ import {
   ScrollView,
   Linking,
   Alert,
+  SafeAreaView,
 } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -23,6 +24,7 @@ import { getProfileData, loginReset } from '../apis/Onboarding/authenticationSli
 import { CONSTANT_TEXT } from '../Constants/enums/constantText';
 import SocialMediaContainer from './SocialMediaContainer';
 import FONTS from '../Constants/enums/Fonts';
+import { apiEnviornment } from '../constants';
 
 const CustomDrawerContent = ({ state, navigation }) => {
   const dispatch = useDispatch();
@@ -115,7 +117,7 @@ const CustomDrawerContent = ({ state, navigation }) => {
   };
 
   const Footer = ({ isPremiumUser, bannerUrl }) => {
-    const WHATSAPP_URL = "whatsapp://send?phone=1234567890"; // Replace with your number
+    const WHATSAPP_URL = "whatsapp://send?phone=9355789123";
 
     const handleSupportEmail = () => {
       Alert.alert(
@@ -148,7 +150,7 @@ const CustomDrawerContent = ({ state, navigation }) => {
     return (
       <View style={styles.footerContainer}>
         {/* Banner Section */}
-        {!isPremiumUser && bannerUrl && (<View style={{height:86,margin:20,borderRadius:10,backgroundColor:'#f4f5f7'}}>
+        {!isPremiumUser && bannerUrl && (<View style={{ height: 86, margin: 20, borderRadius: 10, backgroundColor: '#f4f5f7' }}>
           <Image
             source={{ uri: bannerUrl }}
             style={styles.bannerImage}
@@ -163,7 +165,7 @@ const CustomDrawerContent = ({ state, navigation }) => {
 
         {/* Version and Contact */}
         <View style={styles.versionContainer}>
-          <Text style={styles.versionText}>version {DeviceInfo.getVersion()}</Text>
+          <Text style={styles.versionText}>{apiEnviornment === 'STAGING' && <Text style={styles.versionText}>{apiEnviornment} </Text>}version {DeviceInfo.getVersion()}</Text>
           <View style={{ flexDirection: 'row', alignItems: 'center' }}>
             {/* Email Support */}
             <TouchableOpacity onPress={handleSupportEmail}>
@@ -190,7 +192,7 @@ const CustomDrawerContent = ({ state, navigation }) => {
   const { greeting, icon } = getGreetingAndIcon();
 
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container}>
       {/* Greeting Section onPress={() => navigation.navigate('Profile')} */}
       <View style={styles.greetingContainer}>
         <TouchableOpacity disabled >
@@ -262,7 +264,7 @@ const CustomDrawerContent = ({ state, navigation }) => {
 
       {/* Footer Section */}
       <Footer isPremiumUser={isPremiumUser} bannerUrl={bannerUrl} />
-    </View>
+    </SafeAreaView>
   );
 };
 
@@ -276,7 +278,7 @@ const styles = StyleSheet.create({
   drawerItemContainer: { flexDirection: 'row', alignItems: 'center', paddingVertical: scaleHeight(8), marginLeft: scaleWidth(20), backgroundColor: '#F4F5F7', borderRadius: scaleWidth(15), marginTop: scaleHeight(15), paddingHorizontal: scaleWidth(12) },
   drawerIcon: { height: scaleHeight(44), width: scaleWidth(44) },
   drawerLabel: { marginLeft: scaleWidth(12), fontSize: normalizeFont(14), fontWeight: '400', color: COLORS.PrimaryBlack },
-  footerContainer: { marginBottom: scaleHeight(20), width: '100%'},
+  footerContainer: { marginBottom: scaleHeight(20), width: '100%' },
   bannerImage: { height: scaleHeight(95), width: '70%', alignSelf: 'center', marginTop: scaleHeight(8) },
   divider: { borderBottomWidth: 0.6, borderColor: '#4A4A4A', marginVertical: 10 },
   versionContainer: { marginLeft: scaleWidth(20) },

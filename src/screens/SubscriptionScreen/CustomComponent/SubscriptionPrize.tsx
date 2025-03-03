@@ -1,76 +1,138 @@
-import React, {FC, useEffect, useState} from 'react';
-import {View, Text, TouchableOpacity, Image, StyleSheet, Dimensions, Platform} from 'react-native';
-import {normalizeFont, scaleHeight, scaleWidth} from '../../../Constants/enums';
-import LinearGradient from 'react-native-linear-gradient';
+import React, { memo, useMemo } from 'react';
+import { View, Text, TouchableOpacity, Image, StyleSheet } from 'react-native';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
 import FONTS from '../../../Constants/enums/Fonts';
-import {COLORS} from '../../../Constants/enums/colorsEnum';
 import { addCommaToCurrency } from '../../../utils/digitCommaSeparator';
 
-const {height} = Dimensions.get('window');
+const SubscriptionPrize = ({ item, selectedItem, handleSubscriptionPrize }) => {
+  const isSelected = useMemo(() => selectedItem?.plan_code === item.plan_code, [selectedItem?.plan_code, item?.plan_code]);
 
-const SubscriptionPrize = props => {
-  const {item, selectedItem, handleubscriptionPrize} = props;
+  // Determine plan type and suffix dynamically
+  const planType = item.interval_unit === 'years' ? 'Yearly' : item.interval_unit === 'months' ? 'Monthly' : '';
+  const planSuffix = item.interval_unit === 'years' ? 'y' : 'm';
+
   return (
-    <TouchableOpacity
-      onPress={() => {
-        handleubscriptionPrize(item);
-      }}>
-      <View
-        style={{
-          borderWidth: 0.5,
-          borderColor: '#4BD874',
-          alignItems: 'center',
-          alignSelf: 'flex-start',
-          borderRadius: 12,
-          backgroundColor: '#fff',
-          marginTop: 7,
-          marginRight: 14,
-        }}>
-        {selectedItem?.plan_code === item?.plan_code && (
-          <View style={{position: 'absolute', zIndex: 999, right: -5, top: -5}}>
-            <Image
-              source={IMAGES.TickActive}
-              style={{
-                height: 18,
-                width: 18,
-                borderRadius: 20,
-              }}
-            />
+    <TouchableOpacity style={styles.container} onPress={() => handleSubscriptionPrize?.(item)}>
+      {item.interval_unit === 'years' && (  // 👈 Show "MOST POPULAR" only for the first item
+        <View style={styles.popularBadge}>
+          <Text style={styles.popularText}>MOST POPULAR</Text>
+        </View>
+      )}
+
+      <View style={[styles.card, isSelected && styles.selectedCard]}>
+        <View style={styles.row}>
+          <TouchableOpacity onPress={() => handleSubscriptionPrize?.(item)} style={styles.iconTextRow}>
+            <Image source={isSelected ? IMAGES.Checked : IMAGES.UnChecked} style={styles.icon} />
+            <Text style={styles.planType}>{planType}</Text>
+          </TouchableOpacity>
+          <Text style={styles.price}>
+            ₹{addCommaToCurrency(item.price)}
+            <Text style={styles.priceSuffix}>/{planSuffix}</Text>
+          </Text>
+        </View>
+
+        <View style={styles.row}>
+          <Text style={styles.description}>
+            {planType === 'Monthly'
+              ? 'Pay monthly, enjoy Stockyaari'
+              : planType === 'Yearly'
+                ? 'Pay for a full year'
+                : 'Pay weekly, enjoy Stockyaari'}
+          </Text>
+          <View style={styles.capsule}>
+            <Text style={styles.subText}>₹29/month</Text>
           </View>
-        )}
-        <LinearGradient colors={['#4BD874', '#2E8447']} style={{borderRadius: 12}}>
-          <View
-            style={{
-              alignItems: 'center',
-              paddingHorizontal: 11,
-              paddingVertical: 23,
-            }}>
-            <Text
-              style={{
-                color: '#FFF',
-                fontSize: normalizeFont(16),
-                fontFamily: FONTS.RobotoMedium,
-              }}
-              allowFontScaling={false}>
-              {item?.interval} {item?.interval_unit}
-            </Text>
-            <Text
-              style={{
-                color: '#FFF',
-                fontSize: normalizeFont(22),
-                fontFamily: FONTS.RobotoBold,
-              }}
-              allowFontScaling={false}>
-              {addCommaToCurrency(item?.price)}
-            </Text>
-          </View>
-        </LinearGradient>
+        </View>
       </View>
     </TouchableOpacity>
   );
 };
 
-export default React.memo(SubscriptionPrize);
+export default memo(SubscriptionPrize);
 
-const styles = StyleSheet.create({});
+const styles = StyleSheet.create({
+  container: {
+    marginVertical: 10,
+    width: '100%',
+  },
+  card: {
+    borderWidth: 1.5,
+    borderColor: '#8E8E8E',
+    backgroundColor: '#fff',
+    borderRadius: 12,
+    padding: 16,
+    alignItems: 'center',
+  },
+  selectedCard: {
+    borderColor: '#228B22',
+    borderWidth: 2,
+  },
+  popularBadge: {
+    position: 'absolute',
+    left: 18,
+    top: -8,
+    backgroundColor: '#228B22',
+    paddingHorizontal: 10,
+    paddingVertical: 3,
+    borderRadius: 5,
+    zIndex: 1,
+  },
+  popularText: {
+    color: '#fff',
+    fontFamily: FONTS.RobotoBold,
+    fontSize: 10,
+    textAlign: 'center',
+  },
+  row: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    width: '100%',
+    alignItems: 'center',
+    marginBottom: 10,
+  },
+  iconTextRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  icon: {
+    height: 18,
+    width: 18,
+    marginRight: 6,
+    resizeMode:'contain'
+  },
+  planType: {
+    fontSize: 20,
+    fontFamily: FONTS.RobotoMedium,
+    color: '#151716',
+  },
+  price: {
+    fontSize: 21,
+    fontFamily: FONTS.RobotoBold,
+    color: '#151716',
+  },
+  priceSuffix: {
+    color: '#8E8E8E',
+    marginLeft: 4,
+    fontSize: 16,
+  },
+  capsule: {
+    borderRadius: 15,
+    overflow: 'hidden',
+  },
+  subText: {
+    fontSize: 12,
+    fontFamily: FONTS.RobotoRegular,
+    color: '#fff',
+    backgroundColor: '#228B22',
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: 15,
+    textAlign: 'center',
+  },
+  description: {
+    marginLeft: 25,
+    fontSize: 13,
+    fontFamily: FONTS.RobotoRegular,
+    color: '#6D6D6D',
+  },
+});

@@ -105,9 +105,10 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#DAE3E9',
     borderRadius: scaleWidth(16),
-    width: scaleWidth(260),
+    width: scaleWidth(300),
   },
   title: {
+    marginTop:5,
     fontSize: normalizeFont(12),
     fontWeight: 'bold',
     marginBottom: scaleHeight(10),

@@ -10,7 +10,7 @@ import {
   scaleHeight,
   scaleWidth,
 } from '../../Constants/enums';
-import {navigation} from '../../Navigation/NavigationService';
+import {goBack, navigation} from '../../Navigation/NavigationService';
 import FONTS from '../../Constants/enums/Fonts';
 
 const styles = StyleSheet.create({
@@ -69,6 +69,9 @@ const HeaderBar = () => {
   };
   return (
     <View style={[styles.container, styles.inRow]}>
+       <TouchableOpacity style={{ marginRight:8}} onPress={goBack}>
+                  <Image source={IMAGES.Back_IconDark} style={style.backIcon} />
+                </TouchableOpacity>
       <TouchableOpacity
         style={[styles.inRow, styles.searchBar]}
         activeOpacity={1}
@@ -114,5 +117,9 @@ const style = StyleSheet.create({
     backgroundColor: '#228B22',
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  backIcon: {
+    height: scaleHeight(42),
+    width: scaleWidth(42),
   },
 });

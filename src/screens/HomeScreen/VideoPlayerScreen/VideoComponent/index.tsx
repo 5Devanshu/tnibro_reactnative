@@ -1,13 +1,7 @@
-import React, {useState} from 'react';
-import {View, Text, Image, StyleSheet, TouchableOpacity} from 'react-native';
+import React, { useState, useCallback } from 'react';
+import { View, Text, Image, StyleSheet, TouchableOpacity } from 'react-native';
 import YouTube from 'react-native-youtube-iframe';
-import {
-  COLORS,
-  normalizeFont,
-  scaleHeight,
-  scaleWidth,
-  styleBase,
-} from '../../../../Constants/enums';
+import { COLORS, normalizeFont, scaleHeight, scaleWidth, styleBase } from '../../../../Constants/enums';
 import FONTS from '../../../../Constants/enums/Fonts';
 
 interface VideoProps {
@@ -19,46 +13,49 @@ interface VideoProps {
   };
 }
 
-const VideoComponent: React.FC<VideoProps> = ({video}) => {
+const VideoComponent: React.FC<VideoProps> = ({ video }) => {
   const [isExpanded, setIsExpanded] = useState(false);
+
+  const toggleExpand = useCallback(() => setIsExpanded(prev => !prev), []);
+
   const extractVideoId = (url: string): string | null => {
-    const regExp =
-      /^.*(youtu.be\/|v\/|\/u\/\w\/|embed\/|watch\?v=|\&v=|\?v=|\&v=|v=|youtu.be\/|\/shorts\/)([^#\&\?]*).*/;
-    const match = url.match(regExp);
-    return match && match[2].length === 11 ? match[2] : null;
+    const match = url.match(/(?:v=|\/)([0-9A-Za-z_-]{11})/);
+    return match ? match[1] : null;
   };
-  const videoId = extractVideoId(video?.video_link);
-  if (!videoId) {
-    return <Text>Invalid video link</Text>;
-  }
+
+  const videoId = extractVideoId(video.video_link);
+  if (!videoId) return <Text>Invalid video link</Text>;
+
   return (
     <View style={styles.container}>
-      {/* <Image source={{uri: video?.thumbnail}} style={styles.thumbnail} /> */}
-      <TouchableOpacity onPress={() => setIsExpanded(!isExpanded)}>
-        <View style={styleBase.inrowspaceBetween}>
-          {!isExpanded && (
+      {!isExpanded ? (
+        <TouchableOpacity onPress={toggleExpand}>
+          <View style={styleBase.inrowspaceBetween}>
             <View style={styles.thumbnailContainer}>
-              <Image source={{uri: video?.thumbnail_url}} style={styles.thumbnail} />
+              <Image source={{ uri: video.thumbnail_url }} style={styles.thumbnail} />
             </View>
-          )}
-          <View style={{flex: 1}}>
-            {isExpanded && (
-              <YouTube
-                videoId={videoId}
-                height={200}
-                play={false}
-                onReady={() => console.log('ready---')}
-                onChangeState={e => console.log('onchange', e)}
-                onError={e => console.log('error', e)}
-              />
-            )}
-            <Text style={styles.title} numberOfLines={3}>
-              {video?.title}
-            </Text>
-            {!isExpanded && <Text style={styles.title}>{video?.length}</Text>}
+            <View style={styles.videoDetails}>
+              <Text style={styles.title} numberOfLines={3}>
+                {video.title}
+              </Text>
+            </View>
           </View>
+        </TouchableOpacity>
+      ) : (
+        <View style={styles.expandedContainer}>
+          <YouTube
+            videoId={videoId}
+            height={200}
+            play={false}
+            onReady={() => console.log('YouTube Ready')}
+            onChangeState={e => console.log('YouTube State Change:', e)}
+            onError={e => console.log('YouTube Error:', e)}
+          />
+          <Text style={styles.title} numberOfLines={3}>
+            {video.title}
+          </Text>
         </View>
-      </TouchableOpacity>
+      )}
     </View>
   );
 };
@@ -68,7 +65,7 @@ const styles = StyleSheet.create({
     marginBottom: scaleHeight(25),
     padding: 10,
     borderRadius: scaleWidth(10),
-    borderColor: '#777777',
+    borderColor: COLORS.borderGray,
     borderWidth: 1,
   },
   thumbnailContainer: {
@@ -82,13 +79,19 @@ const styles = StyleSheet.create({
     height: scaleHeight(67),
     width: scaleWidth(112),
   },
+  videoDetails: {
+    flex: 1,
+    marginLeft: scaleWidth(16),
+  },
   title: {
     fontSize: normalizeFont(12),
     fontWeight: 'bold',
     marginVertical: scaleHeight(5),
     color: COLORS.PrimaryBlack,
-    marginLeft: scaleWidth(16),
     fontFamily: FONTS.RobotoBold,
+  },
+  expandedContainer: {
+    padding: 5,
   },
 });
 

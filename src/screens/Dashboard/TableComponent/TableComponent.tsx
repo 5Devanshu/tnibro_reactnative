@@ -1370,7 +1370,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
 
                             <View style={styles.IconContainer}>
                               <TouchableOpacity
-                                style={{ flexDirection: 'row', backgroundColor: '#F1F5F9',borderRadius:10 }}
+                                style={{ flexDirection: 'row', backgroundColor: '#F1F5F9', borderRadius: 10 }}
                                 onPress={() => handleAlertSubscribe(symbol, symbol_id)}>
                                 {is_user_alert ? (
                                   <Image
@@ -1392,9 +1392,9 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                     fontSize: normalizeFont(11),
                                     color: '#37383A',
                                     fontFamily: FONTS.RobotoBold,
-                                    padding:2,
-                                    paddingLeft:0,
-                                    paddingHorizontal:6,
+                                    padding: 2,
+                                    paddingLeft: 0,
+                                    paddingHorizontal: 6,
                                     marginTop: 10,
                                     alignItems: 'center',
                                   }}>
@@ -1402,29 +1402,29 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                 </Text>
                               </TouchableOpacity>
                               <TouchableOpacity
-                                style={{ flexDirection: 'row', backgroundColor: '#F1F5F9',borderRadius:10,marginTop:10 }}
+                                style={{ flexDirection: 'row', backgroundColor: '#F1F5F9', borderRadius: 10, marginTop: 10 }}
                                 onPress={() => handleWatchlistBox(symbol, symbol_id)}>
                                 {is_watchlist ? (
-                                    <Image //watchlist icon
-                                      alt=""
-                                      style={[styles.alertIcon]}
-                                      source={IMAGES.Save_Icon}
-                                    />
-                                  ) : (
-                                    <Image //watchlist icon
-                                      alt=""
-                                      style={[styles.alertIcon]}
-                                      source={IMAGES.unsaveicon}
-                                    />
-                                  )}
+                                  <Image //watchlist icon
+                                    alt=""
+                                    style={[styles.alertIcon]}
+                                    source={IMAGES.Save_Icon}
+                                  />
+                                ) : (
+                                  <Image //watchlist icon
+                                    alt=""
+                                    style={[styles.alertIcon]}
+                                    source={IMAGES.unsaveicon}
+                                  />
+                                )}
                                 <Text
                                   style={{
                                     fontSize: normalizeFont(11),
                                     color: '#37383A',
                                     fontFamily: FONTS.RobotoBold,
-                                    padding:2,
-                                    paddingLeft:0,
-                                    paddingHorizontal:6,
+                                    padding: 2,
+                                    paddingLeft: 0,
+                                    paddingHorizontal: 6,
                                     marginTop: 10,
                                     alignItems: 'center',
                                   }}>
@@ -1510,27 +1510,27 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                         : IMAGES.Sorting_Up
                                     }
                                   />
-                                )} 
+                                )}
                               {index !== 2 && index !== 3 && (
-                               
-                                 <Popover
-                                 from={
-                                   <TouchableOpacity>
+
+                                <Popover
+                                  from={
+                                    <TouchableOpacity>
                                       <Image
-                                    source={item?.icon}
-                                    style={{
-                                      height: scaleHeight(18),
-                                      width: scaleWidth(15),
-                                      marginRight: scaleWidth(3),
-                                      marginTop: scaleHeight(3),
-                                      resizeMode:'contain'
-                                    }}
-                                  />
-                                   </TouchableOpacity>
-                                 }
-                                 popoverStyle={style.popUpStyle}>
-                                 <Text style={style.interText}>{Suggestiondata[index]?.address}</Text>
-                               </Popover>
+                                        source={item?.icon}
+                                        style={{
+                                          height: scaleHeight(18),
+                                          width: scaleWidth(15),
+                                          marginRight: scaleWidth(3),
+                                          marginTop: scaleHeight(3),
+                                          resizeMode: 'contain'
+                                        }}
+                                      />
+                                    </TouchableOpacity>
+                                  }
+                                  popoverStyle={style.popUpStyle}>
+                                  <Text style={style.interText}>{Suggestiondata[index]?.address}</Text>
+                                </Popover>
                               )}
 
                               {index == 9 && ( // previoues candlestick pattern
@@ -1655,15 +1655,10 @@ const TableComponent: React.FC<TableComponentProps> = ({
                           </View>
                           {index === 0 && (
                             <View style={{ paddingTop: 5, marginBottom: 5 }}>
-                              {/* <Text style={styles.headertxt}>{'Scroll'}</Text> */}
-                            <TouchableOpacity onPress={handleScroll} style={{ marginTop: 15 }}>
-                              <AntDesign 
-                                name={scrollDirection === 'right' ? 'arrowright' : 'arrowleft'} 
-                                size={20} 
-                                color={'#000'} 
-                              />
-                            </TouchableOpacity>
-                          </View>
+                              <TouchableOpacity onPress={handleScroll} style={{ marginTop: 15 }}>
+                                <Image source={IMAGES.scroll} style={{ height: 28, width: 28, resizeMode: 'contain' }} />
+                              </TouchableOpacity>
+                            </View>
                           )}
                         </View>
 

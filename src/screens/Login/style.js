@@ -35,17 +35,17 @@ const styles = StyleSheet.create({
     color: '#151716',
     fontSize: normalizeFont(22),
     fontFamily: FONTS.RobotoBold,
-    marginBottom: scaleHeight(18),
+    marginBottom: scaleHeight(14),
   },
   subtitle: {
     color: '#4A4A4A',
-    fontSize: normalizeFont(14),
+    fontSize: normalizeFont(15),
     fontFamily: FONTS.RobotoRegular,
     marginBottom: scaleHeight(22),
   },
   inputLabel: {
     fontSize: normalizeFont(12),
-    color: '#151716',
+    color: '#000',
     marginBottom: scaleHeight(12),
     fontFamily: FONTS.RobotoRegular,
   },
@@ -124,7 +124,7 @@ const styles = StyleSheet.create({
   btnText: {
     fontSize: normalizeFont(16),
     lineHeight: 26,
-    fontWeight: '600',
+    fontWeight: '700',
     fontFamily: FONTS.RobotoRegular,
   },
   formFooter: {

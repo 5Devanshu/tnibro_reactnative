@@ -1,5 +1,5 @@
-import React, {memo} from 'react';
-import {View, Text, Image, StyleSheet, ScrollView, TouchableOpacity} from 'react-native';
+import React, { memo } from 'react';
+import { View, Text, Image, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
 import {
   COLORS,
   CONSTANT_TEXT,
@@ -10,7 +10,7 @@ import {
 } from '../../../Constants/enums';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
 import FONTS from '../../../Constants/enums/Fonts';
-import {navigation} from '../../../Navigation/NavigationService';
+import { navigation } from '../../../Navigation/NavigationService';
 import { addCommaToCurrency } from '../../../utils/digitCommaSeparator';
 
 interface IndexData {
@@ -21,7 +21,7 @@ interface MyComponentProps {
   topTrending: any;
 }
 const TrendingStockCard: React.FC<IndexData> = props => {
-  const {item, index} = props;
+  const { item, index } = props;
   return (
     <View style={styles.cardContainer} key={index.toString()}>
       <TouchableOpacity
@@ -32,20 +32,8 @@ const TrendingStockCard: React.FC<IndexData> = props => {
           });
         }}
         activeOpacity={1}>
-        <View style={[styleBase.inrowspaceBetween, {paddingHorizontal: scaleWidth(12)}]}>
-          {/* left Side data */}
+        <View style={[styleBase.inrowspaceBetween, { paddingHorizontal: scaleWidth(12) }]}>
           <View style={[styleBase.inRow]}>
-            {/* <Image
-              source={
-                item?.recommendation === 'Buy'
-                  ? IMAGES.HOME_SCREEN_ICON.GREEN_FLAG
-                  : IMAGES.HOME_SCREEN_ICON.RED_FLAG
-              }
-              style={{
-                height: scaleWidth(24),
-                width: scaleWidth(24),
-              }}
-            /> */}
             <View>
               <View style={styleBase.inRow}>
                 <Text style={styles.stockname} allowFontScaling={false}>
@@ -65,40 +53,37 @@ const TrendingStockCard: React.FC<IndexData> = props => {
               <Text
                 style={[
                   styles.stocksignal,
-                  {color: item?.recommendation === 'Buy' ? '#228B22' : '#FF4D4F'},
+                  { color: item?.recommendation === 'Buy' ? '#228B22' : '#FF4D4F' },
                 ]}>
                 {item?.recommendation === 'Buy' ? 'GREEN SIGNAL' : 'RED ALERT'}
               </Text>
             </View>
           </View>
-          {/* right side */}
-          <View style={{marginLeft: scaleWidth(25)}}>
+          <View style={{ marginLeft: scaleWidth(25) }}>
             <Text
               style={[
                 styles.closePrice,
-                {color: item?.pChange >= 0 ? COLORS.PrimaryGreen : COLORS.Binance_red},
+                { color: item?.pChange >= 0 ? COLORS.PrimaryGreen : COLORS.Binance_red },
               ]}
               allowFontScaling={false}>
               ₹{addCommaToCurrency(item?.close)}
               {' '}
-              <Text style={{fontSize: normalizeFont(10), fontFamily: FONTS.RobotoRegular}}>
+              <Text style={{ fontSize: normalizeFont(10), fontFamily: FONTS.RobotoRegular }}>
                 ({item?.pChange}%)
               </Text>
             </Text>
-            {/* <Text style={styles.txtCMP} allowFontScaling={false}>
-              Current Market Price
-            </Text> */}
           </View>
         </View>
-        {/* bottom row */}
         <View
           style={[
             {
               backgroundColor: COLORS.PrimaryBackGround,
               paddingHorizontal: scaleWidth(12),
-              paddingVertical: scaleHeight(10),
+              paddingVertical: scaleHeight(5),
               marginHorizontal: 1,
-              marginVertical: scaleHeight(10),
+              marginTop: scaleHeight(10),
+              borderBottomLeftRadius: 8,
+              borderBottomRightRadius: 8
             },
           ]}>
           <View style={styleBase.inrowspaceBetween}>
@@ -122,20 +107,16 @@ const TrendingStockCard: React.FC<IndexData> = props => {
 };
 
 const TrendingStock: React.FC<MyComponentProps> = props => {
-  const {topTrending} = props;
+  const { topTrending } = props;
   const handlePress = () => {
-    navigation('AllTrendingStockList', {ishowGainer: 'trending'});
+    navigation('AllTrendingStockList', { ishowGainer: 'trending' });
   };
   return (
     <View style={styles.container}>
       <View style={styles.inrows}>
         <View style={styleBase.inRow}>
-          {/* <Image
-            source={IMAGES.HOME_SCREEN_ICON.TOP_TRENDING_ICON}
-            style={{height: scaleWidth(25), width: scaleWidth(25)}}
-          /> */}
           <Text style={styles.headerText} allowFontScaling={false}>
-           Top Trending
+            Top Trending
           </Text>
         </View>
         <TouchableOpacity onPress={handlePress}>
@@ -145,7 +126,7 @@ const TrendingStock: React.FC<MyComponentProps> = props => {
         </TouchableOpacity>
       </View>
       <View style={styles.docsScrollView}>
-        <ScrollView horizontal style={styles.scrollView} showsHorizontalScrollIndicator={false}>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false}>
           {topTrending &&
             topTrending.map((item: any, index: number) => (
               <TrendingStockCard item={item} index={index} key={index.toString()} />
@@ -158,8 +139,6 @@ const TrendingStock: React.FC<MyComponentProps> = props => {
 
 const styles = StyleSheet.create({
   container: {
-    // marginTop: scaleHeight(20),
-    // borderWidth: 1,
   },
   inrows: {
     flexDirection: 'row',
@@ -186,9 +165,6 @@ const styles = StyleSheet.create({
   docsScrollView: {
     paddingLeft: scaleWidth(10),
     backgroundColor: COLORS.PrimaryWhite,
-  },
-  scrollView: {
-    // paddingTop: scaleHeight(25),
   },
   cardContainer: {
     backgroundColor: COLORS.PrimaryWhite,
@@ -222,7 +198,7 @@ const styles = StyleSheet.create({
   },
   stockname: {
     color: COLORS.PrimaryBlack,
-    fontSize: normalizeFont(14),
+    fontSize: normalizeFont(15),
     fontFamily: FONTS.RobotoBold,
     fontWeight: '700',
     marginLeft: scaleWidth(8),
@@ -233,8 +209,7 @@ const styles = StyleSheet.create({
     marginLeft: scaleWidth(8),
   },
   closePrice: {
-    // color: '#339502',
-    fontSize: normalizeFont(14),
+    fontSize: normalizeFont(15),
     fontFamily: FONTS.RobotoMedium,
   },
   txtCMP: {
@@ -245,13 +220,16 @@ const styles = StyleSheet.create({
     fontWeight: '400',
   },
   Txtvolume: {
-    color: COLORS.SecondaryBlack,
-    fontSize: normalizeFont(10),
-    fontFamily: FONTS.RobotoRegular,
+    color: "#000",
+    fontSize: normalizeFont(13),
+    fontFamily: FONTS.RobotoMedium,
+    letterSpacing:.5,
   },
   volumeValue: {
-    color: COLORS.PrimaryBlack,
-    fontSize: normalizeFont(10),
+    color: "#000",
+    fontSize: normalizeFont(13),
+    letterSpacing:.5,
+    fontWeight: '700',
     fontFamily: FONTS.RobotoMedium,
   },
 });

@@ -29,6 +29,7 @@ import AdvertismentComponent from '../../../screens/HomeScreen/AdvertismentCompo
 import FontAwesome5 from 'react-native-vector-icons/FontAwesome5'
 import { Menu, MenuOption, MenuOptions, MenuTrigger } from 'react-native-popup-menu';
 import { Loader } from '../../../Components/Loader';
+import AntDesign from 'react-native-vector-icons/AntDesign'
 
 
 
@@ -246,20 +247,15 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({ navigation }) => {
     return (
       <>
         <TouchableOpacity
+          disabled
           style={styles.container}
-        onPress={() =>
-          navigation.navigate('WatchListTable', {
-            watchlist_id: item?.id,
-            name: item?.name,
-            description: item?.description,
-          })
-        }
+
         >
           <View style={styles.header}>
             <Text allowFontScaling={false} style={styles.watchListName} numberOfLines={2}>
               {item?.name}
             </Text>
-            <View style={{ alignItems: 'center', justifyContent: 'center', flexDirection: 'row' }}>
+            <View style={{ alignItems: 'center', justifyContent: 'flex-end', flexDirection: 'row', width: 50, }}>
               {/* <Text allowFontScaling={false} style={styles.count}>
                 {item?.symbol.length}
               </Text> */}
@@ -308,6 +304,15 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({ navigation }) => {
                 {item?.symbol?.length} Stocks
               </Text>
             </TouchableOpacity>
+            <TouchableOpacity style={style.arrowContainer} onPress={() =>
+              navigation.navigate('WatchListTable', {
+                watchlist_id: item?.id,
+                name: item?.name,
+                description: item?.description,
+              })
+            }>
+               <AntDesign name="arrowright" style={style.arrowIcon} />
+            </TouchableOpacity>
           </View>
         </TouchableOpacity>
       </>
@@ -327,10 +332,12 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({ navigation }) => {
             <></>
           ) : (
             <View>
-              <Image
-                source={IMAGES.Empty_watchList}
-                style={{ height: scaleHeight(246), width: scaleWidth(260.82), resizeMode: 'contain' }}
-              />
+              <TouchableOpacity onPress={handleOpenModal}>
+                <Image
+                  source={IMAGES.Empty_watchList}
+                  style={{ height: scaleHeight(246), width: scaleWidth(260.82), resizeMode: 'contain' }}
+                />
+              </TouchableOpacity>
               <Text
                 style={{
                   color: COLORS.PrimaryBlack,
@@ -457,6 +464,23 @@ const style = StyleSheet.create({
   },
   menuText: {
     fontSize: 16,
-    color:'#000'
+    color: '#000'
+  },
+  arrowContainer: {
+    height: 18,
+    width: 18,
+    borderRadius: 9,
+    alignSelf: 'center',
+    marginTop: 2.5,
+    backgroundColor: '#228B22',
+  },
+  arrowIcon: {
+    height: 18,
+    width: 18,
+    borderRadius: 9,
+    alignSelf: 'center',
+    marginTop: 2.5,
+    color: '#FFFFFF',
+    marginLeft: 6,
   },
 });

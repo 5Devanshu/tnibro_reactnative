@@ -3,10 +3,8 @@ import {
   FlatList,
   View,
   Text,
-  TouchableOpacity,
   Platform,
   StyleSheet,
-  Image,
   TouchableWithoutFeedback,
 } from 'react-native';
 import {COLORS, dynamicSize, normalizeFont, scaleHeight, scaleWidth} from '../../Constants/enums';

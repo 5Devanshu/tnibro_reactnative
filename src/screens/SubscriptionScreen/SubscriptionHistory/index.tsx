@@ -1,164 +1,113 @@
-import React, {FC, useEffect} from 'react';
-import {View, Text, TouchableOpacity, ScrollView, FlatList, StyleSheet} from 'react-native';
-import {useDispatch, useSelector} from 'react-redux';
-import {useIsFocused, useNavigation} from '@react-navigation/native';
+import React, { FC, useEffect, useCallback, useState, memo } from 'react';
+import { View, Text, TouchableOpacity, FlatList, StyleSheet } from 'react-native';
+import { useDispatch, useSelector } from 'react-redux';
+import { useIsFocused, useNavigation } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-import {COLORS, styleBase} from '../../../Constants/enums';
-import {popToBack} from '../../../Navigation/NavigationService';
-import {Loader} from '../../../Components/Loader';
-import {payment_history} from '../../../apis/Onboarding/PaymentApi/CreateSubscSlice';
+import { COLORS } from '../../../Constants/enums';
+import { goBack } from '../../../Navigation/NavigationService';
+import { Loader } from '../../../Components/Loader';
+import { payment_history } from '../../../apis/Onboarding/PaymentApi/CreateSubscSlice';
 import TitleWithBackBtnHeader from '../../../Components/BackButton/TitleWithBackBtnHeader';
-import {formatDate_InNumber} from '../../../screens/Dashboard/TableComponent/utils';
+import { formatDate_InNumber } from '../../../screens/Dashboard/TableComponent/utils';
 import MainContainer from '../../../Components/MainContainer';
 import { addCommaToCurrency } from '../../../utils/digitCommaSeparator';
 import styles from './styles';
+import Entypo from 'react-native-vector-icons/Entypo'
 
-interface SubscriptionHistoryProps {
-  //   navigation: any;
-}
-interface IndexData {
-  item: any;
-  index: number;
-}
-const SubscriptionHistory: FC<SubscriptionHistoryProps> = () => {
+const SubscriptionHistory: FC = () => {
   const dispatch = useDispatch();
   const isFocused = useIsFocused();
-  const paymentData = useSelector(state => state.CreateSubscSlice);
-  const {ishistoryload, ispayment_historySuccess} = paymentData;
+  const { ishistoryload, ispayment_historySuccess } = useSelector(state => state.CreateSubscSlice);
 
-  const [userPayment, setUserPayment] = React.useState([]); /// api plaan data response
-  const GetSubsPlan = async () => {
-    let userid = await AsyncStorage.getItem('userId');
-    if (userid) {
-      dispatch(payment_history({userid: userid}));
-    }
-  };
+  const [userPayment, setUserPayment] = useState([]);
+
+  const fetchSubscriptionHistory = useCallback(async () => {
+    const userId = await AsyncStorage.getItem('userId');
+    if (userId) dispatch(payment_history({ userid: userId }));
+  }, [dispatch]);
+
   useEffect(() => {
-    if (isFocused) {
-      GetSubsPlan();
-    }
-  }, [isFocused]);
+    if (isFocused) fetchSubscriptionHistory();
+  }, [isFocused, fetchSubscriptionHistory]);
 
   useEffect(() => {
     if (ispayment_historySuccess?.response) {
-      setUserPayment(ispayment_historySuccess?.response);
+      setUserPayment(ispayment_historySuccess.response);
     }
   }, [ispayment_historySuccess]);
 
-  const onPressBackArrow = () => {
-    popToBack();
-  };
-  interface PlanContainerProps {
-    item: {
-      id: string;
-      product: string;
-      payment_id?: string;
-      amount: number;
-      payment_date: string;
-      payment_refund?: boolean;
-      payment_status?: boolean;
-    };
-  }
-
-  const PlanContainer: React.FC<PlanContainerProps> = ({ item }) => {
+  const PlanContainer = memo(({ item }) => {
     const navigation = useNavigation();
-  
-    const handlePress = () => {
-      navigation.navigate('InvoiceScreen', { id: item.id }); // Replace 'InvoiceScreen' with your route name
-    };
-  
-    const getStatusText = () => {
-      if (item.payment_refund) return 'Refunded';
-      return item.payment_status === false ? 'Failed' : 'Success';
-    };
-  
-    const getStatusColor = () => {
-      if (item.payment_refund) return COLORS.Binance_green;
-      return item.payment_status === false ? COLORS.Binance_red : COLORS.Binance_green;
-    };
-  
-    return (
-      <View style={style.cardContainer}>
-        <TouchableOpacity onPress={handlePress}>
-          <View style={style.inrowSpaceBetween}>
-            <View>
-              <Text style={style.txtHead} allowFontScaling={false}>
-                {item.product}
-              </Text>
-              {item.payment_id && (
-                <>
-                  <Text style={style.transactionNo} allowFontScaling={false}>
-                    Transaction No:
-                  </Text>
-                  <Text style={style.transactionNo} allowFontScaling={false}>
-                    {item.payment_id}
-                  </Text>
-                </>
-              )}
-            </View>
-            <Text style={style.txtAmount} allowFontScaling={false}>
-              ₹ {addCommaToCurrency(item.amount)}
-            </Text>
-          </View>
-          <Text style={style.dateNo} allowFontScaling={false}>
-            {formatDate_InNumber(item.payment_date)}
-          </Text>
-          <Text
-            style={[styles.txtActive, { color: getStatusColor() }]}
-            allowFontScaling={false}
-          >
-            {getStatusText()}
-          </Text>
-        </TouchableOpacity>
-      </View>
-    );
-  };
 
-  const HistoryEmpty = () => {
+    const handlePress = () => navigation.navigate('InvoiceScreen', { id: item.id });
+
+    const getStatus = () => ({
+      text: item.payment_refund ? 'Refunded' : item.payment_status === false ? 'Failed' : 'Success',
+      color: item.payment_refund ? COLORS.Binance_green : item.payment_status === false ? COLORS.Binance_red : COLORS.Binance_green,
+    });
+
     return (
-      <View style={styles.noDataView}>
-        <Text style={styles.noDataTitle} allowFontScaling={false}>
-          No History Found
-        </Text>
-      </View>
+      <TouchableOpacity style={style.cardContainer} onPress={handlePress}>
+        <View style={style.inrowSpaceBetween}>
+          <View>
+            <Text style={style.txtHead}>
+              {item.product.charAt(0).toUpperCase() + item.product.slice(1).toLowerCase()}
+            </Text>
+            {item.payment_id && (
+              <>
+                <Text style={style.transactionNo}>Transaction No : <Text style={style.transactionNo}>{item.payment_id}</Text></Text>
+
+              </>
+            )}
+          </View>
+          <Text style={style.txtAmount}>₹ {addCommaToCurrency(item.amount)}</Text>
+        </View>
+        <View style={{
+          flexDirection: 'row',
+          alignItems: 'center',
+        }}>
+          <Entypo name={'calendar'}
+            size={15}
+            color={'#4A4A4A'} />
+          <Text style={style.dateNo}>{formatDate_InNumber(item.payment_date)}</Text>
+        </View>
+
+        <Text style={[style.txtActive, { color: getStatus().color }]}>{getStatus().text}</Text>
+      </TouchableOpacity>
     );
-  };
+  });
+
   return (
     <MainContainer>
-      <TitleWithBackBtnHeader onPressBackArrow={onPressBackArrow} centerTitle="" />
+      <TitleWithBackBtnHeader onPressBackArrow={goBack} centerTitle="Your Payment History" />
       {ishistoryload ? (
         <Loader />
       ) : (
-        <ScrollView showsVerticalScrollIndicator={false} style={styles.scrollviewDe}>
-          <View style={styleBase.inrowspaceBetween}>
-            <Text allowFontScaling={false} style={styles.Header_Text}>
-              Your Payment History
-            </Text>
-          </View>
-          <FlatList
-            data={userPayment}
-            renderItem={({item, index}) => <PlanContainer item={item} />}
-            keyExtractor={(item, index) => index.toString()}
-            ListEmptyComponent={() => <HistoryEmpty />}
-            showsVerticalScrollIndicator={false}
-          />
-        </ScrollView>
+        <FlatList
+          data={userPayment}
+          renderItem={({ item }) => <PlanContainer item={item} />}
+          keyExtractor={(item, index) => index.toString()}
+          ListEmptyComponent={<View style={styles.noDataView}><Text style={styles.noDataTitle}>No History Found</Text></View>}
+          showsVerticalScrollIndicator={false}
+        />
       )}
     </MainContainer>
   );
 };
+
 const style = StyleSheet.create({
   cardContainer: {
-    padding: 16,
+    paddingVertical: 16,
+    paddingHorizontal: 26,
+    marginHorizontal: 25,
     marginVertical: 8,
     backgroundColor: '#fff',
     borderRadius: 8,
-    shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
-    elevation: 3,
+    elevation: 2,
   },
   inrowSpaceBetween: {
     flexDirection: 'row',
@@ -166,21 +115,23 @@ const style = StyleSheet.create({
     alignItems: 'center',
   },
   txtHead: {
-    fontSize: 16,
-    fontWeight: 'bold',
+    fontSize: 13,
+    fontWeight: '300',
     color: '#000',
   },
   transactionNo: {
+    marginTop:3,
     fontSize: 12,
-    fontWeight: 'bold',
+    fontWeight: '500',
     color: '#000',
   },
   txtAmount: {
-    fontSize: 16,
-    fontWeight: 'bold',
+    fontSize: 20,
+    fontWeight: '600',
     color: '#000',
   },
   dateNo: {
+    marginLeft: 5,
     fontSize: 14,
     color: '#000',
     marginVertical: 4,
@@ -191,5 +142,4 @@ const style = StyleSheet.create({
   },
 });
 
-export default React.memo(SubscriptionHistory);
-
+export default memo(SubscriptionHistory);

@@ -124,7 +124,7 @@ const Categories: React.FC = () => {
   //   }
   // };
   return (
-    <View style={[styles.container, {backgroundColor: '#F4F5F7', borderRadius: 10}]}>
+    <View style={[styles.container, {backgroundColor: '#F4F5F7', borderRadius: 10,paddingBottom:10}]}>
       {/* <Text style={styles.headerText} allowFontScaling={false}>
         Categories
       </Text> */}
@@ -155,15 +155,7 @@ const Categories: React.FC = () => {
           screen={ROUTE_NAME.NIFTYBANKNIFTYSCREEN}
         />
       </View>
-      <Animated.View
-        style={[
-          styles.detailContainer,
-          {
-            height: heightAnim,
-          },
-        ]}>
-        {expanded && (
-          <View style={styles.row2}>
+      <View style={styles.row2}>
             <Category
               category={`Trade\nPerformance`}
               imageSource={IMAGES.HOME_SCREEN_ICON.ALERT_ICON}
@@ -191,10 +183,16 @@ const Categories: React.FC = () => {
               screen={ROUTE_NAME.NEWS_SCREEN}
             /> */}
           </View>
-        )}
-      </Animated.View>
+      {/* <Animated.View
+        style={[
+          styles.detailContainer,
+          {
+            height: heightAnim,
+          },
+        ]}>
+      </Animated.View> */}
 
-      <TouchableOpacity
+      {/* <TouchableOpacity
         style={{
           position: 'absolute',
           alignSelf: 'center',
@@ -205,7 +203,7 @@ const Categories: React.FC = () => {
           source={expanded ? IMAGES.ArrowUP : IMAGES.HOME_SCREEN_ICON.EXPAND_AROW}
           style={{height: scaleHeight(32), width: scaleWidth(30), resizeMode: 'contain'}}
         />
-      </TouchableOpacity>
+      </TouchableOpacity> */}
     </View>
   );
 };

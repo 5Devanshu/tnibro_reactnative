@@ -30,6 +30,7 @@ import {getProfileData} from '../../../apis/Onboarding/authenticationSlice';
 import { addCommaToCurrency } from '../../../utils/digitCommaSeparator';
 import analytics from '@react-native-firebase/analytics';
 import { RAZORPAY_INFORMATION } from '../../../constants';
+// import { AppEventsLogger } from 'react-native-fbsdk-next';
 
 interface UpGradePlanScreenProps {
   //   navigation: any;
@@ -144,6 +145,16 @@ const UpGradePlanScreen: FC<UpGradePlanScreenProps> = () => {
               topup_plan_id: selectItem?.id,
             };
             dispatch(topup_payment_verify({...dataobj, ...paymentObj}));
+            // AppEventsLogger.logEvent('thankyou_event_fb', {
+            //   status: 'Success',
+            //   amount: paymentObj.amount,
+            //   timestamp: new Date().toISOString()
+            // });
+            analytics().logEvent('thankyou_event', {
+              status: 'Success',
+              amount: paymentObj.topup_price,
+              timestamp: new Date().toISOString()
+            });
             navigation(ROUTE_NAME.PAYMENT_SUCCESS_SCREEN, {status: true});
           })
           .catch(error => {

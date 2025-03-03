@@ -1,4 +1,11 @@
 const IMAGES = {
+  onboarding_1:require('../../assets/images/onboarding1.png'),
+  onboarding_2:require('../../assets/images/onboarding2.png'),
+  onboarding_3:require('../../assets/images/onboarding3.png'),
+  Cross:require('../../assets/images/cross.png'),
+  Checked:require('../../assets/images/checked.png'),
+  UnChecked:require('../../assets/images/unchecked.png'),
+  scroll:require('../../assets/images/scroll.png'),
   Alert: require('../../assets/images/alert.png'),
   Arrow: require('../../assets/images/arrow.png'),
   Bell_Ring: require('../../assets/images/bell-ring.png'),
@@ -30,6 +37,7 @@ const IMAGES = {
   SearchIcon: require('../../assets/images/search.png'),
   ErrorSign: require('../../assets/images/errorsign.png'),
   Back_Icon: require('../../assets/images/backicon.png'),
+  Back_IconDark: require('../../assets/images/BackDark.png'),
   Save_Icon: require('../../assets/images/saveicon.png'),
   Add_icon: require('../../assets/images/add_icon.png'),
   Tick_icon: require('../../assets/images/tick_icon.png'),
@@ -84,6 +92,7 @@ const IMAGES = {
   TabHome: require('../../assets/images/Tabs/home.png'),
   TabTrade: require('../../assets/images/Tabs/trade.png'),
   TabEmptyWalet: require('../../assets/images/Tabs/empty-wallet.png'),
+
   // inactive new icon
   BOTTOM_TAB_ICON: {
     InactiveHome: require('../../assets/images/Tabs/inactiveHome.png'),
@@ -190,7 +199,9 @@ const IMAGES = {
   InActiveCheck: require('../../assets/images/SubscriptionImage/InActiveCheck.png'),
   Chart: require('../../assets/images/SubscriptionImage/Chart.png'),
   Notification: require('../../assets/images/SubscriptionImage/Notification.png'),
+  RedNotification: require('../../assets/images/SubscriptionImage/NotificationRed.png'),
   Swap: require('../../assets/images/SubscriptionImage/Swap.png'),
+  SwapDown: require('../../assets/images/SubscriptionImage/SwapDown.png'),
   ActiveCheck: require('../../assets/images/SubscriptionImage/ActiveCheck.png'),
   SUBSCRIPTION_LOCK: {
     LOCKICON_RECTANGLE: require('../../assets/images/BuySubscriptionImage/BuysubscriptionRectanle/BuysubscriptionRectanle3x.png'),

@@ -18,8 +18,6 @@ export const API_ENV = {
 
 export const apiEnviornment = API_ENV.PRODUCTION;
 export const RAZORPAY_INFORMATION = {
-  // RAZORPAY_KEY_ID = 'rzp_test_5pxxhtDRQiYr0C'//old key
-  // RAZORPAY_KEY_ID ='rzp_test_gx7uCJxbyap3nd' 
   RAZORPAY_KEY_SECRET: apiEnviornment === 'PRODUCTION' ? 'rzp_live_WaztnrNWuePhhJ' : 'rzp_test_gx7uCJxbyap3nd'
 }
 

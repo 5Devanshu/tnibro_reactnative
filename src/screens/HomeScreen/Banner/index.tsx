@@ -11,14 +11,13 @@ interface PaginationProps {
   currentIndex: number;
 }
 const BannerCarousel: React.FC<MyComponentProps> = props => {
-  const {bannerData} = props;
+  const {bannerData ,height ,carouselStyle} = props;
   const [pagingEnabled] = useState(true);
   const width = Dimensions.get('window').width;
 
   const [currentIndex, setCurrentIndex] = useState(0);
 
   const handlePress = (content: string) => {
-    // Alert.alert('Content', content);
   };
 
   const Pagination: React.FC<PaginationProps> = ({data, currentIndex}) => {
@@ -35,14 +34,14 @@ const BannerCarousel: React.FC<MyComponentProps> = props => {
   };
 
   return (
-    <View style={{flex: 1, marginTop: scaleHeight(29)}}>
+    <View style={carouselStyle}>
       <Carousel
         width={width}
-        height={170}
+        height={height}
         data={bannerData}
         autoPlay={true}
         pagingEnabled={pagingEnabled}
-        scrollAnimationDuration={3000}
+        scrollAnimationDuration={10000}
         onSnapToItem={index => setCurrentIndex(index)}
         renderItem={({item}) => (
           <View style={styles.CarouselItem}>
@@ -62,7 +61,7 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     overflow: 'hidden',
-    marginHorizontal: scaleWidth(29),
+    marginHorizontal: scaleWidth(20),
     backgroundColor: COLORS.gray,
     borderRadius: 12,
   },

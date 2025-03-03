@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Image,
@@ -10,21 +10,21 @@ import {
   Dimensions,
   KeyboardAvoidingView,
 } from 'react-native';
-import {Formik} from 'formik';
+import { Formik } from 'formik';
 import * as Yup from 'yup';
-import {useSelector, useDispatch} from 'react-redux';
-import {loginWithPhone, uploadFcmToken} from '../../apis/Onboarding/authenticationSlice';
+import { useSelector, useDispatch } from 'react-redux';
+import { loginWithPhone, uploadFcmToken } from '../../apis/Onboarding/authenticationSlice';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import FormInput from '../../Components/FormInput';
 import styles from './style';
-import {CONSTANT_TEXT} from '../../Constants/enums/constantText';
+import { CONSTANT_TEXT } from '../../Constants/enums/constantText';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import DeviceInfo from 'react-native-device-info';
 import dynamicLinks from '@react-native-firebase/dynamic-links';
 import CountryPicker from 'react-native-country-picker-modal';
 import MainContainer from '../../Components/MainContainer';
 import TitleWithBackBtnHeader from '../../Components/BackButton/TitleWithBackBtnHeader';
-import {COLORS} from '../../Constants/enums';
+import { COLORS } from '../../Constants/enums';
 import OneSignal from 'react-native-onesignal';
 import { apiEnviornment } from '../../constants';
 
@@ -39,9 +39,9 @@ const indianUser = {
 
 let loginTimeout = null;
 
-export default function Login({navigation, route}) {
-  const {customData} = route.params;
-  const {width, height} = Dimensions.get('window');
+export default function Login({ navigation, route }) {
+  const { customData } = route.params;
+  const { width, height } = Dimensions.get('window');
   const [deviceDetail, setDeviceDetail] = useState({
     getUniqueId: '',
     getDeviceName: '',
@@ -83,7 +83,7 @@ export default function Login({navigation, route}) {
 
   useEffect(() => {
     if (isLoginWithPhoneSuccess?.response) {
-      navigation.navigate('OtpVerify', {referred_by: customData || referralCode});
+      navigation.navigate('OtpVerify', { referred_by: customData || referralCode });
     }
   }, [isLoginWithPhoneSuccess]);
 
@@ -200,7 +200,7 @@ export default function Login({navigation, route}) {
       notificationReceivedEvent.complete(notification);
     });
 
-    OneSignal.setNotificationOpenedHandler(notification => {});
+    OneSignal.setNotificationOpenedHandler(notification => { });
     const timeout = setTimeout(() => {
       OneSignal.getDeviceState().then(data => {
         const oneSignal_userId = data?.userId;
@@ -225,7 +225,7 @@ export default function Login({navigation, route}) {
           setReferralCode(URLId);
         }
       })
-      .catch(error => {});
+      .catch(error => { });
   }, []);
   const HandleDeepLinking = () => {
     const handleLink = async link => {
@@ -234,7 +234,7 @@ export default function Login({navigation, route}) {
           let Id = link.url.split('jdF1?ref=').pop();
           setReferralCode(Id);
         }
-      } catch (error) {}
+      } catch (error) { }
     };
 
     useEffect(() => {
@@ -270,16 +270,18 @@ export default function Login({navigation, route}) {
               initialValues={getInitialValuesSet()}
               onSubmit={handleLogin}
               validationSchema={getValidationSchema()}>
-              {({handleChange, handleSubmit, values, errors, touched}) => (
+              {({ handleChange, handleSubmit, values, errors, touched }) => (
                 <View style={styles.form}>
                   <View style={styles.input}>
                     <>
-                      <Text style={styles.maintitle}>Welcome to Stockyaari🤗</Text>
-                      <Text style={styles.subtitle}>Simply enter your phone number to log in</Text>
+                      <Text style={styles.maintitle}>Welcome to Stockyaari</Text>
+                      <Text style={styles.subtitle}>
+                        Simply enter your phone number to <Text style={{ fontWeight: 'bold' }}>Log in</Text>
+                      </Text>
                       <Text allowFontScaling={false} style={styles.inputLabel}>
                         {CONSTANT_TEXT.PHONE_NO}
                       </Text>
-                      <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
+                      <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
                         <View style={styles.numberContainer}>
                           <CountryPicker
                             countryCode={countryCode}
@@ -295,9 +297,9 @@ export default function Login({navigation, route}) {
                           autoCapitalize="none"
                           autoCorrect={false}
                           keyboardType="number-pad"
-                          maxLength={15}
+                          maxLength={callingCode === '91' ? 10 : 15}
                           onChangeText={handleChange('phone')}
-                          placeholder="phone number"
+                          placeholder="Phone number"
                           placeholderTextColor="#4A4A4A"
                           style={styles.inputControl} /// comment this no use
                           value={values.phone}
@@ -329,9 +331,9 @@ export default function Login({navigation, route}) {
                               allowFontScaling={false}
                               style={[
                                 styles.btnText,
-                                {color: values.phone ? COLORS.PrimaryWhite : COLORS.PrimaryBlack},
+                                { color: values.phone ? COLORS.PrimaryWhite : COLORS.PrimaryBlack },
                               ]}>
-                              {CONSTANT_TEXT.SIGN_IN}
+                              {'Generate OTP'}
                             </Text>
                           </TouchableOpacity>
                         )}
@@ -340,12 +342,12 @@ export default function Login({navigation, route}) {
                   </View>
                   <TouchableOpacity
                     onPress={() => {
-                      navigation.navigate('Signup', {referred_by: customData || referralCode});
+                      navigation.navigate('Signup', { referred_by: customData || referralCode });
                     }}
-                    style={{marginTop: 'auto'}}>
+                    style={{ marginTop: 'auto' }}>
                     <Text allowFontScaling={false} style={styles.formFooter}>
                       {CONSTANT_TEXT.DONT_HAVE_ACCOUNT}
-                      <Text style={{textDecorationLine: 'underline', color: '#265B26'}}>
+                      <Text style={{ textDecorationLine: 'underline', color: '#265B26' }}>
                         {CONSTANT_TEXT.SIGN_UP_HERE}
                       </Text>
                     </Text>

@@ -235,7 +235,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({ route }) => {
       {
         id: 1,
         text: ` ${item?.recommended?.recommendation_signal === 'Buy' ? 'Green Signal' : 'Red Alert'} given on \n ${formatDateTime(item?.recommended?.date)} at `,
-        image: IMAGES.Notification,
+        image:  item?.recommended?.recommendation_signal === 'Buy'?IMAGES.Notification:IMAGES.RedNotification,
         value: `${addCommaToCurrency(item?.recommended?.buyprice) || addCommaToCurrency(item?.recommended?.sellprice) || '--'}`,
         color:
           item?.recommended?.recommendation_signal === 'Buy'
@@ -245,7 +245,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({ route }) => {
       {
         id: 2,
         text: ` ${item?.recommended?.recommendation_signal === 'Buy' ? 'High' : 'Low'} made after \n our ${item?.recommended?.recommendation_signal === 'Buy' ? 'Green Signal' : 'Red Alert'}`,
-        image: IMAGES.Swap,
+        image: item?.recommended?.recommendation_signal === 'Buy'?IMAGES.Swap:IMAGES.SwapDown,
         value: `${addCommaToCurrency(item?.recommended?.low) || addCommaToCurrency(item?.recommended?.high) || '--'}`,
         color: COLORS.Binance_green
       },

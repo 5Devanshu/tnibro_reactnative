@@ -16,8 +16,8 @@ import { Settings, AppEventsLogger } from 'react-native-fbsdk-next';
 function App() {
 
   useEffect(() => {
-    AppEventsLogger.logEvent('fb_mobile_activate_app');
-    Settings.setAdvertiserTrackingEnabled(true);
+      Settings.setAdvertiserTrackingEnabled(true);
+      AppEventsLogger.logEvent('fb_mobile_activate_app');
   }, [])
 
   const renderFlashMessageIcon = icon => (

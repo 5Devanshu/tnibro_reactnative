@@ -12,7 +12,7 @@ import {
   SafeAreaView,
 } from 'react-native';
 import MainContainer from '../../Components/MainContainer';
-import { ROUTE_NAME, normalizeFont, scaleHeight, scaleWidth, styleBase } from '../../Constants/enums';
+import { COLORS, ROUTE_NAME, normalizeFont, scaleHeight, scaleWidth, styleBase } from '../../Constants/enums';
 import styles from './styles';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import LinearGradient from 'react-native-linear-gradient';
@@ -79,18 +79,21 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = isShowBack => {
   const [modalVisible, setModalVisible] = useState(false);
   const [isChecked, setIsChecked] = useState(true); // Track the checkbox state
   const [paymentVerified, setPaymentVerified] = useState(false);
+  const [user_id, setUser_id] = useState(false);
   const toggleCheckbox = () => {
     setIsChecked(!isChecked); // Toggle the state when the checkbox is pressed
   };
 
-  const getProfileDetails = () => {
-    AsyncStorage.getItem('userId').then(userId => {
-      dispatch(
-        getProfileData({
-          userId: userId,
-        }),
-      );
-    });
+  const getProfileDetails = async () => {
+    try {
+      const userId = await AsyncStorage.getItem('userId');
+      if (userId) {
+        dispatch(getProfileData({ userId }));
+        setUser_id(userId);
+      }
+    } catch (error) {
+      console.error('Error fetching userId:', error);
+    }
   };
   useEffect(() => {
     if (isFocused) {
@@ -292,147 +295,159 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = isShowBack => {
     setCouponCode(null);
   };
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: '#F4F5F7' }}>
-      {isLoadingsubscription_plan ? (
-        <Loader />
-      ) : (
-        <View style={{ flex: 1 }}>
-          <View style={[styleBase.inrowspaceBetween, { paddingHorizontal: 20 }]}>
-            {isShowBack && (
-              <TouchableOpacity onPress={goBack}>
-                <Image source={IMAGES.Back_Icon} style={styles.backIcon} />
-              </TouchableOpacity>
-            )}
-            <Text allowFontScaling={false} style={styles.Header_Text}>
-              Subscription Plans
-            </Text>
-            <View style={{ position: 'absolute', right: 25, alignItems: 'center' }}>
-              <TouchableOpacity
-                onPress={() => {
-                  navigation(ROUTE_NAME.SUBSCRIPTION_HISTORY);
-                }}>
-                <Image source={IMAGES.HISTORY_ICON} style={styles.historyicon} />
-              </TouchableOpacity>
-            </View>
+    <>
+      {user_id === '35821' ? (
+        <SafeAreaView style={{ flex: 1 }}>
+          <TouchableOpacity onPress={goBack}>
+            <Image source={IMAGES.Back_Icon} style={styles.backIcon} />
+          </TouchableOpacity>
+          <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+            <Text style={{ fontSize: normalizeFont(26), }}>Coming Soon</Text>
           </View>
-          <ScrollView showsVerticalScrollIndicator={false}>
-          {/* {false && <BannerCarousel height={120} carouselStyle={{ flex: 1, marginBottom: scaleHeight(10),marginTop:10}} bannerData={[{ "image": "https://stockyaaristaging.s3.ap-south-1.amazonaws.com/Banners/WAHMHlpd_6c6bf223-fdc7-4391-b260-8bfae779225f.jpg", "modified_at": "2025-02-21T12:03:24.623522Z", "redirect_url": "" }]} />} */}
-           <View style={styles.scrollviewDe}>
+        </SafeAreaView>
+      ) : <SafeAreaView style={{ flex: 1, backgroundColor: '#F4F5F7' }}>
+        {isLoadingsubscription_plan ? (
+          <Loader />
+        ) : (
+          <View style={{ flex: 1 }}>
+            <View style={[styleBase.inrowspaceBetween, { paddingHorizontal: 20 }]}>
+              {isShowBack && (
+                <TouchableOpacity onPress={goBack}>
+                  <Image source={IMAGES.Back_Icon} style={styles.backIcon} />
+                </TouchableOpacity>
+              )}
+              <Text allowFontScaling={false} style={styles.Header_Text}>
+                Subscription Plans
+              </Text>
+              <View style={{ position: 'absolute', right: 25, alignItems: 'center' }}>
+                <TouchableOpacity
+                  onPress={() => {
+                    navigation(ROUTE_NAME.SUBSCRIPTION_HISTORY);
+                  }}>
+                  <Image source={IMAGES.HISTORY_ICON} style={styles.historyicon} />
+                </TouchableOpacity>
+              </View>
+            </View>
+            <ScrollView showsVerticalScrollIndicator={false}>
+              {/* {false && <BannerCarousel height={120} carouselStyle={{ flex: 1, marginBottom: scaleHeight(10),marginTop:10}} bannerData={[{ "image": "https://stockyaaristaging.s3.ap-south-1.amazonaws.com/Banners/WAHMHlpd_6c6bf223-fdc7-4391-b260-8bfae779225f.jpg", "modified_at": "2025-02-21T12:03:24.623522Z", "redirect_url": "" }]} />} */}
+              <View style={styles.scrollviewDe}>
+                <FlatList
+                  data={planDetail}
+                  renderItem={({ item }) => (
+                    <SubscriptionPlanContainer
+                      item={item}
+                      planListItem={planListItem}
+                      handleSubscriptionContainer={handleSubscriptionContainer}
+                      setSelectPlan={setSelectPlan}
+                      setSelectedItem={setSelectedItem}
+                      setCouponCode={setCouponCode}
+                      selectedItem={selectedItem}
+                      handleubscriptionPrize={handleubscriptionPrize}
+                      selectPlan={selectPlan}
+                    />
+                  )}
+                  keyExtractor={(item, index) => index.toString()}
+                  showsVerticalScrollIndicator={false}
+                />
+                {/* <ScrollView horizontal style={{}} showsHorizontalScrollIndicator={false}>
               <FlatList
-                data={planDetail}
+                horizontal
+                data={planListItem?.data}
                 renderItem={({ item }) => (
-                  <SubscriptionPlanContainer
+                  <SubscriptionPrize
                     item={item}
-                    planListItem={planListItem}
-                    handleSubscriptionContainer={handleSubscriptionContainer}
                     setSelectPlan={setSelectPlan}
                     setSelectedItem={setSelectedItem}
                     setCouponCode={setCouponCode}
                     selectedItem={selectedItem}
                     handleubscriptionPrize={handleubscriptionPrize}
-                    selectPlan={selectPlan}
                   />
                 )}
                 keyExtractor={(item, index) => index.toString()}
-                showsVerticalScrollIndicator={false}
+                showsHorizontalScrollIndicator={false}
               />
-              {/* <ScrollView horizontal style={{}} showsHorizontalScrollIndicator={false}>
-                  <FlatList
-                    horizontal
-                    data={planListItem?.data}
-                    renderItem={({ item }) => (
-                      <SubscriptionPrize
-                        item={item}
-                        setSelectPlan={setSelectPlan}
-                        setSelectedItem={setSelectedItem}
-                        setCouponCode={setCouponCode}
-                        selectedItem={selectedItem}
-                        handleubscriptionPrize={handleubscriptionPrize}
-                      />
-                    )}
-                    keyExtractor={(item, index) => index.toString()}
-                    showsHorizontalScrollIndicator={false}
-                  />
-                </ScrollView> */}
-              {selectedItem?.is_coupon_visible && (
-                <TouchableOpacity
-                  onPress={() => {
-                    dispatch(resetCoupon());
-                    setCouponCode(null);
-                    navigation(ROUTE_NAME.COUPON_SCREEN, {
-                      setCouponCode: setCouponCode,
-                      selectPlanDetail: selectedItem,
-                    });
-                  }}>
-                  <View style={styles.couponContainer}>
-                    <View style={styleBase.inRow}>
-                      <Image source={IMAGES.couponIcon} style={styles.couponIcon} />
-                      <Text style={styles.textApplyCoupon} allowFontScaling={false}>
-                        {couponcode?.response?.coupon_code
-                          ? couponcode?.response?.coupon_code
-                          : 'Apply Coupon Code'}
-                      </Text>
+            </ScrollView> */}
+                {selectedItem?.is_coupon_visible && (
+                  <TouchableOpacity
+                    onPress={() => {
+                      dispatch(resetCoupon());
+                      setCouponCode(null);
+                      navigation(ROUTE_NAME.COUPON_SCREEN, {
+                        setCouponCode: setCouponCode,
+                        selectPlanDetail: selectedItem,
+                      });
+                    }}>
+                    <View style={styles.couponContainer}>
+                      <View style={styleBase.inRow}>
+                        <Image source={IMAGES.couponIcon} style={styles.couponIcon} />
+                        <Text style={styles.textApplyCoupon} allowFontScaling={false}>
+                          {couponcode?.response?.coupon_code
+                            ? couponcode?.response?.coupon_code
+                            : 'Apply Coupon Code'}
+                        </Text>
+                      </View>
+                      {couponcode && (
+                        <TouchableOpacity onPress={() => {
+                          dispatch(resetCoupon());
+                          setCouponCode(null);
+                        }}>
+                          <Image source={IMAGES.Cross} style={{ resizeMode: 'contain', height: 22, width: 22 }} />
+                        </TouchableOpacity>
+
+                      )}
                     </View>
-                    {couponcode && (
-                      <TouchableOpacity onPress={() => {
-                        dispatch(resetCoupon());
-                        setCouponCode(null);
-                      }}>
-                        <Image source={IMAGES.Cross} style={{ resizeMode: 'contain', height: 22, width: 22 }} />
-                      </TouchableOpacity>
+                  </TouchableOpacity>
+                )}
+                <BillContainer
+                  selectedItem={selectedItem}
+                  couponcode={couponcode}
+                  NET_PAYABLE_AMOUNT={NET_PAYABLE_AMOUNT}
+                />
 
-                    )}
-                  </View>
-                </TouchableOpacity>
-              )}
-              <BillContainer
-                selectedItem={selectedItem}
-                couponcode={couponcode}
-                NET_PAYABLE_AMOUNT={NET_PAYABLE_AMOUNT}
-              />
-          
-           </View>
-          </ScrollView>
-          <View style={styles.bottomContainer}>
-            <View style={styles.bottominnercontainer}>
-              <TouchableOpacity onPress={toggleCheckbox}>
-                {isChecked ? (
-                  <Image source={IMAGES.ActiveCheck} style={styles.iconTick} />
-                ) : (
-                  <Image source={IMAGES.InActiveCheck} style={styles.iconTick} />
-                )}
-              </TouchableOpacity>
-              <Text
-                style={{ fontSize: normalizeFont(12), color: '#151716', fontWeight: '500' }}
-                allowFontScaling={false}>
-                {' '}
-                I Agree To The Terms And Conditions
-              </Text>
-            </View>
-            <TouchableOpacity style={{ backgroundColor: '#228B22', borderRadius: 9, height: 50, marginTop: 15, paddingTop: 5 }} onPress={onPressNext} disabled={!isChecked}>
-              <View style={styles.gradientStyle}>
-                {isLoading ? (
-                  <ActivityIndicator size="small" color="#fff" />
-                ) : (
-                  <Text allowFontScaling={false} style={[styles.buttonText]}>
-                    Pay  ₹ {addCommaToCurrency(NET_PAYABLE_AMOUNT)}
-                  </Text>
-                )}
               </View>
-            </TouchableOpacity>
-            <SubscriptionAgreementText />
-          </View>
+            </ScrollView>
+            <View style={styles.bottomContainer}>
+              <View style={styles.bottominnercontainer}>
+                <TouchableOpacity onPress={toggleCheckbox}>
+                  {isChecked ? (
+                    <Image source={IMAGES.ActiveCheck} style={styles.iconTick} />
+                  ) : (
+                    <Image source={IMAGES.InActiveCheck} style={styles.iconTick} />
+                  )}
+                </TouchableOpacity>
+                <Text
+                  style={{ fontSize: normalizeFont(12), color: '#151716', fontWeight: '500' }}
+                  allowFontScaling={false}>
+                  {' '}
+                  I Agree To The Terms And Conditions
+                </Text>
+              </View>
+              <TouchableOpacity style={{ backgroundColor: '#228B22', borderRadius: 9, height: 50, marginTop: 15, paddingTop: 5 }} onPress={onPressNext} disabled={!isChecked}>
+                <View style={styles.gradientStyle}>
+                  {isLoading ? (
+                    <ActivityIndicator size="small" color="#fff" />
+                  ) : (
+                    <Text allowFontScaling={false} style={[styles.buttonText]}>
+                      Pay  ₹ {addCommaToCurrency(NET_PAYABLE_AMOUNT)}
+                    </Text>
+                  )}
+                </View>
+              </TouchableOpacity>
+              <SubscriptionAgreementText />
+            </View>
 
-          {!showUpdateModal() && (
-            <UpdateProfileField
-              isVisible={modalVisible}
-              onClose={handleCloseModal}
-              onSubmit={onSubmitProfileDetail}
-            />
-          )}
-        </View>
-      )}
-    </SafeAreaView>
+            {!showUpdateModal() && (
+              <UpdateProfileField
+                isVisible={modalVisible}
+                onClose={handleCloseModal}
+                onSubmit={onSubmitProfileDetail}
+              />
+            )}
+          </View>
+        )}
+      </SafeAreaView>}
+    </>
+
   );
 };
 export default React.memo(SubscriptionScreen);

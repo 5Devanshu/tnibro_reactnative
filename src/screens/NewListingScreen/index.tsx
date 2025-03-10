@@ -15,6 +15,7 @@ import { getTinymce } from '../../apis/Onboarding/TinymceApi/TinymceSlice';
 import { Loader } from '../../Components/Loader';
 import TitleWithBackBtnHeader from '../../Components/BackButton/TitleWithBackBtnHeader';
 import { goBack } from '../../Navigation/NavigationService';
+import analytics from '../../Services/PushNotification/analytics';
 
 const NewListingScreen: React.FC = ({ navigation }) => {
   const dispatch = useDispatch();
@@ -58,6 +59,7 @@ const NewListingScreen: React.FC = ({ navigation }) => {
   };
 
   const getTinymceData = async () => {
+    await analytics.logEvent('New_Listing_Screen')
     dispatch(getTinymce({ screen_name: 'new_listing' }));
   };
   React.useEffect(() => {
@@ -72,7 +74,7 @@ const NewListingScreen: React.FC = ({ navigation }) => {
     if (isTinymceSuccess && isclick) {
       const timer = setTimeout(() => {
         setuserGuideModalVisible(true);
-      }, 5000); // 5000 milliseconds = 5 seconds
+      }, 500); // 5000 milliseconds = 5 seconds
       return () => clearTimeout(timer); // Cleanup function to clear the timer
     }
   }, [isTinymceSuccess]);

@@ -32,6 +32,7 @@ import { goBack } from '../../../../Navigation/NavigationService';
 import UserGuideModal from '../../../../Components/Modal/UserGuideModal';
 import { getTinymce } from '../../../../apis/Onboarding/TinymceApi/TinymceSlice';
 import AdvertismentComponent from '../../AdvertismentComponent';
+import analytics from '../../../../Services/PushNotification/analytics';
 
 interface MyComponentProps {
   route?: any;
@@ -68,6 +69,7 @@ const AllTrendingStockList: React.FC<MyComponentProps> = ({ route }) => {
   }, [isFocused]);
 
   const getTinymceData = async () => {
+    await analytics.logEvent('Top_Trending_Screen')
     dispatch(getTinymce({ screen_name: 'toptrendingscreen' }));
   };
   useEffect(() => {
@@ -82,7 +84,7 @@ const AllTrendingStockList: React.FC<MyComponentProps> = ({ route }) => {
     if (isTinymceSuccess && isclick) {
       const timer = setTimeout(() => {
         setUserGuideModalVisible(true);
-      }, 1000);
+      }, 500);
       return () => clearTimeout(timer);
     }
   }, [isTinymceSuccess]);

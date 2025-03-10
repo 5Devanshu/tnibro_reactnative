@@ -74,7 +74,7 @@ const BottomTabNavigator: React.FC = () => {
         };
 
         return (
-          <TouchableOpacity key={route.name} onPress={onPress} activeOpacity={1} style={[styles.singleTabView, label == 'Subscription' && { marginBottom: 25 }]}>
+          <TouchableOpacity key={route.name} onPress={onPress} activeOpacity={1} style={[styles.singleTabView, label == 'Subscription' && { marginBottom: 15 }]}>
             {RenderIcons(label, isFocused)}
             {label !== 'Subscription' && <Text style={styles.labelText(isFocused)}>{label}</Text>}
           </TouchableOpacity>

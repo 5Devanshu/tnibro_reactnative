@@ -1,6 +1,8 @@
 import * as React from 'react';
+import { Text } from 'react-native';
 import Svg, {Rect, Defs, Pattern, Use, Image} from 'react-native-svg';
 const InactiveSubscription = props => (
+  <>
   <Svg
     width={53}
     height={52}
@@ -22,5 +24,7 @@ const InactiveSubscription = props => (
       />
     </Defs>
   </Svg>
+    <Text style={{fontSize:11,color:'#4A4A4A',marginTop:2}}>Subscribe</Text>
+    </>
 );
 export default InactiveSubscription;

@@ -46,6 +46,7 @@ import { active_topup, getSubscriptionPlan } from '../../apis/Onboarding/Payment
 import HeaderBar from '../../Components/BackButton/HeaderBar';
 import { advertisement_Banner } from '../../apis/Onboarding/HomeScreenApi/HomeScreenSlice';
 import SwitchToggle from 'react-native-switch-toggle';
+import analytics from '../../Services/PushNotification/analytics';
 
 interface SelectedDataProps {
   segment?: string;
@@ -117,6 +118,7 @@ const Dashboard: React.FC<any> = (props: any) => {
   const [isclick, setIsClick] = React.useState(true);
 
   const getTinymceData = async () => {
+    await analytics.logEvent('Screener_Screen')
     dispatch(getScreenerData());
     dispatch(getTinymce({ screen_name: 'dashboard' }));
   };
@@ -141,7 +143,7 @@ const Dashboard: React.FC<any> = (props: any) => {
     if (isTinymceSuccess && isclick) {
       const timer = setTimeout(() => {
         setModalVisible(true);
-      }, 7000); // 5000 milliseconds = 5 seconds
+      }, 500); // 5000 milliseconds = 5 seconds
       return () => clearTimeout(timer); // Cleanup function to clear the timer
     }
   }, [isTinymceSuccess]);

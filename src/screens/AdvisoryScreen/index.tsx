@@ -16,6 +16,7 @@ import { COLORS, scaleHeight, scaleWidth } from '../../Constants/enums';
 import UserGuideModal from '../../Components/Modal/UserGuideModal';
 import { getTinymce } from '../../apis/Onboarding/TinymceApi/TinymceSlice';
 import AdvertismentComponent from '../HomeScreen/AdvertismentComponent';
+import analytics from '../../Services/PushNotification/analytics';
 
 const AdvisoryScreen: React.FC = () => {
   const dispatch = useDispatch();
@@ -43,6 +44,7 @@ const AdvisoryScreen: React.FC = () => {
   }, [isFocused]);
 
   const getTinymceData = async () => {
+    await analytics.logEvent('Trade_Advisory_Screen');
     dispatch(getTinymce({ screen_name: 'tradeadvisory' }));
   };
   React.useEffect(() => {
@@ -57,7 +59,7 @@ const AdvisoryScreen: React.FC = () => {
     if (isTinymceSuccess && isclick) {
       const timer = setTimeout(() => {
         setUserGuideModalVisible(true);
-      }, 1000);
+      }, 500);
       return () => clearTimeout(timer);
     }
   }, [isTinymceSuccess]);

@@ -19,6 +19,7 @@ import {useDispatch, useSelector} from 'react-redux';
 import UserGuideModal from '../../Components/Modal/UserGuideModal';
 import {getTinymce} from '../../apis/Onboarding/TinymceApi/TinymceSlice';
 import AdvertismentComponent from '../HomeScreen/AdvertismentComponent';
+import analytics from '../../Services/PushNotification/analytics';
 
 const TradingCallsScreen: React.FC = () => {
   const dispatch = useDispatch();
@@ -45,6 +46,7 @@ const TradingCallsScreen: React.FC = () => {
     dispatch(TradingCallsCloseFutures());
   }, []);
   const getTinymceData = async () => {
+     await analytics.logEvent('Trade_Calls_Screen')
     dispatch(getTinymce({screen_name: 'tradecalls'}));
   };
   useEffect(() => {
@@ -59,7 +61,7 @@ const TradingCallsScreen: React.FC = () => {
     if (isTinymceSuccess && isclick) {
       const timer = setTimeout(() => {
         setUserGuideModalVisible(true);
-      }, 1000);
+      }, 500);
       return () => clearTimeout(timer);
     }
   }, [isTinymceSuccess]);

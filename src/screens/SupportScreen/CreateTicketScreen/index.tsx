@@ -62,7 +62,7 @@ const CreateTicketScreen: FC<SubscriptionScreenProps> = ({navigation}) => {
       <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
         <View style={styles.container}>
           <Text style={styles.label} allowFontScaling={false}>
-            Title Case?
+            Title Case
           </Text>
           <TextInput
             style={styles.input}

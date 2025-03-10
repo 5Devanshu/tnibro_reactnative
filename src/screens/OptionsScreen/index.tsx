@@ -11,6 +11,7 @@ import { ActivityIndicator } from 'react-native';
 import { CONSTANT_TEXT } from '../../Constants/enums/constantText';
 import UserGuideModal from '../../Components/Modal/UserGuideModal';
 import { getTinymce } from '../../apis/Onboarding/TinymceApi/TinymceSlice';
+import analytics from '../../Services/PushNotification/analytics';
 
 const OptionScreen = ({ navigation }) => {
   const dispatch = useDispatch();
@@ -67,6 +68,7 @@ const OptionScreen = ({ navigation }) => {
     setSelectButtton(call_value);
   };
   const getTinymceData = async () => {
+    await analytics.logEvent('Options_Screen')
     dispatch(getTinymce({ screen_name: 'options' }));
   };
   React.useEffect(() => {
@@ -81,7 +83,7 @@ const OptionScreen = ({ navigation }) => {
     if (isTinymceSuccess && isclick) {
       const timer = setTimeout(() => {
         setuserGuideModalVisible(true);
-      }, 5000); // 5000 milliseconds = 5 seconds
+      }, 500); // 5000 milliseconds = 5 seconds
       return () => clearTimeout(timer); // Cleanup function to clear the timer
     }
   }, [isTinymceSuccess]);

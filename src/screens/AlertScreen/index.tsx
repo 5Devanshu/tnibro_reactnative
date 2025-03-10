@@ -23,6 +23,8 @@ import FONTS from '../../Constants/enums/Fonts';
 import {goBack, navigation} from '../../Navigation/NavigationService';
 import {ROUTE_NAME, styleBase} from '../../Constants/enums';
 import GradientButton from '../../Components/Button/GradientButton';
+import analytics from '../../Services/PushNotification/analytics';
+
 
 interface AlertItem {
   id: number;
@@ -77,6 +79,7 @@ const AlertScreen: React.FC = () => {
 
   
   const getTinymceData = async () => {
+    await analytics.logEvent('Alert_Screen')
     dispatch(getTinymce({screen_name: 'alert'}));
   };
   useEffect(() => {
@@ -98,7 +101,7 @@ const AlertScreen: React.FC = () => {
     if (isTinymceSuccess && isclick) {
       const timer = setTimeout(() => {
         setuserGuideModalVisible(true);
-      }, 5000);
+      }, 500);
       return () => clearTimeout(timer); // Cleanup function to clear the timer
     }
   }, [isTinymceSuccess]);

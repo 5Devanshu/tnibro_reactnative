@@ -6,7 +6,7 @@ const styles = StyleSheet.create({
     // backgroundColor: COLORS.PrimaryWhite,
     paddingHorizontal: scaleWidth(5),
     paddingVertical: scaleHeight(5),
-    marginVertical: scaleWidth(10),
+    marginTop: scaleWidth(15),
   },
   imagestyle: {
     height: scaleHeight(223),

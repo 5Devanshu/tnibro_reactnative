@@ -12,6 +12,7 @@ import { getScreenerData } from '../../apis/Onboarding/dashboardTabDataSlice';
 import { goBack } from '../..//Navigation/NavigationService';
 import TitleWithBackBtnHeader from '../../Components/BackButton/TitleWithBackBtnHeader';
 import { Loader } from '../../Components/Loader';
+import analytics from '../../Services/PushNotification/analytics';
 
 type DataType = { index: string; label: string; value: string };
 
@@ -35,6 +36,7 @@ const CategoriesScreen: React.FC = ({ navigation, route }) => {
   const [isclick, setIsClick] = React.useState(true);
 
   const getSectoreData = async () => {
+    await analytics.logEvent('Sector_Categories_Screen')
     dispatch(getScreenerData());
   };
   React.useEffect(() => {
@@ -88,7 +90,7 @@ const CategoriesScreen: React.FC = ({ navigation, route }) => {
     if (isTinymceSuccess && isclick) {
       const timer = setTimeout(() => {
         setuserGuideModalVisible(true);
-      }, 5000); // 5000 milliseconds = 5 seconds
+      }, 500); // 5000 milliseconds = 5 seconds
       return () => clearTimeout(timer); // Cleanup function to clear the timer
     }
   }, [isTinymceSuccess]);

@@ -16,6 +16,7 @@ import { goBack } from '../../../Navigation/NavigationService';
 import AdvertismentComponent from '../../../screens/HomeScreen/AdvertismentComponent';
 import { getTinymce } from '../../../apis/Onboarding/TinymceApi/TinymceSlice';
 import UserGuideModal from '../../../Components/Modal/UserGuideModal';
+import analytics from '../../../Services/PushNotification/analytics';
 
 const StocksPredictions: React.FC = ({ route }) => {
   const { symbol_id, symbol } = route.params;
@@ -79,6 +80,7 @@ const StocksPredictions: React.FC = ({ route }) => {
   useEffect(() => { }, [getPredictStockSuccess]);
   const tableHeaders = ['Sno', 'recommendation_date', 'max_high', 'min_low', 'profit/loss'];
   const getTinymceData = async () => {
+    await analytics.logEvent('Stocks_Predictions_Screen')
     dispatch(getTinymce({ screen_name: 'StocksPredictions' }));
   };
   useEffect(() => {
@@ -93,7 +95,7 @@ const StocksPredictions: React.FC = ({ route }) => {
     if (isTinymceSuccess && isclick) {
       const timer = setTimeout(() => {
         setUserGuideModalVisible(true);
-      }, 1000);
+      }, 500);
       return () => clearTimeout(timer);
     }
   }, [isTinymceSuccess]);

@@ -13,6 +13,7 @@ import { getTinymce } from '../../../apis/Onboarding/TinymceApi/TinymceSlice';
 import TitleWithBackBtnHeader from '../../../Components/BackButton/TitleWithBackBtnHeader';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
 import AdvertismentComponent from '../../../screens/HomeScreen/AdvertismentComponent';
+import analytics from '../../../Services/PushNotification/analytics';
 
 interface Trace {
   id: number;
@@ -61,6 +62,7 @@ const NiftyBankniftyScreen: React.FC = () => {
   }, [isindicesTradeSuccess]);
 
   const getTinymceData = async () => {
+       await analytics.logEvent('Niftyfifty_Screen')
     dispatch(getTinymce({ screen_name: 'niftyfiftyscreen' }));
   };
 
@@ -78,7 +80,7 @@ const NiftyBankniftyScreen: React.FC = () => {
     if (isTinymceSuccess && isclick) {
       const timer = setTimeout(() => {
         setuserGuideModalVisible(true);
-      }, 5000); // 5000 milliseconds = 5 seconds
+      }, 500); // 5000 milliseconds = 5 seconds
       return () => clearTimeout(timer); // Cleanup function to clear the timer
     }
   }, [isTinymceSuccess]);

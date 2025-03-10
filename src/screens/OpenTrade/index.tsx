@@ -13,6 +13,7 @@ import {COLORS} from '../../Constants/enums';
 import UserGuideModal from '../../Components/Modal/UserGuideModal';
 import {getTinymce} from '../../apis/Onboarding/TinymceApi/TinymceSlice';
 import AdvertismentComponent from '../HomeScreen/AdvertismentComponent';
+import analytics from '../../Services/PushNotification/analytics';
 
 const OpenTradeScreen: React.FC = () => {
   const dispatch = useDispatch();
@@ -38,6 +39,7 @@ const OpenTradeScreen: React.FC = () => {
     }
   }, [isFocused]);
   const getTinymceData = async () => {
+    await analytics.logEvent('Trade_Performance_Screen')
     dispatch(getTinymce({screen_name: 'tradeperformancescreen'}));
   };
   React.useEffect(() => {
@@ -52,7 +54,7 @@ const OpenTradeScreen: React.FC = () => {
     if (isTinymceSuccess && isclick) {
       const timer = setTimeout(() => {
         setUserGuideModalVisible(true);
-      }, 5000);
+      }, 500);
       return () => clearTimeout(timer);
     }
   }, [isTinymceSuccess]);

@@ -36,6 +36,7 @@ import { getTinymce } from '../../apis/Onboarding/TinymceApi/TinymceSlice';
 import DeviceInfo from 'react-native-device-info';
 import { uploadFcmToken } from '../../apis/Onboarding/authenticationSlice';
 import AdsContainer from './AdsContainer';
+import analytics from '../../Services/PushNotification/analytics';
 
 const HomeScreen: React.FC = () => {
   const dispatch = useDispatch();
@@ -76,6 +77,7 @@ const HomeScreen: React.FC = () => {
   });
 
   const getHomeScreenData = async () => {
+    await analytics.logEvent('Home_Screen')
     try {
       const userid = await AsyncStorage.getItem('userId');
       const oneSignal_userId = await AsyncStorage.getItem('oneSignal_userId');
@@ -251,7 +253,7 @@ const HomeScreen: React.FC = () => {
     if (isTinymceSuccess && isclick) {
       const timer = setTimeout(() => {
         setUserGuideModalVisible(true);
-      }, 5000);
+      }, 500);
       return () => clearTimeout(timer);
     }
   }, [isTinymceSuccess]);
@@ -275,9 +277,9 @@ const HomeScreen: React.FC = () => {
       <View style={[styleBase.flex1]}>
         {isLoading && <Loader />}
         <ScrollView showsVerticalScrollIndicator={false}>
-          {topBannerUrl && <AdvertismentComponent bannerUrl={topBannerUrl} />}
           <CategoryList />
           {bannerData?.[0] && <BannerCarousel height={170} carouselStyle={{ flex: 1, marginTop: scaleHeight(29) }} bannerData={bannerData} />}
+          {topBannerUrl && <AdvertismentComponent bannerUrl={topBannerUrl} />}
           {tinymcedata?.[0]?.symbol && (
             <TinymceDataComp text_content={tinymcedata && tinymcedata?.[0]?.symbol} />
           )}

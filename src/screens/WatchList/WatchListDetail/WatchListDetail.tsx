@@ -30,6 +30,7 @@ import FontAwesome5 from 'react-native-vector-icons/FontAwesome5'
 import { Menu, MenuOption, MenuOptions, MenuTrigger } from 'react-native-popup-menu';
 import { Loader } from '../../../Components/Loader';
 import AntDesign from 'react-native-vector-icons/AntDesign'
+import analytics from '../../../Services/PushNotification/analytics';
 
 
 
@@ -121,6 +122,7 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({ navigation }) => {
     );
   };
   const getWatchList = async () => {
+     await analytics.logEvent('Watchlist_Screen')
     //use to show all the listing
     let userid = await AsyncStorage.getItem('userId');
     if (userid) {
@@ -155,7 +157,7 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({ navigation }) => {
     if (isTinymceSuccess && isclick) {
       const timer = setTimeout(() => {
         setuserGuideModalVisible(true);
-      }, 5000); // 5000 milliseconds = 5 seconds
+      }, 500); // 5000 milliseconds = 5 seconds
       return () => clearTimeout(timer); // Cleanup function to clear the timer
     }
   }, [isTinymceSuccess]);
@@ -245,77 +247,78 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({ navigation }) => {
   const WatchListUI = (props: any) => {
     const { item } = props;
     return (
-      <>
-        <TouchableOpacity
-          disabled
-          style={styles.container}
-
-        >
-          <View style={styles.header}>
-            <Text allowFontScaling={false} style={styles.watchListName} numberOfLines={2}>
-              {item?.name}
-            </Text>
-            <View style={{ alignItems: 'center', justifyContent: 'flex-end', flexDirection: 'row', width: 50, }}>
-              {/* <Text allowFontScaling={false} style={styles.count}>
-                {item?.symbol.length}
-              </Text> */}
-              <Menu>
-                <MenuTrigger >
-                  <FontAwesome5 name={'ellipsis-v'}
-                    size={20}
-                    color={'#000'} />
-                </MenuTrigger>
-                <MenuOptions optionsContainerStyle={style.menuOptions}>
-                  {/* <MenuOption style={style.menuItem} value={1} onSelect={() => null}>
+      <View style={[styles.container, { position: 'relative' }]} >
+        <View style={styles.header}>
+          <Text allowFontScaling={false} style={styles.watchListName} numberOfLines={2}>
+            {item?.name}
+          </Text>
+          <View style={{ alignItems: 'center', justifyContent: 'flex-end', flexDirection: 'row', width: 50, }}>
+            <Menu>
+              <MenuTrigger >
+                <FontAwesome5 name={'ellipsis-v'}
+                  size={20}
+                  color={'#000'} />
+              </MenuTrigger>
+              <MenuOptions optionsContainerStyle={style.menuOptions}>
+                {/* <MenuOption style={style.menuItem} value={1} onSelect={() => null}>
                     <View style={style.menuRow}>
                       <Image source={IMAGES.BOTTOM_TAB_ICON.add_watchlist} style={style.menuIcon} />
                       <Text style={style.menuText}>Add Stock</Text>
                     </View>
                   </MenuOption> */}
-                  <MenuOption style={style.menuItem} value={2} onSelect={() => handleEdit(item?.id, item?.name, item?.description)}>
-                    <View style={style.menuRow}>
-                      <Image source={IMAGES.BOTTOM_TAB_ICON.edit_watchlist} style={style.menuIcon} />
-                      <Text style={style.menuText}>Edit Watchlist</Text>
-                    </View>
-                  </MenuOption>
-                  <MenuOption style={style.menuItem} value={3} onSelect={() => {
-                    Alert.alert(
-                      'Delete this Watchlist',
-                      'Are you sure you want to delete this watchlist? All your data will be removed.',
-                      [
-                        { text: CONSTANT_TEXT.YES_DELETE, onPress: () => handleDelete(item?.id), style: 'destructive' },
-                        { text: CONSTANT_TEXT.NOT_NOW },
-                      ]
-                    );
-                  }}>
-                    <View style={style.menuRow}>
-                      <Image source={IMAGES.BOTTOM_TAB_ICON.delete_watchlist} style={style.menuIcon} />
-                      <Text style={style.menuText}>Delete Watchlist</Text>
-                    </View>
-                  </MenuOption>
-                </MenuOptions>
-              </Menu>
-            </View>
+                <MenuOption style={style.menuItem} value={2} onSelect={() => handleEdit(item?.id, item?.name, item?.description)}>
+                  <View style={style.menuRow}>
+                    <Image source={IMAGES.BOTTOM_TAB_ICON.edit_watchlist} style={style.menuIcon} />
+                    <Text style={style.menuText}>Edit Watchlist</Text>
+                  </View>
+                </MenuOption>
+                <MenuOption style={style.menuItem} value={3} onSelect={() => {
+                  Alert.alert(
+                    'Delete this Watchlist',
+                    'Are you sure you want to delete this watchlist? All your data will be removed.',
+                    [
+                      { text: CONSTANT_TEXT.YES_DELETE, onPress: () => handleDelete(item?.id), style: 'destructive' },
+                      { text: CONSTANT_TEXT.NOT_NOW },
+                    ]
+                  );
+                }}>
+                  <View style={style.menuRow}>
+                    <Image source={IMAGES.BOTTOM_TAB_ICON.delete_watchlist} style={style.menuIcon} />
+                    <Text style={style.menuText}>Delete Watchlist</Text>
+                  </View>
+                </MenuOption>
+              </MenuOptions>
+            </Menu>
           </View>
+        </View>
 
-          <View style={styles.buttonsContainer}>
-            <TouchableOpacity disabled>
-              <Text allowFontScaling={false} style={styles.buttonText}>
-                {item?.symbol?.length} Stocks
-              </Text>
-            </TouchableOpacity>
-            <TouchableOpacity style={style.arrowContainer} onPress={() =>
+        <View style={styles.buttonsContainer}>
+          <TouchableOpacity disabled>
+            <Text allowFontScaling={false} style={styles.buttonText}>
+              {item?.symbol?.length} Stocks
+            </Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={style.arrowContainer}
+            onPress={() =>
               navigation.navigate('WatchListTable', {
                 watchlist_id: item?.id,
                 name: item?.name,
                 description: item?.description,
               })
             }>
-               <AntDesign name="arrowright" style={style.arrowIcon} />
-            </TouchableOpacity>
-          </View>
-        </TouchableOpacity>
-      </>
+            <AntDesign name="arrowright" style={style.arrowIcon} />
+          </TouchableOpacity>
+        </View>
+        <TouchableOpacity style={{ position: 'absolute', width: '95%', height: '125%' }}
+          onPress={() =>
+            navigation.navigate('WatchListTable', {
+              watchlist_id: item?.id,
+              name: item?.name,
+              description: item?.description,
+            })
+          } />
+
+      </View>
     );
   };
 

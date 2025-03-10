@@ -36,6 +36,7 @@ import { addCommaToCurrency } from '../../../utils/digitCommaSeparator';
 import { Loader } from '../../../Components/Loader';
 import AntDesign from 'react-native-vector-icons/AntDesign'
 import { Menu, MenuOption, MenuOptions, MenuTrigger } from 'react-native-popup-menu';
+import analytics from '../../../Services/PushNotification/analytics';
 
 interface SearchDetailProps {
   // navigation: any;
@@ -84,6 +85,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({ route }) => {
   };
 
   const getTinymceData = async () => {
+        await analytics.logEvent('Detail_page_Screen')
     dispatch(getTinymce({ screen_name: 'detailpage' }));
   };
   useEffect(() => {
@@ -98,7 +100,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({ route }) => {
     if (isTinymceSuccess && isclick) {
       const timer = setTimeout(() => {
         setUserGuideModalVisible(true);
-      }, 1000);
+      }, 500);
       return () => clearTimeout(timer);
     }
   }, [isTinymceSuccess]);
@@ -175,6 +177,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({ route }) => {
       (item: any) => item.symbol_id == SearchData?.symbol_id,
     );
     setActiveSymbol(SearchData?.symbol_id);
+    onRefresh();
     dispatch(deleteAlert({ id: handledelete?.id }));
   };
 
@@ -235,7 +238,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({ route }) => {
       {
         id: 1,
         text: ` ${item?.recommended?.recommendation_signal === 'Buy' ? 'Green Signal' : 'Red Alert'} given on \n ${formatDateTime(item?.recommended?.date)} at `,
-        image:  item?.recommended?.recommendation_signal === 'Buy'?IMAGES.Notification:IMAGES.RedNotification,
+        image: item?.recommended?.recommendation_signal === 'Buy' ? IMAGES.Notification : IMAGES.RedNotification,
         value: `${addCommaToCurrency(item?.recommended?.buyprice) || addCommaToCurrency(item?.recommended?.sellprice) || '--'}`,
         color:
           item?.recommended?.recommendation_signal === 'Buy'
@@ -245,7 +248,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({ route }) => {
       {
         id: 2,
         text: ` ${item?.recommended?.recommendation_signal === 'Buy' ? 'High' : 'Low'} made after \n our ${item?.recommended?.recommendation_signal === 'Buy' ? 'Green Signal' : 'Red Alert'}`,
-        image: item?.recommended?.recommendation_signal === 'Buy'?IMAGES.Swap:IMAGES.SwapDown,
+        image: item?.recommended?.recommendation_signal === 'Buy' ? IMAGES.Swap : IMAGES.SwapDown,
         value: `${addCommaToCurrency(item?.recommended?.low) || addCommaToCurrency(item?.recommended?.high) || '--'}`,
         color: COLORS.Binance_green
       },
@@ -897,6 +900,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({ route }) => {
                 defaultData={defaultData}
                 symbolId={symbolId} // send symbol id
                 ischeck={true}
+                onRefresh={onRefresh}
               />
             ) : null}
             <DatePicker

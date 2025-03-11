@@ -186,9 +186,9 @@ export default function Login({ navigation, route }) {
   // };
 
   useEffect(() => {
-    const appId = apiEnviornment === 'PRODUCTION' 
-        ? '3a7e2c4a-c9e1-4eb1-9257-cbd1130f4c49' 
-        : '87badf4c-4538-49b8-884c-aa6ee6809b62';
+    const appId = apiEnviornment === 'PRODUCTION'
+      ? '3a7e2c4a-c9e1-4eb1-9257-cbd1130f4c49'
+      : '87badf4c-4538-49b8-884c-aa6ee6809b62';
 
     OneSignal.setAppId(appId);
 
@@ -325,8 +325,18 @@ export default function Login({ navigation, route }) {
                         ) : (
                           <TouchableOpacity
                             onPress={handleSubmit}
-                            disabled={!values.phone}
-                            style={values.phone ? styles.btn : styles.disablebtn}>
+                            disabled={
+                              !values.phone ||
+                              values.phone.length < (callingCode === '91' ? 10 : 7) ||
+                              !/^\d+$/.test(values.phone)
+                            }
+                            style={
+                              values.phone &&
+                                values.phone.length >= (callingCode === '91' ? 10 : 7) &&
+                                /^\d+$/.test(values.phone)
+                                ? styles.btn
+                                : styles.disablebtn
+                            }>
                             <Text
                               allowFontScaling={false}
                               style={[

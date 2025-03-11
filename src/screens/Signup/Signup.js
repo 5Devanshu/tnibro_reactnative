@@ -282,8 +282,12 @@ export default function Signup({ navigation, route }) {
                         ) : (
                           <TouchableOpacity
                             onPress={handleSubmit}
-                            disabled={!values.phoneno}
-                            style={values.phoneno ? styles.btn : styles.disablebtn}>
+                            disabled={!values.phoneno || values.phoneno.length >= (callingCode === '91' ? 10 : 7) || !/^\d+$/.test(values.phoneno)}
+                            style={
+                              values.phoneno && values.phoneno.length >= (callingCode === '91' ? 10 : 7) && /^\d+$/.test(values.phoneno)
+                                ? styles.btn
+                                : styles.disablebtn
+                            }>
                             <Text
                               allowFontScaling={false}
                               style={[

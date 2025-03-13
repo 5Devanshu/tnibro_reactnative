@@ -122,7 +122,7 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({ navigation }) => {
     );
   };
   const getWatchList = async () => {
-     await analytics.logEvent('Watchlist_Screen')
+    await analytics.logEvent('Watchlist_Screen')
     //use to show all the listing
     let userid = await AsyncStorage.getItem('userId');
     if (userid) {
@@ -254,7 +254,7 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({ navigation }) => {
           </Text>
           <View style={{ alignItems: 'center', justifyContent: 'flex-end', flexDirection: 'row', width: 50, }}>
             <Menu>
-              <MenuTrigger >
+              <MenuTrigger customStyles={{ triggerWrapper: { width: 50, flexDirection: 'row', justifyContent: 'flex-end' } }} >
                 <FontAwesome5 name={'ellipsis-v'}
                   size={20}
                   color={'#000'} />

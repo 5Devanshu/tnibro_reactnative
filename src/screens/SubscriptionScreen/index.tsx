@@ -47,6 +47,7 @@ import analytics from '@react-native-firebase/analytics';
 import { RAZORPAY_INFORMATION } from '../../constants';
 import BannerCarousel from '../HomeScreen/Banner';
 import { AppEventsLogger } from 'react-native-fbsdk-next';
+import TitleWithBackBtnHeader from '../../Components/BackButton/TitleWithBackBtnHeader';
 
 interface SubscriptionScreenProps {
   //   navigation: any;
@@ -297,11 +298,13 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = isShowBack => {
   return (
     <>
       {user_id === '35821' ? (
-        <SafeAreaView style={{ flex: 1 }}>
-          <TouchableOpacity onPress={goBack}>
-            <Image source={IMAGES.Back_Icon} style={styles.backIcon} />
-          </TouchableOpacity>
+        <SafeAreaView style={{ flex: 1,marginTop:10 }}>
+          <TitleWithBackBtnHeader
+            centerTitle={''}
+            onPressBackArrow={() => goBack()}
+          />
           <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+            <Image source={IMAGES.HOME_SCREEN_ICON.PREMIUM_Icon} style={{ resizeMode: 'contain', width: 200, height: 200 }} />
             <Text style={{ fontSize: normalizeFont(26), }}>Coming Soon</Text>
           </View>
         </SafeAreaView>

@@ -8,6 +8,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#E5FFED',
   },
   backgroundcolor: {
+    marginTop:5,
     backgroundColor: COLORS.PrimaryBackGround,
     flex: 1,
   },
@@ -88,11 +89,9 @@ const styles = StyleSheet.create({
     marginLeft: 8,
   },
   tableContainer: {
-    borderWidth: 1,
-    borderColor: '#f5f5f5',
-    backgroundColor: '#f5f5f5',
-    elevation: 5,
+    elevation: 1,
     flex: 1,
+    marginBottom:15
   },
   loaderContainer: {
     height: '100%',
@@ -105,17 +104,16 @@ const styles = StyleSheet.create({
     textTransform: 'capitalize',
   },
   nodataContainer: {
+    marginTop:180,
     width: '100%',
     alignItems: 'center',
   },
   imageNodata: {
     width: 50,
     height: 50,
-    tintColor: '#CCCCCC',
+    resizeMode:'contain'
   },
   textNoData: {
-    color: '#CCCCCC',
-    fontFamily: 'Montreal-Light',
     fontSize: 16,
   },
 });

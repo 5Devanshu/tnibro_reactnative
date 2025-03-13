@@ -9,12 +9,8 @@ const styles = StyleSheet.create({
     flexDirection: 'column',
     backgroundColor: 'rgba(0,0,0,0.2)',
   },
-  itemContainer: {
-    flex: 1,
-    justifyContent: 'center',
-    marginTop: 100,
-  },
   containerCard: {
+    marginTop: 200,
     position: 'relative',
     backgroundColor: '#FFF',
     margin: 50,
@@ -36,6 +32,7 @@ const styles = StyleSheet.create({
   sortIcon: {
     height: 30,
     width: 30,
+    resizeMode:'contain'
   },
   txtheading: {
     textAlign: 'center',

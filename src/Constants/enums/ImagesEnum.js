@@ -114,6 +114,7 @@ const IMAGES = {
     add_watchlist: require('../../assets/images/Tabs/Plus.png'),
     edit_watchlist: require('../../assets/images/Tabs/Edit.png'),
     delete_watchlist: require('../../assets/images/Tabs/Delete.png'),
+    addWatchlist: require('../../assets/images/addWatchlistpng.png'),
   },
   DRAWER_TAB_ICON: {
     HELP_ICON: require('../../assets/images/Tabs/HelpIcon.png'),

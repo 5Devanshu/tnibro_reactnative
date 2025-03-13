@@ -31,7 +31,6 @@ const ModalComponent = (props: any) => {
   const watchListData = useSelector((state: any) => state.totalWatchlist);
   const {isSymbolListSuccess, isSymbolSuccess, isWatchlistTableSuccess, isdeleteSymbolSuccess} =
     watchListData;
-  const listing = isSymbolListSuccess?.response;
   const watchlistSymbols =
     isWatchlistTableSuccess && isWatchlistTableSuccess.map(item => item.symbol);
   const newListing =
@@ -161,7 +160,7 @@ const ModalComponent = (props: any) => {
     const {item, index} = props;
     return (
       <View style={{backgroundColor: index % 2 === 0 ? '#F9F9F9' : '#FFFFFF'}}>
-        <TouchableOpacity
+        <TouchableOpacity disabled
           style={styles.itemContainer}
           onPress={() => {
             navigation('SearchDetailScreen', {
@@ -258,7 +257,7 @@ const ModalComponent = (props: any) => {
 
 const styles = StyleSheet.create({
   KeyboardAvoidingViewStyle: {
-    backgroundColor: '#F2F2F2',
+    backgroundColor: '#FFF',
     height: '90%',
     borderTopLeftRadius: scaleWidth(24),
     borderTopRightRadius: scaleWidth(24),
@@ -287,6 +286,7 @@ const styles = StyleSheet.create({
     width: 15,
     marginRight: 16,
     tintColor: '#6D7985',
+    resizeMode:'contain'
   },
   bottomModal: {
     height: 200,
@@ -295,13 +295,13 @@ const styles = StyleSheet.create({
     marginBottom: 0,
   },
   modalContent: {
-    backgroundColor: '#F2F2F2',
+    backgroundColor: '#FFF',
     height: '100%',
   },
   searchBox: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#F2F2F2',
     borderRadius: 8,
     paddingHorizontal: scaleWidth(8),
     marginTop: 26,
@@ -332,6 +332,7 @@ const styles = StyleSheet.create({
   icon: {
     height: 32,
     width: 32,
+    resizeMode:'contain'
   },
   listContainer: {
     borderRadius: 16,

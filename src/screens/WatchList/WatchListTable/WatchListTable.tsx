@@ -94,9 +94,7 @@ const WatchListTable: React.FC<WatchListProps> = ({ navigation, route }) => {
           }}>
 
           <View style={styles.searchBox}>
-            <Image
-              alt=""
-              resizeMode="contain"
+            <Image 
               style={styles.searchIcon}
               source={IMAGES.BOTTOM_TAB_ICON.HomeSearch}
             />
@@ -110,16 +108,9 @@ const WatchListTable: React.FC<WatchListProps> = ({ navigation, route }) => {
               keyboardType="default"
             />
           </View>
-          <TouchableOpacity onPress={onAddWatchlistPress} style={styles.symButton}>
-            <Text allowFontScaling={false} style={styles.symbolText}>
-              Add Stocks
-            </Text>
-            {/* <Image source={IMAGES.PlusSymbol} style={styles.plusIcon} /> */}
-          </TouchableOpacity>
-          <SymbolPopup //modal open of add symbol
+          <SymbolPopup
             visible={modalVisible}
             onClose={onCloseModal}
-            // navigation={navigation}
             watchlistid={watchlist_id}
           />
         </View>
@@ -144,7 +135,7 @@ const WatchListTable: React.FC<WatchListProps> = ({ navigation, route }) => {
           )
         ) : noTabClickData ? (
           <View style={styles.nodataContainer}>
-            <Image source={IMAGES.Alert} style={styles.imageNodata} resizeMode="contain" />
+             <Image source={IMAGES.Alert} style={styles.imageNodata}/>
             <Text allowFontScaling={false} style={styles.textNoData}>
               {CONSTANT_TEXT.NO_DATA_FOUNG}
             </Text>
@@ -159,8 +150,14 @@ const WatchListTable: React.FC<WatchListProps> = ({ navigation, route }) => {
           <WatchTableComponent
             isdashboardScreenerSuccess={WatchListData && WatchListData}
             isScreenerSaveData={isWatchlistTable}
+            watchlist_id={watchlist_id}
           />
         )}
+      </View>
+      <View style={{ flexDirection: 'row', justifyContent: 'center', marginBottom: 0 }}>
+        <TouchableOpacity onPress={onAddWatchlistPress} >
+          <Image source={IMAGES.BOTTOM_TAB_ICON.addWatchlist} style={{ height: 100, width: 100, resizeMode: 'contain', alignItems: 'center' }} />
+        </TouchableOpacity>
       </View>
     </SafeAreaView>
   );

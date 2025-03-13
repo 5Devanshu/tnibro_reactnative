@@ -42,7 +42,8 @@ import { navigation } from '../../../Navigation/NavigationService';
 
 interface TableComponentProps {
   isdashboardScreenerSuccess: any;
-  isScreenerSaveData: any; // You should replace 'any' with the actual type for this prop
+  isScreenerSaveData: any;
+  watchlist_id: any;
 }
 interface SuggestionData {
   address: string;
@@ -51,6 +52,7 @@ interface SuggestionData {
 const WatchTableComponent: React.FC<TableComponentProps> = ({
   isdashboardScreenerSuccess,
   isScreenerSaveData,
+  watchlist_id,
 }) => {
   // export default function TableComponent() {
   const leftRef = useRef<ScrollView>(null);
@@ -1408,11 +1410,11 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
                                 },
                               ]}>
                               <TouchableOpacity onPress={() => {
-                                          navigation('SearchDetailScreen', {
-                                            symbol: symbol,
-                                            segment: 'cash',
-                                          });
-                                        }}>
+                                navigation('SearchDetailScreen', {
+                                  symbol: symbol,
+                                  segment: 'cash',
+                                });
+                              }}>
                                 <Text
                                   allowFontScaling={false}
                                   style={[
@@ -1435,26 +1437,36 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
                                   justifyContent: 'center',
                                   alignItems: 'center',
                                 }}>
-                                <View>
+                                <TouchableWithoutFeedback
+                                  onPress={() => handleWebViewLink(symbol)}>
+                                  <Image
+                                    style={[styles.alertIcon]}
+                                    source={IMAGES.Chart_icon}
+                                  />
+                                </TouchableWithoutFeedback>
+                                {isAlerted(symbol_id) ? (
                                   <TouchableWithoutFeedback
-                                    onPress={() => handleWebViewLink(symbol)}>
-                                    <Image // handle webview
-                                      alt=""
-                                      resizeMode="contain"
-                                      style={[styles.alertIcon]}
-                                      source={IMAGES.Chart_icon}
+                                    onPress={() => handleAlertSubscribe(symbol, symbol_id)}>
+                                    <Image
+                                      style={styles.alertIcon}
+                                      source={IMAGES.Bell_Ring}
                                     />
                                   </TouchableWithoutFeedback>
-                                </View>
-
-                                {added_in_watchlist ? ( /// use for watchlist
+                                ) : (
+                                  <TouchableWithoutFeedback
+                                    onPress={() => handleAlertSubscribe(symbol, symbol_id)}>
+                                    <Image
+                                      style={styles.alertIcon}
+                                      source={IMAGES.Bell}
+                                    />
+                                  </TouchableWithoutFeedback>
+                                )}
+                                {/* {added_in_watchlist ? ( 
                                   <TouchableWithoutFeedback
                                     onPress={() => {
                                       handleWatchlistBox(symbol, symbol_id, added_in_watchlist);
                                     }}>
-                                    <Image //watchlist icon
-                                      alt=""
-                                      resizeMode="contain"
+                                    <Image
                                       style={[styles.alertIcon]}
                                       source={IMAGES.Save_Icon}
                                     />
@@ -1464,36 +1476,22 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
                                     onPress={() => {
                                       handleWatchlistBox(symbol, symbol_id, added_in_watchlist);
                                     }}>
-                                    <Image //watchlist icon
-                                      alt=""
-                                      resizeMode="contain"
-                                      style={[styles.alertIcon]}
+                                    <Image
+                                      style={styles.alertIcon}
                                       source={IMAGES.unsaveicon}
                                     />
                                   </TouchableWithoutFeedback>
-                                )}
+                                )} */}
+                                <View>
 
-                                {isAlerted(symbol_id) ? (
                                   <TouchableWithoutFeedback
-                                    onPress={() => handleAlertSubscribe(symbol, symbol_id)}>
+                                    onPress={() => handleWatchlistBox(symbol, symbol_id, added_in_watchlist)}>
                                     <Image
-                                      alt=""
-                                      resizeMode="contain"
-                                      style={[styles.alertIcon]}
-                                      source={IMAGES.Bell_Ring}
+                                      style={[styles.alertIcon, { marginLeft: 5, width: 16, height: 16, marginTop: 3 }]}
+                                      source={IMAGES.BOTTOM_TAB_ICON.delete_watchlist}
                                     />
                                   </TouchableWithoutFeedback>
-                                ) : (
-                                  <TouchableWithoutFeedback
-                                    onPress={() => handleAlertSubscribe(symbol, symbol_id)}>
-                                    <Image
-                                      alt=""
-                                      resizeMode="contain"
-                                      style={[styles.alertIcon]}
-                                      source={IMAGES.Bell}
-                                    />
-                                  </TouchableWithoutFeedback>
-                                )}
+                                </View>
                               </View>
                             </View>
                           </View>
@@ -1551,32 +1549,6 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
                                   </TouchableOpacity>} popoverStyle={style.popUpStyle}><Text style={style.interText}>{SuggestiondataWatchlist[index]?.address}</Text></Popover>
                                 )}
                               </View>
-                              {/* <View
-                                style={{
-                                  flexDirection: 'row',
-                                  position: 'absolute',
-                                  marginTop: 5,
-                                  width: '100%',
-                                  justifyContent: 'center',
-                                }}>
-                                {index == 0 && ( //all tab
-                                  <TouchableOpacity
-                                    onPress={() =>
-                                      dispatch(
-                                        setSelectedFilters({
-                                          value: 'All',
-                                          filter_type: 'recommendation_filter',
-                                        }),
-                                      )
-                                    }>
-                                    <Image
-                                      source={IMAGES.All_Logo}
-                                      style={{height: 20, width: 20}}
-                                    />
-                                  </TouchableOpacity>
-                                )}
-                              </View> */}
-
                               <View
                                 style={{
                                   flexDirection: 'row',
@@ -1786,26 +1758,6 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
                                     </Modal>
                                   </View>
                                 )}
-                                {/* {index == 14 && (
-                                  <View style={{width: '80%'}}>
-                                    <Getdropdown
-                                      oper_type="fiftytwo_weeks_high_operator" ///operater value <,>
-                                      oper_value={selectedFilters.fiftytwo_weeks_high_operator}
-                                      value_type="fiftytwo_weeks_high_value" ///textinput value type
-                                      input_value={selectedFilters.fiftytwo_weeks_high_value}
-                                    />
-                                  </View>
-                                )} */}
-                                {/* {index == 15 && (
-                                  <View style={{width: '80%'}}>
-                                    <Getdropdown
-                                      oper_type="fiftytwo_weeks_low_operator" ///operater value <,>
-                                      oper_value={selectedFilters.fiftytwo_weeks_low_operator}
-                                      value_type="fiftytwo_weeks_low_value" ///textinput value
-                                      input_value={selectedFilters.fiftytwo_weeks_low_value}
-                                    />
-                                  </View>
-                                )} */}
                               </View>
                             </View>
                           </View>
@@ -1826,7 +1778,6 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
                           <Image
                             source={IMAGES.Alert}
                             style={styles.rightIcon}
-                            resizeMode="contain"
                           />
                           <Text allowFontScaling={false} style={styles.noDataLabel}>
                             {CONSTANT_TEXT.NO_DATA_FOUNG}
@@ -1853,21 +1804,6 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
                                         backgroundColor: [1].includes(rowIndex)
                                           ? '#DFFFE8'
                                           : 'transparent',
-                                        // marginTop:8,
-                                        // ...Platform.select({
-                                        //   ios: {
-                                        //     shadowColor: 'rgba(43, 63, 40, 0.18)',
-                                        //     shadowOffset: {
-                                        //       width: 0,
-                                        //       height: 0,
-                                        //     },
-                                        //     shadowOpacity: 1,
-                                        //     shadowRadius: 10.60937 / 2, // Convert the spread to radius
-                                        //   },
-                                        //   android: {
-                                        //     elevation: 5, // Adjust the elevation value based on the shadow effect you want
-                                        //   },
-                                        // }),
                                       },
                                     ]}>
                                     {getCellContent(rowIndex, rowData, item)}
@@ -1893,6 +1829,8 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
           updateWatchlistTable={updateWatchlist}
           updateWatchlistRemove={updateWatchlistRemove}
           showContent={showContent}
+          watchlist_menu={true}
+          remove_Watchlist_id={watchlist_id}
         />
       ) : null}
     </View>

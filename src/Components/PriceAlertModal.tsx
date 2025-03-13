@@ -28,7 +28,6 @@ import DropdownComponent from '../Components/DropDownPicker';
 import IMAGES from '../Constants/enums/ImagesEnum';
 import DeviceInfo from 'react-native-device-info';
 import moment from 'moment';
-import Toast from 'react-native-toast-message';
 import { COLORS } from '../Constants/enums/colorsEnum';
 import { scaleHeight, scaleWidth } from '../Constants/enums';
 
@@ -306,7 +305,7 @@ const PriceAlert = (props: any) => {
       } else {
         dispatch(setAlert(reqParams));
       }
-      setTimeout(() => onRefresh(), 1000)
+      setTimeout(() => onRefresh ? onRefresh() : null, 1000)
     });
   };
 
@@ -360,13 +359,11 @@ const PriceAlert = (props: any) => {
 
   return (
     <Modal
-      animationType="none"
+      animationType="slide"
       transparent={true}
-      visible={isVisible}
-      onRequestClose={() => handleClose()}>
+      visible={isVisible}>
       <KeyboardAvoidingView
         style={styles.keyboardAvoidingView}
-        behavior={Platform.OS === 'ios' ? '' : ''}
         enabled
         keyboardVerticalOffset={Platform.OS === 'ios' ? 30 : 30}>
         <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>

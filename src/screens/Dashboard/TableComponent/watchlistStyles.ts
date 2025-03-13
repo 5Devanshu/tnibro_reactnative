@@ -154,7 +154,7 @@ const styles = StyleSheet.create({
   alertIcon: {
     width: scaleWidth(22),
     height: scaleHeight(22),
-    // marginLeft:5
+    resizeMode:'contain'
   },
   ArrowIcon: {
     width: 10,
@@ -164,11 +164,11 @@ const styles = StyleSheet.create({
   rightIcon: {
     width: 50,
     height: scaleHeight(50),
-    tintColor: '#CCCCCC',
+    tintColor: '#CCC',
+    resizeMode:'contain'
   },
   noDataLabel: {
-    color: 'black',
-    fontFamily: 'Montreal-Light',
+    color: '#000',
     fontSize: 16,
   },
   ItemContainer: {

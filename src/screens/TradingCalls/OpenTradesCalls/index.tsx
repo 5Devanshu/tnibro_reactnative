@@ -1,19 +1,19 @@
-import React, {useEffect, useState} from 'react';
-import {View, StyleSheet, Text, LayoutAnimation, FlatList, TouchableOpacity} from 'react-native';
-import {useSelector} from 'react-redux';
-import {COLORS, normalizeFont, scaleHeight, scaleWidth, styleBase} from '../../../Constants/enums';
+import React, { useEffect, useState } from 'react';
+import { View, StyleSheet, Text, LayoutAnimation, FlatList, TouchableOpacity } from 'react-native';
+import { useSelector } from 'react-redux';
+import { COLORS, normalizeFont, scaleHeight, scaleWidth, styleBase } from '../../../Constants/enums';
 import FONTS from '../../../Constants/enums/Fonts';
 import TradingCallsCards from '../TradingCallsCards';
 
 const OpenTradesCalls = props => {
-  const {activeOption} = props;
+  const { activeOption, message } = props;
 
   const [expandedPlan, setExpandedPlan] = useState(null);
   const [opneCashData, setOpneCashData] = useState([]); //main data listing
   const [opneFuturesData, setFuturesData] = useState([]); //main data listing
 
   const AdvisoryTradeData = useSelector((state: any) => state.AdvisoryTradeSlice);
-  const {isTradingCallsOpenCashSuccess, isloading, isTradingCallsOpenFuturesSuccess} =
+  const { isTradingCallsOpenCashSuccess, isloading, isTradingCallsOpenFuturesSuccess } =
     AdvisoryTradeData;
 
   useEffect(() => {
@@ -50,11 +50,12 @@ const OpenTradesCalls = props => {
             // keyExtractor={item => item.id}
             keyExtractor={(item, index) => item?.id?.toString() || index.toString()}
 
-            renderItem={({item, index}) => (
+            renderItem={({ item, index }) => (
               <TradingCallsCards
                 item={item}
                 onToggle={() => toggleExpand(index)}
                 isExpanded={expandedPlan === index}
+                message={message}
               />
             )}
             showsVerticalScrollIndicator={false}
@@ -64,11 +65,12 @@ const OpenTradesCalls = props => {
           <FlatList
             data={opneFuturesData}
             keyExtractor={item => item.id}
-            renderItem={({item, index}) => (
+            renderItem={({ item, index }) => (
               <TradingCallsCards
                 item={item}
                 onToggle={() => toggleExpand(index)}
                 isExpanded={expandedPlan === index}
+                message={message}
               />
             )}
             showsVerticalScrollIndicator={false}

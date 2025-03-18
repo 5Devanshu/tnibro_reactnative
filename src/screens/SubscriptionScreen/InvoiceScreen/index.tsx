@@ -3,19 +3,20 @@ import { View, Text, Image, StyleSheet, ScrollView, SafeAreaView } from 'react-n
 import { useDispatch, useSelector } from 'react-redux';
 import { useIsFocused } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+
 import TitleWithBackBtnHeader from '../../../Components/BackButton/TitleWithBackBtnHeader';
-import { Loader } from '../../../Components/Loader';
 import { invoice_detail } from '../../../apis/Onboarding/PaymentApi/CreateSubscSlice';
 import { getProfileData } from '../../../apis/Onboarding/authenticationSlice';
 import { formatDate_InNum24 } from '../../../screens/Dashboard/TableComponent/utils';
-import { goBack } from '../../../Navigation/NavigationService';
-
 import { COLORS, normalizeFont, scaleHeight, scaleWidth } from '../../../Constants/enums';
+import { addCommaToCurrency } from '../../../utils/digitCommaSeparator';
+import { goBack } from '../../../Navigation/NavigationService';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
+import { Loader } from '../../../Components/Loader';
 import FONTS from '../../../Constants/enums/Fonts';
 
 const InvoiceScreen = ({ route }) => {
-  const { id } = route.params;
+  const { id } = route?.params;
   const dispatch = useDispatch();
   const isFocused = useIsFocused();
 
@@ -52,10 +53,12 @@ const InvoiceScreen = ({ route }) => {
 
   useEffect(() => {
     if (isinvoiceSuccess?.response) {
-      const parsedInvoice = JSON.stringify(isinvoiceSuccess?.response);
-      setUserInvoice(parsedInvoice);
+      const invoiceData =  isinvoiceSuccess?.response?.find(inv => inv.id === Number(id));
+      if (invoiceData) {
+        setUserInvoice(invoiceData);
+      }
     }
-  }, [isinvoiceSuccess]);
+  }, [isinvoiceSuccess, id]);
 
   return (
     <SafeAreaView style={{flex:1,backgroundColor:COLORS.PrimaryBackGround}}>
@@ -98,16 +101,15 @@ const InvoiceScreen = ({ route }) => {
 
             <View style={styles.rowBetween}>
               <Text style={styles.text} allowFontScaling={false}>Amount</Text>
-              <Text style={styles.text} allowFontScaling={false}>₹{userInvoice?.amount}</Text>
+              <Text style={styles.text} allowFontScaling={false}>₹ {addCommaToCurrency(userInvoice?.amount)}</Text>
             </View>
 
             <View style={styles.separator} />
 
             <View style={styles.rowBetween}>
               <Text style={[styles.text, styles.boldText]} allowFontScaling={false}>TOTAL</Text>
-              <Text style={[styles.text, styles.boldText]} allowFontScaling={false}>₹{userInvoice?.amount}</Text>
+              <Text style={[styles.text, styles.boldText]} allowFontScaling={false}>₹ {addCommaToCurrency(userInvoice?.amount)}</Text>
             </View>
-{console.log(userInvoice,"userInvoice")}
             <Text style={[styles.text, styles.marginTop]} allowFontScaling={false}>
               Payment Method: Online
             </Text>

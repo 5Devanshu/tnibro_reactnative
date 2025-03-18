@@ -7,7 +7,7 @@ import {Loader} from '../../../Components/Loader';
 import TradingCallsCards from '../TradingCallsCards';
 
 const CloseTradesCalls = props => {
-  const {activeOption} = props;
+  const {activeOption,message} = props;
 
   const [expandedPlan, setExpandedPlan] = useState(null);
   const [closeCashData, setCloseCashData] = useState(['']); //main data listing
@@ -55,6 +55,7 @@ const CloseTradesCalls = props => {
                 onToggle={() => toggleExpand(index)}
                 isExpanded={expandedPlan === index}
                 CloseTrade={true}
+                message={message}
               />
             )}
             showsVerticalScrollIndicator={false}
@@ -70,6 +71,7 @@ const CloseTradesCalls = props => {
                 onToggle={() => toggleExpand(index)}
                 isExpanded={expandedPlan === index}
                 CloseTrade={true}
+                message={message}
               />
             )}
             showsVerticalScrollIndicator={false}

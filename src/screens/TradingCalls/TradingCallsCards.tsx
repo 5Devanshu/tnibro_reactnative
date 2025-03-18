@@ -7,17 +7,32 @@ import {
   Platform,
   PermissionsAndroid,
   Alert,
+  Linking,
 } from 'react-native';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import { COLORS, normalizeFont, styleBase } from '../../Constants/enums';
 import styles from './styles';
-import { formatDate } from '../Dashboard/TableComponent/utils';
 import RNFetchBlob from 'rn-fetch-blob';
 import { calculateDays, formatDateTime } from '../../utils/dateConverter';
 import { addCommaToCurrency } from '../../utils/digitCommaSeparator';
 import { navigation } from '../../Navigation/NavigationService';
+import { downloadFile } from '../../utils/downloadFile';
 
-const TradingCallsCards = ({ item, isExpanded, onToggle, CloseTrade = false }) => {
+interface TradingCallsCardsProps {
+  item: any; // Replace `any` with the actual type of `item`
+  isExpanded: boolean;
+  onToggle: () => void;
+  CloseTrade?: boolean;
+  message: (textMessage: string, status: "success" | "fail") => void;
+}
+
+const TradingCallsCards: React.FC<TradingCallsCardsProps> = ({
+  item,
+  isExpanded,
+  onToggle,
+  CloseTrade = false,
+  message,
+}) => {
   const requestStoragePermission = async url => {
     try {
       if (Platform.OS === 'android') {
@@ -83,11 +98,8 @@ const TradingCallsCards = ({ item, isExpanded, onToggle, CloseTrade = false }) =
   };
 
   return (
-    // main gray container
     <View style={styles.mainContainer}>
-      {/* White Container */}
       <View style={styles.whiteContainer}>
-        {/* posted on */}
         <View style={styles.postedOnContainer}>
           <Image
             source={IMAGES.BOTTOM_TAB_ICON.Clock} // Replace with your actual image path
@@ -95,11 +107,9 @@ const TradingCallsCards = ({ item, isExpanded, onToggle, CloseTrade = false }) =
           />
           <Text style={styles.postedOnText}>Posted on : {formatDateTime(item?.created_at)}</Text>
         </View>
-        {/* expand icon */}
         <TouchableOpacity style={styles.expandIconContainer} onPress={onToggle}>
           <Image source={isExpanded ? IMAGES.ArrowUP : IMAGES.HOME_SCREEN_ICON.EXPAND_AROW} style={styles.expandIcon} />
         </TouchableOpacity>
-        {/* Trade close */}
         {CloseTrade && (
           <View style={[styles.header2]}>
             <Image source={IMAGES.closedIcon} style={styles.calenderImage} />
@@ -123,10 +133,8 @@ const TradingCallsCards = ({ item, isExpanded, onToggle, CloseTrade = false }) =
             <Text style={styles.segmentText}>{item?.segment}</Text>
           </View>
         </View>
-        {/* Lot Size */}
         {item?.lot_size && <Text style={styles.lotSizeTxt}>Lot Size - {item?.lot_size}</Text>}
-        <Text style={{marginLeft:10,fontSize:10,color:'#000'}}>{item?.company_name}</Text>
-        {/* Net Gain */}
+        <Text style={{ marginLeft: 10, fontSize: 10, color: '#000' }}>{item?.company_name}</Text>
         {CloseTrade && (
           <View style={[styleBase.inRow, styles.netGainContainer]}>
             <Text style={styles.netGainLabel} allowFontScaling={false}>
@@ -157,13 +165,11 @@ const TradingCallsCards = ({ item, isExpanded, onToggle, CloseTrade = false }) =
             </View>
           </View>
         )}
-        {/* Short sell / Long buy */}
         {item?.signal && (item?.segment === 'INTRADAY' || (item?.segment === 'SWING' && item?.lot_size)) && (
           <View style={styles.tradeTypeContainer}>
             <Text style={styles.tradeTypeText}>{item?.signal == 'short' ? 'Short Sell' : 'Long Buy'}</Text>
           </View>
         )}
-        {/* Entry Price */}
         <View style={styles.entryPriceContainer}>
           <Text style={styles.entryPriceText}>
             Entry Price ₹ {addCommaToCurrency(item?.entry_price || '-')}
@@ -172,7 +178,6 @@ const TradingCallsCards = ({ item, isExpanded, onToggle, CloseTrade = false }) =
             </Text>
           </Text>
         </View>
-        {/* Exit Price */}
         {CloseTrade && (
           <View style={styles.targetPriceContainer}>
             <Text style={styles.targetPriceText}>
@@ -186,40 +191,45 @@ const TradingCallsCards = ({ item, isExpanded, onToggle, CloseTrade = false }) =
             </Text>
           </View>
         )}
-        {/* Target Price */}
         {!CloseTrade && <View style={styles.targetPriceContainer}>
           <Text style={styles.targetPriceText}>Target Price ₹ {addCommaToCurrency(item?.target_price || '-')}</Text>
         </View>}
         {isExpanded && (
           <>
-            {/* Stop loss */}
             <View style={styles.stopLossContainer}>
               <Text style={styles.stopLossText}>Stop Loss ₹ {item?.stop_loss}</Text>
             </View>
             <View style={styles.dashedBorder}></View>
-            {/* Download Pdf */}
             <View style={styles.pdfContainer}>
-              <TouchableOpacity style={styles.pdfButton}>
+              <TouchableOpacity disabled style={styles.pdfButton}>
                 <Image source={IMAGES.pdfIcon} style={styles.pdfIcon} />
                 <Text style={styles.pdfText} allowFontScaling={false} numberOfLines={1}>
                   {item?.file_name}
                 </Text>
               </TouchableOpacity>
               <TouchableOpacity
-                onPress={async () => {
-                  const granted = await requestStoragePermission(item?.file);
-                  if (granted) {
-                    const response = await downloadFile(item?.file);
-                    if (response && Platform.OS === 'ios') {
-                      RNFetchBlob.ios.previewDocument(response.path());
-                    }
-                  } else {
-                    Alert.alert(
-                      'Permission Denied',
-                      'Storage permission is required to download files',
-                    );
-                  }
-                }}>
+                onPress={
+                  () => {
+                    message('Downloaded Successfully', 'success')
+                    setTimeout(() => {
+                      Linking.openURL(item?.file)
+                    }, 3000)
+                  }}
+              //   async () => {
+              //   const granted = await requestStoragePermission(item?.file);
+              //   if (granted) {
+              //     const response = await downloadFile(item?.file);
+              //     if (response && Platform.OS === 'ios') {
+              //       RNFetchBlob.ios.previewDocument(response.path());
+              //     }
+              //   } else {
+              //     Alert.alert(
+              //       'Permission Denied',
+              //       'Storage permission is required to download files',
+              //     );
+              //   }
+              // }
+              >
                 <Image source={IMAGES.DownloadIcon} style={styles.shareIcon} />
               </TouchableOpacity>
             </View>

@@ -11,11 +11,9 @@ import {
   Platform,
   SafeAreaView,
 } from 'react-native';
-import MainContainer from '../../Components/MainContainer';
-import { COLORS, ROUTE_NAME, normalizeFont, scaleHeight, scaleWidth, styleBase } from '../../Constants/enums';
+import { ROUTE_NAME, normalizeFont, styleBase } from '../../Constants/enums';
 import styles from './styles';
 import IMAGES from '../../Constants/enums/ImagesEnum';
-import LinearGradient from 'react-native-linear-gradient';
 import { goBack, navigation } from '../../Navigation/NavigationService';
 import {
   PaymentOrder,
@@ -39,18 +37,15 @@ import RazorpayCheckout from 'react-native-razorpay';
 import UpdateProfileField from '../../Components/Modal/UpdateProfileField';
 import SubscriptionAgreementText from '../../Components/DisclamerContainer/PrivacyPolicy';
 import SubscriptionPlanContainer from './CustomComponent/SubscriptionPlanContainer';
-import SubscriptionPrize from './CustomComponent/SubscriptionPrize';
-import FeaturesList from './CustomComponent/FeaturesList';
 import BillContainer from './CustomComponent/BillContainer';
 import { addCommaToCurrency } from '../../utils/digitCommaSeparator';
 import analytics from '@react-native-firebase/analytics';
 import { RAZORPAY_INFORMATION } from '../../constants';
-import BannerCarousel from '../HomeScreen/Banner';
 import { AppEventsLogger } from 'react-native-fbsdk-next';
 import TitleWithBackBtnHeader from '../../Components/BackButton/TitleWithBackBtnHeader';
+import BannerCarousel from '../HomeScreen/Banner';
 
 interface SubscriptionScreenProps {
-  //   navigation: any;
   isShowBack?: boolean;
 }
 interface ItemType {
@@ -298,7 +293,7 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = isShowBack => {
   return (
     <>
       {user_id === '35821' ? (
-        <SafeAreaView style={{ flex: 1,marginTop:10 }}>
+        <SafeAreaView style={{ flex: 1, marginTop: 10 }}>
           <TitleWithBackBtnHeader
             centerTitle={''}
             onPressBackArrow={() => goBack()}
@@ -332,7 +327,7 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = isShowBack => {
               </View>
             </View>
             <ScrollView showsVerticalScrollIndicator={false}>
-              {/* {false && <BannerCarousel height={120} carouselStyle={{ flex: 1, marginBottom: scaleHeight(10),marginTop:10}} bannerData={[{ "image": "https://stockyaaristaging.s3.ap-south-1.amazonaws.com/Banners/WAHMHlpd_6c6bf223-fdc7-4391-b260-8bfae779225f.jpg", "modified_at": "2025-02-21T12:03:24.623522Z", "redirect_url": "" }]} />} */}
+              {false && <BannerCarousel height={120} carouselStyle={{ flex: 1, marginBottom: 10, marginTop: 10 }} bannerData={[{ "image": "https://stockyaaristaging.s3.ap-south-1.amazonaws.com/Banners/WAHMHlpd_6c6bf223-fdc7-4391-b260-8bfae779225f.jpg", "modified_at": "2025-02-21T12:03:24.623522Z", "redirect_url": "" }]} />}
               <View style={styles.scrollviewDe}>
                 <FlatList
                   data={planDetail}
@@ -352,24 +347,6 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = isShowBack => {
                   keyExtractor={(item, index) => index.toString()}
                   showsVerticalScrollIndicator={false}
                 />
-                {/* <ScrollView horizontal style={{}} showsHorizontalScrollIndicator={false}>
-              <FlatList
-                horizontal
-                data={planListItem?.data}
-                renderItem={({ item }) => (
-                  <SubscriptionPrize
-                    item={item}
-                    setSelectPlan={setSelectPlan}
-                    setSelectedItem={setSelectedItem}
-                    setCouponCode={setCouponCode}
-                    selectedItem={selectedItem}
-                    handleubscriptionPrize={handleubscriptionPrize}
-                  />
-                )}
-                keyExtractor={(item, index) => index.toString()}
-                showsHorizontalScrollIndicator={false}
-              />
-            </ScrollView> */}
                 {selectedItem?.is_coupon_visible && (
                   <TouchableOpacity
                     onPress={() => {

@@ -189,15 +189,12 @@ const UpGradePlanScreen: FC<UpGradePlanScreenProps> = () => {
 
   return (
     <MainContainer>
-      <TitleWithBackBtnHeader onPressBackArrow={onPressBackArrow} centerTitle="" />
+      <TitleWithBackBtnHeader onPressBackArrow={onPressBackArrow} centerTitle="Upgrade Alert" />
       {isLoadingtopup_plan ? (
         <Loader />
       ) : (
         <View style={{flex: 1}}>
           <ScrollView showsVerticalScrollIndicator={false} style={styles.scrollviewDe}>
-            <Text style={styles.Header_Text} allowFontScaling={false}>
-              It's time to upgrade alert
-            </Text>
             <UpgradePlanList data={upgradePlandata} onSelectPlan={onSelectPlan} />
           </ScrollView>
           {selectItem && (

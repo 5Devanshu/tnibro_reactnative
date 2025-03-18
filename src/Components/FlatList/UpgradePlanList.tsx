@@ -1,20 +1,17 @@
 import React, {useState} from 'react';
-import {FlatList, View, Text, TouchableOpacity, Platform, StyleSheet} from 'react-native';
+import {FlatList, View, Text, TouchableOpacity, StyleSheet} from 'react-native';
 import {COLORS, normalizeFont, scaleHeight, scaleWidth} from '../../Constants/enums';
 import { addCommaToCurrency } from '../../utils/digitCommaSeparator';
-
 interface UpgradePlanListProps {
   data: [];
   onSelectPlan: (index: number) => void;
 }
+
 const UpgradePlanList: React.FC<UpgradePlanListProps> = ({data, onSelectPlan}) => {
-  const [selectedItem, setSelectedItem] = useState<number | null>(null);
-
-  const RenderData: React.FC = (props: any) => {
+    const [selectedItem, setSelectedItem] = useState<number | null>(null);
+    const RenderData: React.FC = (props: any) => {
     const {item, onSelectPlan, index} = props;
-
     const isSelected = index === selectedItem;
-
     return (
       <TouchableOpacity
         style={[styles.container, isSelected && styles.selectedContainer]}
@@ -22,9 +19,9 @@ const UpgradePlanList: React.FC<UpgradePlanListProps> = ({data, onSelectPlan}) =
           onSelectPlan(item);
           setSelectedItem(index);
         }}>
-        <View style={{marginHorizontal: scaleWidth(42)}}>
+        <View style={{marginHorizontal: scaleWidth(24)}}>
           <Text style={styles.PriceText} allowFontScaling={false}>
-            ₹{addCommaToCurrency(item?.price)} / {item?.quantity} alerts
+            ₹ {addCommaToCurrency(item?.price)} / {item?.quantity} alerts
           </Text>
           <Text style={styles.descriptionText} allowFontScaling={false}>
             {item?.description}
@@ -64,25 +61,14 @@ const UpgradePlanList: React.FC<UpgradePlanListProps> = ({data, onSelectPlan}) =
 };
 const styles = StyleSheet.create({
   container: {
-    marginBottom: scaleHeight(24),
-    backgroundColor: COLORS.white,
-    paddingVertical: scaleHeight(12),
-    borderRadius: scaleWidth(12),
-    ...Platform.select({
-      ios: {
-        shadowColor: '#000',
-        shadowOpacity: 0.3,
-        shadowRadius: 2,
-        shadowOffset: {
-          height: 4,
-          width: -2,
-        },
-      },
-      android: {
-        elevation: 5,
-        shadowColor: '000',
-      },
-    }),
+    paddingVertical: 16,
+    marginVertical: 8,
+    backgroundColor: '#fff',
+    borderRadius: 8,
+    // shadowOffset: { width: 0, height: 2 },
+    // shadowOpacity: 0.1,
+    // shadowRadius: 4,
+    // elevation: 2,
   },
   PriceText: {
     color: COLORS.Black,
@@ -96,8 +82,7 @@ const styles = StyleSheet.create({
     marginTop: scaleHeight(8),
   },
   selectedContainer: {
-    backgroundColor: '#D0FFDD',
-    borderColor: '#059D38',
+    borderColor: '#228B22',
     borderWidth: 1,
   },
 });

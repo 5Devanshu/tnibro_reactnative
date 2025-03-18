@@ -39,7 +39,7 @@ const CouponList: React.FC<CouponListProps> = ({data, onPressCoupon}) => {
   const CouponListEmpty: React.FC = () => {
     return (
       <View style={styles.noDataView}>
-        <Text style={styles.noDataTitle}>you dont have any coupons</Text>
+        <Text style={styles.noDataTitle}>You don't have any Coupons</Text>
       </View>
     );
   };
@@ -57,25 +57,10 @@ const CouponList: React.FC<CouponListProps> = ({data, onPressCoupon}) => {
 const styles = StyleSheet.create({
   container: {
     marginBottom: scaleHeight(10),
-    backgroundColor: COLORS.white,
+    backgroundColor: '#F4F5F7',
     paddingVertical: scaleHeight(12),
     paddingHorizontal: scaleWidth(22),
     borderRadius: scaleWidth(11),
-    ...Platform.select({
-      ios: {
-        shadowColor: '#000',
-        shadowOpacity: 0.3,
-        shadowRadius: 1,
-        shadowOffset: {
-          height: 4,
-          width: -2,
-        },
-      },
-      android: {
-        elevation: 5,
-        shadowColor: '#000',
-      },
-    }),
   },
   noDataView: {
     alignItems: 'center',
@@ -113,7 +98,8 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   descriptiontxt: {
-    color: '#4E4E4E',
+    color: '#4A4A4A',
+    fontFamily:FONTS.RobotoMedium,
     fontSize: normalizeFont(10),
     fontWeight: '400',
     lineHeight: 18,

@@ -1,15 +1,14 @@
 import React, { FC, useEffect, useState, useCallback } from 'react';
-import { Text, ScrollView, View, TextInput } from 'react-native';
+import { Text, ScrollView, View, TextInput, SafeAreaView } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import { useIsFocused } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import MainContainer from '../../../Components/MainContainer';
-import BackWithCenterIcons from '../../../Components/BackButton/BackWithCenterIcons';
 import { Loader } from '../../../Components/Loader';
 import CouponList from '../../../Components/FlatList/CouponList';
-import { popToBack } from '../../../Navigation/NavigationService';
+import { goBack, popToBack } from '../../../Navigation/NavigationService';
 import { available_coupons, coupon_validation } from '../../../apis/Onboarding/PaymentApi/CreateSubscSlice';
 import styles from './styles';
+import TitleWithBackBtnHeader from '../../../Components/BackButton/TitleWithBackBtnHeader';
 
 interface CouponScreenProps {
   route: any;
@@ -51,13 +50,15 @@ const CouponScreen: FC<CouponScreenProps> = ({ route }) => {
   );
 
   return (
-    <MainContainer>
-      <BackWithCenterIcons />
+    <SafeAreaView>
+      <TitleWithBackBtnHeader
+        centerTitle={'Apply Coupon'}
+        onPressBackArrow={() => goBack()}
+      />
       {isLoads ? (
         <Loader />
       ) : (
         <ScrollView showsVerticalScrollIndicator={false} style={styles.scrollviewDe}>
-          <Text style={styles.Header_Text} allowFontScaling={false}>Apply Coupon</Text>
           <View style={styles.container}>
             <TextInput
               style={styles.input}
@@ -75,13 +76,14 @@ const CouponScreen: FC<CouponScreenProps> = ({ route }) => {
               APPLY
             </Text>
           </View>
+          {isavailable_couponsSuccess?.response?.length && <Text style={styles.Header_Text} allowFontScaling={false}>Best Coupon</Text>}
           <CouponList
             data={isavailable_couponsSuccess?.response}
             onPressCoupon={(item) => handleApplyCoupon(item.coupon_code)}
           />
         </ScrollView>
       )}
-    </MainContainer>
+    </SafeAreaView>
   );
 };
 

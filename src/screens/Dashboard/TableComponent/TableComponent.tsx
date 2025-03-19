@@ -1655,8 +1655,14 @@ const TableComponent: React.FC<TableComponentProps> = ({
                           </View>
                           {index === 0 && (
                             <View style={{ paddingTop: 5, marginBottom: 5 }}>
-                              <TouchableOpacity onPress={handleScroll} style={{ marginTop: 15 }}>
-                                <Image source={IMAGES.scroll} style={{ height: 28, width: 28, resizeMode: 'contain' }} />
+                              <TouchableOpacity onPress={handleScroll} style={{ marginTop: 14 }}>
+                                <Image
+                                  source={IMAGES.scroll}
+                                  style={[
+                                    { height: 32, width: 32, resizeMode: 'contain' },
+                                    scrollDirection === 'left' && { transform: [{ scaleX: -1 }] },
+                                  ]}
+                                />
                               </TouchableOpacity>
                             </View>
                           )}

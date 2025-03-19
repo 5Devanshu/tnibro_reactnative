@@ -12,12 +12,10 @@ const styles = StyleSheet.create({
   cell: {
     height: '100%',
     justifyContent: 'center',
-    // alignItems:'center',
   },
   tableContainer: {
     flexDirection: 'row',
     backgroundColor: '#eee',
-    // borderRadius: 10,
   },
   sortIcon: {
     width: 25,
@@ -30,42 +28,29 @@ const styles = StyleSheet.create({
     tintColor: 'blue',
   },
   leftCol: {
-    width: scaleWidth(110),
-    // width:scaleWidth(122),
+    width: scaleWidth(130),
   },
   rightCol: {
     flex: 1,
     backgroundColor: '#F0F0F0',
   },
   blankCell: {
-    height: scaleHeight(54), ///// symbol height
+    height: scaleHeight(54),
     backgroundColor: '#F0F0F0',
-    // backgroundColor: 'pink',
     justifyContent: 'center',
     alignItems: 'center',
     flexDirection: 'row',
     borderTopLeftRadius: scaleWidth(10),
-    // elevation: 5,
-    // shadowColor: '#2B3F28',
-    // shadowOffset: {
-    //   width: 0,
-    //   height: 0,
-    // },
-    // shadowOpacity: 0.18,
-    // shadowRadius: 10.60937,
     borderRadius: 4,
     borderWidth: 1,
     borderColor: '#F0F0F0',
   },
   tableStyle: {
-    borderWidth: 1,
     borderColor,
   },
   slidingTable: {borderWidth: 1, borderColor},
   head: {
-    // height: scaleHeight(54),
-    // textAlign: 'center',
-    // backgroundColor: 'red',//////
+    borderWidth:0
   },
   wrapper: {flexDirection: 'row'},
   title: {flex: 1, backgroundColor: '#f6f8fa'},
@@ -74,62 +59,31 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     marginTop: scaleHeight(9),
     backgroundColor: COLORS.PrimaryWhite,
-    // ...Platform.select({
-    //   ios: {
-    //     shadowColor: 'rgba(43, 63, 40, 0.18)',
-    //     shadowOffset: {
-    //       width: 0,
-    //       height: 0,
-    //     },
-    //     shadowOpacity: 1,
-    //     shadowRadius: 10.60937 / 2, // Convert the spread to radius
-    //   },
-    //   android: {
-    //     elevation: 5, // Adjust the elevation value based on the shadow effect you want
-    //   },
-    // }),
     borderRadius: 4,
   },
   text: {
     textAlign: 'center',
     color: '#1A1A1A',
     fontSize: normalizeFont(12),
-    // fontFamily: 'Montreal-Light',
   },
   headertxt: {
     color: '#0F1419',
-    // textAlign: 'center',
+    paddingTop:7,
     fontSize: 11,
     lineHeight: 17,
     marginTop: 5,
-    // alignSelf:'center',
-    // backgroundColor:'red',
-    // width:'50%',
-    // justifyContent:'center',
-    // alignItems:'center',
     alignSelf:'center'
   },
   dataWrapper: {
-    // marginTop: -1
-    marginTop: scaleHeight(6), //early 10
-    marginBottom: scaleHeight(20), //table bottom
+    marginTop: scaleHeight(6),
+    marginBottom: scaleHeight(20),
   },
   mainScroll: {
     flex: 1,
-    // backgroundColor: '#F0F1F0',
-    // borderRightWidth: 1,
-    // borderColor: 'silver',
-    // marginTop: scaleHeight(9), /////toppp-------------------uncomment
     marginBottom: scaleHeight(20),
   },
   tableHeader: {
-    // height: 75,
     height: Platform.OS === 'ios' ? scaleHeight(60) : scaleHeight(55),
-    // justifyContent: 'center',
-    //flexDirection: 'row',
-    // alignItems: 'center',
-    //  textAlign: 'center',
-    // backgroundColor: 'red', //////
   },
   paginationContainer: {
     flexDirection: 'row',
@@ -152,6 +106,7 @@ const styles = StyleSheet.create({
     color: 'white',
   },
   alertIcon: {
+    marginLeft:2,
     width: scaleWidth(22),
     height: scaleHeight(22),
     resizeMode:'contain'
@@ -187,7 +142,6 @@ const styles = StyleSheet.create({
     color: 'black',
     fontSize: 15,
   },
-  ///new table
   nodataView: {width: '100%', alignItems: 'center', height: '100%'},
   patternView: {
     width: '70%',
@@ -219,7 +173,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    // marginTop:5,hary
   },
   txtsymbolName: {
     textAlign: 'center',
@@ -228,10 +181,6 @@ const styles = StyleSheet.create({
     marginTop: 10,
     flex: 1,
     flexWrap: 'wrap',
-    // paddingVertical:scaleHeight(15)
-    // fontFamily: 'Montreal-Light',
-    // justifyContent:'center',
-    // alignContent:'center'
   },
   tabheaderText: {
     flexDirection: 'row',

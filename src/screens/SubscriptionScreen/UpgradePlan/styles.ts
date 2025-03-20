@@ -20,20 +20,19 @@ const styles = StyleSheet.create({
     marginTop: scaleHeight(10),
     marginBottom: 20,
   },
-
   gradientStyle: {
     paddingVertical: scaleHeight(20),
     paddingHorizontal: scaleWidth(72),
   },
   buttonText: {
     color: '#FFF',
-    fontWeight: '500',
-    textAlign: 'center',
+    fontWeight: '600',
+    alignSelf:'center',
+    justifyContent:'center',
+    alignContent:'center',
     fontSize: normalizeFont(16),
   },
   bottomContainer: {
-    backgroundColor: '#fff',
-    borderTopWidth: 0.3,
   },
 });
 export default styles;

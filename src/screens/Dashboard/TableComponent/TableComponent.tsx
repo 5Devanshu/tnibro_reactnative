@@ -1442,9 +1442,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                 showSubscriptionAlert();
                               }}>
                               <View style={styles.hideContainer}>
-                                <Image
-                                  alt=""
-                                  // resizeMode=""
+                                <Image 
                                   style={[styles.LockIcon]}
                                   source={IMAGES.SUBSCRIPTION_LOCK.LOCKICON_SQUARE}
                                 />

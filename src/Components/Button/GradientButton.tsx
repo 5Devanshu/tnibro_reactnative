@@ -25,14 +25,13 @@ interface CommonButtonProps {
 const GradientButton: React.FC<CommonButtonProps> = ({
   onPress,
   text,
-  gradientColors = ['#4BD874', '#2E8447'],
   style,
   textStyle,
   isLoading,
   mainstyle,
 }) => {
   return (
-    <LinearGradient colors={gradientColors} style={[styles.gradientView, mainstyle]}>
+    <View style={[styles.gradientView, mainstyle]}>
       <TouchableOpacity onPress={onPress}>
         <View style={[styles.button, style]}>
           {isLoading ? (
@@ -44,7 +43,7 @@ const GradientButton: React.FC<CommonButtonProps> = ({
           )}
         </View>
       </TouchableOpacity>
-    </LinearGradient>
+    </View>
   );
 };
 
@@ -53,6 +52,7 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     borderRadius: scaleWidth(11),
     marginTop: scaleHeight(25),
+    backgroundColor:'#228B22'
   },
   button: {
     justifyContent: 'center',

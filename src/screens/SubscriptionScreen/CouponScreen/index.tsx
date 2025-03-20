@@ -66,17 +66,21 @@ const CouponScreen: FC<CouponScreenProps> = ({ route }) => {
               onChangeText={setCouponCodeState}
               value={couponCode}
               placeholder="Enter Coupon Code"
-              placeholderTextColor="gray"
+              placeholderTextColor="#4A4A4A"
               autoCorrect={false}
             />
             <Text
               onPress={() => handleApplyCoupon(couponCode)}
               allowFontScaling={false}
-              style={{ color: '#444', letterSpacing: 0.5, fontSize: 15 }}>
+              style={{ color: '#228B22', letterSpacing: 0.5, fontSize: 14,fontWeight:'700' }}>
               APPLY
             </Text>
           </View>
-          {isavailable_couponsSuccess?.response?.length && <Text style={styles.Header_Text} allowFontScaling={false}>Best Coupon</Text>}
+          {isavailable_couponsSuccess?.response?.length === 'undefined' &&
+            <View>
+              <Text style={styles.Header_Text} allowFontScaling={false}>Best Coupon</Text>
+            </View>
+          }
           <CouponList
             data={isavailable_couponsSuccess?.response}
             onPressCoupon={(item) => handleApplyCoupon(item.coupon_code)}

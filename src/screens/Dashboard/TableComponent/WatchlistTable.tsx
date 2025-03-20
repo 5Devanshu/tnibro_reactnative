@@ -28,6 +28,7 @@ import {
   tableHeaderWatchlist,
   stockTableWatchlist,
   formatDate,
+  formatDate_InNumber,
   SuggestiondataWatchlist,
 } from './utils';
 import { setSelectedFilters } from '../../../apis/Onboarding/selectedFiltersSlice';
@@ -913,8 +914,11 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
                 style={[styles.text, { textAlign: 'right', color: COLORS.Binance_green }]}>
                 {addCommaToCurrency(rowData[item]?.buyprice) || '---'}
               </Text>
+              {/* <Text allowFontScaling={false} style={[styles.text, { textAlign: 'right' }]}>
+                Stop Loss:{rowData[item]?.stoploss}
+              </Text> */}
               <Text allowFontScaling={false} style={[styles.text, { textAlign: 'right' }]}>
-                {formatDate(rowData[item]?.date)}
+                {formatDate_InNumber(rowData[item]?.date)}
               </Text>
             </>
           ) : (
@@ -932,7 +936,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
                     {addCommaToCurrency(rowData[item]?.sellprice) || '---'}
                   </Text>
                   <Text allowFontScaling={false} style={[styles.text, { textAlign: 'right' }]}>
-                    {formatDate(rowData[item]?.date)}
+                    {formatDate_InNumber(rowData[item]?.date)}
                   </Text>
                 </>
               ) : null}
@@ -952,10 +956,13 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
                 ? addCommaToCurrency(rowData[item]?.low)
                 : '-'}
           </Text>
+          {rowData[item]?.buyprice &&<Text allowFontScaling={false} style={[styles.text, { textAlign: 'right',padding:2 ,fontWeight:'600' }]}>
+                SL: {rowData[item]?.stoploss}
+              </Text> }
           <View style={{ flexDirection: 'row', justifyContent: 'flex-end' }}>
             <Image
               source={rowData[item]?.color === 'red' ? IMAGES.Down_Arrow : IMAGES.Up_Arrow}
-              style={[styles.ArrowIcon, { tintColor: rowData[item]?.color }]}
+              style={[styles.ArrowIcon, { tintColor: rowData[item]?.color,marginTop:3 }]}
             />
             <Text
               allowFontScaling={false}

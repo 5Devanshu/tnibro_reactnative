@@ -85,7 +85,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({ route }) => {
   };
 
   const getTinymceData = async () => {
-        await analytics.logEvent('Detail_page_Screen')
+    await analytics.logEvent('Detail_page_Screen')
     dispatch(getTinymce({ screen_name: 'detailpage' }));
   };
   useEffect(() => {
@@ -381,158 +381,13 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({ route }) => {
               </Text>
             </View>
           )}
-          {/* Alert Chat Icon */}
           <View
             style={{
               marginTop: scaleHeight(20),
               flexDirection: 'row',
               justifyContent: 'flex-start',
             }}>
-            {/* <TouchableOpacity
-              onPress={() => handleWebViewLink(stockDetail?.symbol)}
-              style={{ justifyContent: 'center', alignItems: 'center' }}>
-              <Image
-                alt=""
-                resizeMode="contain"
-                style={styles.ChartIcon}
-                source={IMAGES.Chart_icon}
-              />
-              <Text style={styles.txtTitle} allowFontScaling={false}>
-                Chart
-              </Text>
-            </TouchableOpacity> */}
-            {/* s */}
-            {/* {showAlertIcon && (
-              <TouchableOpacity // bell icon of alert no use
-                onPress={() => handleAlertEdit()}
-                style={{ justifyContent: 'center', alignItems: 'center' }}>
-                <Image
-                  alt=""
-                  resizeMode="contain"
-                  style={[{ width: 44, height: 44 }]}
-                  source={IMAGES.Edit_Notification}
-                />
-                <Text style={styles.txtTitle} allowFontScaling={false}>
-                  Edit Alerts
-                </Text>
-              </TouchableOpacity>
-            )} */}
-            {/* {showAlertIcon && (
-              <TouchableOpacity
-                onPress={() => handleDeleteAlert()}
-                style={{ justifyContent: 'center', alignItems: 'center' }}>
-                <Image
-                  alt=""
-                  resizeMode="contain"
-                  style={[{ width: 44, height: 44 }]}
-                  source={IMAGES.Kill_Notification}
-                />
-                <Text style={styles.txtTitle} allowFontScaling={false}>
-                  Delete
-                </Text>
-              </TouchableOpacity>
-            )} */}
           </View>
-          {/* Recommendation */}
-
-          {/* <View style={styles.BuysignalView}>
-            <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
-              <View>
-                <Text
-                  allowFontScaling={false}
-                  style={[
-                    styles.signalText,
-                    {
-                      color:
-                        item?.recommended?.recommendation_signal === 'Buy'
-                          ? COLORS.Binance_green
-                          : COLORS.Binance_red,
-                    },
-                  ]}>
-                  {item?.recommended?.recommendation_signal === 'Buy'
-                    ? 'Green Signal'
-                    : 'Red Alert'}
-                  <Text allowFontScaling={false} style={styles.txtBlackColor}>
-                    {' '} given
-                  </Text>
-                </Text>
-                <Text allowFontScaling={false} style={styles.signalDate}>
-                  on {formatdDate(item?.recommended?.date)} at
-                </Text>
-
-                <Text allowFontScaling={false} style={styles.HighLowText}>
-                  {item?.recommended?.recommendation_signal === 'Buy' ? 'High' : 'Low'}
-                  {' '}made after{'\n'}our{' '}
-                  {item?.recommended?.recommendation_signal === 'Buy'
-                    ? 'Green Signal'
-                    : 'Red Alert'}
-                </Text>
-                {!isSubscribed && (
-                  <View
-                    style={{
-                      position: 'absolute',
-                      height: '100%',
-                      width: '100%',
-                    }}>
-                    <TouchableOpacity
-                      activeOpacity={1}
-                      style={{
-                        position: 'absolute',
-                        width: '100%',
-                        height: '100%',
-                      }}
-                      onPress={() => {
-                        showSubscriptionAlert();
-                      }}>
-                      <Image
-                        alt=""
-                        style={[styles.LockIcon]}
-                        source={IMAGES.SUBSCRIPTION_LOCK.LOCKICON_RECTANGLE}
-                      />
-                    </TouchableOpacity>
-                  </View>
-                )}
-              </View>
-
-              <View style={{justifyContent: 'space-around'}}>
-                <Text
-                  allowFontScaling={false}
-                  style={[
-                    styles.txtPrice,
-                    {
-                      color:
-                        item?.recommended?.recommendation_signal === 'Buy'
-                          ? COLORS.Binance_green
-                          : COLORS.Binance_red,
-                    },
-                  ]}>
-                  {item?.recommended?.buyprice || item?.recommended?.sellprice || '--'}
-                </Text>
-                <Text allowFontScaling={false} style={styles.HighLowPrice}>
-                  {item?.recommended?.low || item?.recommended?.high || '--'}
-                </Text>
-              </View>
-            </View>
-
-            <View style={styles.HighLowView}>
-              <Text allowFontScaling={false} style={styles.GainSaveText}>
-                GAIN / SAVE
-              </Text>
-              <View style={styles.pctView}>
-                <Image //UP down arrow
-                  source={item?.recommended?.color === 'red' ? IMAGES.Down_Arrow : IMAGES.Up_Arrow}
-                  style={{
-                    width: 10,
-                    height: 10,
-                    tintColor: item?.recommended?.color,
-                  }}
-                />
-                <Text allowFontScaling={false} style={styles.Percentage}>
-                  {item?.recommended?.pct || '--'}
-                </Text>
-              </View>
-            </View>
-          </View> */}
         </View>
         <View
           style={{
@@ -573,41 +428,46 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({ route }) => {
                     {item.text}
                   </Text>
                 </View>
-                <View
-                  style={{
+                {!isSubscribed ? <View>
+                  <Image
+                    style={{ resizeMode: 'contain', height: 50, width: 98 }}
+                    source={IMAGES.SUBSCRIPTION_LOCK.LOCKICON_RECTANGLE}
+                  />
+                </View> :
+                  <View style={{
                     backgroundColor: COLORS.PrimaryWhite,
                     borderRadius: 6,
                     paddingVertical: scaleHeight(11),
                     paddingHorizontal: scaleWidth(15),
                     maxWidth: 150
                   }}
-                >
-                  <View style={{ flexDirection: 'row' }}>
-                    {item.id == 3 &&
-                      (
-                        <Image
-                          source={item?.tintimage}
-                          style={{
-                            width: 10,
-                            height: 10,
-                            marginTop: 3,
-                            marginRight: 3,
-                            resizeMode: 'contain',
-                            tintColor: item.tintcolor,
-                          }}
-                        />
-                      )}
-                    <Text
-                      style={{
-                        color: item.color,
-                        fontSize: normalizeFont(14),
-                        fontWeight: "700",
-                      }}
-                    >
-                      {item?.value}
-                    </Text>
-                  </View>
-                </View>
+                  >
+                    <View style={{ flexDirection: 'row' }}>
+                      {item.id == 3 &&
+                        (
+                          <Image
+                            source={item?.tintimage}
+                            style={{
+                              width: 10,
+                              height: 10,
+                              marginTop: 3,
+                              marginRight: 3,
+                              resizeMode: 'contain',
+                              tintColor: item.tintcolor,
+                            }}
+                          />
+                        )}
+                      <Text
+                        style={{
+                          color: item.color,
+                          fontSize: normalizeFont(14),
+                          fontWeight: "700",
+                        }}
+                      >
+                        {item?.value}
+                      </Text>
+                    </View>
+                  </View>}
               </View>
             );
           })}

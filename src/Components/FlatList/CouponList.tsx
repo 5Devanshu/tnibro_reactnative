@@ -3,7 +3,6 @@ import {
   FlatList,
   View,
   Text,
-  Platform,
   StyleSheet,
   TouchableWithoutFeedback,
 } from 'react-native';
@@ -88,9 +87,9 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     paddingVertical: scaleHeight(10),
     paddingHorizontal: scaleWidth(11),
-    backgroundColor: '#DFFFE8',
+    backgroundColor: '#FFFFFF',
     borderWidth: 2,
-    borderColor: '#CDF1BD',
+    borderColor: '#FFFFFF',
   },
   applycopoun: {
     color: COLORS.Black,

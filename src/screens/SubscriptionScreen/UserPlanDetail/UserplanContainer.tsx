@@ -1,21 +1,21 @@
 import React from 'react';
-import {View, Text, StyleSheet, Image} from 'react-native';
+import { View, Text, StyleSheet, Image } from 'react-native';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
-import {normalizeFont, scaleHeight, scaleWidth} from '../../../Constants/enums';
+import { normalizeFont, scaleHeight, scaleWidth } from '../../../Constants/enums';
 import FONTS from '../../../Constants/enums/Fonts';
 import GradientButton from '../../../Components/Button/GradientButton';
 import Clipboard from '@react-native-clipboard/clipboard';
-import {ToastHandler} from '../../../utils/utils';
+import { ToastHandler } from '../../../utils/utils';
 import { addCommaToCurrency } from '../../../utils/digitCommaSeparator';
 
-export const UserplanContainer = ({item, isExpanded, onToggle}) => {
+export const UserplanContainer = ({ item, isExpanded, onToggle }) => {
   return (
     <View
       style={[
         styles.planContainer,
         {
-          backgroundColor: item?.is_topup ? '#f2fff2' : '#fff',
-          borderColor: item?.is_topup ? '#4BD874' : '#9E9E9E',
+          backgroundColor: item?.is_topup ? '#fff' : '#fff',
+          borderColor: item?.is_topup ? '#228B22' : '#4A4A4A',
         },
       ]}>
       {!item?.is_topup && (
@@ -24,13 +24,13 @@ export const UserplanContainer = ({item, isExpanded, onToggle}) => {
             <Image source={IMAGES.LOGOSTOCKYAARI} style={styles.planIcon} />
             <View style={styles.planTextContainer}>
               <View style={styles.planStatus}>
-                <Text style={styles.planName} allowFontScaling={false}>
-                  {item?.plan_name[0]?.name}
-                </Text>
-                <View style={styles.activeIndicator} />
-                <Text style={styles.txtactive} allowFontScaling={false}>
-                  Active
-                </Text>
+                  <Text style={styles.planName} allowFontScaling={false}>
+                    {item?.plan_name[0]?.name}
+                  </Text>
+                  <View style={styles.activeIndicator} />
+                  <Text style={styles.txtactive} allowFontScaling={false}>
+                    Active
+                  </Text>
               </View>
               <Text style={styles.date} allowFontScaling={false}>
                 {item?.payment_date} - {item?.payment_end_date}
@@ -70,14 +70,14 @@ export const UserplanContainer = ({item, isExpanded, onToggle}) => {
 
         {item?.is_topup && (
           <View style={styles.planHeader}>
-            <View style={{flex: 1}}>
+            <View style={{ flex: 1 }}>
               <Text
                 allowFontScaling={false}
                 onLongPress={() => {
                   Clipboard.setString(item?.provider_order_id);
                   ToastHandler(true, 'Copied Successfully');
                 }}
-                style={[styles.alertMonthly, {marginVertical: 5, flex: 1}]}
+                style={[styles.alertMonthly, { marginVertical: 5, flex: 1 }]}
                 numberOfLines={1}>
                 Transaction No: {item?.provider_order_id}
               </Text>
@@ -85,7 +85,7 @@ export const UserplanContainer = ({item, isExpanded, onToggle}) => {
                 payment_date: {item?.payment_date}
               </Text>
             </View>
-            <Text style={[styles.alertNumbers, {color: '#2C362C'}]} allowFontScaling={false}>
+            <Text style={[styles.alertNumbers, { color: '#2C362C' }]} allowFontScaling={false}>
               ₹{item?.amount}
             </Text>
           </View>
@@ -154,14 +154,14 @@ const styles = StyleSheet.create({
     backgroundColor: '#4BD874',
     borderRadius: scaleWidth(20),
     marginRight: scaleWidth(10),
-    resizeMode:'contain'
+    resizeMode: 'contain'
   },
   AlertIcon: {
     height: scaleHeight(32),
     width: scaleWidth(32),
-    padding:10,
+    padding: 10,
     marginRight: scaleWidth(10),
-    resizeMode:'contain'
+    resizeMode: 'contain'
   },
   alertMonthly: {
     fontSize: normalizeFont(12),
@@ -185,13 +185,13 @@ const styles = StyleSheet.create({
   },
   alertNumbers: {
     fontSize: normalizeFont(24),
-    color: '#4BD874',
+    color: '#228B22',
     fontFamily: FONTS.RobotoBold,
   },
   txtactive: {
     fontSize: normalizeFont(12),
     marginRight: scaleWidth(15),
-    color: '#2B2B2B',
+    color: '#4A4A4A',
     fontFamily: FONTS.RobotoLight,
   },
   date: {
@@ -202,7 +202,7 @@ const styles = StyleSheet.create({
     marginTop: scaleHeight(3),
   },
   activeIndicator: {
-    backgroundColor: '#0BDA51',
+    backgroundColor: '#228B22',
     height: scaleHeight(9),
     width: scaleWidth(9),
     borderRadius: scaleWidth(10),
@@ -217,17 +217,18 @@ const styles = StyleSheet.create({
     color: '#2C362C',
   },
   planBilling: {
-    fontSize: normalizeFont(12),
-    color: '#777',
+    fontSize: normalizeFont(13),
+    color: '#4A4A4A',
+    fontWeight:'700',
     fontFamily: FONTS.RobotoLight,
   },
   featuresContainer: {
     marginTop: scaleHeight(10),
-    backgroundColor: '#f2fff2',
+    backgroundColor: '#F4F5F7',
     padding: 15,
     borderRadius: scaleWidth(6),
     borderWidth: scaleWidth(1),
-    borderColor: '#4BD874',
+    borderColor: '#228B22',
   },
   featureItem: {
     flexDirection: 'row',

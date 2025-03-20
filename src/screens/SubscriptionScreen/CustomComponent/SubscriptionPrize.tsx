@@ -39,9 +39,13 @@ const SubscriptionPrize = ({ item, selectedItem, handleSubscriptionPrize }) => {
                 ? 'Pay for a full year'
                 : 'Pay weekly, enjoy Stockyaari'}
           </Text>
-          <View style={styles.capsule}>
-            <Text style={styles.subText}>₹29/month</Text>
-          </View>
+          {(item.price === '349' || item.price === '849') && (
+            <View style={styles.capsule}>
+              <Text style={styles.subText}>
+                {item.price === '349' ? '₹29/month' : '₹70/month'}
+              </Text>
+            </View>
+          )}
         </View>
       </View>
     </TouchableOpacity>
@@ -98,7 +102,7 @@ const styles = StyleSheet.create({
     height: 18,
     width: 18,
     marginRight: 6,
-    resizeMode:'contain'
+    resizeMode: 'contain'
   },
   planType: {
     fontSize: 20,

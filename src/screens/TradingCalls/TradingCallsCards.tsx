@@ -212,23 +212,13 @@ const TradingCallsCards: React.FC<TradingCallsCardsProps> = ({
                   () => {
                     message('Downloaded Successfully', 'success')
                     setTimeout(() => {
-                      Linking.openURL(item?.file)
+                      if (Platform.OS === 'android') {
+                      downloadFile(item?.file)
+                      } else {
+                        Linking.openURL(item?.file)
+                      }
                     }, 3000)
                   }}
-              //   async () => {
-              //   const granted = await requestStoragePermission(item?.file);
-              //   if (granted) {
-              //     const response = await downloadFile(item?.file);
-              //     if (response && Platform.OS === 'ios') {
-              //       RNFetchBlob.ios.previewDocument(response.path());
-              //     }
-              //   } else {
-              //     Alert.alert(
-              //       'Permission Denied',
-              //       'Storage permission is required to download files',
-              //     );
-              //   }
-              // }
               >
                 <Image source={IMAGES.DownloadIcon} style={styles.shareIcon} />
               </TouchableOpacity>

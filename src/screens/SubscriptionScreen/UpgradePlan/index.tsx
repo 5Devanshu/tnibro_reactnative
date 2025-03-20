@@ -1,4 +1,4 @@
-import React, {FC, useEffect, useState} from 'react';
+import React, { FC, useEffect, useState } from 'react';
 import {
   Text,
   TouchableOpacity,
@@ -9,24 +9,24 @@ import {
   Platform,
 } from 'react-native';
 import MainContainer from '../../../Components/MainContainer';
-import {ROUTE_NAME} from '../../../Constants/enums';
+import { ROUTE_NAME } from '../../../Constants/enums';
 import styles from './styles';
 import LinearGradient from 'react-native-linear-gradient';
-import {Loader} from '../../../Components/Loader';
+import { Loader } from '../../../Components/Loader';
 import {
   Topup_plan,
   topup_payment_order,
   topup_payment_verify,
 } from '../../../apis/Onboarding/PaymentApi/CreateSubscSlice';
 import UpgradePlanList from '../../../Components/FlatList/UpgradePlanList';
-import {useDispatch, useSelector} from 'react-redux';
-import {useIsFocused} from '@react-navigation/native';
+import { useDispatch, useSelector } from 'react-redux';
+import { useIsFocused } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import RazorpayCheckout from 'react-native-razorpay';
-import {ToastHandler} from '../../../utils/utils';
-import {navigation, popToBack} from '../../../Navigation/NavigationService';
+import { ToastHandler } from '../../../utils/utils';
+import { navigation, popToBack } from '../../../Navigation/NavigationService';
 import TitleWithBackBtnHeader from '../../../Components/BackButton/TitleWithBackBtnHeader';
-import {getProfileData} from '../../../apis/Onboarding/authenticationSlice';
+import { getProfileData } from '../../../apis/Onboarding/authenticationSlice';
 import { addCommaToCurrency } from '../../../utils/digitCommaSeparator';
 import analytics from '@react-native-firebase/analytics';
 import { RAZORPAY_INFORMATION } from '../../../constants';
@@ -53,7 +53,7 @@ const UpGradePlanScreen: FC<UpGradePlanScreenProps> = () => {
     isLoad,
   } = paymentData;
   const authenticationData = useSelector((state: any) => state.authentication);
-  const {getProfileSuccess} = authenticationData;
+  const { getProfileSuccess } = authenticationData;
 
   const [upgradePlandata, setUpgradePlanData] = useState([]);
   const [selectItem, setSelectItem] = useState<ItemType | null>(null);
@@ -77,7 +77,7 @@ const UpGradePlanScreen: FC<UpGradePlanScreenProps> = () => {
     const getDATA = async () => {
       let userid = await AsyncStorage.getItem('userId');
       if (userid) {
-        dispatch(Topup_plan({userid: userid}));
+        dispatch(Topup_plan({ userid: userid }));
       }
     };
     getDATA();
@@ -121,7 +121,7 @@ const UpGradePlanScreen: FC<UpGradePlanScreenProps> = () => {
             contact: getProfileSuccess && getProfileSuccess?.phoneno,
             name: getProfileSuccess && getProfileSuccess?.username,
           },
-          theme: {color: '#53a20e'},
+          theme: { color: '#53a20e' },
           hidden: {
             contact: true,
             email: true,
@@ -144,7 +144,7 @@ const UpGradePlanScreen: FC<UpGradePlanScreenProps> = () => {
               topup_price: selectItem?.price,
               topup_plan_id: selectItem?.id,
             };
-            dispatch(topup_payment_verify({...dataobj, ...paymentObj}));
+            dispatch(topup_payment_verify({ ...dataobj, ...paymentObj }));
             AppEventsLogger.logEvent('thankyou_event_fb', {
               status: 'Success',
               amount: paymentObj.amount,
@@ -155,7 +155,7 @@ const UpGradePlanScreen: FC<UpGradePlanScreenProps> = () => {
               amount: paymentObj.topup_price,
               timestamp: new Date().toISOString()
             });
-            navigation(ROUTE_NAME.PAYMENT_SUCCESS_SCREEN, {status: true});
+            navigation(ROUTE_NAME.PAYMENT_SUCCESS_SCREEN, { status: true });
           })
           .catch(error => {
             Alert.alert(`Error: ${error?.code} | ${error?.description}`);
@@ -164,12 +164,12 @@ const UpGradePlanScreen: FC<UpGradePlanScreenProps> = () => {
               ToastHandler(
                 false,
                 error?.error?.description ||
-                  'You may have cancelled the payment or there was a delay in response from the UPI app',
+                'You may have cancelled the payment or there was a delay in response from the UPI app',
               );
             } else if (Platform.OS === 'ios') {
               ToastHandler(false, error?.description);
             }
-            navigation(ROUTE_NAME.PAYMENT_SUCCESS_SCREEN, {status: false});
+            navigation(ROUTE_NAME.PAYMENT_SUCCESS_SCREEN, { status: false });
           });
       } catch (e) {
         // console.log('errorrrrrr', e);
@@ -193,25 +193,25 @@ const UpGradePlanScreen: FC<UpGradePlanScreenProps> = () => {
       {isLoadingtopup_plan ? (
         <Loader />
       ) : (
-        <View style={{flex: 1}}>
+        <View style={{ flex: 1 }}>
           <ScrollView showsVerticalScrollIndicator={false} style={styles.scrollviewDe}>
             <UpgradePlanList data={upgradePlandata} onSelectPlan={onSelectPlan} />
           </ScrollView>
           {selectItem && (
             <View style={styles.bottomContainer}>
-              <LinearGradient colors={['#4BD874', '#2E8447']} style={styles.graidentView}>
-                <View style={styles.gradientStyle}>
-                  {isLoad ? (
-                    <ActivityIndicator size="small" color="#fff" />
-                  ) : (
+              <View style={styles.gradientStyle}>
+                {isLoad ? (
+                  <ActivityIndicator size="small" color="#fff" />
+                ) : (
+                  <View style={{backgroundColor:'#228B22',height:56,borderRadius:15}}>
                     <TouchableOpacity onPress={onPressNext}>
-                      <Text allowFontScaling={false} style={[styles.buttonText]}>
+                      <Text allowFontScaling={false} style={[styles.buttonText,{paddingTop:17}]}>
                         Proceed with ₹ {addCommaToCurrency(selectItem?.price)}
                       </Text>
                     </TouchableOpacity>
-                  )}
-                </View>
-              </LinearGradient>
+                  </View>
+                )}
+              </View>
             </View>
           )}
         </View>

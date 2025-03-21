@@ -17,6 +17,8 @@ import {
 } from '../../../Constants/enums';
 import FONTS from '../../../Constants/enums/Fonts';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
+import { addCommaToCurrency } from '../../../utils/digitCommaSeparator';
+import { formatDateNew, formatDateNewRev } from '../../../utils/dateConverter';
 
 const UserTriggeredAlertScreen: React.FC = () => {
   const dispatch = useDispatch();
@@ -53,7 +55,7 @@ const UserTriggeredAlertScreen: React.FC = () => {
             Alert Price
           </Text>
           <Text style={styles.alertvalue} allowFontScaling={false}>
-            {item?.price}
+            {addCommaToCurrency(item?.price)}
           </Text>
         </View>
         <View style={styles.alertContainer}>
@@ -66,11 +68,11 @@ const UserTriggeredAlertScreen: React.FC = () => {
         </View>
       </View>
       <View style={styles.alertTimes}>
-        <Text style={styles.alertTriggeron} allowFontScaling={false}>
-          ALERT GIVEN ON : {item?.set_alert_time}
+        <Text style={[styles.alertTriggeron,{paddingBottom:5}]} allowFontScaling={false}>
+          ALERT GIVEN ON : {formatDateNew(item?.set_alert_time)}
         </Text>
         <Text style={styles.alertTriggeron} allowFontScaling={false}>
-          ALERT TRIGGERED ON : {item?.triggered_alert_time}
+          ALERT TRIGGERED ON : {formatDateNewRev(item?.triggered_alert_time)}
         </Text>
       </View>
     </View>
@@ -123,7 +125,7 @@ const styles = StyleSheet.create({
     fontSize: normalizeFont(15),
   },
   container: {
-    backgroundColor: '#F8FFEF',
+    backgroundColor: '#FFF',
     paddingVertical: scaleHeight(15),
     borderLeftWidth: scaleWidth(4),
     borderLeftColor: '#ADADAD',

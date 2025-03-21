@@ -1,35 +1,33 @@
-import {useDispatch, useSelector} from 'react-redux';
-import {Alert, FlatList, Image, SafeAreaView, Text, TouchableOpacity, View} from 'react-native';
-import {COLORS} from '../../Constants/enums/colorsEnum';
-import {normalizeFont, scaleHeight} from '../../Constants/enums/Dimensions';
+import { useDispatch, useSelector } from 'react-redux';
+import { Alert, FlatList, Image, SafeAreaView, Text, TouchableOpacity, View } from 'react-native';
+import { COLORS } from '../../Constants/enums/colorsEnum';
+import { normalizeFont, scaleHeight } from '../../Constants/enums/Dimensions';
 import IMAGES from '../../Constants/enums/ImagesEnum';
-import React, {useEffect, useState} from 'react';
-import {useIsFocused} from '@react-navigation/native';
+import React, { useEffect, useState } from 'react';
+import { useIsFocused } from '@react-navigation/native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import {
   getTotalAlert,
   deleteAlertList,
   deleteAlert,
-  resetList,
 } from '../../apis/Onboarding/totalAlertSlice';
 import AlertModalPopup from './EditModal';
-import {ActivityIndicator} from 'react-native';
-import {CONSTANT_TEXT} from '../../Constants/enums/constantText';
+import { ActivityIndicator } from 'react-native';
+import { CONSTANT_TEXT } from '../../Constants/enums/constantText';
 import styles from './style';
-import {ToastHandler} from '../../utils/utils';
 import UserGuideModal from '../../Components/Modal/UserGuideModal';
-import {getTinymce} from '../../apis/Onboarding/TinymceApi/TinymceSlice';
+import { getTinymce } from '../../apis/Onboarding/TinymceApi/TinymceSlice';
 import FONTS from '../../Constants/enums/Fonts';
-import {goBack, navigation} from '../../Navigation/NavigationService';
-import {ROUTE_NAME, styleBase} from '../../Constants/enums';
-import GradientButton from '../../Components/Button/GradientButton';
+import { navigation } from '../../Navigation/NavigationService';
+import { ROUTE_NAME, styleBase } from '../../Constants/enums';
 import analytics from '../../Services/PushNotification/analytics';
+import { formatDateNew } from '../../utils/dateConverter';
 
 
 interface AlertItem {
   id: number;
   alert_active: boolean;
-  symbol_id: {name: string};
+  symbol_id: { name: string };
   price: string;
   alert_type: string;
   timeframe: string;
@@ -45,7 +43,7 @@ interface RootState {
     isTotalAlertError: boolean;
   };
   TinymceSlice: {
-    isTinymceSuccess: {response: any[]};
+    isTinymceSuccess: { response: any[] };
   };
 }
 const AlertScreen: React.FC = () => {
@@ -63,10 +61,10 @@ const AlertScreen: React.FC = () => {
   const [isclick, setIsClick] = React.useState<boolean>(true);
 
   const totalalertData = useSelector((state: any) => state.totalalert);
-  const {isTotalAlertSuccess, totalPages, isLoading} = totalalertData;
+  const { isTotalAlertSuccess, totalPages, isLoading } = totalalertData;
   const isStarStocksScreen = useSelector((state: any) => state.HomeScreenSlice?.isStarStocksScreen);
   const TinymceData = useSelector((state: any) => state.TinymceSlice);
-  const {isTinymceSuccess} = TinymceData;
+  const { isTinymceSuccess } = TinymceData;
 
   const getAlertList = () => {
     dispatch(getTotalAlert());
@@ -77,10 +75,10 @@ const AlertScreen: React.FC = () => {
     }
   }, [isFocused]);
 
-  
+
   const getTinymceData = async () => {
     await analytics.logEvent('Alert_Screen')
-    dispatch(getTinymce({screen_name: 'alert'}));
+    dispatch(getTinymce({ screen_name: 'alert' }));
   };
   useEffect(() => {
     getTinymceData();
@@ -111,11 +109,10 @@ const AlertScreen: React.FC = () => {
     setIsClick(false);
   };
   const handleDelete = (id: number) => {
-    dispatch(deleteAlertList({alert_id: id}));
-    dispatch(deleteAlert({response: id}));
+    dispatch(deleteAlertList({ alert_id: id }));
+    dispatch(deleteAlert({ response: id }));
   };
   const handleEditAlert = (id: number, price: string, alert_type: string, timeframe: string) => {
-    ////working on this function
     setModalVisible(true);
     setAlertId(id);
     setAlertPrice(price);
@@ -148,7 +145,7 @@ const AlertScreen: React.FC = () => {
         <View style={styleBase.inrowspaceBetween}>
           <TouchableOpacity
             onPress={() => navigation(ROUTE_NAME.USER_TRIGGER_ALERT)}
-            style={{alignSelf: 'flex-end'}}>
+            style={{ alignSelf: 'flex-end' }}>
             <View style={styles.triggeredStocksButton}>
               <Text style={styles.triggeredStocksText}>ALL Triggered Alerts</Text>
             </View>
@@ -157,7 +154,6 @@ const AlertScreen: React.FC = () => {
             <TouchableOpacity onPress={() => navigation(ROUTE_NAME.STAR_ALERT_TRIGGER_SCREEN)}>
               <View style={styles.triggeredStocksButton}>
                 <Text style={styles.triggeredStocksText} allowFontScaling={false}>
-                  {/* {CONSTANT_TEXT.TRIGGERED_ALERTS} */}
                   Star Stocks Triggered Alerts
                 </Text>
               </View>
@@ -178,7 +174,7 @@ const AlertScreen: React.FC = () => {
     );
   };
   const AlertCart = React.memo((props: any) => {
-    const {item} = props;
+    const { item } = props;
     return (
       <>
         <View
@@ -199,16 +195,13 @@ const AlertScreen: React.FC = () => {
                 {item?.alert_active === true ? 'Alert Active' : 'Alert Trigerred'}
               </Text>
             </View>
-            <View style={{flexDirection: 'row', marginRight: 10}}>
+            <View style={{ flexDirection: 'row', marginRight: 10 }}>
               {item?.alert_active && (
-                <TouchableOpacity style={{marginRight:5}}
+                <TouchableOpacity style={{ marginRight: 5 }}
                   onPress={() => {
                     handleEditAlert(item?.id, item?.price, item?.alert_type, item?.timeframe); ///working on this
                   }}>
-                  {/* <Text allowFontScaling={false} style={styles.Text_Edit}>
-                    EDIT
-                  </Text> */}
-                   <Icon name="edit" size={20} color="#4CAF50" />
+                  <Icon name="edit" size={20} color="#4CAF50" />
                 </TouchableOpacity>
               )}
               <TouchableOpacity
@@ -228,10 +221,7 @@ const AlertScreen: React.FC = () => {
                     ],
                   );
                 }}>
-                {/* <Text allowFontScaling={false} style={styles.Text_Delete}>
-                  DELETE
-                </Text> */}
-                  <Icon name="delete" size={20} color="#F44336" />
+                <Icon name="delete" size={20} color="#F44336" />
               </TouchableOpacity>
             </View>
           </View>
@@ -266,16 +256,16 @@ const AlertScreen: React.FC = () => {
                 Alert Type
               </Text>
               <Text allowFontScaling={false} style={styles.txt_Price}>
-                {item?.alert_type && item?.alert_type === 'Sell Alert' ? 'Red alert' : ''}
+                {item?.alert_type && item?.alert_type === 'Sell Alert' ? 'Red Alert' : ''}
                 {item?.alert_type && item?.alert_type === 'Buy Alert' ? 'Green Signal' : ''}
                 {item?.alert_type && item?.alert_type === 'Price Alert' ? 'Price Alert' : ''}
               </Text>
             </View>
           </View>
           <Text allowFontScaling={false} style={styles.text_AlertSet}>
-            Alert Set On:{' '}
+            Alert Set On:{'  '}
             <Text allowFontScaling={false} style={styles.text_alertTime}>
-              {item?.set_alert_time || '-'}
+              {item?.set_alert_time ? formatDateNew(item?.set_alert_time) : '-'}
             </Text>
           </Text>
           {!item?.alert_active && (
@@ -318,11 +308,12 @@ const AlertScreen: React.FC = () => {
       ) : (
         <View style={styles.list_Container}>
           <FlatList
-            showsHorizontalScrollIndicator={false}
+            showsVerticalScrollIndicator={false}
             data={alertData}
+            contentContainerStyle={{paddingBottom:50}}
             keyExtractor={item => item.id}
             ListHeaderComponent={<Header />}
-            renderItem={({item}) => <AlertCart item={item} />}
+            renderItem={({ item }) => <AlertCart item={item} />}
             ListEmptyComponent={renderEmpty}
           />
         </View>
@@ -336,7 +327,7 @@ const AlertScreen: React.FC = () => {
         defaulTimeframe={defaulTimeframe}
         setAlertData={setAlertData}
       />
-      {tinymcedata[0]?.screen_content&&<UserGuideModal
+      {tinymcedata[0]?.screen_content && <UserGuideModal
         visible={userGuideModalVisible}
         onClose={userGuidCloseModal}
         text_content={tinymcedata[0]?.screen_content}

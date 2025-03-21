@@ -212,11 +212,7 @@ const TradingCallsCards: React.FC<TradingCallsCardsProps> = ({
                   () => {
                     message('Downloaded Successfully', 'success')
                     setTimeout(() => {
-                      if (Platform.OS === 'android') {
-                      downloadFile(item?.file)
-                      } else {
                         Linking.openURL(item?.file)
-                      }
                     }, 3000)
                   }}
               >

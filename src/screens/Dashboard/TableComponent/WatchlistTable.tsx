@@ -957,7 +957,7 @@ const WatchTableComponent: React.FC<TableComponentProps> = ({
                 : '-'}
           </Text>
           {rowData[item]?.buyprice &&<Text allowFontScaling={false} style={[styles.text, { textAlign: 'right',padding:2 ,fontWeight:'600' }]}>
-                SL: {rowData[item]?.stoploss}
+                SL: {addCommaToCurrency(rowData[item]?.stoploss)}
               </Text> }
           <View style={{ flexDirection: 'row', justifyContent: 'flex-end' }}>
             <Image

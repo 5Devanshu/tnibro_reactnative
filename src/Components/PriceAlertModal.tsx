@@ -323,9 +323,10 @@ const PriceAlert = (props: any) => {
           device_id: deviceDetail.getUniqueId,
         }),
       );
-      {
-        !ischeck &&
+      try {
+        if (!ischeck) {
           setTableStockeData(prevState => {
+            if (!prevState) return []; // Handle null state
             return prevState.map(sts => {
               if (sts.stock_id_id === symbolId) {
                 return {
@@ -336,7 +337,11 @@ const PriceAlert = (props: any) => {
               return sts;
             });
           });
+        }
+      } catch (error) {
+        console.error("Error updating stock data:", error);
       }
+      
     }
   };
 

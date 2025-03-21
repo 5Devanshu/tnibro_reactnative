@@ -35,5 +35,38 @@ export function calculateDays(entryDate, exitDate) {
     return differenceInDays;
 }
 
+export function formatDateNew(dateStr) {
+    // Example usage:
+    // console.log(formatDate("10/02/2025 14:00:41")); // Output: "10-02-2025 2:00 pm"
+    const months = {
+        "01": "January", "02": "February", "03": "March", "04": "April",
+        "05": "May", "06": "June", "07": "July", "08": "August",
+        "09": "September", "10": "October", "11": "November", "12": "December"
+    };
+
+    let [date, time] = dateStr.split(" ");
+    let [day, month, year] = date.split("/");
+    let [hour, minute] = time.split(":");
+
+    let period = +hour >= 12 ? "pm" : "am";
+    hour = (+hour % 12) || 12; // Convert to 12-hour format
+
+    return `${day}-${month}-${year} ${hour}:${minute} ${period}`;
+}
+
+export function formatDateNewRev(dateStr) {
+    // Example usage:
+    // console.log(formatDate("2025-02-11 15:19:00")); // Output: "11-02-2025 03:19 pm"
+    let [date, time] = dateStr.split(" ");
+    let [year, month, day] = date.split("-");
+    let [hour, minute] = time.split(":");
+
+    let period = +hour >= 12 ? "pm" : "am";
+    hour = (+hour % 12) || 12; // Convert to 12-hour format
+
+    return `${day}-${month}-${year} ${hour}:${minute} ${period}`;
+}
+
+
 
 

@@ -4,12 +4,10 @@ import {
   View,
   Text,
   Image,
-  ActivityIndicator,
   TouchableOpacity,
   RefreshControl,
 } from 'react-native';
 import MainContainer from '../../Components/MainContainer';
-import BackWithCenterIcons from '../../Components/BackButton/BackWithCenterIcons';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import styles from './styles';
 import { useDispatch, useSelector } from 'react-redux';
@@ -19,7 +17,6 @@ import { Loader } from '../../Components/Loader';
 import { formatDate, formatTimeIn12Hour } from '../Dashboard/TableComponent/utils';
 import { COLORS, scaleHeight, scaleWidth } from '../../Constants/enums';
 import TradesEmpty from '../../Components/EmptyListView/TradesEmpty';
-import PriceAlertPopup from '../../Components/PriceAlertModal';
 import AlertPopupIntraday from './AlertPopupIntraday';
 import { active_topup } from '../../apis/Onboarding/PaymentApi/CreateSubscSlice';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -29,10 +26,6 @@ import TitleWithBackBtnHeader from '../../Components/BackButton/TitleWithBackBtn
 import { goBack } from '../../Navigation/NavigationService';
 import { addCommaToCurrency } from '../../utils/digitCommaSeparator';
 
-interface Trace {
-  id: number;
-  timestamp: string;
-}
 interface TradeItem {
   symbol: string;
   timeframe: string;
@@ -56,7 +49,7 @@ const RecentTradeScreen: React.FC = ({ route }) => {
   const authenticationData = useSelector((state: any) => state.authentication);
   const { isGetAlertSuccess } = authenticationData;
 
-  const isSubscribed = useSelector(state => state.CreateSubscSlice.isSubscribed);
+  // const isSubscribed = useSelector(state => state.CreateSubscSlice.isSubscribed);
   const [tradeData, setTradeData] = useState([]);
   const slicedTradeData = tradeData && tradeData.slice(1);
 
@@ -147,7 +140,7 @@ const RecentTradeScreen: React.FC = ({ route }) => {
                   Date
                 </Text>
               </View>
-              {!isSubscribed ? (
+              {!isTradeDataSuccess?.is_trade_visible ? (
                 <Image
                   alt=""
                   style={{
@@ -174,7 +167,7 @@ const RecentTradeScreen: React.FC = ({ route }) => {
                     Time
                   </Text>
                 </View>
-                {!isSubscribed ? (
+                {!isTradeDataSuccess?.is_trade_visible ? (
                   <Image
                     alt=""
                     style={{ height: scaleHeight(20), width: scaleWidth(100) }}
@@ -189,7 +182,7 @@ const RecentTradeScreen: React.FC = ({ route }) => {
             )}
             {/* Signal Green / Red Alert */}
             <View>
-              {!isSubscribed ? (
+              {!isTradeDataSuccess?.is_trade_visible ? (
                 <Image
                   alt=""
                   style={{ height: scaleHeight(20), width: '100%', resizeMode: 'contain' }}
@@ -272,13 +265,6 @@ const RecentTradeScreen: React.FC = ({ route }) => {
                 <Text
                   style={[
                     styles.Datetext,
-                    // {
-                    //   color:
-                    //     tradeData?.[0]?.current_trade?.points > 0
-                    //       ? COLORS.Binance_green
-                    //       : COLORS.Binance_red,
-                    //   fontWeight: '700',
-                    // },
                   ]}
                   allowFontScaling={false}>
                   {tradeData?.[0]?.current_trade?.points > 0 ? 'Profit' : 'Loss'} in INR{' '}
@@ -404,11 +390,24 @@ const RecentTradeScreen: React.FC = ({ route }) => {
             flexDirection: 'row',
             justifyContent: 'space-between',
           }}>
-          <View>
+          {!isTradeDataSuccess?.is_trade_visible?<View style={{
+                width: '60%',}}>
+            <TouchableOpacity
+                activeOpacity={1}
+                style={{
+                }}
+                onPress={() => {
+                  showSubscriptionAlert();
+                }}>
+                <Image
+                  style={[styles.LockIcon,{resizeMode:'contain',height:125,width:225}]}
+                  source={IMAGES.SUBSCRIPTION_LOCK.LOCKICON_RECTANGLE}
+                />
+              </TouchableOpacity>
+          </View>:<View>
             <View
               style={[
                 styles.RedContainer,
-                // {backgroundColor: item?.item[0]?.recommendation === 'Buy' ? '#F2FFF1' : '#FAF0F0'},
               ]}>
               {item?.item[0]?.recommendation === 'Buy' ? <GREENSIGNAL /> : <REDALERT />}
               <Text style={[styles.redtextdetail]} allowFontScaling={false}>
@@ -427,7 +426,7 @@ const RecentTradeScreen: React.FC = ({ route }) => {
                 <Text style={{ fontWeight: '600' }}> {addCommaToCurrency(item?.item[1]?.price)}</Text>
               </Text>
             </View>
-          </View>
+          </View>}
           <View style={[styles.profitContainer]}>
             <Text style={[styles.txt_point]} allowFontScaling={false}>
               <Text
@@ -450,7 +449,7 @@ const RecentTradeScreen: React.FC = ({ route }) => {
               {' '}
             </Text>
           </View>
-          {item.index === 0 && !isSubscribed && (
+          {item.index === 0 && !isTradeDataSuccess?.is_trade_visible && (
             <View
               style={{
                 position: 'absolute',
@@ -485,7 +484,6 @@ const RecentTradeScreen: React.FC = ({ route }) => {
   }, []);
   return (
     <MainContainer bgColor={COLORS.PrimaryBackGround}>
-      {/* <BackWithCenterIcons additionalAction={clearAllData} /> */}
       <TitleWithBackBtnHeader centerTitle={symbol?.symbol} onPressBackArrow={clearAllData} />
       {isloader ? (
         <Loader />

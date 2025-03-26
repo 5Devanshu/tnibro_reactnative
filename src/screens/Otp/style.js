@@ -47,7 +47,7 @@ const styles = StyleSheet.create({
     fontSize: normalizeFont(18),
   },
   underlineStyleHighLighted: {
-    borderColor: '#03DAC6',
+    borderColor: '#228B22',
   },
   btn: {
     alignItems: 'center',

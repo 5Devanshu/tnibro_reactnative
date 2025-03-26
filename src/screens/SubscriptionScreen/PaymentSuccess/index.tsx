@@ -1,17 +1,18 @@
-import React, {useEffect} from 'react';
-import {View, Text, Image, TouchableOpacity} from 'react-native';
-import {normalizeFont, scaleHeight, scaleWidth} from '../../../Constants/enums';
-import {navigation, push} from '../../../Navigation/NavigationService';
+import React, { useEffect } from 'react';
+import { View, Text, Image } from 'react-native';
+import { normalizeFont } from '../../../Constants/enums';
+import { push } from '../../../Navigation/NavigationService';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
-import {useDispatch} from 'react-redux';
+import { useDispatch } from 'react-redux';
+import styles from './styles';
+import { useIsFocused } from '@react-navigation/native';
+import { editProfileReset } from '../../../apis/Onboarding/authenticationSlice';
+import GradientButton from '../../../Components/Button/GradientButton';
 import {
   resetCoupon,
   resetSubscriptionState,
   resetTopup,
 } from '../../../apis/Onboarding/PaymentApi/CreateSubscSlice';
-import {useIsFocused} from '@react-navigation/native';
-import styles from './styles';
-import {editProfileReset} from '../../../apis/Onboarding/authenticationSlice';
 
 const PaymentSuccessScreen: React.FC = props => {
   const status = props.route.params.status;
@@ -38,7 +39,7 @@ const PaymentSuccessScreen: React.FC = props => {
       dispatch(resetCoupon());
     }
   }, [isFocused]);
-  const onPessDone = () => {
+  const onPressDone = () => {
     dispatch(resetTopup());
     dispatch(resetSubscriptionState());
     dispatch(editProfileReset());
@@ -59,20 +60,16 @@ const PaymentSuccessScreen: React.FC = props => {
           ? `Your payment has been successfully processed. We appreciate your business.`
           : `Sorry, We can't complete your purchase at this time`}
       </Text>
-      <TouchableOpacity onPress={onPessDone}>
-        <Text style={styles.txtDone} allowFontScaling={false}>
-          Done
-        </Text>
-      </TouchableOpacity>
+      <GradientButton text={'Done'} onPress={onPressDone} style={{ width: 300, height: 50 }} />
       <Text
         style={{
           color: '#000',
           textAlign: 'center',
           fontSize: normalizeFont(15),
           marginHorizontal: 10,
-          marginTop: 10,
+          marginTop: 50,
         }}>
-        Please <Text style={{fontWeight: '800'}}>restart</Text> your app for better performance!
+        Please <Text style={{ fontWeight: '800' }}>restart</Text> your app for better performance!
       </Text>
     </View>
   );

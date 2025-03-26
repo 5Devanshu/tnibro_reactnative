@@ -1,29 +1,29 @@
-import React, {FC, useEffect, useState} from 'react';
-import {View, Text, ScrollView, TouchableOpacity, Image, FlatList} from 'react-native';
+import React, { FC, useEffect, useState } from 'react';
+import { View, Text, ScrollView, TouchableOpacity, Image, FlatList } from 'react-native';
 import styles from './styles';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import DeactivateModal from './DeactivateModal';
-import {CONSTANT_TEXT} from '../../Constants/enums/constantText';
+import { CONSTANT_TEXT } from '../../Constants/enums/constantText';
 import MainComponent from '../../Components/MainContainer';
-import {useDispatch, useSelector} from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import {AccountDelete} from '../../apis/Onboarding/DeactivateSlice';
-import {COLORS, ROUTE_NAME, normalizeFont, scaleHeight, scaleWidth} from '../../Constants/enums';
-import {WebPagesUrl} from '../../Constants/WebPageUrl';
+import { AccountDelete } from '../../apis/Onboarding/DeactivateSlice';
+import { COLORS, ROUTE_NAME, normalizeFont, scaleHeight, scaleWidth } from '../../Constants/enums';
+import { WebPagesUrl } from '../../Constants/WebPageUrl';
 import TitleWithBackBtnHeader from '../../Components/BackButton/TitleWithBackBtnHeader';
-import {goBack} from '../../Navigation/NavigationService';
+import { goBack } from '../../Navigation/NavigationService';
 import FONTS from '../../Constants/enums/Fonts';
 
 interface HomeScreenProps {
   navigation: any;
 }
 
-const HelpScreen: FC<HomeScreenProps> = ({navigation}) => {
+const HelpScreen: FC<HomeScreenProps> = ({ navigation }) => {
   const [visibleModal, setVisibleModal] = useState<boolean>(false);
   const [visibleModalDelete, setVisibleModalDelete] = useState(false);
   const dispatch = useDispatch();
   const deletionData = useSelector(state => state.deactivateId);
-  const {isaccountDeletionSuccess} = deletionData;
+  const { isaccountDeletionSuccess } = deletionData;
 
   const [faqs, setFaqs] = useState([
     {
@@ -114,11 +114,11 @@ e. Note that deactivating your account will result in the loss of access to Stoc
 
   useEffect(() => {
     if (isaccountDeletionSuccess) {
-      navigation.navigate('DeactiveSubmit', {isshowdetail: true});
+      navigation.navigate('DeactiveSubmit', { isshowdetail: true });
     }
   }, [isaccountDeletionSuccess]);
 
-  const renderFAQItem = ({item, index}) => (
+  const renderFAQItem = ({ item, index }) => (
     <View style={styles.FaqContainer}>
       <TouchableOpacity onPress={() => toggleFAQ(index)}>
         <View style={styles.FAQcontainer}>
@@ -131,7 +131,7 @@ e. Note that deactivating your account will result in the loss of access to Stoc
               height: scaleHeight(24),
               width: scaleWidth(24),
               marginRight: scaleWidth(12),
-              resizeMode:'contain'
+              resizeMode: 'contain'
             }}
           />
         </View>
@@ -176,9 +176,16 @@ e. Note that deactivating your account will result in the loss of access to Stoc
           />
         </View>
         <View style={styles.DisclaimerView}>
-          <Text style={styles.disclaimerText} allowFontScaling={false}>
-            Disclaimer
-          </Text>
+          <TouchableOpacity
+            onPress={() => {
+              navigation.navigate(ROUTE_NAME.WEB_VIEW_PAGE, {
+                uri: `${WebPagesUrl.DISCLAIMER}`,
+              });
+            }}>
+            <Text style={styles.disclaimerText} allowFontScaling={false}>
+              Disclaimer
+            </Text>
+          </TouchableOpacity>
           <Text style={styles.DisclaimerDes} allowFontScaling={false}>
             The information provided by this Green signal and Red alert tool is for Research and
             education only and does not constitute financial advice. The tool relies on historical

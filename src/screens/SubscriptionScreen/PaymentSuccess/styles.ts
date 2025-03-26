@@ -11,6 +11,7 @@ const styles = StyleSheet.create({
   paymentstatueicon: {
     height: scaleHeight(200),
     width: scaleWidth(200),
+    resizeMode:'contain'
   },
   paymentstatue: {
     color: '#494949',

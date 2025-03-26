@@ -1,17 +1,15 @@
-import React, { FC, useEffect, useState } from 'react';
+import React, { FC, useEffect, useRef, useState } from 'react';
 import {
   Text,
   TouchableOpacity,
   ScrollView,
   View,
-  Alert,
   ActivityIndicator,
   Platform,
 } from 'react-native';
 import MainContainer from '../../../Components/MainContainer';
 import { ROUTE_NAME } from '../../../Constants/enums';
 import styles from './styles';
-import LinearGradient from 'react-native-linear-gradient';
 import { Loader } from '../../../Components/Loader';
 import {
   Topup_plan,
@@ -23,7 +21,6 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useIsFocused } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import RazorpayCheckout from 'react-native-razorpay';
-import { ToastHandler } from '../../../utils/utils';
 import { navigation, popToBack } from '../../../Navigation/NavigationService';
 import TitleWithBackBtnHeader from '../../../Components/BackButton/TitleWithBackBtnHeader';
 import { getProfileData } from '../../../apis/Onboarding/authenticationSlice';
@@ -31,9 +28,9 @@ import { addCommaToCurrency } from '../../../utils/digitCommaSeparator';
 import analytics from '@react-native-firebase/analytics';
 import { RAZORPAY_INFORMATION } from '../../../constants';
 import { AppEventsLogger } from 'react-native-fbsdk-next';
+import CustomToast, { toast } from '../../../utils/toast';
 
 interface UpGradePlanScreenProps {
-  //   navigation: any;
 }
 interface ItemType {
   id: number;
@@ -42,7 +39,7 @@ interface ItemType {
 const UpGradePlanScreen: FC<UpGradePlanScreenProps> = () => {
   const dispatch = useDispatch();
   const isFocused = useIsFocused();
-
+  const toastRef = useRef<CustomToast | null>(null);
   const paymentData = useSelector(state => state.CreateSubscSlice);
 
   const {
@@ -89,6 +86,15 @@ const UpGradePlanScreen: FC<UpGradePlanScreenProps> = () => {
     }
   }, [istopup_planSuccess]);
 
+  const message = (textMessage: string, status: 'success' | 'fail') => {
+    let color =
+      status === 'success' ? toast.color.GREEN :
+        status === 'fail' ? toast.color.RED :
+          toast.color.BLUE;
+
+    toast.bottom(toastRef, textMessage, 3000, color);
+  };
+
   const onPressNext = async () => {
     let userid = await AsyncStorage.getItem('userId');
     if (userid) {
@@ -129,7 +135,7 @@ const UpGradePlanScreen: FC<UpGradePlanScreenProps> = () => {
         };
         RazorpayCheckout.open(options)
           .then(data => {
-            Alert.alert(`Success: ${data?.razorpay_payment_id}`);
+            message(`Success: ${data?.razorpay_payment_id}`, 'success');
             const dataobj = {
               userid: userid,
               razorpay_payment_id: data?.razorpay_payment_id,
@@ -155,24 +161,19 @@ const UpGradePlanScreen: FC<UpGradePlanScreenProps> = () => {
               amount: paymentObj.topup_price,
               timestamp: new Date().toISOString()
             });
-            navigation(ROUTE_NAME.PAYMENT_SUCCESS_SCREEN, { status: true });
+            setTimeout(() => { navigation(ROUTE_NAME.PAYMENT_SUCCESS_SCREEN, { status: true }) }, 1000)
           })
           .catch(error => {
-            Alert.alert(`Error: ${error?.code} | ${error?.description}`);
-
+            message(`Error: ${error?.code} | ${error?.description}`, "fail");
             if (Platform.OS === 'android') {
-              ToastHandler(
-                false,
-                error?.error?.description ||
-                'You may have cancelled the payment or there was a delay in response from the UPI app',
-              );
+              message('You may have cancelled the payment or there was a delay in response from the UPI app', 'fail');
             } else if (Platform.OS === 'ios') {
-              ToastHandler(false, error?.description);
+              message(error?.description, 'fail');
             }
-            navigation(ROUTE_NAME.PAYMENT_SUCCESS_SCREEN, { status: false });
+            setTimeout(() => { navigation(ROUTE_NAME.PAYMENT_SUCCESS_SCREEN, { status: false }) }, 1000)
+
           });
       } catch (e) {
-        // console.log('errorrrrrr', e);
       }
     };
     if (istopup_payment_orderSuccess?.response) {
@@ -194,6 +195,7 @@ const UpGradePlanScreen: FC<UpGradePlanScreenProps> = () => {
         <Loader />
       ) : (
         <View style={{ flex: 1 }}>
+          <CustomToast ref={toastRef} position="bottom" />
           <ScrollView showsVerticalScrollIndicator={false} style={styles.scrollviewDe}>
             <UpgradePlanList data={upgradePlandata} onSelectPlan={onSelectPlan} />
           </ScrollView>
@@ -203,9 +205,9 @@ const UpGradePlanScreen: FC<UpGradePlanScreenProps> = () => {
                 {isLoad ? (
                   <ActivityIndicator size="small" color="#fff" />
                 ) : (
-                  <View style={{backgroundColor:'#228B22',height:56,borderRadius:15}}>
+                  <View style={{ backgroundColor: '#228B22', height: 56, borderRadius: 15 }}>
                     <TouchableOpacity onPress={onPressNext}>
-                      <Text allowFontScaling={false} style={[styles.buttonText,{paddingTop:17}]}>
+                      <Text allowFontScaling={false} style={[styles.buttonText, { paddingTop: 17 }]}>
                         Proceed with ₹ {addCommaToCurrency(selectItem?.price)}
                       </Text>
                     </TouchableOpacity>

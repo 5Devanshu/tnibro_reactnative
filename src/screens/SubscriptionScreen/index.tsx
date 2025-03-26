@@ -1,4 +1,4 @@
-import React, { FC, useEffect, useState } from 'react';
+import React, { FC, useEffect, useRef, useState } from 'react';
 import {
   View,
   Text,
@@ -7,7 +7,6 @@ import {
   Image,
   ScrollView,
   ActivityIndicator,
-  Alert,
   Platform,
   SafeAreaView,
 } from 'react-native';
@@ -32,18 +31,18 @@ import {
   editProfileReset,
   getProfileData,
 } from '../../apis/Onboarding/authenticationSlice';
-import { ToastHandler } from '../../utils/utils';
 import RazorpayCheckout from 'react-native-razorpay';
 import UpdateProfileField from '../../Components/Modal/UpdateProfileField';
 import SubscriptionAgreementText from '../../Components/DisclamerContainer/PrivacyPolicy';
 import SubscriptionPlanContainer from './CustomComponent/SubscriptionPlanContainer';
 import BillContainer from './CustomComponent/BillContainer';
 import { addCommaToCurrency } from '../../utils/digitCommaSeparator';
-import analytics from '@react-native-firebase/analytics';
+import analytics, { settings } from '@react-native-firebase/analytics';
 import { RAZORPAY_INFORMATION } from '../../constants';
 import { AppEventsLogger } from 'react-native-fbsdk-next';
 import TitleWithBackBtnHeader from '../../Components/BackButton/TitleWithBackBtnHeader';
 import BannerCarousel from '../HomeScreen/Banner';
+import CustomToast, { toast } from '../../utils/toast';
 
 interface SubscriptionScreenProps {
   isShowBack?: boolean;
@@ -58,7 +57,7 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = isShowBack => {
   const isFocused = useIsFocused();
   let razorpayKeyId = RAZORPAY_INFORMATION?.RAZORPAY_KEY_SECRET;
   const currency = 'INR';
-
+  const toastRef = useRef<CustomToast | null>(null);
   const paymentData = useSelector((state: any) => state.CreateSubscSlice);
   const { issubscription_planSuccess, isLoadingsubscription_plan, ispaymentOrderSuccess, isLoading } =
     paymentData;
@@ -99,6 +98,15 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = isShowBack => {
 
   const handleCloseModal = () => {
     setModalVisible(false);
+  };
+
+  const message = (textMessage: string, status: 'success' | 'fail') => {
+    let color =
+      status === 'success' ? toast.color.GREEN :
+        status === 'fail' ? toast.color.RED :
+          toast.color.BLUE;
+
+    toast.bottom(toastRef, textMessage, 3000, color);
   };
 
   const showUpdateModal = () => {
@@ -222,7 +230,7 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = isShowBack => {
       };
       RazorpayCheckout.open(options)
         .then(data => {
-          Alert.alert(`Success: ${data?.razorpay_payment_id}`);
+          message(`Success: ${data?.razorpay_payment_id}`,'success');
           const dataobj = {
             userid: userid,
             plan_id: selectedItem?.id,
@@ -250,7 +258,9 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = isShowBack => {
             timestamp: new Date().toISOString()
           });
           setPaymentVerified(true);
-          navigation(ROUTE_NAME.PAYMENT_SUCCESS_SCREEN, { status: true });
+          setTimeout(() => {
+            navigation(ROUTE_NAME.PAYMENT_SUCCESS_SCREEN, { status: true });
+          }, 1000);
         })
         .catch(error => {
           setSelectedItem(null);
@@ -258,15 +268,14 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = isShowBack => {
           setPaymentVerified(true);
           dispatch(resetSubscriptionState());
           if (Platform.OS === 'android') {
-            ToastHandler(
-              false,
-              error?.error?.description ||
-              'You may have cancelled the payment or there was a delay in response from the UPI app',
-            );
+            message('You may have cancelled the payment or there was a delay in response from the UPI app', 'fail');
           } else if (Platform.OS === 'ios') {
-            ToastHandler(false, error?.description);
+            message(error?.description,"fail");
           }
-          navigation(ROUTE_NAME.PAYMENT_SUCCESS_SCREEN, { status: false });
+          setTimeout(() => {
+            navigation(ROUTE_NAME.PAYMENT_SUCCESS_SCREEN, { status: false });
+          }, 1000);
+          
         });
     } catch (e) {
       setSelectedItem(null);
@@ -308,6 +317,7 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = isShowBack => {
           <Loader />
         ) : (
           <View style={{ flex: 1 }}>
+            <CustomToast ref={toastRef} position="bottom" />
             <View style={[styleBase.inrowspaceBetween, { paddingHorizontal: 20 }]}>
               {isShowBack && (
                 <TouchableOpacity onPress={goBack}>

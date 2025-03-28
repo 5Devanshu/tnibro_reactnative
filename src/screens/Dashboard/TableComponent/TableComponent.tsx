@@ -38,6 +38,7 @@ import { normalizeFont, scaleHeight, scaleWidth } from '../../../Constants/enums
 import { showSubscriptionAlert } from '../../../utils/showSubscriptionAlert'; // Adjust the path based on your project structure
 import FONTS from '../../../Constants/enums/Fonts';
 import { addCommaToCurrency } from '../../../utils/digitCommaSeparator';
+import { formatDateNewRevNew } from '../../../utils/dateConverter';
 
 
 interface TableComponentProps {
@@ -846,7 +847,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                   Green Signal Date
                 </Text>
                 <Text style={[styles.text]} allowFontScaling={false}>
-                  {formatDate_InNumber(rowData[item]?.date)}
+                  {formatDateNewRevNew(rowData[item]?.date)}
                 </Text>
               </View>
               <View style={styles.recView}>
@@ -920,7 +921,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                       Red Alert Date
                     </Text>
                     <Text style={[styles.text]} allowFontScaling={false}>
-                      {formatDate_InNumber(rowData[item]?.date)}
+                      {formatDateNewRevNew(rowData[item]?.date)}
                     </Text>
                   </View>
                   <View style={styles.recView}>

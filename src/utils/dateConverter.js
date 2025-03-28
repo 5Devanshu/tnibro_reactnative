@@ -67,6 +67,25 @@ export function formatDateNewRev(dateStr) {
     return `${day}-${month}-${year} ${hour}:${minute} ${period}`;
 }
 
+export function formatDateNewRevNew(dateStr) {
+    // Example usage:
+    // console.log(formatDate("2025-03-28 12:36")); // Output: "11-02-2025 03:19 pm"
+    if (!dateStr) return "Invalid Date";
+
+    let [date, time] = dateStr.split(" ") || [];
+    let [year, month, day] = date?.split("-") || [];
+    let [hour, minute] = time?.split(":") || [];
+
+    if (!year || !month || !day || !hour || !minute) return "Invalid Date";
+
+    let hourNum = parseInt(hour, 10);
+    let period = hourNum >= 12 ? "pm" : "am";
+    hourNum = hourNum % 12 || 12; // Convert 0 to 12 for 12-hour format
+
+    return `${day}-${month}-${year} ${hourNum}:${minute.padStart(2, "0")} ${period}`;
+}
+
+
 
 
 

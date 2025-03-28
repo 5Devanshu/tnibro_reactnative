@@ -8,6 +8,8 @@ import {
   Linking,
   Platform,
   SafeAreaView,
+  Image,
+  TouchableOpacity,
 } from 'react-native';
 import LocationBar from '../../Components/BackButton/LocationBar';
 import { CONSTANT_TEXT, scaleHeight, styleBase, TAB_BAR_NAME } from '../../Constants/enums';
@@ -37,6 +39,7 @@ import DeviceInfo from 'react-native-device-info';
 import { uploadFcmToken } from '../../apis/Onboarding/authenticationSlice';
 import AdsContainer from './AdsContainer';
 import analytics from '../../Services/PushNotification/analytics';
+import IMAGES from '../../Constants/enums/ImagesEnum';
 
 const HomeScreen: React.FC = () => {
   const dispatch = useDispatch();
@@ -277,12 +280,22 @@ const HomeScreen: React.FC = () => {
       <View style={[styleBase.flex1]}>
         {isLoading && <Loader />}
         <ScrollView showsVerticalScrollIndicator={false}>
+          <TouchableOpacity style={{marginHorizontal:20,marginTop:12}} activeOpacity={0.9} onPress={() => Linking.openURL('https://t.me/+arTIQ2U2fOllODY1').catch(() => console.log("Cannot open Telegram"))} >
+            <Image source={IMAGES.TelegramBanner} style={{
+              resizeMode: 'contain',
+              height:82,
+              width: '100%',
+            }}/>
+          </TouchableOpacity>
           <CategoryList />
           {bannerData?.[0] && <BannerCarousel height={170} carouselStyle={{ flex: 1, marginTop: scaleHeight(29) }} bannerData={bannerData} />}
+          {/* {Table Content} */}
           {topBannerUrl && <AdvertismentComponent bannerUrl={topBannerUrl} />}
+          {/* {Content} */}
           {tinymcedata?.[0]?.symbol && (
             <TinymceDataComp text_content={tinymcedata && tinymcedata?.[0]?.symbol} />
           )}
+          {/* {Content} */}
           {bannerUrl && <AdvertismentComponent bannerUrl={bannerUrl} />}
           {!isPremiumUser && <AdsContainer />}
           {topTrending?.[0] && <TrendingStock topTrending={topTrending} />}

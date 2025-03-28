@@ -24,7 +24,7 @@ const InactiveSubscription = props => (
       />
     </Defs>
   </Svg>
-    <Text style={{fontSize:11,color:'#4A4A4A',marginTop:2}}>Subscribe</Text>
+    <Text style={{fontSize:11,color:'#228B22',marginTop:2,fontWeight:'700'}}>Go Premium</Text>
     </>
 );
 export default InactiveSubscription;

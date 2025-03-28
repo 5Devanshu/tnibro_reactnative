@@ -9,6 +9,7 @@ import IMAGES from '../../../Constants/enums/ImagesEnum';
 import MainContainer from '../../../Components/MainContainer';
 import TitleWithBackBtnHeader from '../../../Components/BackButton/TitleWithBackBtnHeader';
 import { goBack } from '../../../Navigation/NavigationService';
+import { formatDateNewRev } from '../../../utils/dateConverter';
 
 const StarTriggeredAlertScreen: React.FC = () => {
   const [triggeredAlert, setTriggeredAlert] = useState([]);
@@ -34,7 +35,7 @@ const StarTriggeredAlertScreen: React.FC = () => {
       </View>
       <View style={styles.alertDetails}>
         <Text style={styles.alertType}>ALERT TYPE: <Text style={styles.alertTriggeron}>{item?.alert_type}</Text></Text>
-        <Text style={styles.alertTriggeron}>ALERT TRIGGERED ON: {item?.alert_time}</Text>
+        <Text style={styles.alertTriggeron}>ALERT TRIGGERED ON: {formatDateNewRev(item?.alert_time)}</Text>
       </View>
     </View>
   );
@@ -76,7 +77,7 @@ export default React.memo(StarTriggeredAlertScreen);
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: '#F8FFEF',
+    backgroundColor: '#FFF',
     paddingVertical: 15,
     borderLeftWidth: 4,
     borderLeftColor: '#ADADAD',

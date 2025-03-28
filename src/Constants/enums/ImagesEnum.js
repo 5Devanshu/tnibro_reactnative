@@ -92,6 +92,7 @@ const IMAGES = {
   TabHome: require('../../assets/images/Tabs/home.png'),
   TabTrade: require('../../assets/images/Tabs/trade.png'),
   TabEmptyWalet: require('../../assets/images/Tabs/empty-wallet.png'),
+  TelegramBanner: require('../../assets/images/telegramBanner.png'),
 
   // inactive new icon
   BOTTOM_TAB_ICON: {

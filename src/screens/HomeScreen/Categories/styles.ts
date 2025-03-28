@@ -9,7 +9,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: scaleWidth(12),
     marginHorizontal: scaleWidth(20),
     borderRadius: 17,
-    marginTop: scaleHeight(24),
+    marginTop: scaleHeight(16), //24
   },
   headerText: {
     color: '#2C362C',

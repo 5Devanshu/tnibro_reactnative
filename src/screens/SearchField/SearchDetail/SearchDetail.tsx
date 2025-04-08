@@ -238,7 +238,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({ route }) => {
     const data = [
       {
         id: 1,
-        text: ` ${item?.recommended?.recommendation_signal === 'Buy' ? 'Green Signal' : 'Red Alert'} given on \n ${formatDateNewRevNew(item?.recommended?.date)} at `,
+        text: ` ${item?.recommended?.recommendation_signal === 'Buy' ? 'Green Signal' : 'Red Alert'} given on \n ${formatDateTime(item?.recommended?.date)} at `,
         image: item?.recommended?.recommendation_signal === 'Buy' ? IMAGES.Notification : IMAGES.RedNotification,
         value: `${addCommaToCurrency(item?.recommended?.buyprice) || addCommaToCurrency(item?.recommended?.sellprice) || '--'}`,
         color:
@@ -382,13 +382,6 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({ route }) => {
               </Text>
             </View>
           )}
-          <View
-            style={{
-              marginTop: scaleHeight(20),
-              flexDirection: 'row',
-              justifyContent: 'flex-start',
-            }}>
-          </View>
         </View>
         <View
           style={{

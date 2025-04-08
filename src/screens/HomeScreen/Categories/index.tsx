@@ -1,4 +1,4 @@
-import React, {memo, useState} from 'react';
+import React, { memo, useState } from 'react';
 import {
   View,
   Text,
@@ -7,13 +7,12 @@ import {
   ImageSourcePropType,
   Alert,
   Animated,
-  Easing,
 } from 'react-native';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
 import styles from './styles';
-import {navigation, push} from '../../../Navigation/NavigationService';
-import {ROUTE_NAME, scaleHeight, scaleWidth, TAB_BAR_NAME} from '../../../Constants/enums';
-import {useSelector} from 'react-redux';
+import { navigation } from '../../../Navigation/NavigationService';
+import { ROUTE_NAME, TAB_BAR_NAME } from '../../../Constants/enums';
+import { useSelector } from 'react-redux';
 
 interface CategoryProps {
   category: string;
@@ -124,7 +123,7 @@ const Categories: React.FC = () => {
   //   }
   // };
   return (
-    <View style={[styles.container, {backgroundColor: '#F4F5F7', borderRadius: 10,paddingBottom:10}]}>
+    <View style={[styles.container, { backgroundColor: '#F4F5F7', borderRadius: 10, paddingBottom: 10 }]}>
       {/* <Text style={styles.headerText} allowFontScaling={false}>
         Categories
       </Text> */}
@@ -156,33 +155,39 @@ const Categories: React.FC = () => {
         />
       </View>
       <View style={styles.row2}>
-            <Category
-              category={`Trade\nPerformance`}
-              imageSource={IMAGES.HOME_SCREEN_ICON.ALERT_ICON}
-              screen={ROUTE_NAME.OPEN_TRADE}
-            />
-            <Category
-              category={`Watchlist\n`}
-              imageSource={IMAGES.HOME_SCREEN_ICON.WATCHLIST_ICON}
-              screen={ROUTE_NAME.WATCHLIST_SCREEN}
-            />
-            <Category
-              category={`Sectors\n`}
-              imageSource={IMAGES.HOME_SCREEN_ICON.SECTOR_ICON}
-              screen={ROUTE_NAME.SECTORS_SCREEN}
-            />
-            <Category
+        <Category
+          category={`Trade\nPerformance`}
+          imageSource={IMAGES.HOME_SCREEN_ICON.ALERT_ICON}
+          screen={ROUTE_NAME.OPEN_TRADE}
+        />
+        <Category
+          category={`Watchlist\n`}
+          imageSource={IMAGES.HOME_SCREEN_ICON.WATCHLIST_ICON}
+          screen={ROUTE_NAME.WATCHLIST_SCREEN}
+        />
+        <Category
+          category={`Sectors\n`}
+          imageSource={IMAGES.HOME_SCREEN_ICON.SECTOR_ICON}
+          screen={ROUTE_NAME.SECTORS_SCREEN}
+        />
+        <Category
               category={`New Listing\n`}
               imageSource={IMAGES.HOME_SCREEN_ICON.NEW_LISTING_ICON}
               screen={ROUTE_NAME.NEW_LISTING}
               requiresSubscription={true}
             />
-            {/* <Category
+        {/* <Category
               category={`News`}
               imageSource={IMAGES.HOME_SCREEN_ICON.NEWS_ICON}
               screen={ROUTE_NAME.NEWS_SCREEN}
             /> */}
-          </View>
+        {/* <Category
+           imageSource={IMAGES.HOME_SCREEN_ICON.NEW_LISTING_ICON}
+          category={`IPO`}
+          screen={ROUTE_NAME.IPO_SCREEN}
+          requiresSubscription={true}
+        /> */}
+      </View>
       {/* <Animated.View
         style={[
           styles.detailContainer,

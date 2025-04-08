@@ -847,7 +847,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                   Green Signal Date
                 </Text>
                 <Text style={[styles.text]} allowFontScaling={false}>
-                  {formatDateNewRevNew(rowData[item]?.date)}
+                  {formatDate_InNumber(rowData[item]?.date)}
                 </Text>
               </View>
               <View style={styles.recView}>
@@ -921,7 +921,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                       Red Alert Date
                     </Text>
                     <Text style={[styles.text]} allowFontScaling={false}>
-                      {formatDateNewRevNew(rowData[item]?.date)}
+                      {formatDate_InNumber(rowData[item]?.date)}
                     </Text>
                   </View>
                   <View style={styles.recView}>

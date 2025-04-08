@@ -25,6 +25,7 @@ const styles = StyleSheet.create({
     fontSize: normalizeFont(12),
     fontWeight: '500',
     textAlign: 'center',
+    marginRight:10
   },
   buttonText_2: {
     //no use

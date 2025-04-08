@@ -229,6 +229,12 @@ const ValueAlert = (props: any) => {
             {isSetAlertError && (
               <Text style={{color: COLORS.red, marginTop: 5}}>{isSetAlertError?.response}</Text>
             )}
+              <View style={{
+            borderWidth: .8, marginTop: scaleHeight(15), padding: 5, borderRadius: 5, borderColor: '#FBB142',
+            backgroundColor: '#FFF7EB', marginBottom: -35,
+          }}>
+            <Text style={{ fontWeight: '700', fontSize: 11, color: '#323C47', textAlign: 'justify' }}>Disclaimer: <Text style={{ fontWeight: '400', fontSize: 11, color: '#323C47', }}>{`Signals may change throughout the day. Final signal (Red or Green) is confirmed only after the day's closing candle.`}</Text></Text>
+          </View>
           </View>
         </View>
       )}
@@ -482,10 +488,11 @@ const styles = StyleSheet.create({
     color: '#fff',
   },
   formAction: {
-    marginVertical: 24,
+    marginVertical: 24, 
+    marginTop:0
   },
   input: {
-    marginBottom: 16,
+    marginBottom: 5,
   },
   inputLabel: {
     fontSize: 14,

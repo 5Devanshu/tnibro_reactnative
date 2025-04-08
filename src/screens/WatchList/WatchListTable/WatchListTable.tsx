@@ -93,8 +93,8 @@ const WatchListTable: React.FC<WatchListProps> = ({ navigation, route }) => {
             alignItems: 'center',
           }}>
 
-          <View style={styles.searchBox}>
-            <Image 
+          {!noTabClickData && <View style={styles.searchBox}>
+            <Image
               style={styles.searchIcon}
               source={IMAGES.BOTTOM_TAB_ICON.HomeSearch}
             />
@@ -107,7 +107,7 @@ const WatchListTable: React.FC<WatchListProps> = ({ navigation, route }) => {
               placeholderTextColor="gray"
               keyboardType="default"
             />
-          </View>
+          </View>}
           <SymbolPopup
             visible={modalVisible}
             onClose={onCloseModal}
@@ -135,7 +135,7 @@ const WatchListTable: React.FC<WatchListProps> = ({ navigation, route }) => {
           )
         ) : noTabClickData ? (
           <View style={styles.nodataContainer}>
-             <Image source={IMAGES.Alert} style={styles.imageNodata}/>
+            <Image source={IMAGES.Alert} style={styles.imageNodata} />
             <Text allowFontScaling={false} style={styles.textNoData}>
               {CONSTANT_TEXT.NO_DATA_FOUNG}
             </Text>

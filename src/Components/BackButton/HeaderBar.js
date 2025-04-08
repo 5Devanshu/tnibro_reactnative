@@ -12,6 +12,7 @@ import {
 } from '../../Constants/enums';
 import {goBack, navigation} from '../../Navigation/NavigationService';
 import FONTS from '../../Constants/enums/Fonts';
+import AudioPlayer from '../../utils/audioplayer';
 
 const styles = StyleSheet.create({
   inRow: {
@@ -35,18 +36,18 @@ const styles = StyleSheet.create({
     resizeMode: 'contain',
   },
   notificationIcon: {
-    width: scaleWidth(22),
-    height: scaleWidth(24),
+    width: scaleWidth(21),
+    height: scaleWidth(21),
     alignItems: 'center',
     justifyContent: 'center',
     resizeMode: 'contain',
   },
   searchBar: {
-    padding: scaleHeight(10),
-    borderRadius: scaleWidth(14),
+    padding: scaleHeight(8),
+    borderRadius: scaleWidth(16),
     backgroundColor: COLORS.PrimaryBackGround,
     flex: 1,
-    marginRight: 20,
+    marginRight: 10,
   },
   imageStyle: {
     height: scaleHeight(24),
@@ -82,7 +83,11 @@ const HeaderBar = () => {
         </Text>
       </TouchableOpacity>
       <View style={[styles.inRow, styles.iconView]}>
-        <TouchableOpacity
+        <View style={{borderRadius:20,padding:5, backgroundColor: COLORS.PrimaryBackGround,marginRight:5}}>
+        <AudioPlayer audioUrl="https://stock-help.s3.ap-south-1.amazonaws.com/screener-audio.mp3" />
+        </View>
+      
+        {/* <TouchableOpacity
           activeOpacity={1}
           onPress={() => {
             navigation(ROUTE_NAME.VIDEO_PLAYER_SCREEN);
@@ -93,7 +98,7 @@ const HeaderBar = () => {
               style={{resizeMode: 'contain', height: 24, width: 24}}
             />
           </View>
-        </TouchableOpacity>
+        </TouchableOpacity> */}
         <TouchableOpacity activeOpacity={1} onPress={onPressAlert} style={{marginLeft: 10}}>
           <View style={[style.circle, {backgroundColor: '#F4F5F7'}]}>
             <Image source={IMAGES.BOTTOM_TAB_ICON.AlertIcon} style={styles.notificationIcon} />
@@ -119,7 +124,8 @@ const style = StyleSheet.create({
     justifyContent: 'center',
   },
   backIcon: {
-    height: scaleHeight(42),
-    width: scaleWidth(42),
+    height: scaleHeight(40),
+    width: scaleWidth(40),
+    resizeMode:'contain'
   },
 });

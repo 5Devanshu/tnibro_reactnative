@@ -22,6 +22,7 @@ import { navigation } from '../../Navigation/NavigationService';
 import { ROUTE_NAME, styleBase } from '../../Constants/enums';
 import analytics from '../../Services/PushNotification/analytics';
 import { formatDateNew } from '../../utils/dateConverter';
+import { addCommaToCurrency } from '../../utils/digitCommaSeparator';
 
 
 interface AlertItem {
@@ -130,7 +131,7 @@ const AlertScreen: React.FC = () => {
     }
 
     if (alert_type === 'Price Alert') {
-      return alert_price;
+      return  addCommaToCurrency(alert_price);
     }
 
     if ((alert_type === 'Sell Alert' || alert_type === 'Buy Alert') && alert_active) {

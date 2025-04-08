@@ -1,23 +1,52 @@
-import React, {useEffect} from 'react';
-import {View, Text, Image, TouchableOpacity} from 'react-native';
-import {COLORS, normalizeFont, scaleHeight, scaleWidth} from '../../../Constants/enums';
-import {useDispatch} from 'react-redux';
-import {useIsFocused} from '@react-navigation/native';
+import React, { useEffect, useState, useCallback } from 'react';
+import { View, Platform, StyleSheet } from 'react-native';
+import WebView from 'react-native-webview';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import { scaleHeight } from '../../../Constants/enums';
+import { WebPagesUrl } from '../../../Constants/WebPageUrl';
 import BackWithCenterIcons from '../../../Components/BackButton/BackWithCenterIcons';
 import MainContainer from '../../../Components/MainContainer';
+import { Loader } from '../../../Components/Loader';
 
-const IpoScreen: React.FC = props => {
-  const dispatch = useDispatch();
-  const isFocused = useIsFocused();
+function IpoScreen({ route }) {
+  const [uri, setUri] = useState('');
+  const insets = useSafeAreaInsets();
+  const { uri: url = '' } = route?.params || {};
+  const topPadding = Platform.OS === 'ios' ? scaleHeight(insets.top + 40) : scaleHeight(55);
+
+  useEffect(() => {
+    setUri(url.startsWith('https://') ? url : `https://${url}`);
+  }, [url]);
+
+  const renderLoading = useCallback(() => <Loader showForBlankScreen />, []);
 
   return (
     <MainContainer>
       <BackWithCenterIcons />
-      <View style={{flex: 1, justifyContent: 'center', alignItems: 'center'}}>
-        <Text style={{fontSize: normalizeFont(26), color: COLORS.PrimaryBlack}}>Coming Soon</Text>
+      <View style={styles.container}>
+        <WebView
+          source={{ uri: uri || WebPagesUrl.IPO }}
+          style={styles.webView}
+          domStorageEnabled
+          renderLoading={renderLoading}
+          startInLoadingState
+          scalesPageToFit
+          injectedJavaScript={`document.body.style.paddingTop = '${topPadding}px'`}
+          useWebKit
+        />
       </View>
     </MainContainer>
   );
-};
+}
 
 export default React.memo(IpoScreen);
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+  webView: {
+    flex: 1,
+  },
+});

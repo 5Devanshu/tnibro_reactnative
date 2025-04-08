@@ -41,12 +41,13 @@ const styles = StyleSheet.create({
   searchIcon: {
     height: scaleHeight(24),
     width: scaleWidth(24),
-    marginLeft:15,
+    marginHorizontal:15,
     resizeMode:'contain'
   },
   searchInput: {
     flex: 1,
     fontSize: normalizeFont(10),
+    height:40,
     color: '#878787',
     fontWeight: '400',
   },

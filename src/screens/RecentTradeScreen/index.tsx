@@ -49,7 +49,7 @@ const RecentTradeScreen: React.FC = ({ route }) => {
   const authenticationData = useSelector((state: any) => state.authentication);
   const { isGetAlertSuccess } = authenticationData;
 
-  // const isSubscribed = useSelector(state => state.CreateSubscSlice.isSubscribed);
+  const isSubscribed = useSelector(state => state.CreateSubscSlice.isSubscribed);
   const [tradeData, setTradeData] = useState([]);
   const slicedTradeData = tradeData && tradeData.slice(1);
 
@@ -140,7 +140,7 @@ const RecentTradeScreen: React.FC = ({ route }) => {
                   Date
                 </Text>
               </View>
-              {!isTradeDataSuccess?.is_trade_visible ? (
+              {!isTradeDataSuccess?.is_trade_visible ? ( // isTradeDataSuccess?.is_trade_visible
                 <Image
                   alt=""
                   style={{
@@ -390,21 +390,22 @@ const RecentTradeScreen: React.FC = ({ route }) => {
             flexDirection: 'row',
             justifyContent: 'space-between',
           }}>
-          {!isTradeDataSuccess?.is_trade_visible?<View style={{
-                width: '60%',}}>
+          {!isTradeDataSuccess?.is_trade_visible ? <View style={{
+            width: '60%',
+          }}>
             <TouchableOpacity
-                activeOpacity={1}
-                style={{
-                }}
-                onPress={() => {
-                  showSubscriptionAlert();
-                }}>
-                <Image
-                  style={[styles.LockIcon,{resizeMode:'contain',height:125,width:225}]}
-                  source={IMAGES.SUBSCRIPTION_LOCK.LOCKICON_RECTANGLE}
-                />
-              </TouchableOpacity>
-          </View>:<View>
+              activeOpacity={1}
+              style={{
+              }}
+              onPress={() => {
+                showSubscriptionAlert();
+              }}>
+              <Image
+                style={[styles.LockIcon, { resizeMode: 'contain', height: 125, width: 225 }]}
+                source={IMAGES.SUBSCRIPTION_LOCK.LOCKICON_RECTANGLE}
+              />
+            </TouchableOpacity>
+          </View> : <View>
             <View
               style={[
                 styles.RedContainer,

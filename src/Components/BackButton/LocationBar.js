@@ -73,7 +73,7 @@ const LocationBar = ({showBackIcon = false, showDrawer = false, onlyActionPerfor
             <View style={[styles.circle, {backgroundColor: '#F4F5F7'}]}>
               <Image
                 source={IMAGES.BOTTOM_TAB_ICON.YoutubeIcon}
-                style={{resizeMode: 'contain', height: 24, width: 24}}
+                style={{resizeMode: 'contain', height: 22, width: 22}}
               />
             </View>
           </TouchableOpacity>
@@ -84,7 +84,7 @@ const LocationBar = ({showBackIcon = false, showDrawer = false, onlyActionPerfor
             <View style={[styles.circle, {backgroundColor: '#F4F5F7'}]}>
               <Image
                 source={IMAGES.BOTTOM_TAB_ICON.AlertIcon}
-                style={{resizeMode: 'contain', height: 24, width: 22}}
+                style={{resizeMode: 'contain', height: 20, width: 20}}
               />
             </View>
           </TouchableOpacity>

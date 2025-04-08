@@ -226,10 +226,16 @@ const ValueAlert = (props: any) => {
               </TouchableOpacity>
             )}
             {isSetAlertError && (
-              <Text style={{ color: COLORS.red, marginTop: scaleHeight(5) }}>
+              <Text style={{ color: COLORS.red, marginTop: scaleHeight(10) }}>
                 {isSetAlertError?.response}
               </Text>
             )}
+            <View style={{
+              borderWidth: .8, marginTop: scaleHeight(15), padding: 5, borderRadius: 5, borderColor: '#FBB142',
+              backgroundColor: '#FFF7EB',marginBottom:-35,
+            }}>
+              <Text style={{ fontWeight: '700', fontSize: 11, color: '#323C47', textAlign: 'justify' }}>Disclaimer: <Text style={{ fontWeight: '400',fontSize: 11, color: '#323C47', }}>{`Signals may change throughout the day. Final signal (Red or Green) is confirmed only after the day's closing candle.`}</Text></Text>
+            </View>
           </View>
         </View>
       )}
@@ -341,7 +347,7 @@ const PriceAlert = (props: any) => {
       } catch (error) {
         console.error("Error updating stock data:", error);
       }
-      
+
     }
   };
 
@@ -490,10 +496,11 @@ const styles = StyleSheet.create({
     color: '#fff',
   },
   formAction: {
+    marginTop:0,
     marginVertical: 24,
   },
   input: {
-    marginBottom: 16,
+    marginBottom: 10,
   },
   inputLabel: {
     fontSize: 14,

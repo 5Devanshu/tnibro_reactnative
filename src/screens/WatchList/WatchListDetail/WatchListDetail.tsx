@@ -4,6 +4,7 @@ import CreateNewWatchlist from './CreateNewWatchlist';
 import styles from './style';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import Popover from 'react-native-popover-view'
 import { useDispatch, useSelector } from 'react-redux';
 import {
   addWatchList,
@@ -293,11 +294,37 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({ navigation }) => {
         </View>
 
         <View style={styles.buttonsContainer}>
-          <TouchableOpacity disabled>
-            <Text allowFontScaling={false} style={styles.buttonText}>
-              {item?.symbol?.length} Stocks
-            </Text>
-          </TouchableOpacity>
+          <View style={{ flexDirection: 'row' }}>
+            <TouchableOpacity disabled>
+              <Text allowFontScaling={false} style={styles.buttonText}>
+                {item?.symbol?.length} Stocks
+              </Text>
+            </TouchableOpacity>
+            <Popover
+              from={
+                <TouchableOpacity>
+                    <AntDesign
+                                    name={'infocirlce'}
+                                    size={15}
+                                    color={'#000'}
+                                  />
+                  {/* <Image
+                    source={}
+                    style={{
+                      height: scaleHeight(18),
+                      width: scaleWidth(15),
+                      marginRight: scaleWidth(3),
+                      marginTop: scaleHeight(3),
+                      resizeMode: 'contain'
+                    }}
+                  /> */}
+                </TouchableOpacity>
+              }
+              popoverStyle={style.popUpStyle}>
+              <Text style={style.interText}>{'Add up to 100 stocks to your Watchlist'}</Text>
+            </Popover>
+
+          </View>
           <TouchableOpacity style={style.arrowContainer}
             onPress={() =>
               navigation.navigate('WatchListTable', {
@@ -309,7 +336,7 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({ navigation }) => {
             <AntDesign name="arrowright" style={style.arrowIcon} />
           </TouchableOpacity>
         </View>
-        <TouchableOpacity style={{ position: 'absolute', width: '95%', height: '125%' }}
+        <TouchableOpacity style={{ position: 'absolute', width: '95%', height: '80%' }}
           onPress={() =>
             navigation.navigate('WatchListTable', {
               watchlist_id: item?.id,
@@ -485,5 +512,15 @@ const style = StyleSheet.create({
     marginTop: 2.5,
     color: '#FFFFFF',
     marginLeft: 6,
+  },
+  popUpStyle: {
+    backgroundColor: 'black',
+  },
+  interText: {
+    fontFamily: 'Lato-Bold',
+    fontSize: 12,
+    color: '#FFFFFF',
+    padding: 10,
+    paddingHorizontal: 20,
   },
 });

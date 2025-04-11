@@ -41,6 +41,7 @@ import AdsContainer from './AdsContainer';
 import analytics from '../../Services/PushNotification/analytics';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import { TrackierSDK, TrackierEvent } from 'react-native-trackier';
+import Clipboard from '@react-native-clipboard/clipboard';
 
 const HomeScreen: React.FC = () => {
   const dispatch = useDispatch();
@@ -278,6 +279,23 @@ const HomeScreen: React.FC = () => {
     navigation.navigate(TAB_BAR_NAME.SUBSCRIPTION);
   };
 
+  const handlePress = () => {
+    const regNumber = 'INH000018188';
+    const url = 'https://www.sebi.gov.in/sebiweb/other/OtherAction.do?doRecognisedFpi=yes&intmId=14';
+    
+    Clipboard.setString(regNumber); // copy to clipboard
+    // Optional: show an alert or toast
+    Alert.alert(
+      'Copied',
+      `${regNumber} copied to clipboard`,
+      [
+        { text: 'No', style: 'cancel' }, // dismiss button
+        { text: 'Go to Verify', onPress: () => Linking.openURL(url) }, // open SEBI link
+      ],
+      { cancelable: true }
+    );
+  };
+
   return (
     <SafeAreaView style={{ backgroundColor: '#fff', flex: 1 }}>
       <View style={styles.Container}>
@@ -286,12 +304,12 @@ const HomeScreen: React.FC = () => {
       <View style={[styleBase.flex1]}>
         {isLoading && <Loader />}
         <ScrollView showsVerticalScrollIndicator={false}>
-          <TouchableOpacity style={{marginHorizontal:20,marginTop:12}} activeOpacity={0.9} onPress={() => Linking.openURL('https://t.me/+arTIQ2U2fOllODY1').catch(() => console.log("Cannot open Telegram"))} >
+          <TouchableOpacity style={{ marginHorizontal: 20, marginTop: 12 }} activeOpacity={0.9} onPress={() => Linking.openURL('https://t.me/+arTIQ2U2fOllODY1').catch(() => console.log("Cannot open Telegram"))} >
             <Image source={IMAGES.TelegramBanner} style={{
               resizeMode: 'contain',
-              height:82,
+              height: 82,
               width: '100%',
-            }}/>
+            }} />
           </TouchableOpacity>
           <CategoryList />
           {bannerData?.[0] && <BannerCarousel height={170} carouselStyle={{ flex: 1, marginTop: scaleHeight(29) }} bannerData={bannerData} />}
@@ -313,7 +331,10 @@ const HomeScreen: React.FC = () => {
           {videoData?.[0] && <VideoPlayerHomeCpmp VideoData={videoData} />}
           {!isLoading && (
             <Text style={styles.sebitxt} allowFontScaling={false}>
-              Stockyaari Technologies Private Limited{'\n'}SEBI REGISTRATION NUMBER: INH000018188
+              Stockyaari Technologies Private Limited{'\n'}
+              SEBI REGISTRATION NUMBER: <Text onPress={handlePress} style={[styles.sebitxt, {fontWeight:'700' }]}>
+                  {' '}INH000018188
+                </Text>
             </Text>
           )}
         </ScrollView>

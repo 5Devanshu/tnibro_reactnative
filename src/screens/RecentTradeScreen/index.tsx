@@ -414,7 +414,7 @@ const RecentTradeScreen: React.FC = ({ route }) => {
               <Text style={[styles.redtextdetail]} allowFontScaling={false}>
                 {formatDate(item?.item[0]?.timeframe)} {''}
                 {timeinsec[1] === '00:00:00' ? '' : time} at
-                <Text style={{ fontWeight: '600' }}> {addCommaToCurrency(item?.item[0]?.price)}</Text>
+                {timeinsec[1] !== '00:00:00' ? <Text style={{ fontWeight: '600' }}> {`\n${addCommaToCurrency(item?.item[0]?.price)}`}</Text> : <Text style={{ fontWeight: '600' }}> {addCommaToCurrency(item?.item[0]?.price)}</Text>}
               </Text>
             </View>
 
@@ -424,7 +424,7 @@ const RecentTradeScreen: React.FC = ({ route }) => {
                 {formatDate(item?.item[1]?.timeframe)}
                 {' '}
                 {timeinsec2[1] === '00:00:00' ? '' : time2} at
-                <Text style={{ fontWeight: '600' }}> {addCommaToCurrency(item?.item[1]?.price)}</Text>
+                {timeinsec2[1] !== '00:00:00' ? <Text style={{ fontWeight: '600' }}> {`\n${addCommaToCurrency(item?.item[1]?.price)}`}</Text> : <Text style={{ fontWeight: '600' }}> {addCommaToCurrency(item?.item[1]?.price)}</Text>}
               </Text>
             </View>
           </View>}

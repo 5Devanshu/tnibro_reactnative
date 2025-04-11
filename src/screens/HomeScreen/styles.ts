@@ -12,7 +12,7 @@ const styles = StyleSheet.create({
     color: COLORS.PrimaryBlack,
     fontFamily: FONTS.RobotoRegular,
     marginTop:50,
-    marginBottom: scaleHeight(20),
+    marginBottom: scaleHeight(25),
     fontSize: normalizeFont(13),
     textTransform: 'uppercase',
   },

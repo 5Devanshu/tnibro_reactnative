@@ -63,6 +63,7 @@ const styles = StyleSheet.create({
     marginTop: scaleHeight(20),
   },
   DisclaimerView: {
+    marginTop:20,
     marginHorizontal: scaleWidth(30),
     marginBottom: Platform.OS === 'ios' ? scaleHeight(20) : scaleHeight(50),
   },
@@ -74,15 +75,15 @@ const styles = StyleSheet.create({
   DisclaimerDes: {
     letterSpacing: 0.5,
     color: COLORS.Black,
-    marginTop: scaleHeight(8),
+    marginTop: scaleHeight(12),
     fontSize: normalizeFont(14),
-    textAlign: 'auto',
+   textAlign: 'justify',
     fontFamily: FONTS.RobotoRegular,
   },
   Termandcondition: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginTop: scaleHeight(50),
+    marginTop: scaleHeight(20),
   },
   txtDisclamer: {
     color: COLORS.Black,

@@ -130,6 +130,7 @@ const styles = StyleSheet.create({
     resizeMode: 'contain',
   },
   audioWrapper: {
+    marginLeft:10,
     borderRadius: 20,
     backgroundColor: COLORS.PrimaryBackGround,
   },

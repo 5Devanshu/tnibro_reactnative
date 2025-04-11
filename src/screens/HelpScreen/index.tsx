@@ -12,7 +12,6 @@ import { COLORS, ROUTE_NAME, normalizeFont, scaleHeight, scaleWidth } from '../.
 import { WebPagesUrl } from '../../Constants/WebPageUrl';
 import TitleWithBackBtnHeader from '../../Components/BackButton/TitleWithBackBtnHeader';
 import { goBack } from '../../Navigation/NavigationService';
-import FONTS from '../../Constants/enums/Fonts';
 
 interface HomeScreenProps {
   navigation: any;
@@ -59,7 +58,9 @@ e. Receive timely updates and insights on the performance of your chosen stocks.
 b. Go to the Help section.\n
 c. Look for the option to deactivate or close your account.\n
 d. Follow the provided instructions to complete the deactivation process.\n
-e. Note that deactivating your account will result in the loss of access to StockYaari features and data associated with your account.`,
+e. Note that deactivating your account will result in the loss of access to StockYaari features and data associated with your account.
+\n`,
+
     },
     {
       question: 'If you wish to delete account',
@@ -182,7 +183,7 @@ e. Note that deactivating your account will result in the loss of access to Stoc
                 uri: `${WebPagesUrl.DISCLAIMER}`,
               });
             }}>
-            <Text style={styles.disclaimerText} allowFontScaling={false}>
+            <Text style={styles.txtquestion} allowFontScaling={false}>
               Disclaimer
             </Text>
           </TouchableOpacity>
@@ -199,7 +200,7 @@ e. Note that deactivating your account will result in the loss of access to Stoc
                   uri: `${WebPagesUrl.TERMS_OF_USE}`,
                 });
               }}>
-              <Text style={styles.txtDisclamer} allowFontScaling={false}>
+              <Text style={styles.txtquestion} allowFontScaling={false}>
                 Terms & Conditions
               </Text>
             </TouchableOpacity>
@@ -209,7 +210,7 @@ e. Note that deactivating your account will result in the loss of access to Stoc
                   uri: `${WebPagesUrl.PRIVACY_POLICY}`,
                 });
               }}>
-              <Text style={styles.txtDisclamer} allowFontScaling={false}>
+              <Text style={styles.txtquestion} allowFontScaling={false}>
                 Privacy policy
               </Text>
             </TouchableOpacity>
@@ -218,7 +219,7 @@ e. Note that deactivating your account will result in the loss of access to Stoc
         {visibleModal ? (
           <DeactivateModal
             visible={visibleModal}
-            data={'Are you sure you want to deactivate your StockYaari account?'}
+            data={'Are you sure you want to deactivate\n your StockYaari account?'}
             closeModal={closeMode}
             handleOnprss={handleOnprssDeactivate}
             isshow={true}
@@ -227,7 +228,7 @@ e. Note that deactivating your account will result in the loss of access to Stoc
         {visibleModalDelete ? (
           <DeactivateModal
             visible={visibleModalDelete}
-            data={'Are you sure you want to delete your StockYaari account?'}
+            data={'Are you sure you want to delete\n your StockYaari account?'}
             closeModal={closeDeleteMode}
             handleOnprss={handleOnprssDelete}
             isshow={true}

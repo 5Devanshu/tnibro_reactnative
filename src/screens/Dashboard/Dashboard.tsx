@@ -595,7 +595,7 @@ const Dashboard: React.FC<any> = (props: any) => {
                 borderRadius: scaleWidth(10),
               }}
             />
-            <Text style={[{ marginLeft: 10, fontSize: 14, fontWeight: 'bold', position: 'absolute', color: '#FFF', marginTop: 3.5 }, isAutoRefreshEnabled ? { marginRight: 8 } : { marginLeft: 30 }]}>
+            <Text style={[{ marginLeft: 10, fontSize: 14, fontWeight: 'bold', position: 'absolute', color: '#FFF', marginTop: 5 }, isAutoRefreshEnabled ? { marginRight: 8 } : { marginLeft: 30 }]}>
               {isAutoRefreshEnabled ? 'ON' : 'OFF'}
             </Text>
           </View>

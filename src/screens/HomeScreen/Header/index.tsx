@@ -32,20 +32,19 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     padding: scaleHeight(10),
     backgroundColor:'#F4F5F7',
-    borderColor: '#D6D6D6',
-    borderRadius: scaleWidth(14),
-    borderWidth: 1,
-    marginHorizontal: scaleWidth(8),
+    borderRadius: scaleWidth(20),
+    marginLeft: scaleWidth(8),
     alignItems: 'center',
     height:40
   },
   imageStyle: {
-    height: scaleHeight(24),
-    width: scaleWidth(24),
+    height: scaleHeight(20),
+    width: scaleWidth(20),
+    resizeMode:'contain'
   },
   searchText: {
     fontSize: normalizeFont(12),
-    color: '#878787',
+    color: '#4A4A4A',
     fontWeight: '400',
     left: scaleWidth(10),
   },

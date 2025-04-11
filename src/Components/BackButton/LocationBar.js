@@ -1,56 +1,45 @@
-import React, {memo} from 'react';
-import {View, Image, TouchableOpacity, StyleSheet, Text, Alert} from 'react-native';
-import {useIsFocused, useRoute} from '@react-navigation/native';
-import {useDispatch, useSelector} from 'react-redux';
-import IMAGES from '../../Constants/enums/ImagesEnum';
+import React, { memo } from 'react';
+import { useSelector } from 'react-redux';
+import { View, Image, TouchableOpacity, StyleSheet, Text } from 'react-native';
+
 import {
   COLORS,
   ROUTE_NAME,
-  dynamicSize,
-  normalizeFont,
   scaleHeight,
   scaleWidth,
 } from '../../Constants/enums';
-import {navigation, toggleDrawer, goBack} from '../../Navigation/NavigationService';
+import AudioPlayer from '../../utils/audioplayer';
 import Header from '../../screens/HomeScreen/Header';
+import IMAGES from '../../Constants/enums/ImagesEnum';
+import WatchNowAnimation from '../../assets/animation/watchNow';
+import { navigation, toggleDrawer, goBack } from '../../Navigation/NavigationService';
 
-const LocationBar = ({showBackIcon = false, showDrawer = false, onlyActionPerform = false}) => {
-  const dispatch = useDispatch();
-  const route = useRoute();
-  const isFocused = useIsFocused();
+const LocationBar = ({
+  showBackIcon = false,
+  showDrawer = false,
+  showAudio = false,
+  showVideo = false,
+}) => {
   const authenticationData = useSelector((state: any) => state.authentication);
-  const onPressAlert = () => {
-    navigation(ROUTE_NAME.ALERT_SCREEN);
-  };
-  const goBackAction = () => {
-    if (onlyActionPerform) {
-      additionalAction();
-    } else {
-      additionalAction();
-      goBack();
-    }
-  };
+
+  const onPressAlert = () => navigation(ROUTE_NAME.ALERT_SCREEN);
+  const goBackAction = () => goBack();
+
+  const username = authenticationData?.getProfileSuccess?.username;
+
   return (
-    <View
-      style={{
-        overflow: 'hidden',
-        marginHorizontal: scaleWidth(20),
-        padding: 10,
-        paddingHorizontal: 0,
-      }}>
-      <View style={[styles.container, styles.inRow]}>
-        <View style={[styles.logoView]}>
+    <View style={styles.outerWrapper}>
+      <View style={styles.container}>
+        <View style={styles.logoView}>
           {showDrawer && (
             <TouchableOpacity
-              onPress={() => toggleDrawer()}
-              hitSlop={{top: 50, bottom: 30, left: 50, right: 90, borderWidth: 1}}>
+              onPress={toggleDrawer}
+              hitSlop={{ top: 50, bottom: 30, left: 50, right: 90 }}>
               <View style={styles.circle}>
-                {authenticationData?.getProfileSuccess?.username ? (
-                  <Text style={styles.firstLetter}>
-                    {authenticationData.getProfileSuccess.username.charAt(0).toUpperCase()}
-                  </Text>
+                {username ? (
+                  <Text style={styles.firstLetter}>{username.charAt(0).toUpperCase()}</Text>
                 ) : (
-                  <Image source={IMAGES.BOTTOM_TAB_ICON.profileLogo} style={[styles.profileLogo]} />
+                  <Image source={IMAGES.BOTTOM_TAB_ICON.profileLogo} style={styles.profileLogo} />
                 )}
               </View>
             </TouchableOpacity>
@@ -58,33 +47,33 @@ const LocationBar = ({showBackIcon = false, showDrawer = false, onlyActionPerfor
           {showBackIcon && (
             <TouchableOpacity
               onPress={goBackAction}
-              hitSlop={{top: 50, bottom: 30, left: 50, right: 90}}>
-              <Image source={IMAGES.Back_Icon} style={styles.backIcon} />
+              hitSlop={{ top: 50, bottom: 30, left: 50, right: 90 }}>
+              <Image source={IMAGES.Back_IconDark} style={styles.backIcon} />
             </TouchableOpacity>
           )}
         </View>
+
         <Header />
-        <View style={[styles.iconView]}>
-          <TouchableOpacity
-            activeOpacity={1}
-            onPress={() => {
-              navigation(ROUTE_NAME.VIDEO_PLAYER_SCREEN);
-            }}>
-            <View style={[styles.circle, {backgroundColor: '#F4F5F7'}]}>
-              <Image
-                source={IMAGES.BOTTOM_TAB_ICON.YoutubeIcon}
-                style={{resizeMode: 'contain', height: 22, width: 22}}
-              />
+
+        <View style={styles.iconView}>
+          {showAudio && (
+            <View style={styles.audioWrapper}>
+              <AudioPlayer audioUrl="https://stock-help.s3.ap-south-1.amazonaws.com/screener-audio.mp3" />
             </View>
-          </TouchableOpacity>
-          <TouchableOpacity
-            activeOpacity={1}
-            onPress={onPressAlert}
-            style={{marginLeft: scaleWidth(10)}}>
-            <View style={[styles.circle, {backgroundColor: '#F4F5F7'}]}>
+          )}
+          {showVideo && (
+            <TouchableOpacity
+              activeOpacity={1}
+              onPress={() => navigation(ROUTE_NAME.VIDEO_PLAYER_SCREEN)}
+              style={styles.videoWrapper}>
+              <WatchNowAnimation />
+            </TouchableOpacity>
+          )}
+          <TouchableOpacity activeOpacity={1} onPress={onPressAlert} style={styles.alertButton}>
+            <View style={styles.alertIconWrapper}>
               <Image
                 source={IMAGES.BOTTOM_TAB_ICON.AlertIcon}
-                style={{resizeMode: 'contain', height: 20, width: 20}}
+                style={styles.alertIcon}
               />
             </View>
           </TouchableOpacity>
@@ -93,13 +82,29 @@ const LocationBar = ({showBackIcon = false, showDrawer = false, onlyActionPerfor
     </View>
   );
 };
+
 export default memo(LocationBar);
 
 const styles = StyleSheet.create({
-  firstLetter: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: '#FFF',
+  outerWrapper: {
+    overflow: 'hidden',
+    marginHorizontal: scaleWidth(20),
+    paddingVertical: 10,
+    paddingHorizontal: 0,
+  },
+  container: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  logoView: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: scaleWidth(10),
+  },
+  iconView: {
+    flexDirection: 'row',
+    alignItems: 'center',
   },
   circle: {
     height: 37,
@@ -109,43 +114,41 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  inRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  container: {
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
-  logoView: {
-    // alignItems: 'center',
-    // justifyContent: 'center',
-    // marginLeft: scaleWidth(25),
-  },
-  iconView: {
-    justifyContent: 'space-between',
-    flexDirection: 'row',
-  },
-  YoutubeIcon: {
-    width: scaleWidth(36),
-    height: scaleWidth(36),
-    marginRight: dynamicSize(6),
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  notificationIcon: {
-    width: scaleWidth(36),
-    height: scaleWidth(36),
-    alignItems: 'center',
-    justifyContent: 'center',
+  firstLetter: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#FFF',
   },
   backIcon: {
-    height: scaleHeight(42),
-    width: scaleWidth(42),
+    height: scaleHeight(40),
+    width: scaleWidth(40),
+    resizeMode: 'contain',
   },
   profileLogo: {
-    resizeMode: 'contain',
     height: scaleHeight(36),
     width: scaleWidth(36),
+    resizeMode: 'contain',
+  },
+  audioWrapper: {
+    borderRadius: 20,
+    backgroundColor: COLORS.PrimaryBackGround,
+  },
+  videoWrapper: {
+    marginLeft: scaleWidth(10),
+  },
+  alertButton: {
+    marginLeft: scaleWidth(10),
+  },
+  alertIconWrapper: {
+    backgroundColor: '#F4F5F7',
+    borderRadius: 18,
+    padding: 8,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  alertIcon: {
+    width: 20,
+    height: 20,
+    resizeMode: 'contain',
   },
 });

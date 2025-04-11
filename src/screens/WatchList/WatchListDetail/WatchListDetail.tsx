@@ -222,7 +222,6 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({ navigation }) => {
     }
   };
   useEffect(() => {
-    //when use delete the list from the screen the update the list and show the updates watchlist
     if (iseditWatchListSuccess) {
       updateWatchlist();
     }
@@ -265,12 +264,6 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({ navigation }) => {
                   color={'#000'} />
               </MenuTrigger>
               <MenuOptions optionsContainerStyle={style.menuOptions}>
-                {/* <MenuOption style={style.menuItem} value={1} onSelect={() => null}>
-                    <View style={style.menuRow}>
-                      <Image source={IMAGES.BOTTOM_TAB_ICON.add_watchlist} style={style.menuIcon} />
-                      <Text style={style.menuText}>Add Stock</Text>
-                    </View>
-                  </MenuOption> */}
                 <MenuOption style={style.menuItem} value={2} onSelect={() => handleEdit(item?.id, item?.name, item?.description)}>
                   <View style={style.menuRow}>
                     <Image source={IMAGES.BOTTOM_TAB_ICON.edit_watchlist} style={style.menuIcon} />
@@ -301,31 +294,21 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({ navigation }) => {
           <View style={{ flexDirection: 'row' }}>
             <TouchableOpacity disabled>
               <Text allowFontScaling={false} style={styles.buttonText}>
-                {item?.symbol?.length} Stocks
+                {item?.symbol?.length} / 200 Stocks
               </Text>
             </TouchableOpacity>
             <Popover
               from={
                 <TouchableOpacity>
-                    <AntDesign
-                                    name={'infocirlce'}
-                                    size={15}
-                                    color={'#000'}
-                                  />
-                  {/* <Image
-                    source={}
-                    style={{
-                      height: scaleHeight(18),
-                      width: scaleWidth(15),
-                      marginRight: scaleWidth(3),
-                      marginTop: scaleHeight(3),
-                      resizeMode: 'contain'
-                    }}
-                  /> */}
+                  <AntDesign
+                    name={'infocirlce'}
+                    size={15}
+                    color={'#000'}
+                  />
                 </TouchableOpacity>
               }
               popoverStyle={style.popUpStyle}>
-              <Text style={style.interText}>{'Add up to 100 stocks to your Watchlist'}</Text>
+              <Text style={style.interText}>{'Add up to 200 stocks to your Watchlist'}</Text>
             </Popover>
 
           </View>
@@ -418,9 +401,36 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({ navigation }) => {
   const onGoBack = () => {
     goBack();
   };
+
+  const headerRight = () => {
+    if (!watchlistData?.length) return null;
+  
+    return (
+      <View style={styles.headerRight}>
+        <Text style={[styles.buttonText, { fontWeight: '700' }]}>
+          {`${watchlistData.length} / 100`}
+        </Text>
+        <Popover
+          from={
+            <TouchableOpacity>
+              <AntDesign
+                name="infocirlce"
+                size={15}
+                color="#000"
+              />
+            </TouchableOpacity>
+          }
+          popoverStyle={style.popUpStyle}
+        >
+          <Text style={style.interText}>{'Add up to 100 Watchlist'}</Text>
+        </Popover>
+      </View>
+    );
+  };
+
   return (
     <MainComponent>
-      <TitleWithBackBtnHeader centerTitle="Watchlist" onPressBackArrow={onGoBack} />
+      <TitleWithBackBtnHeader centerTitle="Watchlist" onPressBackArrow={onGoBack} externalStyleText={{ left: -25 }} headerRight={headerRight()} />
       {topBannerUrl && <AdvertismentComponent bannerUrl={topBannerUrl} />}
       {isloader ? (
         <Loader />

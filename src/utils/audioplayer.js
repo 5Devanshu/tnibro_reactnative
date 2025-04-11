@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
-import { View, TouchableOpacity, Animated, ActivityIndicator } from "react-native";
+import { View, TouchableOpacity, Animated, ActivityIndicator, StyleSheet } from "react-native";
 import Icon from "react-native-vector-icons/Ionicons";
 import Sound from "react-native-sound";
 
@@ -19,8 +19,24 @@ const AudioPlayer = ({ audioUrl }) => {
         setLoading(false);
         return;
       }
+
       setSound(audio);
       setLoading(false);
+
+      // Auto-play after load
+      audio.play((success) => {
+        setPlaying(false);
+        stopTrackingProgress();
+        animateBorder(0);
+        setProgress(0);
+
+        if (!success) {
+          console.warn("Playback failed due to audio decoding errors");
+        }
+      });
+
+      startTrackingProgress();
+      setPlaying(true);
     });
 
     return () => {
@@ -101,11 +117,12 @@ const AudioPlayer = ({ audioUrl }) => {
   });
 
   return (
-    <View style={{}}>
+    <View style={styles.container}>
       <Animated.View
-        style={{
-          borderColor: borderColorInterpolation,
-        }}
+        style={[
+          styles.animatedBorder,
+          { borderColor: borderColorInterpolation },
+        ]}
       >
         <TouchableOpacity onPress={togglePlayPause} disabled={loading}>
           {loading ? (
@@ -124,3 +141,14 @@ const AudioPlayer = ({ audioUrl }) => {
 };
 
 export default AudioPlayer;
+
+const styles = StyleSheet.create({
+  container: {
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  animatedBorder: {
+    padding: 5,
+    alignSelf: "center",
+  },
+});

@@ -50,7 +50,7 @@ d. Save your selections to create a personalized watchlist.\n
 e. Receive timely updates and insights on the performance of your chosen stocks.`,
     },
     {
-      question: 'Who is eligible to use the StockYaari app?',
+      question: 'Who is eligible to use the \nStockYaari app?',
       answer: `The StockYaari app is accessible to anyone interested in trading and seeking to make informed decisions in the stock market. Whether you are a novice or an experienced investor, the app is designed to cater to a broad range of users looking to create watchlists, receive alerts, and stay informed about stock market trends, making it suitable for individuals at various levels of expertise in the world of trading.`,
     },
     {

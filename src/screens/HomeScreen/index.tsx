@@ -281,7 +281,7 @@ const HomeScreen: React.FC = () => {
   return (
     <SafeAreaView style={{ backgroundColor: '#fff', flex: 1 }}>
       <View style={styles.Container}>
-        <LocationBar showDrawer />
+        <LocationBar showDrawer showVideo />
       </View>
       <View style={[styleBase.flex1]}>
         {isLoading && <Loader />}

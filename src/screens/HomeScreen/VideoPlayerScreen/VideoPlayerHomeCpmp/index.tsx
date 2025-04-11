@@ -105,7 +105,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#DAE3E9',
     borderRadius: scaleWidth(16),
-    width: scaleWidth(300),
+    width: scaleWidth(280),
   },
   title: {
     marginTop:5,

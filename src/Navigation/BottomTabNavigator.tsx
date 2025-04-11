@@ -50,8 +50,8 @@ const BottomTabNavigator: React.FC = () => {
     const icons = {
       Home: focused ? <ActiveHome /> : <InactiveHome />,
       Stocks: focused ? <ActiveStocks /> : <InactiveStocks />,
-      Subscription: focused ? <ActiveSubscription /> : <InactiveSubscription />,
-      // Subscription: focused ? <DiamondAnimation /> : <DiamondAnimation />,
+      // Subscription: focused ? <ActiveSubscription /> : <InactiveSubscription />,
+      Subscription: focused ? <DiamondAnimation focused={true} /> : <DiamondAnimation focused={false}  />,
       Refer: focused ? <ActiveRefer /> : <InactiveRefer />,
       Whatsapp: <ActiveWhatsapp />,
     };

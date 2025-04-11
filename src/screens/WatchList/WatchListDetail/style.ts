@@ -1,9 +1,19 @@
-import {StyleSheet} from 'react-native';
-import {scaleHeight, scaleWidth, normalizeFont} from '../../../Constants/enums/Dimensions';
-import {COLORS} from '../../../Constants/enums/colorsEnum';
+import { StyleSheet } from 'react-native';
+import { scaleHeight, scaleWidth, normalizeFont } from '../../../Constants/enums/Dimensions';
+import { COLORS } from '../../../Constants/enums/colorsEnum';
 import FONTS from '../../../Constants/enums/Fonts';
 
 const styles = StyleSheet.create({
+  headerRight: {
+    width: 80,
+    height: 36,
+    borderRadius: 18,
+    marginRight: 25,
+    backgroundColor: '#FFF',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center', // This aligns text vertically
+  },
   scrollView: {
     flex: 1,
     backgroundColor: COLORS.SecondaryGreen,
@@ -25,7 +35,8 @@ const styles = StyleSheet.create({
     fontSize: normalizeFont(12),
     fontWeight: '500',
     textAlign: 'center',
-    marginRight:10
+    marginRight: 10,
+    color: '#000',
   },
   buttonText_2: {
     //no use

@@ -1,11 +1,10 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Image,
   Text,
   ActivityIndicator,
   Alert,
-  StatusBar,
   Platform,
   Linking,
   SafeAreaView,
@@ -15,39 +14,32 @@ import { useSelector, useDispatch } from 'react-redux';
 import { useIsFocused } from '@react-navigation/native';
 import DeviceInfo from 'react-native-device-info';
 import VersionCheck from 'react-native-version-check';
-import { ToastHandler } from '../../utils/utils';
-import { uploadFcmToken, getAlert, loginReset } from '../../apis/Onboarding/authenticationSlice';
+import SwitchToggle from 'react-native-switch-toggle';
+import BackgroundTimer from 'react-native-background-timer';
+import BackgroundFetch from 'react-native-background-fetch';
+
+import { uploadFcmToken } from '../../apis/Onboarding/authenticationSlice';
 import {
   getDashboardTabData,
   getScreenerData,
   resetDashboardTabData,
 } from '../../apis/Onboarding/dashboardTabDataSlice';
-import { getWatchlist } from '../../apis/Onboarding/watchlistSlice';
 import { getTicker } from '../../apis/Onboarding/TickerSlice';
-import { setClearFilter } from '../../apis/Onboarding/selectedFiltersSlice';
 import { scaleHeight, scaleWidth } from '../../Constants/enums/Dimensions';
 import { CONSTANT_TEXT } from '../../Constants/enums/constantText';
 import IMAGES from '../../Constants/enums/ImagesEnum';
-import { COLORS, ROUTE_NAME, StoreConstants } from '../../Constants/enums';
-import AppLayout from '../../Components/AppLayout';
+import { COLORS, StoreConstants } from '../../Constants/enums';
 import DropdownComnComponent from '../../Components/DropdownComponent/DropdownComponent';
 import UserGuideModal from '../../Components/Modal/UserGuideModal';
 import AnnouncementBanner from './AnnouncementBanner';
-import HorizontalButtonGroup from './TableComponent/chip';
 import TableComponent from './TableComponent/TableComponent';
-import { Recommended, prevDay, Segment, Sector } from '../../utils/dashboardUtils';
 import styles from './style';
-import BackgroundTimer from 'react-native-background-timer';
-import BackgroundFetch from 'react-native-background-fetch';
 import { getTinymce } from '../../apis/Onboarding/TinymceApi/TinymceSlice';
 import { StoreDataLocally, getDataFomLocalStore } from '../../Helper/DataStorage';
-import MainContainer from '../../Components/MainContainer';
 import { active_topup, getSubscriptionPlan } from '../../apis/Onboarding/PaymentApi/CreateSubscSlice';
-import HeaderBar from '../../Components/BackButton/HeaderBar';
-import { advertisement_Banner } from '../../apis/Onboarding/HomeScreenApi/HomeScreenSlice';
-import SwitchToggle from 'react-native-switch-toggle';
 import analytics from '../../Services/PushNotification/analytics';
 import { TrackierSDK, TrackierEvent } from 'react-native-trackier';
+import LocationBar from '../../Components/BackButton/LocationBar';
 
 interface SelectedDataProps {
   segment?: string;
@@ -74,11 +66,8 @@ const Dashboard: React.FC<any> = (props: any) => {
   const HomeScreeneData = useSelector((state: any) => state.HomeScreenSlice);
   const { isAdvertisementBannerSuccess } = HomeScreeneData;
   const currentScreen = 'Dashboard'; // Get the current screen name
-
   const [bannerUrl, setBannerUrl] = useState(null);
-
   const isFocused = useIsFocused();
-  // const navigation = useNavigation();
   const dispatch = useDispatch();
 
   const [selectData, setSelectData] = useState({
@@ -101,7 +90,6 @@ const Dashboard: React.FC<any> = (props: any) => {
   const { istickerSuccess } = tickData;
   const { isFcmUploadError } = authenticationData;
   const {
-    isDashboardTabDataError,
     TabDataErrorMsg,
     isDashboardTabDataSuccess,
     isTabScreenerSaveData,
@@ -110,10 +98,8 @@ const Dashboard: React.FC<any> = (props: any) => {
     emptymsg,
     isScreenerDataSuccess,
   } = dashboardTabData;
-  const { isWatchlistSuccess, isWatchlistError } = watchListData;
   const TinymceData = useSelector((state: any) => state.TinymceSlice);
-  const { isTinymceSuccess, isTinymceFail, isLoading } = TinymceData;
-
+  const { isTinymceSuccess } = TinymceData;
   const [TableData, setTableData] = React.useState<any[]>([]);
   const [tinymcedata, setTinymceData] = React.useState([]);
   const [isclick, setIsClick] = React.useState(true);
@@ -144,8 +130,8 @@ const Dashboard: React.FC<any> = (props: any) => {
     if (isTinymceSuccess && isclick) {
       const timer = setTimeout(() => {
         setModalVisible(true);
-      }, 500); // 5000 milliseconds = 5 seconds
-      return () => clearTimeout(timer); // Cleanup function to clear the timer
+      }, 500);
+      return () => clearTimeout(timer);
     }
   }, [isTinymceSuccess]);
 
@@ -163,11 +149,6 @@ const Dashboard: React.FC<any> = (props: any) => {
     setModalVisible(false);
     setIsClick(false);
   };
-
-  const Taabs: Tab[] = [
-    // {}
-    // {text: 'Options', onPress: handleButton3Press}, //
-  ];
 
   const getDeviceInfo = async () => {
     const UniqueId = await DeviceInfo.getUniqueId();
@@ -415,20 +396,7 @@ const Dashboard: React.FC<any> = (props: any) => {
     };
     fcmTokenSS();
   }, [userid, oneSignal_userId, deviceDetail]);
-  // React.useEffect(() => {
-  //   if (isDashboardTabDataSuccess?.status === 'success') {
-  //     const temp =
-  //       isDashboardTabDataSuccess?.response.length > 0 ? isDashboardTabDataSuccess?.response : [];
-  //     const temp22 =
-  //       isDashboardTabDataSuccess?.response &&
-  //       temp?.slice().sort((a, b) => {
-  //         const num1 = parseFloat(a.previous_recommendation?.pct);
-  //         const num2 = parseFloat(b.previous_recommendation?.pct);
-  //         return num2 - num1;
-  //       });
-  //     setTableData(temp22);
-  //   }
-  // }, [isDashboardTabDataSuccess?.response]);
+
   React.useEffect(() => {
     if (isDashboardTabDataSuccess?.status === 'success') {
       setTableData(isDashboardTabDataSuccess?.response);
@@ -479,7 +447,7 @@ const Dashboard: React.FC<any> = (props: any) => {
                 onPress: () => {
                   Linking.openURL(
                     Platform.OS === 'ios'
-                      ? // ? VersionCheck.getAppStoreUrl({appID: '1664406057'})
+                      ?
                       'https://apps.apple.com/in/app/stockyaari/id1664406057'
                       : VersionCheck.getPlayStoreUrl({ packageName: 'com.tnibro' })['_j'],
                   );
@@ -527,9 +495,9 @@ const Dashboard: React.FC<any> = (props: any) => {
   }, []);
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: '#FFF' }} >
-      <HeaderBar />
-      <View style={{ backgroundColor: '#FFF', marginTop: 30, flex: 1 }}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: '#FFF', marginTop: Platform.OS === 'android' ? scaleHeight(10) : 0, }} >
+      <LocationBar showBackIcon showAudio />
+      <View style={{ backgroundColor: '#FFF', marginTop: 15, flex: 1 }}>
         <View
           style={{
             flexDirection: 'row',
@@ -632,22 +600,6 @@ const Dashboard: React.FC<any> = (props: any) => {
             </Text>
           </View>
         </View>
-        {/* <View
-          style={{
-            flexDirection: 'row',
-            justifyContent: 'center',
-            backgroundColor: '#DFFFE8',
-            paddingHorizontal: scaleWidth(5),
-            marginTop: scaleHeight(10),
-          }}>
-          <HorizontalButtonGroup
-            Taabs={Taabs}
-            isAutoRefreshEnabled={isAutoRefreshEnabled}
-            handleToggle={handleToggle}
-            handleRefresh={handleRefresh}
-            isrefreshTime={isrefreshTime?.refreshtime}
-          />
-        </View> */}
         {isPremiumUser
           ? null
           : bannerUrl && (

@@ -153,13 +153,13 @@ const CustomDrawerContent = ({ state, navigation }) => {
     return (
       <View style={styles.footerContainer}>
         {/* Banner Section */}
-        {!isPremiumUser && bannerUrl && (<View style={{ height: 86, margin: 20, borderRadius: 10, backgroundColor: '#f4f5f7' }}>
+        {/* {!isPremiumUser && bannerUrl && (<View style={{ height: 86, margin: 20, borderRadius: 10, backgroundColor: '#f4f5f7' }}>
           <Image
             source={{ uri: bannerUrl }}
             style={styles.bannerImage}
             resizeMode="cover"
           />
-        </View>)}
+        </View>)} */}
         {/* Social Media */}
         <SocialMediaContainer />
 
@@ -179,10 +179,10 @@ const CustomDrawerContent = ({ state, navigation }) => {
             <TouchableOpacity onPress={handleWhatsApp} style={{ marginLeft: scaleWidth(10) }}>
               <Image
                 source={IMAGES.whatsapp}
-                resizeMode="contain"
                 style={{
                   height: scaleHeight(23),
                   width: scaleWidth(23),
+                  resizeMode:'contain'
                 }}
               />
             </TouchableOpacity>

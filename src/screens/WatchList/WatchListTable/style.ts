@@ -3,6 +3,33 @@ import {scaleHeight, scaleWidth, normalizeFont} from '../../../Constants/enums/D
 import { COLORS } from '../../../Constants/enums';
 
 const styles = StyleSheet.create({
+  headerRight: {
+    width: 80,
+    height: 36,
+    borderRadius: 18,
+    marginRight: 25,
+    backgroundColor: '#FFF',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center', // This aligns text vertically
+  },
+  popUpStyle: {
+    backgroundColor: 'black',
+  },
+  interText: {
+    fontFamily: 'Lato-Bold',
+    fontSize: 12,
+    color: '#FFFFFF',
+    padding: 10,
+    paddingHorizontal: 20,
+  },
+  buttonText: {
+    fontSize: normalizeFont(12),
+    fontWeight: '500',
+    textAlign: 'center',
+    marginRight: 10,
+    color: '#000',
+  },
   safeArea: {
     flex: 1,
     backgroundColor: '#E5FFED',

@@ -294,10 +294,10 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({ navigation }) => {
           <View style={{ flexDirection: 'row' }}>
             <TouchableOpacity disabled>
               <Text allowFontScaling={false} style={styles.buttonText}>
-                {item?.symbol?.length} / 200 Stocks
+                {item?.symbol?.length} Stocks
               </Text>
             </TouchableOpacity>
-            <Popover
+            {/* <Popover
               from={
                 <TouchableOpacity>
                   <AntDesign
@@ -309,7 +309,7 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({ navigation }) => {
               }
               popoverStyle={style.popUpStyle}>
               <Text style={style.interText}>{'Add up to 200 stocks to your Watchlist'}</Text>
-            </Popover>
+            </Popover> */}
 
           </View>
           <TouchableOpacity style={style.arrowContainer}

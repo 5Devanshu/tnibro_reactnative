@@ -282,7 +282,7 @@ const HomeScreen: React.FC = () => {
   const handlePress = () => {
     const regNumber = 'INH000018188';
     const url = 'https://www.sebi.gov.in/sebiweb/other/OtherAction.do?doRecognisedFpi=yes&intmId=14';
-    
+
     Clipboard.setString(regNumber); // copy to clipboard
     // Optional: show an alert or toast
     Alert.alert(
@@ -304,6 +304,7 @@ const HomeScreen: React.FC = () => {
       <View style={[styleBase.flex1]}>
         {isLoading && <Loader />}
         <ScrollView showsVerticalScrollIndicator={false}>
+          {/* -------- Telegram---------- */}
           <TouchableOpacity style={{ marginHorizontal: 20, marginTop: 12 }} activeOpacity={0.9} onPress={() => Linking.openURL('https://t.me/+arTIQ2U2fOllODY1').catch(() => console.log("Cannot open Telegram"))} >
             <Image source={IMAGES.TelegramBanner} style={{
               resizeMode: 'contain',
@@ -311,15 +312,17 @@ const HomeScreen: React.FC = () => {
               width: '100%',
             }} />
           </TouchableOpacity>
+          {/* ----------- Menu Icon -------------- */}
           <CategoryList />
+          {/* --------Carousel ------------- */}
           {bannerData?.[0] && <BannerCarousel height={170} carouselStyle={{ flex: 1, marginTop: scaleHeight(29) }} bannerData={bannerData} />}
-          {/* {Table Content} */}
+          {/* {banner upload // homescreen} */}
           {topBannerUrl && <AdvertismentComponent bannerUrl={topBannerUrl} />}
-          {/* {Content} */}
+          {/* No idea from where it is uploaded  */}
           {tinymcedata?.[0]?.symbol && (
             <TinymceDataComp text_content={tinymcedata && tinymcedata?.[0]?.symbol} />
           )}
-          {/* {Content} */}
+          {/* {banner upload // home_advertisment} */}
           {bannerUrl && <AdvertismentComponent bannerUrl={bannerUrl} />}
           {!isPremiumUser && <AdsContainer />}
           {topTrending?.[0] && <TrendingStock topTrending={topTrending} />}
@@ -332,9 +335,9 @@ const HomeScreen: React.FC = () => {
           {!isLoading && (
             <Text style={styles.sebitxt} allowFontScaling={false}>
               Stockyaari Technologies Private Limited{'\n'}
-              SEBI REGISTRATION NUMBER: <Text onPress={handlePress} style={[styles.sebitxt, {fontWeight:'700' }]}>
-                  {' '}INH000018188
-                </Text>
+              SEBI REGISTRATION NUMBER: <Text onPress={handlePress} style={[styles.sebitxt, { fontWeight: '700' }]}>
+                {' '}INH000018188
+              </Text>
             </Text>
           )}
         </ScrollView>

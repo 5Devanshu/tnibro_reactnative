@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
   Image,
-  Platform,
   SafeAreaView,
   Text,
   TextInput,
@@ -20,6 +19,8 @@ import SymbolPopup from './ModalComponent';
 import styles from './style';
 import TitleWithBackBtnHeader from '../../../Components/BackButton/TitleWithBackBtnHeader';
 import { goBack } from '../../../Navigation/NavigationService';
+import Popover from 'react-native-popover-view';
+import AntDesign from 'react-native-vector-icons/AntDesign'
 
 interface WatchListProps {
   navigation: any;
@@ -83,9 +84,36 @@ const WatchListTable: React.FC<WatchListProps> = ({ navigation, route }) => {
   const onCloseModal = () => {
     setModalVisible(false);
   };
+
+  const headerRight = () => {
+    if (!originalData?.length) return null;
+  
+    return (
+      <View style={styles.headerRight}>
+        <Text style={[styles.buttonText, { fontWeight: '700' }]}>
+          {`${originalData.length} / 200`}
+        </Text>
+        <Popover
+          from={
+            <TouchableOpacity>
+              <AntDesign
+                name="infocirlce"
+                size={15}
+                color="#000"
+              />
+            </TouchableOpacity>
+          }
+          popoverStyle={styles.popUpStyle}
+        >
+          <Text style={styles.interText}>{'Add up to 200 stocks to your Watchlist'}</Text>
+        </Popover>
+      </View>
+    );
+  };
+
   return (
     <SafeAreaView style={styles.backgroundcolor}>
-      <TitleWithBackBtnHeader centerTitle={name} onPressBackArrow={() => goBack()} />
+      <TitleWithBackBtnHeader centerTitle={name} onPressBackArrow={() => goBack()}  headerRight={headerRight()}  />
       <View style={styles.container}>
         <View
           style={{

@@ -7,14 +7,13 @@ import AppNavigator from './src/Navigation/AppNavigator';
 import { MenuProvider } from 'react-native-popup-menu';
 import { Settings } from 'react-native-fbsdk-next';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
-import { TrackierConfig, TrackierSDK, TrackierEvent } from 'react-native-trackier';
+import { TrackierConfig, TrackierSDK } from 'react-native-trackier';
 
 import { COLORS, scaleWidth, styleBase } from './src/Constants/enums';
 import NoInternetModal from './src/Components/Modal/NoInternetModal';
 import OneSignalConfig from './src/Services/PushNotification';
 import IMAGES from './src/Constants/enums/ImagesEnum';
 import { store } from './src/store/store';
-import { sendAppTroveClickLog } from './src/Services/PushNotification/trackier';
 
 function App() {
   // TrackierConfig.EnvironmentTesting
@@ -22,9 +21,9 @@ function App() {
   // TrackierConfig.EnvironmentProduction
 
   var sdkID = Platform.OS === 'android' ? 'b8a312aa-4077-4467-88ea-2577e540a6a6' : '62d4fa46-3be5-421d-b24a-0265c7f099ff'
-  var secretID = Platform.OS === 'android' ? '67f502cdea169fc349bae17a' : '67f50eb76d99eec35a6902fd'
-  var secretKey = Platform.OS === 'android' ? '4f5142b9-9965-4886-9aa1-9590b83ea3de' : '4b813fd2-eb7c-4e81-9121-1230f9a49e09'
-  var trackierConfig = new TrackierConfig(sdkID, TrackierConfig.EnvironmentTesting);
+  var secretID = Platform.OS === 'android' ? '680229c730b74670acdff192' : '68022a37e406e7709b4fcd92'
+  var secretKey = Platform.OS === 'android' ? 'aa9d8dd7-24a7-436d-8997-a561040ff8c6' : '8c891bc8-dd78-4f07-9703-f8cd06109683'
+  var trackierConfig = new TrackierConfig(sdkID, TrackierConfig.EnvironmentProduction);
   trackierConfig.setAppSecret(secretID, secretKey); //Pass secretId in first param and secretKey in second param
   TrackierSDK.initialize(trackierConfig);
   // sendAppTroveClickLog(sdkID, "home")

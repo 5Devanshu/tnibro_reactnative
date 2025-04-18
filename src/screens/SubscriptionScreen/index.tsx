@@ -311,7 +311,7 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = isShowBack => {
           const paymentObj = {
             amount: ispaymentOrderSuccess?.user_payment_details?.amount,
           };
-          // dispatch(PaymentVerify({ ...dataobj, ...paymentObj }));
+          dispatch(PaymentVerify({ ...dataobj, ...paymentObj }));
           sendTrackierEvent(trackierObj)
           AppEventsLogger.logEvent('thankyou_event_fb', {
             status: 'Success',

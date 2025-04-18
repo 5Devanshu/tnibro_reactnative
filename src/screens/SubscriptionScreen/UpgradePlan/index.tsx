@@ -29,6 +29,7 @@ import analytics from '@react-native-firebase/analytics';
 import { RAZORPAY_INFORMATION } from '../../../constants';
 import { AppEventsLogger } from 'react-native-fbsdk-next';
 import CustomToast, { toast } from '../../../utils/toast';
+import { getTrackierId, sendTrackierEvent } from '../../../Services/PushNotification/trackier';
 
 interface UpGradePlanScreenProps {
 }
@@ -54,6 +55,7 @@ const UpGradePlanScreen: FC<UpGradePlanScreenProps> = () => {
 
   const [upgradePlandata, setUpgradePlanData] = useState([]);
   const [selectItem, setSelectItem] = useState<ItemType | null>(null);
+  const [tr_id, set_tr_id] = useState<ItemType | string>(null);
   let razorpayKeyId = RAZORPAY_INFORMATION?.RAZORPAY_KEY_SECRET;
 
   const getProfileDetails = () => {
@@ -70,6 +72,15 @@ const UpGradePlanScreen: FC<UpGradePlanScreenProps> = () => {
       getProfileDetails();
     }
   }, [isFocused]);
+   useEffect(() => {
+      const fetchTrackierId = async () => {
+        const temp_tr_id = await getTrackierId();
+        if (temp_tr_id) {
+          set_tr_id(temp_tr_id.toLowerCase());
+        }
+      };
+      fetchTrackierId();
+    }, []);
   useEffect(() => {
     const getDATA = async () => {
       let userid = await AsyncStorage.getItem('userId');
@@ -150,7 +161,61 @@ const UpGradePlanScreen: FC<UpGradePlanScreenProps> = () => {
               topup_price: selectItem?.price,
               topup_plan_id: selectItem?.id,
             };
+            var sdkID = Platform.OS === 'android' ? 'b8a312aa-4077-4467-88ea-2577e540a6a6' : '62d4fa46-3be5-421d-b24a-0265c7f099ff'
+                      const trackierObj = {
+                        "app_token": sdkID,
+                        "tr_id": tr_id,
+                        "event_id": "Q4YsqBKnzZ",
+                        "ip": null,
+                        "customer_uid": userid,
+                        "customer_email": getProfileSuccess?.email,
+                        "customer_name": getProfileSuccess?.username,
+                        "customer_phone": getProfileSuccess?.phoneno,
+                        "revenue": istopup_payment_orderSuccess?.response?.amount / 100,
+                        "discount": null,
+                        "currency": 'INR',
+                        "event_value": null,
+                        "gaid": null,
+                        "gaid_md5": null,
+                        "gaid_sha1": null,
+                        "idfa": null,
+                        "imei1": null,
+                        "idfv": null,
+                        "amazon_fire_id": null,
+                        "imei2": null,
+                        "mac": null,
+                        "param1": null,
+                        "param2": null,
+                        "param3": null,
+                        "param4": null,
+                        "param6": null,
+                        "param5": null,
+                        "param7": null,
+                        "param8": null,
+                        "param9": null,
+                        "param10": null,
+                        "order_id": data?.razorpay_order_id,
+                        "c_code": null,
+                        "status": null,
+                        "oaid": "string",
+                        "oaid_md5": "string",
+                        "oaid_sha1": "string",
+                        "android_id": "string",
+                        "android_id_md5": "string",
+                        "android_id_sha1": "string",
+                        "idfa_md5": "string",
+                        "idfa_sha1": "string",
+                        "idfv_md5": "string",
+                        "idfv_sha1": "string",
+                        "imei1_md5": "string",
+                        "imei1_sha1": "string",
+                        "imei2_md5": "string",
+                        "imei2_sha1": "string",
+                        "mac_md5": "string",
+                        "mac_sha1": "string"
+                      }
             dispatch(topup_payment_verify({ ...dataobj, ...paymentObj }));
+            sendTrackierEvent(trackierObj)
             AppEventsLogger.logEvent('thankyou_event_fb', {
               status: 'Success',
               amount: paymentObj.amount,

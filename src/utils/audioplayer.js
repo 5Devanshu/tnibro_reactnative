@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef, useCallback } from "react";
 import { View, TouchableOpacity, Animated, ActivityIndicator, StyleSheet } from "react-native";
 import Icon from "react-native-vector-icons/Ionicons";
 import Sound from "react-native-sound";
+import { useFocusEffect } from "@react-navigation/native";
 
 const AudioPlayer = ({ audioUrl }) => {
   const [playing, setPlaying] = useState(false);
@@ -41,13 +42,29 @@ const AudioPlayer = ({ audioUrl }) => {
 
     return () => {
       if (progressInterval.current) clearInterval(progressInterval.current);
-      if (audio.isPlaying()) {
+      if (audio && audio.isPlaying()) {
         audio.stop(() => audio.release());
       } else {
         audio.release();
       }
     };
   }, [audioUrl]);
+
+  // 👇 Use focus effect to stop audio when screen is unfocused
+  useFocusEffect(
+    useCallback(() => {
+      return () => {
+        if (sound) {
+          sound.stop(() => sound.release());
+          setSound(null);
+          stopTrackingProgress();
+          setPlaying(false);
+          animateBorder(0);
+          setProgress(0);
+        }
+      };
+    }, [sound])
+  );
 
   const togglePlayPause = useCallback(() => {
     if (!sound) return;

@@ -19,6 +19,7 @@ const LocationBar = ({
   showDrawer = false,
   showAudio = false,
   showVideo = false,
+  audioUrl,
 }) => {
   const authenticationData = useSelector((state: any) => state.authentication);
 
@@ -55,19 +56,20 @@ const LocationBar = ({
 
         <Header />
 
-        <View style={styles.iconView}>
-          {showAudio && (
-            <View style={styles.audioWrapper}>
-              <AudioPlayer audioUrl="https://stock-help.s3.ap-south-1.amazonaws.com/screener-audio.mp3" />
-            </View>
-          )}
-          {showVideo && (
+        {showVideo && (
             <TouchableOpacity
               activeOpacity={1}
               onPress={() => navigation(ROUTE_NAME.VIDEO_PLAYER_SCREEN)}
               style={styles.videoWrapper}>
               <WatchNowAnimation />
             </TouchableOpacity>
+          )}
+
+        <View style={styles.iconView}>
+          {showAudio && (
+            <View style={styles.audioWrapper}> 
+              <AudioPlayer audioUrl={audioUrl} />
+            </View>
           )}
           <TouchableOpacity activeOpacity={1} onPress={onPressAlert} style={styles.alertButton}>
             <View style={styles.alertIconWrapper}>

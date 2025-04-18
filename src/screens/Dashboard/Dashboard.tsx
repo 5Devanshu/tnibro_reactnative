@@ -496,7 +496,7 @@ const Dashboard: React.FC<any> = (props: any) => {
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: '#FFF', marginTop: Platform.OS === 'android' ? scaleHeight(10) : 0, }} >
-      <LocationBar showBackIcon showAudio />
+      <LocationBar showBackIcon showAudio audioUrl={"https://stock-help.s3.ap-south-1.amazonaws.com/screenar++audio.mp3"} />
       <View style={{ backgroundColor: '#FFF', marginTop: 15, flex: 1 }}>
         <View
           style={{

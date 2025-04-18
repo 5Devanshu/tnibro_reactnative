@@ -33,6 +33,7 @@ import { Loader } from '../../../Components/Loader';
 import AntDesign from 'react-native-vector-icons/AntDesign'
 import analytics from '../../../Services/PushNotification/analytics';
 import { TrackierSDK, TrackierEvent } from 'react-native-trackier';
+import AudioPlayer from '../../../utils/audioplayer';
 
 
 
@@ -297,20 +298,6 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({ navigation }) => {
                 {item?.symbol?.length} Stocks
               </Text>
             </TouchableOpacity>
-            {/* <Popover
-              from={
-                <TouchableOpacity>
-                  <AntDesign
-                    name={'infocirlce'}
-                    size={15}
-                    color={'#000'}
-                  />
-                </TouchableOpacity>
-              }
-              popoverStyle={style.popUpStyle}>
-              <Text style={style.interText}>{'Add up to 200 stocks to your Watchlist'}</Text>
-            </Popover> */}
-
           </View>
           <TouchableOpacity style={style.arrowContainer}
             onPress={() =>
@@ -404,27 +391,33 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({ navigation }) => {
 
   const headerRight = () => {
     if (!watchlistData?.length) return null;
-  
+
     return (
-      <View style={styles.headerRight}>
-        <Text style={[styles.buttonText, { fontWeight: '700' }]}>
-          {`${watchlistData.length} / 100`}
-        </Text>
-        <Popover
-          from={
-            <TouchableOpacity>
-              <AntDesign
-                name="infocirlce"
-                size={15}
-                color="#000"
-              />
-            </TouchableOpacity>
-          }
-          popoverStyle={style.popUpStyle}
-        >
-          <Text style={style.interText}>{'Add up to 100 Watchlist'}</Text>
-        </Popover>
+      <View style={{ flexDirection: 'row', marginRight: 20, backgroundColor: '#FFF', borderRadius: 18, }}>
+        <View style={style.audioWrapper}>
+          <AudioPlayer audioUrl={"https://stock-help.s3.ap-south-1.amazonaws.com/wachlist+audio.mp3"} />
+        </View>
+        <View style={styles.headerRight}>
+          <Text style={[styles.buttonText, { fontWeight: '700',marginLeft:-7,marginTop:3 }]}>
+            {`${watchlistData.length} / 100`}
+          </Text>
+          <Popover
+            from={
+              <TouchableOpacity style={{marginTop:3}}>
+                <AntDesign
+                  name="infocirlce"
+                  size={15}
+                  color="#000"
+                />
+              </TouchableOpacity>
+            }
+            popoverStyle={style.popUpStyle}
+          >
+            <Text style={style.interText}>{'Add up to 100 Watchlist'}</Text>
+          </Popover>
+        </View>
       </View>
+
     );
   };
 
@@ -497,6 +490,11 @@ const style = StyleSheet.create({
     paddingVertical: 10,
     paddingHorizontal: 5,
   },
+  audioWrapper: {
+    borderRadius: 20,
+    backgroundColor: '#FFF',
+    marginRight: 5
+  },
   menuRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -511,9 +509,9 @@ const style = StyleSheet.create({
     color: '#000'
   },
   arrowContainer: {
-    height: 18,
-    width: 18,
-    borderRadius: 9,
+    height: 20,
+    width: 20,
+    borderRadius: 10,
     alignSelf: 'center',
     marginTop: 2.5,
     backgroundColor: '#228B22',
@@ -523,7 +521,7 @@ const style = StyleSheet.create({
     width: 18,
     borderRadius: 9,
     alignSelf: 'center',
-    marginTop: 2.5,
+    marginTop: 4,
     color: '#FFFFFF',
     marginLeft: 6,
   },

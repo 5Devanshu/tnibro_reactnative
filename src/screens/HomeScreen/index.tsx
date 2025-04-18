@@ -68,7 +68,7 @@ const HomeScreen: React.FC = () => {
   const [showVideomodal, setShowVideoModal] = React.useState(false);
   const [VideoLink, setVideoLink] = React.useState();
   const [bannerUrl, setBannerUrl] = useState(null);
-  const [topBannerUrl, setTopBannerUrl] = useState(null);
+  const [tableUrl, setTableUrl] = useState(null);
   const [userGuideModaVisible, setUserGuideModalVisible] = React.useState(false);
   const [tinymcePopUpdata, setTinymcePopUpData] = React.useState([]);
   const [isclick, setIsClick] = React.useState(true);
@@ -163,7 +163,7 @@ const HomeScreen: React.FC = () => {
       setBannerUrl(banner);
     }
     if (banner2) {
-      setTopBannerUrl(banner2);
+      setTableUrl(banner2);
     }
   }, [isAdvertisementBannerSuccess]);
 
@@ -299,11 +299,13 @@ const HomeScreen: React.FC = () => {
   return (
     <SafeAreaView style={{ backgroundColor: '#fff', flex: 1 }}>
       <View style={styles.Container}>
-        <LocationBar showDrawer showVideo />
+        <LocationBar showDrawer showVideo showAudio audioUrl={'https://stock-help.s3.ap-south-1.amazonaws.com/home-screen.mp3'} />
       </View>
       <View style={[styleBase.flex1]}>
         {isLoading && <Loader />}
         <ScrollView showsVerticalScrollIndicator={false}>
+          {/* {banner upload // home_advertisment} */}
+          {bannerUrl && <AdvertismentComponent bannerUrl={bannerUrl} />}
           {/* -------- Telegram---------- */}
           <TouchableOpacity style={{ marginHorizontal: 20, marginTop: 12 }} activeOpacity={0.9} onPress={() => Linking.openURL('https://t.me/+arTIQ2U2fOllODY1').catch(() => console.log("Cannot open Telegram"))} >
             <Image source={IMAGES.TelegramBanner} style={{
@@ -316,14 +318,12 @@ const HomeScreen: React.FC = () => {
           <CategoryList />
           {/* --------Carousel ------------- */}
           {bannerData?.[0] && <BannerCarousel height={170} carouselStyle={{ flex: 1, marginTop: scaleHeight(29) }} bannerData={bannerData} />}
-          {/* {banner upload // homescreen} */}
-          {topBannerUrl && <AdvertismentComponent bannerUrl={topBannerUrl} />}
+           {/* {banner upload // homescreen} */}
+           {tableUrl && <AdvertismentComponent bannerUrl={tableUrl} />}
           {/* No idea from where it is uploaded  */}
           {tinymcedata?.[0]?.symbol && (
             <TinymceDataComp text_content={tinymcedata && tinymcedata?.[0]?.symbol} />
           )}
-          {/* {banner upload // home_advertisment} */}
-          {bannerUrl && <AdvertismentComponent bannerUrl={bannerUrl} />}
           {!isPremiumUser && <AdsContainer />}
           {topTrending?.[0] && <TrendingStock topTrending={topTrending} />}
           {topGainers?.[0] && (

@@ -100,6 +100,12 @@ const SelectAlert = ({
           </View>
 
           {iseditAlertLiError && <Text style={styles.errormsg}>{iseditAlertLiError?.response}</Text>}
+          <View style={{
+            borderWidth: .8, marginTop: scaleHeight(10), padding: 5, borderRadius: 5, borderColor: '#FBB142',
+            backgroundColor: '#FFF7EB', marginBottom: -20,
+          }}>
+            <Text style={{ fontWeight: '700', fontSize: 11, color: '#323C47', textAlign: 'justify' }}>Disclaimer: <Text style={{ fontWeight: '400', fontSize: 11, color: '#323C47', }}>{`Signals may change throughout the day. Final signal (Red or Green) is confirmed only after the day's closing candle.There may be a delay in signals due to latency or delays in data transmission`}</Text></Text>
+          </View>
         </View>
       )}
     </Formik>
@@ -111,7 +117,7 @@ const EditAlertModal = ({ isVisible, onClose, alertId, alertPrice, defaultalertT
   const [selectedAlertType, setSelectedAlertType] = useState('');
   const totalalertData = useSelector(state => state.totalalert);
   const { iseditAlertLiSuccess } = totalalertData;
-  
+
   useEffect(() => {
     if (iseditAlertLiSuccess) {
       dispatch(getTotalAlert());
@@ -140,7 +146,7 @@ const EditAlertModal = ({ isVisible, onClose, alertId, alertPrice, defaultalertT
       <View style={{ flex: 1, justifyContent: 'center', backgroundColor: 'rgba(0, 0, 0, 0.5)' }}>
         <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
           <ScrollView keyboardShouldPersistTaps="handled">
-            <View style={{ alignItems: 'center', marginTop: 20 }}>
+            <View style={{ alignItems: 'center', marginTop: 20,marginHorizontal:15 }}>
               <View style={{ backgroundColor: 'white', borderRadius: 15, padding: 35 }}>
                 <TouchableOpacity onPress={handleClose} style={styles.closeContainer}>
                   <Image source={IMAGES.Rejected} style={styles.sortIcon} />
@@ -235,6 +241,7 @@ const styles = StyleSheet.create({
     color: '#fff',
   },
   formAction: {
+    marginTop:10,
     marginVertical: 24,
     marginBottom: 0
   },

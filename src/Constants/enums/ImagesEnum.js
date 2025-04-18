@@ -42,6 +42,7 @@ const IMAGES = {
   Add_icon: require('../../assets/images/add_icon.png'),
   Tick_icon: require('../../assets/images/tick_icon.png'),
   unsaveicon: require('../../assets/images/unsaveicon.png'),
+  searchnew:require('../../assets/images/searchnew.png'),
   /////// new design
   logo_splash: require('../../assets/images/acid/Group43.png'),
   splashBackground: require('../../assets/images/acid/splashBackground.jpg'),

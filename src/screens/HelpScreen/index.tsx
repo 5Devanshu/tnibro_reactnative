@@ -188,10 +188,9 @@ e. Note that deactivating your account will result in the loss of access to Stoc
             </Text>
           </TouchableOpacity>
           <Text style={styles.DisclaimerDes} allowFontScaling={false}>
-            The information provided by this Green signal and Red alert tool is for Research and
-            education only and does not constitute financial advice. The tool relies on historical
-            data, algorithms, and other relevant factors to generate Green signal and Red alert, but
-            it cannot predict future market movements with certainty.
+            {`* The information provided by this Green signal and Red alert tool is for Research and education only and does not constitute financial advice. The tool relies on historical data, algorithms, and other relevant factors to generate Green signal and Red alert, but it cannot predict future market movements with certainty.
+
+* There may be a delay in signals due to latency or delays in data transmission as market data received from third-party data provider. Users are advised to consider this potential delay and verify market conditions independently before making any decisions. Stockyaari is not liable for any losses arising due to delayed signals.`}
           </Text>
           <View style={styles.Termandcondition}>
             <TouchableOpacity

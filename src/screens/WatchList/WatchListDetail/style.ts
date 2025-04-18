@@ -5,10 +5,9 @@ import FONTS from '../../../Constants/enums/Fonts';
 
 const styles = StyleSheet.create({
   headerRight: {
-    width: 80,
+    width: 60,
     height: 36,
     borderRadius: 18,
-    marginRight: 25,
     backgroundColor: '#FFF',
     flexDirection: 'row',
     alignItems: 'center',
@@ -20,9 +19,7 @@ const styles = StyleSheet.create({
   },
   keyboardAvoidingView: {
     marginHorizontal: scaleWidth(20),
-    // marginTop: Platform.OS === 'ios' ? 0 : scaleHeight(10),
     flex: 1,
-    // backgroundColor: 'lightblue',
   },
   button: {
     backgroundColor: '#0079FE',
@@ -35,7 +32,7 @@ const styles = StyleSheet.create({
     fontSize: normalizeFont(12),
     fontWeight: '500',
     textAlign: 'center',
-    marginRight: 10,
+    marginRight: 5,
     color: '#000',
   },
   buttonText_2: {

@@ -18,7 +18,7 @@ const SearchHeader = () => {
   return (
     <TouchableOpacity activeOpacity={1} onPress={onPress} style={{flex: 1,height:30,marginTop:-10}}>
       <View style={styles.searchBar}>
-        <Image style={styles.imageStyle} source={IMAGES.BOTTOM_TAB_ICON.HomeSearch} />
+        <Image style={styles.imageStyle} source={IMAGES.searchnew} />
         <Text style={styles.searchText} allowFontScaling={false}>
           {CONSTANT_TEXT.SEARCH_ANY_STOCKS}
         </Text>
@@ -38,15 +38,15 @@ const styles = StyleSheet.create({
     height:40
   },
   imageStyle: {
-    height: scaleHeight(20),
-    width: scaleWidth(20),
+    height: scaleHeight(22),
+    width: scaleWidth(22),
     resizeMode:'contain'
   },
   searchText: {
     fontSize: normalizeFont(12),
     color: '#4A4A4A',
     fontWeight: '400',
-    left: scaleWidth(10),
+    left: scaleWidth(5),
   },
   inRow: {
     flexDirection: 'row',

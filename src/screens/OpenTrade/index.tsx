@@ -2,6 +2,8 @@ import React from 'react';
 import {StyleSheet, View} from 'react-native';
 import {useIsFocused} from '@react-navigation/native';
 import {useDispatch, useSelector} from 'react-redux';
+import { TrackierSDK, TrackierEvent } from 'react-native-trackier';
+
 import MainContainer from '../../Components/MainContainer';
 import {OpenTrade, OpenTradeRedAlert} from '../../apis/Onboarding/HomeScreenApi/HomeScreenSlice';
 import TitleWithBackBtnHeader from '../../Components/BackButton/TitleWithBackBtnHeader';
@@ -40,6 +42,8 @@ const OpenTradeScreen: React.FC = () => {
   }, [isFocused]);
   const getTinymceData = async () => {
     await analytics.logEvent('Trade_Performance_Screen')
+     var trackierEvent = new TrackierEvent("dPGM6bQchj");
+     TrackierSDK.trackEvent(trackierEvent);
     dispatch(getTinymce({screen_name: 'tradeperformancescreen'}));
   };
   React.useEffect(() => {

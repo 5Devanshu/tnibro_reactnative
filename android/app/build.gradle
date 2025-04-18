@@ -171,6 +171,7 @@ dependencies {
     // implementation 'com.facebook.android:facebook-marketing:[4,5)' 
     implementation 'com.google.android.gms:play-services-ads:22.6.0'
     implementation 'com.facebook.android:facebook-android-sdk:latest.release'
+    implementation 'com.google.android.gms:play-services-ads-identifier:18.0.1'
 
 
 

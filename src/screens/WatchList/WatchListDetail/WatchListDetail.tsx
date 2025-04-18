@@ -32,6 +32,7 @@ import { Menu, MenuOption, MenuOptions, MenuTrigger } from 'react-native-popup-m
 import { Loader } from '../../../Components/Loader';
 import AntDesign from 'react-native-vector-icons/AntDesign'
 import analytics from '../../../Services/PushNotification/analytics';
+import { TrackierSDK, TrackierEvent } from 'react-native-trackier';
 
 
 
@@ -126,6 +127,9 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({ navigation }) => {
     await analytics.logEvent('Watchlist_Screen')
     //use to show all the listing
     let userid = await AsyncStorage.getItem('userId');
+    var trackierEvent = new TrackierEvent("nvj7h4JaZQ");
+    TrackierSDK.setUserId(userid);
+    TrackierSDK.trackEvent(trackierEvent);
     if (userid) {
       dispatch(getWatchlist({ userid: userid }));
     }

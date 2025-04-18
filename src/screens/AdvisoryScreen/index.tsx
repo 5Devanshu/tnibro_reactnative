@@ -2,6 +2,8 @@ import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useIsFocused } from '@react-navigation/native';
 import { useDispatch, useSelector } from 'react-redux';
+import { TrackierSDK, TrackierEvent } from 'react-native-trackier';
+
 import MainContainer from '../../Components/MainContainer';
 import TitleWithBackBtnHeader from '../../Components/BackButton/TitleWithBackBtnHeader';
 import { goBack } from '../../Navigation/NavigationService';
@@ -45,6 +47,8 @@ const AdvisoryScreen: React.FC = () => {
 
   const getTinymceData = async () => {
     await analytics.logEvent('Trade_Advisory_Screen');
+    var trackierEvent = new TrackierEvent("fXfqsCNbP9");
+    TrackierSDK.trackEvent(trackierEvent);
     dispatch(getTinymce({ screen_name: 'tradeadvisory' }));
   };
   React.useEffect(() => {

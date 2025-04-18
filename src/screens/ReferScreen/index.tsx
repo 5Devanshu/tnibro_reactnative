@@ -9,6 +9,8 @@ import {
   TouchableOpacity,
   Linking,
 } from 'react-native';
+import { TrackierSDK, TrackierEvent } from 'react-native-trackier';
+
 import styles from './style';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import Share from 'react-native-share';
@@ -73,6 +75,8 @@ const ReferScreen: FC<ReferScreenProps> = ({navigation}) => {
   // Function to share the referral code and link
   const shareReferralCode = async () => {
     const referralCode = await generateReferralCode();
+    var trackierEvent = new TrackierEvent("7lnE3OclNT");
+    TrackierSDK.trackEvent(trackierEvent);
     try {
       const link = await generateLink();
       const message = `Download StockYaari app for maximum profits in trading. Use my referral code for free download ${referralCode}`;

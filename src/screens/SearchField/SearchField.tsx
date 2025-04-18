@@ -7,8 +7,9 @@ import {
   TouchableOpacity,
   FlatList,
   ActivityIndicator,
-  StatusBar,
 } from 'react-native';
+import { TrackierSDK, TrackierEvent } from 'react-native-trackier';
+
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import {normalizeFont} from '../../Constants/enums/Dimensions';
 import {CONSTANT_TEXT} from '../../Constants/enums/constantText';
@@ -17,7 +18,7 @@ import {setSearchText, getSearch} from '../../apis/Onboarding/SearchSlice';
 import moment from 'moment';
 import styles from './style';
 import StockSearchListTile from '../../Components/Tiles/StockSearchListTile';
-import {navigation, goBack} from '../../Navigation/NavigationService';
+import {navigation} from '../../Navigation/NavigationService';
 import MainContainer from '../../Components/MainContainer';
 import {COLORS} from '../../Constants/enums';
 import BackWithCenterIcons from '../../Components/BackButton/BackWithCenterIcons';
@@ -37,6 +38,8 @@ const SearchScreen: React.FC<SearchScreenProps> = () => {
 
   useEffect(() => {
     dispatch(getSearch(searchText));
+    var trackierEvent = new TrackierEvent("mH6sqU7t6u");
+    TrackierSDK.trackEvent(trackierEvent);
   }, [dispatch, searchText]);
 
   useEffect(() => {

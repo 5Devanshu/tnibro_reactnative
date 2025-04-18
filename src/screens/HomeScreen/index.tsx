@@ -40,6 +40,7 @@ import { uploadFcmToken } from '../../apis/Onboarding/authenticationSlice';
 import AdsContainer from './AdsContainer';
 import analytics from '../../Services/PushNotification/analytics';
 import IMAGES from '../../Constants/enums/ImagesEnum';
+import { TrackierSDK, TrackierEvent } from 'react-native-trackier';
 
 const HomeScreen: React.FC = () => {
   const dispatch = useDispatch();
@@ -90,6 +91,9 @@ const HomeScreen: React.FC = () => {
       dispatch(getHomeScreen({ userid }));
       dispatch(home_stock_screen({ userid }));
       dispatch(advertisement_Banner());
+      var trackierEvent = new TrackierEvent("9EG3qxlz9O");
+      TrackierSDK.setUserId(userid);
+      TrackierSDK.trackEvent(trackierEvent);
 
       if (oneSignal_userId) {
         dispatch(
@@ -197,6 +201,8 @@ const HomeScreen: React.FC = () => {
                 text: 'Update now',
                 style: 'default',
                 onPress: () => {
+                  var trackierEvent = new TrackierEvent("sEQWVHGThl");
+                  TrackierSDK.trackEvent(trackierEvent);
                   Linking.openURL(
                     Platform.OS === 'ios'
                       ? // ? VersionCheck.getAppStoreUrl({appID: '1664406057'})

@@ -11,6 +11,7 @@ import {
   Dimensions,
 } from 'react-native';
 import OTPInputView from '@twotalltotems/react-native-otp-input';
+import { TrackierSDK, TrackierEvent } from 'react-native-trackier';
 import {useDispatch, useSelector} from 'react-redux';
 import {
   ActivationVerify,
@@ -102,6 +103,8 @@ export default function Otp({navigation, route}) {
             device_id: deviceDetail.getUniqueId,
           }),
         );
+        var trackierEvent = new TrackierEvent("o91gt1Q0PK");
+        TrackierSDK.trackEvent(trackierEvent);
       }
     }
   };

@@ -25,6 +25,7 @@ import { CONSTANT_TEXT } from '../Constants/enums/constantText';
 import SocialMediaContainer from './SocialMediaContainer';
 import FONTS from '../Constants/enums/Fonts';
 import { apiEnviornment } from '../constants';
+import { TrackierSDK, TrackierEvent } from 'react-native-trackier';
 
 const CustomDrawerContent = ({ state, navigation }) => {
   const dispatch = useDispatch();
@@ -79,6 +80,8 @@ const CustomDrawerContent = ({ state, navigation }) => {
           text: 'Yes, Logout',
           onPress: async () => {
             await removeLocalStorage();
+            var trackierEvent = new TrackierEvent("pr1kg0PakC");
+            TrackierSDK.trackEvent(trackierEvent);
             dispatch(loginReset());
             setTimeout(() => {
               navigation.push('Splash');

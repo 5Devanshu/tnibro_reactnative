@@ -1,5 +1,7 @@
 import { useDispatch, useSelector } from 'react-redux';
 import { Alert, FlatList, Image, SafeAreaView, Text, TouchableOpacity, View } from 'react-native';
+import { TrackierSDK, TrackierEvent } from 'react-native-trackier';
+
 import { COLORS } from '../../Constants/enums/colorsEnum';
 import { normalizeFont, scaleHeight } from '../../Constants/enums/Dimensions';
 import IMAGES from '../../Constants/enums/ImagesEnum';
@@ -79,6 +81,8 @@ const AlertScreen: React.FC = () => {
 
   const getTinymceData = async () => {
     await analytics.logEvent('Alert_Screen')
+    var trackierEvent = new TrackierEvent("a9sWQZrNXR");
+    TrackierSDK.trackEvent(trackierEvent);
     dispatch(getTinymce({ screen_name: 'alert' }));
   };
   useEffect(() => {

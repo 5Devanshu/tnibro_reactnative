@@ -47,6 +47,7 @@ import HeaderBar from '../../Components/BackButton/HeaderBar';
 import { advertisement_Banner } from '../../apis/Onboarding/HomeScreenApi/HomeScreenSlice';
 import SwitchToggle from 'react-native-switch-toggle';
 import analytics from '../../Services/PushNotification/analytics';
+import { TrackierSDK, TrackierEvent } from 'react-native-trackier';
 
 interface SelectedDataProps {
   segment?: string;
@@ -194,6 +195,9 @@ const Dashboard: React.FC<any> = (props: any) => {
   useEffect(() => {
     const checkSubscriptionStatus = async () => {
       let userid = await AsyncStorage.getItem('userId');
+      var trackierEvent = new TrackierEvent("AlhvwPKkWN");
+      TrackierSDK.setUserId(userid);
+      TrackierSDK.trackEvent(trackierEvent);
       if (userid) {
         dispatch(getSubscriptionPlan({ userid: userid }));
       }

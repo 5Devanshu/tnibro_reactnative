@@ -1,28 +1,24 @@
-import React, { useState, useEffect } from 'react';
-import { View, Text, TouchableOpacity, Image, FlatList } from 'react-native';
+import React, { useEffect } from 'react';
+import { View, Text, TouchableOpacity, FlatList } from 'react-native';
+import { TrackierSDK, TrackierEvent } from 'react-native-trackier';
+
 import MainContainer from '../../../Components/MainContainer';
 import styles from './styles';
 import { useDispatch, useSelector } from 'react-redux';
 import { getIndicesTrade } from '../../../apis/Onboarding/TradeApi/TradeSlice';
 import { useIsFocused } from '@react-navigation/native';
 import { Loader } from '../../../Components/Loader';
-import { COLORS, ROUTE_NAME, scaleHeight } from '../../../Constants/enums';
+import { COLORS, ROUTE_NAME } from '../../../Constants/enums';
 import { goBack, navigation } from '../../../Navigation/NavigationService';
 import UserGuideModal from '../../../Components/Modal/UserGuideModal';
 import { getTinymce } from '../../../apis/Onboarding/TinymceApi/TinymceSlice';
 import TitleWithBackBtnHeader from '../../../Components/BackButton/TitleWithBackBtnHeader';
-import IMAGES from '../../../Constants/enums/ImagesEnum';
 import AdvertismentComponent from '../../../screens/HomeScreen/AdvertismentComponent';
 import analytics from '../../../Services/PushNotification/analytics';
 
-interface Trace {
-  id: number;
-  timestamp: string;
-}
 interface DataItem {
   symbol: string;
   CMP: number;
-  // Add more fields as needed
 }
 
 const NiftyBankniftyScreen: React.FC = () => {
@@ -30,7 +26,7 @@ const NiftyBankniftyScreen: React.FC = () => {
   const isFocused = useIsFocused();
 
   const TradeSliceData = useSelector((state: any) => state.TradeSlice);
-  const { isloading, isindicesTradeSuccess, isindicesTradeFail } = TradeSliceData;
+  const { isloading, isindicesTradeSuccess } = TradeSliceData;
 
   const TinymceData = useSelector((state: any) => state.TinymceSlice);
   const { isTinymceSuccess } = TinymceData;
@@ -62,7 +58,9 @@ const NiftyBankniftyScreen: React.FC = () => {
   }, [isindicesTradeSuccess]);
 
   const getTinymceData = async () => {
-       await analytics.logEvent('Niftyfifty_Screen')
+    await analytics.logEvent('Niftyfifty_Screen')
+    var trackierEvent = new TrackierEvent("388Dl6vUWa");
+    TrackierSDK.trackEvent(trackierEvent);
     dispatch(getTinymce({ screen_name: 'niftyfiftyscreen' }));
   };
 

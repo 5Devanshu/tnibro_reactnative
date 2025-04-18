@@ -27,6 +27,7 @@ import MainContainer from '../../Components/MainContainer';
 import TitleWithBackBtnHeader from '../../Components/BackButton/TitleWithBackBtnHeader';
 import {COLORS} from '../../Constants/enums';
 import CommonButton from '../../Components/Button/CommonButton';
+import { TrackierSDK, TrackierEvent } from 'react-native-trackier';
 
 const Profile: React.FC = (props: any) => {
   const {height} = Dimensions.get('window');
@@ -107,6 +108,9 @@ const Profile: React.FC = (props: any) => {
           request: values,
         }),
       );
+      var trackierEvent = new TrackierEvent("719qCHiv66");
+      TrackierSDK.setUserId(userId);
+      TrackierSDK.trackEvent(trackierEvent);
     });
   };
 

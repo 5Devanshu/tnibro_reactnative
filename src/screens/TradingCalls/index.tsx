@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
+import { TrackierSDK, TrackierEvent } from 'react-native-trackier';
 
 import MainContainer from '../../Components/MainContainer';
 import { COLORS, HEADER_TITLE } from '../../Constants/enums';
@@ -57,6 +58,8 @@ const TradingCallsScreen: React.FC = () => {
   }, []);
   const getTinymceData = async () => {
     await analytics.logEvent('Trade_Calls_Screen')
+    var trackierEvent = new TrackierEvent("ajP0w5HQUw");
+    TrackierSDK.trackEvent(trackierEvent);
     dispatch(getTinymce({ screen_name: 'tradecalls' }));
   };
   useEffect(() => {

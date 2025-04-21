@@ -30,7 +30,7 @@ export function getBaseUrl() {
       return 'https://api.tnibro.com';
 
     case API_ENV.DEV:
-      return 'http://192.168.2.123:8000';
+      return 'https://backend.tnibro.com';
 
     case API_ENV.PROD:
       return 'http://13.201.223.166:8000';

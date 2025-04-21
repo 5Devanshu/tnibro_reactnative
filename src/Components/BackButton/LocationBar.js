@@ -22,6 +22,8 @@ const LocationBar = ({
   audioUrl,
 }) => {
   const authenticationData = useSelector((state: any) => state.authentication);
+  const paymentData = useSelector((state: any) => state.CreateSubscSlice);
+  const { isPremiumUser } = paymentData;
 
   const onPressAlert = () => navigation(ROUTE_NAME.ALERT_SCREEN);
   const goBackAction = () => goBack();
@@ -66,7 +68,7 @@ const LocationBar = ({
           )}
 
         <View style={styles.iconView}>
-          {showAudio && (
+          {showAudio && isPremiumUser && (
             <View style={styles.audioWrapper}> 
               <AudioPlayer audioUrl={audioUrl} />
             </View>

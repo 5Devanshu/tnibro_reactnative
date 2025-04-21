@@ -91,10 +91,13 @@ function* PaymentOrderApi(action) {
 }
 function* PaymentVerifyApi(action) {
   try {
-    const response = yield call(() => postRequestAuth(`payment/payment_verify`, action.payload));
+    const response = yield call(() =>
+      postRequestAuth(`payment/payment_verify`, action.payload)
+    );
     yield put(PaymentVerifySuccess(response?.data));
   } catch (error) {
-    ToastHandler(false, error?.response?.data?.response ?? 'Payment Fail!');
+    console.error("❌ Payment Verify Error:", error?.response);
+    // ToastHandler(false, errorMsg);
     yield put(PaymentVerifyFailure(error?.response));
   }
 }

@@ -1,17 +1,16 @@
 import React, { FC, useEffect, useState } from 'react';
 import {
   View,
-  Text,
-  TouchableOpacity,
   ScrollView,
-  Image,
   LayoutAnimation,
   FlatList,
   SafeAreaView,
+  TouchableOpacity,
+  Image,
 } from 'react-native';
 import styles from './styles';
-import { CONSTANT_TEXT, ROUTE_NAME, styleBase } from '../../../Constants/enums';
-import { navigation, push } from '../../../Navigation/NavigationService';
+import { CONSTANT_TEXT, ROUTE_NAME } from '../../../Constants/enums';
+import { goBack, navigation, push } from '../../../Navigation/NavigationService';
 import { Loader } from '../../../Components/Loader';
 import {
   subscription_plan,
@@ -22,12 +21,13 @@ import {
 import { useDispatch, useSelector } from 'react-redux';
 import { useIsFocused } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import IMAGES from '../../../Constants/enums/ImagesEnum';
 import UpdateProfileModal from '../../../Components/Modal/UpdateProfileModal';
 import { getProfileData } from '../../../apis/Onboarding/authenticationSlice';
 import UserplanContainer from './UserplanContainer';
 import GradientButton from '../../../Components/Button/GradientButton';
 import SubscriptionAgreementText from '../../../Components/DisclamerContainer/PrivacyPolicy';
+import TitleWithBackBtnHeader from '../../../Components/BackButton/TitleWithBackBtnHeader';
+import IMAGES from '../../../Constants/enums/ImagesEnum';
 
 interface UserPlanDetailScreenProps {
   //   navigation: any;
@@ -102,23 +102,28 @@ const UserPlanDetailScreen: FC<UserPlanDetailScreenProps> = () => {
     setExpandedPlan(expandedPlan === index ? null : index);
   };
 
+  const headerRight = () => {
+    return (
+      <TouchableOpacity style={{ marginRight: 20 }}
+        onPress={() => {
+          navigation(ROUTE_NAME.SUBSCRIPTION_HISTORY);
+        }}>
+        <Image source={IMAGES.HISTORY_ICON} style={styles.historyicon} />
+      </TouchableOpacity>
+    )
+  };
+
   return (
-    <SafeAreaView style={{ flex: 1 }}>
+    <SafeAreaView style={{ flex: 1 ,backgroundColor:'#F4F5F7'}}>
       {isLoadingsubscription_plan ? (
         <Loader />
       ) : (
         <View style={{ flex: 1 }}>
-          <View style={styleBase.inrowspaceBetween}>
-            <Text allowFontScaling={false} style={styles.Header_Text}>
-              {CONSTANT_TEXT.YOUR_PLAN_DETAIL}
-            </Text>
-            <TouchableOpacity
-              onPress={() => {
-                navigation(ROUTE_NAME.SUBSCRIPTION_HISTORY);
-              }}>
-              <Image source={IMAGES.HISTORY_ICON} style={styles.historyicon} />
-            </TouchableOpacity>
-          </View>
+          <TitleWithBackBtnHeader
+            onPressBackArrow={goBack}
+            centerTitle={CONSTANT_TEXT.YOUR_PLAN_DETAIL}
+            headerRight={headerRight()}
+          />
           <ScrollView showsVerticalScrollIndicator={false} style={styles.scrollviewDe}>
             {!showUpdateModal() && (
               <UpdateProfileModal visible={modalVisible} onClose={handleCloseModal} />

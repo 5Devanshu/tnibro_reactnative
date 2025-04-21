@@ -1,15 +1,13 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
-import { View, TouchableOpacity, Animated, ActivityIndicator, StyleSheet } from "react-native";
-import Icon from "react-native-vector-icons/Ionicons";
+import { View, TouchableOpacity, Animated, ActivityIndicator, Image } from "react-native";
 import Sound from "react-native-sound";
-import { useFocusEffect } from "@react-navigation/native";
+import IMAGES from "../Constants/enums/ImagesEnum"; // Make sure the path is correct
 
 const AudioPlayer = ({ audioUrl }) => {
   const [playing, setPlaying] = useState(false);
   const [sound, setSound] = useState(null);
   const [progress, setProgress] = useState(0);
   const [loading, setLoading] = useState(true);
-
   const borderColor = useRef(new Animated.Value(0)).current;
   const progressInterval = useRef(null);
 
@@ -20,51 +18,19 @@ const AudioPlayer = ({ audioUrl }) => {
         setLoading(false);
         return;
       }
-
       setSound(audio);
       setLoading(false);
-
-      // Auto-play after load
-      audio.play((success) => {
-        setPlaying(false);
-        stopTrackingProgress();
-        animateBorder(0);
-        setProgress(0);
-
-        if (!success) {
-          console.warn("Playback failed due to audio decoding errors");
-        }
-      });
-
-      startTrackingProgress();
-      setPlaying(true);
     });
 
     return () => {
       if (progressInterval.current) clearInterval(progressInterval.current);
-      if (audio && audio.isPlaying()) {
+      if (audio.isPlaying()) {
         audio.stop(() => audio.release());
       } else {
         audio.release();
       }
     };
   }, [audioUrl]);
-
-  // 👇 Use focus effect to stop audio when screen is unfocused
-  useFocusEffect(
-    useCallback(() => {
-      return () => {
-        if (sound) {
-          sound.stop(() => sound.release());
-          setSound(null);
-          stopTrackingProgress();
-          setPlaying(false);
-          animateBorder(0);
-          setProgress(0);
-        }
-      };
-    }, [sound])
-  );
 
   const togglePlayPause = useCallback(() => {
     if (!sound) return;
@@ -134,21 +100,22 @@ const AudioPlayer = ({ audioUrl }) => {
   });
 
   return (
-    <View style={styles.container}>
+    <View>
       <Animated.View
-        style={[
-          styles.animatedBorder,
-          { borderColor: borderColorInterpolation },
-        ]}
+        style={{
+          padding: 7,
+          borderRadius: 50,
+          alignSelf: "flex-start",
+        }}
       >
         <TouchableOpacity onPress={togglePlayPause} disabled={loading}>
           {loading ? (
             <ActivityIndicator size="small" color="#000" />
           ) : (
-            <Icon
-              name={playing ? "pause-circle" : "play-circle"}
-              size={28}
-              color="black"
+            <Image
+              source={playing ? IMAGES.audioOFF : IMAGES.audioON}
+              style={{ width: 25, height: 25 ,resizeMode:'contain'}}
+              resizeMode="contain"
             />
           )}
         </TouchableOpacity>
@@ -158,14 +125,3 @@ const AudioPlayer = ({ audioUrl }) => {
 };
 
 export default AudioPlayer;
-
-const styles = StyleSheet.create({
-  container: {
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  animatedBorder: {
-    padding: 5,
-    alignSelf: "center",
-  },
-});

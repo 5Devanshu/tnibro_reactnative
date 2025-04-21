@@ -1,6 +1,6 @@
-import {Dimensions, Platform, StyleSheet} from 'react-native';
-import {normalizeFont, scaleHeight, scaleWidth} from '../../Constants/enums';
-import {COLORS} from '../../Constants/enums/colorsEnum';
+import { Dimensions, Platform, StyleSheet } from 'react-native';
+import { normalizeFont, scaleHeight, scaleWidth } from '../../Constants/enums';
+import { COLORS } from '../../Constants/enums/colorsEnum';
 import FONTS from '../../Constants/enums/Fonts';
 
 const styles = StyleSheet.create({
@@ -12,10 +12,12 @@ const styles = StyleSheet.create({
     paddingVertical: scaleHeight(20),
   },
   referalImage: {
-    height: scaleHeight(184.88),
+    marginTop: 40,
+    height: scaleHeight(184),
     width: scaleWidth(358),
     alignSelf: 'center',
-    marginTop: scaleHeight(10),
+    resizeMode: 'contain',
+    marginHorizontal: 20
   },
   copyIconstyle: {
     height: scaleHeight(20),
@@ -25,12 +27,13 @@ const styles = StyleSheet.create({
     color: COLORS.PrimaryBlack,
     fontSize: normalizeFont(23),
     fontFamily: FONTS.RobotoBold,
+    fontWeight: '700',
     alignSelf: 'center',
     marginTop: scaleHeight(30),
   },
   textdesc: {
     color: COLORS.BorderColor,
-    fontSize: normalizeFont(16),
+    fontSize: normalizeFont(14),
     fontFamily: FONTS.RobotoRegular,
     textAlign: 'center',
     marginTop: scaleHeight(12),
@@ -45,7 +48,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.PrimaryWhite,
     marginHorizontal: scaleWidth(20),
     borderRadius: 30,
-    paddingVertical: scaleHeight(15),
+    paddingVertical: scaleHeight(16),
     paddingHorizontal: scaleWidth(30),
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -60,7 +63,7 @@ const styles = StyleSheet.create({
     marginHorizontal: scaleWidth(26),
     justifyContent: 'center',
     alignItems: 'center',
-    marginTop: scaleHeight(20),
+    marginTop: scaleHeight(16),
     alignSelf: 'center',
   },
   referalCode: {
@@ -85,6 +88,7 @@ const styles = StyleSheet.create({
   socialmediaIcon: {
     height: scaleWidth(35),
     width: scaleWidth(35),
+    resizeMode: 'contain'
   },
   Countcontainer: {
     backgroundColor: COLORS.PrimaryWhite,
@@ -112,9 +116,28 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   referImage: {
-    height: scaleHeight(160),
+    height: scaleHeight(177),
     width: scaleWidth(230),
-    right: scaleWidth(50),
+    resizeMode:'contain',
+    position:'absolute',
+    right:2,
+  },
+  copyContainer: {
+    width: '100%', // Match parent
+    alignItems: 'center',
+  },
+  copyBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: '90%', // Or match codeContainer's width
+    paddingVertical: 10,
+  },
+  
+  copyText: {
+    color: '#01D4E8',
+    marginLeft: 8,
+    fontSize: 14,
   },
 });
 export default styles;

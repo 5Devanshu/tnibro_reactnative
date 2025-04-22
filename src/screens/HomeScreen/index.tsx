@@ -11,6 +11,7 @@ import {
   Image,
   TouchableOpacity,
 } from 'react-native';
+import Rate, { AndroidMarket } from 'react-native-rate'
 import LocationBar from '../../Components/BackButton/LocationBar';
 import { CONSTANT_TEXT, scaleHeight, styleBase, TAB_BAR_NAME } from '../../Constants/enums';
 import CategoryList from './Categories';
@@ -232,6 +233,29 @@ const HomeScreen: React.FC = () => {
     };
     checkAppVersion();
   }, []);
+  
+  const AppRating = () => {
+    const options = {
+      AppleAppID: "1664406057",
+      GooglePackageName: "com.tnibro",
+      preferredAndroidMarket: AndroidMarket.Google,
+      preferInApp: false,
+      openAppStoreIfInAppFails: true,
+      fallbackPlatformURL: "https://www.stockyaari.com",
+      AmazonPackageName: "com.tnibro",
+      OtherAndroidURL: "https://play.google.com/store/apps/details?id=com.tnibro",
+    }
+    Rate.rate(options, (success, errorMessage) => {
+      if (success) {
+        // this technically only tells us if the user successfully went to the Review Page. Whether they actually did anything, we do not know.
+        console.log("share success")
+      }
+      if (errorMessage) {
+        // errorMessage comes from the native code. Useful for debugging, but probably not for users to view
+        console.error(`Example page Rate.rate() error: ${errorMessage}`)
+      }
+    })
+  }
 
   useEffect(() => {
     const backAction = () => {
@@ -325,8 +349,8 @@ const HomeScreen: React.FC = () => {
           <CategoryList />
           {/* --------Carousel ------------- */}
           {bannerData?.[0] && <BannerCarousel height={170} carouselStyle={{ flex: 1, marginTop: scaleHeight(29) }} bannerData={bannerData} />}
-           {/* {banner upload // homescreen} */}
-           {tableUrl && <AdvertismentComponent bannerUrl={tableUrl} />}
+          {/* {banner upload // homescreen} */}
+          {tableUrl && <AdvertismentComponent bannerUrl={tableUrl} />}
           {/* No idea from where it is uploaded  */}
           {tinymcedata?.[0]?.symbol && (
             <TinymceDataComp text_content={tinymcedata && tinymcedata?.[0]?.symbol} />

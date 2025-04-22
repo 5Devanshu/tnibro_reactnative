@@ -14,19 +14,20 @@ import NoInternetModal from './src/Components/Modal/NoInternetModal';
 import OneSignalConfig from './src/Services/PushNotification';
 import IMAGES from './src/Constants/enums/ImagesEnum';
 import { store } from './src/store/store';
+import { apiEnviornment } from './src/constants';
+import { setUserPropertyWithTrackierId } from './src/Services/PushNotification/trackier';
 
 function App() {
-  // TrackierConfig.EnvironmentTesting
-  // TrackierConfig.EnvironmentDevelopment
-  // TrackierConfig.EnvironmentProduction
 
   var sdkID = Platform.OS === 'android' ? 'b8a312aa-4077-4467-88ea-2577e540a6a6' : '62d4fa46-3be5-421d-b24a-0265c7f099ff'
   var secretID = Platform.OS === 'android' ? '680229c730b74670acdff192' : '68022a37e406e7709b4fcd92'
   var secretKey = Platform.OS === 'android' ? 'aa9d8dd7-24a7-436d-8997-a561040ff8c6' : '8c891bc8-dd78-4f07-9703-f8cd06109683'
-  var trackierConfig = new TrackierConfig(sdkID, TrackierConfig.EnvironmentProduction);
+  var env = apiEnviornment === 'PRODUCTION' ? TrackierConfig.EnvironmentProduction : TrackierConfig.EnvironmentDevelopment
+  var trackierConfig = new TrackierConfig(sdkID, env);
   trackierConfig.setAppSecret(secretID, secretKey); //Pass secretId in first param and secretKey in second param
   TrackierSDK.initialize(trackierConfig);
-  // sendAppTroveClickLog(sdkID, "home")
+  setUserPropertyWithTrackierId()
+
   useEffect(() => {
     // Initialize Facebook SDK
     Settings.initializeSDK();

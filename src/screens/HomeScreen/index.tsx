@@ -49,7 +49,12 @@ const HomeScreen: React.FC = () => {
   const navigation = useNavigation();
   const HomeScreeneData = useSelector((state: any) => state.HomeScreenSlice);
   const paymentData = useSelector((state: any) => state.CreateSubscSlice);
-  const { isSubscribed, isPremiumUser } = paymentData;
+  const { isPremiumUser } = paymentData;
+  const authenticationData = useSelector((state: any) => state.authentication);
+  const response = authenticationData?.getProfileSuccess ?? {};
+  const username = response.username ?? '';
+  const email = response.email ?? '';
+  const phoneno = response.phoneno ?? '';
   const TinymceData = useSelector((state: any) => state.TinymceSlice);
   const { isTinymceSuccess } = TinymceData;
   const {
@@ -94,6 +99,9 @@ const HomeScreen: React.FC = () => {
       dispatch(advertisement_Banner());
       var trackierEvent = new TrackierEvent("9EG3qxlz9O");
       TrackierSDK.setUserId(userid);
+      TrackierSDK.setUserEmail(email);
+      TrackierSDK.setUserName(username);
+      TrackierSDK.setUserPhone(phoneno);
       TrackierSDK.trackEvent(trackierEvent);
 
       if (oneSignal_userId) {
@@ -206,8 +214,7 @@ const HomeScreen: React.FC = () => {
                   TrackierSDK.trackEvent(trackierEvent);
                   Linking.openURL(
                     Platform.OS === 'ios'
-                      ? // ? VersionCheck.getAppStoreUrl({appID: '1664406057'})
-                      'https://apps.apple.com/in/app/stockyaari/id1664406057'
+                      ? 'https://apps.apple.com/in/app/stockyaari/id1664406057'
                       : VersionCheck.getPlayStoreUrl({ packageName: 'com.tnibro' })['_j'],
                   );
                 },

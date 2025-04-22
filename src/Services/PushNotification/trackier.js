@@ -1,5 +1,6 @@
 import { Platform } from "react-native";
 import { TrackierSDK } from 'react-native-trackier';
+import analytics from '@react-native-firebase/analytics';
 
 export const getTrackierId = async (): Promise<string | null> => {
   try {
@@ -28,4 +29,14 @@ export async function sendTrackierEvent(eventData) {
     } catch (error) {
         throw error;
     }
+}
+
+export async function setUserPropertyWithTrackierId() {
+  try {
+    const trackierId = await getTrackierId();
+    await analytics().setUserProperty('ct_objectId', trackierId);
+    console.log('User property set: ct_objectId =', trackierId);
+  } catch (error) {
+    console.error('Error setting user property:', error);
+  }
 }

@@ -1,36 +1,41 @@
-import React, {useState} from 'react';
-import {Dimensions, StyleSheet, View, Image, TouchableOpacity} from 'react-native';
+import React, { useState, memo } from 'react';
+import { Dimensions, StyleSheet, View, Image, TouchableOpacity, Linking } from 'react-native';
 import Carousel from 'react-native-reanimated-carousel';
-import {COLORS, scaleHeight, scaleWidth} from '../../../Constants/enums';
+import { COLORS, scaleHeight, scaleWidth } from '../../../Constants/enums';
+
+interface BannerItem {
+  image: string;
+  redirect_url: string;
+}
 
 interface MyComponentProps {
-  bannerData: any;
+  bannerData: BannerItem[];
+  height: number;
+  carouselStyle?: object;
 }
+
 interface PaginationProps {
-  data: any[];
+  data: BannerItem[];
   currentIndex: number;
 }
-const BannerCarousel: React.FC<MyComponentProps> = props => {
-  const {bannerData ,height ,carouselStyle} = props;
-  const [pagingEnabled] = useState(true);
-  const width = Dimensions.get('window').width;
 
+const Pagination = memo(({ data, currentIndex }: PaginationProps) => (
+  <View style={styles.pagination}>
+    {data.map((_, index) => (
+      <View
+        key={index}
+        style={[styles.dot, index === currentIndex ? styles.activeDot : styles.inactiveDot]}
+      />
+    ))}
+  </View>
+));
+
+const BannerCarousel: React.FC<MyComponentProps> = ({ bannerData, height, carouselStyle }) => {
+  const width = Dimensions.get('window').width;
   const [currentIndex, setCurrentIndex] = useState(0);
 
-  const handlePress = (content: string) => {
-  };
-
-  const Pagination: React.FC<PaginationProps> = ({data, currentIndex}) => {
-    return (
-      <View style={styles.pagination}>
-        {data.map((_, index) => (
-          <View
-            key={index}
-            style={[styles.dot, index === currentIndex ? styles.activeDot : styles.inactiveDot]}
-          />
-        ))}
-      </View>
-    );
+  const handlePress = (url: string) => {
+     Linking.openURL(url)
   };
 
   return (
@@ -39,14 +44,14 @@ const BannerCarousel: React.FC<MyComponentProps> = props => {
         width={width}
         height={height}
         data={bannerData}
-        autoPlay={true}
-        pagingEnabled={pagingEnabled}
+        autoPlay
+        pagingEnabled
         scrollAnimationDuration={10000}
-        onSnapToItem={index => setCurrentIndex(index)}
-        renderItem={({item}) => (
-          <View style={styles.CarouselItem}>
-            <TouchableOpacity onPress={() => handlePress(item?.redirect_url)}>
-              <Image style={styles.img} source={{uri: item?.image}} resizeMode="cover" />
+        onSnapToItem={setCurrentIndex}
+        renderItem={({ item }) => (
+          <View style={styles.carouselItem}>
+            <TouchableOpacity onPress={() => handlePress(item.redirect_url)}>
+              <Image style={styles.img} source={{ uri: item.image }} />
             </TouchableOpacity>
           </View>
         )}
@@ -57,7 +62,7 @@ const BannerCarousel: React.FC<MyComponentProps> = props => {
 };
 
 const styles = StyleSheet.create({
-  CarouselItem: {
+  carouselItem: {
     flex: 1,
     justifyContent: 'center',
     overflow: 'hidden',
@@ -69,6 +74,7 @@ const styles = StyleSheet.create({
     width: '100%',
     height: '100%',
     backgroundColor: COLORS.gray,
+    resizeMode: 'cover',
   },
   pagination: {
     flexDirection: 'row',
@@ -93,4 +99,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default React.memo(BannerCarousel);
+export default memo(BannerCarousel);

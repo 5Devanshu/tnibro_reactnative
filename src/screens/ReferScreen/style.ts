@@ -22,6 +22,7 @@ const styles = StyleSheet.create({
   copyIconstyle: {
     height: scaleHeight(20),
     width: scaleWidth(20),
+    resizeMode:'contain'
   },
   textShare: {
     color: COLORS.PrimaryBlack,

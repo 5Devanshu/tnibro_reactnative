@@ -93,7 +93,7 @@ const ReferScreen: FC<ReferScreenProps> = () => {
     <SafeAreaView style={{ backgroundColor: '#F4F5F7' }}>
       <TitleWithBackBtnHeader onPressBackArrow={goBack} centerTitle="Refer & Earn" />
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 200 }}>
-        <Image source={IMAGES.ReferalImage} style={styles.referalImage} resizeMode="center" />
+        <Image source={IMAGES.ReferalImage} style={styles.referalImage}/>
         <Text style={styles.textShare}>Refer your friend</Text>
         <Text style={styles.textdesc}>
           Share this code with your friend and help them{'\n'}discover Stockyaari!
@@ -105,7 +105,7 @@ const ReferScreen: FC<ReferScreenProps> = () => {
           </Text>
           <View style={styles.borderline} />
           <TouchableOpacity onPress={copyToClipboard}>
-            <Image source={IMAGES.copyIcon} style={styles.copyIconstyle} resizeMode="center" />
+            <Image source={IMAGES.copyIcon} style={styles.copyIconstyle} />
           </TouchableOpacity>
           <Text style={{ color: '#01D4E8' }} onPress={copyToClipboard}>
             Copy Code

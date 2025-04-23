@@ -1,48 +1,35 @@
 import React, { useEffect, useState } from 'react';
-import {
-  View,
-  Text,
-  ScrollView,
-  BackHandler,
-  Alert,
-  Linking,
-  Platform,
-  SafeAreaView,
-  Image,
-  TouchableOpacity,
-} from 'react-native';
+import { View, Text, ScrollView, BackHandler, Alert, Linking, Platform, SafeAreaView, Image, TouchableOpacity } from 'react-native';
 import Rate, { AndroidMarket } from 'react-native-rate'
-import LocationBar from '../../Components/BackButton/LocationBar';
-import { CONSTANT_TEXT, scaleHeight, styleBase, TAB_BAR_NAME } from '../../Constants/enums';
-import CategoryList from './Categories';
-import BannerCarousel from './Banner';
-import GainerListCard from './GainerListCard';
-import NewsListCard from './NewsListCard';
-import TrendingStock from './TrendingStock';
-import VideoPlayerHomeCpmp from './VideoPlayerScreen/VideoPlayerHomeCpmp';
-import styles from './styles';
 import { useDispatch, useSelector } from 'react-redux';
 import { useIsFocused, useNavigation } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import {
-  advertisement_Banner,
-  getHomeScreen,
-  home_stock_screen,
-} from '../../apis/Onboarding/HomeScreenApi/HomeScreenSlice';
+import Clipboard from '@react-native-clipboard/clipboard';
+import DeviceInfo from 'react-native-device-info';
+import { TrackierSDK, TrackierEvent } from 'react-native-trackier';
+
+import LocationBar from '../../Components/BackButton/LocationBar';
+import VideoPlayerHomeCpmp from './VideoPlayerScreen/VideoPlayerHomeCpmp';
+import { CONSTANT_TEXT, styleBase, TAB_BAR_NAME } from '../../Constants/enums';
+import styles from './styles';
+import CategoryList from './Categories';
+import BannerCarousel from './Banner';
+import AdsContainer from './AdsContainer';
+import GainerListCard from './GainerListCard';
+import NewsListCard from './NewsListCard';
+import TrendingStock from './TrendingStock';
 import { Loader } from '../../Components/Loader';
 import TinymceDataComp from './TinymceDataComp';
 import VersionCheck from 'react-native-version-check';
 import VideoModal from '../../Components/VideoModal';
+import IMAGES from '../../Constants/enums/ImagesEnum';
 import AdvertismentComponent from './AdvertismentComponent/index';
 import UserGuideModal from '../../Components/Modal/UserGuideModal';
 import { getTinymce } from '../../apis/Onboarding/TinymceApi/TinymceSlice';
-import DeviceInfo from 'react-native-device-info';
 import { uploadFcmToken } from '../../apis/Onboarding/authenticationSlice';
-import AdsContainer from './AdsContainer';
 import analytics from '../../Services/PushNotification/analytics';
-import IMAGES from '../../Constants/enums/ImagesEnum';
-import { TrackierSDK, TrackierEvent } from 'react-native-trackier';
-import Clipboard from '@react-native-clipboard/clipboard';
+import { advertisement_Banner, getHomeScreen, home_stock_screen, } from '../../apis/Onboarding/HomeScreenApi/HomeScreenSlice';
+import UserRatingModal from './userRating';
 
 const HomeScreen: React.FC = () => {
   const dispatch = useDispatch();
@@ -76,6 +63,7 @@ const HomeScreen: React.FC = () => {
   const [bannerUrl, setBannerUrl] = useState(null);
   const [tableUrl, setTableUrl] = useState(null);
   const [userGuideModaVisible, setUserGuideModalVisible] = React.useState(false);
+  const [userRatingModal, setUserRatingModal] = React.useState(false);
   const [tinymcePopUpdata, setTinymcePopUpData] = React.useState([]);
   const [isclick, setIsClick] = React.useState(true);
   const currentScreen = 'home_advertisment';
@@ -233,7 +221,15 @@ const HomeScreen: React.FC = () => {
     };
     checkAppVersion();
   }, []);
-  
+  useEffect(() => {
+    if (isPremiumUser) {
+      const timer = setTimeout(() => {
+        setUserRatingModal(true);
+      }, 1000);
+      return () => clearTimeout(timer);
+    }
+  }, [isPremiumUser]);
+
   const AppRating = () => {
     const options = {
       AppleAppID: "1664406057",
@@ -303,7 +299,6 @@ const HomeScreen: React.FC = () => {
     setUserGuideModalVisible(false);
     setIsClick(false);
   };
-  ///|
 
   const onPressPayment = () => {
     setShowVideoModal(false);
@@ -315,7 +310,6 @@ const HomeScreen: React.FC = () => {
     const url = 'https://www.sebi.gov.in/sebiweb/other/OtherAction.do?doRecognisedFpi=yes&intmId=14';
 
     Clipboard.setString(regNumber); // copy to clipboard
-    // Optional: show an alert or toast
     Alert.alert(
       'Copied',
       `${regNumber} copied to clipboard`,
@@ -328,33 +322,33 @@ const HomeScreen: React.FC = () => {
   };
 
   return (
-    <SafeAreaView style={{ backgroundColor: '#fff', flex: 1 }}>
+    <SafeAreaView style={styleBase.mainview}>
       <View style={styles.Container}>
-        <LocationBar showDrawer showVideo showAudio audioUrl={'https://stock-help.s3.ap-south-1.amazonaws.com/home-screen.mp3'} />
+        <LocationBar showDrawer showVideo showAudio
+          audioUrl={'https://stock-help.s3.ap-south-1.amazonaws.com/home-screen.mp3'}
+        />
       </View>
-      <View style={[styleBase.flex1]}>
+      <View style={styleBase.flex1}>
         {isLoading && <Loader />}
         <ScrollView showsVerticalScrollIndicator={false}>
-          {/* {banner upload // home_advertisment} */}
-          {bannerUrl && <AdvertismentComponent bannerUrl={bannerUrl} />}
+          {/* ----------  banner upload // home_advertisment ------- */}
+          {bannerUrl && <AdvertismentComponent bannerUrl={bannerUrl} onPress={() => navigation.navigate('SubscriptionScreen')} />}
           {/* -------- Telegram---------- */}
-          <TouchableOpacity style={{ marginHorizontal: 20, marginTop: 12 }} activeOpacity={0.9} onPress={() => Linking.openURL('https://t.me/+arTIQ2U2fOllODY1').catch(() => console.log("Cannot open Telegram"))} >
-            <Image source={IMAGES.TelegramBanner} style={{
-              resizeMode: 'contain',
-              height: 82,
-              width: '100%',
-            }} />
+          <TouchableOpacity style={styleBase.telegram} activeOpacity={0.9} onPress={() => Linking.openURL('https://t.me/+arTIQ2U2fOllODY1').catch(() => console.log("Cannot open Telegram"))} >
+            <Image source={IMAGES.TelegramBanner}
+              style={styleBase.telegramImg} />
           </TouchableOpacity>
-          {/* ----------- Menu Icon -------------- */}
+          {/* ----------- Menu Icon ------ */}
           <CategoryList />
           {/* --------Carousel ------------- */}
-          {bannerData?.[0] && <BannerCarousel height={170} carouselStyle={{ flex: 1, marginTop: scaleHeight(29) }} bannerData={bannerData} />}
-          {/* {banner upload // homescreen} */}
+          {bannerData?.[0] && <BannerCarousel height={170}
+            carouselStyle={styleBase.bannerCarausel} bannerData={bannerData} />}
+          {/* -------- banner upload // homescreen ------------------ */}
           {tableUrl && <AdvertismentComponent bannerUrl={tableUrl} />}
           {/* No idea from where it is uploaded  */}
-          {tinymcedata?.[0]?.symbol && (
+          {/* {tinymcedata?.[0]?.symbol && (
             <TinymceDataComp text_content={tinymcedata && tinymcedata?.[0]?.symbol} />
-          )}
+          )} */}
           {!isPremiumUser && <AdsContainer />}
           {topTrending?.[0] && <TrendingStock topTrending={topTrending} />}
           {topGainers?.[0] && (
@@ -383,6 +377,11 @@ const HomeScreen: React.FC = () => {
         onClose={userGuidCloseModal}
         text_content={tinymcePopUpdata && tinymcePopUpdata[0]?.screen_content}
       />}
+        {/* {true &&
+        <UserRatingModal
+          visible={userRatingModal}
+          onClose={() => setUserRatingModal(false)} 
+          onSubmit={AppRating}/>} */}
     </SafeAreaView>
   );
 };

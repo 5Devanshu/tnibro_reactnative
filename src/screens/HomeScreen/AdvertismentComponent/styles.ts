@@ -1,12 +1,9 @@
-import {StyleSheet} from 'react-native';
-import {COLORS, scaleHeight, scaleWidth} from '../../../Constants/enums';
+import { StyleSheet } from 'react-native';
+import { scaleHeight } from '../../../Constants/enums';
 
 const styles = StyleSheet.create({
   container: {
-    // backgroundColor: COLORS.PrimaryWhite,
-    paddingHorizontal: scaleWidth(5),
-    paddingVertical: scaleHeight(5),
-    marginTop: scaleWidth(15),
+    marginTop: 10
   },
   imagestyle: {
     height: scaleHeight(223),

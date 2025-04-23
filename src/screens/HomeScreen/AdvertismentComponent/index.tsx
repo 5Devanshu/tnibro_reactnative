@@ -1,20 +1,30 @@
 import React from 'react';
-import { View, Image } from 'react-native';
+import { Image, TouchableOpacity } from 'react-native';
 import styles from './styles';
 
-interface MyComponentProps {
-  bannerUrl?: any;
+interface BannerUrlType {
+  screen_url?: string;
+  height?: number | string;
 }
-const AdvertismentComponent: React.FC<MyComponentProps> = props => {
-  const { bannerUrl } = props;
+
+interface MyComponentProps {
+  bannerUrl?: BannerUrlType;
+  onPress?: () => void;
+}
+
+const AdvertismentComponent: React.FC<MyComponentProps> = ({ bannerUrl, onPress = () => null }) => {
+  const imageHeight = bannerUrl?.height ? Number(bannerUrl.height) : 220;
+  const imageUri = bannerUrl?.screen_url;
+
   return (
-    <View style={styles.container}>
-      <Image
-        source={{ uri: bannerUrl?.screen_url }}
-        style={[styles.imagestyle, { height: Number(bannerUrl?.height) || 220 }]}
-        resizeMode="contain"
-      />
-    </View>
+    <TouchableOpacity onPress={onPress} activeOpacity={1} style={styles.container}>
+      {imageUri ? (
+        <Image
+          source={{ uri: imageUri }}
+          style={[styles.imagestyle, { height: imageHeight }]}
+        />
+      ) : null}
+    </TouchableOpacity>
   );
 };
 

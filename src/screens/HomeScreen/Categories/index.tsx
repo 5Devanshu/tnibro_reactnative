@@ -123,10 +123,7 @@ const Categories: React.FC = () => {
   //   }
   // };
   return (
-    <View style={[styles.container, { backgroundColor: '#F4F5F7', borderRadius: 10, paddingBottom: 10 }]}>
-      {/* <Text style={styles.headerText} allowFontScaling={false}>
-        Categories
-      </Text> */}
+    <View style={[styles.container, { backgroundColor: '#F4F5F7', borderRadius: 10, paddingBottom: 10 ,marginBottom:5 }]}>
       <View style={styles.rows}>
         <Category
           category={`Screener\n`}

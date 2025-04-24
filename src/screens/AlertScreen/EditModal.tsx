@@ -23,7 +23,7 @@ import { COLORS } from '../../Constants/enums';
 import { normalizeFont, scaleHeight, scaleWidth } from '../../Constants/enums/Dimensions';
 
 const AlertTypes = [
-  { index: '1', label: 'Green signal', value: 'Buy Alert' },
+  { index: '1', label: 'Green Signal', value: 'Buy Alert' },
   { index: '2', label: 'Red Alert', value: 'Sell Alert' },
   { index: '3', label: 'Price Alert', value: 'Price Alert' },
 ];

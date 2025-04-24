@@ -33,8 +33,8 @@ import {COLORS} from '../../Constants/enums/colorsEnum';
 import {scaleHeight, scaleWidth} from '../../Constants/enums';
 
 const alertTypes = [
-  {label: 'Green signal', value: '1', value2: 'Buy Alert'},
-  {label: 'Red alert', value: '2', value2: 'Sell Alert'},
+  {label: 'Green Signal', value: '1', value2: 'Buy Alert'},
+  {label: 'Red Alert', value: '2', value2: 'Sell Alert'},
   {label: 'Price Alert', value: '3', value2: 'Price Alert'},
 ];
 
@@ -227,7 +227,7 @@ const ValueAlert = (props: any) => {
               </TouchableOpacity>
             )}
             {isSetAlertError && (
-              <Text style={{color: COLORS.red, marginTop: 5}}>{isSetAlertError?.response}</Text>
+              <Text style={{color: COLORS.red, marginTop: 5}}>{isSetAlertError?.response?.replace("stock", "Index")}</Text>
             )}
               <View style={{
             borderWidth: .8, marginTop: scaleHeight(15), padding: 5, borderRadius: 5, borderColor: '#FBB142',

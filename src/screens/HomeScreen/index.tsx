@@ -87,6 +87,7 @@ const HomeScreen: React.FC = () => {
       dispatch(home_stock_screen({ userid }));
       dispatch(advertisement_Banner());
       var trackierEvent = new TrackierEvent("9EG3qxlz9O");
+      trackierEvent.param1 = isPremiumUser === true ? 'paid_user' : 'trial_user';
       TrackierSDK.setUserId(userid);
       TrackierSDK.setUserEmail(email);
       TrackierSDK.setUserName(username);
@@ -200,6 +201,7 @@ const HomeScreen: React.FC = () => {
                 style: 'default',
                 onPress: () => {
                   var trackierEvent = new TrackierEvent("sEQWVHGThl");
+                  trackierEvent.param1 = isPremiumUser === true ? 'paid_user' : 'trial_user';
                   TrackierSDK.trackEvent(trackierEvent);
                   Linking.openURL(
                     Platform.OS === 'ios'

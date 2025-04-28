@@ -34,6 +34,8 @@ const TradingCallsScreen: React.FC = () => {
   const [isclick, setIsClick] = React.useState(true);
   const HomeScreeneData = useSelector((state: any) => state.HomeScreenSlice);
   const { isAdvertisementBannerSuccess } = HomeScreeneData;
+  const paymentData = useSelector((state: any) => state.CreateSubscSlice);
+  const { isPremiumUser } = paymentData;
   const [topBannerUrl, setTopBannerUrl] = React.useState(null);
   const BannerScreenName = 'tradecalls';
   const toastRef = useRef<CustomToast | null>(null);
@@ -59,6 +61,7 @@ const TradingCallsScreen: React.FC = () => {
   const getTinymceData = async () => {
     await analytics.logEvent('Trade_Calls_Screen')
     var trackierEvent = new TrackierEvent("ajP0w5HQUw");
+    trackierEvent.param1 = isPremiumUser === true ? 'paid_user' : 'trial_user';
     TrackierSDK.trackEvent(trackierEvent);
     dispatch(getTinymce({ screen_name: 'tradecalls' }));
   };

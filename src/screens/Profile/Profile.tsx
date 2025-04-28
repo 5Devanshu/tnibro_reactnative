@@ -34,6 +34,8 @@ const Profile: React.FC = (props: any) => {
   const authenticationData = useSelector((state: any) => state.authentication);
   const {getProfileSuccess, profileLoader, editProfileLoader, editProfileSuccess} =
     authenticationData;
+  const paymentData = useSelector((state: any) => state.CreateSubscSlice);
+  const { isPremiumUser } = paymentData;
   const dispatch = useDispatch();
   const [editMode, setEditMode] = useState(false);
   const [formInitialValues, setFormInitialValues] = useState(null);
@@ -109,6 +111,7 @@ const Profile: React.FC = (props: any) => {
         }),
       );
       var trackierEvent = new TrackierEvent("719qCHiv66");
+      trackierEvent.param1 = isPremiumUser === true ? 'paid_user' : 'trial_user';
       TrackierSDK.setUserId(userId);
       TrackierSDK.trackEvent(trackierEvent);
     });

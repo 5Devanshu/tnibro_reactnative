@@ -80,6 +80,8 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({ navigation }) => {
 
   const HomeScreeneData = useSelector((state: any) => state.HomeScreenSlice);
   const { isAdvertisementBannerSuccess } = HomeScreeneData;
+  const paymentData = useSelector((state: any) => state.CreateSubscSlice);
+  const { isPremiumUser } = paymentData;
   const [topBannerUrl, setTopBannerUrl] = React.useState(null);
   const BannerScreenName = 'watchlistscreen';
 
@@ -129,6 +131,7 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({ navigation }) => {
     //use to show all the listing
     let userid = await AsyncStorage.getItem('userId');
     var trackierEvent = new TrackierEvent("nvj7h4JaZQ");
+    trackierEvent.param1 = isPremiumUser === true ? 'paid_user' : 'trial_user';
     TrackierSDK.setUserId(userid);
     TrackierSDK.trackEvent(trackierEvent);
     if (userid) {

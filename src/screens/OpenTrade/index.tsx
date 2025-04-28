@@ -27,6 +27,8 @@ const OpenTradeScreen: React.FC = () => {
   const [tinymcePopUpdata, setTinymcePopUpData] = React.useState([]);
   const [isclick, setIsClick] = React.useState(true);
   const HomeScreeneData = useSelector((state: any) => state.HomeScreenSlice);
+  const paymentData = useSelector((state: any) => state.CreateSubscSlice);
+  const { isPremiumUser } = paymentData;
   const {isAdvertisementBannerSuccess} = HomeScreeneData;
   const [topBannerUrl, setTopBannerUrl] = React.useState(null);
   const BannerScreenName = 'tradeperformancescreen';
@@ -43,6 +45,7 @@ const OpenTradeScreen: React.FC = () => {
   const getTinymceData = async () => {
     await analytics.logEvent('Trade_Performance_Screen')
      var trackierEvent = new TrackierEvent("dPGM6bQchj");
+     trackierEvent.param1 = isPremiumUser === true ? 'paid_user' : 'trial_user';
      TrackierSDK.trackEvent(trackierEvent);
     dispatch(getTinymce({screen_name: 'tradeperformancescreen'}));
   };

@@ -66,6 +66,8 @@ const AlertScreen: React.FC = () => {
   const totalalertData = useSelector((state: any) => state.totalalert);
   const { isTotalAlertSuccess, totalPages, isLoading } = totalalertData;
   const isStarStocksScreen = useSelector((state: any) => state.HomeScreenSlice?.isStarStocksScreen);
+    const paymentData = useSelector((state: any) => state.CreateSubscSlice);
+    const { isPremiumUser } = paymentData;
   const TinymceData = useSelector((state: any) => state.TinymceSlice);
   const { isTinymceSuccess } = TinymceData;
 
@@ -82,6 +84,7 @@ const AlertScreen: React.FC = () => {
   const getTinymceData = async () => {
     await analytics.logEvent('Alert_Screen')
     var trackierEvent = new TrackierEvent("a9sWQZrNXR");
+    trackierEvent.param1 = isPremiumUser === true ? 'paid_user' : 'trial_user';
     TrackierSDK.trackEvent(trackierEvent);
     dispatch(getTinymce({ screen_name: 'alert' }));
   };

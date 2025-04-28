@@ -26,6 +26,8 @@ const AdvisoryScreen: React.FC = () => {
   const [activeTab, setActiveTab] = React.useState('OPEN_TRADE');
   const TinymceData = useSelector((state: any) => state.TinymceSlice);
   const { isTinymceSuccess } = TinymceData;
+  const paymentData = useSelector((state: any) => state.CreateSubscSlice);
+    const { isPremiumUser } = paymentData;
   const [userGuideModaVisible, setUserGuideModalVisible] = React.useState(false);
   const [tinymcePopUpdata, setTinymcePopUpData] = React.useState([]);
   const [isclick, setIsClick] = React.useState(true);
@@ -48,6 +50,7 @@ const AdvisoryScreen: React.FC = () => {
   const getTinymceData = async () => {
     await analytics.logEvent('Trade_Advisory_Screen');
     var trackierEvent = new TrackierEvent("fXfqsCNbP9");
+    trackierEvent.param1 = isPremiumUser === true ? 'paid_user' : 'trial_user';
     TrackierSDK.trackEvent(trackierEvent);
     dispatch(getTinymce({ screen_name: 'tradeadvisory' }));
   };

@@ -27,6 +27,8 @@ const NiftyBankniftyScreen: React.FC = () => {
 
   const TradeSliceData = useSelector((state: any) => state.TradeSlice);
   const { isloading, isindicesTradeSuccess } = TradeSliceData;
+  const paymentData = useSelector((state: any) => state.CreateSubscSlice);
+  const { isPremiumUser } = paymentData;
 
   const TinymceData = useSelector((state: any) => state.TinymceSlice);
   const { isTinymceSuccess } = TinymceData;
@@ -60,6 +62,7 @@ const NiftyBankniftyScreen: React.FC = () => {
   const getTinymceData = async () => {
     await analytics.logEvent('Niftyfifty_Screen')
     var trackierEvent = new TrackierEvent("388Dl6vUWa");
+    trackierEvent.param1 = isPremiumUser === true ? 'paid_user' : 'trial_user';
     TrackierSDK.trackEvent(trackierEvent);
     dispatch(getTinymce({ screen_name: 'niftyfiftyscreen' }));
   };

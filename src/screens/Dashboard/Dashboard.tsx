@@ -177,6 +177,7 @@ const Dashboard: React.FC<any> = (props: any) => {
     const checkSubscriptionStatus = async () => {
       let userid = await AsyncStorage.getItem('userId');
       var trackierEvent = new TrackierEvent("AlhvwPKkWN");
+      trackierEvent.param1 = isPremiumUser === true ? 'paid_user' : 'trial_user';
       TrackierSDK.setUserId(userid);
       TrackierSDK.trackEvent(trackierEvent);
       if (userid) {

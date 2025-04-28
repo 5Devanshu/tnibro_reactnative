@@ -1,4 +1,4 @@
-import React, {useEffect, useState, useRef} from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import {
   View,
   Text,
@@ -11,16 +11,16 @@ import {
 import { TrackierSDK, TrackierEvent } from 'react-native-trackier';
 
 import IMAGES from '../../Constants/enums/ImagesEnum';
-import {normalizeFont} from '../../Constants/enums/Dimensions';
-import {CONSTANT_TEXT} from '../../Constants/enums/constantText';
-import {useDispatch, useSelector} from 'react-redux';
-import {setSearchText, getSearch} from '../../apis/Onboarding/SearchSlice';
+import { normalizeFont } from '../../Constants/enums/Dimensions';
+import { CONSTANT_TEXT } from '../../Constants/enums/constantText';
+import { useDispatch, useSelector } from 'react-redux';
+import { setSearchText, getSearch } from '../../apis/Onboarding/SearchSlice';
 import moment from 'moment';
 import styles from './style';
 import StockSearchListTile from '../../Components/Tiles/StockSearchListTile';
-import {navigation} from '../../Navigation/NavigationService';
+import { navigation } from '../../Navigation/NavigationService';
 import MainContainer from '../../Components/MainContainer';
-import {COLORS} from '../../Constants/enums';
+import { COLORS } from '../../Constants/enums';
 import BackWithCenterIcons from '../../Components/BackButton/BackWithCenterIcons';
 
 interface SearchScreenProps {
@@ -31,7 +31,9 @@ const SearchScreen: React.FC<SearchScreenProps> = () => {
   const textInputRef = useRef<TextInput | null>(null); // Specify the type of ref
   const dispatch = useDispatch();
   const searchResultsData = useSelector(state => state.searchfield);
-  const {searchText, searchResults, loader} = searchResultsData;
+  const { searchText, searchResults, loader } = searchResultsData;
+  const paymentData = useSelector((state: any) => state.CreateSubscSlice);
+  const { isPremiumUser } = paymentData;
   const searchDate = new Date();
   const formattedDate = moment(searchDate).format('YYYY-MM-DDTHH:mm:ss');
   const [searchQuery, setSearchQuery] = useState('');
@@ -39,6 +41,7 @@ const SearchScreen: React.FC<SearchScreenProps> = () => {
   useEffect(() => {
     dispatch(getSearch(searchText));
     var trackierEvent = new TrackierEvent("mH6sqU7t6u");
+    trackierEvent.param1 = isPremiumUser === true ? 'paid_user' : 'trial_user';
     TrackierSDK.trackEvent(trackierEvent);
   }, [dispatch, searchText]);
 
@@ -75,7 +78,7 @@ const SearchScreen: React.FC<SearchScreenProps> = () => {
           <TextInput
             ref={textInputRef}
             allowFontScaling={false}
-            style={[styles.input, {fontSize: searchText ? normalizeFont(16) : normalizeFont(12)}]}
+            style={[styles.input, { fontSize: searchText ? normalizeFont(16) : normalizeFont(12) }]}
             onChangeText={text => setSearchQuery(text)}
             value={searchText}
             placeholder={CONSTANT_TEXT.SEARCH_ANY_STOCKS}
@@ -103,7 +106,7 @@ const SearchScreen: React.FC<SearchScreenProps> = () => {
               showsVerticalScrollIndicator={false}
               data={searchResults?.response}
               keyExtractor={item => item?.id}
-              renderItem={({item}) => (
+              renderItem={({ item }) => (
                 <StockSearchListTile
                   item={item}
                   onSelectStock={handleOnPress}
@@ -113,7 +116,7 @@ const SearchScreen: React.FC<SearchScreenProps> = () => {
             />
           ) : (
             <View style={styles.noResultView}>
-              <Text allowFontScaling={false} style={{color: 'black'}}>
+              <Text allowFontScaling={false} style={{ color: 'black' }}>
                 No results found...
               </Text>
             </View>

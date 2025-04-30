@@ -47,7 +47,6 @@
            <category android:name="android.intent.category.BROWSABLE" />
             <data
                 android:host="stockyaari.u9ilnk.me"
-                android:pathPrefix="/d"
                 android:scheme="https" />
         </intent-filter>
          <intent-filter android:label="filter_react_native">

@@ -77,7 +77,6 @@ export const downloadFile = (fileUrl) => {
             console.log('File downloaded successfully:', res.path());
         })
         .catch((err) => {
-            console.warn('Download error:', err);
         });
 };
 

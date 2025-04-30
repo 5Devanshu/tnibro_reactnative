@@ -24,7 +24,6 @@ export async function sendTrackierEvent(eventData) {
         });
 
         const result = await response.json();
-        console.log("Trackier response:", result);
         return result;
     } catch (error) {
         throw error;
@@ -35,8 +34,6 @@ export async function setUserPropertyWithTrackierId() {
   try {
     const trackierId = await getTrackierId();
     await analytics().setUserProperty('ct_objectId', trackierId);
-    console.log('User property set: ct_objectId =', trackierId);
   } catch (error) {
-    console.error('Error setting user property:', error);
   }
 }

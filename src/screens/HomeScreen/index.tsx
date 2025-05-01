@@ -7,10 +7,11 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import Clipboard from '@react-native-clipboard/clipboard';
 import DeviceInfo from 'react-native-device-info';
 import { TrackierSDK, TrackierEvent } from 'react-native-trackier';
+import * as queryString from 'query-string';
 
 import LocationBar from '../../Components/BackButton/LocationBar';
 import VideoPlayerHomeCpmp from './VideoPlayerScreen/VideoPlayerHomeCpmp';
-import { CONSTANT_TEXT, styleBase, TAB_BAR_NAME } from '../../Constants/enums';
+import { CONSTANT_TEXT, ROUTE_NAME, styleBase, TAB_BAR_NAME } from '../../Constants/enums';
 import styles from './styles';
 import CategoryList from './Categories';
 import BannerCarousel from './Banner';
@@ -111,7 +112,7 @@ const HomeScreen: React.FC = () => {
   };
   ``
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (isFocused) {
       getHomeScreenData();
     }
@@ -149,6 +150,62 @@ const HomeScreen: React.FC = () => {
       setTopTrending(ishome_stockSuccess?.response?.[0]?.top_trending);
     }
   }, [ishome_stockSuccess?.response]);
+
+  useEffect(() => {
+    const handleUrl = (url) => {
+      if (url) {
+        const parsed = queryString.parseUrl(url);
+        const { screen_name, p1, stockname } = parsed.query;
+        console.log(screen_name, p1, stockname, "ddd", url)
+        const symbolDetails = getSymbolDetails(stockname);
+        // Navigate to detailStockPage if required
+        if (p1 === 'detailStockPage') {
+          navigation.navigate('SearchDetailScreen', {
+            symbol: stockname?.split("|")[1],
+            segment: 'cash',
+          })
+        } else if (p1 === 'nifty') {
+          navigation.navigate(ROUTE_NAME.RECENT_TRADE, {
+            symbol: symbolDetails,
+            trade_timeframe: 'swing',
+          })
+        } else if (p1 === 'SubscriptionScreen') {
+          navigation.navigate('SubscriptionScreen');
+        } else if (p1 === 'TopupPage') {
+          navigation.navigate(ROUTE_NAME.UPGRADE_PLAN_SCREEN);
+        }
+      }
+    };
+
+    // App opened via a deep link
+    Linking.getInitialURL().then((url) => {
+      handleUrl(url);
+    });
+
+    // App already running
+    const linkingListener = Linking.addEventListener('url', (event) => {
+      handleUrl(event.url);
+    });
+
+    return () => {
+      linkingListener.remove();
+    };
+  }, []);
+
+  const getSymbolDetails = (stockname) => {
+    const raw = stockname?.split('|')[1]; // Extract the part after 'value|'
+
+    switch (raw) {
+      case 'FINNIFTY':
+        return { CMP: "", symbol: "FINNIFTY", value: "FINNIFTY-I" };
+      case 'NIFTY':
+        return { CMP: "", symbol: "NIFTY 50", value: "NIFTY-I" };
+      case 'BANKNIFTY':
+        return { CMP: "", symbol: "NIFTY BANK", value: "BANKNIFTY-I" };
+      default:
+        return { CMP: "", symbol: raw, value: `${raw}-I` }; // Fallback
+    }
+  };
 
   useEffect(() => {
     const banner = isAdvertisementBannerSuccess?.response?.data.find(
@@ -288,6 +345,7 @@ const HomeScreen: React.FC = () => {
       setTinymcePopUpData(isTinymceSuccess?.response);
     }
   }, [isTinymceSuccess]);
+
   useEffect(() => {
     if (isTinymceSuccess && isclick) {
       const timer = setTimeout(() => {
@@ -379,7 +437,7 @@ const HomeScreen: React.FC = () => {
         onClose={userGuidCloseModal}
         text_content={tinymcePopUpdata && tinymcePopUpdata[0]?.screen_content}
       />}
-        {/* {true &&
+      {/* {true &&
         <UserRatingModal
           visible={userRatingModal}
           onClose={() => setUserRatingModal(false)} 

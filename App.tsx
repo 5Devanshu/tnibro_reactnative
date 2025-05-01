@@ -8,7 +8,6 @@ import { MenuProvider } from 'react-native-popup-menu';
 import { Settings } from 'react-native-fbsdk-next';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { TrackierConfig, TrackierSDK } from 'react-native-trackier';
-import * as queryString from 'query-string';
 
 import { COLORS, ROUTE_NAME, scaleWidth, styleBase } from './src/Constants/enums';
 import NoInternetModal from './src/Components/Modal/NoInternetModal';
@@ -36,61 +35,7 @@ function App() {
     setUserPropertyWithTrackierId()
     return () => {
     }
-  }, []);
-
-  useEffect(() => {
-    const handleUrl = (url) => {
-      if (url) {
-        const parsed = queryString.parseUrl(url);
-        const { screen_name, p1, stockname } = parsed.query;
-        console.log(screen_name, p1, stockname,"ddd",url)
-        const symbolDetails = getSymbolDetails(stockname);
-        // Navigate to detailStockPage if required
-        if (p1 === 'detailStockPage') {
-          navigation('SearchDetailScreen', {
-                symbol: stockname?.split("|")[1],
-                segment: 'cash',
-              });
-        } else if(p1 === 'nifty'){
-          navigation(ROUTE_NAME.RECENT_TRADE, {
-            symbol: symbolDetails,
-            trade_timeframe: 'swing',
-          });
-        } else if(p1 === 'SubscriptionScreen'){
-          navigation('SubscriptionScreen');
-        }
-      }
-    };
-
-    // App opened via a deep link
-    Linking.getInitialURL().then((url) => {
-      handleUrl(url);
-    });
-
-    // App already running
-    const linkingListener = Linking.addEventListener('url', (event) => {
-      handleUrl(event.url);
-    });
-
-    return () => {
-      linkingListener.remove();
-    };
-  }, []);
-
-  const getSymbolDetails = (stockname) => {
-    const raw = stockname?.split('|')[1]; // Extract the part after 'value|'
-    
-    switch (raw) {
-      case 'FINNIFTY':
-        return { CMP: "", symbol: "FINNIFTY", value: "FINNIFTY-I" };
-      case 'NIFTY':
-        return { CMP: "", symbol: "NIFTY 50", value: "NIFTY-I" };
-      case 'BANKNIFTY':
-        return { CMP: "", symbol: "NIFTY BANK", value: "BANKNIFTY-I" };
-      default:
-        return { CMP: "", symbol: raw, value: `${raw}-I` }; // Fallback
-    }
-  };
+  }, [])
 
   useEffect(() => {
     // Initialize Facebook SDK

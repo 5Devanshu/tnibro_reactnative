@@ -22,7 +22,6 @@ const AdsContainer: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     backgroundColor: COLORS.PrimaryWhite,
-    marginTop: 20,
     marginBottom: -15,
     paddingVertical: scaleHeight(10),
     paddingHorizontal: scaleWidth(5),

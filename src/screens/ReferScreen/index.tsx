@@ -76,6 +76,11 @@ const ReferScreen: FC<ReferScreenProps> = () => {
     Alert.alert('Copied to clipboard', referralCode);
   };
 
+  const copyToClipboardCode = () => {
+    Clipboard.setString(referralLink);
+    Alert.alert('Copied to clipboard', referralLink);
+  };
+
   const openReferralLink = () => {
     if (referralCode) {
       Linking.openURL(referralLink).catch(err =>
@@ -114,6 +119,20 @@ const ReferScreen: FC<ReferScreenProps> = () => {
             Copy Code
           </Text>
         </View>
+
+        {referralCode !== '' && (
+          <Text
+            style={{
+              marginTop: 10,
+              color: '#007AFF',
+              fontSize: 10,
+              textAlign: 'center',
+            }}
+            onPress={copyToClipboardCode}
+          >
+            {referralLink}
+          </Text>
+        )}
 
         <Text style={[styles.textdesc, { fontWeight: '700' }]}>
           Invite your friends to join and grow together.

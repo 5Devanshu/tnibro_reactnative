@@ -139,6 +139,7 @@ const TrendingStock: React.FC<MyComponentProps> = props => {
 
 const styles = StyleSheet.create({
   container: {
+    marginTop:-15
   },
   inrows: {
     flexDirection: 'row',

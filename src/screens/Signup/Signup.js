@@ -78,7 +78,7 @@ export default function Signup({ navigation, route }) {
       let requestBody = {
         phoneno: `${values.phoneno}`,
         country: callingCode,
-        // referred_by: referralCode
+        referred_by: referralCode
       };
       dispatch(signUp(requestBody));
     } else {

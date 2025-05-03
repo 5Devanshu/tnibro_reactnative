@@ -401,7 +401,7 @@ const HomeScreen: React.FC = () => {
           {/* ----------- Menu Icon ------ */}
           <CategoryList />
           {/* --------Carousel ------------- */}
-          {bannerData?.[0] && <BannerCarousel height={170} 
+          {bannerData?.[0] && <BannerCarousel height={180} 
             background_color={{backgroundColor: '#FFF'}}
             carouselStyle={styleBase.bannerCarausel} bannerData={bannerData} />}
           {/* -------- banner upload // homescreen ------------------ */}

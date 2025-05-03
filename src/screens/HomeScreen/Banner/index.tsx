@@ -84,13 +84,13 @@ const styles = StyleSheet.create({
     marginTop: scaleHeight(10),
   },
   dot: {
-    width: scaleWidth(8),
-    height: scaleWidth(8),
-    borderRadius: 4,
+    width: scaleWidth(7),
+    height: scaleWidth(7),
+    borderRadius: 3.5,
     marginHorizontal: scaleWidth(4),
   },
   activeDot: {
-    backgroundColor: COLORS.Black,
+    backgroundColor: '#228B22',
   },
   inactiveDot: {
     backgroundColor: '#c4c4c4',

@@ -1,8 +1,9 @@
 import React from 'react';
-import { View, StyleSheet, ScrollView } from 'react-native';
+import { View, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
 import { scaleHeight, scaleWidth } from '../../Constants/enums';
 import HTML from 'react-native-render-html';
 import Modal from 'react-native-modal';
+import { navigation } from '../../Navigation/NavigationService';
 
 interface UserGuideModalProps {
   visible: boolean;
@@ -30,6 +31,8 @@ const UserGuideModal: React.FC<UserGuideModalProps> = ({ visible, onClose, text_
         <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
           <HTML source={{ html: text_content }} />
         </ScrollView>
+        <TouchableOpacity activeOpacity={1} onPress={() => navigation('SubscriptionScreen')}
+          style={{ position: 'absolute', marginTop: 100, top: 50, width: '85%', height: 300,alignSelf:'center' }} />
       </View>
     </Modal>
   );
@@ -48,6 +51,7 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     maxHeight: scaleHeight(750),
     paddingTop: scaleHeight(10),
+    position: 'relative'
   },
   closeIndicator: {
     height: scaleHeight(5),
@@ -58,7 +62,7 @@ const styles = StyleSheet.create({
     marginBottom: scaleHeight(10),
   },
   scrollContent: {
-    paddingTop:0,
+    paddingTop: 0,
     paddingBottom: scaleHeight(20),
   },
 });

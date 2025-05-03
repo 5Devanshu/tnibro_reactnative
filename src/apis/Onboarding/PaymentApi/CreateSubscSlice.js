@@ -71,6 +71,8 @@ const initialState = {
   isMoneyFeedbackLoading: false,
   isMoneyFeedbackSuccess: '',
   isMoneyFeedbackFail: '',
+  // Plan Code based Feature enable / disable
+  active_PlanCode : ''
 };
 
 const CreateSubscSlice = createSlice({
@@ -106,6 +108,7 @@ const CreateSubscSlice = createSlice({
       state.isSubscPlanFail = '';
       state.isSubscribed = action?.payload?.response?.active || action?.payload?.response?.isTrial; // Set subscription status to false on failure
       state.isPremiumUser = action?.payload?.response?.active; // Set subscription status to false on failure
+      state.active_PlanCode = action?.payload?.response?.active_PlanCode
     },
     getSubscriptionPlanFailure(state, action) {
       state.isLoadingPlan = false;
@@ -113,6 +116,7 @@ const CreateSubscSlice = createSlice({
       state.isSubscPlanFail = action?.payload?.data;
       state.isSubscribed = false; // Set subscription status to false on failure
       state.isPremiumUser = false;
+      state.active_PlanCode = '';
     },
     resetSubscriptionStatus(state) {
       state.isSubscribed = false; // Add a way to reset the subscription status if needed

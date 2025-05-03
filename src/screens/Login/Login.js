@@ -13,14 +13,13 @@ import {
 import { Formik } from 'formik';
 import * as Yup from 'yup';
 import { useSelector, useDispatch } from 'react-redux';
-import { loginWithPhone, uploadFcmToken } from '../../apis/Onboarding/authenticationSlice';
+import { loginWithPhone } from '../../apis/Onboarding/authenticationSlice';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import FormInput from '../../Components/FormInput';
 import styles from './style';
 import { CONSTANT_TEXT } from '../../Constants/enums/constantText';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import DeviceInfo from 'react-native-device-info';
-import dynamicLinks from '@react-native-firebase/dynamic-links';
 import CountryPicker from 'react-native-country-picker-modal';
 import MainContainer from '../../Components/MainContainer';
 import TitleWithBackBtnHeader from '../../Components/BackButton/TitleWithBackBtnHeader';
@@ -28,42 +27,29 @@ import { COLORS } from '../../Constants/enums';
 import OneSignal from 'react-native-onesignal';
 import { apiEnviornment } from '../../constants';
 
-const abroadUser = {
-  email: '',
-  password: '', // no need
-};
-
 const indianUser = {
   phone: '',
 };
 
-let loginTimeout = null;
-
 export default function Login({ navigation, route }) {
   const { customData } = route.params;
-  const { width, height } = Dimensions.get('window');
+  const { height } = Dimensions.get('window');
   const [deviceDetail, setDeviceDetail] = useState({
     getUniqueId: '',
     getDeviceName: '',
     getDeviceType: '',
   });
-  // const [visibleModal, setVisibleModal] = useState(false);
-  const [referralCode, setReferralCode] = useState(null);
-  const [isPasswordHidden, setPasswordHidden] = useState(true);
-  const [isphoneno, setPhoneno] = useState('');
+  const [referralCode] = useState(customData ?? '');
 
   const [countryCode, setCountryCode] = useState('IN'); // Default country code
   const [callingCode, setCallingCode] = useState('91'); // Default calling code for India
 
   const authenticationData = useSelector(state => state.authentication);
   const {
-    countrySelected,
     isAccessToken,
     loader,
     isLoginError,
     isLoginWithPhoneSuccess,
-    isLoginWithEmail,
-    isSignupSuccess,
   } = authenticationData;
 
   const dispatch = useDispatch();
@@ -87,35 +73,6 @@ export default function Login({ navigation, route }) {
     }
   }, [isLoginWithPhoneSuccess]);
 
-  // useEffect(() => {
-  //   //User is deactivated
-  //   if (isLoginError === 'User is deactivated') {
-  //     setVisibleModal(true);
-  //   }
-  // }, [isLoginError]);
-
-  // const handleSession = async () => {
-  //   console.log('handleSession_FUNCTION');
-  //   try {
-  //     await AsyncStorage.setItem('accessToken', isAccessToken);
-  //     if (isLoginWithEmail?.response?.email_verified === true) {
-  //       console.log('handleSession_CONdition true');
-
-  //       clearTimeout(loginTimeout);
-  //       loginTimeout = setTimeout(() => {
-  //         navigation.push('DrawerNavigation');
-  //       }, 1000);
-  //     } else if (
-  //       isSignupSuccess?.response?.email_verified === false ||
-  //       isLoginWithEmail?.response?.email_verified === false
-  //     ) {
-  //       console.log('handleSession_CONdition else if');
-
-  //       navigation.navigate('VerificationScreen', {referred_by: customData || referralCode}); //send refered by
-  //     }
-  //     // }
-  //   } catch (error) {}
-  // };
   const getDeviceInfo = async () => {
     const UniqueId = await DeviceInfo.getUniqueId();
     const deviceName = await DeviceInfo.getDeviceName();
@@ -130,28 +87,6 @@ export default function Login({ navigation, route }) {
     getDeviceInfo();
   }, []);
 
-  // useEffect(() => {
-  //   if (isLoginWithEmail) {
-  //     if (isLoginWithEmail?.response?.email_verified === true) {
-  //       AsyncStorage.getItem('oneSignal_userId').then(oneSignal_userId => {
-  //         dispatch(
-  //           uploadFcmToken({
-  //             userid: isLoginWithEmail?.response?.id,
-  //             notify_token: oneSignal_userId,
-  //             device_name: deviceDetail.getDeviceName,
-  //             device_type: deviceDetail.getDeviceType,
-  //             device_id: deviceDetail.getUniqueId,
-  //           }),
-  //         );
-  //       });
-  //     }
-  //   }
-  // }, [isLoginWithEmail]);
-
-  // const handleOptionClick = () => {
-  //   setPasswordHidden(!isPasswordHidden);
-  // }; // no need
-
   const getInitialValuesSet = () => {
     // if (countrySelected === 'India') {
     return indianUser;
@@ -160,30 +95,19 @@ export default function Login({ navigation, route }) {
   };
 
   const handleLogin = values => {
-    setPhoneno(values.phone);
     let requestBody = {
       phoneno: `${values.phone}`,
       country: `${callingCode}`,
-      referred_by: customData || referralCode,
+      // referred_by: customData || referralCode,
     };
     dispatch(loginWithPhone(requestBody));
   };
 
   const getValidationSchema = () => {
-    // if (countrySelected !== 'India') {
-    //   return Yup.object().shape({
-    //     email: Yup.string().required('Email is Required'),
-    //     password: Yup.string().required('Password Required'), /// no need
-    //   });
-    // }
     return Yup.object().shape({
       phone: Yup.string().required('Phone number required').min(6, 'Phone number is not valid'),
     });
   };
-
-  // const onGoBack = () => {
-  //   navigation.goBack();
-  // };
 
   useEffect(() => {
     const appId = apiEnviornment === 'PRODUCTION'
@@ -216,36 +140,6 @@ export default function Login({ navigation, route }) {
     };
   }, []);
 
-  useEffect(() => {
-    dynamicLinks()
-      .getInitialLink()
-      .then(link => {
-        if (link.url) {
-          let URLId = link.url.split('jdF1?ref=').pop();
-          setReferralCode(URLId);
-        }
-      })
-      .catch(error => { });
-  }, []);
-  const HandleDeepLinking = () => {
-    const handleLink = async link => {
-      try {
-        if (link.url) {
-          let Id = link.url.split('jdF1?ref=').pop();
-          setReferralCode(Id);
-        }
-      } catch (error) { }
-    };
-
-    useEffect(() => {
-      const unsubscribe = dynamicLinks().onLink(handleLink);
-      return () => {
-        unsubscribe;
-      };
-    }, []);
-    return null;
-  };
-
   const onSelectCountry = country => {
     setCountryCode(country.cca2);
     setCallingCode(country.callingCode[0]);
@@ -263,9 +157,7 @@ export default function Login({ navigation, route }) {
         keyboardVerticalOffset={Platform.OS === 'ios' ? (height * 1) / 100 : 30}>
         <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
           <View style={styles.container}>
-            <HandleDeepLinking />
             <Image source={IMAGES.LOGIN_ICON.LogInLogo} style={styles.loginlogo} />
-
             <Formik
               initialValues={getInitialValuesSet()}
               onSubmit={handleLogin}

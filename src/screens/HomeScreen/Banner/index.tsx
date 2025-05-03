@@ -8,82 +8,80 @@ interface BannerItem {
   redirect_url: string;
 }
 
-interface MyComponentProps {
+interface BannerCarouselProps {
   bannerData: BannerItem[];
   height: number;
   carouselStyle?: object;
 }
 
 interface PaginationProps {
-  data: BannerItem[];
+  count: number;
   currentIndex: number;
 }
 
-const Pagination = memo(({ data, currentIndex }: PaginationProps) => (
+const Pagination = memo(({ count, currentIndex }: PaginationProps) => (
   <View style={styles.pagination}>
-    {data.map((_, index) => (
+    {Array.from({ length: count }).map((_, index) => (
       <View
         key={index}
-        style={[styles.dot, index === currentIndex ? styles.activeDot : styles.inactiveDot]}
+        style={[styles.dot, currentIndex === index ? styles.activeDot : styles.inactiveDot]}
       />
     ))}
   </View>
 ));
 
-const BannerCarousel: React.FC<MyComponentProps> = ({ bannerData, height, carouselStyle }) => {
+const BannerCarousel: React.FC<BannerCarouselProps> = ({ bannerData, height, carouselStyle ,background_color }) => {
   const width = Dimensions.get('window').width;
   const [currentIndex, setCurrentIndex] = useState(0);
 
-  const handlePress = (url: string) => {
-     Linking.openURL(url)
-  };
+  const handlePress = (url: string) => Linking.openURL(url);
 
   return (
     <View style={carouselStyle}>
-      <Carousel
-        width={width}
-        height={height}
-        data={bannerData}
-        autoPlay
-        pagingEnabled
-        scrollAnimationDuration={10000}
-        onSnapToItem={setCurrentIndex}
-        renderItem={({ item }) => (
-          <View style={styles.carouselItem}>
-            <TouchableOpacity onPress={() => handlePress(item.redirect_url)}>
+      <View style={[styles.carouselWrapper,background_color]}>
+        <Carousel
+          width={width}
+          height={height}
+          data={bannerData}
+          autoPlay
+          pagingEnabled
+          scrollAnimationDuration={10000}
+          onSnapToItem={setCurrentIndex}
+          renderItem={({ item }) => (
+            <TouchableOpacity style={styles.carouselItem} onPress={() => handlePress(item.redirect_url)}>
               <Image style={styles.img} source={{ uri: item.image }} />
             </TouchableOpacity>
-          </View>
-        )}
-      />
-      <Pagination data={bannerData} currentIndex={currentIndex} />
+          )}
+        />
+      </View>
+      <Pagination count={bannerData.length} currentIndex={currentIndex} />
     </View>
   );
 };
 
 const styles = StyleSheet.create({
-  carouselItem: {
-    flex: 1,
-    justifyContent: 'center',
-    overflow: 'hidden',
+  carouselWrapper: {
     marginHorizontal: scaleWidth(20),
-    backgroundColor: COLORS.gray,
     borderRadius: 12,
+    overflow: 'hidden',
   },
-  img: {
+  carouselItem: {
     width: '100%',
     height: '100%',
-    backgroundColor: COLORS.gray,
+    borderRadius:12,
+  },
+  img: {
+    width: '90%',
+    height: '100%',
     resizeMode: 'cover',
+    borderRadius:12,
+    backgroundColor: COLORS.gray,
   },
   pagination: {
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    marginVertical: scaleHeight(10),
-    position: 'absolute',
-    bottom: 0,
-    alignSelf: 'center',
+    marginTop: scaleHeight(10),
   },
   dot: {
     width: scaleWidth(8),

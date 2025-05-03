@@ -1,8 +1,7 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { NavigationContainer, DefaultTheme } from '@react-navigation/native';
 import { navigationRef } from './NavigationService';
 import Routes from '../../AppRoutes';
-// import SplashScreen from 'react-native-splash-screen';
 
 const MyTheme = {
   ...DefaultTheme,
@@ -15,9 +14,6 @@ const MyTheme = {
 type IMainNavigation = {};
 
 const AppNavigator: React.FC<IMainNavigation> = (props: IMainNavigation) => {
-  // useEffect(() => {
-  //   SplashScreen.hide();
-  // }, []);
 
   return (
     <NavigationContainer ref={navigationRef} theme={MyTheme}>

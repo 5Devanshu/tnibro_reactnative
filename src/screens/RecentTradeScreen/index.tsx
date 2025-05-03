@@ -49,10 +49,12 @@ const RecentTradeScreen: React.FC = ({ route }) => {
   const authenticationData = useSelector((state: any) => state.authentication);
   const { isGetAlertSuccess } = authenticationData;
 
-  const isSubscribed = useSelector(state => state.CreateSubscSlice.isSubscribed);
+  const paymentData = useSelector((state: any) => state.CreateSubscSlice);
+  const { active_PlanCode } = paymentData;
+  const isEligiblePlan = ["NEWYEAR349", "GOLD849", "ANNUAL_UPGRADE"].includes(active_PlanCode);
+  
   const [tradeData, setTradeData] = useState([]);
   const slicedTradeData = tradeData && tradeData.slice(1);
-
   const [showPriceDialog, setShowPriceDialog] = useState<boolean>(false);
   const [defaultData, setDefaultData] = useState<any>(null);
   const [activeSymbol, setActiveSymbol] = useState<string>('');
@@ -140,7 +142,7 @@ const RecentTradeScreen: React.FC = ({ route }) => {
                   Date
                 </Text>
               </View>
-              {!isTradeDataSuccess?.is_trade_visible ? ( // isTradeDataSuccess?.is_trade_visible
+              {!isEligiblePlan ? (
                 <Image
                   alt=""
                   style={{
@@ -167,7 +169,7 @@ const RecentTradeScreen: React.FC = ({ route }) => {
                     Time
                   </Text>
                 </View>
-                {!isTradeDataSuccess?.is_trade_visible ? (
+                {!isEligiblePlan ? (
                   <Image
                     alt=""
                     style={{ height: scaleHeight(20), width: scaleWidth(100) }}
@@ -182,7 +184,7 @@ const RecentTradeScreen: React.FC = ({ route }) => {
             )}
             {/* Signal Green / Red Alert */}
             <View>
-              {!isTradeDataSuccess?.is_trade_visible ? (
+              {!isEligiblePlan ? (
                 <Image
                   alt=""
                   style={{ height: scaleHeight(20), width: '100%', resizeMode: 'contain' }}
@@ -390,7 +392,7 @@ const RecentTradeScreen: React.FC = ({ route }) => {
             flexDirection: 'row',
             justifyContent: 'space-between',
           }}>
-          {!isTradeDataSuccess?.is_trade_visible ? <View style={{
+          {!isEligiblePlan ? <View style={{
             width: '60%',
           }}>
             <TouchableOpacity
@@ -450,7 +452,7 @@ const RecentTradeScreen: React.FC = ({ route }) => {
               {' '}
             </Text>
           </View>
-          {item.index === 0 && !isTradeDataSuccess?.is_trade_visible && (
+          {item.index === 0 && !isEligiblePlan && (
             <View
               style={{
                 position: 'absolute',

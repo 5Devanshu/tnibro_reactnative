@@ -403,7 +403,8 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = isShowBack => {
               </View>
             </View>
             <ScrollView showsVerticalScrollIndicator={false}>
-              {false && <BannerCarousel height={120} carouselStyle={{ flex: 1, marginBottom: 10, marginTop: 10 }} bannerData={[{ "image": "https://stockyaaristaging.s3.ap-south-1.amazonaws.com/Banners/WAHMHlpd_6c6bf223-fdc7-4391-b260-8bfae779225f.jpg", "modified_at": "2025-02-21T12:03:24.623522Z", "redirect_url": "" }]} />}
+              {<BannerCarousel height={180} carouselStyle={{ flex: 1, marginBottom: 10, marginTop: 10 }} background_color={{backgroundColor:'#F4F5F7'}}
+               bannerData={[{ "image": "https://stock-help.s3.ap-south-1.amazonaws.com/Frame-1984077937.jpg","redirect_url": "https://stockyaari.com" }]} />}
               <View style={styles.scrollviewDe}>
                 <FlatList
                   data={planDetail}

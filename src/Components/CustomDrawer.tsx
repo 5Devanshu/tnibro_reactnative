@@ -26,6 +26,7 @@ import SocialMediaContainer from './SocialMediaContainer';
 import FONTS from '../Constants/enums/Fonts';
 import { apiEnviornment } from '../constants';
 import { TrackierSDK, TrackierEvent } from 'react-native-trackier';
+import FontAwesome from 'react-native-vector-icons/FontAwesome'
 
 const CustomDrawerContent = ({ state, navigation }) => {
   const dispatch = useDispatch();
@@ -121,7 +122,7 @@ const CustomDrawerContent = ({ state, navigation }) => {
   };
 
   const Footer = ({ isPremiumUser, bannerUrl }) => {
-    const WHATSAPP_URL = "whatsapp://send?phone=9355789123";
+    const WHATSAPP_URL = "whatsapp://send?phone=9355123233";
 
     const handleSupportEmail = () => {
       Alert.alert(
@@ -153,14 +154,6 @@ const CustomDrawerContent = ({ state, navigation }) => {
 
     return (
       <View style={styles.footerContainer}>
-        {/* Banner Section */}
-        {/* {!isPremiumUser && bannerUrl && (<View style={{ height: 86, margin: 20, borderRadius: 10, backgroundColor: '#f4f5f7' }}>
-          <Image
-            source={{ uri: bannerUrl }}
-            style={styles.bannerImage}
-            resizeMode="cover"
-          />
-        </View>)} */}
         {/* Social Media */}
         <SocialMediaContainer />
 
@@ -186,6 +179,12 @@ const CustomDrawerContent = ({ state, navigation }) => {
                   resizeMode:'contain'
                 }}
               />
+            </TouchableOpacity>
+             {/* Phone */}
+             <TouchableOpacity onPress={()=>Linking.openURL('tel:' + '08035714673')} style={{ marginLeft: scaleWidth(15) }}>
+                <FontAwesome name={'phone-square'}
+                                size={24}
+                                color={'#228B22'} />
             </TouchableOpacity>
           </View>
         </View>

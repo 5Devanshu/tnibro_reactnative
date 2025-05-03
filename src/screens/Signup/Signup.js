@@ -2,9 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { signUp, loginReset } from '../../apis/Onboarding/authenticationSlice';
 import { Formik } from 'formik';
 import * as Yup from 'yup';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
-  StyleSheet,
   View,
   Image,
   Text,
@@ -12,14 +10,12 @@ import {
   TouchableOpacity,
   ActivityIndicator,
   ScrollView,
-  ImageBackground,
   KeyboardAvoidingView,
   TextInput,
 } from 'react-native';
 import BouncyCheckbox from 'react-native-bouncy-checkbox';
 import { useSelector, useDispatch } from 'react-redux';
 import FormInput from '../../Components/FormInput';
-import { PASSWORD_REGEX } from '../../constants';
 import styles from './style';
 import { CONSTANT_TEXT } from '../../Constants/enums/constantText';
 import IMAGES from '../../Constants/enums/ImagesEnum';
@@ -27,108 +23,51 @@ import { normalizeFont, scaleHeight, scaleWidth } from '../../Constants/enums/Di
 import CountryPicker from 'react-native-country-picker-modal';
 import MainContainer from '../../Components/MainContainer';
 import TitleWithBackBtnHeader from '../../Components/BackButton/TitleWithBackBtnHeader';
-import { COLORS, ROUTE_NAME, styleBase } from '../../Constants/enums';
+import { COLORS, ROUTE_NAME } from '../../Constants/enums';
 import FONTS from '../../Constants/enums/Fonts';
 import { goBack } from '../../Navigation/NavigationService';
 import { WebPagesUrl } from '../../Constants/WebPageUrl';
 
-const abroadUser = {
-  email: '',
-  password: '',
-};
-
 const indianUser = {
   phoneno: '',
 };
-
-let signupTimeout = null;
 
 export default function Signup({ navigation, route }) {
   const { height } = Dimensions.get('window');
   const { referred_by } = route?.params;
 
   const authenticationData = useSelector(state => state.authentication);
-  const { countrySelected, isSignupSuccess, signuploader, isSignupError, isAccessToken } =
+  const { isSignupSuccess, signuploader, isSignupError } =
     authenticationData;
   const dispatch = useDispatch();
-  const [isPasswordHidden, setPasswordHidden] = useState(true);
   const [errorMessage, setErrorMessage] = useState('');
   const [isTncChecked, setIsTncChecked] = useState(false);
-  const [isSendMsg, setIsSendMsg] = useState(false);
   const [countryCode, setCountryCode] = useState('IN'); // Default country code
   const [callingCode, setCallingCode] = useState('91'); // Default calling code for India
   const [showInput, setShowInput] = useState(false);
-  const [referralCode, setReferralCode] = useState('');
+  const [referralCode, setReferralCode] = useState(referred_by ?? '');
 
   useEffect(() => {
     setCountryCode('IN');
   }, []);
-  const handleOptionClick = () => {
-    setPasswordHidden(!isPasswordHidden);
-  };
 
   const getInitialValuesSet = () => {
-    // if (countrySelected === 'India') {
     return indianUser;
-    // }
-    // return abroadUser;
   };
 
   const getValidationSchema = () => {
-    // if (countrySelected === 'India') {
     return Yup.object().shape({
       phoneno: Yup.string().required('Phone number is required'),
     });
-    // } else {
-    //   return Yup.object().shape({
-    //     email: Yup.string().email('Invalid email').required('Email is required'),
-    //     password: Yup.string()
-    //       .required('Password Required')
-    //       .min(8, 'Password is too short - should be 8 chars minimum')
-    //       .matches(
-    //         PASSWORD_REGEX,
-    //         'must Contain 8 Characters, One Uppercase, One Lowercase, One Number and one special case Character',
-    //       ),
-    //   });
-    // }
   };
-
-  // const handleSession = async () => {
-  //   try {
-  //     await AsyncStorage.setItem('accessToken', isAccessToken);
-  //     if (countrySelected !== 'India' && isSignupSuccess?.response?.email_verified=== false) {
-  //       clearTimeout(signupTimeout)
-  //       signupTimeout = setTimeout(() => {
-  //         navigation.navigate('VerificationScreen');
-  //       }, 1000)
-  //     }
-  //   } catch (error) {
-  //   }
-  // };
 
   useEffect(() => {
     if (isSignupSuccess) {
-      // if (countrySelected === 'India') {
       navigation.navigate('OtpVerify', { referred_by: referred_by });
-      //   } else if (countrySelected !== 'India') {
-      //     if (isSignupSuccess?.response?.email_verified === true) {
-      //       // navigation.navigate('Home');
-      //       navigation.navigate('DrawerNavigation');
-      //     } else if (isSignupSuccess?.response?.email_verified === false) {
-      //       navigation.navigate('VerificationScreen', {referred_by: referred_by});
-      //     }
-      //   }
     }
   }, [isSignupSuccess]);
 
-  // useEffect(() => {
-  //   if (isAccessToken) {
-  //     handleSession();
-  //   }
-  // }, [isAccessToken])
-
   const goToTerms = () => {
-    // navigation.navigate('Tnc');
     navigation.navigate(ROUTE_NAME.WEB_VIEW_PAGE, {
       uri: WebPagesUrl.TERMS_OF_USE,
     });
@@ -139,7 +78,7 @@ export default function Signup({ navigation, route }) {
       let requestBody = {
         phoneno: `${values.phoneno}`,
         country: callingCode,
-        // signup referal code
+        // referred_by: referralCode
       };
       dispatch(signUp(requestBody));
     } else {
@@ -159,14 +98,12 @@ export default function Signup({ navigation, route }) {
     setCallingCode(country.callingCode[0]);
   };
   const handleReferralPress = () => {
-    // Toggle visibility of the input field
     setShowInput(!showInput);
   };
 
   return (
     <MainContainer bgColor={COLORS.PrimaryBackGround}>
       <TitleWithBackBtnHeader centerTitle="Sign Up" onPressBackArrow={onPressBack} />
-
       <KeyboardAvoidingView
         style={styles.keyboardAvoidingView}
         behavior={Platform.OS === 'ios' ? 'padding' : ''}
@@ -266,14 +203,11 @@ export default function Signup({ navigation, route }) {
                         </>
                       )}
 
-                      {/* Terms and condition */}
-
                       {isSignupError || errorMessage ? (
                         <Text allowFontScaling={false} style={styles.danger}>
                           {isSignupError || errorMessage}
                         </Text>
                       ) : null}
-                      {/* signup button */}
                       <View style={styles.formAction}>
                         {signuploader ? (
                           <View style={styles.btn}>

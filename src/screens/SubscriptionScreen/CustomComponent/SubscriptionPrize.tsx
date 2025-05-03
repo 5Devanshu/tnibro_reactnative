@@ -39,10 +39,13 @@ const SubscriptionPrize = ({ item, selectedItem, handleSubscriptionPrize }) => {
                 ? 'Pay for a full year'
                 : 'Pay weekly, enjoy Stockyaari'}
           </Text>
-          {(item.price === '349' || item.price === '849') && (
+          {(['349', '849', '1799', '149'].includes(item.price)) && (
             <View style={styles.capsule}>
               <Text style={styles.subText}>
-                {item.price === '349' ? '₹29/month' : '₹70/month'}
+                {item.price === '349' && '₹29/month'}
+                {item.price === '849' && '₹70/month'}
+                {item.price === '1799' && '₹149/month'}
+                {item.price === '149' && '₹12/month'}
               </Text>
             </View>
           )}

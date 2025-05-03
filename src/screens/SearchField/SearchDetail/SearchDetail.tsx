@@ -37,7 +37,7 @@ import { Loader } from '../../../Components/Loader';
 import AntDesign from 'react-native-vector-icons/AntDesign'
 import { Menu, MenuOption, MenuOptions, MenuTrigger } from 'react-native-popup-menu';
 import analytics from '../../../Services/PushNotification/analytics';
-import { formatDateNewRevNew } from '../../../utils/dateConverter';
+import { showSubscriptionAlert } from '../../../utils/showSubscriptionAlert';
 
 interface SearchDetailProps {
   // navigation: any;
@@ -53,7 +53,6 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({ route }) => {
   const parsedObject = SearchData && JSON.parse(SearchData?.year_low);
   const parsedObject3 = SearchData && JSON.parse(SearchData?.year_high);
   const authenticationData = useSelector((state: any) => state.authentication);
-  const isSubscribed = useSelector(state => state.CreateSubscSlice.isSubscribed);
   const { isGetAlertSuccess, isdeleteAlertSuccess } = authenticationData;
   const [stockDetail, setStockDetail] = useState();
   const [refreshing, setRefreshing] = useState(false);
@@ -76,6 +75,10 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({ route }) => {
   const { isAdvertisementBannerSuccess } = HomeScreeneData;
   const [topBannerUrl, setTopBannerUrl] = React.useState(null);
   const BannerScreenName = 'detailpage';
+  const paymentData = useSelector((state: any) => state.CreateSubscSlice);
+  const { active_PlanCode } = paymentData;
+  const isEligiblePlan = ["NEWYEAR349", "GOLD849", "ANNUAL_UPGRADE", "NEW349", "BASIC179"].includes(active_PlanCode);
+  const isEligibleAlert = ["NEWYEAR349", "GOLD849", "ANNUAL_UPGRADE", "NEW349"].includes(active_PlanCode);
 
   useEffect(() => {
     handleSearchData();
@@ -304,7 +307,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({ route }) => {
                   color={'#000'}
                 />
               </TouchableOpacity>
-              <Menu>
+              {isEligibleAlert && <Menu>
                 <MenuTrigger >
                   <Image
                     source={IMAGES.BOTTOM_TAB_ICON.AlertIcon}
@@ -331,7 +334,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({ route }) => {
                     </View>
                   </MenuOption>}
                 </MenuOptions>
-              </Menu>
+              </Menu>}
             </View>
           </View>
           {/* Company Name */}
@@ -422,11 +425,15 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({ route }) => {
                     {item.text}
                   </Text>
                 </View>
-                {!isSubscribed ? <View>
-                  <Image
-                    style={{ resizeMode: 'contain', height: 50, width: 98 }}
-                    source={IMAGES.SUBSCRIPTION_LOCK.LOCKICON_RECTANGLE}
-                  />
+                {!isEligiblePlan ? <View>
+                  <TouchableOpacity onPress={() => {
+                    showSubscriptionAlert();
+                  }}>
+                    <Image
+                      style={{ resizeMode: 'contain', height: 50, width: 98 }}
+                      source={IMAGES.SUBSCRIPTION_LOCK.LOCKICON_RECTANGLE}
+                    />
+                  </TouchableOpacity>
                 </View> :
                   <View style={{
                     backgroundColor: COLORS.PrimaryWhite,

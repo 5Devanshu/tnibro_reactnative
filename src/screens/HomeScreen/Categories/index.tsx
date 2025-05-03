@@ -29,10 +29,12 @@ const Category: React.FC<CategoryProps> = ({
   requiresSubscription,
   categorytitle = '',
 }) => {
-  const isSubscribed = useSelector(state => state.CreateSubscSlice.isSubscribed);
+  const paymentData = useSelector((state: any) => state.CreateSubscSlice);
+  const { active_PlanCode } = paymentData;
+  const isEligiblePlan = ["NEWYEAR349", "GOLD849", "ANNUAL_UPGRADE", "NEW349"].includes(active_PlanCode);
 
   const handlePress = () => {
-    if (requiresSubscription && !isSubscribed) {
+    if (requiresSubscription && !isEligiblePlan) {
       Alert.alert('Subscription Required', 'Please subscribe for this feature', [
         {
           text: 'Cancel',
@@ -161,6 +163,7 @@ const Categories: React.FC = () => {
           category={`Watchlist\n`}
           imageSource={IMAGES.HOME_SCREEN_ICON.WATCHLIST_ICON}
           screen={ROUTE_NAME.WATCHLIST_SCREEN}
+          requiresSubscription={true}
         />
         <Category
           category={`Sectors\n`}

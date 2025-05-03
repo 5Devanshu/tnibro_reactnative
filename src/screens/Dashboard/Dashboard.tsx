@@ -60,9 +60,9 @@ const Dashboard: React.FC<any> = (props: any) => {
   const authenticationData = useSelector((state: any) => state.authentication);
   const dashboardTabData = useSelector((state: any) => state.dashboardTabData);
   const tickData = useSelector((state: any) => state.tickerSlice);
-  const watchListData = useSelector((state: any) => state.totalWatchlist);
   const paymentData = useSelector((state: any) => state.CreateSubscSlice);
-  const { isSubscribed, isPremiumUser } = paymentData;
+  const { active_PlanCode } = paymentData;
+  const isEligiblePlan = ["NEWYEAR349", "GOLD849", "ANNUAL_UPGRADE", "NEW349"].includes(active_PlanCode);
   const HomeScreeneData = useSelector((state: any) => state.HomeScreenSlice);
   const { isAdvertisementBannerSuccess } = HomeScreeneData;
   const currentScreen = 'Dashboard'; // Get the current screen name
@@ -82,7 +82,7 @@ const Dashboard: React.FC<any> = (props: any) => {
     getDeviceType: '',
   });
   const [isrefreshTime, setrefreshTime] = useState({
-    refreshtime: isSubscribed ? '3' : '15',
+    refreshtime: isEligiblePlan ? '3' : '15',
   });
   const [isAutoRefreshEnabled, setAutoRefreshEnabled] = useState(true); ///use for autorefreshing
   const [modalVisible, setModalVisible] = React.useState(false);
@@ -177,7 +177,7 @@ const Dashboard: React.FC<any> = (props: any) => {
     const checkSubscriptionStatus = async () => {
       let userid = await AsyncStorage.getItem('userId');
       var trackierEvent = new TrackierEvent("AlhvwPKkWN");
-      trackierEvent.param1 = isPremiumUser === true ? 'paid_user' : 'trial_user';
+      trackierEvent.param1 = isEligiblePlan === true ? 'paid_user' : 'trial_user';
       TrackierSDK.setUserId(userid);
       TrackierSDK.trackEvent(trackierEvent);
       if (userid) {
@@ -508,7 +508,7 @@ const Dashboard: React.FC<any> = (props: any) => {
           }}>
           <DropdownComnComponent
             title="Segment"
-            data={isScreenerDataSuccess?.response?.segment}
+            data={isEligiblePlan ? isScreenerDataSuccess?.response?.segment : isScreenerDataSuccess?.response?.segment.filter(seg => seg.value !== "mcx")}
             Value={selectData.segment}
             defaultValue="nifty500"
             height={300}
@@ -570,7 +570,7 @@ const Dashboard: React.FC<any> = (props: any) => {
             height={550}
             disable={isAutoRefreshEnabled === true ? false : true}
             Value={isrefreshTime?.refreshtime}
-            data={isSubscribed ? timerefresh : nonPrimetimerefresh}
+            data={isEligiblePlan ? timerefresh : nonPrimetimerefresh}
             defaultValue="all"
             onSelect={(Recommended: DropdownItem) => {
               handleRefresh('refreshtime', Recommended);
@@ -601,7 +601,7 @@ const Dashboard: React.FC<any> = (props: any) => {
             </Text>
           </View>
         </View>
-        {isPremiumUser
+        {isEligiblePlan
           ? null
           : bannerUrl && (
             <Image

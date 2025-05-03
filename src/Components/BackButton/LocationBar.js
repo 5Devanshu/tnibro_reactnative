@@ -23,7 +23,8 @@ const LocationBar = ({
 }) => {
   const authenticationData = useSelector((state: any) => state.authentication);
   const paymentData = useSelector((state: any) => state.CreateSubscSlice);
-  const { isPremiumUser } = paymentData;
+  const { active_PlanCode } = paymentData;
+  const isEligiblePlan = ["NEWYEAR349", "GOLD849", "ANNUAL_UPGRADE", "NEW349"].includes(active_PlanCode);
 
   const onPressAlert = () => navigation(ROUTE_NAME.ALERT_SCREEN);
   const goBackAction = () => goBack();
@@ -59,28 +60,28 @@ const LocationBar = ({
         <Header />
 
         {showVideo && (
-            <TouchableOpacity
-              activeOpacity={1}
-              onPress={() => navigation(ROUTE_NAME.VIDEO_PLAYER_SCREEN)}
-              style={styles.videoWrapper}>
-              <WatchNowAnimation />
-            </TouchableOpacity>
-          )}
+          <TouchableOpacity
+            activeOpacity={1}
+            onPress={() => navigation(ROUTE_NAME.VIDEO_PLAYER_SCREEN)}
+            style={styles.videoWrapper}>
+            <WatchNowAnimation />
+          </TouchableOpacity>
+        )}
 
         <View style={styles.iconView}>
-          {showAudio && isPremiumUser && (
-            <View style={styles.audioWrapper}> 
+          {showAudio && isEligiblePlan && (
+            <View style={styles.audioWrapper}>
               <AudioPlayer audioUrl={audioUrl} />
             </View>
           )}
-          <TouchableOpacity activeOpacity={1} onPress={onPressAlert} style={styles.alertButton}>
+          {isEligiblePlan && <TouchableOpacity activeOpacity={1} onPress={onPressAlert} style={styles.alertButton}>
             <View style={styles.alertIconWrapper}>
               <Image
                 source={IMAGES.BOTTOM_TAB_ICON.AlertIcon}
                 style={styles.alertIcon}
               />
             </View>
-          </TouchableOpacity>
+          </TouchableOpacity>}
         </View>
       </View>
     </View>
@@ -134,7 +135,7 @@ const styles = StyleSheet.create({
     resizeMode: 'contain',
   },
   audioWrapper: {
-    marginLeft:10,
+    marginLeft: 10,
     borderRadius: 20,
     backgroundColor: COLORS.PrimaryBackGround,
   },

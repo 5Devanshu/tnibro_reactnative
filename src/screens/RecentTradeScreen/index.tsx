@@ -295,7 +295,7 @@ const RecentTradeScreen: React.FC = ({ route }) => {
             </View>
           </View>
           {/* Alert box */}
-          <View style={styles.AlertContainer}>
+          {isEligiblePlan && <View style={styles.AlertContainer}>
             {isAlerted(tradeData?.[0]?.current_trade?.symbol_id) ? (
               <TouchableOpacity
                 onPress={() =>
@@ -319,7 +319,7 @@ const RecentTradeScreen: React.FC = ({ route }) => {
                 <Image source={IMAGES.Bell} style={styles.AlertIcon} />
               </TouchableOpacity>
             )}
-          </View>
+          </View>}
         </View>
 
         <Text style={styles.tradeContainer} allowFontScaling={false}>

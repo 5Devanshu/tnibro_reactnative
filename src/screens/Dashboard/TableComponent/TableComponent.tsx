@@ -113,8 +113,10 @@ const TableComponent: React.FC<TableComponentProps> = ({
   const selectedFilters = useSelector((state: any) => state.selectedFilters);
 
   const { completed_pattern, emerging_pattern, recommendation_filter } = selectedFilters;
-  const paymentData = useSelector(state => state.CreateSubscSlice);
-  const { isSubscribed } = paymentData;
+  const paymentData = useSelector((state: any) => state.CreateSubscSlice);
+  const { active_PlanCode } = paymentData;
+  const isEligiblePlan = ["NEWYEAR349", "GOLD849", "ANNUAL_UPGRADE", "NEW349", "BASIC179"].includes(active_PlanCode);
+  const isEligibleAlert = ["NEWYEAR349", "GOLD849", "ANNUAL_UPGRADE", "NEW349"].includes(active_PlanCode);
 
   useEffect(() => {
     storeSelectedFilters();
@@ -1369,7 +1371,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                               )}
                             </TouchableOpacity>
 
-                            <View style={styles.IconContainer}>
+                            {isEligibleAlert && <View style={styles.IconContainer}>
                               <TouchableOpacity
                                 style={{ flexDirection: 'row', backgroundColor: '#F1F5F9', borderRadius: 10 }}
                                 onPress={() => handleAlertSubscribe(symbol, symbol_id)}>
@@ -1432,10 +1434,10 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                   WATCHLIST
                                 </Text>
                               </TouchableOpacity>
-                            </View>
+                            </View>}
                           </View>
 
-                          {!isSubscribed && (
+                          {!isEligiblePlan && (
                             <TouchableOpacity
                               activeOpacity={1}
                               style={styles.hideContainer}
@@ -1443,7 +1445,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                                 showSubscriptionAlert();
                               }}>
                               <View style={styles.hideContainer}>
-                                <Image 
+                                <Image
                                   style={[styles.LockIcon]}
                                   source={IMAGES.SUBSCRIPTION_LOCK.LOCKICON_SQUARE}
                                 />

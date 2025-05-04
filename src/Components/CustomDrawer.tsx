@@ -9,6 +9,7 @@ import {
   Linking,
   Alert,
   SafeAreaView,
+  Platform,
 } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -181,7 +182,7 @@ const CustomDrawerContent = ({ state, navigation }) => {
               />
             </TouchableOpacity>
              {/* Phone */}
-             <TouchableOpacity onPress={()=>Linking.openURL('tel:' + '08035714673')} style={{ marginLeft: scaleWidth(15) }}>
+             <TouchableOpacity onPress={()=>Linking.openURL('tel:' + '08035714673')} style={{ marginLeft: Platform.OS ==='android'? scaleWidth(15): 10 }}>
                 <FontAwesome name={'phone-square'}
                                 size={24}
                                 color={'#228B22'} />

@@ -45,7 +45,7 @@ const SubscriptionPrize = ({ item, selectedItem, handleSubscriptionPrize }) => {
                 {item.price === '349' && '₹29/month'}
                 {item.price === '849' && '₹70/month'}
                 {item.price === '1799' && '₹149/month'}
-                {item.price === '149' && '₹12/month'}
+                {item.price === '179' && '₹15/month'}
               </Text>
             </View>
           )}

@@ -31,8 +31,20 @@ const UserGuideModal: React.FC<UserGuideModalProps> = ({ visible, onClose, text_
         <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
           <HTML source={{ html: text_content }} />
         </ScrollView>
-        <TouchableOpacity activeOpacity={1} onPress={() => navigation('SubscriptionScreen')}
-          style={{ position: 'absolute', marginTop: 100, top: 50, width: '85%', height: 300,alignSelf:'center' }} />
+        <TouchableOpacity
+  activeOpacity={1}
+  onPress={() => {
+    onClose();
+    setTimeout(() => navigation('SubscriptionScreen'), 500);
+  }}
+  style={{
+    position: 'absolute',
+    top: 100, // replaced marginTop + top
+    width: '85%',
+    height: 320,
+    alignSelf: 'center',
+  }}
+/>
       </View>
     </Modal>
   );

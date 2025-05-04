@@ -62,7 +62,7 @@ const ReferScreen: FC<ReferScreenProps> = () => {
 
     TrackierSDK.trackEvent(new TrackierEvent('7lnE3OclNT'));
 
-    const message = `Download StockYaari app. Use my referral code ${referralCode}\n${referralLink}`;
+    const message = `Download StockYaari App.\n\n Use my referral code: ${referralCode} or click on below link:\n\n${referralLink}\n\nTeam Stockyaari`;
 
     try {
       await Share.share({ title: 'Share Referral Code', message });

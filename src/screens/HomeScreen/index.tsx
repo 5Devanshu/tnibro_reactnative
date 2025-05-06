@@ -400,11 +400,15 @@ const HomeScreen: React.FC = () => {
               style={styleBase.telegramImg} />
           </TouchableOpacity>
           {/* ----------- Menu Icon ------ */}
-          <CategoryList />
-          {/* --------Carousel ------------- */}
-          {bannerData?.[0] && <BannerCarousel height={180}
-            background_color={{ backgroundColor: '#FFF' }}
-            carouselStyle={styleBase.bannerCarausel} bannerData={bannerData} />}
+          <View style={{ height: 435, backgroundColor: '#F4F5F7', marginTop: 75, borderTopLeftRadius: 35, borderTopRightRadius: 35 }}>
+            <CategoryList />
+            {/* --------Carousel ------------- */}
+            <View style={{ position: 'absolute', marginTop: 200 }}>
+              {bannerData?.[0] && <BannerCarousel height={180}
+                background_color={{ backgroundColor: '#F4F5F7' }}
+                carouselStyle={styleBase.bannerCarausel} bannerData={bannerData} />}
+            </View>
+          </View>
           {/* -------- banner upload // homescreen ------------------ */}
           {tableUrl && <AdvertismentComponent bannerUrl={tableUrl} />}
           {/* No idea from where it is uploaded  */}

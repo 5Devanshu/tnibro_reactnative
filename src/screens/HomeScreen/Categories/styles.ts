@@ -4,7 +4,8 @@ import FONTS from '../../../Constants/enums/Fonts';
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: COLORS.PrimaryWhite,
+    position:'absolute',
+    width:'90%',
     paddingVertical: scaleWidth(17),
     paddingHorizontal: scaleWidth(12),
     marginHorizontal: scaleWidth(20),
@@ -43,8 +44,8 @@ const styles = StyleSheet.create({
   },
   categoryText: {
     textAlign: 'center',
-    color: '#000',
-    fontSize: normalizeFont(12),
+    color: '#151716',
+    fontSize: normalizeFont(11),
     marginTop: scaleHeight(8),
     fontFamily: FONTS.RobotoMedium,
   },

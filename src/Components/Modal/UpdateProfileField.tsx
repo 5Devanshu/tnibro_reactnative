@@ -1,12 +1,10 @@
-import React, {useEffect, useState} from 'react';
+import React, {useEffect, useState, useMemo, useCallback} from 'react';
 import {
   View,
   Text,
   TextInput,
-  Button,
   StyleSheet,
   Dimensions,
-  Alert,
   Modal,
   KeyboardAvoidingView,
   Keyboard,
@@ -16,172 +14,156 @@ import {
 } from 'react-native';
 import {Formik} from 'formik';
 import * as Yup from 'yup';
-import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
 import {useDispatch, useSelector} from 'react-redux';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import {editProfileData, getProfileData} from '../../apis/Onboarding/authenticationSlice';
-import {COLORS, SCREEN_WIDTH, normalizeFont, scaleHeight, scaleWidth} from '../../Constants/enums';
+import {
+  editProfileData,
+  getProfileData,
+} from '../../apis/Onboarding/authenticationSlice';
+import {
+  COLORS,
+  SCREEN_WIDTH,
+  normalizeFont,
+  scaleHeight,
+  scaleWidth,
+} from '../../Constants/enums';
 import LinearGradient from 'react-native-linear-gradient';
 import FONTS from '../../Constants/enums/Fonts';
 
 const UpdateProfileField = ({isVisible, onClose, onSubmit}) => {
   const {height} = Dimensions.get('window');
-
-  const authenticationData = useSelector((state: any) => state.authentication);
-  const {getProfileSuccess, profileLoader, editProfileLoader, editProfileSuccess} =
-    authenticationData;
-
-  const paymentData = useSelector((state: any) => state.CreateSubscSlice);
-  const {isLoading} = paymentData;
-
   const dispatch = useDispatch();
-  const [formInitialValues, setFormInitialValues] = useState({
-    username: (getProfileSuccess && getProfileSuccess?.username) || '',
-    email: (getProfileSuccess && getProfileSuccess?.email) || '',
-    phoneno: (getProfileSuccess && getProfileSuccess?.phoneno) || '',
-  });
-  const getProfileDetails = () => {
+
+  const {getProfileSuccess, profileLoader, editProfileLoader} = useSelector(
+    (state: any) => state.authentication,
+  );
+  const {isLoading} = useSelector((state: any) => state.CreateSubscSlice);
+
+  const getProfileDetails = useCallback(() => {
     AsyncStorage.getItem('userId').then(userId => {
-      dispatch(
-        getProfileData({
-          userId: userId,
-        }),
-      );
+      if (userId) {
+        dispatch(getProfileData({userId}));
+      }
     });
-  };
+  }, [dispatch]);
+
   useEffect(() => {
     getProfileDetails();
-  }, []);
-  useEffect(() => {
-    const updateFormInitialValues = async () => {
-      if (getProfileSuccess?.email) {
-        setFormInitialValues({
-          username: (getProfileSuccess && getProfileSuccess?.username) || '',
-          email: (getProfileSuccess && getProfileSuccess?.email) || '',
-          phoneno: (getProfileSuccess && getProfileSuccess?.phoneno) || '',
-        });
-      }
+  }, [getProfileDetails]);
+
+  const formInitialValues = useMemo(
+    () => ({
+      username: getProfileSuccess?.username || '',
+      email: getProfileSuccess?.email || '',
+      phoneno: getProfileSuccess?.phoneno || '',
+    }),
+    [getProfileSuccess],
+  );
+
+  const validationSchema = useMemo(() => {
+    const base = {
+      username: Yup.string().required('Name is required'),
     };
-    updateFormInitialValues();
+    if (!getProfileSuccess?.phoneno) {
+      base['email'] = Yup.string()
+        .email('Invalid email')
+        .required('Email is required');
+    }
+    return Yup.object().shape(base);
   }, [getProfileSuccess]);
 
-  const getValidationSchema = () => {
-    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-    if (getProfileSuccess?.phoneno) {
-      return Yup.object().shape({
-        username: Yup.string().required('Name is required'),
+  const handleEditProfile = useCallback(
+    values => {
+      AsyncStorage.getItem('userId').then(userId => {
+        if (userId) {
+          dispatch(editProfileData({userId, request: values}));
+        }
       });
-    } else {
-      return Yup.object().shape({
-        username: Yup.string().required('Name is required'),
-        email: Yup.string()
-          .matches(emailRegex, 'Invalid email address')
-          .email('Invalid email')
-          .required('Email is required'),
-      });
-    }
-  };
-  const handleEditProfile = (values: any) => {
-    AsyncStorage.getItem('userId').then(userId => {
-      dispatch(
-        editProfileData({
-          userId: userId,
-          request: values,
-        }),
-      );
-    });
-  };
+    },
+    [dispatch],
+  );
 
   return (
-    <Modal visible={isVisible} animationType="slide" transparent={true} onRequestClose={onClose}>
+    <Modal
+      visible={isVisible}
+      animationType="slide"
+      transparent
+      onRequestClose={onClose}>
       <View style={styles.mainContainer}>
         <TouchableOpacity style={styles.outterBtn} activeOpacity={1} onPress={onClose} />
-        <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+        <KeyboardAvoidingView
+          behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
           {profileLoader ? (
-            <View
-              style={[
-                styles.container,
-                {height: (height * 67.46) / 100, justifyContent: 'center'},
-              ]}>
+            <View style={[styles.container, {height: (height * 67.46) / 100}]}>
               <ActivityIndicator size="large" color="blue" />
             </View>
           ) : (
             <View style={styles.innerView}>
               <TouchableOpacity
                 activeOpacity={1}
-                onPress={() => Keyboard.dismiss()}></TouchableOpacity>
+                onPress={Keyboard.dismiss}
+              />
               <View style={styles.lineView} />
-
               <Formik
                 initialValues={formInitialValues}
-                validationSchema={getValidationSchema()}
-                onSubmit={onSubmit}>
-                {({handleChange, handleBlur, handleSubmit, values, errors, touched}) => (
+                enableReinitialize
+                validationSchema={validationSchema}
+                onSubmit={onSubmit || handleEditProfile}>
+                {({
+                  handleChange,
+                  handleBlur,
+                  handleSubmit,
+                  values,
+                  errors,
+                  touched,
+                }) => (
                   <View style={styles.form}>
                     <Text style={styles.head}>Name</Text>
                     <TextInput
-                      allowFontScaling={false}
-                      autoCapitalize="none"
-                      autoCorrect={false}
                       onChangeText={handleChange('username')}
-                      placeholder="Name"
-                      value={values.username}
-                      placeholderTextColor="#6b7280"
                       onBlur={handleBlur('username')}
+                      value={values.username}
+                      placeholder="Name"
+                      placeholderTextColor="#6b7280"
                       style={styles.input}
                     />
                     {touched.username && errors.username && (
-                      <Text style={styles.error}>{errors?.username}</Text>
+                      <Text style={styles.error}>{errors.username}</Text>
                     )}
 
                     <Text style={styles.head}>Phone</Text>
                     <TextInput
-                      allowFontScaling={false}
-                      autoCapitalize="none"
-                      autoCorrect={false}
-                      keyboardType="number-pad"
-                      onChangeText={handleChange('phoneno')}
-                      style={[styles.input]}
-                      onBlur={handleBlur('phoneno')}
                       value={values.phoneno}
+                      keyboardType="number-pad"
                       editable={false}
                       selectTextOnFocus={false}
+                      style={styles.input}
                     />
-                    {touched.phoneno && errors.phoneno && (
-                      <Text style={styles.error}>{errors.phone}</Text>
-                    )}
 
                     <Text style={styles.head}>Email</Text>
                     <TextInput
-                      style={styles.input}
-                      allowFontScaling={false}
-                      autoCapitalize="none"
-                      autoCorrect={false}
                       onChangeText={handleChange('email')}
                       onBlur={handleBlur('email')}
+                      value={values.email}
                       placeholder="Email address"
                       placeholderTextColor="#6b7280"
-                      value={values.email}
                       keyboardType="email-address"
-                      // editable={false}
+                      style={styles.input}
                     />
                     {touched.email && errors.email && (
                       <Text style={styles.error}>{errors.email}</Text>
                     )}
-
-                    <LinearGradient colors={['#4BD874', '#2E8447']} style={styles.graidentView}>
-                      <TouchableOpacity onPress={handleSubmit}>
+                      <TouchableOpacity style={{backgroundColor:'#228B22',marginTop:15,borderRadius:8}} onPress={handleSubmit}>
                         <View style={styles.gradientStyle}>
-                          {isLoading || editProfileLoader ? (
+                          {(isLoading || editProfileLoader) ? (
                             <ActivityIndicator size="small" color="#fff" />
                           ) : (
-                            <Text allowFontScaling={false} style={[styles.buttonText]}>
+                            <Text style={styles.buttonText}>
                               Save and Pay now
                             </Text>
                           )}
                         </View>
                       </TouchableOpacity>
-                    </LinearGradient>
                   </View>
                 )}
               </Formik>
@@ -195,19 +177,16 @@ const UpdateProfileField = ({isVisible, onClose, onSubmit}) => {
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
     justifyContent: 'center',
     padding: 20,
     backgroundColor: 'rgba(0, 0, 0, 0.5)',
-    // backgroundColor: 'yellow',
-    borderRadius: 10,
   },
   head: {
     fontSize: normalizeFont(16),
+    marginBottom:5,
     color: COLORS.Black,
     fontFamily: FONTS.RobotoRegular,
   },
-
   outterBtn: {
     position: 'absolute',
     width: '100%',
@@ -219,7 +198,7 @@ const styles = StyleSheet.create({
     marginTop: scaleHeight(20),
   },
   gradientStyle: {
-    paddingVertical: scaleHeight(20),
+    paddingVertical: scaleHeight(10),
     paddingHorizontal: scaleWidth(72),
   },
   buttonText: {
@@ -248,10 +227,8 @@ const styles = StyleSheet.create({
   },
   mainContainer: {
     flex: 1,
-    height: '100%',
     width: SCREEN_WIDTH,
     backgroundColor: COLORS.LIGHT_GRAY,
-    // backgroundColor: 'rgba(0, 0, 0, 0.5)',
     justifyContent: 'flex-end',
   },
   form: {

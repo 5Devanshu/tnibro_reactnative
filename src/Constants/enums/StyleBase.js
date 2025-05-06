@@ -23,6 +23,7 @@ export const styleBase = StyleSheet.create({
   },
   bannerCarausel: {
     flex: 1,
+    position:'relative',
     marginTop: scaleHeight(15) //29 when button added in category
   },
   mainContainer: {

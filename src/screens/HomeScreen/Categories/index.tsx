@@ -7,6 +7,7 @@ import {
   ImageSourcePropType,
   Alert,
   Animated,
+  Platform,
 } from 'react-native';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
 import styles from './styles';
@@ -125,7 +126,22 @@ const Categories: React.FC = () => {
   //   }
   // };
   return (
-    <View style={[styles.container, { backgroundColor: '#F4F5F7', borderRadius: 10, paddingBottom: 10 ,marginBottom:5 }]}>
+    <View style={[styles.container,
+    {
+      backgroundColor: '#FFF',
+      borderRadius: 15,
+      paddingBottom: 10,
+      marginBottom: 5,
+      borderColor: '#ccc',
+      shadowColor: '#000',
+      shadowOffset: { width: 0, height: 14 },
+      shadowOpacity: 0.04,
+      shadowRadius: 21.52,
+      top: -75,
+      elevation: 5, // Android equivalent
+      borderWidth: Platform.OS === 'android' ? 0 : .5
+    }
+    ]}>
       <View style={styles.rows}>
         <Category
           category={`Screener\n`}
@@ -171,11 +187,11 @@ const Categories: React.FC = () => {
           screen={ROUTE_NAME.SECTORS_SCREEN}
         />
         <Category
-              category={`New Listing\n`}
-              imageSource={IMAGES.HOME_SCREEN_ICON.NEW_LISTING_ICON}
-              screen={ROUTE_NAME.NEW_LISTING}
-              requiresSubscription={true}
-            />
+          category={`New Listing\n`}
+          imageSource={IMAGES.HOME_SCREEN_ICON.NEW_LISTING_ICON}
+          screen={ROUTE_NAME.NEW_LISTING}
+          requiresSubscription={true}
+        />
         {/* <Category
               category={`News`}
               imageSource={IMAGES.HOME_SCREEN_ICON.NEWS_ICON}

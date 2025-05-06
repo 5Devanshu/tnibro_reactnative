@@ -63,13 +63,15 @@ const UserTriggeredAlertScreen: React.FC = () => {
             Alert Type
           </Text>
           <Text style={styles.alertvalue} allowFontScaling={false}>
-            {item?.alert_type}
+            {item?.alert_type && item?.alert_type === 'Sell Alert' ? 'Red Alert' : ''}
+            {item?.alert_type && item?.alert_type === 'Buy Alert' ? 'Green Signal' : ''}
+            {item?.alert_type && item?.alert_type === 'Price Alert' ? 'Price Alert' : ''}
           </Text>
         </View>
       </View>
       <View style={styles.alertTimes}>
-        <Text style={[styles.alertTriggeron,{paddingBottom:5}]} allowFontScaling={false}>
-          ALERT GIVEN ON : {formatDateNew(item?.set_alert_time)}
+        <Text style={[styles.alertTriggeron, { paddingBottom: 5 }]} allowFontScaling={false}>
+          ALERT CREATED ON : {formatDateNew(item?.set_alert_time)}
         </Text>
         <Text style={styles.alertTriggeron} allowFontScaling={false}>
           ALERT TRIGGERED ON : {formatDateNewRev(item?.triggered_alert_time)}
@@ -80,7 +82,7 @@ const UserTriggeredAlertScreen: React.FC = () => {
 
   const EmptyList = () => (
     <View style={[styleBase.emptyContainer, { flex: 1, marginTop: 300 }]}>
-       {/* <Image source={IMAGES.STAR_ICON} style={styles.starIcon} /> */}
+      {/* <Image source={IMAGES.STAR_ICON} style={styles.starIcon} /> */}
       <Text style={{ color: '#2C362C', fontFamily: FONTS.RobotoRegular, fontSize: normalizeFont(20) }}>
         No Alerts Triggered
       </Text>
@@ -118,7 +120,7 @@ const styles = StyleSheet.create({
     marginHorizontal: scaleWidth(30),
   },
   headerText: {
-    marginTop:15,
+    marginTop: 15,
     color: '#2C362C',
     fontFamily: FONTS.RobotoRegular,
     marginBottom: scaleHeight(16),

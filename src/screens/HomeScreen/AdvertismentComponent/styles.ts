@@ -3,7 +3,7 @@ import { scaleHeight } from '../../../Constants/enums';
 
 const styles = StyleSheet.create({
   container: {
-    marginTop: 10
+    marginTop: 0
   },
   imagestyle: {
     height: scaleHeight(223),

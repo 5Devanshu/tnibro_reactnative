@@ -8,7 +8,7 @@ import Otp from './src/screens/Otp/Otp';
 import TermsConditions from './src/screens/Terms/Terms';
 import messaging from '@react-native-firebase/messaging';
 import {useDispatch} from 'react-redux';
-import {setNotification, storeFcmToken} from './src/apis/Onboarding/authenticationSlice';
+import {deepLinkPayment, setNotification, storeFcmToken} from './src/apis/Onboarding/authenticationSlice';
 // import VerificationScreen from './src/screens/VerificationLink/VerificationLinkScreen';
 import ForgotPasswordScreen from './src/screens/ForgotPassword/ForgotPassword';
 import ForgotOtpScreen from './src/screens/ForgotPassword/OtpScreen/OtpScreen';
@@ -137,9 +137,16 @@ export default function Routes() {
   
     Linking.getInitialURL().then(url => {
       if (url) {
-        const urlId = url.split('?ref=').pop();
-        console.log("sss",urlId)
-        setReferralCode(urlId);
+        // Check if URL contains the string '?Basic179'
+        if (url.includes('?Basic179')) {
+          dispatch(deepLinkPayment(true));
+        }
+    
+        // Extract referral code if present with '?ref='
+        if (url.includes('?ref=')) {
+          const urlId = url.split('?ref=').pop();
+          setReferralCode(urlId);
+        }
       }
     });
   
@@ -155,7 +162,6 @@ export default function Routes() {
         if (url) {
           const urlId = url.split('?ref=').pop();
           if (urlId) {
-            console.log(urlId, '<< extracted referral');
             setReferralCode(urlId);
           }
         }

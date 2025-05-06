@@ -18,7 +18,7 @@ const FeaturesList = ({ selectPlan }) => {
         borderRadius: 10,
         borderColor: '#4A4A4A',
         borderWidth: .5,
-        marginTop: 35,
+        marginTop: 20,
       }}>
       <View
         style={{

@@ -45,15 +45,12 @@ import BannerCarousel from '../HomeScreen/Banner';
 import CustomToast, { toast } from '../../utils/toast';
 import { getTrackierId, sendTrackierEvent } from '../../Services/PushNotification/trackier';
 
-interface SubscriptionScreenProps {
-  isShowBack?: boolean;
-}
 interface ItemType {
   coupon_code: string;
   final_report: object;
   final_amount: number;
 }
-const SubscriptionScreen: FC<SubscriptionScreenProps> = isShowBack => {
+const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
   const dispatch = useDispatch();
   const isFocused = useIsFocused();
   let razorpayKeyId = RAZORPAY_INFORMATION?.RAZORPAY_KEY_SECRET;
@@ -64,7 +61,7 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = isShowBack => {
     paymentData;
 
   const authenticationData = useSelector((state: any) => state.authentication);
-  const { getProfileSuccess, profileLoader, editProfileLoader, editProfileSuccess } =
+  const { getProfileSuccess, editProfileSuccess, deepLinkState } =
     authenticationData;
 
   const [couponcode, setCouponCode] = useState<ItemType | null>(null);
@@ -139,20 +136,37 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = isShowBack => {
     GetSubsPlan();
   }, [isFocused]);
 
-  useEffect(() => {
-    if (issubscription_planSuccess?.response) {
-      setPlanDetail(issubscription_planSuccess?.response?.plans);
-    }
-  }, [issubscription_planSuccess]);
+  const getFilteredPlans = (allPlans, customData) => {
+    const allowedPlanCodes = customData
+      ? ["BASIC179"]
+      : ["NEW349", "GOLD849", "ANNUAL_UPGRADE"];
+
+    return allPlans.filter(plan =>
+      allowedPlanCodes.includes(plan?.data?.[0]?.plan_code)
+    );
+  };
 
   useEffect(() => {
-    // show initally
-    setSelectPlan(
-      issubscription_planSuccess?.response?.plans?.[0]?.data?.[0]?.plan_description.split(', '),
-    );
-    setPlanListItem(issubscription_planSuccess?.response?.plans?.[0]);
-    setSelectedItem(issubscription_planSuccess?.response?.plans?.[0]?.data?.[0]);
-  }, [issubscription_planSuccess, isFocused]);
+    if (issubscription_planSuccess?.response) {
+      const allPlans = issubscription_planSuccess?.response?.plans || [];
+      const filteredPlans = getFilteredPlans(allPlans, deepLinkState);
+      setPlanDetail(filteredPlans);
+    }
+  }, [issubscription_planSuccess, deepLinkState]);
+
+  useEffect(() => {
+    const allPlans = issubscription_planSuccess?.response?.plans || [];
+    const filteredPlans = getFilteredPlans(allPlans, deepLinkState);
+    if (filteredPlans.length > 1 && filteredPlans[1]?.data?.[0]) {
+      setSelectPlan(filteredPlans[1].data[0].plan_description.split(', '));
+      setPlanListItem(filteredPlans[1]);
+      setSelectedItem(filteredPlans[1].data[0]);
+    } else {
+      setSelectPlan(filteredPlans[0]?.data[0]?.plan_description.split(', '));
+      setPlanListItem(filteredPlans[0]);
+      setSelectedItem(filteredPlans[0]?.data[0]);
+    }
+  }, [issubscription_planSuccess, deepLinkState, isFocused]);
 
   useEffect(() => {
     dispatch(resetTopup());
@@ -242,7 +256,7 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = isShowBack => {
       };
       RazorpayCheckout.open(options)
         .then(data => {
-          message(`Success: ${data?.razorpay_payment_id}`,'success');
+          message(`Success: ${data?.razorpay_payment_id}`, 'success');
           const dataobj = {
             userid: userid,
             plan_id: selectedItem?.id,
@@ -336,12 +350,12 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = isShowBack => {
           if (Platform.OS === 'android') {
             message('You may have cancelled the payment or there was a delay in response from the UPI app', 'fail');
           } else if (Platform.OS === 'ios') {
-            message(error?.description,"fail");
+            message(error?.description, "fail");
           }
           setTimeout(() => {
             navigation(ROUTE_NAME.PAYMENT_SUCCESS_SCREEN, { status: false });
           }, 1000);
-          
+
         });
     } catch (e) {
       setSelectedItem(null);
@@ -365,6 +379,16 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = isShowBack => {
     setSelectedItem(item);
     setCouponCode(null);
   };
+  const headerRight = () => (
+    <View style={{ position: 'absolute', right: 25, alignItems: 'center' }}>
+      <TouchableOpacity
+        onPress={() => {
+          navigation(ROUTE_NAME.SUBSCRIPTION_HISTORY);
+        }}>
+        <Image source={IMAGES.HISTORY_ICON} style={styles.historyicon} />
+      </TouchableOpacity>
+    </View>
+  )
   return (
     <>
       {user_id === '35821' ? (
@@ -383,28 +407,16 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = isShowBack => {
           <Loader />
         ) : (
           <View style={{ flex: 1 }}>
+            <TitleWithBackBtnHeader
+              centerTitle={' Subscription Plans'}
+              externalStyleText={{ paddingLeft: 25 }}
+              onPressBackArrow={() => goBack()}
+              headerRight={headerRight()}
+            />
             <CustomToast ref={toastRef} position="bottom" />
-            <View style={[styleBase.inrowspaceBetween, { paddingHorizontal: 20 }]}>
-              {isShowBack && (
-                <TouchableOpacity onPress={goBack}>
-                  <Image source={IMAGES.Back_Icon} style={styles.backIcon} />
-                </TouchableOpacity>
-              )}
-              <Text allowFontScaling={false} style={styles.Header_Text}>
-                Subscription Plans
-              </Text>
-              <View style={{ position: 'absolute', right: 25, alignItems: 'center' }}>
-                <TouchableOpacity
-                  onPress={() => {
-                    navigation(ROUTE_NAME.SUBSCRIPTION_HISTORY);
-                  }}>
-                  <Image source={IMAGES.HISTORY_ICON} style={styles.historyicon} />
-                </TouchableOpacity>
-              </View>
-            </View>
             <ScrollView showsVerticalScrollIndicator={false}>
-              {<BannerCarousel height={180} carouselStyle={{ flex: 1, marginBottom: 10, marginTop: 10 }} background_color={{backgroundColor:'#F4F5F7'}}
-               bannerData={[{ "image": "https://stock-help.s3.ap-south-1.amazonaws.com/Frame-1984077937.jpg","redirect_url": "https://stockyaari.com" }]} />}
+              {false && <BannerCarousel height={180} carouselStyle={{ flex: 1, marginBottom: 10, marginTop: 10 }} background_color={{ backgroundColor: '#F4F5F7' }}
+                bannerData={[{ "image": "https://stock-help.s3.ap-south-1.amazonaws.com/Frame-1984077937.jpg", "redirect_url": "https://stockyaari.com" }]} />}
               <View style={styles.scrollviewDe}>
                 <FlatList
                   data={planDetail}
@@ -479,7 +491,7 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = isShowBack => {
                   I Agree To The Terms And Conditions
                 </Text>
               </View>
-              <TouchableOpacity style={{ backgroundColor: '#228B22', borderRadius: 9, height: 50, marginTop: 15, paddingTop: 5 }} onPress={onPressNext} disabled={!isChecked}>
+              <TouchableOpacity style={[!isChecked && { opacity: 0.7 }, { backgroundColor: '#228B22', borderRadius: 9, height: 50, marginTop: 15, paddingTop: 5 }]} onPress={onPressNext} disabled={!isChecked}>
                 <View style={styles.gradientStyle}>
                   {isLoading ? (
                     <ActivityIndicator size="small" color="#fff" />

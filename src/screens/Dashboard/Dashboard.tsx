@@ -498,6 +498,15 @@ const Dashboard: React.FC<any> = (props: any) => {
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: '#FFF', marginTop: Platform.OS === 'android' ? scaleHeight(10) : 0, }} >
       <LocationBar showBackIcon showAudio audioUrl={"https://stock-help.s3.ap-south-1.amazonaws.com/screenar++audio.mp3"} />
+      {isEligiblePlan
+        ? null
+        : bannerUrl && (
+          <Image
+            source={{ uri: bannerUrl }}
+            style={{ height: 95, width: '100%', marginTop: 8 }}
+            resizeMode="cover"
+          />
+        )}
       <View style={{ backgroundColor: '#FFF', marginTop: 15, flex: 1 }}>
         <View
           style={{
@@ -601,15 +610,6 @@ const Dashboard: React.FC<any> = (props: any) => {
             </Text>
           </View>
         </View>
-        {isEligiblePlan
-          ? null
-          : bannerUrl && (
-            <Image
-              source={{ uri: bannerUrl }}
-              style={{ height: 95, width: '100%', marginTop: 8 }}
-              resizeMode="cover"
-            />
-          )}
         {istickerSuccess[0] && <AnnouncementBanner istickerSuccess={istickerSuccess} />}
 
         <View

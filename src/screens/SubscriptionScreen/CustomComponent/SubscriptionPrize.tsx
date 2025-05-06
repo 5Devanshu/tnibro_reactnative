@@ -13,7 +13,7 @@ const SubscriptionPrize = ({ item, selectedItem, handleSubscriptionPrize }) => {
 
   return (
     <TouchableOpacity style={styles.container} onPress={() => handleSubscriptionPrize?.(item)}>
-      {item.interval_unit === 'years' && (  // 👈 Show "MOST POPULAR" only for the first item
+      {item.price === '849' && (  // 👈 Show "MOST POPULAR"
         <View style={styles.popularBadge}>
           <Text style={styles.popularText}>MOST POPULAR</Text>
         </View>
@@ -33,13 +33,14 @@ const SubscriptionPrize = ({ item, selectedItem, handleSubscriptionPrize }) => {
 
         <View style={styles.row}>
           <Text style={styles.description}>
-            {planType === 'Monthly'
+            {/* {planType === 'Monthly'
               ? 'Pay monthly, enjoy Stockyaari'
               : planType === 'Yearly'
                 ? 'Pay for a full year'
-                : 'Pay weekly, enjoy Stockyaari'}
+                : 'Pay weekly, enjoy Stockyaari'} */}
+                {item.description}
           </Text>
-          {(['349', '849', '1799', '149'].includes(item.price)) && (
+          {(['349', '849', '1799', '179'].includes(item.price)) && (
             <View style={styles.capsule}>
               <Text style={styles.subText}>
                 {item.price === '349' && '₹29/month'}

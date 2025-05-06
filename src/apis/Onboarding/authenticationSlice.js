@@ -48,6 +48,7 @@ const initialState = {
   isEditAlertError: '',
   isEditAlertSuccess: '',
   isLoginError: '',
+  deepLinkState:false
 };
 
 function parseJwt(token) {
@@ -308,6 +309,9 @@ const authenticationSlice = createSlice({
       state.isdeleteAlertError = '';
       state.isdeleteAlertSuccess = '';
     },
+    deepLinkPayment(state,action) {
+      state.deepLinkState = action.payload;
+    },
   },
 });
 
@@ -357,5 +361,6 @@ export const {
   editAlertFailure,
   editAlertReset,
   deleteAlertReset,
+  deepLinkPayment
 } = authenticationSlice.actions;
 export default authenticationSlice.reducer;

@@ -27,7 +27,7 @@ import IMAGES from '../../Constants/enums/ImagesEnum';
 import AdvertismentComponent from './AdvertismentComponent/index';
 import UserGuideModal from '../../Components/Modal/UserGuideModal';
 import { getTinymce } from '../../apis/Onboarding/TinymceApi/TinymceSlice';
-import { uploadFcmToken } from '../../apis/Onboarding/authenticationSlice';
+import { deepLinkPayment, uploadFcmToken } from '../../apis/Onboarding/authenticationSlice';
 import analytics from '../../Services/PushNotification/analytics';
 import { advertisement_Banner, getHomeScreen, home_stock_screen, } from '../../apis/Onboarding/HomeScreenApi/HomeScreenSlice';
 import UserRatingModal from './userRating';
@@ -155,8 +155,7 @@ const HomeScreen: React.FC = () => {
     const handleUrl = (url) => {
       if (url) {
         const parsed = queryString.parseUrl(url);
-        const { screen_name, p1, stockname } = parsed.query;
-        console.log(screen_name, p1, stockname, "ddd", url)
+        const { p1, stockname } = parsed.query;
         const symbolDetails = getSymbolDetails(stockname);
         // Navigate to detailStockPage if required
         if (p1 === 'detailStockPage') {
@@ -173,6 +172,8 @@ const HomeScreen: React.FC = () => {
           navigation.navigate('SubscriptionScreen');
         } else if (p1 === 'TopupPage') {
           navigation.navigate(ROUTE_NAME.UPGRADE_PLAN_SCREEN);
+        } else if (url.includes('?Basic179')) {
+          dispatch(deepLinkPayment(true));
         }
       }
     };

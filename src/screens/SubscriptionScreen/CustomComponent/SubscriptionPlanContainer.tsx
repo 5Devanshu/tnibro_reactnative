@@ -34,11 +34,15 @@ const SubscriptionPlanContainer = ({
               source={IMAGES.LOGOSTOCKYAARI}
               style={styles.logo}
             />
-            {!isSelected ? <Text style={styles.planText} allowFontScaling={false}>
-              {item?.plan_name || 'Premium Plans'} {` (₹${item?.data[0]?.price})`}
-            </Text> : <Text style={styles.planText} allowFontScaling={false}>
-              {item?.plan_name || 'Premium Plans'}
-            </Text>}
+            <View>
+              {!isSelected ? <Text style={styles.planText} allowFontScaling={false}>
+                {item?.plan_name || 'Premium Plans'} {` (₹${item?.data[0]?.price})`}
+              </Text> : <Text style={styles.planText} allowFontScaling={false}>
+                {item?.plan_name || 'Premium Plans'}
+              </Text>}
+              {item.data[0].id === 10 && <Text style={{ fontSize: 12, marginLeft: 8, paddingTop: 3, color: 'red', fontWeight: '700' }}>{'Save ₹198 with Extra Benefits of Indices'}</Text>}
+            </View>
+
           </View>
 
           <Image

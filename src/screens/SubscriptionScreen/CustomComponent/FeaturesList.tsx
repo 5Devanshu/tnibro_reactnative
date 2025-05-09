@@ -2,22 +2,19 @@ import React from 'react';
 import {
   View,
   Text,
-  Dimensions,
   FlatList,
 } from 'react-native';
 import FONTS from '../../../Constants/enums/Fonts';
 
-const { height } = Dimensions.get('window');
-
 const FeaturesList = ({ selectPlan, planDetails }) => {
-  const planName = planDetails?.[0]?.name || '';
+  const planID = planDetails?.[0]?.id || '';
   // Define excluded features based on plan name
   let excludedFeatures = [];
 
-  if (planName === 'PRO') {
-    excludedFeatures = ['Nifty | Bank Nifty | Fin Nify',];
-  } else if (planName === 'BASIC') {
-    excludedFeatures = ["MCX(Gold,Silver)",'Nifty | Bank Nifty | Fin Nify'];
+  if (planID === 8) {
+    excludedFeatures = ['Nifty | Bank Nifty | Fin Nifty',];
+  } else if (planID === 9) {
+    excludedFeatures = ["Alerts Access","MCX(Gold,Silver)",'Nifty | Bank Nifty | Fin Nifty'];
   }
 
   return (
@@ -80,7 +77,7 @@ const FeaturesList = ({ selectPlan, planDetails }) => {
                 style={{
                   fontSize: 18,
                   color: 'red',
-                  marginRight: 10,
+                  marginRight: 12,
                   fontFamily: FONTS.RobotoBold,
                 }}
                 allowFontScaling={false}>
@@ -91,7 +88,7 @@ const FeaturesList = ({ selectPlan, planDetails }) => {
                   fontSize: 16,
                   color: '#000',
                   fontFamily: FONTS.RobotoMedium,
-                  textDecorationLine: 'line-through',
+                  // textDecorationLine: 'line-through',
                 }}
                 allowFontScaling={false}>
                 {item}

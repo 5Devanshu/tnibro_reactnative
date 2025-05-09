@@ -100,8 +100,8 @@ android {
         minSdkVersion 21
         // targetSdkVersion rootProject.ext.targetSdkVersion
         targetSdkVersion 34
-        versionCode 69
-        versionName "1.6.1"
+        versionCode 70
+        versionName "1.6.2"
     }
 
     splits {

@@ -272,9 +272,10 @@ const styles = StyleSheet.create({
     marginBottom: scaleHeight(8),
   },
   tagText: {
-    fontSize: normalizeFont(10),
+    fontSize: normalizeFont(11),
     color: COLORS.PrimaryBlack,
     fontFamily: FONTS.RobotoRegular,
+    fontWeight:'500',
     letterSpacing: -0.187,
     textTransform: 'uppercase',
   },

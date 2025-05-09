@@ -68,7 +68,7 @@ const TrendingStockCard: React.FC<IndexData> = props => {
               allowFontScaling={false}>
               ₹{addCommaToCurrency(item?.close)}
               {' '}
-              <Text style={{ fontSize: normalizeFont(10), fontFamily: FONTS.RobotoRegular }}>
+              <Text style={{ fontSize: normalizeFont(11), fontFamily: FONTS.RobotoRegular }}>
                 ({item?.pChange}%)
               </Text>
             </Text>
@@ -205,7 +205,7 @@ const styles = StyleSheet.create({
     marginLeft: scaleWidth(8),
   },
   stocksignal: {
-    fontSize: normalizeFont(10),
+    fontSize: normalizeFont(11),
     fontFamily: FONTS.RobotoRegular,
     marginLeft: scaleWidth(8),
   },

@@ -341,9 +341,9 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({ route }) => {
           <Text
             style={{
               marginTop: scaleHeight(5),
-              fontSize: normalizeFont(12),
+              fontSize: normalizeFont(13),
               color: COLORS.BorderColor,
-              fontWeight: '400',
+              fontWeight: '700',
               fontFamily: FONTS.RobotoRegular,
             }}
             allowFontScaling={false}>

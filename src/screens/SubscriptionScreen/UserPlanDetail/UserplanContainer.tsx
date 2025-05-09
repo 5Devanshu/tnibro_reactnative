@@ -24,13 +24,13 @@ export const UserplanContainer = ({ item, isExpanded, onToggle }) => {
             <Image source={IMAGES.LOGOSTOCKYAARI} style={styles.planIcon} />
             <View style={styles.planTextContainer}>
               <View style={styles.planStatus}>
-                  <Text style={styles.planName} allowFontScaling={false}>
-                    {item?.plan_name[0]?.name}
-                  </Text>
-                  <View style={styles.activeIndicator} />
-                  <Text style={styles.txtactive} allowFontScaling={false}>
-                    Active
-                  </Text>
+                <Text style={styles.planName} allowFontScaling={false}>
+                  {item?.plan_name[0]?.name}
+                </Text>
+                <View style={styles.activeIndicator} />
+                <Text style={styles.txtactive} allowFontScaling={false}>
+                  Active
+                </Text>
               </View>
               <Text style={styles.date} allowFontScaling={false}>
                 {item?.payment_date} - {item?.payment_end_date}
@@ -67,6 +67,16 @@ export const UserplanContainer = ({ item, isExpanded, onToggle }) => {
             {item?.used_alerts}/{item?.total_alerts}
           </Text>
         </View>
+        {!item?.is_topup && <Text
+          allowFontScaling={false}
+          onLongPress={() => {
+            Clipboard.setString(item?.provider_order_id);
+            ToastHandler(true, 'Copied Successfully');
+          }}
+          style={[styles.alertMonthly, { marginVertical: 5, flex: 1 }]}
+          numberOfLines={1}>
+          Transaction No: {item?.provider_order_id}
+        </Text>}
 
         {item?.is_topup && (
           <View style={styles.planHeader}>
@@ -82,7 +92,7 @@ export const UserplanContainer = ({ item, isExpanded, onToggle }) => {
                 Transaction No: {item?.provider_order_id}
               </Text>
               <Text style={styles.alertMonthly} allowFontScaling={false}>
-                payment_date: {item?.payment_date}
+                Payment Date: {item?.payment_date}
               </Text>
             </View>
             <Text style={[styles.alertNumbers, { color: '#2C362C' }]} allowFontScaling={false}>
@@ -132,8 +142,8 @@ const styles = StyleSheet.create({
     borderRadius: scaleWidth(5),
     borderWidth: 1,
     borderColor: '#9E9E9E',
-    marginBottom: scaleHeight(24),
-    paddingVertical: scaleHeight(20),
+    marginBottom: scaleHeight(20),
+    paddingVertical: scaleHeight(15),
     paddingHorizontal: scaleWidth(10),
   },
   planHeader: {
@@ -219,7 +229,7 @@ const styles = StyleSheet.create({
   planBilling: {
     fontSize: normalizeFont(13),
     color: '#4A4A4A',
-    fontWeight:'700',
+    fontWeight: '700',
     fontFamily: FONTS.RobotoLight,
   },
   featuresContainer: {

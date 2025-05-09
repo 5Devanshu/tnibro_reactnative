@@ -61,6 +61,7 @@ import AdvisoryScreen from './src/screens/AdvisoryScreen';
 import TradingCallsScreen from './src/screens/TradingCalls';
 import AboutUsScreen from './src/screens/AboutUs';
 import { Linking } from 'react-native';
+import ReferHistory from './src/screens/ReferScreen/referHistory';
 
 
 const Stack = createNativeStackNavigator();
@@ -430,6 +431,11 @@ export default function Routes() {
        <Stack.Screen
         name={ROUTE_NAME.ABOUT_US}
         component={AboutUsScreen}
+        options={{headerShown: false}}
+      />
+       <Stack.Screen
+        name={ROUTE_NAME.REFER_HISTORY}
+        component={ReferHistory}
         options={{headerShown: false}}
       />
     </Stack.Navigator>

@@ -96,6 +96,8 @@ const IMAGES = {
   TelegramBanner: require('../../assets/images/telegramBanner.png'),
   audioON: require('../../assets/images/audioON.png'),
   audioOFF: require('../../assets/images/audioOFF.png'),
+  shareIcon: require('../../assets/images/shareIcon.png'),
+
 
 
   // inactive new icon

@@ -28,7 +28,8 @@ export enum ROUTE_NAME {
   OPEN_TRADE = 'OpenTradeScreen',
   ADVISORY_SCREEN = 'AdvisoryScreen',
   TRADING_CALLS = 'TradingCallsScreen',
-  ABOUT_US = 'AboutUsScreen'
+  ABOUT_US = 'AboutUsScreen',
+  REFER_HISTORY = 'ReferHistoryScreen'
 }
 
 export enum navigationEmitType {}

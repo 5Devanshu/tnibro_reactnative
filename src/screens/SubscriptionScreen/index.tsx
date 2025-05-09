@@ -44,6 +44,7 @@ import TitleWithBackBtnHeader from '../../Components/BackButton/TitleWithBackBtn
 import BannerCarousel from '../HomeScreen/Banner';
 import CustomToast, { toast } from '../../utils/toast';
 import { getTrackierId, sendTrackierEvent } from '../../Services/PushNotification/trackier';
+import CouponPopUp from './CouponScreen/couponPop';
 
 interface ItemType {
   coupon_code: string;
@@ -70,6 +71,7 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
   const [planListItem, setPlanListItem] = useState(null); /// listing item  description (alerts,ads)
   const [selectedItem, setSelectedItem] = useState(null);
   const [modalVisible, setModalVisible] = useState(false);
+  const [couponModalVisible, setCouponModalVisible] = useState(false);
   const [isChecked, setIsChecked] = useState(true); // Track the checkbox state
   const [paymentVerified, setPaymentVerified] = useState(false);
   const [user_id, setUser_id] = useState(false);
@@ -437,15 +439,11 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
                   showsVerticalScrollIndicator={false}
                 />
                 {selectedItem?.is_coupon_visible && (
-                  <TouchableOpacity
-                    onPress={() => {
-                      dispatch(resetCoupon());
-                      setCouponCode(null);
-                      navigation(ROUTE_NAME.COUPON_SCREEN, {
-                        setCouponCode: setCouponCode,
-                        selectPlanDetail: selectedItem,
-                      });
-                    }}>
+                  <TouchableOpacity onPress={() => {
+                    dispatch(resetCoupon());
+                    setCouponCode(null);
+                    setCouponModalVisible(true)
+                  }}>
                     <View style={styles.couponContainer}>
                       <View style={styleBase.inRow}>
                         <Image source={IMAGES.couponIcon} style={styles.couponIcon} />
@@ -512,6 +510,12 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
                 onSubmit={onSubmitProfileDetail}
               />
             )}
+            <CouponPopUp
+              visible={couponModalVisible}
+              onClose={() => setCouponModalVisible(false)}
+              setCouponCode={setCouponCode}
+              selectPlanDetail={selectedItem}
+            />
           </View>
         )}
       </SafeAreaView>}

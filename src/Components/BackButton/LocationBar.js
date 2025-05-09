@@ -25,6 +25,15 @@ const LocationBar = ({
   const paymentData = useSelector((state: any) => state.CreateSubscSlice);
   const { active_PlanCode } = paymentData;
   const isEligiblePlan = ["NEWYEAR349", "GOLD849", "ANNUAL_UPGRADE", "NEW349"].includes(active_PlanCode);
+  let planColor = "#FFFFFF"; // Default: White
+
+  if (["NEWYEAR349", "NEW349"].includes(active_PlanCode)) {
+    planColor = "#C0C0C0"; // Silver
+  } else if (active_PlanCode === "GOLD849") {
+    planColor = "#FFD700"; // Gold
+  } else if (active_PlanCode === "ANNUAL_UPGRADE") {
+    planColor = "#B9F2FF"; // Diamond
+  }
 
   const onPressAlert = () => navigation(ROUTE_NAME.ALERT_SCREEN);
   const goBackAction = () => goBack();
@@ -39,7 +48,7 @@ const LocationBar = ({
             <TouchableOpacity
               onPress={toggleDrawer}
               hitSlop={{ top: 50, bottom: 30, left: 50, right: 90 }}>
-              <View style={styles.circle}>
+              <View style={[styles.circle,{borderColor:planColor}]}>
                 {username ? (
                   <Text style={styles.firstLetter}>{username.charAt(0).toUpperCase()}</Text>
                 ) : (
@@ -74,14 +83,14 @@ const LocationBar = ({
               <AudioPlayer audioUrl={audioUrl} />
             </View>
           )}
-          {isEligiblePlan && <TouchableOpacity activeOpacity={1} onPress={onPressAlert} style={styles.alertButton}>
+          <TouchableOpacity activeOpacity={1} onPress={onPressAlert} style={styles.alertButton}>
             <View style={styles.alertIconWrapper}>
               <Image
                 source={IMAGES.BOTTOM_TAB_ICON.AlertIcon}
                 style={styles.alertIcon}
               />
             </View>
-          </TouchableOpacity>}
+          </TouchableOpacity>
         </View>
       </View>
     </View>
@@ -118,6 +127,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#228B22',
     alignItems: 'center',
     justifyContent: 'center',
+    borderWidth: 2,
   },
   firstLetter: {
     fontSize: 16,

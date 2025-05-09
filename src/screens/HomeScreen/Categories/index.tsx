@@ -132,12 +132,12 @@ const Categories: React.FC = () => {
       borderRadius: 15,
       paddingBottom: 10,
       marginBottom: 5,
+      top: -75,
       borderColor: '#ccc',
       shadowColor: '#000',
       shadowOffset: { width: 0, height: 14 },
       shadowOpacity: 0.04,
       shadowRadius: 21.52,
-      top: -75,
       elevation: 5, // Android equivalent
       borderWidth: Platform.OS === 'android' ? 0 : .5
     }

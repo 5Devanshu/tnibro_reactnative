@@ -79,7 +79,7 @@ const styles = StyleSheet.create({
   },
   txtPrice: {
     color: '#2C362C',
-    fontSize: normalizeFont(13),
+    fontSize: normalizeFont(14),
     fontWeight: '700',
   },
   txtPercentage: {

@@ -34,7 +34,12 @@ const StarTriggeredAlertScreen: React.FC = () => {
         <Image source={IMAGES.STAR_ICON} style={styleBase.starStyle} />
       </View>
       <View style={styles.alertDetails}>
-        <Text style={styles.alertType}>ALERT TYPE: <Text style={styles.alertTriggeron}>{item?.alert_type}</Text></Text>
+        <Text style={styles.alertType}>ALERT TYPE:
+          <Text style={styles.alertTriggeron}>
+            {item?.alert_type && item?.alert_type === 'Sell Alert' ? ' Red Alert' : ''}
+            {item?.alert_type && item?.alert_type === 'Buy Alert' ? ' Green Signal' : ''}
+            {item?.alert_type && item?.alert_type === 'Price Alert' ? ' Price Alert' : ''}
+          </Text></Text>
         <Text style={styles.alertTriggeron}>ALERT TRIGGERED ON: {formatDateNewRev(item?.alert_time)}</Text>
       </View>
     </View>
@@ -46,7 +51,7 @@ const StarTriggeredAlertScreen: React.FC = () => {
 
   const EmptyList = () => (
     <View style={styles.emptyContainer}>
-       {/* <Image source={IMAGES.STAR_ICON} style={styleBase.starStyle} /> */}
+      {/* <Image source={IMAGES.STAR_ICON} style={styleBase.starStyle} /> */}
       <Text style={styles.emptyText}>No Alerts Triggered</Text>
     </View>
   );
@@ -112,7 +117,7 @@ const styles = StyleSheet.create({
     marginLeft: 15,
   },
   headerText: {
-    marginTop:15,
+    marginTop: 15,
     color: '#2C362C',
     fontFamily: FONTS.RobotoRegular,
     marginBottom: 16,

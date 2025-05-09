@@ -7,6 +7,7 @@ import {
   SafeAreaView,
   TouchableOpacity,
   Image,
+  Text
 } from 'react-native';
 import styles from './styles';
 import { CONSTANT_TEXT, ROUTE_NAME } from '../../../Constants/enums';
@@ -28,6 +29,7 @@ import GradientButton from '../../../Components/Button/GradientButton';
 import SubscriptionAgreementText from '../../../Components/DisclamerContainer/PrivacyPolicy';
 import TitleWithBackBtnHeader from '../../../Components/BackButton/TitleWithBackBtnHeader';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
+import Icon from 'react-native-vector-icons/MaterialIcons';
 
 interface UserPlanDetailScreenProps {
   //   navigation: any;
@@ -113,8 +115,31 @@ const UserPlanDetailScreen: FC<UserPlanDetailScreenProps> = () => {
     )
   };
 
+
+  const UserInfoBox = ({ getProfileSuccess }) => {
+    return (
+      <View style={styles.userInfoBox}>
+        {/* Username */}
+        <View style={{ flexDirection: 'row', alignItems: 'center', maxWidth: '70%' }}>
+          <Icon name="person" size={16} color="#FBB142" style={{ marginRight: 6 }} />
+          <Text numberOfLines={1}
+            ellipsizeMode="tail" style={{ fontSize: 14, color: '#323C47', flexShrink: 1 }}>
+            {getProfileSuccess?.username ?? 'Guest User'}
+          </Text>
+        </View>
+        {/* Phone */}
+        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+          <Icon name="phone" size={16} color="#FBB142" style={{ marginRight: 6 }} />
+          <Text style={{ fontSize: 14, color: '#323C47' }}>
+            {getProfileSuccess?.phoneno ?? 'N/A'}
+          </Text>
+        </View>
+      </View>
+    );
+  };
+
   return (
-    <SafeAreaView style={{ flex: 1 ,backgroundColor:'#F4F5F7'}}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: '#F4F5F7' }}>
       {isLoadingsubscription_plan ? (
         <Loader />
       ) : (
@@ -124,6 +149,7 @@ const UserPlanDetailScreen: FC<UserPlanDetailScreenProps> = () => {
             centerTitle={CONSTANT_TEXT.YOUR_PLAN_DETAIL}
             headerRight={headerRight()}
           />
+          <UserInfoBox getProfileSuccess={getProfileSuccess} />
           <ScrollView showsVerticalScrollIndicator={false} style={styles.scrollviewDe}>
             {!showUpdateModal() && (
               <UpdateProfileModal visible={modalVisible} onClose={handleCloseModal} />

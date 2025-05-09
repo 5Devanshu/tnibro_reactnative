@@ -28,11 +28,11 @@ const styles = StyleSheet.create({
     borderRadius: scaleWidth(8),
     paddingVertical: scaleHeight(14),
     paddingHorizontal: scaleWidth(23),
-    marginTop: scaleHeight(18),
+    marginTop: scaleHeight(15),
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    borderWidth: .75,
+    borderWidth: .7,
     borderColor: '#4A4A4A',
   },
   couponIcon: {

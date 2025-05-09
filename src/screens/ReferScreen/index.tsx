@@ -20,8 +20,8 @@ import styles from './style';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import { referalDetail } from '../../apis/Onboarding/verifyEmailOtpSlice';
 import TitleWithBackBtnHeader from '../../Components/BackButton/TitleWithBackBtnHeader';
-import { goBack } from '../../Navigation/NavigationService';
-import { scaleHeight, styleBase } from '../../Constants/enums';
+import { goBack, navigation } from '../../Navigation/NavigationService';
+import { ROUTE_NAME, scaleHeight, scaleWidth, styleBase } from '../../Constants/enums';
 
 interface ReferScreenProps {
   navigation: any;
@@ -89,6 +89,21 @@ const ReferScreen: FC<ReferScreenProps> = () => {
     }
   };
 
+  const headerRight = () => {
+    return (
+      <TouchableOpacity style={{ marginRight: 20 }}
+        onPress={() => {
+          navigation(ROUTE_NAME.REFER_HISTORY, {
+            shareReferralCode,
+            referralCode,
+          });
+        }}>
+        <Image source={IMAGES.HISTORY_ICON} style={{resizeMode:'contain', height: scaleHeight(22),
+            width: scaleWidth(22)}} />
+      </TouchableOpacity>
+    )
+  };
+
   const referredCount =
     isreferalDetailSuccess?.response?.referred_user?.toString() || '0';
   const subscribedCount =
@@ -96,7 +111,7 @@ const ReferScreen: FC<ReferScreenProps> = () => {
 
   return (
     <SafeAreaView style={{ backgroundColor: '#F4F5F7' }}>
-      <TitleWithBackBtnHeader onPressBackArrow={goBack} centerTitle="Refer & Earn" />
+      <TitleWithBackBtnHeader onPressBackArrow={goBack} centerTitle="Refer & Earn" headerRight={headerRight()} />
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingBottom: 200 }}
@@ -145,13 +160,17 @@ const ReferScreen: FC<ReferScreenProps> = () => {
           <Text style={styles.textShareyoucode}>Invite Friends</Text>
         </TouchableOpacity>
 
-        <View
+        <TouchableOpacity activeOpacity={1}  onPress={() => {
+          navigation(ROUTE_NAME.REFER_HISTORY, {
+            shareReferralCode,
+            referralCode,
+          });
+        }}
           style={[
             styles.Countcontainer,
             {
               paddingVertical: scaleHeight(10),
               borderColor: '#BCBCBC',
-              position: 'relative',
             },
           ]}
         >
@@ -169,7 +188,7 @@ const ReferScreen: FC<ReferScreenProps> = () => {
             </View>
             <Image source={IMAGES.refercountimg} style={styles.referImage} />
           </View>
-        </View>
+        </TouchableOpacity>
       </ScrollView>
     </SafeAreaView>
   );

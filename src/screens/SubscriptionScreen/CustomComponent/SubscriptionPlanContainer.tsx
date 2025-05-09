@@ -6,26 +6,26 @@ import FONTS from '../../../Constants/enums/Fonts';
 import SubscriptionPrize from './SubscriptionPrize';
 import FeaturesList from './FeaturesList';
 
-const SubscriptionPlanContainer = ({ 
-  item, 
-  planListItem, 
-  handleSubscriptionContainer, 
-  setSelectPlan, 
-  setSelectedItem, 
-  setCouponCode, 
-  selectedItem, 
-  handleubscriptionPrize, 
-  selectPlan 
+const SubscriptionPlanContainer = ({
+  item,
+  planListItem,
+  handleSubscriptionContainer,
+  setSelectPlan,
+  setSelectedItem,
+  setCouponCode,
+  selectedItem,
+  handleubscriptionPrize,
+  selectPlan
 }) => {
   const isSelected = planListItem?.plan_name === item?.plan_name;
 
   return (
     <View style={[
-      styles.container, 
+      styles.container,
       !isSelected && styles.selectedContainer
     ]}>
-      <TouchableOpacity 
-        style={styles.touchableContainer} 
+      <TouchableOpacity
+        style={styles.touchableContainer}
         onPress={() => handleSubscriptionContainer(item)}
       >
         <View style={styles.innerContainer}>
@@ -34,9 +34,11 @@ const SubscriptionPlanContainer = ({
               source={IMAGES.LOGOSTOCKYAARI}
               style={styles.logo}
             />
-            <Text style={styles.planText} allowFontScaling={false}>
+            {!isSelected ? <Text style={styles.planText} allowFontScaling={false}>
+              {item?.plan_name || 'Premium Plans'} {` (₹${item?.data[0]?.price})`}
+            </Text> : <Text style={styles.planText} allowFontScaling={false}>
               {item?.plan_name || 'Premium Plans'}
-            </Text>
+            </Text>}
           </View>
 
           <Image
@@ -56,15 +58,15 @@ const SubscriptionPlanContainer = ({
                 item={item}
                 selectedItem={selectedItem}
                 handleSubscriptionPrize={handleubscriptionPrize}
-                // setSelectPlan={setSelectPlan}
-                // setSelectedItem={setSelectedItem}
-                // setCouponCode={setCouponCode}
+              // setSelectPlan={setSelectPlan}
+              // setSelectedItem={setSelectedItem}
+              // setCouponCode={setCouponCode}
               />
             )}
             keyExtractor={(item, index) => index.toString()}
             showsHorizontalScrollIndicator={false}
           />
-          <FeaturesList selectPlan={selectPlan} />
+          <FeaturesList selectPlan={selectPlan} planDetails={planListItem?.data} />
         </View>
       )}
     </View>
@@ -82,7 +84,7 @@ const styles = StyleSheet.create({
   },
   selectedContainer: {
     borderColor: '#228B22',
-    borderWidth: 1, 
+    borderWidth: 1,
   },
   touchableContainer: {
     borderRadius: 3,

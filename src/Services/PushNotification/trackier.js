@@ -33,7 +33,7 @@ export async function sendTrackierEvent(eventData) {
 export async function setUserPropertyWithTrackierId() {
   try {
     const trackierId = await getTrackierId();
-    await analytics().setUserProperty('ct_objectId', trackierId);
+    await analytics().setUserProperty('app_remove', trackierId);
   } catch (error) {
   }
 }

@@ -26,6 +26,7 @@ import { Loader } from '../../Components/Loader';
 import { useDispatch, useSelector } from 'react-redux';
 import { useIsFocused } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { TrackierSDK, TrackierEvent } from 'react-native-trackier';
 import {
   editProfileData,
   editProfileReset,
@@ -329,6 +330,28 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
           };
           dispatch(PaymentVerify({ ...dataobj, ...paymentObj }));
           sendTrackierEvent(trackierObj)
+          let eventId = "";
+          switch (NET_PAYABLE_AMOUNT) {
+            case 179:
+              eventId = "RH87NuJIvl";
+              break;
+            case 349:
+              eventId = "dkzzE2Jldl";
+              break;
+            case 849:
+              eventId = "p2nvfyax2Z";
+              break;
+            case 1799:
+              eventId = "q2oomxKaal";
+              break;
+            default:
+              break;
+          }
+          if (eventId) {
+            var trackierEvent = new TrackierEvent(eventId);
+            TrackierSDK.setUserId(userid);
+            TrackierSDK.trackEvent(trackierEvent);
+          }
           AppEventsLogger.logEvent('thankyou_event_fb', {
             status: 'Success',
             amount: paymentObj.amount,

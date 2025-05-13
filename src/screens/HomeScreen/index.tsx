@@ -31,6 +31,8 @@ import { deepLinkPayment, uploadFcmToken } from '../../apis/Onboarding/authentic
 import analytics from '../../Services/PushNotification/analytics';
 import { advertisement_Banner, getHomeScreen, home_stock_screen, } from '../../apis/Onboarding/HomeScreenApi/HomeScreenSlice';
 import UserRatingModal from './userRating';
+import AnnouncementBanner from '../Dashboard/AnnouncementBanner';
+import { getTicker } from '../../apis/Onboarding/TickerSlice';
 
 const HomeScreen: React.FC = () => {
   const dispatch = useDispatch();
@@ -46,6 +48,8 @@ const HomeScreen: React.FC = () => {
   const phoneno = response.phoneno ?? '';
   const TinymceData = useSelector((state: any) => state.TinymceSlice);
   const { isTinymceSuccess } = TinymceData;
+  const tickData = useSelector((state: any) => state.tickerSlice);
+  const { istickerSuccess } = tickData;
   const {
     isLoading,
     ishomeScreemSuccess,
@@ -87,6 +91,7 @@ const HomeScreen: React.FC = () => {
       dispatch(getHomeScreen({ userid }));
       dispatch(home_stock_screen({ userid }));
       dispatch(advertisement_Banner());
+      dispatch(getTicker({ userid }));
       var trackierEvent = new TrackierEvent("9EG3qxlz9O");
       trackierEvent.param1 = isPremiumUser === true ? 'paid_user' : 'trial_user';
       TrackierSDK.setUserId(userid);
@@ -153,41 +158,52 @@ const HomeScreen: React.FC = () => {
 
   useEffect(() => {
     const handleUrl = (url) => {
-      if (url) {
-        const parsed = queryString.parseUrl(url);
-        const { p1, stockname } = parsed.query;
-        const symbolDetails = getSymbolDetails(stockname);
-        // Navigate to detailStockPage if required
-        if (p1 === 'detailStockPage') {
-          navigation.navigate('SearchDetailScreen', {
-            symbol: stockname?.split("|")[1],
-            segment: 'cash',
-          })
-        } else if (p1 === 'nifty') {
-          navigation.navigate(ROUTE_NAME.RECENT_TRADE, {
-            symbol: symbolDetails,
-            trade_timeframe: 'swing',
-          })
-        } else if (p1 === 'SubscriptionScreen') {
-          navigation.navigate('SubscriptionScreen');
-        } else if (p1 === 'TopupPage') {
-          navigation.navigate(ROUTE_NAME.UPGRADE_PLAN_SCREEN);
-        } else if (url.includes('?Basic179')) {
-          dispatch(deepLinkPayment(true));
-        }
+      if (!url) return;
+      const DEEP_LINK_TIMEOUT = 500;
+      const { query } = queryString.parseUrl(url);
+      const { p1, stockname } = query || {};
+      const symbolDetails = getSymbolDetails(stockname);
+      const symbol = stockname?.split('|')[1];
+  
+      switch (p1) {
+        case 'detailStockPage':
+          return setTimeout(() => {
+            navigation.navigate('SearchDetailScreen', {
+              symbol,
+              segment: 'cash',
+            });
+          }, DEEP_LINK_TIMEOUT);
+  
+        case 'nifty':
+          return setTimeout(() => {
+            navigation.navigate(ROUTE_NAME.RECENT_TRADE, {
+              symbol: symbolDetails,
+              trade_timeframe: 'swing',
+            });
+          }, DEEP_LINK_TIMEOUT);
+  
+        case 'SubscriptionScreen':
+          return setTimeout(() => {
+            navigation.navigate('SubscriptionScreen');
+          }, DEEP_LINK_TIMEOUT);
+  
+        case 'TopupPage':
+          return navigation.navigate(ROUTE_NAME.UPGRADE_PLAN_SCREEN);
+  
+        default:
+          if (url.includes('?Basic179')) {
+            dispatch(deepLinkPayment(true));
+            return setTimeout(() => {
+              navigation.navigate('SubscriptionScreen');
+            }, DEEP_LINK_TIMEOUT);
+          }
       }
     };
-
-    // App opened via a deep link
-    Linking.getInitialURL().then((url) => {
-      handleUrl(url);
-    });
-
-    // App already running
-    const linkingListener = Linking.addEventListener('url', (event) => {
-      handleUrl(event.url);
-    });
-
+  
+    // Handle initial and future deep links
+    Linking.getInitialURL().then(handleUrl);
+    const linkingListener = Linking.addEventListener('url', ({ url }) => handleUrl(url));
+  
     return () => {
       linkingListener.remove();
     };
@@ -394,6 +410,7 @@ const HomeScreen: React.FC = () => {
         <ScrollView showsVerticalScrollIndicator={false}>
           {/* ----------  banner upload // home_advertisment ------- */}
           {bannerUrl && <AdvertismentComponent bannerUrl={bannerUrl} onPress={() => navigation.navigate('SubscriptionScreen')} />}
+          {istickerSuccess[0] && <AnnouncementBanner istickerSuccess={istickerSuccess} />}
           {/* -------- Telegram---------- */}
           <TouchableOpacity style={styleBase.telegram} activeOpacity={0.9} onPress={() => Linking.openURL('https://t.me/+arTIQ2U2fOllODY1').catch(() => console.log("Cannot open Telegram"))} >
             <Image source={IMAGES.TelegramBanner}

@@ -15,6 +15,7 @@ import { getTinymce } from '../../../apis/Onboarding/TinymceApi/TinymceSlice';
 import TitleWithBackBtnHeader from '../../../Components/BackButton/TitleWithBackBtnHeader';
 import AdvertismentComponent from '../../../screens/HomeScreen/AdvertismentComponent';
 import analytics from '../../../Services/PushNotification/analytics';
+import AnnouncementBanner from '../../../screens/Dashboard/AnnouncementBanner';
 
 interface DataItem {
   symbol: string;
@@ -29,7 +30,8 @@ const NiftyBankniftyScreen: React.FC = () => {
   const { isloading, isindicesTradeSuccess } = TradeSliceData;
   const paymentData = useSelector((state: any) => state.CreateSubscSlice);
   const { isPremiumUser } = paymentData;
-
+  const tickData = useSelector((state: any) => state.tickerSlice);
+  const { istickerSuccess } = tickData;
   const TinymceData = useSelector((state: any) => state.TinymceSlice);
   const { isTinymceSuccess } = TinymceData;
   const [userGuideModalVisible, setuserGuideModalVisible] = React.useState(false);
@@ -149,13 +151,14 @@ const NiftyBankniftyScreen: React.FC = () => {
   return (
     <MainContainer bgColor={COLORS.PrimaryBackGround}>
       <TitleWithBackBtnHeader
-        centerTitle="NIfty/BankNifty/FinNifty"
+        centerTitle="Nifty/BankNifty/FinNifty"
         onPressBackArrow={() => goBack()}
       />
       {isloading ? (
         <Loader />
       ) : (
         <View style={styles.container}>
+          {istickerSuccess[0] && <AnnouncementBanner istickerSuccess={istickerSuccess} />}
           <FlatList
             ListHeaderComponent={<Header />}
             data={indicesTradeData}

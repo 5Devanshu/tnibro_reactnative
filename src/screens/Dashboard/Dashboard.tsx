@@ -24,7 +24,6 @@ import {
   getScreenerData,
   resetDashboardTabData,
 } from '../../apis/Onboarding/dashboardTabDataSlice';
-import { getTicker } from '../../apis/Onboarding/TickerSlice';
 import { scaleHeight, scaleWidth } from '../../Constants/enums/Dimensions';
 import { CONSTANT_TEXT } from '../../Constants/enums/constantText';
 import IMAGES from '../../Constants/enums/ImagesEnum';
@@ -486,14 +485,6 @@ const Dashboard: React.FC<any> = (props: any) => {
       dispatch(getDashboardTabData(payload));
     });
   }, [selectData]);
-  useEffect(() => {
-    AsyncStorage.getItem('userId').then(userid => {
-      let payload = {
-        userid: userid,
-      };
-      dispatch(getTicker(payload));
-    });
-  }, []);
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: '#FFF', marginTop: Platform.OS === 'android' ? scaleHeight(10) : 0, }} >

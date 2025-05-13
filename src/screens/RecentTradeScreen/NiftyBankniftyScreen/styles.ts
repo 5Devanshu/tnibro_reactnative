@@ -28,6 +28,7 @@ const styles = StyleSheet.create({
     borderRadius: scaleWidth(11),
     marginBottom: scaleHeight(24),
     marginHorizontal: scaleWidth(20),
+    marginTop:5
   },
   mainContainer: {
     paddingVertical: scaleHeight(28),

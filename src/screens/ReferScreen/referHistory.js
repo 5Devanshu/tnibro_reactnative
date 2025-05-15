@@ -8,6 +8,7 @@ import {
   Image,
   FlatList,
   ActivityIndicator,
+  Platform,
 } from 'react-native';
 import TitleWithBackBtnHeader from '../../Components/BackButton/TitleWithBackBtnHeader';
 import { goBack } from '../../Navigation/NavigationService';
@@ -50,11 +51,11 @@ export default function ReferHistory({ route }) {
         });
 
         setReferralUsers(
-  (response.data?.data || []).sort((a, b) => {
-    // Sort so that items with plan_activate_status === true come first
-    return (b.plan_activate_status === true) - (a.plan_activate_status === true);
-  })
-);
+          (response.data?.data || []).sort((a, b) => {
+            // Sort so that items with plan_activate_status === true come first
+            return (b.plan_activate_status === true) - (a.plan_activate_status === true);
+          })
+        );
       } catch (err) {
         console.error('Referral history error:', err?.message || err);
         setError('Failed to load referral history.');
@@ -80,7 +81,7 @@ export default function ReferHistory({ route }) {
 
         {/* User Info + Capsule in row */}
         <View style={styles.userInfoWrapper}>
-          <View style={{width:'70%'}}>
+          <View style={{ width: '70%' }}>
             <Text numberOfLines={1} style={styles.userName}>{name}</Text>
             <Text style={styles.userDetail}>{item.phoneno}</Text>
           </View>
@@ -273,11 +274,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 20,
-    width:'30%'
+    width: '30%'
   },
   statusText: {
     color: '#fff',
-    fontSize: 12,
+    fontSize: Platform.OS === 'ios' ? 9.5 : 12,
     fontWeight: 'bold',
+
   },
 });

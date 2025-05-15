@@ -26,13 +26,17 @@ function App() {
     var env = apiEnviornment === 'PRODUCTION' ? TrackierConfig.EnvironmentProduction : TrackierConfig.EnvironmentDevelopment
     var trackierConfig = new TrackierConfig(sdkID, env);
     trackierConfig.setAppSecret(secretID, secretKey); //Pass secretId in first param and secretKey in second param
+
+    console.log("Setting deferred deeplink listener...");
     trackierConfig.setDeferredDeeplinkCallbackListener(function (uri) {
       console.log("Deferred Deeplink Callback received");
       console.log("URL: " + uri);
     });
+    console.log("TrackierSDK initializing...");
     TrackierSDK.initialize(trackierConfig);
     setUserPropertyWithTrackierId()
   }, [])
+
 
   useEffect(() => {
     // Initialize Facebook SDK

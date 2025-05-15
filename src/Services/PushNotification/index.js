@@ -36,6 +36,7 @@ const OneSignalConfig = () => {
     OneSignal.setNotificationOpenedHandler(notification => {
       // console.log('notification======', notification);
       const additionalData = notification.notification.additionalData;
+      console.log(notification.notification,"{{{{",additionalData)
       if (additionalData && additionalData.screen) {
         if (additionalData?.screen === 'NewsScreen') {
           navigation(ROUTE_NAME.NEWS_SCREEN, {selectedIndex: additionalData.selectedIndex});

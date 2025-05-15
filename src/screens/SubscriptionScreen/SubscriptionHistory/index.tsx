@@ -1,5 +1,5 @@
-import React, { FC, useEffect, useCallback, useState, memo } from 'react';
-import { View, Text, TouchableOpacity, FlatList, StyleSheet } from 'react-native';
+import React, { FC, useEffect, useCallback, useState, memo, useRef } from 'react';
+import { View, Text, TouchableOpacity, StyleSheet, Animated } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import { useIsFocused, useNavigation } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -13,11 +13,16 @@ import { formatDate_InNumber } from '../../../screens/Dashboard/TableComponent/u
 import MainContainer from '../../../Components/MainContainer';
 import { addCommaToCurrency } from '../../../utils/digitCommaSeparator';
 import styles from './styles';
-import Entypo from 'react-native-vector-icons/Entypo'
+import Entypo from 'react-native-vector-icons/Entypo';
+
+const CARD_HEIGHT = 110;
+const PADDING = 10;
+const SPACING = CARD_HEIGHT + PADDING;
 
 const SubscriptionHistory: FC = () => {
   const dispatch = useDispatch();
   const isFocused = useIsFocused();
+  const scrollY = useRef(new Animated.Value(0)).current;
   const { ishistoryload, ispayment_historySuccess } = useSelector(state => state.CreateSubscSlice);
 
   const [userPayment, setUserPayment] = useState([]);
@@ -37,7 +42,7 @@ const SubscriptionHistory: FC = () => {
     }
   }, [ispayment_historySuccess]);
 
-  const PlanContainer = memo(({ item }) => {
+  const PlanContainer = memo(({ item, index }) => {
     const navigation = useNavigation();
 
     const handlePress = () => navigation.navigate('InvoiceScreen', { id: item.id });
@@ -47,34 +52,58 @@ const SubscriptionHistory: FC = () => {
       color: item.payment_refund ? COLORS.Binance_green : item.payment_status === false ? COLORS.Binance_red : COLORS.Binance_green,
     });
 
+    const inputRange = [
+      -1,
+      0,
+      SPACING * index,
+      SPACING * (index + 2),
+    ];
+
+    const scale = scrollY.interpolate({
+      inputRange,
+      outputRange: [1, 1, 1, 0.85],
+      extrapolate: 'clamp',
+    });
+
+    const opacity = scrollY.interpolate({
+      inputRange,
+      outputRange: [1, 1, 1, 0],
+      extrapolate: 'clamp',
+    });
+
+    const translateY = scrollY.interpolate({
+      inputRange,
+      outputRange: [0, 0, 0, -20],
+      extrapolate: 'clamp',
+    });
+
     return (
-      <TouchableOpacity style={style.cardContainer} onPress={handlePress}>
-        <View style={style.inrowSpaceBetween}>
-          <View>
-            <Text style={style.txtHead}>
-              {item.product.charAt(0).toUpperCase() + item.product.slice(1).toLowerCase()}
-            </Text>
-            {item.payment_id && (
-              <>
-                <Text style={style.transactionNo}>Transaction No : <Text style={style.transactionNo}>{item.payment_id}</Text></Text>
-
-              </>
-            )}
+      <Animated.View
+        style={[style.cardContainer, { transform: [{ scale }, { translateY }], opacity }]}
+      >
+        <TouchableOpacity onPress={handlePress}>
+          <View style={style.inrowSpaceBetween}>
+            <View>
+              <Text style={style.txtHead}>
+                {item.product.charAt(0).toUpperCase() + item.product.slice(1).toLowerCase()}
+              </Text>
+              {item.payment_id && (
+                <Text style={style.transactionNo}>
+                  Transaction No : <Text style={style.transactionNo}>{item.payment_id}</Text>
+                </Text>
+              )}
+            </View>
+            <Text style={style.txtAmount}>₹ {addCommaToCurrency(item.amount)}</Text>
           </View>
-          <Text style={style.txtAmount}>₹ {addCommaToCurrency(item.amount)}</Text>
-        </View>
-        <View style={{
-          flexDirection: 'row',
-          alignItems: 'center',
-        }}>
-          <Entypo name={'calendar'}
-            size={15}
-            color={'#4A4A4A'} />
-          <Text style={style.dateNo}>{formatDate_InNumber(item.payment_date)}</Text>
-        </View>
 
-        <Text style={[style.txtActive, { color: getStatus().color }]}>{getStatus().text}</Text>
-      </TouchableOpacity>
+          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+            <Entypo name={'calendar'} size={15} color={'#4A4A4A'} />
+            <Text style={style.dateNo}>{formatDate_InNumber(item.payment_date)}</Text>
+          </View>
+
+          <Text style={[style.txtActive, { color: getStatus().color }]}>{getStatus().text}</Text>
+        </TouchableOpacity>
+      </Animated.View>
     );
   });
 
@@ -84,11 +113,20 @@ const SubscriptionHistory: FC = () => {
       {ishistoryload ? (
         <Loader />
       ) : (
-        <FlatList
+        <Animated.FlatList
           data={userPayment}
-          renderItem={({ item }) => <PlanContainer item={item} />}
+          renderItem={({ item, index }) => <PlanContainer item={item} index={index} />}
           keyExtractor={(item, index) => index.toString()}
-          ListEmptyComponent={<View style={styles.noDataView}><Text style={styles.noDataTitle}>No History Found</Text></View>}
+          contentContainerStyle={{ paddingVertical: 8 }}
+          onScroll={Animated.event(
+            [{ nativeEvent: { contentOffset: { y: scrollY } } }],
+            { useNativeDriver: true }
+          )}
+          ListEmptyComponent={
+            <View style={styles.noDataView}>
+              <Text style={styles.noDataTitle}>No History Found</Text>
+            </View>
+          }
           showsVerticalScrollIndicator={false}
         />
       )}
@@ -120,7 +158,7 @@ const style = StyleSheet.create({
     color: '#000',
   },
   transactionNo: {
-    marginTop:3,
+    marginTop: 3,
     fontSize: 12,
     fontWeight: '500',
     color: '#000',

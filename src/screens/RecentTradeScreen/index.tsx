@@ -51,7 +51,7 @@ const RecentTradeScreen: React.FC = ({ route }) => {
 
   const paymentData = useSelector((state: any) => state.CreateSubscSlice);
   const { active_PlanCode } = paymentData;
-  const isEligiblePlan = ["NEWYEAR349", "GOLD849", "ANNUAL_UPGRADE"].includes(active_PlanCode);
+  const isEligiblePlan = ["NEWYEAR349", "GOLD849", "ANNUAL_UPGRADE","ADV4499"].includes(active_PlanCode);
   
   const [tradeData, setTradeData] = useState([]);
   const slicedTradeData = tradeData && tradeData.slice(1);

@@ -61,7 +61,7 @@ const Dashboard: React.FC<any> = (props: any) => {
   const tickData = useSelector((state: any) => state.tickerSlice);
   const paymentData = useSelector((state: any) => state.CreateSubscSlice);
   const { active_PlanCode } = paymentData;
-  const isEligiblePlan = ["NEWYEAR349", "GOLD849", "ANNUAL_UPGRADE", "NEW349"].includes(active_PlanCode);
+  const isEligiblePlan = ["NEWYEAR349", "GOLD849", "ANNUAL_UPGRADE", "NEW349","ADV4499"].includes(active_PlanCode);
   const HomeScreeneData = useSelector((state: any) => state.HomeScreenSlice);
   const { isAdvertisementBannerSuccess } = HomeScreeneData;
   const currentScreen = 'Dashboard'; // Get the current screen name

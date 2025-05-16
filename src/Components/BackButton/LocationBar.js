@@ -24,16 +24,18 @@ const LocationBar = ({
   const authenticationData = useSelector((state: any) => state.authentication);
   const paymentData = useSelector((state: any) => state.CreateSubscSlice);
   const { active_PlanCode } = paymentData;
-  const isEligiblePlan = ["NEWYEAR349", "GOLD849", "ANNUAL_UPGRADE", "NEW349"].includes(active_PlanCode);
+  const isEligiblePlan = ["NEWYEAR349", "GOLD849", "ANNUAL_UPGRADE", "NEW349","ADV4499"].includes(active_PlanCode);
   let planColor = "#FFFFFF"; // Default: White
 
   if (["NEWYEAR349", "NEW349"].includes(active_PlanCode)) {
-    planColor = "#C0C0C0"; // Silver
-  } else if (active_PlanCode === "GOLD849") {
-    planColor = "#FFD700"; // Gold
-  } else if (active_PlanCode === "ANNUAL_UPGRADE") {
-    planColor = "#B9F2FF"; // Diamond
-  }
+  planColor = "#C0C0C0"; // Silver
+} else if (active_PlanCode === "GOLD849") {
+  planColor = "#FFD700"; // Gold
+} else if (active_PlanCode === "ANNUAL_UPGRADE") {
+  planColor = "#B9F2FF"; // Diamond
+} else if (active_PlanCode === "ADV4499") {
+  planColor = "#FFFF00"; // Yellow
+}
 
   const onPressAlert = () => navigation(ROUTE_NAME.ALERT_SCREEN);
   const goBackAction = () => goBack();

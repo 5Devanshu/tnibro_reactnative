@@ -368,6 +368,7 @@ const styles = StyleSheet.create({
   gainIcon: {
     height: scaleHeight(10),
     width: scaleWidth(12),
+    resizeMode:'contain'
   },
   netGainValue: {
     fontSize: normalizeFont(12),

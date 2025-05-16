@@ -7,6 +7,7 @@ import {Loader} from '../../../Components/Loader';
 import {useDispatch, useSelector} from 'react-redux';
 import SortDropDown from '../SortDropDown';
 import {AdvisoryOpenTrade} from '../../../apis/Onboarding/AdvisoryTradeApi/AdvisoryTradeSlice';
+import IMAGES from '../../../Constants/enums/ImagesEnum';
 
 const DropdownData = [
   {label: 'Short Term', value: 's'},
@@ -33,6 +34,7 @@ const OpenTradeAdvisory = () => {
   const renderEmpty = () => {
     return (
       <View style={styleBase.emptyContainer}>
+          <Image source={IMAGES.noRecord2} style={{ marginTop: 100, resizeMode: 'contain', height: 200, width: 200 }}/>
         <Text allowFontScaling={false} style={styles.emptytexthead}>
           No Data Available Yet
         </Text>
@@ -80,7 +82,6 @@ const styles = StyleSheet.create({
   emptytexthead: {
     color: COLORS.Black,
     fontSize: normalizeFont(25),
-    marginTop: scaleHeight(200),
     fontFamily: FONTS.RobotoBlack,
   },
   emptytexttitle: {

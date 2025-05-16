@@ -68,7 +68,7 @@ const InvoiceScreen = ({ route }) => {
       ) : (
         <View style={styles.container}>
           <ScrollView style={styles.scrollView} showsVerticalScrollIndicator={false}>
-            <Image source={IMAGES.Logotnibro_New} style={styles.logo} />
+            <Image source={IMAGES.App_Logo} style={styles.logo} />
 
             <Text style={styles.companyInfo} allowFontScaling={false}>
               STOCK YAARI TECHNOLOGIES pvt. ltd.{'\n'}2nd Floor, Plot No 756{'\n'}Udyog Vihar Phase
@@ -147,10 +147,10 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   logo: {
-    height: 71,
-    width: 120,
+    height: 100,
+    width: 100,
+    borderRadius:50,
     resizeMode: 'contain',
-    paddingTop: 5,
   },
   companyInfo: {
     color: '#000',

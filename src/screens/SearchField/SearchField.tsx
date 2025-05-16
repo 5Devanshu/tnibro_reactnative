@@ -116,8 +116,9 @@ const SearchScreen: React.FC<SearchScreenProps> = () => {
             />
           ) : (
             <View style={styles.noResultView}>
+              <Image source={IMAGES.noRecord1} style={{ resizeMode: 'contain', height: 200, width: 200 }} />
               <Text allowFontScaling={false} style={{ color: 'black' }}>
-                No results found...
+                No results Found !
               </Text>
             </View>
           )}

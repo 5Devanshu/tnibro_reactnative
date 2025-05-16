@@ -1,11 +1,12 @@
 import React, {useEffect, useState} from 'react';
-import {View, Text, StyleSheet} from 'react-native';
+import {View, Text, StyleSheet,Image} from 'react-native';
 import {useSelector} from 'react-redux';
 import {sortAllData} from '../sortUtils'; // Import the sorting utility function
 import {Loader} from '../../../Components/Loader';
 import {COLORS, normalizeFont, scaleHeight, styleBase} from '../../../Constants/enums';
 import FONTS from '../../../Constants/enums/Fonts';
 import OpenTradeTable from '../OpenTradeTable';
+import IMAGES from '../../../Constants/enums/ImagesEnum';
 
 const GreenSignalTrade = () => {
   const [selectedSort, setSelectedSort] = useState('all');
@@ -51,6 +52,7 @@ const GreenSignalTrade = () => {
   const RenderEmpty = () => {
     return (
       <View style={styleBase.emptyContainer}>
+        <Image source={IMAGES.noRecord2} style={{  resizeMode: 'contain', height: 200, width: 200 }}/>
         <Text allowFontScaling={false} style={styles.emptytexthead}>
           No Data Available Yet
         </Text>
@@ -95,7 +97,6 @@ const styles = StyleSheet.create({
   emptytexthead: {
     color: COLORS.Black,
     fontSize: normalizeFont(25),
-    // marginTop: scaleHeight(200),
     fontFamily: FONTS.RobotoBlack,
   },
   emptytexttitle: {

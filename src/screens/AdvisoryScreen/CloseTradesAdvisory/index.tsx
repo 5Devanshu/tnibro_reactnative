@@ -34,6 +34,7 @@ const CloseTradesAdvisory = () => {
   const renderEmpty = () => {
     return (
       <View style={styleBase.emptyContainer}>
+        <Image source={IMAGES.noRecord2} style={{ marginTop: 100, resizeMode: 'contain', height: 200, width: 200 }}/>
         <Text allowFontScaling={false} style={styles.emptytexthead}>
           No Data Available Yet
         </Text>
@@ -81,7 +82,6 @@ const styles = StyleSheet.create({
   emptytexthead: {
     color: COLORS.Black,
     fontSize: normalizeFont(25),
-    marginTop: scaleHeight(200),
     fontFamily: FONTS.RobotoBlack,
   },
   emptytexttitle: {

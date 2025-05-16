@@ -163,7 +163,7 @@ const WatchListTable: React.FC<WatchListProps> = ({ navigation, route }) => {
           )
         ) : noTabClickData ? (
           <View style={styles.nodataContainer}>
-            <Image source={IMAGES.Alert} style={styles.imageNodata} />
+            <Image source={IMAGES.noRecord1} style={styles.imageNodata} />
             <Text allowFontScaling={false} style={styles.textNoData}>
               {CONSTANT_TEXT.NO_DATA_FOUNG}
             </Text>

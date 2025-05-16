@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from 'react';
-import {View, StyleSheet, Text} from 'react-native';
+import {View, StyleSheet, Text ,Image} from 'react-native';
 import {useDispatch, useSelector} from 'react-redux';
 import {sortAllData} from '../sortUtils';
 import {Loader} from '../../../Components/Loader';
@@ -8,6 +8,7 @@ import FONTS from '../../../Constants/enums/Fonts';
 import {OpenTradeRedAlert} from '../../../apis/Onboarding/HomeScreenApi/HomeScreenSlice';
 import {useIsFocused} from '@react-navigation/native';
 import OpenTradeTable from '../OpenTradeTable';
+import IMAGES from '../../../Constants/enums/ImagesEnum';
 
 const RedAlertTrade = () => {
   const dispatch = useDispatch();
@@ -65,6 +66,7 @@ const RedAlertTrade = () => {
   const RenderEmpty = () => {
     return (
       <View style={styleBase.emptyContainer}>
+        <Image source={IMAGES.noRecord2} style={{ resizeMode: 'contain', height: 200, width: 200 }}/>
         <Text allowFontScaling={false} style={styles.emptytexthead}>
           No Data Available Yet
         </Text>

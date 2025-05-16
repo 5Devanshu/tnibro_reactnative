@@ -1,10 +1,11 @@
 import React, {useEffect, useState} from 'react';
-import {View, StyleSheet, Text, LayoutAnimation, FlatList, TouchableOpacity} from 'react-native';
+import {View, StyleSheet, Text, LayoutAnimation, FlatList, Image} from 'react-native';
 import {useSelector} from 'react-redux';
 import {COLORS, normalizeFont, scaleHeight, scaleWidth, styleBase} from '../../../Constants/enums';
 import FONTS from '../../../Constants/enums/Fonts';
 import {Loader} from '../../../Components/Loader';
 import TradingCallsCards from '../TradingCallsCards';
+import IMAGES from '../../../Constants/enums/ImagesEnum';
 
 const CloseTradesCalls = props => {
   const {activeOption,message} = props;
@@ -32,6 +33,7 @@ const CloseTradesCalls = props => {
   const renderEmpty = () => {
     return (
       <View style={styleBase.emptyContainer}>
+        <Image source={IMAGES.noRecord2} style={{ marginTop: 100, resizeMode: 'contain', height: 200, width: 200 }}/>
         <Text allowFontScaling={false} style={styles.emptytexthead}>
           No Data Available Yet
         </Text>
@@ -93,7 +95,6 @@ const styles = StyleSheet.create({
   emptytexthead: {
     color: COLORS.Black,
     fontSize: normalizeFont(25),
-    marginTop: scaleHeight(200),
     fontFamily: FONTS.RobotoBlack,
   },
   emptytexttitle: {

@@ -29,7 +29,6 @@ import DeactiveOtpScreen from './src/screens/HelpScreen/DeactivateAccount/Deacti
 import DeactiveSubmit from './src/screens/HelpScreen/DeactivateAccount/DeactiveSubmit';
 import SectorStocksScreen from './src/screens/Categories/SectorStocks';
 import NewListingScreen from './src/screens/NewListingScreen';
-import PlanDetailScreen from './src/screens/SubscriptionScreen/PlanDetail/PlanDetainScreen';
 import PriceActionScreen from './src/screens/PriceAction';
 import WebViewPage from './src/screens/WebViewPage';
 import {ROUTE_NAME} from './src/Constants/enums';
@@ -292,11 +291,6 @@ export default function Routes() {
       <Stack.Screen
         name={ROUTE_NAME.NEW_LISTING}
         component={NewListingScreen}
-        options={{headerShown: false}}
-      />
-      <Stack.Screen
-        name={ROUTE_NAME.PLAN_DETAIL_SCREEN}
-        component={PlanDetailScreen}
         options={{headerShown: false}}
       />
       <Stack.Screen

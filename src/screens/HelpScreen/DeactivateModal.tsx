@@ -32,7 +32,7 @@ const DeactivateModal = (props: any) => {
                 alt=""
                 resizeMode="contain"
                 style={styles.sortIcon}
-                source={IMAGES.Rejected}
+                source={IMAGES.REFUND_SCREEN.Refundcancel}
               />
             </TouchableOpacity>
           </View>
@@ -90,8 +90,8 @@ const styles = StyleSheet.create({
     top: -10,
   },
   sortIcon: {
-    height: 30,
-    width: 30,
+    height: 25,
+    width: 25,
   },
   maincontainer: {
     borderRadius: scaleWidth(16),

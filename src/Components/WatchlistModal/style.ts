@@ -30,8 +30,8 @@ const styles = StyleSheet.create({
     top: -10,
   },
   sortIcon: {
-    height: 30,
-    width: 30,
+   height: 25,
+    width: 25,
     resizeMode:'contain'
   },
   txtheading: {

@@ -149,7 +149,7 @@ const EditAlertModal = ({ isVisible, onClose, alertId, alertPrice, defaultalertT
             <View style={{ alignItems: 'center', marginTop: 20,marginHorizontal:15 }}>
               <View style={{ backgroundColor: 'white', borderRadius: 15, padding: 35 }}>
                 <TouchableOpacity onPress={handleClose} style={styles.closeContainer}>
-                  <Image source={IMAGES.Rejected} style={styles.sortIcon} />
+                  <Image source={IMAGES.REFUND_SCREEN.Refundcancel} style={styles.sortIcon} />
                 </TouchableOpacity>
                 <SelectAlert
                   handleSubmit={handleSubmit}
@@ -176,8 +176,8 @@ const styles = StyleSheet.create({
     top: -10,
   },
   sortIcon: {
-    height: 30,
-    width: 30,
+    height: 25,
+    width: 25,
   },
   button: {
     flex: 1,

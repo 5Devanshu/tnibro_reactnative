@@ -136,7 +136,7 @@ const WatchListPopUp = (props: any) => {
               <TouchableOpacity onPress={() => onCancel()}>
                 <Image
                   style={styles.sortIcon}
-                  source={IMAGES.Rejected}
+                  source={IMAGES.REFUND_SCREEN.Refundcancel}
                 />
               </TouchableOpacity>
             </View>

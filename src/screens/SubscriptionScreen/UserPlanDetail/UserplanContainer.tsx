@@ -67,7 +67,7 @@ export const UserplanContainer = ({ item, isExpanded, onToggle }) => {
             {item?.used_alerts}/{item?.total_alerts}
           </Text>
         </View>
-        {!item?.is_topup && <Text
+        {(!item?.is_topup && item?.provider_order_id) && <Text
           allowFontScaling={false}
           onLongPress={() => {
             Clipboard.setString(item?.provider_order_id);

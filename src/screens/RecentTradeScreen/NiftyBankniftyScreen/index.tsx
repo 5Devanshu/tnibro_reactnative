@@ -1,57 +1,55 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState, useCallback, useMemo } from 'react';
 import { View, Text, TouchableOpacity, FlatList } from 'react-native';
-import { TrackierSDK, TrackierEvent } from 'react-native-trackier';
+import { useDispatch, useSelector } from 'react-redux';
+import { useIsFocused } from '@react-navigation/native';
+
+import { getIndicesTrade } from '../../../apis/Onboarding/TradeApi/TradeSlice';
+import { getTinymce } from '../../../apis/Onboarding/TinymceApi/TinymceSlice';
+import { goBack, navigation } from '../../../Navigation/NavigationService';
 
 import MainContainer from '../../../Components/MainContainer';
-import styles from './styles';
-import { useDispatch, useSelector } from 'react-redux';
-import { getIndicesTrade } from '../../../apis/Onboarding/TradeApi/TradeSlice';
-import { useIsFocused } from '@react-navigation/native';
-import { Loader } from '../../../Components/Loader';
-import { COLORS, ROUTE_NAME } from '../../../Constants/enums';
-import { goBack, navigation } from '../../../Navigation/NavigationService';
-import UserGuideModal from '../../../Components/Modal/UserGuideModal';
-import { getTinymce } from '../../../apis/Onboarding/TinymceApi/TinymceSlice';
 import TitleWithBackBtnHeader from '../../../Components/BackButton/TitleWithBackBtnHeader';
 import AdvertismentComponent from '../../../screens/HomeScreen/AdvertismentComponent';
-import analytics from '../../../Services/PushNotification/analytics';
 import AnnouncementBanner from '../../../screens/Dashboard/AnnouncementBanner';
+import UserGuideModal from '../../../Components/Modal/UserGuideModal';
+import { Loader } from '../../../Components/Loader';
+
+import { COLORS, ROUTE_NAME } from '../../../Constants/enums';
+import analytics from '../../../Services/PushNotification/analytics';
+import { TrackierSDK, TrackierEvent } from 'react-native-trackier';
+
+import styles from './styles';
 
 interface DataItem {
   symbol: string;
   CMP: number;
+  is_intraday?: boolean;
+  is_swing?: boolean;
 }
 
 const NiftyBankniftyScreen: React.FC = () => {
   const dispatch = useDispatch();
   const isFocused = useIsFocused();
 
-  const TradeSliceData = useSelector((state: any) => state.TradeSlice);
-  const { isloading, isindicesTradeSuccess } = TradeSliceData;
-  const paymentData = useSelector((state: any) => state.CreateSubscSlice);
-  const { isPremiumUser } = paymentData;
-  const tickData = useSelector((state: any) => state.tickerSlice);
-  const { istickerSuccess } = tickData;
-  const TinymceData = useSelector((state: any) => state.TinymceSlice);
-  const { isTinymceSuccess } = TinymceData;
-  const [userGuideModalVisible, setuserGuideModalVisible] = React.useState(false);
+  const { isloading, isindicesTradeSuccess } = useSelector((state: any) => state.TradeSlice);
+  const { isPremiumUser } = useSelector((state: any) => state.CreateSubscSlice);
+  const { istickerSuccess } = useSelector((state: any) => state.tickerSlice);
+  const { isTinymceSuccess } = useSelector((state: any) => state.TinymceSlice);
+  const { isAdvertisementBannerSuccess } = useSelector((state: any) => state.HomeScreenSlice);
 
-  const [tinymcedata, setTinymceData] = React.useState([]);
-  const [isclick, setIsClick] = React.useState(true);
+  const [indicesTradeData, setIndicesTradeData] = useState<DataItem[]>([]);
+  const [tinymceData, setTinymceData] = useState([]);
+  const [userGuideModalVisible, setUserGuideModalVisible] = useState(false);
+  const [isClick, setIsClick] = useState(true);
+  const [topBannerUrl, setTopBannerUrl] = useState<any>(null);
 
-  const [indicesTradeData, setIndicesTradeData] = React.useState([]);
-
-  const HomeScreeneData = useSelector((state: any) => state.HomeScreenSlice);
-  const { isAdvertisementBannerSuccess } = HomeScreeneData;
-  const [topBannerUrl, setTopBannerUrl] = React.useState(null);
   const BannerScreenName = 'niftyfiftyscreen';
 
-  const gettotaltradeData = () => {
-    dispatch(getIndicesTrade());
-  };
+  // Fetch data when screen is focused
   useEffect(() => {
     if (isFocused) {
-      gettotaltradeData();
+      dispatch(getIndicesTrade());
+      fetchTinymceData();
     }
   }, [isFocused]);
 
@@ -61,118 +59,126 @@ const NiftyBankniftyScreen: React.FC = () => {
     }
   }, [isindicesTradeSuccess]);
 
-  const getTinymceData = async () => {
-    await analytics.logEvent('Niftyfifty_Screen')
-    var trackierEvent = new TrackierEvent("388Dl6vUWa");
-    trackierEvent.param1 = isPremiumUser === true ? 'paid_user' : 'trial_user';
-    TrackierSDK.trackEvent(trackierEvent);
-    dispatch(getTinymce({ screen_name: 'niftyfiftyscreen' }));
-  };
-
-  React.useEffect(() => {
-    if (isFocused) getTinymceData();
-  }, [isFocused]);
-
   useEffect(() => {
     if (isTinymceSuccess) {
-      setTinymceData(isTinymceSuccess?.response);
+      setTinymceData(isTinymceSuccess?.response || []);
     }
   }, [isTinymceSuccess]);
 
   useEffect(() => {
-    if (isTinymceSuccess && isclick) {
+    if (isTinymceSuccess && isClick) {
       const timer = setTimeout(() => {
-        setuserGuideModalVisible(true);
-      }, 500); // 5000 milliseconds = 5 seconds
-      return () => clearTimeout(timer); // Cleanup function to clear the timer
+        setUserGuideModalVisible(true);
+      }, 500);
+      return () => clearTimeout(timer);
     }
-  }, [isTinymceSuccess]);
-  const userGuidCloseModal = () => {
-    setuserGuideModalVisible(false);
-    setIsClick(false);
-  };
-  React.useEffect(() => {
-    // Filter the banner based on the current screen name
-    const banner = isAdvertisementBannerSuccess?.response?.data.find(
-      b => b.screen_name === BannerScreenName,
+  }, [isTinymceSuccess, isClick]);
+
+  useEffect(() => {
+    const banner = isAdvertisementBannerSuccess?.response?.data?.find(
+      (b: any) => b.screen_name === BannerScreenName
     );
-    if (banner) {
-      setTopBannerUrl(banner);
-    }
+    if (banner) setTopBannerUrl(banner);
   }, [isAdvertisementBannerSuccess]);
 
-  const Header = () => {
-    return <>{topBannerUrl && <AdvertismentComponent bannerUrl={topBannerUrl} />}</>;
-  };
-  const handleSwing = (symbol: string | number) => {
-    navigation(ROUTE_NAME.RECENT_TRADE, { symbol: symbol, trade_timeframe: 'swing' });
-  };
-  const handleIntraday = (symbol: string | number) => {
-    navigation(ROUTE_NAME.RECENT_TRADE, { symbol: symbol, trade_timeframe: 'intraday' });
+  const fetchTinymceData = async () => {
+    await analytics.logEvent('Niftyfifty_Screen');
+    const trackierEvent = new TrackierEvent('388Dl6vUWa');
+    trackierEvent.param1 = isPremiumUser ? 'paid_user' : 'trial_user';
+    TrackierSDK.trackEvent(trackierEvent);
+    dispatch(getTinymce({ screen_name: BannerScreenName }));
   };
 
-  const RenderItem = (item: { item: DataItem }) => {
-    return (
-      <View style={styles.shadowContainer}>
-        <View style={styles.mainContainer}>
-          <Text style={styles.SymbolName} allowFontScaling={false}>
-            {item?.item?.symbol}
-          </Text>
-        </View>
-        <View style={styles.intraView}>
+  const handleTradeNavigation = useCallback(
+    (symbol: string | number, timeframe: 'swing' | 'intraday') => {
+      navigation(ROUTE_NAME.RECENT_TRADE, { symbol, trade_timeframe: timeframe });
+    },
+    []
+  );
+
+  const renderHeader = useMemo(() => {
+    return topBannerUrl ? <AdvertismentComponent bannerUrl={topBannerUrl} /> : null;
+  }, [topBannerUrl]);
+
+  const renderItem = useCallback(({ item }: { item: DataItem }) => (
+    <View style={styles.shadowContainer}>
+      <View style={styles.mainContainer}>
+        <Text style={styles.SymbolName} allowFontScaling={false}>
+          {item.symbol}
+        </Text>
+      </View>
+      <View style={styles.intraView}>
+        {item.is_intraday && (
           <TouchableOpacity
             style={styles.Intradaycontainer}
-            onPress={() => {
-              handleIntraday(item?.item);
-            }}>
-            <Text style={styles.TextIntraday} allowFontScaling={false}>
-              15 Mins Candle Carry Forward
-            </Text>
-            <Text style={styles.timeframeText} allowFontScaling={false}>
-              15-min
-            </Text>
+            onPress={() => handleTradeNavigation(item, 'intraday')}>
+            <Text style={styles.TextIntraday} allowFontScaling={false}>15 Mins Candle Carry Forward</Text>
+            <Text style={styles.timeframeText} allowFontScaling={false}>15-min</Text>
           </TouchableOpacity>
+        )}
+        {item.is_swing && (
           <TouchableOpacity
             style={styles.swingContainer}
-            onPress={() => {
-              handleSwing(item?.item);
-            }}>
-            <Text style={styles.TextIntraday} allowFontScaling={false}>
-              Day Candle carry Forward
-            </Text>
-            <Text style={styles.timeframeText} allowFontScaling={false}>
-              Daily
-            </Text>
+            onPress={() => handleTradeNavigation(item, 'swing')}>
+            <Text style={styles.TextIntraday} allowFontScaling={false}>Day Candle Carry Forward</Text>
+            <Text style={styles.timeframeText} allowFontScaling={false}>Daily</Text>
           </TouchableOpacity>
-        </View>
+        )}
       </View>
-    );
+    </View>
+  ), []);
+
+  const userGuidCloseModal = () => {
+    setUserGuideModalVisible(false);
+    setIsClick(false);
   };
+
+  const shouldShowNote =
+    indicesTradeData.length > 0 && !indicesTradeData.some(item => item.is_intraday);
+
   return (
     <MainContainer bgColor={COLORS.PrimaryBackGround}>
       <TitleWithBackBtnHeader
         centerTitle="Nifty/BankNifty/FinNifty"
-        onPressBackArrow={() => goBack()}
+        onPressBackArrow={goBack}
       />
+
       {isloading ? (
         <Loader />
       ) : (
         <View style={styles.container}>
-          {istickerSuccess[0] && <AnnouncementBanner istickerSuccess={istickerSuccess} />}
+          {istickerSuccess?.[0] && (
+            <AnnouncementBanner istickerSuccess={istickerSuccess} />
+          )}
+          {shouldShowNote && (
+            <View style={styles.noteContainer}>
+              {/* <Text style={styles.noteTitle}>Note:</Text> */}
+              <Text style={styles.noteText}>
+                Due to a technical issue, the <Text style={styles.bold}>15-minute</Text> candle signals for{' '}
+                <Text style={styles.bold}>Nifty</Text>, <Text style={styles.bold}>Bank Nifty</Text>, and{' '}
+                <Text style={styles.bold}>Fin Nifty</Text> may not be accurate. We recommend avoiding these signals
+                until further notice. The <Text style={styles.bold}>15-minute candle</Text> option has been temporarily
+                removed until the issue is resolved. Thank you for your patience.
+              </Text>
+            </View>
+          )}
           <FlatList
-            ListHeaderComponent={<Header />}
+            ListHeaderComponent={renderHeader}
             data={indicesTradeData}
+            keyExtractor={(_, index) => index.toString()}
+            renderItem={renderItem}
             showsVerticalScrollIndicator={false}
-            renderItem={({ item, index }) => <RenderItem item={item} />}
-            keyExtractor={(item, index) => index.toString()}
           />
         </View>
       )}
-      {tinymcedata[0]?.screen_content && <UserGuideModal
-        visible={userGuideModalVisible}
-        onClose={userGuidCloseModal}
-        text_content={tinymcedata[0]?.screen_content}
-      />}
+
+      {tinymceData?.[0]?.screen_content && (
+        <UserGuideModal
+          visible={userGuideModalVisible}
+          onClose={userGuidCloseModal}
+          text_content={tinymceData[0].screen_content}
+        />
+      )}
     </MainContainer>
   );
 };

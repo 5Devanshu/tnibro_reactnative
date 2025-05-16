@@ -1,19 +1,20 @@
-import React, {useEffect} from 'react';
+import React, { useEffect } from 'react';
 // import { useNavigation } from '@react-navigation/native';
 import OneSignal from 'react-native-onesignal';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import {navigation} from '../../Navigation/NavigationService';
-import {ROUTE_NAME} from '../../Constants/enums';
+import { navigation } from '../../Navigation/NavigationService';
+import { ROUTE_NAME } from '../../Constants/enums';
 import { apiEnviornment } from '../../constants';
+import { extractAlertDetails } from '../../utils/symbolfinder';
 
 const OneSignalConfig = () => {
   // const navigation = useNavigation();
 
   useEffect(() => {
     // OneSignal Initialization
-    const appId = apiEnviornment === 'PRODUCTION' 
-        ? '3a7e2c4a-c9e1-4eb1-9257-cbd1130f4c49' 
-        : '87badf4c-4538-49b8-884c-aa6ee6809b62';
+    const appId = apiEnviornment === 'PRODUCTION'
+      ? '3a7e2c4a-c9e1-4eb1-9257-cbd1130f4c49'
+      : '87badf4c-4538-49b8-884c-aa6ee6809b62';
 
     OneSignal.setAppId(appId);
 
@@ -34,20 +35,17 @@ const OneSignalConfig = () => {
 
     // Method for handling notifications opened
     OneSignal.setNotificationOpenedHandler(notification => {
-      // console.log('notification======', notification);
-      const additionalData = notification.notification.additionalData;
-      console.log(notification.notification,"{{{{",additionalData)
-      if (additionalData && additionalData.screen) {
-        if (additionalData?.screen === 'NewsScreen') {
-          navigation(ROUTE_NAME.NEWS_SCREEN, {selectedIndex: additionalData.selectedIndex});
-        } else if (additionalData?.screen === 'SearchDetailScreen') {
-          navigation('SearchDetailScreen', {
-            symbol: additionalData?.symbol,
-            segment: additionalData?.segment,
-          });  
-        } else if (additionalData?.screen === 'WEB_VIEW_PAGE') {
-          navigation(ROUTE_NAME.WEB_VIEW_PAGE, {uri: additionalData?.uri});
-        } else navigation(additionalData.screen, additionalData.params);
+      const { symbol, type } = extractAlertDetails(notification.notification.body);
+      if (type && symbol) {
+        navigation(ROUTE_NAME?.RECENT_TRADE, {
+          symbol: symbol,
+          trade_timeframe: type?.toLowerCase(),
+        });
+      } else if (symbol) {
+        navigation('SearchDetailScreen', {
+          symbol: symbol,
+          segment: 'cash',
+        });
       }
     });
 

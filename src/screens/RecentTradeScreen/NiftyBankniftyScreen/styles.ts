@@ -1,12 +1,36 @@
-import {StyleSheet, Platform} from 'react-native';
-import {COLORS, normalizeFont, scaleHeight, scaleWidth, styleBase} from '../../../Constants/enums';
+import { StyleSheet, Platform } from 'react-native';
+import { COLORS, normalizeFont, scaleHeight, scaleWidth, styleBase } from '../../../Constants/enums';
 import FONTS from '../../../Constants/enums/Fonts';
 
 const styles = StyleSheet.create({
   flexarea: {
     ...styleBase.flex1,
   },
-
+  noteContainer: {
+    marginTop: 10,
+    margin: 20,
+    padding: 10,
+    borderWidth: 1,
+    borderColor: '#FBB142',
+    backgroundColor: '#FFF7EB',
+    borderRadius: 6,
+  },
+  noteTitle: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: '#323C47',
+    marginBottom: 4,
+  },
+  noteText: {
+    fontSize: 12,
+    fontWeight: '400',
+    color: '#323C47',
+    textAlign: 'justify',
+    lineHeight: 18,
+  },
+  bold: {
+    fontWeight: '700',
+  },
   container: {
     flex: 1,
     backgroundColor: COLORS.PrimaryWhite,
@@ -28,7 +52,7 @@ const styles = StyleSheet.create({
     borderRadius: scaleWidth(11),
     marginBottom: scaleHeight(24),
     marginHorizontal: scaleWidth(20),
-    marginTop:5
+    marginTop: 5
   },
   mainContainer: {
     paddingVertical: scaleHeight(28),

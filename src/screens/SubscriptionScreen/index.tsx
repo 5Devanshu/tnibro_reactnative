@@ -344,6 +344,9 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
             case 1799:
               eventId = "q2oomxKaal";
               break;
+            case 4499:
+              eventId = "T6gceYD6Qu";
+              break;
             default:
               break;
           }

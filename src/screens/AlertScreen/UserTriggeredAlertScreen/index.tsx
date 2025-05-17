@@ -81,10 +81,10 @@ const UserTriggeredAlertScreen: React.FC = () => {
   ));
 
   const EmptyList = () => (
-    <View style={[styleBase.emptyContainer, { flex: 1, marginTop: 300 }]}>
-      {/* <Image source={IMAGES.STAR_ICON} style={styles.starIcon} /> */}
+    <View style={[styleBase.emptyContainer, { flex: 1, marginTop: 100 }]}>
+     <Image source={IMAGES.noRecord2} style={{ resizeMode: 'contain', height: 200, width: 200 ,marginBottom:20 }} />
       <Text style={{ color: '#2C362C', fontFamily: FONTS.RobotoRegular, fontSize: normalizeFont(20) }}>
-        No Alerts Triggered
+        No Alerts Triggered !
       </Text>
     </View>
   );

@@ -119,7 +119,11 @@ export default function ReferHistory({ route }) {
         renderItem={renderUserItem}
         ItemSeparatorComponent={() => <View style={styles.separator} />}
         ListEmptyComponent={
-          <Text style={styles.emptyText}>No referrals found yet.</Text>
+          <>
+            <Image source={IMAGES.noRecord2} style={{ marginTop: 100, resizeMode: 'contain', height: 200, width: 200,alignSelf:'center' }} />
+            <Text style={styles.emptyText}>No referrals found yet.</Text>
+          </>
+
         }
       />
     );
@@ -230,9 +234,8 @@ const styles = StyleSheet.create({
   },
   emptyText: {
     textAlign: 'center',
-    marginTop: 30,
     fontSize: 16,
-    color: '#888',
+    color: '#000',
   },
   errorText: {
     textAlign: 'center',

@@ -43,7 +43,7 @@ const styles = StyleSheet.create({
     resizeMode:'contain'
   },
   searchText: {
-    fontSize: normalizeFont(12),
+    fontSize: normalizeFont(11),
     color: '#4A4A4A',
     fontWeight: '400',
     left: scaleWidth(5),

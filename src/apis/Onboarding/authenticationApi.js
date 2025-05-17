@@ -1,4 +1,5 @@
 import {all, call, put, takeLatest, takeEvery} from 'redux-saga/effects';
+import { TrackierSDK, TrackierEvent } from 'react-native-trackier';
 import {
   signUp,
   signUpSuccess,
@@ -253,6 +254,8 @@ function* setAlertApi(action) {
       postRequestAuth(API_ENDPOINTS.SET_TNIBROAPP_ALERT, action.payload),
     );
     yield put(setAlertSuccess(response.data));
+    var trackierEvent = new TrackierEvent("WN8TdznKis");
+    TrackierSDK.trackEvent(trackierEvent);
   } catch (error) {
     yield put(setAlertFailure(error.response));
   }

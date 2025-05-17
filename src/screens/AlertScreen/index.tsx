@@ -293,6 +293,7 @@ const AlertScreen: React.FC = () => {
     return (
       <View style={styles.flex}>
         <View style={styles.emptyView}>
+          <Image source={IMAGES.noRecord1} style={{ marginTop: 50, resizeMode: 'contain', height: 200, width: 200 }} />
           <Text
             allowFontScaling={false}
             style={{

@@ -34,7 +34,7 @@ const OpenTradeAdvisory = () => {
   const renderEmpty = () => {
     return (
       <View style={styleBase.emptyContainer}>
-          <Image source={IMAGES.noRecord2} style={{ marginTop: 100, resizeMode: 'contain', height: 200, width: 200 }}/>
+          <Image source={IMAGES.noRecord2} style={{ marginTop: 50, resizeMode: 'contain', height: 200, width: 200 }}/>
         <Text allowFontScaling={false} style={styles.emptytexthead}>
           No Data Available Yet
         </Text>

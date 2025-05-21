@@ -89,7 +89,7 @@ export const styleBase = StyleSheet.create({
   emptyContainer: {
     flex: 1,
     alignItems: 'center',
-    justifyContent: 'center',
+    marginTop:100,
   },
   telegram: {
     marginHorizontal: 20,

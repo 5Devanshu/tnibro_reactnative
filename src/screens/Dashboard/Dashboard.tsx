@@ -626,7 +626,7 @@ const Dashboard: React.FC<any> = (props: any) => {
             </View>
           ) : noDataFound ? (
             <View style={styles.loaderContainer}>
-              <Image source={IMAGES.Alert} style={styles.rightIcon} resizeMode="contain" />
+              <Image source={IMAGES.noRecord1} style={styles.rightIcon} />
               <Text allowFontScaling={false} style={styles.noDataLabel}>
                 {emptymsg}
               </Text>

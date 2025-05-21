@@ -82,9 +82,9 @@ const styles = StyleSheet.create({
     textTransform: 'capitalize',
   },
   rightIcon: {
-    width: scaleWidth(50),
-    height: scaleHeight(50),
-    tintColor: '#000000',
+    width: scaleWidth(150),
+    height: scaleHeight(150),
+    resizeMode:'contain'
   },
   noDataLabel: {
     color: 'black',

@@ -64,6 +64,7 @@ const IMAGES = {
   shareIcon: require('../../assets/images/shareIcon.png'),
   noRecord1: require('../../assets/images/noRecord1.png'),
   noRecord2: require('../../assets/images/noRecord2.png'),
+  rateUs: require('../../assets/images/RateUs.png'),
 
   BOTTOM_TAB_ICON: {
     AlertIcon: require('../../assets/images/AlertNewIcon.png'),

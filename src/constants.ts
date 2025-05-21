@@ -16,9 +16,9 @@ export const API_ENV = {
   PROD: 'PROD',
 };
 
-export const apiEnviornment = API_ENV.PRODUCTION;
+export const apiEnviornment = API_ENV.STAGING;
 export const RAZORPAY_INFORMATION = {
-  RAZORPAY_KEY_SECRET: apiEnviornment === 'PRODUCTION' ? 'rzp_live_WaztnrNWuePhhJ' : 'rzp_test_gx7uCJxbyap3nd'
+  RAZORPAY_KEY_SECRET: apiEnviornment === 'PRODUCTION' ? 'rzp_live_WaztnrNWuePhhJ' : 'rzp_test_kQpFVZgdibgBno'
 }
 
 export function getBaseUrl() {

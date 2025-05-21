@@ -34,20 +34,24 @@ const OneSignalConfig = () => {
     });
 
     // Method for handling notifications opened
-    OneSignal.setNotificationOpenedHandler(notification => {
-      const { symbol, type } = extractAlertDetails(notification.notification.body);
-      if (type && symbol) {
-        navigation(ROUTE_NAME?.RECENT_TRADE, {
-          symbol: symbol,
-          trade_timeframe: type?.toLowerCase(),
-        });
-      } else if (symbol) {
-        navigation('SearchDetailScreen', {
-          symbol: symbol,
-          segment: 'cash',
-        });
-      }
-    });
+    // OneSignal.setNotificationOpenedHandler(notification => {
+    //   const { symbol, type } = extractAlertDetails(notification.notification.body);
+    //   if (type && symbol) {
+    //     setTimeout(() => {
+    //       navigation(ROUTE_NAME?.RECENT_TRADE, {
+    //         symbol: symbol,
+    //         trade_timeframe: type?.toLowerCase(),
+    //       });
+    //     }, 2000);
+    //   } else if (symbol) {
+    //     setTimeout(() => {
+    //       navigation('SearchDetailScreen', {
+    //         symbol: symbol,
+    //         segment: 'cash',
+    //       });
+    //     }, 2000);
+    //   }
+    // });
 
     // Request permission
     const timeout = setTimeout(() => {

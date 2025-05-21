@@ -8,6 +8,7 @@ import Clipboard from '@react-native-clipboard/clipboard';
 import DeviceInfo from 'react-native-device-info';
 import { TrackierSDK, TrackierEvent } from 'react-native-trackier';
 import * as queryString from 'query-string';
+import OneSignal from 'react-native-onesignal';
 
 import LocationBar from '../../Components/BackButton/LocationBar';
 import VideoPlayerHomeCpmp from './VideoPlayerScreen/VideoPlayerHomeCpmp';
@@ -33,6 +34,7 @@ import { advertisement_Banner, getHomeScreen, home_stock_screen, } from '../../a
 import UserRatingModal from './userRating';
 import AnnouncementBanner from '../Dashboard/AnnouncementBanner';
 import { getTicker } from '../../apis/Onboarding/TickerSlice';
+import { extractAlertDetails } from '../../utils/symbolfinder';
 
 const HomeScreen: React.FC = () => {
   const dispatch = useDispatch();
@@ -147,6 +149,28 @@ const HomeScreen: React.FC = () => {
       setVideoLink(ishomeScreemSuccess?.response?.[0]?.video_link?.[0]);
     }
   }, [ishomeScreemSuccess?.response]);
+
+  useEffect(() => {
+    OneSignal.setNotificationOpenedHandler(notification => {
+      const { symbol, type } = extractAlertDetails(notification.notification.body);
+
+      if (type && symbol) {
+        setTimeout(() => {
+          navigation.navigate(ROUTE_NAME.RECENT_TRADE, {
+            symbol: symbol,
+            trade_timeframe: type.toLowerCase(),
+          });
+        }, 2000);
+      } else if (symbol) {
+        setTimeout(() => {
+          navigation.navigate('SearchDetailScreen', {
+            symbol: symbol,
+            segment: 'cash',
+          });
+        }, 2000);
+      }
+    });
+  }, []);
 
   useEffect(() => {
     if (ishome_stockSuccess?.response) {

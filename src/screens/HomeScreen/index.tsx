@@ -54,6 +54,7 @@ const HomeScreen: React.FC = () => {
   const { istickerSuccess } = tickData;
   const {
     isLoading,
+    rating_sent,
     ishomeScreemSuccess,
     ishome_stockSuccess,
     isAdvertisementBannerSuccess,
@@ -484,11 +485,11 @@ const HomeScreen: React.FC = () => {
         onClose={userGuidCloseModal}
         text_content={tinymcePopUpdata && tinymcePopUpdata[0]?.screen_content}
       />}
-      {/* {true &&
+      {rating_sent &&
         <UserRatingModal
           visible={userRatingModal}
           onClose={() => setUserRatingModal(false)} 
-          onSubmit={AppRating}/>} */}
+          onSubmit={AppRating}/>}
     </SafeAreaView>
   );
 };

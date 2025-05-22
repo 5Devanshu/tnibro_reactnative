@@ -330,8 +330,9 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
           };
           dispatch(PaymentVerify({ ...dataobj, ...paymentObj }));
           sendTrackierEvent(trackierObj)
+          const rupees = ispaymentOrderSuccess?.response?.amount / 100
           let eventId = "";
-          switch (NET_PAYABLE_AMOUNT) {
+          switch (rupees) {
             case 179:
               eventId = "RH87NuJIvl";
               break;

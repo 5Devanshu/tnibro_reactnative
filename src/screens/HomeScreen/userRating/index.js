@@ -8,7 +8,7 @@ const UserRatingModal = ({
   visible,
   onClose,
   onSubmit,
-  text_content = `Rate Your Experience With Us\nThrough ${Platform.OS === 'ios' ? 'Apple App Store' : 'Google Play Store'}`,
+  text_content = `Rate your support experience with us\non the ${Platform.OS === 'ios' ? 'Apple App Store' : 'Google Play Store'}`, 
   buttonText = 'RATE US',
 }) => {
   const [rating, setRating] = useState(0);

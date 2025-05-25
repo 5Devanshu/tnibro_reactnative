@@ -152,7 +152,7 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
         allowedPlanCodes = ["NEW349", "GOLD849", "ANNUAL_UPGRADE", "ADV4499"];
         break;
       default:
-        allowedPlanCodes = ["GOLD849", "ANNUAL_UPGRADE", "ADV4499"];
+        allowedPlanCodes = ["NEW349","GOLD849", "ANNUAL_UPGRADE", "ADV4499"];
     }
 
     const NewAllowedPlanCodes = customData ? ["BASIC179"] : allowedPlanCodes

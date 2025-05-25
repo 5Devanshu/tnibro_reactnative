@@ -59,7 +59,7 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
   const currency = 'INR';
   const toastRef = useRef<CustomToast | null>(null);
   const paymentData = useSelector((state: any) => state.CreateSubscSlice);
-  const { issubscription_planSuccess, isLoadingsubscription_plan, ispaymentOrderSuccess, isLoading } =
+  const { issubscription_planSuccess, isLoadingsubscription_plan, ispaymentOrderSuccess, isLoading, active_PlanCode } =
     paymentData;
 
   const authenticationData = useSelector((state: any) => state.authentication);
@@ -139,27 +139,40 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
     GetSubsPlan();
   }, [isFocused]);
 
-  const getFilteredPlans = (allPlans, customData) => {
-    const allowedPlanCodes = customData
-      ? ["BASIC179"]
-      : ["NEW349", "GOLD849", "ANNUAL_UPGRADE","ADV4499"];
+  const getFilteredPlans = (allPlans, customData, active_PlanCode) => {
+    let allowedPlanCodes = [];
+    switch (active_PlanCode) {
+      case "NEWYEAR349":
+        allowedPlanCodes = ["GOLD849", "ANNUAL_UPGRADE", "ADV4499"];
+        break;
+      case "NEW349":
+        allowedPlanCodes = ["NEW349", "GOLD849", "ANNUAL_UPGRADE", "ADV4499"];
+        break;
+      case "BASIC179":
+        allowedPlanCodes = ["NEW349", "GOLD849", "ANNUAL_UPGRADE", "ADV4499"];
+        break;
+      default:
+        allowedPlanCodes = ["GOLD849", "ANNUAL_UPGRADE", "ADV4499"];
+    }
+
+    const NewAllowedPlanCodes = customData ? ["BASIC179"] : allowedPlanCodes
 
     return allPlans.filter(plan =>
-      allowedPlanCodes.includes(plan?.data?.[0]?.plan_code)
+      NewAllowedPlanCodes.includes(plan?.data?.[0]?.plan_code)
     );
   };
 
   useEffect(() => {
     if (issubscription_planSuccess?.response) {
       const allPlans = issubscription_planSuccess?.response?.plans || [];
-      const filteredPlans = getFilteredPlans(allPlans, deepLinkState);
+      const filteredPlans = getFilteredPlans(allPlans, deepLinkState, active_PlanCode);
       setPlanDetail(filteredPlans);
     }
   }, [issubscription_planSuccess, deepLinkState]);
 
   useEffect(() => {
     const allPlans = issubscription_planSuccess?.response?.plans || [];
-    const filteredPlans = getFilteredPlans(allPlans, deepLinkState);
+    const filteredPlans = getFilteredPlans(allPlans, deepLinkState, active_PlanCode);
     if (filteredPlans.length > 1 && filteredPlans[1]?.data?.[0]) {
       setSelectPlan(filteredPlans[1].data[0].plan_description.split(', '));
       setPlanListItem(filteredPlans[1]);

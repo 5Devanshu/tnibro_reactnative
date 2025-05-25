@@ -38,7 +38,7 @@ import { normalizeFont, scaleHeight, scaleWidth } from '../../../Constants/enums
 import { showSubscriptionAlert } from '../../../utils/showSubscriptionAlert'; // Adjust the path based on your project structure
 import FONTS from '../../../Constants/enums/Fonts';
 import { addCommaToCurrency } from '../../../utils/digitCommaSeparator';
-import { formatDateNewRevNew } from '../../../utils/dateConverter';
+import { formatDateFromTimeStamp } from '../../../utils/dateConverter';
 
 
 interface TableComponentProps {
@@ -48,6 +48,7 @@ interface TableComponentProps {
   setTableStockeData: any;
   noDataFound: boolean;
   selectData: SelectData;
+  latestOnTop:any; 
 }
 interface SelectData {
   recommend_type: string;
@@ -66,6 +67,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
   setTableStockeData,
   noDataFound,
   selectData,
+  latestOnTop,
 }) => {
   // export default function TableComponent() {
   const leftRef = useRef<ScrollView>(null);
@@ -115,8 +117,8 @@ const TableComponent: React.FC<TableComponentProps> = ({
   const { completed_pattern, emerging_pattern, recommendation_filter } = selectedFilters;
   const paymentData = useSelector((state: any) => state.CreateSubscSlice);
   const { active_PlanCode } = paymentData;
-  const isEligiblePlan = ["NEWYEAR349", "GOLD849", "ANNUAL_UPGRADE", "NEW349", "BASIC179","ADV4499"].includes(active_PlanCode);
-  const isEligibleAlert = ["NEWYEAR349", "GOLD849", "ANNUAL_UPGRADE", "NEW349","ADV4499"].includes(active_PlanCode);
+  const isEligiblePlan = ["NEWYEAR349", "GOLD849", "ANNUAL_UPGRADE", "NEW349", "BASIC179", "ADV4499"].includes(active_PlanCode);
+  const isEligibleAlert = ["NEWYEAR349", "GOLD849", "ANNUAL_UPGRADE", "NEW349", "ADV4499"].includes(active_PlanCode);
 
   useEffect(() => {
     storeSelectedFilters();
@@ -741,6 +743,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
         recommendation_filter === 'All'
           ? true
           : item.previous_recommendation?.recommendation === recommendation_filter;
+// console.log("ssss",tableStocksData)
       return (
         (item?.completed_pattern === completed_pattern ||
           !completed_pattern ||
@@ -848,8 +851,10 @@ const TableComponent: React.FC<TableComponentProps> = ({
                 <Text allowFontScaling={false} style={[styles.text]}>
                   Green Signal Date
                 </Text>
-                <Text style={[styles.text]} allowFontScaling={false}>
-                  {formatDate_InNumber(rowData[item]?.date)}
+                <Text style={[styles.text,{fontWeight:'700'}]} allowFontScaling={false}>
+                  {formatDateFromTimeStamp(rowData.modified_at)}
+                  {/* {formatDate_InNumber(rowData[item]?.date)} */}
+
                 </Text>
               </View>
               <View style={styles.recView}>
@@ -922,8 +927,9 @@ const TableComponent: React.FC<TableComponentProps> = ({
                     <Text allowFontScaling={false} style={[styles.text]}>
                       Red Alert Date
                     </Text>
-                    <Text style={[styles.text]} allowFontScaling={false}>
-                      {formatDate_InNumber(rowData[item]?.date)}
+                    <Text style={[styles.text,{fontWeight:'700'}]} allowFontScaling={false}>
+                      {formatDateFromTimeStamp(rowData.modified_at)}
+                      {/* {formatDate_InNumber(rowData[item]?.date)} */}
                     </Text>
                   </View>
                   <View style={styles.recView}>

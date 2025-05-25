@@ -5,6 +5,7 @@ import IMAGES from '../../../Constants/enums/ImagesEnum';
 import FONTS from '../../../Constants/enums/Fonts';
 import SubscriptionPrize from './SubscriptionPrize';
 import FeaturesList from './FeaturesList';
+import { addCommaToCurrency } from '../../../utils/digitCommaSeparator';
 
 const SubscriptionPlanContainer = ({
   item,
@@ -36,7 +37,7 @@ const SubscriptionPlanContainer = ({
             />
             <View>
               {!isSelected ? <Text style={styles.planText} allowFontScaling={false}>
-                {item?.plan_name || 'Premium Plans'} {` (₹${item?.data[0]?.price})`}
+                {item?.plan_name || 'Premium Plans'} {` (₹${addCommaToCurrency(item?.data[0]?.price)})`}
               </Text> : <Text style={styles.planText} allowFontScaling={false}>
                 {item?.plan_name || 'Premium Plans'}
               </Text>}

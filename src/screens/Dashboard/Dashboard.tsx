@@ -61,7 +61,7 @@ const Dashboard: React.FC<any> = (props: any) => {
   const tickData = useSelector((state: any) => state.tickerSlice);
   const paymentData = useSelector((state: any) => state.CreateSubscSlice);
   const { active_PlanCode } = paymentData;
-  const isEligiblePlan = ["NEWYEAR349", "GOLD849", "ANNUAL_UPGRADE", "NEW349","ADV4499"].includes(active_PlanCode);
+  const isEligiblePlan = ["NEWYEAR349", "GOLD849", "ANNUAL_UPGRADE", "NEW349", "ADV4499"].includes(active_PlanCode);
   const HomeScreeneData = useSelector((state: any) => state.HomeScreenSlice);
   const { isAdvertisementBannerSuccess } = HomeScreeneData;
   const currentScreen = 'Dashboard'; // Get the current screen name
@@ -84,6 +84,7 @@ const Dashboard: React.FC<any> = (props: any) => {
     refreshtime: isEligiblePlan ? '3' : '15',
   });
   const [isAutoRefreshEnabled, setAutoRefreshEnabled] = useState(true); ///use for autorefreshing
+  const [latestOnTop, setLatestOnTop] = useState(false); ///use for autorefreshing
   const [modalVisible, setModalVisible] = React.useState(false);
 
   const { istickerSuccess } = tickData;
@@ -399,9 +400,14 @@ const Dashboard: React.FC<any> = (props: any) => {
 
   React.useEffect(() => {
     if (isDashboardTabDataSuccess?.status === 'success') {
-      setTableData(isDashboardTabDataSuccess?.response);
+      let data = isDashboardTabDataSuccess?.response;
+
+      if (latestOnTop && Array.isArray(data)) {
+        data = [...data].sort((a, b) => new Date(b.modified_at) - new Date(a.modified_at));
+      }
+      setTableData(data);
     }
-  }, [isDashboardTabDataSuccess?.response]);
+  }, [isDashboardTabDataSuccess?.response, latestOnTop]);
 
   const handleSelectedItem = (type: keyof SelectedDataProps, value: string) => {
     dispatch(resetDashboardTabData());
@@ -576,29 +582,57 @@ const Dashboard: React.FC<any> = (props: any) => {
               handleRefresh('refreshtime', Recommended);
             }}
           />
-          <View style={{ marginLeft: 15, position: 'relative' }}>
-            <SwitchToggle
-              switchOn={isAutoRefreshEnabled}
-              onPress={handleToggle}
-              circleColorOn="white"
-              circleColorOff="white"
-              backgroundColorOn={COLORS.PrimaryGreen}
-              backgroundColorOff="lightgray"
-              containerStyle={{
-                width: scaleWidth(56),
-                height: scaleHeight(28),
-                borderRadius: scaleWidth(28),
-                padding: 5,
-              }}
-              circleStyle={{
-                width: scaleWidth(20),
-                height: scaleHeight(20),
-                borderRadius: scaleWidth(10),
-              }}
-            />
-            <Text style={[{ marginLeft: 10, fontSize: 14, fontWeight: 'bold', position: 'absolute', color: '#FFF', marginTop: 5 }, isAutoRefreshEnabled ? { marginRight: 8 } : { marginLeft: 30 }]}>
+          <View style={{flexDirection:'row',position:'absolute',top:-15,left:195}}>
+            <View style={{ marginLeft: 25 ,marginRight:15}}>
+              <Text style={{ marginLeft: 3, fontSize: 10, color: '#000', fontWeight: '700', padding: 3 }}>Latest on Top</Text>
+              <SwitchToggle
+                switchOn={latestOnTop}
+                onPress={() => setLatestOnTop(prev => !prev)}
+                circleColorOn="white"
+                circleColorOff="white"
+                backgroundColorOn={COLORS.PrimaryGreen}
+                backgroundColorOff="lightgray"
+                containerStyle={{
+                  width: scaleWidth(56),
+                  height: scaleHeight(28),
+                  borderRadius: scaleWidth(28),
+                  padding: 5,
+                }}
+                circleStyle={{
+                  width: scaleWidth(20),
+                  height: scaleHeight(20),
+                  borderRadius: scaleWidth(10),
+                }}
+              />
+              {/* <Text style={[{ marginLeft: 10, fontSize: 14, fontWeight: 'bold', position: 'absolute', color: '#FFF', marginTop: 5 }, latestOnTop ? { marginRight: 8 } : { marginLeft: 30 }]}>
+              {latestOnTop ? 'Latest' : 'Oldest'}
+            </Text> */}
+            </View>
+            <View style={{ marginLeft: 10, position: 'relative' }}>
+              <Text style={{ marginLeft: 3, fontSize: 10, color: '#000', fontWeight: '700', padding: 3 }}>Refreshing</Text>
+              <SwitchToggle
+                switchOn={isAutoRefreshEnabled}
+                onPress={handleToggle}
+                circleColorOn="white"
+                circleColorOff="white"
+                backgroundColorOn={COLORS.PrimaryGreen}
+                backgroundColorOff="lightgray"
+                containerStyle={{
+                  width: scaleWidth(56),
+                  height: scaleHeight(28),
+                  borderRadius: scaleWidth(28),
+                  padding: 5,
+                }}
+                circleStyle={{
+                  width: scaleWidth(20),
+                  height: scaleHeight(20),
+                  borderRadius: scaleWidth(10),
+                }}
+              />
+              {/* <Text style={[{ marginLeft: 10, fontSize: 14, fontWeight: 'bold', position: 'absolute', color: '#FFF', marginTop: 5 }, isAutoRefreshEnabled ? { marginRight: 8 } : { marginLeft: 30 }]}>
               {isAutoRefreshEnabled ? 'ON' : 'OFF'}
-            </Text>
+            </Text> */}
+            </View>
           </View>
         </View>
         {istickerSuccess[0] && <AnnouncementBanner istickerSuccess={istickerSuccess} />}
@@ -639,6 +673,7 @@ const Dashboard: React.FC<any> = (props: any) => {
               setTableStockeData={setTableData}
               noDataFound={noDataFound}
               selectData={selectData}
+              latestOnTop={latestOnTop}
             />
           )}
         </View>

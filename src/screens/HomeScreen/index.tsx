@@ -214,6 +214,9 @@ const HomeScreen: React.FC = () => {
   
         case 'TopupPage':
           return navigation.navigate(ROUTE_NAME.UPGRADE_PLAN_SCREEN);
+          
+        case 'TradingCalls':
+          return navigation.navigate(ROUTE_NAME.TRADING_CALLS);
   
         default:
           if (url.includes('?Basic179')) {

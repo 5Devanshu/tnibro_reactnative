@@ -85,6 +85,36 @@ export function formatDateNewRevNew(dateStr) {
     return `${day}-${month}-${year} ${hourNum}:${minute.padStart(2, "0")} ${period}`;
 }
 
+export function formatDateFromTimeStamp(input) {
+    if (!input) return "Invalid Date";
+
+    let date;
+    if (typeof input === "string" || typeof input === "number") {
+        date = new Date(Number(input)); // handles both timestamp strings and numbers
+    } else {
+        return "Invalid Date";
+    }
+
+    if (isNaN(date.getTime())) return "Invalid Date";
+
+    // Convert to IST (UTC+5:30)
+    const istOffset = 5.5 * 60; // in minutes
+    const utc = date.getTime() + (date.getTimezoneOffset() * 60000);
+    const istDate = new Date(utc + (istOffset * 60000));
+
+    const year = istDate.getFullYear();
+    const month = String(istDate.getMonth() + 1).padStart(2, '0');
+    const day = String(istDate.getDate()).padStart(2, '0');
+
+    let hours = istDate.getHours();
+    const minutes = String(istDate.getMinutes()).padStart(2, '0');
+    const period = hours >= 12 ? "pm" : "am";
+    hours = hours % 12 || 12; // Convert 0 to 12
+
+    return `${day}-${month}-${year} ${String(hours).padStart(2, '0')}:${minutes} ${period}`;
+}
+
+
 
 
 

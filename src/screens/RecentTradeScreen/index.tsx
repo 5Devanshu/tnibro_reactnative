@@ -51,8 +51,8 @@ const RecentTradeScreen: React.FC = ({ route }) => {
 
   const paymentData = useSelector((state: any) => state.CreateSubscSlice);
   const { active_PlanCode } = paymentData;
-  const isEligiblePlan = ["NEWYEAR349", "GOLD849", "ANNUAL_UPGRADE","ADV4499"].includes(active_PlanCode);
-  
+  const isEligiblePlan = ["NEWYEAR349", "GOLD849", "ANNUAL_UPGRADE", "ADV4499"].includes(active_PlanCode);
+
   const [tradeData, setTradeData] = useState([]);
   const slicedTradeData = tradeData && tradeData.slice(1);
   const [showPriceDialog, setShowPriceDialog] = useState<boolean>(false);
@@ -427,6 +427,7 @@ const RecentTradeScreen: React.FC = ({ route }) => {
                 {' '}
                 {timeinsec2[1] === '00:00:00' ? '' : time2} at
                 {timeinsec2[1] !== '00:00:00' ? <Text style={{ fontWeight: '600' }}> {`\n${addCommaToCurrency(item?.item[1]?.price)}`}</Text> : <Text style={{ fontWeight: '600' }}> {addCommaToCurrency(item?.item[1]?.price)}</Text>}
+                {/* {item?.item[0]?.improved_price && <>{item?.item[0]?.recommendation === 'Buy' ? <Text style={{ marginTop: 5 }}>{`\nProfit As Per Low :`} <Text style={{ fontWeight: '700' }}>{item?.item[0]?.improved_price}</Text></Text> : <Text style={{ marginTop: 5 }}>{`\nProfit As Per High :`} <Text style={{ fontWeight: '700' }}>{item?.item[0]?.improved_price}</Text></Text>}</>} */}
               </Text>
             </View>
           </View>}

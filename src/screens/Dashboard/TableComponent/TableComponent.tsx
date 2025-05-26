@@ -48,7 +48,6 @@ interface TableComponentProps {
   setTableStockeData: any;
   noDataFound: boolean;
   selectData: SelectData;
-  latestOnTop:any; 
 }
 interface SelectData {
   recommend_type: string;
@@ -67,7 +66,6 @@ const TableComponent: React.FC<TableComponentProps> = ({
   setTableStockeData,
   noDataFound,
   selectData,
-  latestOnTop,
 }) => {
   // export default function TableComponent() {
   const leftRef = useRef<ScrollView>(null);
@@ -852,8 +850,8 @@ const TableComponent: React.FC<TableComponentProps> = ({
                   Green Signal Date
                 </Text>
                 <Text style={[styles.text,{fontWeight:'700'}]} allowFontScaling={false}>
-                  {formatDateFromTimeStamp(rowData.modified_at)}
-                  {/* {formatDate_InNumber(rowData[item]?.date)} */}
+                  {/* {formatDateFromTimeStamp(rowData.modified_at)} */}
+                  {formatDate_InNumber(rowData[item]?.date)}
 
                 </Text>
               </View>
@@ -928,8 +926,8 @@ const TableComponent: React.FC<TableComponentProps> = ({
                       Red Alert Date
                     </Text>
                     <Text style={[styles.text,{fontWeight:'700'}]} allowFontScaling={false}>
-                      {formatDateFromTimeStamp(rowData.modified_at)}
-                      {/* {formatDate_InNumber(rowData[item]?.date)} */}
+                      {/* {formatDateFromTimeStamp(rowData.modified_at)} */}
+                      {formatDate_InNumber(rowData[item]?.date)}
                     </Text>
                   </View>
                   <View style={styles.recView}>

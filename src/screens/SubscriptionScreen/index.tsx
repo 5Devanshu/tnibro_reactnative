@@ -152,7 +152,7 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
         allowedPlanCodes = ["NEW349", "GOLD849", "ANNUAL_UPGRADE", "ADV4499"];
         break;
       default:
-        allowedPlanCodes = ["NEW349","GOLD849", "ANNUAL_UPGRADE", "ADV4499"];
+        allowedPlanCodes = ["NEW349", "GOLD849", "ANNUAL_UPGRADE", "ADV4499"];
     }
 
     const NewAllowedPlanCodes = customData ? ["BASIC179"] : allowedPlanCodes
@@ -366,7 +366,9 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
           }
           if (eventId) {
             var trackierEvent = new TrackierEvent(eventId);
-            TrackierSDK.setUserId(userid);
+            if (userid) {
+              TrackierSDK.setUserId(userid);
+            }
             TrackierSDK.trackEvent(trackierEvent);
           }
           AppEventsLogger.logEvent('thankyou_event_fb', {

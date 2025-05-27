@@ -177,7 +177,9 @@ const Dashboard: React.FC<any> = (props: any) => {
       let userid = await AsyncStorage.getItem('userId');
       var trackierEvent = new TrackierEvent("AlhvwPKkWN");
       trackierEvent.param1 = isEligiblePlan === true ? 'paid_user' : 'trial_user';
-      TrackierSDK.setUserId(userid);
+      if (userid) {
+        TrackierSDK.setUserId(userid);
+      }
       TrackierSDK.trackEvent(trackierEvent);
       if (userid) {
         dispatch(getSubscriptionPlan({ userid: userid }));
@@ -577,8 +579,8 @@ const Dashboard: React.FC<any> = (props: any) => {
               handleRefresh('refreshtime', Recommended);
             }}
           />
-          <View style={{ marginLeft: 15, position: 'relative',bottom:10 }}>
-           <Text style={{ marginLeft: 3, fontSize: 10, color: '#000', fontWeight: '700', padding: 3 }}>Refreshing</Text>
+          <View style={{ marginLeft: 15, position: 'relative', bottom: 10 }}>
+            <Text style={{ marginLeft: 3, fontSize: 10, color: '#000', fontWeight: '700', padding: 3 }}>Refreshing</Text>
             <SwitchToggle
               switchOn={isAutoRefreshEnabled}
               onPress={handleToggle}

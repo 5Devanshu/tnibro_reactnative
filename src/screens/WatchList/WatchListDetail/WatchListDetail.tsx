@@ -132,7 +132,9 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({ navigation }) => {
     let userid = await AsyncStorage.getItem('userId');
     var trackierEvent = new TrackierEvent("nvj7h4JaZQ");
     trackierEvent.param1 = isPremiumUser === true ? 'paid_user' : 'trial_user';
+    if(userid){
     TrackierSDK.setUserId(userid);
+    }
     TrackierSDK.trackEvent(trackierEvent);
     if (userid) {
       dispatch(getWatchlist({ userid: userid }));

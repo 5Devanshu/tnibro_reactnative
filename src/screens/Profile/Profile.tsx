@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -10,29 +10,29 @@ import {
 } from 'react-native';
 import * as Yup from 'yup';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import {useDispatch} from 'react-redux';
+import { useDispatch } from 'react-redux';
 import {
   editProfileData,
   editProfileReset,
   getProfileData,
 } from '../../apis/Onboarding/authenticationSlice';
 import MenuListItem from '../../Components/MenuItem';
-import {useSelector} from 'react-redux';
-import {Formik} from 'formik';
+import { useSelector } from 'react-redux';
+import { Formik } from 'formik';
 import FormInput from '../../Components/FormInput';
 import styles from './style';
-import {CONSTANT_TEXT} from '../../Constants/enums/constantText';
-import {goBack, toggleDrawer} from '../../Navigation/NavigationService';
+import { CONSTANT_TEXT } from '../../Constants/enums/constantText';
+import { goBack, toggleDrawer } from '../../Navigation/NavigationService';
 import MainContainer from '../../Components/MainContainer';
 import TitleWithBackBtnHeader from '../../Components/BackButton/TitleWithBackBtnHeader';
-import {COLORS} from '../../Constants/enums';
+import { COLORS } from '../../Constants/enums';
 import CommonButton from '../../Components/Button/CommonButton';
 import { TrackierSDK, TrackierEvent } from 'react-native-trackier';
 
 const Profile: React.FC = (props: any) => {
-  const {height} = Dimensions.get('window');
+  const { height } = Dimensions.get('window');
   const authenticationData = useSelector((state: any) => state.authentication);
-  const {getProfileSuccess, profileLoader, editProfileLoader, editProfileSuccess} =
+  const { getProfileSuccess, profileLoader, editProfileLoader, editProfileSuccess } =
     authenticationData;
   const paymentData = useSelector((state: any) => state.CreateSubscSlice);
   const { isPremiumUser } = paymentData;
@@ -112,7 +112,9 @@ const Profile: React.FC = (props: any) => {
       );
       var trackierEvent = new TrackierEvent("719qCHiv66");
       trackierEvent.param1 = isPremiumUser === true ? 'paid_user' : 'trial_user';
-      TrackierSDK.setUserId(userId);
+      if (userId) {
+        TrackierSDK.setUserId(userId);
+      }
       TrackierSDK.trackEvent(trackierEvent);
     });
   };
@@ -140,7 +142,7 @@ const Profile: React.FC = (props: any) => {
             <View
               style={[
                 styles.container,
-                {height: (height * 67.46) / 100, justifyContent: 'center'},
+                { height: (height * 67.46) / 100, justifyContent: 'center' },
               ]}>
               <ActivityIndicator size="large" color="blue" />
             </View>
@@ -152,7 +154,7 @@ const Profile: React.FC = (props: any) => {
                     initialValues={formInitialValues}
                     onSubmit={handleEditProfile}
                     validationSchema={getValidationSchema()}>
-                    {({handleChange, handleBlur, handleSubmit, values, errors, touched}) => (
+                    {({ handleChange, handleBlur, handleSubmit, values, errors, touched }) => (
                       <>
                         <MenuListItem title={CONSTANT_TEXT.NAME} isStatic />
                         <FormInput
@@ -165,7 +167,7 @@ const Profile: React.FC = (props: any) => {
                           // style={styles.inputControl}
                           value={values.username}
                         />
-                        <Text allowFontScaling={false} style={{color: 'red'}}>
+                        <Text allowFontScaling={false} style={{ color: 'red' }}>
                           {touched.username && errors.username}
                         </Text>
                         <>
@@ -183,7 +185,7 @@ const Profile: React.FC = (props: any) => {
                             // isDisabled={getProfileSuccess?.email ? true : false}
                             isDisabled={false}
                           />
-                          <Text allowFontScaling={false} style={{color: 'red'}}>
+                          <Text allowFontScaling={false} style={{ color: 'red' }}>
                             {touched.email && errors.email}
                           </Text>
                         </>
@@ -197,11 +199,11 @@ const Profile: React.FC = (props: any) => {
                             onChangeText={handleChange('phoneno')}
                             placeholder="Phone number"
                             placeholderTextColor="#6b7280"
-                            style={[styles.inputControl, {color: 'silver'}]}
+                            style={[styles.inputControl, { color: 'silver' }]}
                             value={values.phoneno}
                             isDisabled={true}
                           />
-                          <Text allowFontScaling={false} style={{color: 'red'}}>
+                          <Text allowFontScaling={false} style={{ color: 'red' }}>
                             {touched.phoneno && errors.phoneno}
                           </Text>
                         </>
@@ -220,7 +222,7 @@ const Profile: React.FC = (props: any) => {
                               />
                               <Text
                                 allowFontScaling={false}
-                                style={{color: 'green', marginTop: 20, textAlign: 'center'}}>
+                                style={{ color: 'green', marginTop: 20, textAlign: 'center' }}>
                                 {editProfileSuccess === CONSTANT_TEXT.SUCCESS
                                   ? CONSTANT_TEXT.PROFILE_SAVE
                                   : ''}

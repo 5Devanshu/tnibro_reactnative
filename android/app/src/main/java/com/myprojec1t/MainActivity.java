@@ -45,7 +45,7 @@ public class MainActivity extends ReactActivity {
           NotificationManager manager = getSystemService(NotificationManager.class);
           manager.createNotificationChannel(notificationChannel);
       }
-    super.onCreate(savedInstanceState);
+    super.onCreate(null);
   }
 
   /**

@@ -97,7 +97,9 @@ const HomeScreen: React.FC = () => {
       dispatch(getTicker({ userid }));
       var trackierEvent = new TrackierEvent("9EG3qxlz9O");
       trackierEvent.param1 = isPremiumUser === true ? 'paid_user' : 'trial_user';
-      TrackierSDK.setUserId(userid);
+      if (userid) {
+        TrackierSDK.setUserId(userid);
+      }
       TrackierSDK.setUserEmail(email);
       TrackierSDK.setUserName(username);
       TrackierSDK.setUserPhone(phoneno);
@@ -189,7 +191,7 @@ const HomeScreen: React.FC = () => {
       const { p1, stockname } = query || {};
       const symbolDetails = getSymbolDetails(stockname);
       const symbol = stockname?.split('|')[1];
-  
+
       switch (p1) {
         case 'detailStockPage':
           return setTimeout(() => {
@@ -198,7 +200,7 @@ const HomeScreen: React.FC = () => {
               segment: 'cash',
             });
           }, DEEP_LINK_TIMEOUT);
-  
+
         case 'nifty':
           return setTimeout(() => {
             navigation.navigate(ROUTE_NAME.RECENT_TRADE, {
@@ -206,18 +208,18 @@ const HomeScreen: React.FC = () => {
               trade_timeframe: 'swing',
             });
           }, DEEP_LINK_TIMEOUT);
-  
+
         case 'SubscriptionScreen':
           return setTimeout(() => {
             navigation.navigate('SubscriptionScreen');
           }, DEEP_LINK_TIMEOUT);
-  
+
         case 'TopupPage':
           return navigation.navigate(ROUTE_NAME.UPGRADE_PLAN_SCREEN);
-          
+
         case 'TradingCalls':
           return navigation.navigate(ROUTE_NAME.TRADING_CALLS);
-  
+
         default:
           if (url.includes('?Basic179')) {
             dispatch(deepLinkPayment(true));
@@ -227,11 +229,11 @@ const HomeScreen: React.FC = () => {
           }
       }
     };
-  
+
     // Handle initial and future deep links
     Linking.getInitialURL().then(handleUrl);
     const linkingListener = Linking.addEventListener('url', ({ url }) => handleUrl(url));
-  
+
     return () => {
       linkingListener.remove();
     };
@@ -491,8 +493,8 @@ const HomeScreen: React.FC = () => {
       {rating_sent &&
         <UserRatingModal
           visible={userRatingModal}
-          onClose={() => setUserRatingModal(false)} 
-          onSubmit={AppRating}/>}
+          onClose={() => setUserRatingModal(false)}
+          onSubmit={AppRating} />}
     </SafeAreaView>
   );
 };

@@ -196,6 +196,11 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
     : selectedItem?.price;
 
   const handlePaymentOrder = async () => {
+    const restrictedPlans = ["NEW349", "NEWYEAR349", "GOLD849", "ANNUAL_UPGRADE", "ADV4499", "BASIC179"];
+    const shouldWarn = restrictedPlans.includes(selectedItem?.plan_code)
+    if (shouldWarn && selectedItem?.plan_code === "BASIC179") {
+      message('You already have an active conflicting plan. Please select a different plan.', 'fail');
+    }
     let userid = await AsyncStorage.getItem('userId');
     dispatch(
       PaymentOrder({

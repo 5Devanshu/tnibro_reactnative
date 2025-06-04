@@ -177,18 +177,29 @@ const CustomDrawerContent = ({ state, navigation }) => {
                 style={{
                   height: scaleHeight(23),
                   width: scaleWidth(23),
-                  resizeMode:'contain'
+                  resizeMode: 'contain'
                 }}
               />
             </TouchableOpacity>
-             {/* Phone */}
-             <TouchableOpacity onPress={()=>Linking.openURL('tel:' + '08035714673')} style={{ marginLeft: Platform.OS ==='android'? scaleWidth(15): 10 }}>
-                <FontAwesome name={'phone-square'}
-                                size={24}
-                                color={'#228B22'} />
+            {/* Phone */}
+            <TouchableOpacity onPress={() => Linking.openURL('tel:' + '08035714673')} style={{ marginLeft: Platform.OS === 'android' ? scaleWidth(15) : 10 }}>
+              <FontAwesome name={'phone-square'}
+                size={24}
+                color={'#228B22'} />
             </TouchableOpacity>
           </View>
         </View>
+        <View
+          style={styles.supportBox}
+        >
+          <Text style={{ fontSize: 10, color: '#333', fontWeight: '600' }}>
+            Working hours:{' '}
+            <Text style={{ color: '#333', fontWeight: '400' }}>
+              {`Monday to Friday,10:00 AM to 6:30 PM`}
+            </Text>
+          </Text>
+        </View>
+
       </View>
     );
   };
@@ -197,7 +208,6 @@ const CustomDrawerContent = ({ state, navigation }) => {
 
   return (
     <SafeAreaView style={styles.container}>
-      {/* Greeting Section onPress={() => navigation.navigate('Profile')} */}
       <View style={styles.greetingContainer}>
         <TouchableOpacity disabled >
           <Image source={icon} style={styles.greetingIcon} />
@@ -274,7 +284,7 @@ const CustomDrawerContent = ({ state, navigation }) => {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#fff' },
-  greetingContainer: { marginTop: scaleHeight(20), marginLeft: scaleWidth(22), marginBottom: 12 },
+  greetingContainer: { marginTop: scaleHeight(5), marginLeft: scaleWidth(22), marginBottom: 12 },
   greetingIcon: { height: scaleHeight(100), width: scaleWidth(100), resizeMode: 'contain' },
   greetingText: { fontSize: normalizeFont(24), fontWeight: 'bold', color: COLORS.PrimaryBlack, marginTop: scaleHeight(15) },
   usernameText: { fontSize: normalizeFont(24), fontWeight: 'bold', color: COLORS.PrimaryBlack, maxWidth: 250 },
@@ -301,10 +311,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: '#F4F5F7',
     flexDirection: 'row',
-    paddingVertical: scaleHeight(8),
+    paddingVertical: scaleHeight(7),
     width: '70%',
     borderRadius: scaleWidth(15),
-    marginTop: scaleHeight(15),
+    marginTop: scaleHeight(12),
     marginLeft: scaleWidth(20),
   },
   tabItem: {
@@ -312,6 +322,16 @@ const styles = StyleSheet.create({
     width: scaleWidth(44),
     marginLeft: scaleWidth(12),
   },
+  supportBox: {
+    borderWidth: 1,
+    marginTop: 6,
+    marginHorizontal: 20,
+    borderRadius: 10,
+    padding: 3,
+    paddingHorizontal: 5,
+    borderColor: '#FBB142',
+    backgroundColor: '#FFF7EB',
+  }
 });
 
 export default React.memo(CustomDrawerContent);

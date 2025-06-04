@@ -290,7 +290,7 @@ function* editProfileDataAPI(action) {
     );
     yield put(editProfileDataSuccess(response.data));
   } catch (error) {
-    ToastHandler(false, error?.response?.data?.response?.email?.[0]);
+    ToastHandler(false, error?.response?.data?.response);
     yield put(editProfileDataError(error.response));
   }
 }

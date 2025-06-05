@@ -78,7 +78,6 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({ route }) => {
   const paymentData = useSelector((state: any) => state.CreateSubscSlice);
   const { active_PlanCode } = paymentData;
   const isEligiblePlan = ["NEWYEAR349", "GOLD849", "ANNUAL_UPGRADE", "NEW349", "BASIC179","ADV4499"].includes(active_PlanCode);
-  const isEligibleAlert = ["NEWYEAR349", "GOLD849", "ANNUAL_UPGRADE", "NEW349","ADV4499"].includes(active_PlanCode);
 
   useEffect(() => {
     handleSearchData();
@@ -307,7 +306,7 @@ const SearchDetailScreen: React.FC<SearchDetailProps> = ({ route }) => {
                   color={'#000'}
                 />
               </TouchableOpacity>
-              {isEligibleAlert && <Menu>
+              {isEligiblePlan && <Menu>
                 <MenuTrigger >
                   <Image
                     source={IMAGES.BOTTOM_TAB_ICON.AlertIcon}

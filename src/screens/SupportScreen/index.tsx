@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import { useIsFocused } from '@react-navigation/native';
+import Feather from 'react-native-vector-icons/Feather';
 
 import MainContainer from '../../Components/MainContainer';
 import TitleWithBackBtnHeader from '../../Components/BackButton/TitleWithBackBtnHeader';
@@ -87,11 +88,18 @@ const SupportScreen: FC<SubscriptionScreenProps> = ({ navigation }) => {
           </Text>
 
           {/* Status Badge */}
-          <View style={[styles.view_currentStatue, { alignSelf: 'flex-start', paddingHorizontal: 10, paddingVertical: 5, borderRadius: 12, backgroundColor: '#E0F7FA' }]}>
-            <Text style={[styles.txtCurrentStatue, { color: '#00796B', fontWeight: 'bold' }]} allowFontScaling={false}>
-              {item?.status}
-            </Text>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+            <View style={[styles.view_currentStatue, { alignSelf: 'flex-start', paddingHorizontal: 10, paddingVertical: 5, marginTop: 5, borderRadius: 12, backgroundColor: '#E0F7FA' }]}>
+              <Text style={[styles.txtCurrentStatue, { color: '#00796B', fontWeight: 'bold' }]} allowFontScaling={false}>
+                {item?.status}
+              </Text>
+            </View>
+            <View style={{paddingTop:20 }}>
+              <Feather name="arrow-right-circle" size={25} />
+            </View>
           </View>
+
+
 
         </View>
       </TouchableOpacity>

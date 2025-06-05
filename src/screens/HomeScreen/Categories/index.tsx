@@ -179,7 +179,6 @@ const Categories: React.FC = () => {
           category={`Watchlist\n`}
           imageSource={IMAGES.HOME_SCREEN_ICON.WATCHLIST_ICON}
           screen={ROUTE_NAME.WATCHLIST_SCREEN}
-          requiresSubscription={true}
         />
         <Category
           category={`Sectors\n`}
@@ -190,7 +189,6 @@ const Categories: React.FC = () => {
           category={`New Listing\n`}
           imageSource={IMAGES.HOME_SCREEN_ICON.NEW_LISTING_ICON}
           screen={ROUTE_NAME.NEW_LISTING}
-          requiresSubscription={true}
         />
         {/* <Category
               category={`News`}

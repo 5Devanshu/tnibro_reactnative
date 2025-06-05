@@ -24,7 +24,7 @@ const LocationBar = ({
   const authenticationData = useSelector((state: any) => state.authentication);
   const paymentData = useSelector((state: any) => state.CreateSubscSlice);
   const { active_PlanCode } = paymentData;
-  const isEligiblePlan = ["NEWYEAR349", "GOLD849", "ANNUAL_UPGRADE", "NEW349","ADV4499"].includes(active_PlanCode);
+  const isEligiblePlan = ["NEWYEAR349", "GOLD849", "ANNUAL_UPGRADE", "NEW349","ADV4499","BASIC179"].includes(active_PlanCode);
   let planColor = "#FFFFFF"; // Default: White
 
   if (["NEWYEAR349", "NEW349"].includes(active_PlanCode)) {
@@ -35,6 +35,8 @@ const LocationBar = ({
   planColor = "#B9F2FF"; // Diamond
 } else if (active_PlanCode === "ADV4499") {
   planColor = "#FFFF00"; // Yellow
+} else if (active_PlanCode === "BASIC179") {
+  planColor = "#D1D1D1"; // Yellow
 }
 
   const onPressAlert = () => navigation(ROUTE_NAME.ALERT_SCREEN);

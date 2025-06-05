@@ -321,7 +321,11 @@ const RecentTradeScreen: React.FC = ({ route }) => {
             )}
           </View>}
         </View>
-
+        {!isEligiblePlan && (
+          <Text style={{ fontSize: 12, paddingTop: 3, color: 'red', fontWeight: '700' }}>
+            {`${symbol?.symbol} are only for BASIC PLUS , PRO & PRO ADVISORY plan`}
+          </Text>
+        )}
         <Text style={styles.tradeContainer} allowFontScaling={false}>
           Previous Trades
         </Text>

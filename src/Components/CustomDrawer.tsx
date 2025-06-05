@@ -324,7 +324,7 @@ const styles = StyleSheet.create({
   },
   supportBox: {
     borderWidth: 1,
-    marginTop: 6,
+    marginTop: 8,
     marginHorizontal: 20,
     borderRadius: 10,
     padding: 3,

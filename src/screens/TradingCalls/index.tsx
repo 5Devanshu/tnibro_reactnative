@@ -139,7 +139,7 @@ const TradingCallsScreen: React.FC = () => {
           </TouchableOpacity>
         </View>
         {activeTab === 'OPEN_TRADE' ? (
-          <OpenTradesCalls activeOption={activeCash} message={message} />
+          <OpenTradesCalls activeOption={activeCash} message={message} activeTab={activeTab} />
         ) : (
           <CloseTradesCalls activeOption={activeCash} message={message} />
         )}

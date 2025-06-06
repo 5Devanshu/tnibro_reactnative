@@ -27,7 +27,7 @@ const AdvisoryScreen: React.FC = () => {
   const TinymceData = useSelector((state: any) => state.TinymceSlice);
   const { isTinymceSuccess } = TinymceData;
   const paymentData = useSelector((state: any) => state.CreateSubscSlice);
-    const { isPremiumUser } = paymentData;
+  const { isPremiumUser, active_PlanCode } = paymentData;
   const [userGuideModaVisible, setUserGuideModalVisible] = React.useState(false);
   const [tinymcePopUpdata, setTinymcePopUpData] = React.useState([]);
   const [isclick, setIsClick] = React.useState(true);
@@ -93,7 +93,7 @@ const AdvisoryScreen: React.FC = () => {
         <TabBarCompo activeTab={activeTab} setActiveTab={setActiveTab} />
 
         <View style={styles.content}>
-          {activeTab === 'OPEN_TRADE' ? <OpenTradeAdvisory /> : <CloseTradesAdvisory />}
+          {activeTab === 'OPEN_TRADE' ? <OpenTradeAdvisory activeTab={activeTab} active_PlanCode={active_PlanCode} /> : <CloseTradesAdvisory />}
         </View>
         {tinymcePopUpdata && tinymcePopUpdata[0]?.screen_content && <UserGuideModal
           visible={userGuideModaVisible}

@@ -8,6 +8,7 @@ import {
   PermissionsAndroid,
   Platform,
   Alert,
+  Dimensions,
 } from 'react-native';
 import FONTS from '../../Constants/enums/Fonts';
 import IMAGES from '../../Constants/enums/ImagesEnum';
@@ -17,9 +18,11 @@ import RNFetchBlob from 'rn-fetch-blob';
 import { formatDateTime } from '../../utils/dateConverter';
 import { addCommaToCurrency } from '../../utils/digitCommaSeparator';
 import { navigation } from '../../Navigation/NavigationService';
+import { showSubscriptionAlert } from '../../utils/showSubscriptionAlert';
 
-const CardList = ({ item, closeTrade = false }) => {
-  //
+const CardList = ({ item, closeTrade = false, activeTab, active_PlanCode }) => {
+  const screenWidth = Dimensions.get('window').width;
+  const dropdownWidth = screenWidth - 100
   const requestStoragePermission = async url => {
     try {
       if (Platform.OS === 'android') {
@@ -106,20 +109,25 @@ const CardList = ({ item, closeTrade = false }) => {
         <View style={styles.stockInfoContainer}>
           <View style={styles.stockHeader}>
             {/* stock Name */}
-            <View style={styleBase.inRow}>
+            {(active_PlanCode !== 'ADV4499' && activeTab === 'OPEN_TRADE') ?
               <TouchableOpacity onPress={() => {
-                navigation('SearchDetailScreen', {
-                  symbol: item?.symbol_name,
-                  segment: 'cash',
-                });
+                showSubscriptionAlert();
               }}>
-                <Text style={styles.stockName} allowFontScaling={false}>
-                  {item?.symbol_name || '-'}
-                </Text>
-              </TouchableOpacity>
+                <Image source={IMAGES.SUBSCRIPTION_LOCK.BlurRectangle} style={{ height: 50, width: dropdownWidth, resizeMode: 'contain' }} />
+              </TouchableOpacity> : <View style={styleBase.inRow}>
+                <TouchableOpacity onPress={() => {
+                  navigation('SearchDetailScreen', {
+                    symbol: item?.symbol_name,
+                    segment: 'cash',
+                  });
+                }}>
+                  <Text style={styles.stockName} allowFontScaling={false}>
+                    {item?.symbol_name || '-'}
+                  </Text>
+                </TouchableOpacity>
 
-              {item?.is_star ?? <Image source={IMAGES.STAR_ICON} style={styleBase.starStyle} />}
-            </View>
+                {item?.is_star ?? <Image source={IMAGES.STAR_ICON} style={styleBase.starStyle} />}
+              </View>}
             {/* Net Gain */}
             {item?.adviosry_status === 'CLOSED' && (
               <View style={styles.netGainContainer}>
@@ -155,10 +163,17 @@ const CardList = ({ item, closeTrade = false }) => {
               </View>
             )}
           </View>
-          <Text style={{ fontSize: 10, color: '#000' }}>{item?.company_name}</Text>
+          {(active_PlanCode !== 'ADV4499' && activeTab === 'OPEN_TRADE') && (
+            <Text style={{ fontSize: 12, paddingTop: 3, color: 'red', fontWeight: '700' }}>
+              {'These trading calls are only for PRO ADVISORY plan'}
+            </Text>
+          )}
+
+          {(activeTab === 'OPEN_TRADE' ? active_PlanCode === 'ADV4499' : true) && <Text style={{ fontSize: 10, color: '#000' }}>{item?.company_name}</Text>}
         </View>
         {/* Deccription */}
-        {item?.description && (
+        {item?.description && 
+        (activeTab === 'OPEN_TRADE' ? active_PlanCode === 'ADV4499' : true) && (
           <Text
             style={{
               color: COLORS.PrimaryBlack,
@@ -247,7 +262,7 @@ const CardList = ({ item, closeTrade = false }) => {
         </View>
 
         {/* PDF and Share Button */}
-        <View style={styles.pdfContainer}>
+        {(activeTab === 'OPEN_TRADE' ? active_PlanCode === 'ADV4499' : true) && <View style={styles.pdfContainer}>
           <TouchableOpacity style={styles.pdfButton}>
             <Image source={IMAGES.pdfIcon} style={styles.pdfIcon} />
             <Text style={styles.pdfText} allowFontScaling={false} numberOfLines={1}>
@@ -271,7 +286,7 @@ const CardList = ({ item, closeTrade = false }) => {
             }}>
             <Image source={IMAGES.DownloadIcon} style={styles.shareIcon} />
           </TouchableOpacity>
-        </View>
+        </View>}
       </View>
     </View>
   );
@@ -368,7 +383,7 @@ const styles = StyleSheet.create({
   gainIcon: {
     height: scaleHeight(10),
     width: scaleWidth(12),
-    resizeMode:'contain'
+    resizeMode: 'contain'
   },
   netGainValue: {
     fontSize: normalizeFont(12),

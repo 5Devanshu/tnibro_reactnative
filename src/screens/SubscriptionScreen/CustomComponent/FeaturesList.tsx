@@ -14,7 +14,7 @@ const FeaturesList = ({ selectPlan, planDetails }) => {
   if (planID === 8) {
     excludedFeatures = ['Nifty | Bank Nifty | Fin Nifty',];
   } else if (planID === 9) {
-    excludedFeatures = ["Alerts Access","MCX(Gold,Silver)",'Nifty | Bank Nifty | Fin Nifty'];
+    excludedFeatures = ["MCX(Gold,Silver)",'Nifty | Bank Nifty | Fin Nifty'];
   }
 
   return (

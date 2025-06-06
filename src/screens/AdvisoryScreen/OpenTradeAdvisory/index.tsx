@@ -1,27 +1,27 @@
-import React, {useEffect, useState} from 'react';
-import {View, Text, StyleSheet, TouchableOpacity, Image, FlatList} from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { View, Text, StyleSheet, TouchableOpacity, Image, FlatList } from 'react-native';
 import FONTS from '../../../Constants/enums/Fonts';
-import {COLORS, normalizeFont, scaleHeight, scaleWidth, styleBase} from '../../../Constants/enums';
+import { COLORS, normalizeFont, scaleHeight, scaleWidth, styleBase } from '../../../Constants/enums';
 import CardList from '../CardList';
-import {Loader} from '../../../Components/Loader';
-import {useDispatch, useSelector} from 'react-redux';
+import { Loader } from '../../../Components/Loader';
+import { useDispatch, useSelector } from 'react-redux';
 import SortDropDown from '../SortDropDown';
-import {AdvisoryOpenTrade} from '../../../apis/Onboarding/AdvisoryTradeApi/AdvisoryTradeSlice';
+import { AdvisoryOpenTrade } from '../../../apis/Onboarding/AdvisoryTradeApi/AdvisoryTradeSlice';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
 
 const DropdownData = [
-  {label: 'Short Term', value: 's'},
-  {label: 'Medium Term', value: 'm'},
-  {label: 'Long Term', value: 'l'},
+  { label: 'Short Term', value: 's' },
+  { label: 'Medium Term', value: 'm' },
+  { label: 'Long Term', value: 'l' },
 ];
-const OpenTradeAdvisory = () => {
+const OpenTradeAdvisory = ({ activeTab, active_PlanCode }) => {
   const dispatch = useDispatch();
 
   const [listOpendata, setListOpenData] = useState(['']); //main data listing
   const [selectedItems, setSelectedItems] = useState('m');
 
   const AdvisoryTradeData = useSelector((state: any) => state.AdvisoryTradeSlice);
-  const {isadvisoryOpenTradeSuccess, isloader} = AdvisoryTradeData;
+  const { isadvisoryOpenTradeSuccess, isloader } = AdvisoryTradeData;
 
   useEffect(() => {
     setListOpenData(isadvisoryOpenTradeSuccess?.response?.data);
@@ -29,12 +29,12 @@ const OpenTradeAdvisory = () => {
 
   const handleDropdown = data => {
     setSelectedItems(data?.value); /// state dropdown value
-    dispatch(AdvisoryOpenTrade({status: data?.value}));
+    dispatch(AdvisoryOpenTrade({ status: data?.value }));
   };
   const renderEmpty = () => {
     return (
       <View style={styleBase.emptyContainer}>
-          <Image source={IMAGES.noRecord2} style={{ marginTop: 50, resizeMode: 'contain', height: 200, width: 200 }}/>
+        <Image source={IMAGES.noRecord2} style={{ marginTop: 50, resizeMode: 'contain', height: 200, width: 200 }} />
         <Text allowFontScaling={false} style={styles.emptytexthead}>
           No Data Available Yet
         </Text>
@@ -60,7 +60,7 @@ const OpenTradeAdvisory = () => {
         <FlatList
           data={listOpendata}
           showsVerticalScrollIndicator={false}
-          renderItem={({item}) => <CardList item={item} />}
+          renderItem={({ item }) => <CardList item={item} active_PlanCode={active_PlanCode} activeTab={activeTab} />}
           keyExtractor={(item, index) => index.toString()}
           ListEmptyComponent={renderEmpty}
         />

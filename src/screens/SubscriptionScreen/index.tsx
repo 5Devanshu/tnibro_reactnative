@@ -197,21 +197,33 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
 
   const handlePaymentOrder = async () => {
     const restrictedPlans = ["NEW349", "NEWYEAR349", "GOLD849", "ANNUAL_UPGRADE", "ADV4499", "BASIC179"];
-    const shouldWarn = restrictedPlans.includes(selectedItem?.plan_code)
-    if (shouldWarn && selectedItem?.plan_code === "BASIC179") {
+
+    const isConflictingPlan =
+      restrictedPlans.includes(active_PlanCode) &&
+      selectedItem?.plan_code === "BASIC179" &&
+      active_PlanCode === "BASIC179";
+
+    if (isConflictingPlan) {
       message('You already have an active conflicting plan. Please select a different plan.', 'fail');
+      return;
     }
-    let userid = await AsyncStorage.getItem('userId');
-    dispatch(
-      PaymentOrder({
-        userid: userid,
-        amount: NET_PAYABLE_AMOUNT,
-        plan_type: selectedItem?.plan_code,
-        paymentmode: 'online',
-        currency: 'INR',
-      }),
-    );
+
+    try {
+      const userid = await AsyncStorage.getItem('userId');
+      dispatch(
+        PaymentOrder({
+          userid,
+          amount: NET_PAYABLE_AMOUNT,
+          plan_type: selectedItem?.plan_code,
+          paymentmode: 'online',
+          currency: 'INR',
+        })
+      );
+    } catch (error) {
+      message('Something went wrong while initiating the payment.', 'fail');
+    }
   };
+
   const onPressNext = async () => {
     let userid = await AsyncStorage.getItem('userId');
 

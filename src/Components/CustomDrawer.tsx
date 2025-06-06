@@ -311,7 +311,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: '#F4F5F7',
     flexDirection: 'row',
-    paddingVertical: scaleHeight(7),
+    paddingVertical: scaleHeight(8),
     width: '70%',
     borderRadius: scaleWidth(15),
     marginTop: scaleHeight(12),

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useIsFocused } from '@react-navigation/native';
 import { useDispatch, useSelector } from 'react-redux';
@@ -19,6 +19,7 @@ import UserGuideModal from '../../Components/Modal/UserGuideModal';
 import { getTinymce } from '../../apis/Onboarding/TinymceApi/TinymceSlice';
 import AdvertismentComponent from '../HomeScreen/AdvertismentComponent';
 import analytics from '../../Services/PushNotification/analytics';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const AdvisoryScreen: React.FC = () => {
   const dispatch = useDispatch();
@@ -27,7 +28,11 @@ const AdvisoryScreen: React.FC = () => {
   const TinymceData = useSelector((state: any) => state.TinymceSlice);
   const { isTinymceSuccess } = TinymceData;
   const paymentData = useSelector((state: any) => state.CreateSubscSlice);
-  const { isPremiumUser, active_PlanCode } = paymentData;
+  const { isPremiumUser } = paymentData;
+  const [active_PlanCode, setActive_PlanCode] = useState('');
+  AsyncStorage.getItem('active_PlanCode').then(value => {
+    setActive_PlanCode(value)
+  });
   const [userGuideModaVisible, setUserGuideModalVisible] = React.useState(false);
   const [tinymcePopUpdata, setTinymcePopUpData] = React.useState([]);
   const [isclick, setIsClick] = React.useState(true);

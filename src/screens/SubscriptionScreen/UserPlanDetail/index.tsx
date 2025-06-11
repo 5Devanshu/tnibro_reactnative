@@ -38,12 +38,16 @@ const UserPlanDetailScreen: FC<UserPlanDetailScreenProps> = () => {
   const dispatch = useDispatch();
   const isFocused = useIsFocused();
   const paymentData = useSelector(state => state.CreateSubscSlice);
-  const { topup_plan_length, issubscription_planSuccess, isLoadingsubscription_plan, active_PlanCode } = paymentData;
+  const { topup_plan_length, issubscription_planSuccess, isLoadingsubscription_plan } = paymentData;
   const authenticationData = useSelector((state: any) => state.authentication);
   const { getProfileSuccess } = authenticationData;
   const [modalVisible, setModalVisible] = useState(false);
   const [expandedPlan, setExpandedPlan] = useState(null);
   const [userPlanList, setUserPlanList] = useState([]);
+  const [active_PlanCode, setActive_PlanCode] = useState('');
+  AsyncStorage.getItem('active_PlanCode').then(value => {
+    setActive_PlanCode(value)
+  });
 
   const GetSubsPlan = async () => {
     let userid = await AsyncStorage.getItem('userId');
@@ -67,7 +71,7 @@ const UserPlanDetailScreen: FC<UserPlanDetailScreenProps> = () => {
       const activeTopup = issubscription_planSuccess?.response?.users_plan.filter(
         item => item.is_topup === true
       );
-      
+
       setUserPlanList([
         ...(activeSubscription ? [activeSubscription] : []),
         ...activeTopup

@@ -14,6 +14,7 @@ import styles from './styles';
 import { navigation } from '../../../Navigation/NavigationService';
 import { ROUTE_NAME, TAB_BAR_NAME } from '../../../Constants/enums';
 import { useSelector } from 'react-redux';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 interface CategoryProps {
   category: string;
@@ -30,9 +31,11 @@ const Category: React.FC<CategoryProps> = ({
   requiresSubscription,
   categorytitle = '',
 }) => {
-  const paymentData = useSelector((state: any) => state.CreateSubscSlice);
-  const { active_PlanCode } = paymentData;
-  const isEligiblePlan = ["NEWYEAR349", "GOLD849", "ANNUAL_UPGRADE", "NEW349","ADV4499","BASIC179"].includes(active_PlanCode);
+  const [active_PlanCode, setActive_PlanCode] = useState('');
+  AsyncStorage.getItem('active_PlanCode').then(value => {
+    setActive_PlanCode(value)
+  });
+  const isEligiblePlan = ["NEWYEAR349", "GOLD849", "ANNUAL_UPGRADE", "NEW349", "ADV4499", "BASIC179"].includes(active_PlanCode);
 
   const handlePress = () => {
     if (requiresSubscription && !isEligiblePlan) {

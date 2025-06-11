@@ -59,8 +59,12 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
   const currency = 'INR';
   const toastRef = useRef<CustomToast | null>(null);
   const paymentData = useSelector((state: any) => state.CreateSubscSlice);
-  const { issubscription_planSuccess, isLoadingsubscription_plan, ispaymentOrderSuccess, isLoading, active_PlanCode } =
+  const { issubscription_planSuccess, isLoadingsubscription_plan, ispaymentOrderSuccess, isLoading } =
     paymentData;
+  const [active_PlanCode, setActive_PlanCode] = useState('');
+  AsyncStorage.getItem('active_PlanCode').then(value => {
+    setActive_PlanCode(value)
+  });
 
   const authenticationData = useSelector((state: any) => state.authentication);
   const { getProfileSuccess, editProfileSuccess, deepLinkState } =

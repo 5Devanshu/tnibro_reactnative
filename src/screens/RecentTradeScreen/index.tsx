@@ -49,8 +49,10 @@ const RecentTradeScreen: React.FC = ({ route }) => {
   const authenticationData = useSelector((state: any) => state.authentication);
   const { isGetAlertSuccess } = authenticationData;
 
-  const paymentData = useSelector((state: any) => state.CreateSubscSlice);
-  const { active_PlanCode } = paymentData;
+   const [active_PlanCode, setActive_PlanCode] = useState('');
+    AsyncStorage.getItem('active_PlanCode').then(value => {
+      setActive_PlanCode(value)
+    });
   const isEligiblePlan = ["NEWYEAR349", "GOLD849", "ANNUAL_UPGRADE", "ADV4499"].includes(active_PlanCode);
 
   const [tradeData, setTradeData] = useState([]);

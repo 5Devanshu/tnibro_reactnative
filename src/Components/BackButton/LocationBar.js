@@ -1,4 +1,4 @@
-import React, { memo } from 'react';
+import React, { memo, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { View, Image, TouchableOpacity, StyleSheet, Text } from 'react-native';
 
@@ -13,6 +13,7 @@ import Header from '../../screens/HomeScreen/Header';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import WatchNowAnimation from '../../assets/animation/watchNow';
 import { navigation, toggleDrawer, goBack } from '../../Navigation/NavigationService';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const LocationBar = ({
   showBackIcon = false,
@@ -22,22 +23,24 @@ const LocationBar = ({
   audioUrl,
 }) => {
   const authenticationData = useSelector((state: any) => state.authentication);
-  const paymentData = useSelector((state: any) => state.CreateSubscSlice);
-  const { active_PlanCode } = paymentData;
-  const isEligiblePlan = ["NEWYEAR349", "GOLD849", "ANNUAL_UPGRADE", "NEW349","ADV4499","BASIC179"].includes(active_PlanCode);
+  const [active_PlanCode, setActive_PlanCode] = useState('');
+  AsyncStorage.getItem('active_PlanCode').then(value => {
+    setActive_PlanCode(value)
+  });
+  const isEligiblePlan = ["NEWYEAR349", "GOLD849", "ANNUAL_UPGRADE", "NEW349", "ADV4499", "BASIC179"].includes(active_PlanCode);
   let planColor = "#FFFFFF"; // Default: White
 
   if (["NEWYEAR349", "NEW349"].includes(active_PlanCode)) {
-  planColor = "#C0C0C0"; // Silver
-} else if (active_PlanCode === "GOLD849") {
-  planColor = "#FFD700"; // Gold
-} else if (active_PlanCode === "ANNUAL_UPGRADE") {
-  planColor = "#B9F2FF"; // Diamond
-} else if (active_PlanCode === "ADV4499") {
-  planColor = "#FFFF00"; // Yellow
-} else if (active_PlanCode === "BASIC179") {
-  planColor = "#D1D1D1"; // Yellow
-}
+    planColor = "#C0C0C0"; // Silver
+  } else if (active_PlanCode === "GOLD849") {
+    planColor = "#FFD700"; // Gold
+  } else if (active_PlanCode === "ANNUAL_UPGRADE") {
+    planColor = "#B9F2FF"; // Diamond
+  } else if (active_PlanCode === "ADV4499") {
+    planColor = "#FFFF00"; // Yellow
+  } else if (active_PlanCode === "BASIC179") {
+    planColor = "#D1D1D1"; // Yellow
+  }
 
   const onPressAlert = () => navigation(ROUTE_NAME.ALERT_SCREEN);
   const goBackAction = () => goBack();
@@ -52,7 +55,7 @@ const LocationBar = ({
             <TouchableOpacity
               onPress={toggleDrawer}
               hitSlop={{ top: 50, bottom: 30, left: 50, right: 90 }}>
-              <View style={[styles.circle,{borderColor:planColor}]}>
+              <View style={[styles.circle, { borderColor: planColor }]}>
                 {username ? (
                   <Text style={styles.firstLetter}>{username.charAt(0).toUpperCase()}</Text>
                 ) : (

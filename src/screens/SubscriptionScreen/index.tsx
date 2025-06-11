@@ -77,6 +77,7 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
   const [paymentVerified, setPaymentVerified] = useState(false);
   const [user_id, setUser_id] = useState(false);
   const [tr_id, set_tr_id] = useState<ItemType | string>(null);
+  const [final_plan_id, set_final_plan_id] = useState<ItemType | string>(null);
   const toggleCheckbox = () => {
     setIsChecked(!isChecked); // Toggle the state when the checkbox is pressed
   };
@@ -210,6 +211,11 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
 
     try {
       const userid = await AsyncStorage.getItem('userId');
+      if (!selectedItem?.plan_code) {
+        message('Plan ID is missing. Payment initialization aborted.', 'fail');
+        return;
+      }
+      set_final_plan_id(selectedItem?.plan_code)
       dispatch(
         PaymentOrder({
           userid,
@@ -292,7 +298,7 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
           message(`Success: ${data?.razorpay_payment_id}`, 'success');
           const dataobj = {
             userid: userid,
-            plan_id: selectedItem?.id,
+            plan_id: final_plan_id,
             user_coupon: couponcode?.response?.id || null,
             order_id: ispaymentOrderSuccess?.response?.id,
             razorpay_payment_id: data?.razorpay_payment_id,

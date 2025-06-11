@@ -140,6 +140,7 @@ const authenticationSlice = createSlice({
       AsyncStorage.setItem('userId', payload?.data?.response?.id.toString());
       AsyncStorage.setItem('selectedCountry', payload?.data?.response?.country);
       AsyncStorage.setItem('referralcode', payload?.data?.response?.referralcode);
+      AsyncStorage.setItem('active_PlanCode', payload?.data?.response?.plan_code);
     },
     verifyOtpFailure(state, action) {
       const {payload} = action;

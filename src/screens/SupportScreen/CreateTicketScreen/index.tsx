@@ -1,4 +1,4 @@
-import React, { FC, useEffect, useState } from 'react';
+import React, { FC, useEffect, useState, useCallback, useMemo } from 'react';
 import {
   View,
   Text,
@@ -41,23 +41,29 @@ const CreateTicketScreen: FC<SubscriptionScreenProps> = ({ navigation }) => {
   const authState = useSelector((state: any) => state.authentication);
 
   const screenWidth = Dimensions.get('window').width;
-  const dropdownWidth = screenWidth - 15
+  const dropdownWidth = screenWidth - 15;
 
   const user = authState?.getProfileSuccess ?? {};
-  const username = user.username ?? '';
-  const email = user.email ?? '';
-  const phoneno = user.phoneno ?? '';
+  const { username = '', email = '', phoneno = '' } = user;
 
-  const titleOptions = [
-    { label: 'App Related Issue', value: 'App Related Issue' },
-    { label: 'Payment Related Issue', value: 'Payment Related Issue' },
-    { label: 'Alerts and Notifications', value: 'Alerts and Notifications' },
-    { label: 'How to Create Watchlist', value: 'How to Create Watchlist' },
-    { label: 'Talk to Customer Support', value: 'Talk to Customer Support' },
-    { label: 'Others', value: 'Others' },
-  ];
+  const titleOptions = useMemo(
+    () => [
+      { label: 'App Related Issue', value: 'App Related Issue' },
+      { label: 'Payment Related Issue', value: 'Payment Related Issue' },
+      { label: 'Alerts and Notifications', value: 'Alerts and Notifications' },
+      { label: 'How to Create Watchlist', value: 'How to Create Watchlist' },
+      { label: 'Talk to Customer Support', value: 'Talk to Customer Support' },
+      { label: 'Others', value: 'Others' },
+    ],
+    []
+  );
 
-  const handleDonePress = async () => {
+  const handleDonePress = useCallback(() => {
+    if (!title || !description) {
+      Alert.alert('Validation Error', 'Please fill in all required fields.');
+      return;
+    }
+
     const ticketData = {
       title,
       description,
@@ -65,61 +71,79 @@ const CreateTicketScreen: FC<SubscriptionScreenProps> = ({ navigation }) => {
       priority: 'low',
     };
 
-    const kit19Payload = {
-      PersonName: username,
-      CompanyName: 'Stockyaari',
-      MobileNo: phoneno,
-      EmailID: email,
-      SourceName: 'App',
-      InitialRemarks: description,
-      isdescription: description,
-      title,
-      MobileNo1: '',
-      MobileNo2: '',
-      EmailID1: '',
-      EmailID2: '',
-      City: '',
-      State: '',
-      Country: '',
-      CountryCode: '+91',
-      CountryCode1: '',
-      CountryCode2: '',
-      PinCode: '',
-      ResidentialAddress: '',
-      OfficeAddress: '',
-      MediumName: '',
-      CampaignName: '',
-    };
-
-    await kit19ApiCall(kit19Payload);
     dispatch(createNewTicket(ticketData));
-  };
+  }, [title, description, dispatch]);
 
   const kit19ApiCall = async (payload: any) => {
     try {
-      const response = await axios.post('https://sipapi.kit19.com/Enquiry/Add', payload, {
-        headers: {
-          'Content-Type': 'application/json',
-          'kit19-Auth-Key': '65280d7f4b2c43028d5cae7a5b9e6a1e',
-        },
-      });
+      const response = await axios.post(
+        'https://sipapi.kit19.com/Enquiry/Add',
+        payload,
+        {
+          headers: {
+            'Content-Type': 'application/json',
+            'kit19-Auth-Key': '65280d7f4b2c43028d5cae7a5b9e6a1e',
+          },
+        }
+      );
       return response.data;
     } catch (error) {
+      console.error('Kit19 API Error:', error);
       return null;
     }
   };
 
   useEffect(() => {
     if (ticketState.iscreateTicketSuccess) {
-      setTitle('');
-      setDescription('');
-      dispatch(resetCreatTicket());
+      const ticketID = ticketState.iscreateTicketSuccess?.response?.[0]?.ticket_id;
+
+      const kit19Payload = {
+        PersonName: username,
+        CompanyName: 'Stockyaari',
+        MobileNo: phoneno,
+        EmailID: email,
+        SourceName: 'App',
+        InitialRemarks: description,
+        isdescription: description,
+        title,
+        CountryCode: '+91',
+        ticketID,
+        MobileNo1: '',
+        MobileNo2: '',
+        EmailID1: '',
+        EmailID2: '',
+        City: '',
+        State: '',
+        Country: '',
+        CountryCode1: '',
+        CountryCode2: '',
+        PinCode: '',
+        ResidentialAddress: '',
+        OfficeAddress: '',
+        MediumName: '',
+        CampaignName: '',
+      };
+
+      kit19ApiCall(kit19Payload);
 
       Alert.alert('Ticket Created', 'Your ticket has been created successfully!', [
         { text: 'OK', onPress: () => goBack() },
       ]);
+
+      // Reset form & redux state
+      setTitle('');
+      setDescription('');
+      dispatch(resetCreatTicket());
     }
-  }, [ticketState.iscreateTicketSuccess]);
+  }, [
+    ticketState.iscreateTicketSuccess,
+    username,
+    phoneno,
+    email,
+    title,
+    description,
+    dispatch,
+  ]);
 
   return (
     <MainContainer bgColor={COLORS.White}>
@@ -129,10 +153,9 @@ const CreateTicketScreen: FC<SubscriptionScreenProps> = ({ navigation }) => {
       />
       <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
         <View style={styles.container}>
-
           {/* Dropdown Title */}
           <View style={styles.dropdownContainer}>
-            <Text style={[styles.label,{marginBottom:0}]}>Select Title</Text>
+            <Text style={[styles.label, { marginBottom: 0 }]}>Select Title</Text>
             <DropdownComponent
               title="Select Title"
               data={titleOptions}
@@ -141,7 +164,7 @@ const CreateTicketScreen: FC<SubscriptionScreenProps> = ({ navigation }) => {
               placeholder="Choose an issue"
               additionalStyle={{
                 width: dropdownWidth,
-                alignSelf: 'center', // optional to center
+                alignSelf: 'center',
               }}
             />
           </View>
@@ -182,7 +205,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.White,
   },
   dropdownContainer: {
-    borderWidth: 0
+    borderWidth: 0,
   },
   label: {
     fontSize: normalizeFont(15),

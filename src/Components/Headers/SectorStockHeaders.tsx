@@ -1,7 +1,8 @@
 import React from 'react';
-import {View, Text, Image, StyleSheet, TouchableOpacity} from 'react-native';
+import { View, Text, Image, StyleSheet, TouchableOpacity } from 'react-native';
 import IMAGES from '../../Constants/enums/ImagesEnum';
-import {COLORS} from '../../Constants/enums/colorsEnum';
+import { COLORS } from '../../Constants/enums/colorsEnum';
+import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 import {
   dynamicSize,
   normalizeFont,
@@ -42,7 +43,7 @@ const styles = StyleSheet.create({
   backIcon: {
     height: scaleHeight(42),
     width: scaleWidth(42),
-    resizeMode:'contain'
+    resizeMode: 'contain'
   },
   sorting_container: {
     flexDirection: 'row',
@@ -51,7 +52,7 @@ const styles = StyleSheet.create({
     borderColor: '#E5E6ED',
     borderWidth: 1,
     justifyContent: 'space-between',
-    paddingHorizontal: scaleWidth(8),
+    padding: scaleWidth(8),
     backgroundColor: '#fff',
   },
   sortIcon: {
@@ -79,14 +80,7 @@ const SectorStockHeader: React.FC<SectorStockHeaderProps> = ({
         {Sector.label}
       </Text>
       <TouchableOpacity activeOpacity={1} onPress={onSortPress} style={styles.sorting_container}>
-        <Image
-          source={ascendingOrder ? IMAGES.Sorting_Down : IMAGES.Sorting_Up}
-          style={styles.sortIcon}
-          resizeMode="contain"
-        />
-        <Text style={{color: '#000', fontSize: normalizeFont(10)}} allowFontScaling={false}>
-          SORT
-        </Text>
+        <FontAwesome5 name="filter" size={16} color="#228B22" />
       </TouchableOpacity>
     </View>
   );

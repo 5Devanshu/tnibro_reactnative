@@ -19,6 +19,8 @@ import { addCommaToCurrency } from '../../utils/digitCommaSeparator';
 import { navigation } from '../../Navigation/NavigationService';
 import { downloadFile } from '../../utils/downloadFile';
 import { showSubscriptionAlert } from '../../utils/showSubscriptionAlert';
+import { deepLinkPayment } from '../../apis/Onboarding/authenticationSlice';
+import { useDispatch } from 'react-redux';
 
 
 interface TradingCallsCardsProps {
@@ -42,6 +44,7 @@ const TradingCallsCards: React.FC<TradingCallsCardsProps> = ({
 }) => {
   const screenWidth = Dimensions.get('window').width;
   const dropdownWidth = screenWidth - 120
+  const dispatch = useDispatch();
   const requestStoragePermission = async url => {
     try {
       if (Platform.OS === 'android') {
@@ -130,7 +133,10 @@ const TradingCallsCards: React.FC<TradingCallsCardsProps> = ({
         )}
         {(active_PlanCode !== 'ADV4499' && activeOption === 'OPEN_TRADE') ?
           <TouchableOpacity onPress={() => {
-                              showSubscriptionAlert();
+                               dispatch(deepLinkPayment("ADV4499"));
+                return setTimeout(() => {
+                  showSubscriptionAlert();
+                }, 500);
                             }}>
             <Image source={IMAGES.SUBSCRIPTION_LOCK.BlurRectangle} style={{ height: 50, width: dropdownWidth, resizeMode: 'contain' }} />
           </TouchableOpacity>

@@ -14,7 +14,7 @@ const DropdownData = [
   { label: 'Medium Term', value: 'm' },
   { label: 'Long Term', value: 'l' },
 ];
-const OpenTradeAdvisory = ({ activeTab, active_PlanCode }) => {
+const OpenTradeAdvisory = ({ activeTab, active_PlanCode ,message }) => {
   const dispatch = useDispatch();
 
   const [listOpendata, setListOpenData] = useState(['']); //main data listing
@@ -60,7 +60,7 @@ const OpenTradeAdvisory = ({ activeTab, active_PlanCode }) => {
         <FlatList
           data={listOpendata}
           showsVerticalScrollIndicator={false}
-          renderItem={({ item }) => <CardList item={item} active_PlanCode={active_PlanCode} activeTab={activeTab} />}
+          renderItem={({ item }) => <CardList item={item} active_PlanCode={active_PlanCode} activeTab={activeTab} message={message} />}
           keyExtractor={(item, index) => index.toString()}
           ListEmptyComponent={renderEmpty}
         />

@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { View, Text, ScrollView, BackHandler, Alert, Linking, Platform, SafeAreaView, Image, TouchableOpacity } from 'react-native';
+import React, { useCallback, useEffect, useState } from 'react';
+import { View, Text, ScrollView, BackHandler, Alert, Linking, Platform, SafeAreaView, Image, TouchableOpacity, RefreshControl } from 'react-native';
 import Rate, { AndroidMarket } from 'react-native-rate'
 import { useDispatch, useSelector } from 'react-redux';
 import { useIsFocused, useNavigation } from '@react-navigation/native';
@@ -20,7 +20,6 @@ import AdsContainer from './AdsContainer';
 import GainerListCard from './GainerListCard';
 import NewsListCard from './NewsListCard';
 import TrendingStock from './TrendingStock';
-import { Loader } from '../../Components/Loader';
 import TinymceDataComp from './TinymceDataComp';
 import VersionCheck from 'react-native-version-check';
 import VideoModal from '../../Components/VideoModal';
@@ -62,6 +61,7 @@ const HomeScreen: React.FC = () => {
   const [newsData, setNewsData] = useState([]);
   const [topGainers, setTopGainers] = useState([]);
   const [topLooser, setTopLooser] = useState([]);
+  const [refreshing, setRefreshing] = useState(false);
   const [bannerData, setBannerData] = useState([]);
   const [tinymcedata, setTinymceData] = React.useState([]);
   const [topTrending, setTopTrending] = React.useState([]);
@@ -220,9 +220,36 @@ const HomeScreen: React.FC = () => {
         case 'TradingCalls':
           return navigation.navigate(ROUTE_NAME.TRADING_CALLS);
 
+        case 'AdvisoryCalls':
+          return navigation.navigate(ROUTE_NAME.ADVISORY_SCREEN);
+
         default:
           if (url.includes('?Basic179')) {
-            dispatch(deepLinkPayment(true));
+            dispatch(deepLinkPayment("BASIC179"));
+            return setTimeout(() => {
+              navigation.navigate('SubscriptionScreen');
+            }, DEEP_LINK_TIMEOUT);
+          }
+          else if (url.includes('?ADV4499')) {
+            dispatch(deepLinkPayment("ADV4499"));
+            return setTimeout(() => {
+              navigation.navigate('SubscriptionScreen');
+            }, DEEP_LINK_TIMEOUT);
+          }
+          else if (url.includes('?ANNUAL_UPGRADE')) {
+            dispatch(deepLinkPayment("ANNUAL_UPGRADE"));
+            return setTimeout(() => {
+              navigation.navigate('SubscriptionScreen');
+            }, DEEP_LINK_TIMEOUT);
+          }
+          else if (url.includes('?GOLD849')) {
+            dispatch(deepLinkPayment("GOLD849"));
+            return setTimeout(() => {
+              navigation.navigate('SubscriptionScreen');
+            }, DEEP_LINK_TIMEOUT);
+          }
+          else if (url.includes('?NEW349')) {
+            dispatch(deepLinkPayment("NEW349"));
             return setTimeout(() => {
               navigation.navigate('SubscriptionScreen');
             }, DEEP_LINK_TIMEOUT);
@@ -412,6 +439,15 @@ const HomeScreen: React.FC = () => {
     navigation.navigate(TAB_BAR_NAME.SUBSCRIPTION);
   };
 
+  const onRefresh = useCallback(() => {
+    setRefreshing(true);
+    getTinymceData();
+    getHomeScreenData();
+    setTimeout(() => {
+      setRefreshing(false);
+    }, 1000); // Simulating a 1-second delay for demonstration purposes
+  }, []);
+
   const handlePress = () => {
     const regNumber = 'INH000018188';
     const url = 'https://www.sebi.gov.in/sebiweb/other/OtherAction.do?doRecognisedFpi=yes&intmId=14';
@@ -436,8 +472,14 @@ const HomeScreen: React.FC = () => {
         />
       </View>
       <View style={styleBase.flex1}>
-        {isLoading && <Loader />}
-        <ScrollView showsVerticalScrollIndicator={false}>
+        <ScrollView refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={onRefresh}
+            tintColor="#000"
+            colors={['#000']}
+          />
+        } showsVerticalScrollIndicator={false}>
           {/* ----------  banner upload // home_advertisment ------- */}
           {bannerUrl && <AdvertismentComponent bannerUrl={bannerUrl} onPress={() => navigation.navigate('SubscriptionScreen')} />}
           {istickerSuccess[0] && <AnnouncementBanner istickerSuccess={istickerSuccess} />}

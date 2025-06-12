@@ -159,9 +159,13 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
       default:
         allowedPlanCodes = ["NEW349", "GOLD849", "ANNUAL_UPGRADE", "ADV4499"];
     }
+    let NewAllowedPlanCodes;
 
-    const NewAllowedPlanCodes = customData ? ["BASIC179"] : allowedPlanCodes
-
+    if (['BASIC179', 'ADV4499', 'GOLD849', 'NEW349', 'ANNUAL_UPGRADE'].includes(customData)) {
+      NewAllowedPlanCodes = [customData];
+    } else {
+      NewAllowedPlanCodes = allowedPlanCodes;
+    }
     return allPlans.filter(plan =>
       NewAllowedPlanCodes.includes(plan?.data?.[0]?.plan_code)
     );

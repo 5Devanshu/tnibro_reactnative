@@ -113,7 +113,12 @@ const WatchListTable: React.FC<WatchListProps> = ({ navigation, route }) => {
 
   return (
     <SafeAreaView style={styles.backgroundcolor}>
-      <TitleWithBackBtnHeader centerTitle={name} onPressBackArrow={() => goBack()}  headerRight={headerRight()}  />
+      <TitleWithBackBtnHeader
+        externalStyleText={{ alignSelf: 'center', marginRight: 50 }}
+        centerTitle={name}
+        onPressBackArrow={() => goBack()}
+        headerRight={headerRight()}
+      />
       <View style={styles.container}>
         <View
           style={{
@@ -179,6 +184,7 @@ const WatchListTable: React.FC<WatchListProps> = ({ navigation, route }) => {
             isdashboardScreenerSuccess={WatchListData && WatchListData}
             isScreenerSaveData={isWatchlistTable}
             watchlist_id={watchlist_id}
+            getWatchListTable={getWatchListTable}
           />
         )}
       </View>

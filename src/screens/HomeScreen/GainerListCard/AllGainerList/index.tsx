@@ -1,4 +1,4 @@
-import React, {memo, useEffect, useState, useCallback} from 'react';
+import React, { memo, useEffect, useState, useCallback } from 'react';
 import {
   View,
   TextInput,
@@ -9,29 +9,29 @@ import {
   RefreshControl,
   StyleSheet,
 } from 'react-native';
-import {useIsFocused} from '@react-navigation/native';
+import { useIsFocused } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import {COLORS, normalizeFont, ROUTE_NAME, styleBase} from '../../../../Constants/enums';
-import {Loader} from '../../../../Components/Loader';
+import { COLORS, normalizeFont, ROUTE_NAME, styleBase } from '../../../../Constants/enums';
+import { Loader } from '../../../../Components/Loader';
 import MainContainer from '../../../../Components/MainContainer';
-import {market_trends} from '../../../../apis/Onboarding/HomeScreenApi/HomeScreenSlice';
-import {useDispatch, useSelector} from 'react-redux';
+import { market_trends } from '../../../../apis/Onboarding/HomeScreenApi/HomeScreenSlice';
+import { useDispatch, useSelector } from 'react-redux';
 import GainerLooserTile from '../../../../Components/Tiles/GainerLooserTile';
 import IMAGES from '../../../../Constants/enums/ImagesEnum';
 import styles from './styles';
 import TitleWithBackBtnHeader from '../../../../Components/BackButton/TitleWithBackBtnHeader';
-import {goBack, navigation} from '../../../../Navigation/NavigationService';
+import { goBack, navigation } from '../../../../Navigation/NavigationService';
 
 interface MyComponentProps {
   route?: any;
 }
 
-const AllGainerList: React.FC<MyComponentProps> = ({route}) => {
-  const {ishowGainer} = route.params;
+const AllGainerList: React.FC<MyComponentProps> = ({ route }) => {
+  const { ishowGainer } = route.params;
 
   const dispatch = useDispatch();
   const isFocused = useIsFocused();
-  const {isLoad, ismarket_trendsSuccess} = useSelector((state: any) => state.HomeScreenSlice);
+  const { isLoad, ismarket_trendsSuccess } = useSelector((state: any) => state.HomeScreenSlice);
 
   const [originalData, setOriginalData] = useState([]);
   const [marketData, setMarketData] = useState([]);
@@ -41,7 +41,7 @@ const AllGainerList: React.FC<MyComponentProps> = ({route}) => {
   const fetchScreenData = useCallback(async () => {
     const userId = await AsyncStorage.getItem('userId');
     if (userId) {
-      dispatch(market_trends({userid: userId, type: ishowGainer}));
+      dispatch(market_trends({ userid: userId, type: ishowGainer }));
     }
   }, [dispatch, ishowGainer]);
 
@@ -122,13 +122,23 @@ const AllGainerList: React.FC<MyComponentProps> = ({route}) => {
       {isLoad ? (
         <Loader />
       ) : (
-        <View style={[styleBase.flex1, {backgroundColor: COLORS.PrimaryWhite}]}>
+        <View style={[styleBase.flex1, { backgroundColor: COLORS.PrimaryWhite }]}>
           <FlatList
             showsVerticalScrollIndicator={false}
             data={marketData}
-            renderItem={({item, index}) => (
+            renderItem={({ item, index }) => (
               <GainerLooserTile item={item} ishowGainer={ishowGainer} index={index} />
             )}
+            ListEmptyComponent={
+              <>
+                <Image source={IMAGES.noRecord2} style={{ marginTop: 100, resizeMode: 'contain', height: 200, width: 200, alignSelf: 'center' }} />
+                <Text style={{
+                  textAlign: 'center',
+                  fontSize: 16,
+                  color: '#000',
+                }}>No Records Found.</Text>
+              </>
+            }
             keyExtractor={(item, index) => index.toString()}
             refreshControl={
               <RefreshControl
@@ -160,6 +170,6 @@ const style = StyleSheet.create({
     backgroundColor: '#F4F5F7',
     alignItems: 'center',
     justifyContent: 'center',
-    marginRight:10
+    marginRight: 10
   },
 });

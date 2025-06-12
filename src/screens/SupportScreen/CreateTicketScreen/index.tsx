@@ -49,6 +49,7 @@ const CreateTicketScreen: FC<SubscriptionScreenProps> = ({ navigation }) => {
   const titleOptions = useMemo(
     () => [
       { label: 'App Related Issue', value: 'App Related Issue' },
+      { label: 'App Lock Issue', value: 'App Lock Issue' },
       { label: 'Payment Related Issue', value: 'Payment Related Issue' },
       { label: 'Alerts and Notifications', value: 'Alerts and Notifications' },
       { label: 'How to Create Watchlist', value: 'How to Create Watchlist' },

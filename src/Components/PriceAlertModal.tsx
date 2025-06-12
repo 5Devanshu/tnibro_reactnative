@@ -264,6 +264,7 @@ const PriceAlert = (props: any) => {
     setTableStockeData = {},
     ischeck = false,
     onRefresh,
+    onDoneAlert
   } = props;
   const dispatch = useDispatch();
   const [selectedAlertType, setSelectedAlertType] = useState('');
@@ -312,6 +313,7 @@ const PriceAlert = (props: any) => {
         dispatch(setAlert(reqParams));
       }
       setTimeout(() => onRefresh ? onRefresh() : null, 1000)
+      setTimeout(() => onDoneAlert ? onDoneAlert() : null, 1000)
     });
   };
 

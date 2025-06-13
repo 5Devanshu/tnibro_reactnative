@@ -68,6 +68,7 @@ const CustomDrawerContent = ({ state, navigation }) => {
       'userId',
       'segment_Detail',
       'isverified',
+      'active_PlanCode'
     ];
     await AsyncStorage.multiRemove(keysToRemove);
   };

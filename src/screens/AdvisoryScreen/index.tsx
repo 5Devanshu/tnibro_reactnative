@@ -1,5 +1,5 @@
-import React, { useRef, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import React, { useCallback, useRef, useState } from 'react';
+import { RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import { useIsFocused } from '@react-navigation/native';
 import { useDispatch, useSelector } from 'react-redux';
 import { TrackierSDK, TrackierEvent } from 'react-native-trackier';
@@ -27,6 +27,7 @@ const AdvisoryScreen: React.FC = () => {
   const isFocused = useIsFocused();
   const toastRef = useRef<CustomToast | null>(null);
   const [activeTab, setActiveTab] = React.useState('OPEN_TRADE');
+  const [refreshing, setRefreshing] = React.useState(false);
   const TinymceData = useSelector((state: any) => state.TinymceSlice);
   const { isTinymceSuccess } = TinymceData;
   const paymentData = useSelector((state: any) => state.CreateSubscSlice);
@@ -83,6 +84,15 @@ const AdvisoryScreen: React.FC = () => {
     setIsClick(false);
   };
 
+  const onRefresh = useCallback(() => {
+    setRefreshing(true);
+    dispatch(AdvisoryOpenTrade({ status: 'm' }));
+    dispatch(AdvisoryCloseTrade({ status: 'm' }));
+    setTimeout(() => {
+      setRefreshing(false);
+    }, 1000); // Simulating a 1-second delay for demonstration purposes
+  }, []);
+
   const message = (textMessage: string, status: 'success' | 'fail') => {
     let color =
       status === 'success' ? toast.color.GREEN :
@@ -111,7 +121,17 @@ const AdvisoryScreen: React.FC = () => {
         <TabBarCompo activeTab={activeTab} setActiveTab={setActiveTab} />
 
         <View style={styles.content}>
-          {activeTab === 'OPEN_TRADE' ? <OpenTradeAdvisory activeTab={activeTab} active_PlanCode={active_PlanCode} message={message} /> : <CloseTradesAdvisory message={message} />}
+          <ScrollView refreshControl={
+            <RefreshControl
+              refreshing={refreshing}
+              onRefresh={onRefresh}
+              tintColor="#000"
+              colors={['#000']}
+            />
+          }>
+            {activeTab === 'OPEN_TRADE' ? <OpenTradeAdvisory activeTab={activeTab} active_PlanCode={active_PlanCode} message={message} /> : <CloseTradesAdvisory message={message} />}
+          </ScrollView>
+
         </View>
         {tinymcePopUpdata && tinymcePopUpdata[0]?.screen_content && <UserGuideModal
           visible={userGuideModaVisible}

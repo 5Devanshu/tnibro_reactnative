@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   TouchableOpacity,
@@ -12,24 +12,24 @@ import {
   Keyboard,
 } from 'react-native';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
-import {COLORS} from '../../../Constants/enums/colorsEnum';
-import {normalizeFont, scaleHeight, scaleWidth} from '../../../Constants/enums/Dimensions';
+import { COLORS } from '../../../Constants/enums/colorsEnum';
+import { normalizeFont, scaleHeight, scaleWidth } from '../../../Constants/enums/Dimensions';
 import Modal from 'react-native-modal';
-import {useDispatch, useSelector} from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
   getWatchlistTable,
   symboleAddedWatchList,
   deleteSymbol,
 } from '../../../apis/Onboarding/watchlistSlice';
-import {CONSTANT_TEXT} from '../../../Constants/enums';
+import { CONSTANT_TEXT } from '../../../Constants/enums';
 import { navigation } from '../../../Navigation/NavigationService';
 
 const ModalComponent = (props: any) => {
-  const {visible, onClose, watchlistid} = props;
+  const { visible, onClose, watchlistid } = props;
   const dispatch = useDispatch();
   const watchListData = useSelector((state: any) => state.totalWatchlist);
-  const {isSymbolListSuccess, isSymbolSuccess, isWatchlistTableSuccess, isdeleteSymbolSuccess} =
+  const { isSymbolListSuccess, isSymbolSuccess, isWatchlistTableSuccess, isdeleteSymbolSuccess } =
     watchListData;
   const watchlistSymbols =
     isWatchlistTableSuccess && isWatchlistTableSuccess.map(item => item.symbol);
@@ -112,7 +112,7 @@ const ModalComponent = (props: any) => {
   const handleAddSymbol = async (item: string, id: string) => {
     /// dispatch the add symbol api ... when we add any sumbol
     const userid = await AsyncStorage.getItem('userId');
-    dispatch(symboleAddedWatchList({userid: userid, symbol: [item], watchlist_id: watchlistid}));
+    dispatch(symboleAddedWatchList({ userid: userid, symbol: [item], watchlist_id: watchlistid }));
     setData(prevState => {
       return prevState.map(value => {
         if (value.id === id) {
@@ -130,7 +130,7 @@ const ModalComponent = (props: any) => {
     ///delete symbol function
     /// dispatch the delete symbol api ... when we remove any symbol
     const userid = await AsyncStorage.getItem('userId');
-    dispatch(deleteSymbol({userid: userid, symbol: item, watchlist_id: watchlistid}));
+    dispatch(deleteSymbol({ userid: userid, symbol: item, watchlist_id: watchlistid }));
     setData(prevState => {
       return prevState.map(value => {
         if (value.id === id) {
@@ -157,9 +157,9 @@ const ModalComponent = (props: any) => {
     return false;
   };
   const RenderItem = React.memo((props: any) => {
-    const {item, index} = props;
+    const { item, index } = props;
     return (
-      <View style={{backgroundColor: index % 2 === 0 ? '#F9F9F9' : '#FFFFFF'}}>
+      <View style={{ backgroundColor: index % 2 === 0 ? '#F9F9F9' : '#FFFFFF' }}>
         <TouchableOpacity disabled
           style={styles.itemContainer}
           onPress={() => {
@@ -178,7 +178,7 @@ const ModalComponent = (props: any) => {
               onPress={() => {
                 handleDeleteSymbol(item?.name, item?.id); ////delete symbol
               }}>
-              <Image style={styles.icon} source={IMAGES.Tick} />
+              <Image style={styles.icon} source={IMAGES.decrement} />
             </TouchableOpacity>
           ) : (
             <TouchableOpacity
@@ -186,7 +186,10 @@ const ModalComponent = (props: any) => {
               onPress={() => {
                 handleAddSymbol(item?.name, item?.id); ///add symbol
               }}>
-              <Image style={styles.icon} source={IMAGES.Add_icon} />
+              <Image style={[styles.icon, {
+                height: 30,
+                width: 30,
+              }]} source={IMAGES.Add_icon} />
             </TouchableOpacity>
           )}
         </TouchableOpacity>
@@ -233,7 +236,7 @@ const ModalComponent = (props: any) => {
               allowFontScaling={false}
               style={[
                 styles.searchInput,
-                {fontSize: searchQuery ? normalizeFont(12) : normalizeFont(10)},
+                { fontSize: searchQuery ? normalizeFont(12) : normalizeFont(10) },
               ]}
               onChangeText={text => setSearchQuery(text)}
               value={searchQuery}
@@ -246,7 +249,7 @@ const ModalComponent = (props: any) => {
           <FlatList
             style={styles.listContainer}
             data={data}
-            renderItem={({item, index}) => <RenderItem item={item} index={index} />}
+            renderItem={({ item, index }) => <RenderItem item={item} index={index} />}
             keyExtractor={(item, index) => index.toString()}
           />
         </View>
@@ -286,7 +289,7 @@ const styles = StyleSheet.create({
     width: 15,
     marginRight: 16,
     tintColor: '#6D7985',
-    resizeMode:'contain'
+    resizeMode: 'contain'
   },
   bottomModal: {
     height: 200,
@@ -330,9 +333,9 @@ const styles = StyleSheet.create({
     marginRight: 24,
   },
   icon: {
-    height: 32,
-    width: 32,
-    resizeMode:'contain'
+    height: 20,
+    width: 20,
+    resizeMode: 'contain'
   },
   listContainer: {
     borderRadius: 16,

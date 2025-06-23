@@ -33,6 +33,7 @@ const styles = StyleSheet.create({
     flex: 1,
     fontWeight:'700',
     fontSize: normalizeFont(16),
+    color:'#4A4A4A'
   },
    // === Modal-specific styles ===
    modalBackground: {
@@ -58,6 +59,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     marginBottom: 16,
     textAlign: 'center',
+    color:'#4A4A4A'
   },
   closeButton: {
     marginTop: 16,

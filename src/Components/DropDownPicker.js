@@ -1,7 +1,7 @@
-import React, {useState} from 'react';
-import {StyleSheet, Text, View, Dimensions} from 'react-native';
-import {Dropdown} from 'react-native-element-dropdown';
-import {COLORS} from '../Constants/enums/colorsEnum';
+import React, { useState } from 'react';
+import { StyleSheet, Text, View, Dimensions } from 'react-native';
+import { Dropdown } from 'react-native-element-dropdown';
+import { COLORS } from '../Constants/enums/colorsEnum';
 import { scaleWidth } from '../Constants/enums/Dimensions';
 
 const DropdownComponent = props => {
@@ -12,22 +12,23 @@ const DropdownComponent = props => {
     isDisabled = false,
     defaultValue = '',
     placeholder = 'Select item',
+    additionalStyle
   } = props;
   const [value, setValue] = useState(defaultValue || '');
   const [isFocus, setIsFocus] = useState(false);
 
   const renderLabel = () => {
     if (value || isFocus) {
-      return <Text allowFontScaling={false} style={[styles.label, isFocus && {color: 'blue'}]}>{title}</Text>;
+      return <Text allowFontScaling={false} style={[styles.label, isFocus && { color: 'blue' }]}>{title}</Text>;
     }
     return null;
   };
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, additionalStyle]}>
       {renderLabel()}
       <Dropdown
-        style={[styles.dropdown, isFocus && {borderColor: 'blue'}]}
+        style={[styles.dropdown, isFocus && { borderColor: 'blue' }]}
         placeholderStyle={styles.placeholderStyle}
         selectedTextStyle={styles.selectedTextStyle}
         inputSearchStyle={styles.inputSearchStyle}
@@ -39,7 +40,6 @@ const DropdownComponent = props => {
         maxHeight={300}
         labelField="label"
         valueField="value"
-        // placeholder={!isFocus ? 'Select item' : '...'}
         placeholder={placeholder}
         searchPlaceholder="Search..."
         value={value}

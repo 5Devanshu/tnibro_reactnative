@@ -59,8 +59,12 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
   const currency = 'INR';
   const toastRef = useRef<CustomToast | null>(null);
   const paymentData = useSelector((state: any) => state.CreateSubscSlice);
-  const { issubscription_planSuccess, isLoadingsubscription_plan, ispaymentOrderSuccess, isLoading, active_PlanCode } =
+  const { issubscription_planSuccess, isLoadingsubscription_plan, ispaymentOrderSuccess, isLoading } =
     paymentData;
+  const [active_PlanCode, setActive_PlanCode] = useState('');
+  AsyncStorage.getItem('active_PlanCode').then(value => {
+    setActive_PlanCode(value)
+  });
 
   const authenticationData = useSelector((state: any) => state.authentication);
   const { getProfileSuccess, editProfileSuccess, deepLinkState } =
@@ -77,6 +81,7 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
   const [paymentVerified, setPaymentVerified] = useState(false);
   const [user_id, setUser_id] = useState(false);
   const [tr_id, set_tr_id] = useState<ItemType | string>(null);
+  const [final_plan_id, set_final_plan_id] = useState<ItemType | string>(null);
   const toggleCheckbox = () => {
     setIsChecked(!isChecked); // Toggle the state when the checkbox is pressed
   };
@@ -154,9 +159,13 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
       default:
         allowedPlanCodes = ["NEW349", "GOLD849", "ANNUAL_UPGRADE", "ADV4499"];
     }
+    let NewAllowedPlanCodes;
 
-    const NewAllowedPlanCodes = customData ? ["BASIC179"] : allowedPlanCodes
-
+    if (['BASIC179', 'ADV4499', 'GOLD849', 'NEW349', 'ANNUAL_UPGRADE'].includes(customData)) {
+      NewAllowedPlanCodes = [customData];
+    } else {
+      NewAllowedPlanCodes = allowedPlanCodes;
+    }
     return allPlans.filter(plan =>
       NewAllowedPlanCodes.includes(plan?.data?.[0]?.plan_code)
     );
@@ -196,17 +205,39 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
     : selectedItem?.price;
 
   const handlePaymentOrder = async () => {
-    let userid = await AsyncStorage.getItem('userId');
-    dispatch(
-      PaymentOrder({
-        userid: userid,
-        amount: NET_PAYABLE_AMOUNT,
-        plan_type: selectedItem?.plan_code,
-        paymentmode: 'online',
-        currency: 'INR',
-      }),
-    );
+    const restrictedPlans = ["NEW349", "NEWYEAR349", "GOLD849", "ANNUAL_UPGRADE", "ADV4499", "BASIC179"];
+
+    const isConflictingPlan =
+      restrictedPlans.includes(active_PlanCode) &&
+      selectedItem?.plan_code === "BASIC179" &&
+      active_PlanCode === "BASIC179";
+
+    if (isConflictingPlan) {
+      message('You already have an active conflicting plan. Please select a different plan.', 'fail');
+      return;
+    }
+
+    try {
+      const userid = await AsyncStorage.getItem('userId');
+      if (!selectedItem?.plan_code) {
+        message('Plan ID is missing. Payment initialization aborted.', 'fail');
+        return;
+      }
+      set_final_plan_id(selectedItem?.plan_code)
+      dispatch(
+        PaymentOrder({
+          userid,
+          amount: NET_PAYABLE_AMOUNT,
+          plan_type: selectedItem?.plan_code,
+          paymentmode: 'online',
+          currency: 'INR',
+        })
+      );
+    } catch (error) {
+      message('Something went wrong while initiating the payment.', 'fail');
+    }
   };
+
   const onPressNext = async () => {
     let userid = await AsyncStorage.getItem('userId');
 
@@ -275,7 +306,7 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
           message(`Success: ${data?.razorpay_payment_id}`, 'success');
           const dataobj = {
             userid: userid,
-            plan_id: selectedItem?.id,
+            plan_id: final_plan_id,
             user_coupon: couponcode?.response?.id || null,
             order_id: ispaymentOrderSuccess?.response?.id,
             razorpay_payment_id: data?.razorpay_payment_id,

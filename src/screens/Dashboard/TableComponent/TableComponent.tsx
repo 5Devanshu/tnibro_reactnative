@@ -113,10 +113,11 @@ const TableComponent: React.FC<TableComponentProps> = ({
   const selectedFilters = useSelector((state: any) => state.selectedFilters);
 
   const { completed_pattern, emerging_pattern, recommendation_filter } = selectedFilters;
-  const paymentData = useSelector((state: any) => state.CreateSubscSlice);
-  const { active_PlanCode } = paymentData;
+  const [active_PlanCode, setActive_PlanCode] = useState('');
+  AsyncStorage.getItem('active_PlanCode').then(value => {
+    setActive_PlanCode(value)
+  });
   const isEligiblePlan = ["NEWYEAR349", "GOLD849", "ANNUAL_UPGRADE", "NEW349", "BASIC179", "ADV4499"].includes(active_PlanCode);
-  const isEligibleAlert = ["NEWYEAR349", "GOLD849", "ANNUAL_UPGRADE", "NEW349", "ADV4499"].includes(active_PlanCode);
 
   useEffect(() => {
     storeSelectedFilters();
@@ -741,7 +742,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
         recommendation_filter === 'All'
           ? true
           : item.previous_recommendation?.recommendation === recommendation_filter;
-// console.log("ssss",tableStocksData)
+      // console.log("ssss",tableStocksData)
       return (
         (item?.completed_pattern === completed_pattern ||
           !completed_pattern ||
@@ -849,7 +850,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                 <Text allowFontScaling={false} style={[styles.text]}>
                   Green Signal Date
                 </Text>
-                <Text style={[styles.text,{fontWeight:'700'}]} allowFontScaling={false}>
+                <Text style={[styles.text, { fontWeight: '700' }]} allowFontScaling={false}>
                   {/* {formatDateFromTimeStamp(rowData.modified_at)} */}
                   {formatDate_InNumber(rowData[item]?.date)}
 
@@ -925,7 +926,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                     <Text allowFontScaling={false} style={[styles.text]}>
                       Red Alert Date
                     </Text>
-                    <Text style={[styles.text,{fontWeight:'700'}]} allowFontScaling={false}>
+                    <Text style={[styles.text, { fontWeight: '700' }]} allowFontScaling={false}>
                       {/* {formatDateFromTimeStamp(rowData.modified_at)} */}
                       {formatDate_InNumber(rowData[item]?.date)}
                     </Text>
@@ -1375,7 +1376,7 @@ const TableComponent: React.FC<TableComponentProps> = ({
                               )}
                             </TouchableOpacity>
 
-                            {isEligibleAlert && <View style={styles.IconContainer}>
+                            {isEligiblePlan && <View style={styles.IconContainer}>
                               <TouchableOpacity
                                 style={{ flexDirection: 'row', backgroundColor: '#F1F5F9', borderRadius: 10 }}
                                 onPress={() => handleAlertSubscribe(symbol, symbol_id)}>

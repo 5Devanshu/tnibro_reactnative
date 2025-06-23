@@ -1,5 +1,5 @@
-import React, { useEffect, useRef } from 'react';
-import { View, Text, TouchableOpacity } from 'react-native';
+import React, { useCallback, useEffect, useRef } from 'react';
+import { View, Text, TouchableOpacity, RefreshControl, ScrollView } from 'react-native';
 import { TrackierSDK, TrackierEvent } from 'react-native-trackier';
 
 import MainContainer from '../../Components/MainContainer';
@@ -39,6 +39,7 @@ const TradingCallsScreen: React.FC = () => {
   const [topBannerUrl, setTopBannerUrl] = React.useState(null);
   const BannerScreenName = 'tradecalls';
   const toastRef = useRef<CustomToast | null>(null);
+  const [refreshing, setRefreshing] = React.useState(false);
 
   const onPressBack = () => {
     goBack();
@@ -46,11 +47,22 @@ const TradingCallsScreen: React.FC = () => {
   const message = (textMessage: string, status: 'success' | 'fail') => {
     let color =
       status === 'success' ? toast.color.GREEN :
-      status === 'fail' ? toast.color.RED :
-      toast.color.BLUE;
-  
+        status === 'fail' ? toast.color.RED :
+          toast.color.BLUE;
+
     toast.bottom(toastRef, textMessage, 3000, color);
   };
+
+  const onRefresh = useCallback(() => {
+    setRefreshing(true);
+    dispatch(TradingCallsOpenCash());
+    dispatch(TradingCallsOpenFutures());
+    dispatch(TradingCallsCloseCash());
+    dispatch(TradingCallsCloseFutures());
+    setTimeout(() => {
+      setRefreshing(false);
+    }, 1000); // Simulating a 1-second delay for demonstration purposes
+  }, []);
 
   useEffect(() => {
     dispatch(TradingCallsOpenCash());
@@ -138,11 +150,21 @@ const TradingCallsScreen: React.FC = () => {
             </Text>
           </TouchableOpacity>
         </View>
-        {activeTab === 'OPEN_TRADE' ? (
-          <OpenTradesCalls activeOption={activeCash} message={message} />
-        ) : (
-          <CloseTradesCalls activeOption={activeCash} message={message} />
-        )}
+        <ScrollView refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={onRefresh}
+            tintColor="#000"
+            colors={['#000']}
+          />
+        }>
+          {activeTab === 'OPEN_TRADE' ? (
+            <OpenTradesCalls activeOption={activeCash} message={message} activeTab={activeTab} />
+          ) : (
+            <CloseTradesCalls activeOption={activeCash} message={message} />
+          )}
+        </ScrollView>
+
       </View>
       {tinymcePopUpdata && tinymcePopUpdata[0]?.screen_content && <UserGuideModal
         visible={userGuideModaVisible}

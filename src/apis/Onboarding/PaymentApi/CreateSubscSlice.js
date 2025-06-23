@@ -1,4 +1,5 @@
 import {createSlice} from '@reduxjs/toolkit';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const initialState = {
   isLoading: false,
@@ -72,7 +73,8 @@ const initialState = {
   isMoneyFeedbackSuccess: '',
   isMoneyFeedbackFail: '',
   // Plan Code based Feature enable / disable
-  active_PlanCode : ''
+  active_PlanCode : '',
+  // active_plan_balance : ''
 };
 
 const CreateSubscSlice = createSlice({
@@ -108,7 +110,9 @@ const CreateSubscSlice = createSlice({
       state.isSubscPlanFail = '';
       state.isSubscribed = action?.payload?.response?.active || action?.payload?.response?.isTrial; // Set subscription status to false on failure
       state.isPremiumUser = action?.payload?.response?.active; // Set subscription status to false on failure
-      state.active_PlanCode = action?.payload?.response?.active_PlanCode
+      state.active_PlanCode = action?.payload?.response?.active_PlanCode;
+      AsyncStorage.setItem('active_PlanCode',action?.payload?.response?.active_PlanCode);
+      // state.active_plan_balance = action?.payload?.response?.active_plan_balance
     },
     getSubscriptionPlanFailure(state, action) {
       state.isLoadingPlan = false;
@@ -117,6 +121,7 @@ const CreateSubscSlice = createSlice({
       state.isSubscribed = false; // Set subscription status to false on failure
       state.isPremiumUser = false;
       state.active_PlanCode = '';
+      // state.active_plan_balance = ''; 
     },
     resetSubscriptionStatus(state) {
       state.isSubscribed = false; // Add a way to reset the subscription status if needed

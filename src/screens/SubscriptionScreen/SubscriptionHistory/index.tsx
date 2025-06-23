@@ -117,7 +117,7 @@ const SubscriptionHistory: FC = () => {
           data={userPayment}
           renderItem={({ item, index }) => <PlanContainer item={item} index={index} />}
           keyExtractor={(item, index) => index.toString()}
-          contentContainerStyle={{ paddingVertical: 8 }}
+          contentContainerStyle={{ paddingVertical: 8, paddingBottom: 200 }}
           onScroll={Animated.event(
             [{ nativeEvent: { contentOffset: { y: scrollY } } }],
             { useNativeDriver: true }

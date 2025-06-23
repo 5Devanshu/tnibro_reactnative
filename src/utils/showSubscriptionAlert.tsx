@@ -1,6 +1,6 @@
-import {Alert} from 'react-native';
-import {navigation, push} from '../Navigation/NavigationService'; // Adjust the path based on your project structure
-import {TAB_BAR_NAME} from '../Constants/enums'; // Adjust the path based on your project structure
+import { Alert } from 'react-native';
+import { navigation } from '../Navigation/NavigationService'; // Adjust the path based on your project structure
+import { ROUTE_NAME } from '../Constants/enums'; // Adjust the path based on your project structure
 
 export const showSubscriptionAlert = () => {
   Alert.alert('Subscription Required', 'Please subscribe for this feature', [
@@ -11,7 +11,7 @@ export const showSubscriptionAlert = () => {
     {
       text: 'Yes',
       onPress: () => {
-        navigation(TAB_BAR_NAME.SUBSCRIPTION);
+        navigation(ROUTE_NAME.SUBSCRIPTION_SCREEN);
       },
     },
   ]);

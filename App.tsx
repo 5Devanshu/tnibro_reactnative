@@ -21,8 +21,8 @@ function App() {
 
   useEffect(() => {
     var sdkID = Platform.OS === 'android' ? 'b8a312aa-4077-4467-88ea-2577e540a6a6' : '62d4fa46-3be5-421d-b24a-0265c7f099ff'
-    var secretID = Platform.OS === 'android' ? '68343b547c195d3df82c5fbf' : '68343bc77c195d3df82c60c3'
-    var secretKey = Platform.OS === 'android' ? 'd8dab4f6-43dc-4848-a4d8-720a01ab4119' : '49779fa9-be0b-44aa-883f-cd8bf40bf5a0'
+    var secretID = Platform.OS === 'android' ? '68429b3b043f0190a1463c74' : '68429b8b043f0190a1463e59'
+    var secretKey = Platform.OS === 'android' ? '03badcd1-a8c7-4428-b4d4-5372ff12b08d' : '5e41b059-3011-42ed-b2e0-fc69a7916356'
     var env = apiEnviornment === 'PRODUCTION' ? TrackierConfig.EnvironmentProduction : TrackierConfig.EnvironmentDevelopment
     var trackierConfig = new TrackierConfig(sdkID, env);
     trackierConfig.setAppSecret(secretID, secretKey); //Pass secretId in first param and secretKey in second param

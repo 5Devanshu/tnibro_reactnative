@@ -59,8 +59,10 @@ const Dashboard: React.FC<any> = (props: any) => {
   const authenticationData = useSelector((state: any) => state.authentication);
   const dashboardTabData = useSelector((state: any) => state.dashboardTabData);
   const tickData = useSelector((state: any) => state.tickerSlice);
-  const paymentData = useSelector((state: any) => state.CreateSubscSlice);
-  const { active_PlanCode } = paymentData;
+  const [active_PlanCode, setActive_PlanCode] = useState('');
+  AsyncStorage.getItem('active_PlanCode').then(value => {
+    setActive_PlanCode(value)
+  });
   const isEligiblePlan = ["NEWYEAR349", "GOLD849", "ANNUAL_UPGRADE", "NEW349", "ADV4499"].includes(active_PlanCode);
   const HomeScreeneData = useSelector((state: any) => state.HomeScreenSlice);
   const { isAdvertisementBannerSuccess } = HomeScreeneData;

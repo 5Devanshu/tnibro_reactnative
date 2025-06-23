@@ -8,6 +8,7 @@ import {
   PermissionsAndroid,
   Alert,
   Linking,
+  Dimensions,
 } from 'react-native';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import { COLORS, normalizeFont, styleBase } from '../../Constants/enums';
@@ -17,6 +18,10 @@ import { calculateDays, formatDateTime } from '../../utils/dateConverter';
 import { addCommaToCurrency } from '../../utils/digitCommaSeparator';
 import { navigation } from '../../Navigation/NavigationService';
 import { downloadFile } from '../../utils/downloadFile';
+import { showSubscriptionAlert } from '../../utils/showSubscriptionAlert';
+import { deepLinkPayment } from '../../apis/Onboarding/authenticationSlice';
+import { useDispatch } from 'react-redux';
+
 
 interface TradingCallsCardsProps {
   item: any; // Replace `any` with the actual type of `item`
@@ -24,6 +29,8 @@ interface TradingCallsCardsProps {
   onToggle: () => void;
   CloseTrade?: boolean;
   message: (textMessage: string, status: "success" | "fail") => void;
+  active_PlanCode: any;
+  activeOption: any;
 }
 
 const TradingCallsCards: React.FC<TradingCallsCardsProps> = ({
@@ -32,7 +39,12 @@ const TradingCallsCards: React.FC<TradingCallsCardsProps> = ({
   onToggle,
   CloseTrade = false,
   message,
+  active_PlanCode,
+  activeOption
 }) => {
+  const screenWidth = Dimensions.get('window').width;
+  const dropdownWidth = screenWidth - 120
+  const dispatch = useDispatch();
   const requestStoragePermission = async url => {
     try {
       if (Platform.OS === 'android') {
@@ -119,22 +131,36 @@ const TradingCallsCards: React.FC<TradingCallsCardsProps> = ({
             </Text>
           </View>
         )}
-        <View style={styleBase.inrowspaceBetween}>
+        {(active_PlanCode !== 'ADV4499' && activeOption === 'OPEN_TRADE') ?
           <TouchableOpacity onPress={() => {
-            navigation('SearchDetailScreen', {
-              symbol: item?.symbol_name,
-              segment: 'cash',
-            });
-          }}>
-            <Text style={styles.stockName}>{item?.symbol_name}</Text>
+                               dispatch(deepLinkPayment("ADV4499"));
+                return setTimeout(() => {
+                  showSubscriptionAlert();
+                }, 500);
+                            }}>
+            <Image source={IMAGES.SUBSCRIPTION_LOCK.BlurRectangle} style={{ height: 50, width: dropdownWidth, resizeMode: 'contain' }} />
           </TouchableOpacity>
+          : <View style={styleBase.inrowspaceBetween}>
+            <TouchableOpacity onPress={() => {
+              navigation('SearchDetailScreen', {
+                symbol: item?.symbol_name,
+                segment: 'cash',
+              });
+            }}>
+              <Text style={styles.stockName}>{item?.symbol_name}</Text>
+            </TouchableOpacity>
 
-          <View style={styles.segmentContainer}>
-            <Text style={styles.segmentText}>{item?.segment}</Text>
-          </View>
-        </View>
+            <View style={styles.segmentContainer}>
+              <Text style={styles.segmentText}>{item?.segment}</Text>
+            </View>
+          </View>}
+        {(active_PlanCode !== 'ADV4499' && activeOption === 'OPEN_TRADE') && (
+          <Text style={{ fontSize: 12, paddingTop: 3, color: 'red', fontWeight: '700' }}>
+            {'These trading calls are only for PRO ADVISORY plan'}
+          </Text>
+        )}
         {item?.lot_size && <Text style={styles.lotSizeTxt}>Lot Size - {item?.lot_size}</Text>}
-        <Text style={{ marginLeft: 10, fontSize: 10, color: '#000' }}>{item?.company_name}</Text>
+        {(activeOption === 'OPEN_TRADE' ? active_PlanCode === 'ADV4499' : true) && <Text style={{ marginLeft: 10, fontSize: 10, color: '#000' }}>{item?.company_name}</Text>}
         {CloseTrade && (
           <View style={[styleBase.inRow, styles.netGainContainer]}>
             <Text style={styles.netGainLabel} allowFontScaling={false}>
@@ -200,7 +226,7 @@ const TradingCallsCards: React.FC<TradingCallsCardsProps> = ({
               <Text style={styles.stopLossText}>Stop Loss ₹ {item?.stop_loss}</Text>
             </View>
             <View style={styles.dashedBorder}></View>
-            <View style={styles.pdfContainer}>
+            {(activeOption === 'OPEN_TRADE' ? active_PlanCode === 'ADV4499' : true) && <View style={styles.pdfContainer}>
               <TouchableOpacity disabled style={styles.pdfButton}>
                 <Image source={IMAGES.pdfIcon} style={styles.pdfIcon} />
                 <Text style={styles.pdfText} allowFontScaling={false} numberOfLines={1}>
@@ -212,13 +238,13 @@ const TradingCallsCards: React.FC<TradingCallsCardsProps> = ({
                   () => {
                     message('Downloaded Successfully', 'success')
                     setTimeout(() => {
-                        Linking.openURL(item?.file)
+                      Linking.openURL(item?.file)
                     }, 3000)
                   }}
               >
                 <Image source={IMAGES.DownloadIcon} style={styles.shareIcon} />
               </TouchableOpacity>
-            </View>
+            </View>}
           </>
         )}
       </View>

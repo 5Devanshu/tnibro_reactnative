@@ -5,84 +5,25 @@ import {
   StyleSheet,
   TouchableOpacity,
   Image,
-  PermissionsAndroid,
-  Platform,
-  Alert,
+  Dimensions,
+  Linking,
 } from 'react-native';
 import FONTS from '../../Constants/enums/Fonts';
 import IMAGES from '../../Constants/enums/ImagesEnum';
 import { COLORS, normalizeFont, scaleHeight, scaleWidth, styleBase } from '../../Constants/enums';
 import { formatDate_InNumber } from '../Dashboard/TableComponent/utils';
-import RNFetchBlob from 'rn-fetch-blob';
 import { formatDateTime } from '../../utils/dateConverter';
 import { addCommaToCurrency } from '../../utils/digitCommaSeparator';
 import { navigation } from '../../Navigation/NavigationService';
+import { showSubscriptionAlert } from '../../utils/showSubscriptionAlert';
+import { deepLinkPayment } from '../../apis/Onboarding/authenticationSlice';
+import { useDispatch } from 'react-redux';
 
-const CardList = ({ item, closeTrade = false }) => {
-  //
-  const requestStoragePermission = async url => {
-    try {
-      if (Platform.OS === 'android') {
-        const granted = await PermissionsAndroid.request(
-          PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE,
-          {
-            title: 'Write Storage Permission',
-            message: 'The app needs access to your storage to download files.',
-            buttonNeutral: 'Ask Me Later',
-            buttonNegative: 'Cancel',
-            buttonPositive: 'OK',
-          },
-        );
-        if (granted === PermissionsAndroid.RESULTS.GRANTED) {
-          downloadFile(url);
-        } else {
-          Alert.alert('Permission Denied', 'Storage permission is required to download files');
-        }
-        // return granted === PermissionsAndroid.RESULTS.GRANTED;
-      }
-      return true;
-    } catch (err) {
-      console.log('ERRORR in this', err);
-    }
-  };
-  const downloadFile = async url => {
-    const { config, fs } = RNFetchBlob;
-    const fileDir = fs.dirs.DownloadDir;
+const CardList = ({ item, closeTrade = false, activeTab, active_PlanCode, message }) => {
+  const screenWidth = Dimensions.get('window').width;
+  const dropdownWidth = screenWidth - 100
+  const dispatch = useDispatch();
 
-    const response = await fetch(url);
-    // const blob = await response.blob();
-
-    const filePath = `${fileDir}/document.pdf`;
-
-    const exists = await fs.exists(filePath);
-    if (exists) {
-      await fs.unlink(filePath);
-    }
-    try {
-      const configOptions = {
-        path: filePath,
-        fileCache: true,
-        addAndroidDownloads: {
-          useDownloadManager: true,
-          notification: true,
-          path: filePath,
-          description: 'Downloading the file...',
-        },
-      };
-
-      const result = await config(configOptions).fetch('GET', response.url);
-
-      if (Platform.OS === 'android') {
-        Alert.alert('Download Complete', `File saved to ${filePath}`);
-      }
-      return result;
-    } catch (error) {
-      console.error('error--', error);
-      Alert.alert('Download Failed', 'Unable to download the file');
-
-      return null;
-    }
-  };
   return (
     <View style={styles.card}>
       <View style={styles.cardContent}>
@@ -106,20 +47,28 @@ const CardList = ({ item, closeTrade = false }) => {
         <View style={styles.stockInfoContainer}>
           <View style={styles.stockHeader}>
             {/* stock Name */}
-            <View style={styleBase.inRow}>
+            {(active_PlanCode !== 'ADV4499' && activeTab === 'OPEN_TRADE') ?
               <TouchableOpacity onPress={() => {
-                navigation('SearchDetailScreen', {
-                  symbol: item?.symbol_name,
-                  segment: 'cash',
-                });
+                dispatch(deepLinkPayment("ADV4499"));
+                return setTimeout(() => {
+                  showSubscriptionAlert();
+                }, 500);
               }}>
-                <Text style={styles.stockName} allowFontScaling={false}>
-                  {item?.symbol_name || '-'}
-                </Text>
-              </TouchableOpacity>
+                <Image source={IMAGES.SUBSCRIPTION_LOCK.BlurRectangle} style={{ height: 50, width: dropdownWidth, resizeMode: 'contain' }} />
+              </TouchableOpacity> : <View style={styleBase.inRow}>
+                <TouchableOpacity onPress={() => {
+                  navigation('SearchDetailScreen', {
+                    symbol: item?.symbol_name,
+                    segment: 'cash',
+                  });
+                }}>
+                  <Text style={styles.stockName} allowFontScaling={false}>
+                    {item?.symbol_name || '-'}
+                  </Text>
+                </TouchableOpacity>
 
-              {item?.is_star ?? <Image source={IMAGES.STAR_ICON} style={styleBase.starStyle} />}
-            </View>
+                {item?.is_star ?? <Image source={IMAGES.STAR_ICON} style={styleBase.starStyle} />}
+              </View>}
             {/* Net Gain */}
             {item?.adviosry_status === 'CLOSED' && (
               <View style={styles.netGainContainer}>
@@ -155,20 +104,27 @@ const CardList = ({ item, closeTrade = false }) => {
               </View>
             )}
           </View>
-          <Text style={{ fontSize: 10, color: '#000' }}>{item?.company_name}</Text>
+          {(active_PlanCode !== 'ADV4499' && activeTab === 'OPEN_TRADE') && (
+            <Text style={{ fontSize: 12, paddingTop: 3, color: 'red', fontWeight: '700' }}>
+              {'These trading calls are only for PRO ADVISORY plan'}
+            </Text>
+          )}
+
+          {(activeTab === 'OPEN_TRADE' ? active_PlanCode === 'ADV4499' : true) && <Text style={{ fontSize: 10, color: '#000' }}>{item?.company_name}</Text>}
         </View>
         {/* Deccription */}
-        {item?.description && (
-          <Text
-            style={{
-              color: COLORS.PrimaryBlack,
-              fontSize: normalizeFont(10),
-              fontFamily: FONTS.RobotoRegular,
-              marginTop: scaleHeight(6),
-            }}>
-            {item?.description}
-          </Text>
-        )}
+        {item?.description &&
+          (activeTab === 'OPEN_TRADE' ? active_PlanCode === 'ADV4499' : true) && (
+            <Text
+              style={{
+                color: COLORS.PrimaryBlack,
+                fontSize: normalizeFont(10),
+                fontFamily: FONTS.RobotoRegular,
+                marginTop: scaleHeight(6),
+              }}>
+              {item?.description}
+            </Text>
+          )}
 
         {/* { Target Hit - Miss } */}
         {item?.adviosry_status === 'CLOSED' && !item?.exit_price && !item?.exit_price_date && (
@@ -247,7 +203,7 @@ const CardList = ({ item, closeTrade = false }) => {
         </View>
 
         {/* PDF and Share Button */}
-        <View style={styles.pdfContainer}>
+        {(activeTab === 'OPEN_TRADE' ? active_PlanCode === 'ADV4499' : true) && <View style={styles.pdfContainer}>
           <TouchableOpacity style={styles.pdfButton}>
             <Image source={IMAGES.pdfIcon} style={styles.pdfIcon} />
             <Text style={styles.pdfText} allowFontScaling={false} numberOfLines={1}>
@@ -255,23 +211,16 @@ const CardList = ({ item, closeTrade = false }) => {
             </Text>
           </TouchableOpacity>
           <TouchableOpacity
-            onPress={async () => {
-              const granted = await requestStoragePermission(item?.file);
-              if (granted) {
-                const response = await downloadFile(item?.file);
-                if (response && Platform.OS === 'ios') {
-                  RNFetchBlob.ios.previewDocument(response.path());
-                }
-              } else {
-                Alert.alert(
-                  'Permission Denied',
-                  'Storage permission is required to download files',
-                );
-              }
-            }}>
+            onPress={
+              () => {
+                message('Downloaded Successfully', 'success')
+                setTimeout(() => {
+                  Linking.openURL(item?.file)
+                }, 3000)
+              }}>
             <Image source={IMAGES.DownloadIcon} style={styles.shareIcon} />
           </TouchableOpacity>
-        </View>
+        </View>}
       </View>
     </View>
   );
@@ -368,7 +317,7 @@ const styles = StyleSheet.create({
   gainIcon: {
     height: scaleHeight(10),
     width: scaleWidth(12),
-    resizeMode:'contain'
+    resizeMode: 'contain'
   },
   netGainValue: {
     fontSize: normalizeFont(12),

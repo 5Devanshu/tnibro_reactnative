@@ -179,7 +179,16 @@ const AllTrendingStockList: React.FC<MyComponentProps> = ({ route }) => {
             data={marketData}
             renderItem={({ item, index }) => <TrendingStockTile item={item} index={index} />}
             keyExtractor={(item, index) => index.toString()}
-            // ListHeaderComponent={ListHeader}
+            ListEmptyComponent={
+              <>
+                <Image source={IMAGES.noRecord2} style={{ marginTop: 100, resizeMode: 'contain', height: 200, width: 200, alignSelf: 'center' }} />
+                <Text style={{
+                  textAlign: 'center',
+                  fontSize: 16,
+                  color: '#000',
+                }}>No Records Found.</Text>
+              </>
+            }
             contentContainerStyle={styles.cardContainer}
             refreshControl={
               <RefreshControl

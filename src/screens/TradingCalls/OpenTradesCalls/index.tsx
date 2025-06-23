@@ -5,13 +5,18 @@ import { COLORS, normalizeFont, scaleHeight, scaleWidth, styleBase } from '../..
 import FONTS from '../../../Constants/enums/Fonts';
 import TradingCallsCards from '../TradingCallsCards';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const OpenTradesCalls = props => {
-  const { activeOption, message } = props;
+  const { activeOption, message, activeTab } = props;
 
   const [expandedPlan, setExpandedPlan] = useState(null);
   const [opneCashData, setOpneCashData] = useState([]); //main data listing
   const [opneFuturesData, setFuturesData] = useState([]); //main data listing
+  const [active_PlanCode, setActive_PlanCode] = useState('');
+  AsyncStorage.getItem('active_PlanCode').then(value => {
+    setActive_PlanCode(value)
+  });
 
   const AdvisoryTradeData = useSelector((state: any) => state.AdvisoryTradeSlice);
   const { isTradingCallsOpenCashSuccess, isloading, isTradingCallsOpenFuturesSuccess } =
@@ -32,7 +37,7 @@ const OpenTradesCalls = props => {
   const renderEmpty = () => {
     return (
       <View style={styleBase.emptyContainer}>
-         <Image source={IMAGES.noRecord2} style={{ marginTop: 50, resizeMode: 'contain', height: 200, width: 200 }}/>
+        <Image source={IMAGES.noRecord2} style={{ marginTop: 50, resizeMode: 'contain', height: 200, width: 200 }} />
         <Text allowFontScaling={false} style={styles.emptytexthead}>
           No Data Available Yet
         </Text>
@@ -58,6 +63,8 @@ const OpenTradesCalls = props => {
                 onToggle={() => toggleExpand(index)}
                 isExpanded={expandedPlan === index}
                 message={message}
+                active_PlanCode={active_PlanCode}
+                activeOption={activeTab}
               />
             )}
             showsVerticalScrollIndicator={false}
@@ -73,6 +80,8 @@ const OpenTradesCalls = props => {
                 onToggle={() => toggleExpand(index)}
                 isExpanded={expandedPlan === index}
                 message={message}
+                active_PlanCode={active_PlanCode}
+                activeOption={activeTab}
               />
             )}
             showsVerticalScrollIndicator={false}

@@ -14,6 +14,7 @@ import styles from './styles';
 import { navigation } from '../../../Navigation/NavigationService';
 import { ROUTE_NAME, TAB_BAR_NAME } from '../../../Constants/enums';
 import { useSelector } from 'react-redux';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 interface CategoryProps {
   category: string;
@@ -30,9 +31,11 @@ const Category: React.FC<CategoryProps> = ({
   requiresSubscription,
   categorytitle = '',
 }) => {
-  const paymentData = useSelector((state: any) => state.CreateSubscSlice);
-  const { active_PlanCode } = paymentData;
-  const isEligiblePlan = ["NEWYEAR349", "GOLD849", "ANNUAL_UPGRADE", "NEW349","ADV4499"].includes(active_PlanCode);
+  const [active_PlanCode, setActive_PlanCode] = useState('');
+  AsyncStorage.getItem('active_PlanCode').then(value => {
+    setActive_PlanCode(value)
+  });
+  const isEligiblePlan = ["NEWYEAR349", "GOLD849", "ANNUAL_UPGRADE", "NEW349", "ADV4499", "BASIC179"].includes(active_PlanCode);
 
   const handlePress = () => {
     if (requiresSubscription && !isEligiblePlan) {
@@ -152,15 +155,11 @@ const Categories: React.FC = () => {
           category={`Trading\nCalls`}
           imageSource={IMAGES.HOME_SCREEN_ICON.NEWS_ICON}
           screen={ROUTE_NAME.TRADING_CALLS}
-          requiresSubscription={true}
         />
         <Category
-          // category={`IPO`}
           category={`Trades\n`}
           imageSource={IMAGES.HOME_SCREEN_ICON.PRICE_ACTION_ICON}
-          // screen={ROUTE_NAME.IPO_SCREEN}
           screen={ROUTE_NAME.ADVISORY_SCREEN}
-          requiresSubscription={true}
         />
         <Category
           category={`Nifty/Bank`}
@@ -179,7 +178,6 @@ const Categories: React.FC = () => {
           category={`Watchlist\n`}
           imageSource={IMAGES.HOME_SCREEN_ICON.WATCHLIST_ICON}
           screen={ROUTE_NAME.WATCHLIST_SCREEN}
-          requiresSubscription={true}
         />
         <Category
           category={`Sectors\n`}
@@ -190,7 +188,6 @@ const Categories: React.FC = () => {
           category={`New Listing\n`}
           imageSource={IMAGES.HOME_SCREEN_ICON.NEW_LISTING_ICON}
           screen={ROUTE_NAME.NEW_LISTING}
-          requiresSubscription={true}
         />
         {/* <Category
               category={`News`}

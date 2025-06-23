@@ -55,7 +55,7 @@ const ReferScreen: FC<ReferScreenProps> = () => {
     fetchReferralData();
   }, [isFocused, dispatch]);
 
-  const referralLink = `https://stockyaari.u9ilnk.me/d/QLVK2YTQcT?ref=${referralCode}`;
+  const referralLink = `https://stockyaari.u9ilnk.me/d/v98MA25TN5?ref=${referralCode}`;
 
   const shareReferralCode = useCallback(async () => {
     if (!referralCode) return;

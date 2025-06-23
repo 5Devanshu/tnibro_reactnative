@@ -1,13 +1,30 @@
-import React, { FC, useEffect, useState } from 'react';
+import React, { FC, useEffect, useState, useCallback, useMemo } from 'react';
+import {
+  View,
+  Text,
+  StyleSheet,
+  TextInput,
+  Alert,
+  ScrollView,
+  Dimensions,
+} from 'react-native';
 import axios from 'axios';
-import { View, Text, StyleSheet, TextInput, Alert, ScrollView } from 'react-native';
-import MainContainer from '../../../Components/MainContainer';
-import { COLORS, normalizeFont, scaleHeight, scaleWidth } from '../../../Constants/enums';
-import TitleWithBackBtnHeader from '../../../Components/BackButton/TitleWithBackBtnHeader';
 import { useDispatch, useSelector } from 'react-redux';
-import FONTS from '../../../Constants/enums/Fonts';
+import MainContainer from '../../../Components/MainContainer';
+import TitleWithBackBtnHeader from '../../../Components/BackButton/TitleWithBackBtnHeader';
 import GradientButton from '../../../Components/Button/GradientButton';
-import { createNewTicket, resetCreatTicket } from '../../../apis/Onboarding/News_ipo/News_ipoSlice';
+import DropdownComponent from '../../../Components/DropDownPicker';
+import {
+  COLORS,
+  normalizeFont,
+  scaleHeight,
+  scaleWidth,
+} from '../../../Constants/enums';
+import FONTS from '../../../Constants/enums/Fonts';
+import {
+  createNewTicket,
+  resetCreatTicket,
+} from '../../../apis/Onboarding/News_ipo/News_ipoSlice';
 import { goBack } from '../../../Navigation/NavigationService';
 
 interface SubscriptionScreenProps {
@@ -15,120 +32,164 @@ interface SubscriptionScreenProps {
 }
 
 const CreateTicketScreen: FC<SubscriptionScreenProps> = ({ navigation }) => {
-  const onPressBack = () => {
-    navigation.goBack();
-  };
-  const [istitle, setTitle] = React.useState('');
-  const [isdescription, setDescription] = React.useState('');
   const dispatch = useDispatch();
-  const SupportTicketData = useSelector((state: any) => state.news_ipoSlice);
-  const { iscreateTicketSuccess } = SupportTicketData;
-  const authenticationData = useSelector((state: any) => state.authentication);
-  const response = authenticationData?.getProfileSuccess ?? {};
-  const username = response.username ?? '';
-  const email = response.email ?? '';
-  const phoneno = response.phoneno ?? '';
 
-  const handleDonePress = async () => {
-    let obj = {
-      title: istitle,
-      description: isdescription,
+  const [title, setTitle] = useState('');
+  const [description, setDescription] = useState('');
+
+  const ticketState = useSelector((state: any) => state.news_ipoSlice);
+  const authState = useSelector((state: any) => state.authentication);
+
+  const screenWidth = Dimensions.get('window').width;
+  const dropdownWidth = screenWidth - 15;
+
+  const user = authState?.getProfileSuccess ?? {};
+  const { username = '', email = '', phoneno = '' } = user;
+
+  const titleOptions = useMemo(
+    () => [
+      { label: 'App Related Issue', value: 'App Related Issue' },
+      { label: 'App Lock Issue', value: 'App Lock Issue' },
+      { label: 'Payment Related Issue', value: 'Payment Related Issue' },
+      { label: 'Alerts and Notifications', value: 'Alerts and Notifications' },
+      { label: 'How to Create Watchlist', value: 'How to Create Watchlist' },
+      { label: 'Talk to Customer Support', value: 'Talk to Customer Support' },
+      { label: 'Others', value: 'Others' },
+    ],
+    []
+  );
+
+  const handleDonePress = useCallback(() => {
+    if (!title || !description) {
+      Alert.alert('Validation Error', 'Please fill in all required fields.');
+      return;
+    }
+
+    const ticketData = {
+      title,
+      description,
       status: 'open',
       priority: 'low',
     };
-    let params = {
-      "PersonName": username,
-      "CompanyName": "Stockyaari",
-      "MobileNo": phoneno,
-      "MobileNo1": "",
-      "MobileNo2": "",
-      "EmailID": email,
-      "EmailID1": "",
-      "EmailID2": "",
-      "City": "",
-      "State": "",
-      "Country": "",
-      "CountryCode": "+91",
-      "CountryCode1": "",
-      "CountryCode2": "",
-      "PinCode": "",
-      "ResidentialAddress": "",
-      "OfficeAddress": "",
-      "SourceName": "App",
-      "MediumName": "",
-      "CampaignName": "",
-      "InitialRemarks": isdescription,
-      "isdescription":isdescription,
-      "title": istitle,
-    }
-    kit19ApiCall(params)
-    dispatch(createNewTicket(obj));
-  };
 
-  const kit19ApiCall = async (payload) => {
-    const url = 'https://sipapi.kit19.com/Enquiry/Add';
-    const headers = {
-      'Content-Type': 'application/json',
-      'kit19-Auth-Key': '65280d7f4b2c43028d5cae7a5b9e6a1e'
-    };
+    dispatch(createNewTicket(ticketData));
+  }, [title, description, dispatch]);
+
+  const kit19ApiCall = async (payload: any) => {
     try {
-      const response = await axios.post(url, payload, { headers });
+      const response = await axios.post(
+        'https://sipapi.kit19.com/Enquiry/Add',
+        payload,
+        {
+          headers: {
+            'Content-Type': 'application/json',
+            'kit19-Auth-Key': '65280d7f4b2c43028d5cae7a5b9e6a1e',
+          },
+        }
+      );
       return response.data;
     } catch (error) {
+      console.error('Kit19 API Error:', error);
       return null;
     }
   };
 
   useEffect(() => {
-    if (iscreateTicketSuccess) {
+    if (ticketState.iscreateTicketSuccess) {
+      const ticketID = ticketState.iscreateTicketSuccess?.response?.[0]?.ticket_id;
+
+      const kit19Payload = {
+        PersonName: username,
+        CompanyName: 'Stockyaari',
+        MobileNo: phoneno,
+        EmailID: email,
+        SourceName: 'App',
+        InitialRemarks: description,
+        isdescription: description,
+        title,
+        CountryCode: '+91',
+        ticketID,
+        MobileNo1: '',
+        MobileNo2: '',
+        EmailID1: '',
+        EmailID2: '',
+        City: '',
+        State: '',
+        Country: '',
+        CountryCode1: '',
+        CountryCode2: '',
+        PinCode: '',
+        ResidentialAddress: '',
+        OfficeAddress: '',
+        MediumName: '',
+        CampaignName: '',
+      };
+
+      kit19ApiCall(kit19Payload);
+
+      Alert.alert('Ticket Created', 'Your ticket has been created successfully!', [
+        { text: 'OK', onPress: () => goBack() },
+      ]);
+
+      // Reset form & redux state
       setTitle('');
       setDescription('');
       dispatch(resetCreatTicket());
-      Alert.alert(
-        'Ticket Created',
-        'Your ticket has been created successfully!',
-        [
-          {
-            text: 'OK',
-            onPress: () => goBack(),
-          },
-        ],
-        { candelable: false },
-      );
     }
-  }, [iscreateTicketSuccess]);
+  }, [
+    ticketState.iscreateTicketSuccess,
+    username,
+    phoneno,
+    email,
+    title,
+    description,
+    dispatch,
+  ]);
 
   return (
-    <MainContainer bgColor={COLORS.PrimaryBackGround}>
-      <TitleWithBackBtnHeader centerTitle="Customer Care" onPressBackArrow={onPressBack} />
+    <MainContainer bgColor={COLORS.White}>
+      <TitleWithBackBtnHeader
+        centerTitle="Customer Care"
+        onPressBackArrow={() => navigation.goBack()}
+      />
       <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
         <View style={styles.container}>
-          <Text style={styles.label} allowFontScaling={false}>
-            Title Case
-          </Text>
+          {/* Dropdown Title */}
+          <View style={styles.dropdownContainer}>
+            <Text style={[styles.label, { marginBottom: 0 }]}>Select Title</Text>
+            <DropdownComponent
+              title="Select Title"
+              data={titleOptions}
+              onSelect={(item) => setTitle(item.value)}
+              defaultValue={title}
+              placeholder="Choose an issue"
+              additionalStyle={{
+                width: dropdownWidth,
+                alignSelf: 'center',
+              }}
+            />
+          </View>
+
+          {/* Description Field */}
+          <Text style={styles.label}>Describe Your Issue</Text>
           <TextInput
-            style={styles.input}
-            value={istitle}
-            onChangeText={setTitle}
-            placeholder="Enter Title"
-          />
-          <Text style={styles.label} allowFontScaling={false}>
-            Description
-          </Text>
-          <TextInput
-            style={[styles.input2, { maxHeight: 200 }]}
-            value={isdescription}
+            style={[styles.input, styles.textArea]}
+            value={description}
             onChangeText={setDescription}
-            placeholder="Enter Description"
+            placeholder="Please provide more details about your issue..."
             multiline
           />
+
+          {/* Gradient Button */}
           <GradientButton
             onPress={handleDonePress}
-            text="DONE"
-            style={{
-              paddingHorizontal: scaleWidth(100),
+            text="Submit Ticket"
+            style={{ paddingHorizontal: scaleWidth(80) }}
+            mainstyle={{
+              borderRadius: scaleWidth(30),
+              marginTop: scaleHeight(20),
+              alignSelf: 'center',
             }}
-            mainstyle={{ borderRadius: scaleWidth(26) }}
           />
         </View>
       </ScrollView>
@@ -139,39 +200,36 @@ const CreateTicketScreen: FC<SubscriptionScreenProps> = ({ navigation }) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    marginHorizontal: scaleWidth(30),
-    marginTop: scaleHeight(60),
-    marginBottom: scaleHeight(500),
+    marginHorizontal: scaleWidth(20),
+    marginTop: scaleHeight(30),
+    marginBottom: scaleHeight(30),
+    backgroundColor: COLORS.White,
+  },
+  dropdownContainer: {
+    borderWidth: 0,
   },
   label: {
-    fontSize: normalizeFont(16),
-    marginBottom: scaleHeight(12),
-    color: '#151716',
-    marginLeft: scaleWidth(12),
+    fontSize: normalizeFont(15),
+    color: '#333',
     fontFamily: FONTS.RobotoBold,
+    marginBottom: scaleHeight(10),
+    marginTop: scaleHeight(10),
   },
   input: {
-    borderColor: '#4BD874',
+    borderColor: '#E0E0E0',
     borderWidth: 1,
+    borderRadius: scaleWidth(12),
+    fontSize: normalizeFont(14),
+    color: '#444',
+    backgroundColor: '#FAFAFA',
+    paddingHorizontal: scaleWidth(12),
+    paddingVertical: scaleHeight(12),
     marginBottom: scaleHeight(16),
-    paddingHorizontal: scaleWidth(8),
-    borderRadius: scaleWidth(8),
-    fontSize: normalizeFont(15),
-    paddingVertical: scaleHeight(11),
-    color: '#4A4A4A',
-    height: scaleHeight(60),
   },
-  input2: {
-    borderColor: '#4BD874',
-    borderWidth: 1,
-    marginBottom: scaleHeight(16),
-    paddingHorizontal: scaleWidth(8),
-    borderRadius: scaleWidth(8),
-    fontSize: normalizeFont(15),
-    paddingVertical: scaleHeight(21),
-    color: '#4A4A4A',
-    height: scaleHeight(200),
-    textAlignVertical: 'top', // This ensures the text starts from the top
+  textArea: {
+    height: scaleHeight(160),
+    textAlignVertical: 'top',
   },
 });
+
 export default React.memo(CreateTicketScreen);

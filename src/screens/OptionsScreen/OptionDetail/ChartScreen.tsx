@@ -1,6 +1,6 @@
 import React from 'react';
 import {Image, SafeAreaView, Text, TouchableOpacity, View} from 'react-native';
-import WebView from 'react-native-webview';
+// import WebView from 'react-native-webview';
 import IMAGES from '../../../Constants/enums/ImagesEnum';
 import {COLORS} from '../../../Constants/enums/colorsEnum';
 
@@ -17,7 +17,7 @@ const ChartScreen: React.FC<OptionListProps> = ({navigation, route}) => {
           <Image source={IMAGES.Back_Icon} style={{height: 42, width: 42}} />
         </TouchableOpacity>
       </View>
-      <WebView
+      {/* <WebView
         allowsBackForwardNavigationGestures={true}
         javaScriptEnabled={true}
         domStorageEnabled={true}
@@ -28,7 +28,7 @@ const ChartScreen: React.FC<OptionListProps> = ({navigation, route}) => {
           uri: url,
         }}
         style={{flex: 1}}
-      />
+      /> */}
     </SafeAreaView>
   );
 };

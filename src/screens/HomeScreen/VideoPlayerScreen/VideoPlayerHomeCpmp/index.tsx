@@ -1,6 +1,6 @@
 import React, {memo} from 'react';
 import {View, Text, StyleSheet, ScrollView, TouchableOpacity, Dimensions} from 'react-native';
-import YoutubeIframe from 'react-native-youtube-iframe';
+// import YoutubeIframe from 'react-native-youtube-iframe';
 import {
   COLORS,
   CONSTANT_TEXT,
@@ -39,14 +39,14 @@ const VideoCard: React.FC<IndexData> = ({video, index}) => {
   return (
     <View style={styles.cardContainer} key={index.toString()}>
       <View style={styles.videoWrapper}>
-        <YoutubeIframe
+        {/* <YoutubeIframe
           videoId={videoId}
           height={180}
           play={false}
           onReady={() => console.log('Video is ready')}
           onChangeState={state => console.log('Video state changed:', state)}
           onError={error => console.log('Video error:', error)}
-        />
+        /> */}
       </View>
       <Text style={styles.title} numberOfLines={3}>
         {video?.title}

@@ -4,7 +4,7 @@ import TitleWithBackBtnHeader from '../../Components/BackButton/TitleWithBackBtn
 import { CONSTANT_TEXT, scaleHeight } from '../../Constants/enums';
 import { goBack } from '../../Navigation/NavigationService';
 import { COLORS } from '../../Constants/enums';
-import WebView from 'react-native-webview';
+// import WebView from 'react-native-webview';
 import { WebPagesUrl } from '../../Constants/WebPageUrl';
 import { Loader } from '../../Components/Loader';
 

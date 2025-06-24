@@ -1,6 +1,6 @@
 import React, { useState, useCallback } from 'react';
 import { View, Text, Image, StyleSheet, TouchableOpacity } from 'react-native';
-import YouTube from 'react-native-youtube-iframe';
+// import YouTube from 'react-native-youtube-iframe';
 import { COLORS, normalizeFont, scaleHeight, scaleWidth, styleBase } from '../../../../Constants/enums';
 import FONTS from '../../../../Constants/enums/Fonts';
 
@@ -43,14 +43,14 @@ const VideoComponent: React.FC<VideoProps> = ({ video }) => {
         </TouchableOpacity>
       ) : (
         <View style={styles.expandedContainer}>
-          <YouTube
+          {/* <YouTube
             videoId={videoId}
             height={200}
             play={false}
             onReady={() => console.log('YouTube Ready')}
             onChangeState={e => console.log('YouTube State Change:', e)}
             onError={e => console.log('YouTube Error:', e)}
-          />
+          /> */}
           <Text style={styles.title} numberOfLines={3}>
             {video.title}
           </Text>

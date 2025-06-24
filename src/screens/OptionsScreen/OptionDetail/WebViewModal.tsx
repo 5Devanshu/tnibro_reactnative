@@ -1,7 +1,7 @@
 import React from 'react';
 import {Dimensions} from 'react-native';
 import {Modal, View, Button, StyleSheet} from 'react-native';
-import WebView from 'react-native-webview';
+// import WebView from 'react-native-webview';
 
 const WebViewModal = ({visible, onClose, url}) => {
   const screenHeight = Dimensions.get('window').height;
@@ -14,14 +14,14 @@ const WebViewModal = ({visible, onClose, url}) => {
       <View style={[styles.modalContainer, {height: '100%'}]}>
         <Button title="Close" onPress={onClose} />
         <View style={styles.webViewContainer}>
-          <WebView
+          {/* <WebView
             source={{uri: url}}
             javaScriptEnabled={true}
             domStorageEnabled={true}
             allowFileAccessFromFileURLs={true}
             allowUniversalAccessFromFileURLs={true}
             onMessage={event => console.log(event.nativeEvent.data)} // For debugging
-          />
+          /> */}
         </View>
       </View>
     </Modal>

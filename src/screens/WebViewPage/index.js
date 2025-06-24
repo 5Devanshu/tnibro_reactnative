@@ -1,7 +1,7 @@
 import React, {useEffect, useState} from 'react';
 import {View, Platform} from 'react-native';
 import {styles} from './styles';
-import WebView from 'react-native-webview';
+// import WebView from 'react-native-webview';
 import BackWithoutSafeArea from '../../Components/BackButton/BackWithoutSafeArea';
 import {Loader} from '../../Components/Loader';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
@@ -28,7 +28,7 @@ function WebViewPage(props) {
           style={{
             flex: 1,
           }}>
-          <WebView
+          {/* <WebView
             automaticallyAdjustContentInsets={true}
             source={{uri: uri}}
             style={styles.webView}
@@ -38,7 +38,7 @@ function WebViewPage(props) {
             scalesPageToFit={true}
             injectedJavaScript={`document.body.style.paddingTop = '${topPadding}px'`}
             useWebKit={true}
-          />
+          /> */}
         </View>
       </View>
     </MainContainer>

@@ -2,7 +2,7 @@ import React from 'react';
 import {Text, View, Dimensions, Image, TouchableOpacity, Linking, Alert} from 'react-native';
 import Modal from 'react-native-modal';
 import {styles} from './styles';
-import YoutubeIframe from 'react-native-youtube-iframe';
+// import YoutubeIframe from 'react-native-youtube-iframe';
 import GradientButton from '../Button/GradientButton';
 import {scaleHeight, styleBase, TAB_BAR_NAME} from '../../Constants/enums';
 import IMAGES from '../../Constants/enums/ImagesEnum';
@@ -47,14 +47,14 @@ const VideoModal: React.FC<IndexData> = props => {
       backdropOpacity={0.1}>
       <View style={styles.modalContainer}>
         <View style={{marginTop: 60, paddingBottom: 10}}>
-          <YoutubeIframe
+          {/* <YoutubeIframe
             videoId={videoId}
             height={200}
             play={false}
             onReady={() => console.log('ready---')}
             onChangeState={e => console.log('onchange', e)}
             onError={e => console.log('error', e)}
-          />
+          /> */}
           <View style={styleBase.inrowspaceBetween}>
             <TouchableOpacity
               onPress={() => {

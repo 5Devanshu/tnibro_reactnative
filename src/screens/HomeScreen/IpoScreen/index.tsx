@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import { View, Platform, StyleSheet } from 'react-native';
-import WebView from 'react-native-webview';
+// import WebView from 'react-native-webview';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { scaleHeight } from '../../../Constants/enums';
@@ -25,7 +25,7 @@ function IpoScreen({ route }) {
     <MainContainer>
       <BackWithCenterIcons />
       <View style={styles.container}>
-        <WebView
+        {/* <WebView
           source={{ uri: uri || WebPagesUrl.IPO }}
           style={styles.webView}
           domStorageEnabled
@@ -34,7 +34,7 @@ function IpoScreen({ route }) {
           scalesPageToFit
           injectedJavaScript={`document.body.style.paddingTop = '${topPadding}px'`}
           useWebKit
-        />
+        /> */}
       </View>
     </MainContainer>
   );

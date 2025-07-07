@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 // import { useNavigation } from '@react-navigation/native';
-import OneSignal from 'react-native-onesignal';
+import {OneSignal} from 'react-native-onesignal';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { navigation } from '../../Navigation/NavigationService';
 import { ROUTE_NAME } from '../../Constants/enums';
@@ -12,18 +12,19 @@ const OneSignalConfig = () => {
 
   useEffect(() => {
     // OneSignal Initialization
-    const appId = apiEnviornment === 'PRODUCTION'
-      ? '3a7e2c4a-c9e1-4eb1-9257-cbd1130f4c49'
-      : '87badf4c-4538-49b8-884c-aa6ee6809b62';
+    const appId =
+      apiEnviornment === 'PRODUCTION'
+        ? '3a7e2c4a-c9e1-4eb1-9257-cbd1130f4c49'
+        : '87badf4c-4538-49b8-884c-aa6ee6809b62';
 
-    OneSignal.setAppId(appId);
+    OneSignal.initialize(appId);
 
     // promptForPushNotificationsWithUserResponse will show the native iOS or Android notification permission prompt.
     // We recommend removing the following code and instead using an In-App Message to prompt for notification permission (See step 8)
-    OneSignal.promptForPushNotificationsWithUserResponse();
+    OneSignal.Notifications.requestPermission(true);
 
     // Method for handling notifications received while app in foreground
-    OneSignal.setNotificationWillShowInForegroundHandler(notificationReceivedEvent => {
+    OneSignal.Notifications.addEventListener('foregroundWillDisplay', notificationReceivedEvent => {
       // console.log('OneSignal: notification will show in foreground:', notificationReceivedEvent);
       let notification = notificationReceivedEvent.getNotification();
       // console.log('notification: ', notification);
@@ -34,7 +35,7 @@ const OneSignalConfig = () => {
     });
 
     // Method for handling notifications opened
-    // OneSignal.setNotificationOpenedHandler(notification => {
+    // OneSignal.Notifications.addEventListener('click', notification => {
     //   const { symbol, type } = extractAlertDetails(notification.notification.body);
     //   if (type && symbol) {
     //     setTimeout(() => {
@@ -55,8 +56,7 @@ const OneSignalConfig = () => {
 
     // Request permission
     const timeout = setTimeout(() => {
-      OneSignal.getDeviceState().then(data => {
-        const oneSignal_userId = data?.userId;
+      OneSignal.User.pushSubscription.getIdAsync().then(oneSignal_userId => {
         if (oneSignal_userId) {
           AsyncStorage.setItem('oneSignal_userId', oneSignal_userId)
             .then(() => console.log('OneSignal User ID stored'))

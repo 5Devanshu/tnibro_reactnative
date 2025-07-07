@@ -1,14 +1,14 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { View, Text, ScrollView, BackHandler, Alert, Linking, Platform, SafeAreaView, Image, TouchableOpacity, RefreshControl } from 'react-native';
+import { View, Text, ScrollView, BackHandler, Alert, Linking, Platform, SafeAreaView, Image, TouchableOpacity, RefreshControl, } from 'react-native';
 import Rate, { AndroidMarket } from 'react-native-rate'
 import { useDispatch, useSelector } from 'react-redux';
-import { useIsFocused, useNavigation } from '@react-navigation/native';
+import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Clipboard from '@react-native-clipboard/clipboard';
 import DeviceInfo from 'react-native-device-info';
 import { TrackierSDK, TrackierEvent } from 'react-native-trackier';
 import * as queryString from 'query-string';
-import OneSignal from 'react-native-onesignal';
+import { OneSignal } from 'react-native-onesignal';
 
 import LocationBar from '../../Components/BackButton/LocationBar';
 import VideoPlayerHomeCpmp from './VideoPlayerScreen/VideoPlayerHomeCpmp';
@@ -95,15 +95,15 @@ const HomeScreen: React.FC = () => {
       dispatch(home_stock_screen({ userid }));
       dispatch(advertisement_Banner());
       dispatch(getTicker({ userid }));
-      var trackierEvent = new TrackierEvent("9EG3qxlz9O");
-      trackierEvent.param1 = isPremiumUser === true ? 'paid_user' : 'trial_user';
-      if (userid) {
-        TrackierSDK.setUserId(userid);
-      }
-      TrackierSDK.setUserEmail(email);
-      TrackierSDK.setUserName(username);
-      TrackierSDK.setUserPhone(phoneno);
-      TrackierSDK.trackEvent(trackierEvent);
+      // var trackierEvent = new TrackierEvent("9EG3qxlz9O");
+      // trackierEvent.param1 = isPremiumUser === true ? 'paid_user' : 'trial_user';
+      // if (userid) {
+      //   TrackierSDK.setUserId(userid);
+      // }
+      // TrackierSDK.setUserEmail(email);
+      // TrackierSDK.setUserName(username);
+      // TrackierSDK.setUserPhone(phoneno);
+      // TrackierSDK.trackEvent(trackierEvent);
 
       if (oneSignal_userId) {
         dispatch(
@@ -154,8 +154,8 @@ const HomeScreen: React.FC = () => {
   }, [ishomeScreemSuccess?.response]);
 
   useEffect(() => {
-    OneSignal.setNotificationOpenedHandler(notification => {
-      const { symbol, type } = extractAlertDetails(notification.notification.body);
+    const handleNotificationClick = (event: NotificationClickEvent) => {
+      const { symbol, type } = extractAlertDetails(event.notification.body);
 
       if (type && symbol) {
         setTimeout(() => {
@@ -172,8 +172,15 @@ const HomeScreen: React.FC = () => {
           });
         }, 2000);
       }
-    });
+    };
+
+    OneSignal.Notifications.addEventListener('click', handleNotificationClick);
+
+    return () => {
+      OneSignal.Notifications.removeEventListener('click', handleNotificationClick);
+    };
   }, []);
+
 
   useEffect(() => {
     if (ishome_stockSuccess?.response) {
@@ -386,28 +393,45 @@ const HomeScreen: React.FC = () => {
     })
   }
 
-  useEffect(() => {
-    const backAction = () => {
-      if (navigation.isFocused()) {
+  // useEffect(() => {
+  //   const backAction = () => {
+  //     if (isFocused) {
+  //       Alert.alert('', CONSTANT_TEXT.ARE_YOUSURE_GO_BACK, [
+  //         {
+  //           text: CONSTANT_TEXT.CANCEL,
+  //           onPress: () => null,
+  //           style: 'cancel',
+  //         },
+  //         {
+  //           text: 'YES',
+  //           onPress: () => BackHandler.exitApp(),
+  //         },
+  //       ]);
+  //       return true;
+  //     }
+  //     return false;
+  //   };
+  //   const backHandler = BackHandler.addEventListener('hardwareBackPress', backAction);
+  //   return () => backHandler.remove();
+  // }, [navigation]);
+  /// user guide popup
+
+  useFocusEffect(
+    useCallback(() => {
+      const onBackPress = () => {
         Alert.alert('', CONSTANT_TEXT.ARE_YOUSURE_GO_BACK, [
-          {
-            text: CONSTANT_TEXT.CANCEL,
-            onPress: () => null,
-            style: 'cancel',
-          },
-          {
-            text: 'YES',
-            onPress: () => BackHandler.exitApp(),
-          },
+          { text: CONSTANT_TEXT.CANCEL, onPress: () => null, style: 'cancel' },
+          { text: 'YES', onPress: () => BackHandler.exitApp() },
         ]);
         return true;
-      }
-      return false;
-    };
-    const backHandler = BackHandler.addEventListener('hardwareBackPress', backAction);
-    return () => backHandler.remove();
-  }, [navigation]);
-  /// user guide popup
+      };
+
+      const backHandler = BackHandler.addEventListener('hardwareBackPress', onBackPress);
+
+      return () => backHandler.remove();
+    }, [])
+  );
+
   const getTinymceData = async () => {
     dispatch(getTinymce({ screen_name: 'homescreen' }));
   };

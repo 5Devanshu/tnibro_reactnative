@@ -177,12 +177,12 @@ const Dashboard: React.FC<any> = (props: any) => {
   useEffect(() => {
     const checkSubscriptionStatus = async () => {
       let userid = await AsyncStorage.getItem('userId');
-      var trackierEvent = new TrackierEvent("AlhvwPKkWN");
-      trackierEvent.param1 = isEligiblePlan === true ? 'paid_user' : 'trial_user';
-      if (userid) {
-        TrackierSDK.setUserId(userid);
-      }
-      TrackierSDK.trackEvent(trackierEvent);
+      // var trackierEvent = new TrackierEvent("AlhvwPKkWN");
+      // trackierEvent.param1 = isEligiblePlan === true ? 'paid_user' : 'trial_user';
+      // if (userid) {
+      //   TrackierSDK.setUserId(userid);
+      // }
+      // TrackierSDK.trackEvent(trackierEvent);
       if (userid) {
         dispatch(getSubscriptionPlan({ userid: userid }));
       }

@@ -72,9 +72,9 @@ const TradingCallsScreen: React.FC = () => {
   }, []);
   const getTinymceData = async () => {
     await analytics.logEvent('Trade_Calls_Screen')
-    var trackierEvent = new TrackierEvent("ajP0w5HQUw");
-    trackierEvent.param1 = isPremiumUser === true ? 'paid_user' : 'trial_user';
-    TrackierSDK.trackEvent(trackierEvent);
+    // var trackierEvent = new TrackierEvent("ajP0w5HQUw");
+    // trackierEvent.param1 = isPremiumUser === true ? 'paid_user' : 'trial_user';
+    // TrackierSDK.trackEvent(trackierEvent);
     dispatch(getTinymce({ screen_name: 'tradecalls' }));
   };
   useEffect(() => {

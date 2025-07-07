@@ -1,5 +1,9 @@
-require_relative '../node_modules/react-native/scripts/react_native_pods'
-require_relative '../node_modules/@react-native-community/cli-platform-ios/native_modules'
+# Resolve react_native_pods.rb with node to allow for hoisting
+require Pod::Executable.execute_command('node', ['-p',
+  'require.resolve(
+    "react-native/scripts/react_native_pods.rb",
+    {paths: [process.argv[1]]},
+  )', __dir__]).strip
 
 # Set iOS platform version
 platform :ios, '12.4'  # Set to 12.4 or higher to avoid warnings
@@ -8,7 +12,7 @@ platform :ios, '12.4'  # Set to 12.4 or higher to avoid warnings
 prepare_react_native_project!
 
 # Flipper Configuration (conditionally enable/disable)
-flipper_config = ENV['NO_FLIPPER'] == "1" ? FlipperConfiguration.disabled : FlipperConfiguration.enabled
+# flipper_config = ENV['NO_FLIPPER'] == "1" ? FlipperConfiguration.disabled : FlipperConfiguration.enabled
 
 # Handle Framework Linking based on ENV variable
 linkage = ENV['USE_FRAMEWORKS']
@@ -31,34 +35,37 @@ target 'tnibro' do
   pod 'Google-Mobile-Ads-SDK'
 
   # React Native configuration
-  flags = get_default_flags()
+  # flags = get_default_flags()
 
   # Use React Native and configure Hermes (can be toggled via env or flags)
   use_react_native!(
     :path => config[:reactNativePath],
-    :hermes_enabled => false,  # Disable Hermes if required, else enable it
-    :fabric_enabled => flags[:fabric_enabled],  # Enable React Native's new Fabric renderer
+    # :hermes_enabled => false,  # Disable Hermes if required, else enable it
+    # :fabric_enabled => flags[:fabric_enabled],  # Enable React Native's new Fabric renderer
     :app_path => "#{Pod::Config.instance.installation_root}/.."
   )
 
   # Test target inherits settings from main target
-  target 'tnibroTests' do
-    inherit! :complete
-  end
+  # target 'tnibroTests' do
+  #   inherit! :complete
+  # end
 
   # Post-installation hook for React Native and additional fixes
   post_install do |installer|
+     # https://github.com/facebook/react-native/blob/main/packages/react-native/scripts/react_native_pods.rb#L197-L202
     # Ensure proper post-installation behavior
     react_native_post_install(
       installer,
-      :mac_catalyst_enabled => false
+       config[:reactNativePath],
+      :mac_catalyst_enabled => false,
+      # :ccache_enabled => true
     )
 
     # Apply custom fixes for FBReactNativeSpec (set NODE_BINARY path)
     fix_fb_react_native_spec(installer)
 
     # Handle Xcode 12.5 M1-specific post-install workaround
-    __apply_Xcode_12_5_M1_post_install_workaround(installer)
+    # __apply_Xcode_12_5_M1_post_install_workaround(installer)
   end
 end
 

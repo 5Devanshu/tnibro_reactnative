@@ -57,9 +57,9 @@ const AdvisoryScreen: React.FC = () => {
 
   const getTinymceData = async () => {
     await analytics.logEvent('Trade_Advisory_Screen');
-    var trackierEvent = new TrackierEvent("fXfqsCNbP9");
-    trackierEvent.param1 = isPremiumUser === true ? 'paid_user' : 'trial_user';
-    TrackierSDK.trackEvent(trackierEvent);
+    // var trackierEvent = new TrackierEvent("fXfqsCNbP9");
+    // trackierEvent.param1 = isPremiumUser === true ? 'paid_user' : 'trial_user';
+    // TrackierSDK.trackEvent(trackierEvent);
     dispatch(getTinymce({ screen_name: 'tradeadvisory' }));
   };
   React.useEffect(() => {

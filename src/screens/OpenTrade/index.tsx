@@ -44,9 +44,9 @@ const OpenTradeScreen: React.FC = () => {
   }, [isFocused]);
   const getTinymceData = async () => {
     await analytics.logEvent('Trade_Performance_Screen')
-     var trackierEvent = new TrackierEvent("dPGM6bQchj");
-     trackierEvent.param1 = isPremiumUser === true ? 'paid_user' : 'trial_user';
-     TrackierSDK.trackEvent(trackierEvent);
+    //  var trackierEvent = new TrackierEvent("dPGM6bQchj");
+    //  trackierEvent.param1 = isPremiumUser === true ? 'paid_user' : 'trial_user';
+    //  TrackierSDK.trackEvent(trackierEvent);
     dispatch(getTinymce({screen_name: 'tradeperformancescreen'}));
   };
   React.useEffect(() => {

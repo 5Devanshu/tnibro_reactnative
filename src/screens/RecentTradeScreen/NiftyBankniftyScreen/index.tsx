@@ -83,9 +83,9 @@ const NiftyBankniftyScreen: React.FC = () => {
 
   const fetchTinymceData = async () => {
     await analytics.logEvent('Niftyfifty_Screen');
-    const trackierEvent = new TrackierEvent('388Dl6vUWa');
-    trackierEvent.param1 = isPremiumUser ? 'paid_user' : 'trial_user';
-    TrackierSDK.trackEvent(trackierEvent);
+    // const trackierEvent = new TrackierEvent('388Dl6vUWa');
+    // trackierEvent.param1 = isPremiumUser ? 'paid_user' : 'trial_user';
+    // TrackierSDK.trackEvent(trackierEvent);
     dispatch(getTinymce({ screen_name: BannerScreenName }));
   };
 

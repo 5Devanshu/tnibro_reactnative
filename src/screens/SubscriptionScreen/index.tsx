@@ -88,10 +88,10 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
 
   useEffect(() => {
     const fetchTrackierId = async () => {
-      const temp_tr_id = await getTrackierId();
-      if (temp_tr_id) {
-        set_tr_id(temp_tr_id.toLowerCase());
-      }
+      // const temp_tr_id = await getTrackierId();
+      // if (temp_tr_id) {
+      //   set_tr_id(temp_tr_id.toLowerCase());
+      // }
     };
     fetchTrackierId();
   }, []);
@@ -373,7 +373,7 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
             amount: ispaymentOrderSuccess?.user_payment_details?.amount,
           };
           dispatch(PaymentVerify({ ...dataobj, ...paymentObj }));
-          sendTrackierEvent(trackierObj)
+          // sendTrackierEvent(trackierObj)
           const rupees = ispaymentOrderSuccess?.response?.amount / 100
           let eventId = "";
           switch (rupees) {
@@ -395,13 +395,13 @@ const SubscriptionScreen: FC<SubscriptionScreenProps> = () => {
             default:
               break;
           }
-          if (eventId) {
-            var trackierEvent = new TrackierEvent(eventId);
-            if (userid) {
-              TrackierSDK.setUserId(userid);
-            }
-            TrackierSDK.trackEvent(trackierEvent);
-          }
+          // if (eventId) {
+          //   var trackierEvent = new TrackierEvent(eventId);
+          //   if (userid) {
+          //     TrackierSDK.setUserId(userid);
+          //   }
+          //   TrackierSDK.trackEvent(trackierEvent);
+          // }
           AppEventsLogger.logEvent('thankyou_event_fb', {
             status: 'Success',
             amount: paymentObj.amount,

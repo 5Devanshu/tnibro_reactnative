@@ -83,9 +83,9 @@ const AlertScreen: React.FC = () => {
 
   const getTinymceData = async () => {
     await analytics.logEvent('Alert_Screen')
-    var trackierEvent = new TrackierEvent("a9sWQZrNXR");
-    trackierEvent.param1 = isPremiumUser === true ? 'paid_user' : 'trial_user';
-    TrackierSDK.trackEvent(trackierEvent);
+    // var trackierEvent = new TrackierEvent("a9sWQZrNXR");
+    // trackierEvent.param1 = isPremiumUser === true ? 'paid_user' : 'trial_user';
+    // TrackierSDK.trackEvent(trackierEvent);
     dispatch(getTinymce({ screen_name: 'alert' }));
   };
   useEffect(() => {

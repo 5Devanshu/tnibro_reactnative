@@ -24,7 +24,7 @@ import CountryPicker from 'react-native-country-picker-modal';
 import MainContainer from '../../Components/MainContainer';
 import TitleWithBackBtnHeader from '../../Components/BackButton/TitleWithBackBtnHeader';
 import { COLORS } from '../../Constants/enums';
-import OneSignal from 'react-native-onesignal';
+import {OneSignal} from 'react-native-onesignal';
 import { apiEnviornment } from '../../constants';
 
 const indianUser = {
@@ -109,36 +109,48 @@ export default function Login({ navigation, route }) {
     });
   };
 
-  useEffect(() => {
-    const appId = apiEnviornment === 'PRODUCTION'
+useEffect(() => {
+  const appId =
+    apiEnviornment === 'PRODUCTION'
       ? '3a7e2c4a-c9e1-4eb1-9257-cbd1130f4c49'
       : '87badf4c-4538-49b8-884c-aa6ee6809b62';
 
-    OneSignal.setAppId(appId);
+  // OneSignal Initialization
+  OneSignal.initialize(appId);
 
-    OneSignal.promptForPushNotificationsWithUserResponse();
+  // promptForPushNotificationsWithUserResponse will show the native iOS or Android notification permission prompt.
+  // We recommend removing the following code and instead using an In-App Message to prompt for notification permission (See step 8)
+  OneSignal.Notifications.requestPermission(true);
 
-    OneSignal.setNotificationWillShowInForegroundHandler(notificationReceivedEvent => {
-      let notification = notificationReceivedEvent.getNotification();
-      const data = notification.additionalData;
-      notificationReceivedEvent.complete(notification);
+  // Method for handling notifications received while app in foreground
+  OneSignal.Notifications.addEventListener('foregroundWillDisplay', notificationReceivedEvent => {
+    let notification = notificationReceivedEvent.getNotification();
+    const data = notification.additionalData;
+    notificationReceivedEvent.complete(notification);
+  });
+
+  // Method for handling notifications opened
+  OneSignal.Notifications.addEventListener('click', notification => {
+    // You can handle notification open logic here if needed
+    console.log('Notification opened:', notification);
+  });
+
+  // Request permission
+  const timeout = setTimeout(() => {
+    OneSignal.User.pushSubscription.getIdAsync().then(oneSignal_userId => {
+      if (oneSignal_userId) {
+        AsyncStorage.setItem('oneSignal_userId', oneSignal_userId)
+          .then(() => console.log('Data stored successfully in AsyncStorage'))
+          .catch(error => console.log('Error storing data in AsyncStorage:', error));
+      }
     });
+  }, 17000);
 
-    OneSignal.setNotificationOpenedHandler(notification => { });
-    const timeout = setTimeout(() => {
-      OneSignal.getDeviceState().then(data => {
-        const oneSignal_userId = data?.userId;
-        if (oneSignal_userId) {
-          AsyncStorage.setItem('oneSignal_userId', oneSignal_userId)
-            .then(() => console.log('Data stored successfully in AsyncStorage'))
-            .catch(error => console.log('Error storing data in AsyncStorage:', error));
-        }
-      });
-    }, 17000);
-    return () => {
-      clearTimeout(timeout);
-    };
-  }, []);
+  return () => {
+    clearTimeout(timeout);
+  };
+}, []);
+
 
   const onSelectCountry = country => {
     setCountryCode(country.cca2);

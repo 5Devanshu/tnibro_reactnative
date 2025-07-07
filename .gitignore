@@ -20,7 +20,7 @@ DerivedData
 *.hmap
 *.ipa
 *.xcuserstate
-ios/.xcode.env.local
+**/.xcode.env.local
 # ios/.xcode.env
 ios/.xcode.env.save
 # ios/tnibro.xcodeproj/project.pbxproj
@@ -37,6 +37,7 @@ local.properties
 *.keystore
 !debug.keystore
 *.keystore1
+./kotlin
 tnibro_key.keystore
 
 # node.js
@@ -71,9 +72,20 @@ ios/Podfile.lock
 *.jsbundle
 
 # Ruby / CocoaPods
-/ios/Pods/
+**/Pods/
 /vendor/bundle/
 # ios/Podfile.lock
 # Podfile.lock*
 # Temporary files created by Metro to check the health of the file watcher
 .metro-health-check*
+
+# testing
+/coverage
+ 
+# Yarn
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions

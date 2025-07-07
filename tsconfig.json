@@ -1,8 +1,9 @@
 {
-  "extends": "@tsconfig/react-native/tsconfig.json",
+  "extends": "@react-native/typescript-config",
   "compilerOptions": {
     "strict": true,
     // Path alias config
+    "esModuleInterop": true,
     "jsx": "react",
     "baseUrl": ".",
     "paths": {

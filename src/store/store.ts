@@ -1,9 +1,11 @@
 import {configureStore} from '@reduxjs/toolkit';
-import createSagaMiddleware from 'redux-saga';
+const createSagaMiddleware = require('redux-saga').default;
 import {rootReducer} from './rootReducers';
 import rootSaga from './rootSaga';
 
 const sagaMiddleware = createSagaMiddleware();
+
+
 export const store = configureStore({
   reducer: rootReducer,
   middleware: getDefaultMiddleware =>

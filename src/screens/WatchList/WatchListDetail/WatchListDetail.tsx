@@ -130,12 +130,12 @@ const CreateWatchListScreen: React.FC<WatchListProps> = ({ navigation }) => {
     await analytics.logEvent('Watchlist_Screen')
     //use to show all the listing
     let userid = await AsyncStorage.getItem('userId');
-    var trackierEvent = new TrackierEvent("nvj7h4JaZQ");
-    trackierEvent.param1 = isPremiumUser === true ? 'paid_user' : 'trial_user';
-    if(userid){
-    TrackierSDK.setUserId(userid);
-    }
-    TrackierSDK.trackEvent(trackierEvent);
+    // var trackierEvent = new TrackierEvent("nvj7h4JaZQ");
+    // trackierEvent.param1 = isPremiumUser === true ? 'paid_user' : 'trial_user';
+    // if(userid){
+    // TrackierSDK.setUserId(userid);
+    // }
+    // TrackierSDK.trackEvent(trackierEvent);
     if (userid) {
       dispatch(getWatchlist({ userid: userid }));
     }

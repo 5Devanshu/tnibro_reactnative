@@ -74,10 +74,10 @@ const UpGradePlanScreen: FC<UpGradePlanScreenProps> = () => {
   }, [isFocused]);
    useEffect(() => {
       const fetchTrackierId = async () => {
-        const temp_tr_id = await getTrackierId();
-        if (temp_tr_id) {
-          set_tr_id(temp_tr_id.toLowerCase());
-        }
+        // const temp_tr_id = await getTrackierId();
+        // if (temp_tr_id) {
+        //   set_tr_id(temp_tr_id.toLowerCase());
+        // }
       };
       fetchTrackierId();
     }, []);
@@ -215,7 +215,7 @@ const UpGradePlanScreen: FC<UpGradePlanScreenProps> = () => {
                         "mac_sha1": "string"
                       }
             dispatch(topup_payment_verify({ ...dataobj, ...paymentObj }));
-            sendTrackierEvent(trackierObj)
+            // sendTrackierEvent(trackierObj)
             AppEventsLogger.logEvent('thankyou_event_fb', {
               status: 'Success',
               amount: paymentObj.amount,

@@ -83,9 +83,9 @@ const CustomDrawerContent = ({ state, navigation }) => {
           text: 'Yes, Logout',
           onPress: async () => {
             await removeLocalStorage();
-            var trackierEvent = new TrackierEvent("pr1kg0PakC");
-            trackierEvent.param1 = isPremiumUser === true ? 'paid_user' : 'trial_user';
-            TrackierSDK.trackEvent(trackierEvent);
+            // var trackierEvent = new TrackierEvent("pr1kg0PakC");
+            // trackierEvent.param1 = isPremiumUser === true ? 'paid_user' : 'trial_user';
+            // TrackierSDK.trackEvent(trackierEvent);
             dispatch(loginReset());
             setTimeout(() => {
               navigation.push('Splash');

@@ -110,12 +110,12 @@ const Profile: React.FC = (props: any) => {
           request: values,
         }),
       );
-      var trackierEvent = new TrackierEvent("719qCHiv66");
-      trackierEvent.param1 = isPremiumUser === true ? 'paid_user' : 'trial_user';
-      if (userId) {
-        TrackierSDK.setUserId(userId);
-      }
-      TrackierSDK.trackEvent(trackierEvent);
+      // var trackierEvent = new TrackierEvent("719qCHiv66");
+      // trackierEvent.param1 = isPremiumUser === true ? 'paid_user' : 'trial_user';
+      // if (userId) {
+      //   TrackierSDK.setUserId(userId);
+      // }
+      // TrackierSDK.trackEvent(trackierEvent);
     });
   };
 

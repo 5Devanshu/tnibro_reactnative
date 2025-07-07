@@ -151,8 +151,8 @@ export default function Otp({navigation, route}) {
       dispatch(ActivationVerify(payload));
     } else {
       dispatch(verifyOtp({...payload, referred_by}));
-      const trackierEvent = new TrackierEvent('o91gt1Q0PK');
-      TrackierSDK.trackEvent(trackierEvent);
+      // const trackierEvent = new TrackierEvent('o91gt1Q0PK');
+      // TrackierSDK.trackEvent(trackierEvent);
     }
   };
 

@@ -43,7 +43,7 @@
     "get-video-id": "^3.6.5",
     "lottie-react-native": "7.2.3",
     "moment": "^2.29.4",
-    "react": "19.1.0",
+    "react": "19.1.1",
     "react-native": "0.80.0",
     "react-native-app-intro-slider": "^4.0.4",
     "react-native-background-actions": "^3.0.1",

@@ -40,16 +40,20 @@
 			</array>
 		</dict>
 	</array>
+	<key>CFBundleVersion</key>
+	<string>56</string>
+	<key>CodePushDeploymentKey</key>
+	<string>viHWjHOsH7ZiJ-yU5u1YQ_zPPHRMGpUE9VvGU</string>
 	<key>FacebookAppID</key>
 	<string>730672305793212</string>
 	<key>FacebookClientToken</key>
 	<string>7e0b06e7a626ee97273cbb62e52babc6</string>
 	<key>FacebookDisplayName</key>
 	<string>Stockyaari</string>
-	<key>CFBundleVersion</key>
-	<string>56</string>
-	<key>CodePushDeploymentKey</key>
-	<string>viHWjHOsH7ZiJ-yU5u1YQ_zPPHRMGpUE9VvGU</string>
+	<key>FirebaseAutomaticScreenReportingEnabled</key>
+	<false/>
+	<key>GADApplicationIdentifier</key>
+	<string>ca-app-pub-8345201315570464~2772925387</string>
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
 		<string>tez</string>
@@ -61,36 +65,37 @@
 	<true/>
 	<key>NSAppTransportSecurity</key>
 	<dict>
-	<!-- Do not change NSAllowsArbitraryLoads to true, or you will risk app rejection! -->
 		<key>NSAllowsArbitraryLoads</key>
 		<false/>
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
-	<dict/>
+	</dict>
 	<key>NSCameraUsageDescription</key>
 	<string>We need your permission to use your camera</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>We need your permission to access your location</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>We need your permission to access your photo library</string>
+	<key>RCTNewArchEnabled</key>
+	<false/>
 	<key>UIAppFonts</key>
 	<array>
-	   <string>AntDesign.ttf</string>
-        <string>Entypo.ttf</string>
-        <string>EvilIcons.ttf</string>
-        <string>Feather.ttf</string>
-        <string>FontAwesome.ttf</string>
-        <string>FontAwesome5_Brands.ttf</string>
-        <string>FontAwesome5_Regular.ttf</string>
-        <string>FontAwesome5_Solid.ttf</string>
-        <string>Fontisto.ttf</string>
-        <string>Foundation.ttf</string>
-        <string>Ionicons.ttf</string>
-        <string>MaterialCommunityIcons.ttf</string>
-        <string>MaterialIcons.ttf</string>
-        <string>Octicons.ttf</string>
-        <string>SimpleLineIcons.ttf</string>
-        <string>Zocial.ttf</string>
+		<string>AntDesign.ttf</string>
+		<string>Entypo.ttf</string>
+		<string>EvilIcons.ttf</string>
+		<string>Feather.ttf</string>
+		<string>FontAwesome.ttf</string>
+		<string>FontAwesome5_Brands.ttf</string>
+		<string>FontAwesome5_Regular.ttf</string>
+		<string>FontAwesome5_Solid.ttf</string>
+		<string>Fontisto.ttf</string>
+		<string>Foundation.ttf</string>
+		<string>Ionicons.ttf</string>
+		<string>MaterialCommunityIcons.ttf</string>
+		<string>MaterialIcons.ttf</string>
+		<string>Octicons.ttf</string>
+		<string>SimpleLineIcons.ttf</string>
+		<string>Zocial.ttf</string>
 		<string>Montreal-Light.ttf</string>
 		<string>Montreal-Medium.ttf</string>
 		<string>OpenSans-Bold.ttf</string>
@@ -168,12 +173,5 @@
 	<false/>
 	<key>item 0</key>
 	<string>com.transistorsoft.fetch</string>
-
-	<key>GADApplicationIdentifier</key>
-<string>ca-app-pub-8345201315570464~2772925387</string>
-<key>FirebaseAutomaticScreenReportingEnabled</key>
-<false/>
-
-
 </dict>
 </plist>

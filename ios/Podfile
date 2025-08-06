@@ -1,92 +1,52 @@
-# Resolve react_native_pods.rb with node to allow for hoisting
-require Pod::Executable.execute_command('node', ['-p',
-  'require.resolve(
-    "react-native/scripts/react_native_pods.rb",
-    {paths: [process.argv[1]]},
-  )', __dir__]).strip
+require_relative '../node_modules/react-native/scripts/react_native_pods'
 
-# Set iOS platform version
-platform :ios, '12.4'  # Set to 12.4 or higher to avoid warnings
+platform :ios, '15.6'    # or bump to 16.0 if still needed
 
-# Prepare React Native Project
+# Use static frameworks so static xcframeworks (e.g. UserMessagingPlatform) work
+use_frameworks! :linkage => :static
+
 prepare_react_native_project!
 
-# Flipper Configuration (conditionally enable/disable)
-# flipper_config = ENV['NO_FLIPPER'] == "1" ? FlipperConfiguration.disabled : FlipperConfiguration.enabled
-
-# Handle Framework Linking based on ENV variable
-linkage = ENV['USE_FRAMEWORKS']
-if linkage
-  Pod::UI.puts "Configuring Pod with #{linkage}ally linked Frameworks".green
-  use_frameworks! :linkage => linkage.to_sym
-end
-
-# Main target for the app
 target 'tnibro' do
-  # Set up native modules
   config = use_native_modules!
+  flags  = get_default_flags()
 
-  # Firebase and Google-related Pods
-  pod 'Firebase', :modular_headers => true
-  pod 'FirebaseCore', :modular_headers => true
-  pod 'FirebaseCoreInternal', :modular_headers => true
-  pod 'GoogleUtilities', :modular_headers => true
+  # Firebase & Google pods
+  pod 'Firebase',               :modular_headers => true
+  pod 'FirebaseCore',           :modular_headers => true
+  pod 'FirebaseCoreInternal',   :modular_headers => true
+  pod 'GoogleUtilities',        :modular_headers => true
   pod 'Firebase/Analytics'
   pod 'Google-Mobile-Ads-SDK'
 
-  # React Native configuration
-  # flags = get_default_flags()
-
-  # Use React Native and configure Hermes (can be toggled via env or flags)
+  # Main React Native pod (Hermes / Fabric / New Architecture toggles)
   use_react_native!(
-    :path => config[:reactNativePath],
-    # :hermes_enabled => false,  # Disable Hermes if required, else enable it
-    # :fabric_enabled => flags[:fabric_enabled],  # Enable React Native's new Fabric renderer
-    :app_path => "#{Pod::Config.instance.installation_root}/.."
+    :path             => config[:reactNativePath],
+    :hermes_enabled   => flags[:hermes_enabled],
+    :fabric_enabled   => flags[:fabric_enabled],
+    :new_arch_enabled => flags[:new_arch_enabled],
+    :app_path         => "#{Pod::Config.instance.installation_root}/.."
   )
 
-  # Test target inherits settings from main target
-  # target 'tnibroTests' do
-  #   inherit! :complete
-  # end
-
-  # Post-installation hook for React Native and additional fixes
   post_install do |installer|
-     # https://github.com/facebook/react-native/blob/main/packages/react-native/scripts/react_native_pods.rb#L197-L202
-    # Ensure proper post-installation behavior
     react_native_post_install(
       installer,
-       config[:reactNativePath],
-      :mac_catalyst_enabled => false,
-      # :ccache_enabled => true
+      config[:reactNativePath],
+      :mac_catalyst_enabled => false
     )
-
-    # Apply custom fixes for FBReactNativeSpec (set NODE_BINARY path)
     fix_fb_react_native_spec(installer)
-
-    # Handle Xcode 12.5 M1-specific post-install workaround
-    # __apply_Xcode_12_5_M1_post_install_workaround(installer)
   end
 end
 
-# Fixes for FBReactNativeSpec target (set NODE_BINARY correctly)
+# Patch FBReactNativeSpec target
 def fix_fb_react_native_spec(installer)
-  installer.pods_project.targets.each do |target|
-    target.build_configurations.each do |config|
-      if target.name == 'FBReactNativeSpec'
-        if config.name == 'Debug' || config.name == 'Release'
-          config.build_settings['NODE_BINARY'] = '/opt/homebrew/bin/node'
-          # Ensure correct C++ language settings
-          config.build_settings['CLANG_CXX_LANGUAGE_STANDARD'] = 'gnu++14'
-          config.build_settings['CLANG_CXX_LIBRARY'] = 'libc++'
-          config.build_settings['NODE_BINARY'] = '/opt/homebrew/bin/node'
-        end
+  installer.pods_project.targets.each do |t|
+    if t.name == 'FBReactNativeSpec'
+      t.build_configurations.each do |config|
+        config.build_settings['NODE_BINARY']                  = '/opt/homebrew/bin/node'
+        config.build_settings['CLANG_CXX_LANGUAGE_STANDARD'] = 'c++20'
+        config.build_settings['CLANG_CXX_LIBRARY']           = 'libc++'
       end
     end
   end
-end
-
-# OneSignal Notification Service Extension target
-target 'OneSignalNotificationServiceExtension' do
-  pod 'OneSignalXCFramework', '>= 3.0', '< 4.0'
 end
